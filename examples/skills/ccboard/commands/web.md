@@ -1,94 +1,94 @@
 ---
 name: ccboard-web
-description: Launch ccboard web interface
+description: Iniciar interfaz web de ccboard
 category: monitoring
 ---
 
-# Web Interface Command
+# Comando de Interfaz Web
 
-Launch the ccboard web UI for browser-based monitoring and visualization.
+Inicia la interfaz web de ccboard para monitoreo y visualización basada en navegador.
 
-## Features
+## Características
 
-- **Web Dashboard**: Access ccboard from any browser
-- **Live Updates**: Server-Sent Events (SSE) for real-time data
-- **Responsive Design**: Works on desktop, tablet, mobile
-- **Same Data**: Shares data layer with TUI (single binary)
-- **Concurrent Access**: Multiple users can view simultaneously
+- **Dashboard Web**: Accede a ccboard desde cualquier navegador
+- **Actualizaciones en Vivo**: Server-Sent Events (SSE) para datos en tiempo real
+- **Diseño Responsivo**: Funciona en escritorio, tablet y móvil
+- **Mismos Datos**: Comparte la capa de datos con TUI (binario único)
+- **Acceso Concurrente**: Múltiples usuarios pueden ver simultáneamente
 
-## Usage
+## Uso
 
 ```bash
-# Launch web UI on default port 3333
+# Iniciar interfaz web en puerto predeterminado 3333
 /ccboard-web
 
-# Or specify custom port
+# O especificar puerto personalizado
 ccboard web --port 8080
 ```
 
-## Access
+## Acceso
 
-Once launched, open in your browser:
+Una vez iniciado, abre en tu navegador:
 ```
 http://localhost:3333
 ```
 
-## Modes
+## Modos
 
-ccboard supports 3 execution modes:
+ccboard soporta 3 modos de ejecución:
 
-1. **TUI only** (default):
+1. **Solo TUI** (predeterminado):
    ```bash
    ccboard
    ```
 
-2. **Web only**:
+2. **Solo Web**:
    ```bash
    ccboard web --port 3333
    ```
 
-3. **Both simultaneously**:
+3. **Ambos simultáneamente**:
    ```bash
    ccboard both --port 3333
    ```
-   Runs TUI in terminal + web server on port 3333
+   Ejecuta TUI en la terminal + servidor web en el puerto 3333
 
-## Web UI Features
+## Características de la Interfaz Web
 
-- Dashboard with real-time stats
-- Sessions browser with pagination
-- Configuration viewer (read-only)
-- Hooks, agents, costs visualization
-- MCP server status
-- History and search
+- Dashboard con estadísticas en tiempo real
+- Explorador de sesiones con paginación
+- Visor de configuración (solo lectura)
+- Visualización de hooks, agentes, costos
+- Estado de servidores MCP
+- Historial y búsqueda
 
-## Requirements
+## Requisitos
 
-ccboard must be installed. Run `/ccboard-install` if needed.
+ccboard debe estar instalado. Ejecuta `/ccboard-install` si es necesario.
 
-## Implementation
+## Implementación
 
 ```bash
 #!/bin/bash
 
-# Check if ccboard is installed
+# Verificar si ccboard está instalado
 if ! command -v ccboard &> /dev/null; then
-    echo "❌ ccboard is not installed"
-    echo "Run: /ccboard-install"
+    echo "❌ ccboard no está instalado"
+    echo "Ejecuta: /ccboard-install"
     exit 1
 fi
 
-# Default port
+# Puerto predeterminado
 PORT="${1:-3333}"
 
-echo "🌐 Launching ccboard web interface..."
-echo "Access at: http://localhost:$PORT"
+echo "🌐 Iniciando interfaz web de ccboard..."
+echo "Accede en: http://localhost:$PORT"
 echo ""
-echo "Press Ctrl+C to stop"
+echo "Presiona Ctrl+C para detener"
 echo ""
 
-# Launch web UI
+# Iniciar interfaz web
 exec ccboard web --port "$PORT"
 ```
 
-**Note**: Web UI is currently in development. TUI is the primary interface with full feature set.
+**Nota**: La interfaz web está actualmente en desarrollo. TUI es la interfaz principal con el conjunto completo de funcionalidades.

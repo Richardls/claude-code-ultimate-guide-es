@@ -1,28 +1,28 @@
 ---
-title: "Claude Code — Configuration System Diagrams"
-description: "Config precedence, skills vs commands vs agents, agent lifecycle, hooks pipeline"
-tags: [configuration, hooks, agents, skills, commands]
+title: "Claude Code — Diagramas del Sistema de Configuración"
+description: "Precedencia de configuración, skills vs commands vs agents, ciclo de vida de agentes, pipeline de hooks"
+tags: [configuración, hooks, agentes, skills, commands]
 ---
 
-# Configuration System
+# Sistema de Configuración
 
-How Claude Code loads settings, resolves conflicts, and orchestrates extensibility.
+Cómo Claude Code carga configuraciones, resuelve conflictos y orquesta la extensibilidad.
 
 ---
 
-### Configuration Precedence (5 Levels)
+### Precedencia de Configuración (5 Niveles)
 
-Claude Code resolves settings through a strict priority hierarchy. Higher layers override lower ones. Knowing this prevents "why isn't my config working?" bugs.
+Claude Code resuelve configuraciones a través de una jerarquía de prioridad estricta. Las capas superiores sobreescriben a las inferiores. Conocer esto previene los bugs de "¿por qué mi configuración no funciona?".
 
 ```mermaid
 flowchart TD
-    A["1️⃣ CLI Flags<br/>--model, --dangerously-skip-permissions<br/>--max-turns, --system-prompt"] --> B["2️⃣ Environment Variables<br/>ANTHROPIC_API_KEY<br/>CLAUDE_MODEL, CLAUDE_CONFIG"]
-    B --> C["3️⃣ Project Config<br/>.claude/settings.json<br/>.claude/settings.local.json"]
-    C --> D["4️⃣ Global Config<br/>~/.claude/settings.json<br/>~/.claude/CLAUDE.md"]
-    D --> E["5️⃣ Built-in Defaults<br/>Hardcoded in Claude Code binary"]
+    A["1️⃣ Flags de CLI<br/>--model, --dangerously-skip-permissions<br/>--max-turns, --system-prompt"] --> B["2️⃣ Variables de Entorno<br/>ANTHROPIC_API_KEY<br/>CLAUDE_MODEL, CLAUDE_CONFIG"]
+    B --> C["3️⃣ Configuración del Proyecto<br/>.claude/settings.json<br/>.claude/settings.local.json"]
+    C --> D["4️⃣ Configuración Global<br/>~/.claude/settings.json<br/>~/.claude/CLAUDE.md"]
+    D --> E["5️⃣ Valores por Defecto<br/>Codificados en el binario de Claude Code"]
 
-    A1["Highest priority<br/>Overrides everything<br/>Use: automation, CI/CD"] --> A
-    E1["Lowest priority<br/>Fallback values<br/>Use: baseline behavior"] --> E
+    A1["Prioridad más alta<br/>Sobreescribe todo<br/>Uso: automatización, CI/CD"] --> A
+    E1["Prioridad más baja<br/>Valores de respaldo<br/>Uso: comportamiento base"] --> E
 
     style A fill:#E87E2F,color:#fff
     style B fill:#6DB3F2,color:#fff
@@ -42,54 +42,54 @@ flowchart TD
 ```
 
 <details>
-<summary>ASCII version</summary>
+<summary>Versión ASCII</summary>
 
 ```
-PRIORITY (highest to lowest)
+PRIORIDAD (mayor a menor)
 ═══════════════════════════
-1. CLI Flags            ← --model, --system-prompt
-2. Environment Vars     ← ANTHROPIC_API_KEY
-3. Project .claude/     ← settings.json, settings.local.json
+1. Flags de CLI         ← --model, --system-prompt
+2. Variables de Entorno ← ANTHROPIC_API_KEY
+3. Proyecto .claude/    ← settings.json, settings.local.json
 4. Global ~/.claude/    ← settings.json, CLAUDE.md
-5. Built-in defaults    ← hardcoded fallbacks
+5. Valores por defecto  ← valores de respaldo codificados
 ```
 
 </details>
 
-> **Source**: [Configuration System](../ultimate-guide.md#configuration) — Line ~3760
+> **Fuente**: [Sistema de Configuración](../ultimate-guide.md#configuration) — Línea ~3760
 
 ---
 
-### Skills vs. Commands vs. Agents — When to Use Each
+### Skills vs. Commands vs. Agents — Cuándo Usar Cada Uno
 
-Three extensibility mechanisms with different purposes and tradeoffs. Choosing the wrong abstraction leads to over-engineering or under-powered automation.
+Tres mecanismos de extensibilidad con diferentes propósitos y compromisos. Elegir la abstracción equivocada lleva a sobre-ingeniería o automatización con capacidad insuficiente.
 
 ```mermaid
 flowchart LR
     subgraph SKILLS["📦 Skills (.claude/skills/)"]
-        S1[Bundled capability<br/>with resources]
-        S2[Invoked via /skillname]
-        S3[Portable across projects]
-        S4["Use for: reusable<br/>cross-project capabilities"]
+        S1[Capacidad empaquetada<br/>con recursos]
+        S2[Se invoca vía /skillname]
+        S3[Portable entre proyectos]
+        S4["Usar para: capacidades<br/>reutilizables entre proyectos"]
     end
 
     subgraph COMMANDS["⚡ Commands (.claude/commands/)"]
-        C1[Simple template<br/>or script]
-        C2[Project slash command]
-        C3[Project-specific only]
-        C4["Use for: project<br/>automation, shortcuts"]
+        C1[Plantilla o script<br/>simple]
+        C2[Slash command del proyecto]
+        C3[Solo para el proyecto específico]
+        C4["Usar para: automatización<br/>del proyecto, atajos"]
     end
 
     subgraph AGENTS["🤖 Agents (.claude/agents/)"]
-        A1[Full autonomous agent]
-        A2[Own tool set & CLAUDE.md]
-        A3[Spawned via Task tool]
-        A4["Use for: complex<br/>delegated tasks"]
+        A1[Agente autónomo completo]
+        A2[Su propio set de herramientas y CLAUDE.md]
+        A3[Se lanza vía herramienta Task]
+        A4["Usar para: tareas<br/>delegadas complejas"]
     end
 
-    Q{What are<br/>you building?} --> |Reusable feature| SKILLS
-    Q --> |Project shortcut| COMMANDS
-    Q --> |Complex sub-task| AGENTS
+    Q{¿Qué estás<br/>construyendo?} --> |Funcionalidad reutilizable| SKILLS
+    Q --> |Atajo del proyecto| COMMANDS
+    Q --> |Sub-tarea compleja| AGENTS
 
     style S1 fill:#6DB3F2,color:#fff
     style S4 fill:#7BC47F,color:#333
@@ -115,99 +115,99 @@ flowchart LR
 ```
 
 <details>
-<summary>ASCII version</summary>
+<summary>Versión ASCII</summary>
 
 ```
                     Skills              Commands           Agents
-Location:      .claude/skills/     .claude/commands/  .claude/agents/
-Trigger:       /skillname          /commandname       Task tool
-Scope:         Cross-project       This project       Any context
-Complexity:    Medium (bundled)    Low (template)     High (autonomous)
-Use when:      Reusable caps       Quick shortcuts    Complex tasks
+Ubicación:     .claude/skills/     .claude/commands/  .claude/agents/
+Activador:     /skillname          /commandname       Herramienta Task
+Alcance:       Entre proyectos     Este proyecto      Cualquier contexto
+Complejidad:   Media (empaquetado) Baja (plantilla)   Alta (autónomo)
+Usar cuando:   Capacid. reutiliz.  Atajos rápidos     Tareas complejas
 ```
 
 </details>
 
-> **Source**: [Extensibility System](../ultimate-guide.md#extensibility) — Line ~4495, ~5025, ~3900
+> **Fuente**: [Sistema de Extensibilidad](../ultimate-guide.md#extensibility) — Línea ~4495, ~5025, ~3900
 
 ---
 
-### Agent Lifecycle & Scope Isolation
+### Ciclo de Vida del Agente y Aislamiento de Alcance
 
-Sub-agents run in complete isolation from the parent. They receive a copy of context but share no state. Understanding this prevents "why can't my sub-agent see X?" confusion.
+Los sub-agentes se ejecutan en completo aislamiento del padre. Reciben una copia del contexto pero no comparten estado. Entender esto previene la confusión de "¿por qué mi sub-agente no puede ver X?".
 
 ```mermaid
 sequenceDiagram
-    participant P as Parent Claude
-    participant T as Task Tool
-    participant S as Sub-Agent
-    participant FS as File System
+    participant P as Claude Padre
+    participant T as Herramienta Task
+    participant S as Sub-Agente
+    participant FS as Sistema de Archivos
 
     P->>T: Task(prompt, tools_allowed)
-    T->>S: Spawn new Claude instance
-    Note over S: Gets: prompt + tool grants<br/>Does NOT get: parent conversation
+    T->>S: Crear nueva instancia de Claude
+    Note over S: Recibe: prompt + permisos de herramientas<br/>NO recibe: conversación del padre
 
-    S->>FS: Read files (if granted)
-    S->>FS: Edit files (if granted)
-    S->>S: Independent reasoning
+    S->>FS: Leer archivos (si fue otorgado)
+    S->>FS: Editar archivos (si fue otorgado)
+    S->>S: Razonamiento independiente
 
-    Note over S,FS: Fully isolated execution
-    Note over S: No access to parent state
+    Note over S,FS: Ejecución completamente aislada
+    Note over S: Sin acceso al estado del padre
 
-    S->>T: Return: text result only
-    T->>P: Result string
-    P->>P: Continues with result
+    S->>T: Retorna: solo resultado en texto
+    T->>P: Cadena de resultado
+    P->>P: Continúa con el resultado
 
-    Note over P,T: Parent sees only final text<br/>No side-effects leaked back
+    Note over P,T: El padre solo ve el texto final<br/>Sin efectos secundarios filtrados de vuelta
 ```
 
 <details>
-<summary>ASCII version</summary>
+<summary>Versión ASCII</summary>
 
 ```
-Parent ──Task(prompt, tools)──► Sub-Agent
-                                    │
-                               [isolated exec]
-                               - read files
-                               - edit files
-                               - bash (if allowed)
-                                    │
-Parent ◄───── text result ──────────┘
-(no state sharing, no side effects back)
+Padre ──Task(prompt, herramientas)──► Sub-Agente
+                                         │
+                                    [ejecución aislada]
+                                    - leer archivos
+                                    - editar archivos
+                                    - bash (si está permitido)
+                                         │
+Padre ◄───── resultado en texto ─────────┘
+(sin compartir estado, sin efectos secundarios de vuelta)
 ```
 
 </details>
 
-> **Source**: [Sub-Agents](../ultimate-guide.md#sub-agents) — Line ~3900
+> **Fuente**: [Sub-Agentes](../ultimate-guide.md#sub-agents) — Línea ~3900
 
 ---
 
-### Hooks Event Pipeline
+### Pipeline de Eventos de Hooks
 
-Hooks let you run custom code at key points in Claude Code's lifecycle — for security scanning, logging, enforcement, or notifications. The execution order matters.
+Los hooks te permiten ejecutar código personalizado en puntos clave del ciclo de vida de Claude Code — para escaneo de seguridad, registro, cumplimiento o notificaciones. El orden de ejecución importa.
 
 ```mermaid
 flowchart TD
-    INIT([Session starts]) -.->|v2.1.69+| INST{InstructionsLoaded Hook}
+    INIT([La sesión inicia]) -.->|v2.1.69+| INST{Hook InstructionsLoaded}
     INST -.-> A
 
-    A([User sends message]) --> UPS{UserPromptSubmit Hook}
-    UPS -->|Exit 0: proceed| B{PreToolUse Hook}
+    A([El usuario envía mensaje]) --> UPS{Hook UserPromptSubmit}
+    UPS -->|Exit 0: proceder| B{Hook PreToolUse}
     UPS -->|Exit 2: feedback| A
-    B -->|Exit 0: allow| C[Tool executes]
-    B -->|Exit 1: block| D([Tool blocked<br/>Claude stops])
-    C --> E{PostToolUse Hook}
-    E --> F[Next tool or response]
-    F --> G{More tool calls?}
-    G -->|Yes| B
-    G -->|No| H([Session ends])
-    H --> I{Stop / SessionEnd Hook}
-    I --> J([Complete])
+    B -->|Exit 0: permitir| C[La herramienta se ejecuta]
+    B -->|Exit 1: bloquear| D([Herramienta bloqueada<br/>Claude se detiene])
+    C --> E{Hook PostToolUse}
+    E --> F[Siguiente herramienta o respuesta]
+    F --> G{¿Más llamadas a herramientas?}
+    G -->|Sí| B
+    G -->|No| H([La sesión termina])
+    H --> I{Hook Stop / SessionEnd}
+    I --> J([Completo])
 
-    K{PreCompact Hook} -.->|Before /compact| L[/compact runs]
-    L --> M{PostCompact Hook}
+    K{Hook PreCompact} -.->|Antes de /compact| L[/compact se ejecuta]
+    L --> M{Hook PostCompact}
 
-    NOTE["Hook types:<br/>bash (exit 0/1/2)<br/>http (POST JSON → URL, v2.1.63+)"] -.-> B
+    NOTE["Tipos de hook:<br/>bash (exit 0/1/2)<br/>http (POST JSON → URL, v2.1.63+)"] -.-> B
 
     style INST fill:#6DB3F2,color:#fff
     style UPS fill:#6DB3F2,color:#fff
@@ -240,35 +240,35 @@ flowchart TD
 ```
 
 <details>
-<summary>ASCII version</summary>
+<summary>Versión ASCII</summary>
 
 ```
-Session starts
-     │ (InstructionsLoaded Hook — v2.1.69+)
-User message
+La sesión inicia
+     │ (Hook InstructionsLoaded — v2.1.69+)
+Mensaje del usuario
      │
- UserPromptSubmit ──exit 2──► feedback to Claude (loop)
+ UserPromptSubmit ──exit 2──► feedback a Claude (bucle)
      │ exit 0
- PreToolUse ──exit 1──► BLOCKED
+ PreToolUse ──exit 1──► BLOQUEADO
      │ exit 0
      ▼
-Tool executes
+La herramienta se ejecuta
      │
 PostToolUse
      │
-More tools? ──yes──► PreToolUse (loop)
+¿Más herramientas? ──sí──► PreToolUse (bucle)
      │ no
-Session ends
+La sesión termina
      │
-  Stop / SessionEnd Hook
+  Hook Stop / SessionEnd
      │
- Complete
+ Completo
 
-Separately: PreCompact ──► /compact ──► PostCompact
+Por separado: PreCompact ──► /compact ──► PostCompact
 
-Hook types: bash (exit 0/1/2) | http POST JSON (v2.1.63+)
+Tipos de hook: bash (exit 0/1/2) | http POST JSON (v2.1.63+)
 ```
 
 </details>
 
-> **Source**: [Hooks System](../ultimate-guide.md#hooks) — Line ~5350 | UserPromptSubmit + HTTP hooks: v2.1.63+ | InstructionsLoaded: v2.1.69+
+> **Fuente**: [Sistema de Hooks](../ultimate-guide.md#hooks) — Línea ~5350 | UserPromptSubmit + hooks HTTP: v2.1.63+ | InstructionsLoaded: v2.1.69+

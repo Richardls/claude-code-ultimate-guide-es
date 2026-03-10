@@ -1,132 +1,132 @@
-# Évaluation Ressource: Veille hebdomadaire Anthropic/Claude Code — Semaine W09 2026
+# Evaluación de recurso: Vigilancia semanal Anthropic/Claude Code — Semana W09 2026
 
-**Source**: Texte copié (rapport de veille interne)
-**Type**: Rapport de veille structuré — 6 sujets, sources multi-canaux
-**Période couverte**: 24 février – 1er mars 2026
-**Canaux**: GitHub anthropics/claude-code, blog Anthropic, docs/release notes, X @AnthropicAI
-**Date d'évaluation**: 2026-03-02
-**Évaluateur**: Claude Sonnet 4.6
-**Reviewer**: technical-writer agent
-
----
-
-## 📄 Résumé du contenu
-
-- **Claude Code v2.1.63** (27 fév): nouvelles slash commands bundlées `/simplify` + `/batch`, HTTP hooks (POST JSON → URL), partage config/auto-memory entre worktrees du même repo, nouvel env var `ENABLE_CLAUDEAI_MCP_SERVERS=false`, série de fixes memory leaks critiques
-- **Model deprecations urgentes**: `claude-3-haiku-20240307` deprecated le 19 fév, retirement API le **20 avril 2026** (7 semaines), replacement recommandé: `claude-haiku-4-5-20251001`
-- **Acquisition Vercept** (24 fév): startup vision/GUI automation, équipe rejoint Anthropic pour renforcer computer use — contextuel, pas de changement API immédiat
-- **Opus 3 deprecation update**: Opus 3 reste accessible via canal dédié + Substack "Claude's Corner" — anecdotique pour le guide
-- **Anthropic vs Department of War**: lignes rouges (pas de surveillance masse, pas d'armes autonomes) — hors scope technique
-- **Cowork: plugins + tâches planifiées** (24-25 fév): marketplace plugins, contrôles admin, scheduled tasks — audience non-dev, hors scope
+**Fuente**: Texto copiado (reporte de vigilancia interna)
+**Tipo**: Reporte de vigilancia estructurado — 6 temas, fuentes multi-canal
+**Período cubierto**: 24 de febrero – 1 de marzo de 2026
+**Canales**: GitHub anthropics/claude-code, blog Anthropic, docs/release notes, X @AnthropicAI
+**Fecha de evaluación**: 2026-03-02
+**Evaluador**: Claude Sonnet 4.6
+**Reviewer**: agente technical-writer
 
 ---
 
-## 🎯 Score de pertinence: 4/5
+## Resumen del contenido
 
-**Score initial préliminaire**: 4/5
-**Score challenge agent**: 3/5 (report complet), 5/5 (v2.1.63 isolé)
-**Score final retenu**: **4/5** — le rapport contient 2 éléments haute valeur + 1 urgence deadline
-
-**Justification**: Le rapport agrège des infos de valeurs très différentes. Si on exclut les 50% hors scope (Cowork, DoW, Opus 3 Substack), les items techniques restants justifient une intégration active:
-- HTTP hooks = **gap réel** dans le guide (section hooks ne couvre que shell scripts)
-- v2.1.63 release tracking = mise à jour mécanique du YAML + MD
-- Haiku 3 retirement le 20/04/2026 = **urgence actionnable dans 7 semaines**
+- **Claude Code v2.1.63** (27 feb): nuevos slash commands incluidos `/simplify` + `/batch`, HTTP hooks (POST JSON → URL), config compartida/auto-memory entre worktrees del mismo repo, nueva env var `ENABLE_CLAUDEAI_MCP_SERVERS=false`, serie de fixes de memory leaks críticos
+- **Deprecaciones de modelos urgentes**: `claude-3-haiku-20240307` deprecado el 19 feb, retiro de API el **20 de abril de 2026** (7 semanas), reemplazo recomendado: `claude-haiku-4-5-20251001`
+- **Adquisición de Vercept** (24 feb): startup de visión/automatización GUI, el equipo se une a Anthropic para reforzar computer use — contextual, sin cambio inmediato en la API
+- **Actualización de deprecación de Opus 3**: Opus 3 sigue accesible vía canal dedicado + Substack "Claude's Corner" — anecdótico para la guía
+- **Anthropic vs Department of War**: líneas rojas (sin vigilancia masiva, sin armas autónomas) — fuera del alcance técnico
+- **Cowork: plugins + tareas programadas** (24-25 feb): marketplace de plugins, controles admin, scheduled tasks — audiencia no-dev, fuera del alcance
 
 ---
 
-## ⚖️ Comparatif
+## Puntuación de pertinencia: 4/5
 
-| Aspect | Ce rapport | Guide actuel |
-|--------|-----------|--------------|
-| HTTP hooks (nouveau type) | ✅ Documenté + exemple config | ❌ Absent — seulement hooks shell |
-| v2.1.63 dans release tracking | ✅ Détails CHANGELOG | ❌ Dernier tracké = 2.1.59 |
-| Worktree config sharing | ✅ Confirmé | ⚠️ Worktrees couverts mais pas ce détail |
-| Haiku 3 retirement deadline | ✅ Date précise (20/04/2026) | ❌ Absent ou non à jour |
-| Bundled `/simplify` + `/batch` | ✅ Confirmé | ⚠️ `/simplify` existe comme skill custom — confusion possible |
-| Cowork features | ✅ Couvert | ✅ Hors scope volontairement |
-| DoW/Vercept/Opus 3 Substack | ✅ Couvert | ✅ Hors scope technique |
+**Puntuación inicial preliminar**: 4/5
+**Puntuación del challenge del agente**: 3/5 (reporte completo), 5/5 (v2.1.63 aislado)
+**Puntuación final retenida**: **4/5** — el reporte contiene 2 elementos de alto valor + 1 urgencia con deadline
+
+**Justificación**: El reporte agrega información de valores muy diferentes. Si se excluye el 50% fuera de alcance (Cowork, DoW, Opus 3 Substack), los items técnicos restantes justifican una integración activa:
+- HTTP hooks = **brecha real** en la guía (la sección de hooks solo cubre shell scripts)
+- v2.1.63 release tracking = actualización mecánica del YAML + MD
+- Retiro de Haiku 3 el 20/04/2026 = **urgencia accionable en 7 semanas**
 
 ---
 
-## 📍 Recommandations
+## Comparativo
 
-### Items à intégrer (score ≥ 4/5 individuel)
+| Aspecto | Este reporte | Guía actual |
+|---------|-------------|-------------|
+| HTTP hooks (nuevo tipo) | ✅ Documentado + ejemplo de config | ❌ Ausente — solo hooks shell |
+| v2.1.63 en release tracking | ✅ Detalles del CHANGELOG | ❌ Último rastreado = 2.1.59 |
+| Compartir config de worktree | ✅ Confirmado | ⚠️ Worktrees cubiertos pero no este detalle |
+| Deadline de retiro de Haiku 3 | ✅ Fecha precisa (20/04/2026) | ❌ Ausente o no actualizado |
+| `/simplify` + `/batch` incluidos | ✅ Confirmado | ⚠️ `/simplify` existe como skill custom — posible confusión |
+| Features de Cowork | ✅ Cubierto | ✅ Fuera del alcance voluntariamente |
+| DoW/Vercept/Opus 3 Substack | ✅ Cubierto | ✅ Fuera del alcance técnico |
+
+---
+
+## Recomendaciones
+
+### Items a integrar (puntuación individual >= 4/5)
 
 **1. Claude Code v2.1.63 → Release tracking**
-- Fichiers: `machine-readable/claude-code-releases.yaml` + `guide/claude-code-releases.md`
-- Action: Ajouter versions 2.1.60 → 2.1.63 (le script `./scripts/update-cc-releases.sh` a déjà les données)
-- Priorité: **Haute** (release récente, notre tracking a 4 versions de retard)
+- Archivos: `machine-readable/claude-code-releases.yaml` + `guide/claude-code-releases.md`
+- Acción: Agregar versiones 2.1.60 → 2.1.63 (el script `./scripts/update-cc-releases.sh` ya tiene los datos)
+- Prioridad: **Alta** (release reciente, nuestro tracking tiene 4 versiones de retraso)
 
-**2. HTTP hooks → Section Hooks du guide**
-- Fichier: `guide/ultimate-guide.md` (section 7.x Hooks)
-- Action: Ajouter sous-section "HTTP Hooks" avec config et cas d'usage (intégrations CI/CD, webhooks)
-- Priorité: **Haute** (nouveau type de hook, absent du guide, pertinent pour intégrations enterprise)
-- Config minimal documentée:
+**2. HTTP hooks → Sección Hooks de la guía**
+- Archivo: `guide/ultimate-guide.md` (sección 7.x Hooks)
+- Acción: Agregar subsección "HTTP Hooks" con config y casos de uso (integraciones CI/CD, webhooks)
+- Prioridad: **Alta** (nuevo tipo de hook, ausente de la guía, pertinente para integraciones enterprise)
+- Config mínima documentada:
   ```json
   { "type": "http", "url": "https://...", "allowedEnvVars": ["MY_TOKEN"] }
   ```
 
-**3. Haiku 3 API retirement → Section modèles**
-- Fichier: `guide/ultimate-guide.md` (section modèles) + potentiellement dans la section entreprise/API
-- Action: Note avec deadline `claude-3-haiku-20240307` → retirement 20/04/2026, migration vers `claude-haiku-4-5-20251001`
-- Priorité: **Urgente** (deadline < 7 semaines au moment de l'évaluation)
+**3. Retiro de Haiku 3 de la API → Sección modelos**
+- Archivo: `guide/ultimate-guide.md` (sección modelos) + potencialmente en la sección empresa/API
+- Acción: Nota con deadline `claude-3-haiku-20240307` → retiro 20/04/2026, migración hacia `claude-haiku-4-5-20251001`
+- Prioridad: **Urgente** (deadline < 7 semanas al momento de la evaluación)
 
-### Items à rejeter (hors scope)
+### Items a rechazar (fuera del alcance)
 
-- Cowork plugins/scheduled tasks: audience non-dev, hors périmètre
-- Acquisition Vercept: contextuel, pas d'impact technique sur CC
-- DoW statements: politique/gouvernance, hors scope guide technique
-- Opus 3 + Claude's Corner: anecdotique pour guide développeurs
-
----
-
-## 🔥 Challenge (technical-writer)
-
-**Points clés du challenge agent**:
-
-- Score révisé à la baisse pour le rapport entier (3/5), mais 5/5 pour les items extraits
-- **Avertissement principal**: la fiabilité de v2.1.63 était à vérifier — script `update-cc-releases.sh` a confirmé que la version est réelle avec le CHANGELOG officiel ✅
-- HTTP hooks = item le plus intéressant, gap réel confirmé par grepai search
-- **Haiku 3 deadline sous-priorisée** dans l'évaluation initiale — urgence réelle à 7 semaines
-- Recommande exclusion explicite des 50% hors scope avec justification
-
-**Score ajusté**: 4/5 maintenu (le challenge agent score 3/5 pour le rapport brut, mais 4/5 après extraction des items pertinents)
+- Plugins/tareas programadas de Cowork: audiencia no-dev, fuera del perímetro
+- Adquisición de Vercept: contextual, sin impacto técnico sobre CC
+- Declaraciones DoW: política/gobernanza, fuera del alcance de la guía técnica
+- Opus 3 + Claude's Corner: anecdótico para la guía de desarrolladores
 
 ---
 
-## ✅ Fact-Check
+## Challenge (technical-writer)
 
-| Affirmation | Vérifiée | Source |
-|-------------|----------|--------|
-| v2.1.63 publiée le 27 fév 2026 | ✅ | CHANGELOG officiel via `./scripts/update-cc-releases.sh` |
-| `/simplify` et `/batch` bundlées dans 2.1.63 | ✅ | CHANGELOG officiel: "Added /simplify and /batch bundled slash commands" |
-| HTTP hooks dans v2.1.63 | ✅ | CHANGELOG officiel: "Added HTTP hooks, which can POST JSON to a URL and receive JSON" |
-| Worktree config sharing dans v2.1.63 | ✅ | CHANGELOG officiel: "Project configs & auto memory now shared across git worktrees" |
-| `ENABLE_CLAUDEAI_MCP_SERVERS` env var | ✅ | CHANGELOG officiel |
-| Memory leak fixes (liste longue) | ✅ | CHANGELOG officiel (12+ fixes distincts) |
-| "Task tool replaced by Agent tool" | ❌ | NON présent dans le CHANGELOG v2.1.63 — info probablement fausse ou mal attribuée par la source Reddit |
-| Haiku 3 retirement le 20 avril 2026 | ⚠️ | Sourced depuis docs officielles platform.claude.com — non re-vérifié directement ici |
-| Python SDK v0.72.0 dernière version | ⚠️ | Suspect (date octobre 2025) — SDK a probablement évolué depuis |
-| Acquisition Vercept (24 fév 2026) | ⚠️ | Multi-sources presse (Forbes, MLQ, TechCrunch) — vraisemblable mais pas vérifié blog officiel |
+**Puntos clave del challenge del agente**:
 
-**Corrections apportées**:
-- "Task tool replaced by Agent tool" retiré du plan d'intégration (non confirmé CHANGELOG officiel)
-- Python SDK info ignorée (non pertinente pour le guide + données potentiellement obsolètes)
+- Puntuación revisada a la baja para el reporte completo (3/5), pero 5/5 para los items extraídos
+- **Advertencia principal**: la fiabilidad de v2.1.63 debía verificarse — el script `update-cc-releases.sh` confirmó que la versión es real con el CHANGELOG oficial ✅
+- HTTP hooks = item más interesante, brecha real confirmada por búsqueda grepai
+- **Deadline de Haiku 3 sub-priorizada** en la evaluación inicial — urgencia real a 7 semanas
+- Recomienda exclusión explícita del 50% fuera de alcance con justificación
+
+**Puntuación ajustada**: 4/5 mantenida (el challenge del agente otorga 3/5 para el reporte bruto, pero 4/5 después de extracción de los items pertinentes)
 
 ---
 
-## 🎯 Décision finale
+## Fact-Check
 
-- **Score final**: 4/5
-- **Action**: Intégrer (3 items ciblés: v2.1.63 tracking, HTTP hooks section, Haiku 3 deadline)
-- **Confiance**: Haute pour items CC (CHANGELOG officiel vérifié) / Moyenne pour model deprecations
+| Afirmación | Verificada | Fuente |
+|------------|-----------|--------|
+| v2.1.63 publicada el 27 feb 2026 | ✅ | CHANGELOG oficial vía `./scripts/update-cc-releases.sh` |
+| `/simplify` y `/batch` incluidos en 2.1.63 | ✅ | CHANGELOG oficial: "Added /simplify and /batch bundled slash commands" |
+| HTTP hooks en v2.1.63 | ✅ | CHANGELOG oficial: "Added HTTP hooks, which can POST JSON to a URL and receive JSON" |
+| Compartir config de worktree en v2.1.63 | ✅ | CHANGELOG oficial: "Project configs & auto memory now shared across git worktrees" |
+| Env var `ENABLE_CLAUDEAI_MCP_SERVERS` | ✅ | CHANGELOG oficial |
+| Fixes de memory leak (lista larga) | ✅ | CHANGELOG oficial (12+ fixes distintos) |
+| "Task tool replaced by Agent tool" | ❌ | NO presente en el CHANGELOG v2.1.63 — info probablemente falsa o mal atribuida por la fuente Reddit |
+| Retiro de Haiku 3 el 20 de abril de 2026 | ⚠️ | Sourced desde docs oficiales platform.claude.com — no re-verificado directamente aquí |
+| Python SDK v0.72.0 última versión | ⚠️ | Sospechoso (fecha octubre 2025) — el SDK probablemente evolucionó desde entonces |
+| Adquisición de Vercept (24 feb 2026) | ⚠️ | Multi-fuentes prensa (Forbes, MLQ, TechCrunch) — verosímil pero no verificado en blog oficial |
 
-### Prochaines actions prioritaires
-
-1. `./scripts/update-cc-releases.sh` → intégrer v2.1.60 à 2.1.63 dans le YAML + MD
-2. Section HTTP hooks dans `guide/ultimate-guide.md` §7 (Hooks)
-3. Note urgente Haiku 3 retirement (20/04/2026) dans section modèles
+**Correcciones aplicadas**:
+- "Task tool replaced by Agent tool" retirado del plan de integración (no confirmado en CHANGELOG oficial)
+- Info del Python SDK ignorada (no pertinente para la guía + datos potencialmente obsoletos)
 
 ---
 
-*Évaluation réalisée le 2026-03-02 | Claude Sonnet 4.6 | Challenge: technical-writer agent*
+## Decisión final
+
+- **Puntuación final**: 4/5
+- **Acción**: Integrar (3 items dirigidos: v2.1.63 tracking, sección HTTP hooks, deadline Haiku 3)
+- **Confianza**: Alta para items CC (CHANGELOG oficial verificado) / Media para deprecaciones de modelos
+
+### Próximas acciones prioritarias
+
+1. `./scripts/update-cc-releases.sh` → integrar v2.1.60 a 2.1.63 en el YAML + MD
+2. Sección HTTP hooks en `guide/ultimate-guide.md` §7 (Hooks)
+3. Nota urgente retiro de Haiku 3 (20/04/2026) en sección modelos
+
+---
+
+*Evaluación realizada el 2026-03-02 | Claude Sonnet 4.6 | Challenge: agente technical-writer*

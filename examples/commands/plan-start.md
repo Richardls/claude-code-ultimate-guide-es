@@ -1,180 +1,180 @@
 ---
 name: plan-start
-description: "5-phase planning command: PRD analysis, design review, technical decisions, dynamic research team, metrics. Produces a complete implementation plan + ADRs before any code is written."
+description: "Comando de planificación en 5 fases: análisis de PRD, revisión de diseño, decisiones técnicas, equipo dinámico de investigación, métricas. Produce un plan de implementación completo + ADRs antes de escribir cualquier código."
 ---
 
-# Plan Start — 5-Phase Planning
+# Plan Start — Planificación en 5 Fases
 
-Analyze the request and produce a complete implementation plan through structured phases. No code is written. Every significant decision is recorded. Run `/clear` after this command before running `/plan-validate`.
-
----
-
-## Phase 1: PRD & Design Analysis
-
-### Step 1.1 — PRD Analysis
-
-*Skip if no PRD exists (refactor, infra change, bug fix).*
-
-Read all PRD files and `docs/INFORMATION_ARCHITECTURE.md` if present. Scan the codebase to understand current implementation status.
-
-Surface findings in 3 buckets:
-
-**Missing requirements** — acceptance criteria that are absent or incomplete
-**Ambiguous requirements** — items with multiple valid interpretations
-**Compliance concerns** — security, data privacy, API contract implications
-
-For each finding: present options with concrete pros/cons. Discuss with user. Record every decision in the plan file under a `## Decisions` section before moving on. Do not proceed past unresolved ambiguities.
-
-### Step 1.2 — Design Analysis
-
-*Skip if no UI changes are in scope.*
-
-Read: `DESIGN_SYSTEM.md`, existing UX ADRs, CLAUDE.md UX rules.
-
-Produce specs for:
-- **Screen inventory**: new/modified screens, route placement, component reuse audit
-- **State catalog**: empty, loading, populated, error, and partial states for every interactive element
-- **Interaction specs**: user flows (happy path + alternates), focus/keyboard behavior
-- **Animation specs**: map each interaction to existing keyframes or specify new ones, include `prefers-reduced-motion` fallbacks
-- **Responsive behavior**: breakpoints, web/mobile divergence decisions
-- **Accessibility**: WAI-ARIA pattern selection, live regions, error visibility
-
-Create Design ADRs for significant UX decisions (choice of interaction pattern, new animation convention, platform divergence). Record minor layout choices directly in the plan file.
+Analiza la solicitud y produce un plan de implementación completo a través de fases estructuradas. No se escribe código. Cada decisión significativa queda registrada. Ejecuta `/clear` después de este comando antes de ejecutar `/plan-validate`.
 
 ---
 
-## Phase 2: Technical Analysis
+## Fase 1: Análisis de PRD y Diseño
 
-Spawn 1-2 Explore agents for targeted codebase research. Run them in the background via Task tool.
+### Paso 1.1 — Análisis de PRD
 
-While agents run, check:
-- Existing ADRs in `docs/adr/` — if 3+ ADRs confirm a decision → auto-resolve without asking
-- PATTERNS.md — apply confirmed patterns directly
+*Omitir si no existe PRD (refactorización, cambio de infraestructura, corrección de bug).*
 
-When agents return: present architecture decisions with 2-3 options each, concrete pros/cons, and a recommendation. Ask for user input on each unresolved decision.
+Lee todos los archivos PRD y `docs/INFORMATION_ARCHITECTURE.md` si existe. Escanea el codebase para entender el estado actual de la implementación.
 
-For each significant decision:
-1. Create `docs/adr/ADR-XXXX.md` using standard Nygard format (Context / Decision / Status / Consequences)
-2. Update `docs/adr/PATTERNS.md` with the new observation
+Presenta los hallazgos en 3 categorías:
 
----
+**Requisitos faltantes** — criterios de aceptación ausentes o incompletos
+**Requisitos ambiguos** — elementos con múltiples interpretaciones válidas
+**Preocupaciones de cumplimiento** — implicaciones de seguridad, privacidad de datos, contratos de API
 
-## Phase 3: Scope Assessment
+Para cada hallazgo: presenta opciones con pros/contras concretos. Discute con el usuario. Registra cada decisión en el archivo del plan bajo una sección `## Decisions` antes de continuar. No avances más allá de ambigüedades sin resolver.
 
-Apply trigger rules to determine which research agents are needed. Present the proposed team with justification for each inclusion.
+### Paso 1.2 — Análisis de Diseño
 
-**Research agent pool:**
+*Omitir si no hay cambios de UI en el alcance.*
 
-| Agent | Trigger | Model |
-|-------|---------|-------|
-| `code-explorer` | Always | Sonnet |
-| `arch-researcher` | Changes touch 2+ architectural layers | Sonnet |
-| `database-analyst` | Any DB schema change | Sonnet |
-| `security-analyst` | Auth, payments, PII, RBAC, rate limiting | Opus |
-| `test-analyzer` | Non-trivial feature (not just a bug fix) | Sonnet |
-| `cross-platform-specialist` | Web + mobile parity required | Sonnet |
-| `native-app-specialist` | Tasks touch mobile/native UI package | Sonnet |
-| `design-system-researcher` | UI changes in scope | Sonnet |
-| `dependency-researcher` | New packages being added | Sonnet |
-| `devops-specialist` | Docker, env vars, CI/CD changes | Sonnet |
-| `integration-researcher` | New services, libraries, OTEL config | Opus |
-| `planning-coordinator` | Always, when 2+ agents selected | Opus |
+Lee: `DESIGN_SYSTEM.md`, ADRs de UX existentes, reglas de UX en CLAUDE.md.
 
-**Tier labels** (descriptive, not prescriptive):
-- Tier 0 (0 agents): Solo — inline research, no spawning
-- Tier 1 (1-3 agents): Focused
-- Tier 2 (4-6 agents): Standard
-- Tier 3 (7-9 agents): Comprehensive
-- Tier 4 (10+ agents): Full Spectrum
+Produce especificaciones para:
+- **Inventario de pantallas**: pantallas nuevas/modificadas, ubicación de rutas, auditoría de reutilización de componentes
+- **Catálogo de estados**: vacío, cargando, poblado, error y estados parciales para cada elemento interactivo
+- **Especificaciones de interacción**: flujos de usuario (camino feliz + alternativas), comportamiento de foco/teclado
+- **Especificaciones de animación**: mapear cada interacción a keyframes existentes o especificar nuevos, incluir fallbacks para `prefers-reduced-motion`
+- **Comportamiento responsivo**: breakpoints, decisiones de divergencia web/móvil
+- **Accesibilidad**: selección de patrones WAI-ARIA, live regions, visibilidad de errores
 
-Tell the user: "I recommend a **[Tier N - Label]** team: [agent list with one-line justification each]. Want to add or remove any agents?"
-
-Wait for approval before Phase 4.
+Crea ADRs de Diseño para decisiones significativas de UX (elección de patrón de interacción, nueva convención de animación, divergencia de plataforma). Registra las decisiones menores de layout directamente en el archivo del plan.
 
 ---
 
-## Phase 4: Research & Plan Creation
+## Fase 2: Análisis Técnico
 
-**Tier 0**: Conduct inline research. Write plan directly without spawning agents.
+Genera 1-2 agentes de exploración para investigación dirigida del codebase. Ejecútalos en segundo plano mediante la herramienta Task.
 
-**Tier 1+**: Spawn approved agents in parallel using Task tool (run_in_background: true). For each agent, provide:
-- Its specific research scope
-- The relevant files/areas to investigate
-- The questions it needs to answer
+Mientras los agentes se ejecutan, verifica:
+- ADRs existentes en `docs/adr/` — si 3+ ADRs confirman una decisión → resolución automática sin preguntar
+- PATTERNS.md — aplica patrones confirmados directamente
 
-Monitor agents via TaskOutput polling loop. Report progress: "3/6 agents complete..."
+Cuando los agentes regresen: presenta decisiones de arquitectura con 2-3 opciones cada una, pros/contras concretos y una recomendación. Solicita la opinión del usuario sobre cada decisión sin resolver.
 
-When all agents return: if `planning-coordinator` was spawned, send it all agent reports and have it synthesize the final plan. Otherwise, synthesize directly.
+Para cada decisión significativa:
+1. Crea `docs/adr/ADR-XXXX.md` usando el formato estándar de Nygard (Context / Decision / Status / Consequences)
+2. Actualiza `docs/adr/PATTERNS.md` con la nueva observación
 
-**Plan file structure** (`docs/plans/plan-{name}.md`):
+---
+
+## Fase 3: Evaluación del Alcance
+
+Aplica reglas de activación para determinar qué agentes de investigación son necesarios. Presenta el equipo propuesto con justificación para cada inclusión.
+
+**Pool de agentes de investigación:**
+
+| Agente | Disparador | Modelo |
+|--------|-----------|--------|
+| `code-explorer` | Siempre | Sonnet |
+| `arch-researcher` | Los cambios tocan 2+ capas arquitectónicas | Sonnet |
+| `database-analyst` | Cualquier cambio de esquema de BD | Sonnet |
+| `security-analyst` | Auth, pagos, PII, RBAC, rate limiting | Opus |
+| `test-analyzer` | Funcionalidad no trivial (no solo corrección de bug) | Sonnet |
+| `cross-platform-specialist` | Se requiere paridad web + móvil | Sonnet |
+| `native-app-specialist` | Las tareas tocan paquete de UI móvil/nativo | Sonnet |
+| `design-system-researcher` | Cambios de UI en el alcance | Sonnet |
+| `dependency-researcher` | Se están agregando nuevos paquetes | Sonnet |
+| `devops-specialist` | Cambios en Docker, variables de entorno, CI/CD | Sonnet |
+| `integration-researcher` | Nuevos servicios, bibliotecas, configuración de OTEL | Opus |
+| `planning-coordinator` | Siempre, cuando se seleccionan 2+ agentes | Opus |
+
+**Etiquetas de nivel** (descriptivas, no prescriptivas):
+- Tier 0 (0 agentes): Solo — investigación inline, sin generación de agentes
+- Tier 1 (1-3 agentes): Enfocado
+- Tier 2 (4-6 agentes): Estándar
+- Tier 3 (7-9 agentes): Integral
+- Tier 4 (10+ agentes): Espectro Completo
+
+Dile al usuario: "Recomiendo un equipo **[Tier N - Etiqueta]**: [lista de agentes con una línea de justificación cada uno]. ¿Quieres agregar o quitar algún agente?"
+
+Espera aprobación antes de la Fase 4.
+
+---
+
+## Fase 4: Investigación y Creación del Plan
+
+**Tier 0**: Realiza investigación inline. Escribe el plan directamente sin generar agentes.
+
+**Tier 1+**: Genera los agentes aprobados en paralelo usando la herramienta Task (run_in_background: true). Para cada agente, proporciona:
+- Su alcance específico de investigación
+- Los archivos/áreas relevantes a investigar
+- Las preguntas que necesita responder
+
+Monitorea los agentes mediante un bucle de polling con TaskOutput. Reporta progreso: "3/6 agentes completados..."
+
+Cuando todos los agentes regresen: si se generó el `planning-coordinator`, envíale todos los reportes de agentes y haz que sintetice el plan final. De lo contrario, sintetiza directamente.
+
+**Estructura del archivo de plan** (`docs/plans/plan-{name}.md`):
 
 ```markdown
 # Plan: {feature-name}
 Created: {date} | Branch: {branch-name} | Tier: {N}
 
 ## Summary
-One paragraph: what this implements and why.
+Un párrafo: qué implementa esto y por qué.
 
 ## Decisions
-Decisions recorded during Phase 1 (PRD analysis).
+Decisiones registradas durante la Fase 1 (análisis de PRD).
 
 ## Architecture
-ADRs created, patterns applied, architectural choices made.
+ADRs creados, patrones aplicados, decisiones arquitectónicas tomadas.
 
 ## Tasks
-Ordered task list with layers (1 = foundation, 2 = depends on 1, etc.)
+Lista ordenada de tareas con capas (1 = base, 2 = depende de 1, etc.)
 
 ### Layer 1
-- [ ] Task A — description, files affected, acceptance criteria
-- [ ] Task B — description, files affected, acceptance criteria
+- [ ] Task A — descripción, archivos afectados, criterios de aceptación
+- [ ] Task B — descripción, archivos afectados, criterios de aceptación
 
 ### Layer 2
-- [ ] Task C — depends on A — description, files affected, acceptance criteria
+- [ ] Task C — depende de A — descripción, archivos afectados, criterios de aceptación
 
 ## Test Plan
-How each task will be verified. TDD tasks marked explicitly.
+Cómo se verificará cada tarea. Tareas TDD marcadas explícitamente.
 
 ## Integration Verification
-Smoke test commands to run post-execution (if backend/services in scope).
+Comandos de smoke test a ejecutar post-ejecución (si hay backend/servicios en el alcance).
 
 ## Out of Scope
-What this plan explicitly does not address.
+Lo que este plan explícitamente no aborda.
 ```
 
-Commit: plan file + ADR files + agent report manifests.
+Commit: archivo de plan + archivos ADR + manifiestos de reportes de agentes.
 
 ---
 
-## Phase 5: Finalize Metrics
+## Fase 5: Finalizar Métricas
 
-Record timestamps, phase durations, agent counts, and cost estimates in `docs/plans/metrics/{name}.json`. Commit.
-
----
-
-## Auto-Transition
-
-If Phase 1 produced no unresolved ambiguities and Phase 2 produced no unresolved decisions: auto-start `/plan-validate` without asking.
-
-If any human discussion occurred: ask "Ready to validate this plan?" before proceeding.
+Registra timestamps, duración de fases, cantidad de agentes y estimaciones de costo en `docs/plans/metrics/{name}.json`. Haz commit.
 
 ---
 
-## Usage
+## Auto-Transición
+
+Si la Fase 1 no produjo ambigüedades sin resolver y la Fase 2 no produjo decisiones sin resolver: inicia automáticamente `/plan-validate` sin preguntar.
+
+Si hubo alguna discusión humana: pregunta "¿Listo para validar este plan?" antes de proceder.
+
+---
+
+## Uso
 
 ```
 /plan-start
 ```
 
-Provide the feature description or point to a PRD file when prompted. The command handles the rest interactively.
+Proporciona la descripción de la funcionalidad o señala un archivo PRD cuando se te solicite. El comando maneja el resto de forma interactiva.
 
-## When to Use
+## Cuándo Usarlo
 
-Use for any non-trivial feature: anything touching more than 2 files, involving architecture decisions, or where a planning mistake would be expensive to undo.
+Úsalo para cualquier funcionalidad no trivial: cualquier cosa que toque más de 2 archivos, involucre decisiones de arquitectura, o donde un error de planificación sería costoso de deshacer.
 
-For simple changes (typos, trivial refactors): use `/plan` mode instead.
+Para cambios simples (errores tipográficos, refactorizaciones triviales): usa el modo `/plan` en su lugar.
 
-## See Also
+## Ver También
 
-- [Plan-Validate-Execute Pipeline](../../guide/workflows/plan-pipeline.md)
-- [Planning Coordinator Agent](../agents/planning-coordinator.md)
-- [ADR Writer Agent](../agents/adr-writer.md)
+- [Pipeline Plan-Validate-Execute](../../guide/workflows/plan-pipeline.md)
+- [Agente Planning Coordinator](../agents/planning-coordinator.md)
+- [Agente ADR Writer](../agents/adr-writer.md)

@@ -1,82 +1,82 @@
 ---
-title: "reMarkable 2 + AI : Hacks, Outils et Workflows"
-description: "Cartographie complète des intégrations AI pour reMarkable 2 — MCP server, OCR, pipelines Obsidian/Notion, et automatisations"
+title: "reMarkable 2 + AI: Hacks, herramientas y workflows"
+description: "Mapa completo de las integraciones AI para reMarkable 2 — servidor MCP, OCR, pipelines Obsidian/Notion y automatizaciones"
 tags: [mcp, integration, hardware, workflow, remarkable]
 ---
 
-# reMarkable 2 + AI : Cartographie complète des hacks, outils et workflows
+# reMarkable 2 + AI: Mapa completo de hacks, herramientas y workflows
 
-> **Last verified**: February 2026
+> **Última verificación**: Febrero 2026
 
-La reMarkable 2 est une tablette e-ink Linux full-root-access. Sa philosophie de distraction zéro en fait un outil de pensée, mais ses intégrations natives sont minimalistes. Cette page couvre tout ce qui existe pour l'augmenter avec l'AI — du plus simple au plus technique.
+La reMarkable 2 es una tableta e-ink con Linux y acceso root completo. Su filosofía de cero distracciones la convierte en una herramienta de pensamiento, pero sus integraciones nativas son minimalistas. Esta página cubre todo lo que existe para potenciarla con AI — desde lo más simple hasta lo más técnico.
 
-## Table of Contents
+## Tabla de contenidos
 
-1. [remarkable-mcp : Le game-changer](#1-remarkable-mcp--le-game-changer)
-2. [Ghostwriter : Interface Vision-LLM](#2-ghostwriter--interface-vision-llm)
+1. [remarkable-mcp: El game-changer](#1-remarkable-mcp--el-game-changer)
+2. [Ghostwriter: Interfaz Vision-LLM](#2-ghostwriter--interfaz-vision-llm)
 3. [Sync reMarkable → Obsidian](#3-sync-remarkable--obsidian)
-4. [OCR + AI Pipeline custom](#4-ocr--ai-pipeline-custom)
-5. [Accès SSH et outils communautaires](#5-accès-ssh-et-outils-communautaires)
-6. [Features natives sous-exploitées](#6-features-natives-sous-exploitées)
-7. [API et Developer Portal officiel](#7-api-et-developer-portal-officiel)
-8. [Automatisation Zapier](#8-automatisation-zapier)
-9. [Read-it-later : Web → reMarkable](#9-read-it-later--web--remarkable)
-10. [Meeting Notes → AI Summary](#10-meeting-notes--ai-summary)
-11. [Zotero → reMarkable (recherche)](#11-zotero--remarkable-recherche)
-12. [Screen sharing comme whiteboard AI-assisté](#12-screen-sharing-comme-whiteboard-ai-assisté)
-13. [Apps custom et hacks fun](#13-apps-custom-et-hacks-fun)
-14. [Workflows AI-augmentés à construire](#14-workflows-ai-augmentés-à-construire)
-15. [Par où commencer](#15-par-où-commencer)
+4. [Pipeline custom OCR + AI](#4-pipeline-custom-ocr--ai)
+5. [Acceso SSH y herramientas comunitarias](#5-acceso-ssh-y-herramientas-comunitarias)
+6. [Features nativas poco aprovechadas](#6-features-nativas-poco-aprovechadas)
+7. [API y Developer Portal oficial](#7-api-y-developer-portal-oficial)
+8. [Automatización con Zapier](#8-automatización-con-zapier)
+9. [Read-it-later: Web → reMarkable](#9-read-it-later--web--remarkable)
+10. [Notas de reunión → Resumen con AI](#10-notas-de-reunión--resumen-con-ai)
+11. [Zotero → reMarkable (investigación)](#11-zotero--remarkable-investigación)
+12. [Screen sharing como whiteboard asistido por AI](#12-screen-sharing-como-whiteboard-asistido-por-ai)
+13. [Apps custom y hacks divertidos](#13-apps-custom-y-hacks-divertidos)
+14. [Workflows AI-aumentados por construir](#14-workflows-ai-aumentados-por-construir)
+15. [Por dónde empezar](#15-por-dónde-empezar)
 
 ---
 
-## 1. remarkable-mcp : Le game-changer
+## 1. remarkable-mcp: El game-changer
 
-**ROI : maximal | Effort : moyen | Connexion : SSH over USB (sans cloud)**
+**ROI: máximo | Esfuerzo: medio | Conexión: SSH over USB (sin cloud)**
 
-Sam Morrow a créé un **serveur MCP** qui connecte directement la reMarkable à Claude Code, VS Code Copilot, et tout assistant AI compatible MCP.
+Sam Morrow creó un **servidor MCP** que conecta directamente la reMarkable con Claude Code, VS Code Copilot y cualquier asistente AI compatible con MCP.
 
-| Attribut | Détails |
-|---------|---------|
+| Atributo | Detalles |
+|----------|---------|
 | **Repo** | https://github.com/SamMorrowDrums/remarkable-mcp |
 | **Blog** | https://sam-morrow.com/blog/building-an-mcp-server-for-remarkable |
-| **Connexion** | SSH over USB — pas de cloud, pas d'abonnement |
-| **Langage** | Python (FastMCP) |
+| **Conexión** | SSH over USB — sin cloud, sin suscripción |
+| **Lenguaje** | Python (FastMCP) |
 
-### Ce que ça fait
+### Lo que hace
 
-- **Extraction native du texte tapé** (Type Folio / clavier virtuel) — instant, sans OCR
-- **OCR handwriting** via Google Cloud Vision (1000 requêtes gratuites/mois)
-- **Recherche intelligente** dans toute ta bibliothèque
-- **Extraction de texte** depuis PDF et EPUB + annotations
-- **Traverse complète** des documents
+- **Extracción nativa del texto tecleado** (Type Folio / teclado virtual) — instantáneo, sin OCR
+- **OCR de escritura a mano** vía Google Cloud Vision (1000 consultas gratuitas/mes)
+- **Búsqueda inteligente** en toda tu biblioteca
+- **Extracción de texto** desde PDF y EPUB + anotaciones
+- **Recorrido completo** de documentos
 
-### Pourquoi c'est le #1
+### Por qué es el #1
 
-Tu peux demander à Claude "qu'est-ce que j'ai noté sur X pendant la réunion du 15 janvier ?" — il va chercher dans tes notes manuscrites. La reMarkable devient un **second brain queryable**.
+Puedes pedirle a Claude "¿qué anoté sobre X durante la reunión del 15 de enero?" — va a buscar en tus notas manuscritas. La reMarkable se convierte en un **segundo cerebro consultable**.
 
-### Stack technique
+### Stack técnico
 
 ```
-FastMCP + rmscene (parsing .rm natif) + PyMuPDF (PDF)
+FastMCP + rmscene (parsing .rm nativo) + PyMuPDF (PDF)
 + Google Cloud Vision (OCR) + Paramiko (SSH)
 ```
 
-### Installation rapide
+### Instalación rápida
 
 ```bash
-# 1. Activer SSH sur la reMarkable
-# Settings → Help → Copyrights and licenses → IP + mot de passe root
+# 1. Activar SSH en la reMarkable
+# Settings → Help → Copyrights and licenses → IP + contraseña root
 
-# 2. Cloner le repo
+# 2. Clonar el repo
 git clone https://github.com/SamMorrowDrums/remarkable-mcp
 cd remarkable-mcp && pip install -e .
 
-# 3. Ajouter à Claude Code
-# Dans ~/.claude.json ou via "claude mcp add"
+# 3. Agregar a Claude Code
+# En ~/.claude.json o vía "claude mcp add"
 ```
 
-### Configuration dans Claude Code
+### Configuración en Claude Code
 
 ```json
 {
@@ -95,411 +95,411 @@ cd remarkable-mcp && pip install -e .
 
 ---
 
-## 2. Ghostwriter : Interface Vision-LLM
+## 2. Ghostwriter: Interfaz Vision-LLM
 
-**ROI : expérimental | Effort : faible (un binary Rust à copier)**
+**ROI: experimental | Esfuerzo: bajo (un binary de Rust que copiar)**
 
-| Attribut | Détails |
-|---------|---------|
+| Atributo | Detalles |
+|----------|---------|
 | **Repo** | https://github.com/awwaiid/ghostwriter |
-| **Modèle** | GPT-4o Vision |
-| **HN discussion** | https://news.ycombinator.com/item?id=42979986 |
+| **Modelo** | GPT-4o Vision |
+| **Discusión HN** | https://news.ycombinator.com/item?id=42979986 |
 
-### Concept
+### Concepto
 
-Tu écris un prompt à la main sur la reMarkable. Un vision-LLM (GPT-4o) lit ton écriture + tes dessins et répond **directement sur la tablette**.
+Escribes un prompt a mano en la reMarkable. Un vision-LLM (GPT-4o) lee tu escritura + tus dibujos y responde **directamente en la tableta**.
 
-### Installation
+### Instalación
 
 ```bash
-# 1. Télécharger le binary Rust compilé
+# 1. Descargar el binary de Rust compilado
 scp ghostwriter root@10.11.99.1:/home/root/
 
-# 2. SSH + lancer
+# 2. SSH + ejecutar
 ssh root@10.11.99.1
 chmod +x ghostwriter && ./ghostwriter
 ```
 
-### Interactions supportées
+### Interacciones soportadas
 
-- Handwriting recognition
-- Analyse de croquis (wireframes, schémas)
-- Petit langage iconographique
-- Gestes
+- Reconocimiento de escritura a mano
+- Análisis de bocetos (wireframes, esquemas)
+- Pequeño lenguaje iconográfico
+- Gestos
 
-### Use case concret
+### Caso de uso concreto
 
-Tu dessines un schéma d'architecture, tu écris "optimise ça" — le LLM analyse visuellement et répond. Prototype fascinant pour l'interaction humain-AI par le stylo.
+Dibujas un esquema de arquitectura, escribes "optimiza esto" — el LLM analiza visualmente y responde. Un prototipo fascinante para la interacción humano-AI con el lápiz.
 
-**Limite honnête** : L'app native de dessin de la reMarkable est minimaliste (pas de placement libre de texte dans la réponse).
+**Limitación honesta**: La app nativa de dibujo de la reMarkable es minimalista (sin posicionamiento libre de texto en la respuesta).
 
 ---
 
 ## 3. Sync reMarkable → Obsidian
 
-**ROI : élevé si tu utilises Obsidian | Effort : faible à moyen**
+**ROI: alto si usas Obsidian | Esfuerzo: bajo a medio**
 
-### Option A : Scrybble (le plus complet)
+### Opción A: Scrybble (el más completo)
 
-| Attribut | Détails |
-|---------|---------|
-| **Site** | scrybble.ink |
-| **Plugin Obsidian** | Plugin communautaire (vault settings) |
-| **Hébergement** | Self-hosted ou serveur Scrybble |
-| **Discussion** | https://forum.obsidian.md/t/scrybble-sync-plugin/103194 |
+| Atributo | Detalles |
+|----------|---------|
+| **Sitio** | scrybble.ink |
+| **Plugin Obsidian** | Plugin comunitario (vault settings) |
+| **Alojamiento** | Self-hosted o servidor Scrybble |
+| **Discusión** | https://forum.obsidian.md/t/scrybble-sync-plugin/103194 |
 
-**Ce que ça fait :**
+**Lo que hace:**
 
-- Sync notebooks, PDFs, ePubs → vault Obsidian
-- Extraction highlights PDF/ePub en Markdown
-- Extraction du texte tapé en Markdown
-- Rendu complet des notebooks en PDF dans le vault
-- Organisation par page avec tags
+- Sync de notebooks, PDFs, ePubs → vault Obsidian
+- Extracción de highlights PDF/ePub en Markdown
+- Extracción del texto tecleado en Markdown
+- Renderizado completo de notebooks en PDF dentro del vault
+- Organización por página con tags
 
-**Use case** : Recherche académique, prise de notes en réunion avec recherche Obsidian derrière.
+**Caso de uso**: Investigación académica, toma de notas en reuniones con búsqueda en Obsidian detrás.
 
-### Option B : Plugin custom Cloud Sync
+### Opción B: Plugin custom Cloud Sync
 
-- **Démo** : https://www.youtube.com/watch?v=EsRdi8J9Cnc
-- Commande "remarkable insert" → pull fichiers depuis le cloud reMarkable
-- PDF dans dossier `rm/` → embed dans notes Obsidian
-- Re-fetch automatique quand tu modifies sur la tablette
+- **Demo**: https://www.youtube.com/watch?v=EsRdi8J9Cnc
+- Comando "remarkable insert" → descarga archivos desde el cloud de reMarkable
+- PDF en carpeta `rm/` → embed en notas de Obsidian
+- Re-fetch automático cuando modificas en la tableta
 
 ---
 
-## 4. OCR + AI Pipeline custom
+## 4. Pipeline custom OCR + AI
 
-**ROI : élevé pour un workflow sur-mesure | Effort : moyen-élevé**
+**ROI: alto para un workflow personalizado | Esfuerzo: medio-alto**
 
-### rmirror + Claude API (Pattern recommandé)
+### rmirror + Claude API (Patrón recomendado)
 
-Source : https://news.ycombinator.com/item?id=47110872 (février 2026)
+Fuente: https://news.ycombinator.com/item?id=47110872 (febrero 2026)
 
-**Concept** : Agent macOS background qui :
-1. Sync les notebooks depuis la reMarkable
-2. OCR via Claude API (meilleur que Tesseract pour le manuscrit avec contexte)
-3. Push les notes transcrites vers Notion comme pages searchables
+**Concepto**: Agente de fondo en macOS que:
+1. Sincroniza los notebooks desde la reMarkable
+2. OCR vía Claude API (mejor que Tesseract para manuscrito con contexto)
+3. Sube las notas transcritas a Notion como páginas buscables
 
-**Pourquoi Claude > Tesseract pour l'OCR** : Claude comprend le contexte, corrige les mots mal formés, structure les listes et tableaux automatiquement.
+**Por qué Claude > Tesseract para OCR**: Claude entiende el contexto, corrige palabras mal formadas, estructura listas y tablas automáticamente.
 
 ### Pipeline DIY
 
 ```
 reMarkable → SSH/USB
-  → extract .rm files
-  → rmscene parse (texte natif si Type Folio)
-  → Claude Vision API (screenshot des pages pour handwriting)
-  → texte structuré + tags auto
-  → Notion/Obsidian/GitHub via API
+  → extraer archivos .rm
+  → rmscene parse (texto nativo si Type Folio)
+  → Claude Vision API (screenshot de las páginas para escritura a mano)
+  → texto estructurado + tags automáticos
+  → Notion/Obsidian/GitHub vía API
 ```
 
-### Outils de parsing
+### Herramientas de parsing
 
-| Outil | Usage | Lien |
-|-------|-------|------|
-| **rmscene** | Parsing natif des fichiers .rm | https://github.com/ricklupton/rmscene |
-| **rmc** | Convertit .rm → SVG/PNG | https://github.com/ricklupton/rmc |
-| **rmapi** | Interface Cloud API en Go | https://github.com/juruen/rmapi |
+| Herramienta | Uso | Enlace |
+|-------------|-----|--------|
+| **rmscene** | Parsing nativo de archivos .rm | https://github.com/ricklupton/rmscene |
+| **rmc** | Convierte .rm → SVG/PNG | https://github.com/ricklupton/rmc |
+| **rmapi** | Interfaz Cloud API en Go | https://github.com/juruen/rmapi |
 
 ---
 
-## 5. Accès SSH et outils communautaires
+## 5. Acceso SSH y herramientas comunitarias
 
-**Base indispensable pour tout le reste**
+**Base indispensable para todo lo demás**
 
-### Activer SSH
+### Activar SSH
 
 ```bash
-# Via l'interface tablette :
+# Desde la interfaz de la tableta:
 # Settings → Help → Copyrights and licenses
-# → Affiche : IP + mot de passe root
+# → Muestra: IP + contraseña root
 
-# USB (connexion directe)
+# USB (conexión directa)
 ssh root@10.11.99.1
 
-# WiFi (après activation)
+# WiFi (después de activación)
 rm-ssh-over-wlan on
-# ou via "Simply Customize It"
+# o vía "Simply Customize It"
 ```
 
-### Outils essentiels
+### Herramientas esenciales
 
-| Outil | Usage | Lien |
-|-------|-------|------|
-| **RMHacks/xovi** | Framework de mods pour rM1/2/Paper Pro | https://www.nilorea.net/2025/08/11/latest-rmhacks-with-xovi-for-remarkable-1-2-paper-pro/ |
-| **Simply Customize It** | GUI pour toggler features (WLAN SSH, etc.) | App tierce |
-| **ReMy** | GUI pour browse/preview/exporter docs via SSH (sans cloud) | https://github.com/bordaigorl/remy |
-| **rmirro** | Sync PDFs bidirectionnel tablette ↔ dossier local | https://github.com/hersle/rmirro |
-| **reStream** | Stream l'écran de la reMarkable sur Mac/PC | https://github.com/rien/reStream |
-| **KOReader** | Reader alternatif (plus de formats, customisable) | Via SSH |
-| **reGitable** | Backup auto via git | awesome-reMarkable |
+| Herramienta | Uso | Enlace |
+|-------------|-----|--------|
+| **RMHacks/xovi** | Framework de mods para rM1/2/Paper Pro | https://www.nilorea.net/2025/08/11/latest-rmhacks-with-xovi-for-remarkable-1-2-paper-pro/ |
+| **Simply Customize It** | GUI para activar/desactivar features (WLAN SSH, etc.) | App de terceros |
+| **ReMy** | GUI para explorar/previsualizar/exportar docs vía SSH (sin cloud) | https://github.com/bordaigorl/remy |
+| **rmirro** | Sync de PDFs bidireccional tableta ↔ carpeta local | https://github.com/hersle/rmirro |
+| **reStream** | Transmitir la pantalla de la reMarkable a Mac/PC | https://github.com/rien/reStream |
+| **KOReader** | Lector alternativo (más formatos, personalizable) | Vía SSH |
+| **reGitable** | Backup automático vía git | awesome-reMarkable |
 
 ### Templates custom
 
 ```bash
-# Créer un SVG template → copier via SSH
-scp mon-template.svg root@10.11.99.1:/usr/share/remarkable/templates/
+# Crear un template SVG → copiar vía SSH
+scp mi-template.svg root@10.11.99.1:/usr/share/remarkable/templates/
 
-# Editer templates.json pour l'enregistrer
+# Editar templates.json para registrarlo
 ssh root@10.11.99.1 'vi /usr/share/remarkable/templates/templates.json'
 ```
 
-**Outils de génération** : ReCalendar.me, Remarkable Grid Generator, Remarkably Planner Builder
+**Herramientas de generación**: ReCalendar.me, Remarkable Grid Generator, Remarkably Planner Builder
 
 ---
 
-## 6. Features natives sous-exploitées
+## 6. Features nativas poco aprovechadas
 
-**Effort : zéro | Inclus dans Connect (~6€/mois)**
+**Esfuerzo: cero | Incluido en Connect (~6€/mes)**
 
-| Feature | Usage |
-|---------|-------|
-| **Handwriting conversion** | Sélectionner → Convertir → Copier/Coller dans n'importe quelle app |
+| Feature | Uso |
+|---------|-----|
+| **Conversión de escritura a mano** | Seleccionar → Convertir → Copiar/Pegar en cualquier app |
 | **Cloud sync** | Google Drive, Dropbox, OneDrive |
-| **Send to Slack** | Partager des notes de réunion direct dans un channel |
-| **Handwriting search** (beta AI) | Recherche dans tes notes manuscrites passées |
-| **Screen sharing** | Partager l'écran sur PC (présentations, meetings) |
-| **Send to email** | Envoyer comme PDF ou PNG |
+| **Enviar a Slack** | Compartir notas de reunión directo en un canal |
+| **Búsqueda de escritura a mano** (beta AI) | Búsqueda en tus notas manuscritas pasadas |
+| **Screen sharing** | Compartir la pantalla en PC (presentaciones, reuniones) |
+| **Enviar por email** | Enviar como PDF o PNG |
 
-**Astuce** : La conversion handwriting → texte fonctionne bien pour les mots isolés mais moins bien pour les phrases cursives denses. Privilégier l'impression pour la conversion.
+**Tip**: La conversión de escritura a mano → texto funciona bien para palabras aisladas pero menos bien para frases cursivas densas. Prefiere la letra de imprenta para la conversión.
 
 ---
 
-## 7. API et Developer Portal officiel
+## 7. API y Developer Portal oficial
 
-| Ressource | Lien |
-|-----------|------|
+| Recurso | Enlace |
+|---------|--------|
 | **Developer Portal** | https://developer.remarkable.com |
 | **Cloud API docs** | https://github.com/splitbrain/ReMarkableAPI |
-| **Community guide** | https://remarkable.guide/ |
-| **rmfakecloud** | Self-hosted Cloud (sans abonnement Connect) |
+| **Guía comunitaria** | https://remarkable.guide/ |
+| **rmfakecloud** | Cloud self-hosted (sin suscripción Connect) |
 
-**OS** : Linux (Codex), full SSH root access, GPL-compliant. Le cross-compiler toolchain permet de déployer des apps custom natives.
+**SO**: Linux (Codex), acceso root SSH completo, compatible con GPL. El toolchain de cross-compiler permite desplegar apps custom nativas.
 
-**rmfakecloud** : Alternative open-source au cloud reMarkable pour self-héberger la sync et se passer de l'abonnement Connect.
+**rmfakecloud**: Alternativa open-source al cloud de reMarkable para alojar la sincronización y prescindir de la suscripción Connect.
 
 ---
 
-## 8. Automatisation Zapier
+## 8. Automatización con Zapier
 
-**ROI : moyen | Effort : faible | Aucun code nécessaire**
+**ROI: medio | Esfuerzo: bajo | Sin código necesario**
 
-**Mécanisme** : reMarkable → email (my@remarkable.com) → Zapier intercepte → action automatique
+**Mecanismo**: reMarkable → email (my@remarkable.com) → Zapier intercepta → acción automática
 
-### Destinations possibles
+### Destinos posibles
 
 Google Drive, Asana, ClickUp, Trello, Slack, WordPress, Evernote, Notion
 
-### Plan gratuit
+### Plan gratuito
 
-- 100 tasks/mois
-- Zaps 2 étapes
-- Check toutes les 15 min
+- 100 tareas/mes
+- Zaps de 2 pasos
+- Verificación cada 15 min
 
-### Workflows concrets
+### Workflows concretos
 
 ```
-Notes de réunion → PDF auto-uploadé dans Google Drive
-Croquis → Fichier envoyé dans un channel Slack
-Action items → Tâches créées dans Asana/ClickUp
+Notas de reunión → PDF auto-subido a Google Drive
+Boceto → Archivo enviado a un canal de Slack
+Action items → Tareas creadas en Asana/ClickUp
 ```
 
-**Source** : https://myremarkable.substack.com/p/integrating-remarkable
+**Fuente**: https://myremarkable.substack.com/p/integrating-remarkable
 
 ---
 
-## 9. Read-it-later : Web → reMarkable
+## 9. Read-it-later: Web → reMarkable
 
-**ROI : élevé pour la lecture | Effort : quasi nul**
+**ROI: alto para lectura | Esfuerzo: casi nulo**
 
-| Outil | Description |
-|-------|-------------|
-| **Extension Chrome "Read on reMarkable"** | Save n'importe quelle page web → EPUB/PDF sur la tablette (ads supprimées) |
-| **Goosepaper** | Flux RSS + news + Wikipedia quotidien → formaté e-ink |
-| **remarkable_news** | News/comics/images du jour comme écran de veille |
-| **Instapaper workaround** | Download articles en EPUB → import via app desktop |
+| Herramienta | Descripción |
+|-------------|-------------|
+| **Extensión Chrome "Read on reMarkable"** | Guarda cualquier página web → EPUB/PDF en la tableta (sin publicidad) |
+| **Goosepaper** | Feeds RSS + noticias + Wikipedia diario → formateado para e-ink |
+| **remarkable_news** | Noticias/comics/imágenes del día como pantalla de descanso |
+| **Workaround con Instapaper** | Descargar artículos en EPUB → importar vía app de escritorio |
 
-**Option PDF** : Clic droit sur l'extension → "Read on reMarkable as PDF" (marges ajustables pour annoter).
-
----
-
-## 10. Meeting Notes → AI Summary
-
-**ROI : élevé | Effort : très faible**
-
-### Workflow manuel (sans MCP)
-
-```
-1. Notes manuscrites pendant la réunion
-2. Screenshot via l'app mobile reMarkable (ou sync cloud)
-3. Upload l'image dans Claude/ChatGPT
-4. Prompt : "Résume ces notes, extrais les action items avec deadlines et responsables"
-```
-
-### Workflow MCP (avec remarkable-mcp installé)
-
-```
-Claude, résume mes notes de la réunion d'aujourd'hui
-→ Claude fetch les fichiers via SSH
-→ OCR si nécessaire
-→ Résumé structuré directement
-```
-
-**Avantage MCP** : Skip les étapes de screenshot et d'upload. Fonctionne même sans abonnement Connect.
-
-### Template recommandé
-
-Paper Pro Move Meeting Notebook : 60 meetings, 5 pages interlinked par meeting (overview + notes + action items + follow-up).
+**Opción PDF**: Clic derecho en la extensión → "Read on reMarkable as PDF" (márgenes ajustables para anotar).
 
 ---
 
-## 11. Zotero → reMarkable (recherche)
+## 10. Notas de reunión → Resumen con AI
 
-**ROI : élevé si tu lis des papers | Effort : moyen**
+**ROI: alto | Esfuerzo: muy bajo**
 
-| Outil | Usage |
-|-------|-------|
-| **Zotero2reMarkable Bridge** | Sync PDFs depuis Zotero avec support des highlights |
-| **KOReader + Toltec + plugin Zotero** | Meilleure lecture PDFs 2 colonnes, sync bidirectionnelle |
-| **sync_zotero_remarkable** | Alternative plus légère |
+### Workflow manual (sin MCP)
 
-**Limitation honnête** : reMarkable est un système fermé. L'intégration Zotero demande des workarounds. Pas aussi fluide qu'un Android e-reader avec Zotero natif. Fonctionnel mais avec friction.
+```
+1. Notas manuscritas durante la reunión
+2. Screenshot vía la app móvil de reMarkable (o sync con cloud)
+3. Subir la imagen a Claude/ChatGPT
+4. Prompt: "Resume estas notas, extrae los action items con deadlines y responsables"
+```
+
+### Workflow MCP (con remarkable-mcp instalado)
+
+```
+Claude, resume mis notas de la reunión de hoy
+→ Claude obtiene los archivos vía SSH
+→ OCR si es necesario
+→ Resumen estructurado directamente
+```
+
+**Ventaja MCP**: Saltea los pasos de screenshot y subida. Funciona incluso sin suscripción Connect.
+
+### Template recomendado
+
+Paper Pro Move Meeting Notebook: 60 reuniones, 5 páginas interconectadas por reunión (overview + notas + action items + seguimiento).
 
 ---
 
-## 12. Screen sharing comme whiteboard AI-assisté
+## 11. Zotero → reMarkable (investigación)
 
-**ROI : présentation/facilitation | Effort : nul (feature native Connect)**
+**ROI: alto si lees papers | Esfuerzo: medio**
 
-- **Screen Share** : Ton écriture live apparaît sur l'écran externe/meeting virtuel
-- **Laser pointer** : Stylo proche du haut de l'écran → active un pointeur laser
-- **Workflow combo** : Screen Share + un collègue qui envoie tes notes dans ChatGPT en temps réel = whiteboard augmenté
+| Herramienta | Uso |
+|-------------|-----|
+| **Zotero2reMarkable Bridge** | Sync de PDFs desde Zotero con soporte de highlights |
+| **KOReader + Toltec + plugin Zotero** | Mejor lectura de PDFs a 2 columnas, sync bidireccional |
+| **sync_zotero_remarkable** | Alternativa más ligera |
 
-**Prix** : Inclus dans Connect (~30$/an US, ~6€/mois EU).
+**Limitación honesta**: reMarkable es un sistema cerrado. La integración con Zotero requiere workarounds. No es tan fluido como un e-reader Android con Zotero nativo. Funcional pero con fricción.
 
 ---
 
-## 13. Apps custom et hacks fun
+## 12. Screen sharing como whiteboard asistido por AI
 
-| App/Hack | Description |
+**ROI: presentación/facilitación | Esfuerzo: nulo (feature nativa Connect)**
+
+- **Screen Share**: Tu escritura en vivo aparece en la pantalla externa/reunión virtual
+- **Laser pointer**: Lápiz cerca del borde superior de la pantalla → activa un puntero láser
+- **Workflow combo**: Screen Share + un colega que envía tus notas a ChatGPT en tiempo real = whiteboard aumentado
+
+**Precio**: Incluido en Connect (~30$/año US, ~6€/mes EU).
+
+---
+
+## 13. Apps custom y hacks divertidos
+
+| App/Hack | Descripción |
 |----------|-------------|
-| **Ephemeris** | Agenda quotidien généré depuis tes calendriers (Python) |
-| **Remarcal** | Sync Google/Outlook/Apple calendriers → reMarkable |
-| **reMarkable keywriter** | App de notes clavier distraction-free |
-| **remarkable-wikipedia** | Lecteur Wikipedia offline |
-| **whiteboard-hypercard** | Collaboration live, dessin partagé |
-| **NetSurf** | Navigateur web minimaliste (via SSH) |
-| **pdf2remarkable** | Upload PDFs au cloud depuis la ligne de commande |
-| **send-to-remarkable** | Upload docs par email (style send-to-Kindle) |
-| **libreMarkable** | Framework pour développer des apps natives |
-| **oxide/remux/draft** | Launchers pour multitasking |
-| **latex-yearly-planner** | Planner annuel généré en LaTeX |
+| **Ephemeris** | Agenda diaria generada desde tus calendarios (Python) |
+| **Remarcal** | Sync de calendarios Google/Outlook/Apple → reMarkable |
+| **reMarkable keywriter** | App de notas con teclado sin distracciones |
+| **remarkable-wikipedia** | Lector de Wikipedia offline |
+| **whiteboard-hypercard** | Colaboración en vivo, dibujo compartido |
+| **NetSurf** | Navegador web minimalista (vía SSH) |
+| **pdf2remarkable** | Subir PDFs al cloud desde la línea de comandos |
+| **send-to-remarkable** | Subir docs por email (estilo send-to-Kindle) |
+| **libreMarkable** | Framework para desarrollar apps nativas |
+| **oxide/remux/draft** | Launchers para multitasking |
+| **latex-yearly-planner** | Planner anual generado en LaTeX |
 
-**Catalogue complet** : https://github.com/reHackable/awesome-reMarkable
+**Catálogo completo**: https://github.com/reHackable/awesome-reMarkable
 
 ---
 
-## 14. Workflows AI-augmentés à construire
+## 14. Workflows AI-aumentados por construir
 
-Workflows pas encore packagés mais réalisables avec les briques disponibles.
+Workflows aún no empaquetados pero realizables con las piezas disponibles.
 
-### A. Journal de bord AI-analysé
-
-```
-Chaque soir → écrire 1 page de réflexion sur la reMarkable
-→ remarkable-mcp + Claude → analyse hebdo des patterns, émotions, décisions
-→ Output : insights dans Obsidian avec graph de connexions
-```
-
-### B. Inbox processing assisté
+### A. Diario de bitácora analizado por AI
 
 ```
-Papiers/articles lus et annotés sur reMarkable
-→ OCR via Claude Vision → résumés structurés
-→ Tags automatiques + classement dans Obsidian/Notion
+Cada noche → escribir 1 página de reflexión en la reMarkable
+→ remarkable-mcp + Claude → análisis semanal de patrones, emociones, decisiones
+→ Output: insights en Obsidian con grafo de conexiones
+```
+
+### B. Procesamiento de inbox asistido
+
+```
+Papers/artículos leídos y anotados en reMarkable
+→ OCR vía Claude Vision → resúmenes estructurados
+→ Tags automáticos + clasificación en Obsidian/Notion
 ```
 
 ### C. Sketch-to-code
 
 ```
-Dessiner un wireframe UI sur reMarkable
-→ Screenshot → Claude Vision → code HTML/React
+Dibujar un wireframe UI en reMarkable
+→ Screenshot → Claude Vision → código HTML/React
 ```
 
-### D. Flashcards automatiques
+### D. Flashcards automáticas
 
 ```
-Notes de cours/lectures sur reMarkable
-→ remarkable-mcp → Claude extrait les concepts clés
-→ Génère des flashcards Anki automatiquement
+Notas de cursos/lecturas en reMarkable
+→ remarkable-mcp → Claude extrae los conceptos clave
+→ Genera flashcards de Anki automáticamente
 ```
 
-### E. Daily standup automatisé
+### E. Daily standup automatizado
 
 ```
-TODOs écrits chaque matin (template custom)
-→ OCR → Slack/email formaté automatiquement
-→ Fin de journée : cocher les items, diff envoyé
+TODOs escritos cada mañana (template custom)
+→ OCR → Slack/email formateado automáticamente
+→ Final del día: marcar los items, diff enviado
 ```
 
-### F. Brainstorm capture → Mind map
+### F. Captura de brainstorm → Mind map
 
 ```
-Idées griffonnées librement
-→ Claude Vision analyse le layout spatial + le texte
-→ Génère une mind map structurée (Mermaid/Markmap)
+Ideas garabateadas libremente
+→ Claude Vision analiza el layout espacial + el texto
+→ Genera un mind map estructurado (Mermaid/Markmap)
 ```
 
 ---
 
-## 15. Par où commencer
+## 15. Por dónde empezar
 
-### Phase 1 — Ce week-end (2h)
+### Fase 1 — Este fin de semana (2h)
 
-1. Activer le SSH via Settings → Help → Copyrights and licenses
-2. Installer **remarkable-mcp** et le connecter à Claude Code
-3. Test : demander à Claude de chercher dans tes notes
+1. Activar SSH vía Settings → Help → Copyrights and licenses
+2. Instalar **remarkable-mcp** y conectarlo a Claude Code
+3. Prueba: pídele a Claude que busque en tus notas
 
-### Phase 2 — Semaine suivante
+### Fase 2 — La semana siguiente
 
-4. Si tu utilises Obsidian → installer Scrybble
-5. Tester **Ghostwriter** (10 min d'install, fun garanti)
+4. Si usas Obsidian → instalar Scrybble
+5. Probar **Ghostwriter** (10 min de instalación, diversión garantizada)
 
-### Phase 3 — Quand tu veux aller plus loin
+### Fase 3 — Cuando quieras ir más lejos
 
-6. Monter un pipeline OCR custom avec Claude Vision API
-7. Explorer rmfakecloud pour se passer de l'abonnement Connect
+6. Montar un pipeline OCR custom con Claude Vision API
+7. Explorar rmfakecloud para prescindir de la suscripción Connect
 
 ---
 
-## Sources
+## Fuentes
 
-**Projets GitHub**
+**Proyectos GitHub**
 
-- https://github.com/SamMorrowDrums/remarkable-mcp (MCP server, nov 2025)
-- https://github.com/awwaiid/ghostwriter (Vision-LLM interface)
-- https://github.com/reHackable/awesome-reMarkable (catalogue communautaire)
-- https://github.com/hersle/rmirro (sync sans cloud)
+- https://github.com/SamMorrowDrums/remarkable-mcp (servidor MCP, nov 2025)
+- https://github.com/awwaiid/ghostwriter (interfaz Vision-LLM)
+- https://github.com/reHackable/awesome-reMarkable (catálogo comunitario)
+- https://github.com/hersle/rmirro (sync sin cloud)
 - https://github.com/bordaigorl/remy (GUI SSH)
 - https://github.com/rien/reStream (screen streaming)
 - https://github.com/splitbrain/ReMarkableAPI (Cloud API docs)
-- https://github.com/ricklupton/rmscene (parsing .rm natif)
+- https://github.com/ricklupton/rmscene (parsing .rm nativo)
 
-**Articles et discussions**
+**Artículos y discusiones**
 
 - https://sam-morrow.com/blog/building-an-mcp-server-for-remarkable
-- https://news.ycombinator.com/item?id=47110872 (rmirror + Claude OCR, fév 2026)
+- https://news.ycombinator.com/item?id=47110872 (rmirror + Claude OCR, feb 2026)
 - https://news.ycombinator.com/item?id=42979986 (Ghostwriter HN)
 - https://news.ycombinator.com/item?id=46099997 (Hacking reMarkable 2, HN 2025)
-- https://sgt.hootr.club/blog/hacking-on-the-remarkable-2/ (guide SSH hacking)
-- https://myremarkable.substack.com/p/integrating-remarkable (Zapier integration)
+- https://sgt.hootr.club/blog/hacking-on-the-remarkable-2/ (guía de hacking SSH)
+- https://myremarkable.substack.com/p/integrating-remarkable (integración con Zapier)
 
 **Obsidian**
 
 - https://forum.obsidian.md/t/scrybble-sync-plugin/103194
-- https://www.youtube.com/watch?v=EsRdi8J9Cnc (Cloud sync démo)
+- https://www.youtube.com/watch?v=EsRdi8J9Cnc (demo de Cloud sync)
 
-**Officiel**
+**Oficial**
 
 - https://developer.remarkable.com (Developer Portal, SDK, API)
-- https://remarkable.guide/ (Community guide)
+- https://remarkable.guide/ (guía comunitaria)

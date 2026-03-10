@@ -1,20 +1,20 @@
 ---
-title: "Product Designer CLAUDE.md Template"
-description: "CLAUDE.md configuration for design-to-code workflows using Figma MCP"
+title: "Plantilla CLAUDE.md para Diseñador de Producto"
+description: "Configuración de CLAUDE.md para flujos de trabajo de diseño a código usando Figma MCP"
 tags: [claude-md, template, design-patterns, mcp]
 ---
 
-# Product Designer CLAUDE.md Template
+# Plantilla CLAUDE.md para Diseñador de Producto
 
-A CLAUDE.md configuration optimized for design-to-code workflows using Figma MCP.
+Una configuración de CLAUDE.md optimizada para flujos de trabajo de diseño a código usando Figma MCP.
 
-## Usage
+## Uso
 
-Copy this content to your project's `CLAUDE.md` file and customize the sections marked with `[brackets]`.
+Copia este contenido al archivo `CLAUDE.md` de tu proyecto y personaliza las secciones marcadas con `[corchetes]`.
 
 ---
 
-## Template
+## Plantilla
 
 ```markdown
 # Product Designer Project Configuration
@@ -222,11 +222,11 @@ Each component should document:
 
 ---
 
-## Customization Guide
+## Guía de Personalización
 
-### For React + Tailwind Projects
+### Para Proyectos con React + Tailwind
 
-Add to "Technology Stack":
+Agrega a "Technology Stack":
 ```markdown
 ### Tailwind Configuration
 - Config file: `tailwind.config.ts`
@@ -271,9 +271,9 @@ export function PrimaryButton({ size = 'md', disabled, children }: ButtonProps) 
 ```
 ```
 
-### For Design System with Tokens Studio
+### Para Sistemas de Diseño con Tokens Studio
 
-Add section:
+Agrega esta sección:
 ```markdown
 ## Token Automation
 
@@ -308,9 +308,9 @@ Add section:
 - Platforms: CSS, Tailwind, iOS, Android
 ```
 
-### For Teams Using Storybook
+### Para Equipos que Usan Storybook
 
-Add to "Response Preferences":
+Agrega a "Response Preferences":
 ```markdown
 ### For Storybook Stories
 Generate stories with all variants:
@@ -354,19 +354,19 @@ export const Small: Story = {
 
 ---
 
-## Integration with Workflows
+## Integración con Flujos de Trabajo
 
-This CLAUDE.md pairs with the Design-to-Code workflow:
+Este CLAUDE.md se combina con el flujo de trabajo de Diseño a Código:
 
-- Read: [Design-to-Code Workflow](../../guide/workflows/design-to-code.md)
-- Understand: Figma Make → Claude MCP → Production pipeline
-- Apply: Use this config to maintain design-code parity
+- Lee: [Flujo de Trabajo de Diseño a Código](../../guide/workflows/design-to-code.md)
+- Comprende: Figma Make → Claude MCP → Pipeline de producción
+- Aplica: Usa esta configuración para mantener paridad entre diseño y código
 
 ---
 
-## Example Prompts
+## Prompts de Ejemplo
 
-### Implement Component from Figma
+### Implementar Componente desde Figma
 ```
 Implement the "Card/Product" component from our Figma design system:
 [Figma URL]
@@ -376,7 +376,7 @@ Use our token conventions from this CLAUDE.md.
 Generate TypeScript component with all variants.
 ```
 
-### Audit Design System Drift
+### Auditar Desviación del Sistema de Diseño
 ```
 Audit src/components against our Figma design system:
 [Figma URL]
@@ -388,7 +388,7 @@ Report:
 4. Propose fixes
 ```
 
-### Update Component After Design Change
+### Actualizar Componente Después de Cambio de Diseño
 ```
 The Button component was updated in Figma:
 [Figma URL → Button frame]
@@ -400,8 +400,8 @@ Update Storybook stories if needed.
 
 ---
 
-## See Also
+## Ver También
 
-- [Design-to-Code Workflow](../../guide/workflows/design-to-code.md) — Complete Figma MCP workflow guide
-- [Figma MCP Section](../../guide/ultimate-guide.md#figma-mcp) — Technical details
-- [Working with Images](../../guide/ultimate-guide.md#24-working-with-images) — Visual analysis basics
+- [Flujo de Trabajo de Diseño a Código](../../guide/workflows/design-to-code.md) — Guía completa del flujo de trabajo con Figma MCP
+- [Sección Figma MCP](../../guide/ultimate-guide.md#figma-mcp) — Detalles técnicos
+- [Trabajar con Imágenes](../../guide/ultimate-guide.md#24-working-with-images) — Conceptos básicos de análisis visual

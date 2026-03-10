@@ -1,52 +1,52 @@
-# Talk Pipeline Skills
+# Skills del Talk Pipeline
 
-6-stage skill pipeline that transforms raw material (article, transcript, notes) into a complete conference talk with AI-generated slides.
+Pipeline de skills de 6 etapas que transforma material en bruto (artículo, transcripción, notas) en una charla completa para conferencias con diapositivas generadas por IA.
 
-## Install
+## Instalación
 
-Copy the `talk-pipeline/` directory to your project's `.claude/skills/` folder:
+Copia el directorio `talk-pipeline/` a la carpeta `.claude/skills/` de tu proyecto:
 
 ```bash
 cp -r examples/skills/talk-pipeline ~/.claude/skills/
 ```
 
-Or install only the stages you need (each stage is independent).
+O instala solo las etapas que necesites (cada etapa es independiente).
 
-## Stages
+## Etapas
 
-| Stage | Skill file | Mode | Description |
-|-------|-----------|------|-------------|
-| 1 | `stage-1-extract/SKILL.md` | REX + Concept | Extract source material into structured summary |
-| 2 | `stage-2-research/SKILL.md` | REX only | Git archaeology + timeline |
-| 3 | `stage-3-concepts/SKILL.md` | REX + Concept | Scored concept catalogue |
-| 4 | `stage-4-position/SKILL.md` | REX + Concept | Angles, titles, descriptions + CHECKPOINT |
-| 5 | `stage-5-script/SKILL.md` | REX + Concept | 5-act pitch + slides spec + Kimi prompt |
-| 6 | `stage-6-revision/SKILL.md` | REX + Concept | Revision sheets + Q&A cheat-sheet |
-| — | `orchestrator/SKILL.md` | REX + Concept | Run the full pipeline from one invocation |
+| Etapa | Archivo del skill | Modo | Descripción |
+|-------|-------------------|------|-------------|
+| 1 | `stage-1-extract/SKILL.md` | REX + Concept | Extraer material fuente en un resumen estructurado |
+| 2 | `stage-2-research/SKILL.md` | Solo REX | Arqueología git + línea de tiempo |
+| 3 | `stage-3-concepts/SKILL.md` | REX + Concept | Catálogo de conceptos puntuados |
+| 4 | `stage-4-position/SKILL.md` | REX + Concept | Ángulos, títulos, descripciones + CHECKPOINT |
+| 5 | `stage-5-script/SKILL.md` | REX + Concept | Pitch de 5 actos + especificación de diapositivas + prompt para Kimi |
+| 6 | `stage-6-revision/SKILL.md` | REX + Concept | Fichas de revisión + cheat-sheet de preguntas y respuestas |
+| -- | `orchestrator/SKILL.md` | REX + Concept | Ejecutar el pipeline completo desde una sola invocación |
 
-## Quick Start
+## Inicio rápido
 
-**Full pipeline (recommended)**:
+**Pipeline completo (recomendado)**:
 ```
 /talk-pipeline
 ```
-The orchestrator asks for metadata and runs all applicable stages.
+El orquestador solicita los metadatos y ejecuta todas las etapas aplicables.
 
-**Single stage**:
+**Etapa individual**:
 ```
 /talk-stage1-extract
 /talk-stage4-position
 ```
 
-**With flags**:
+**Con flags**:
 ```
 /talk-pipeline --rex --slug=my-talk --event="Conf 2026" --duration=30
 /talk-pipeline --concept --slug=my-idea
 ```
 
-## Output convention
+## Convención de salida
 
-All files land in `talks/` at your project root:
+Todos los archivos se guardan en `talks/` en la raíz de tu proyecto:
 ```
 talks/{YYYY}-{slug}-summary.md
 talks/{YYYY}-{slug}-git-archaeology.md
@@ -57,14 +57,14 @@ talks/{YYYY}-{slug}-kimi-prompt.md
 ...
 ```
 
-## Using the Kimi prompt
+## Uso del prompt de Kimi
 
-Stage 5 generates `{slug}-kimi-prompt.md`. To generate slides:
-1. Open the file and verify no `{PLACEHOLDER}` remains
-2. Go to [kimi.com](https://kimi.com) (free, no API needed)
-3. Copy-paste the entire prompt
-4. Kimi generates a dark-theme presentation with your slide content
+La Etapa 5 genera `{slug}-kimi-prompt.md`. Para generar diapositivas:
+1. Abre el archivo y verifica que no quede ningún `{PLACEHOLDER}`
+2. Ve a [kimi.com](https://kimi.com) (gratis, no necesita API)
+3. Copia y pega el prompt completo
+4. Kimi genera una presentación con tema oscuro con el contenido de tus diapositivas
 
-## Documentation
+## Documentación
 
-Full workflow guide: [guide/workflows/talk-pipeline.md](../../guide/workflows/talk-pipeline.md)
+Guía completa del flujo de trabajo: [guide/workflows/talk-pipeline.md](../../guide/workflows/talk-pipeline.md)

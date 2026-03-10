@@ -1,159 +1,159 @@
-# Resource Evaluation: MCP Apps (Anthropic Announcement)
+# Evaluación de Recurso: MCP Apps (Anuncio de Anthropic)
 
-**Date**: 2026-01-27
-**Evaluator**: Claude Sonnet 4.5
-**Sources**:
+**Fecha**: 2026-01-27
+**Evaluador**: Claude Sonnet 4.5
+**Fuentes**:
 - https://blog.modelcontextprotocol.io/posts/2026-01-26-mcp-apps/
 - https://claude.com/blog/interactive-tools-in-claude
 
 ---
 
-## 📄 Summary
+## Resumen
 
-**MCP Apps (SEP-1865)** is the first official extension to the Model Context Protocol, enabling MCP servers to deliver interactive user interfaces alongside traditional tool responses.
+**MCP Apps (SEP-1865)** es la primera extensión oficial del Model Context Protocol, que permite a los servidores MCP entregar interfaces de usuario interactivas junto con las respuestas de herramientas tradicionales.
 
-**Key Points**:
-- Co-authored by OpenAI, Anthropic, and MCP-UI creators
-- Stable release: January 26, 2026
+**Puntos Clave**:
+- Co-autoría de OpenAI, Anthropic y los creadores de MCP-UI
+- Release estable: 26 de enero de 2026
 - SDK: `@modelcontextprotocol/ext-apps`
-- Platform support: Claude Desktop, VS Code, ChatGPT, Goose
-- 9 interactive tools at launch (Asana, Slack, Figma, Amplitude, Box, Canva, Clay, Hex, monday.com)
+- Soporte de plataformas: Claude Desktop, VS Code, ChatGPT, Goose
+- 9 herramientas interactivas en el lanzamiento (Asana, Slack, Figma, Amplitude, Box, Canva, Clay, Hex, monday.com)
 
 ---
 
-## 🎯 Scoring
+## Puntuación
 
-### Pertinence Contenu: 4/5
-- ✅ First official MCP extension (major protocol evolution)
-- ✅ Co-authored by OpenAI + Anthropic (authoritative)
-- ✅ SDK stable with production adoption (9 tools at launch)
-- ⚠️ Announced 1 day ago (limited community best practices)
-- ⚠️ CLI relevance indirect (Desktop/IDE focused)
+### Pertinencia de Contenido: 4/5
+- ✅ Primera extensión oficial de MCP (evolución mayor del protocolo)
+- ✅ Co-autoría de OpenAI + Anthropic (fuente autoritativa)
+- ✅ SDK estable con adopción en producción (9 herramientas en el lanzamiento)
+- ⚠️ Anunciado hace 1 día (mejores prácticas comunitarias limitadas)
+- ⚠️ Relevancia CLI indirecta (enfocado en Desktop/IDE)
 
-### Fiabilité Sources: 5/5
-- ✅ Official Anthropic blog post
-- ✅ Official Claude blog post
-- ✅ Spec published on GitHub (SEP-1865)
-- ✅ No dubious claims, verified via Perplexity searches
-- ✅ Co-authoring confirmed (OpenAI + Anthropic + MCP-UI)
+### Confiabilidad de Fuentes: 5/5
+- ✅ Post oficial del blog de Anthropic
+- ✅ Post oficial del blog de Claude
+- ✅ Especificación publicada en GitHub (SEP-1865)
+- ✅ Sin afirmaciones dudosas, verificado vía búsquedas en Perplexity
+- ✅ Co-autoría confirmada (OpenAI + Anthropic + MCP-UI)
 
-### Applicabilité Immédiate: 3/5
-- ✅ SDK stable and available (npm package)
-- ✅ Production examples exist (9 interactive tools)
-- ⚠️ CLI users: indirect benefit only (hybrid workflows)
-- ⚠️ MCP server developers: new design option
-- ❌ Not applicable for Claude Code CLI terminal usage
+### Aplicabilidad Inmediata: 3/5
+- ✅ SDK estable y disponible (paquete npm)
+- ✅ Ejemplos de producción existentes (9 herramientas interactivas)
+- ⚠️ Usuarios CLI: solo beneficio indirecto (flujos de trabajo híbridos)
+- ⚠️ Desarrolladores de servidores MCP: nueva opción de diseño
+- ❌ No aplicable para uso de Claude Code en terminal CLI
 
-### Complétude Analyse: 4/5
-- ✅ Technical architecture documented (primitives, SDK, security)
-- ✅ Platform support verified (Claude, VS Code, ChatGPT, Goose)
-- ✅ Use cases and examples provided
-- ✅ Timeline clear (proposed Nov 2025, stable Jan 2026)
-- ⚠️ Long-term adoption patterns unknown (too recent)
+### Completitud del Análisis: 4/5
+- ✅ Arquitectura técnica documentada (primitivas, SDK, seguridad)
+- ✅ Soporte de plataformas verificado (Claude, VS Code, ChatGPT, Goose)
+- ✅ Casos de uso y ejemplos proporcionados
+- ✅ Cronología clara (propuesto Nov 2025, estable Ene 2026)
+- ⚠️ Patrones de adopción a largo plazo desconocidos (demasiado reciente)
 
-**Score Final**: (4+5+3+4)/4 = **4.0 → 4/5** (High Value - Integrate within 1 week)
-
----
-
-## ⚖️ Comparative Analysis
-
-| Aspect | MCP Apps | Claude Code Ultimate Guide |
-|--------|----------|---------------------------|
-| **MCP Protocol basics** | Assumes knowledge | ✅ Documented (architecture.md:506+) |
-| **MCP Apps** | ✅ Full specification | ❌ Absent (before this integration) |
-| **Interactive UI** | ✅ Core focus | ❌ Not covered (CLI text-based) |
-| **Security model** | ✅ Multi-layered (sandbox, templates, audit) | ✅ MCP security documented (CVEs, best practices) |
-| **SDK details** | ✅ Complete API reference | ❌ Not covered |
-| **Platform support** | ✅ 4 clients shipping | ✅ CLI focused (different audience) |
-| **Developer workflow** | ✅ Example servers (5 repos) | ❌ No MCP Apps workflow |
-| **CLI relevance** | ⚠️ Indirect | ✅ Primary focus |
+**Puntuación Final**: (4+5+3+4)/4 = **4.0 → 4/5** (Alto Valor - Integrar dentro de 1 semana)
 
 ---
 
-## 📍 Integration Decision
+## Análisis Comparativo
 
-### Action: **Integrate**
-
-**Justification**:
-1. **First official MCP extension** → Significant protocol evolution
-2. **Co-authored by ecosystem leaders** → Authoritative source
-3. **Guide documents MCP extensively** → Incomplete without Apps coverage
-4. **Indirect CLI relevance** → Ecosystem understanding, hybrid workflows, MCP server dev
-
-### Where Documented
-
-| File | Section | Lines |
-|------|---------|-------|
-| `guide/architecture.md` | 6. MCP Integration → MCP Extensions: Apps (SEP-1865) | 656-806 (~150 lines) |
-| `guide/ultimate-guide.md` | 8.1 What is MCP → MCP Evolution: Apps Extension | 6509-6599 (~90 lines) |
-| `guide/ultimate-guide.md` | 8.5 Plugin System → Table update | 7522-7525 (1 line + note) |
-| `machine-readable/reference.yaml` | deep_dive section | 8 new entries |
-
-**Total documentation**: ~240 lines across 3 files
+| Aspecto | MCP Apps | Claude Code Ultimate Guide |
+|---------|----------|---------------------------|
+| **Conceptos básicos de MCP Protocol** | Asume conocimiento | ✅ Documentado (architecture.md:506+) |
+| **MCP Apps** | ✅ Especificación completa | ❌ Ausente (antes de esta integración) |
+| **UI Interactiva** | ✅ Enfoque central | ❌ No cubierto (CLI basado en texto) |
+| **Modelo de seguridad** | ✅ Multi-capa (sandbox, templates, auditoría) | ✅ Seguridad MCP documentada (CVEs, mejores prácticas) |
+| **Detalles del SDK** | ✅ Referencia completa de API | ❌ No cubierto |
+| **Soporte de plataformas** | ✅ 4 clientes enviando | ✅ Enfocado en CLI (audiencia diferente) |
+| **Flujo de trabajo del desarrollador** | ✅ Servidores de ejemplo (5 repos) | ❌ Sin flujo de trabajo de MCP Apps |
+| **Relevancia CLI** | ⚠️ Indirecta | ✅ Enfoque principal |
 
 ---
 
-## 🔥 Technical Review Challenge
+## Decisión de Integración
 
-**Conducted by**: technical-writer agent
+### Acción: **Integrar**
 
-**Key findings**:
-- ✅ Score justified (4/5 appropriate for ecosystem impact)
-- ✅ Documentation structure coherent (architecture + user context)
-- ✅ CLI relevance correctly assessed (indirect but significant)
-- ⚠️ Initial evaluation underestimated ecosystem importance
-- ⚠️ Focus on "direct CLI usage" was too narrow
+**Justificación**:
+1. **Primera extensión oficial de MCP** → Evolución significativa del protocolo
+2. **Co-autoría de líderes del ecosistema** → Fuente autoritativa
+3. **La guía documenta MCP extensamente** → Incompleta sin cobertura de Apps
+4. **Relevancia CLI indirecta** → Comprensión del ecosistema, flujos de trabajo híbridos, desarrollo de servidores MCP
 
-**Score adjustment**: 2/5 (initial) → 4/5 (revised after challenge)
+### Dónde Fue Documentado
 
----
+| Archivo | Sección | Líneas |
+|---------|---------|--------|
+| `guide/architecture.md` | 6. MCP Integration → MCP Extensions: Apps (SEP-1865) | 656-806 (~150 líneas) |
+| `guide/ultimate-guide.md` | 8.1 What is MCP → MCP Evolution: Apps Extension | 6509-6599 (~90 líneas) |
+| `guide/ultimate-guide.md` | 8.5 Plugin System → Actualización de tabla | 7522-7525 (1 línea + nota) |
+| `machine-readable/reference.yaml` | sección deep_dive | 8 nuevas entradas |
 
-## ✅ Fact-Check Results
-
-| Claim | Verified | Source |
-|-------|----------|--------|
-| SEP-1865 co-authored OpenAI+Anthropic+MCP-UI | ✅ | Perplexity (CopilotKit blog) |
-| SDK stable 26/01/2026 | ✅ | GitHub (modelcontextprotocol/ext-apps) |
-| VS Code support | ✅ | VS Code official blog |
-| Claude Desktop support | ✅ | claude.ai/directory (Pro/Max/Team/Enterprise) |
-| 9 apps at launch | ✅ | Perplexity (TechCrunch, The Decoder) |
-| ChatGPT rolling out | ✅ | Perplexity (week of Jan 26, 2026) |
-| CLI support | ❌ N/A | Text-only terminal (no iframe rendering) |
-| Cambridge Intelligence production | ✅ | Perplexity (cambridge-intelligence.com) |
-| MCP Protocol 100M downloads/month | ✅ | Perplexity |
-
-**Confidence**: High (all major claims verified)
+**Documentación total**: ~240 líneas en 3 archivos
 
 ---
 
-## 🎯 Final Decision
+## Cuestionamiento de Revisión Técnica
 
-- **Score**: 4/5 (High Value)
-- **Action**: Integrated ✅
-- **Date integrated**: 2026-01-27
-- **Files modified**:
-  - `guide/architecture.md` (new section)
-  - `guide/ultimate-guide.md` (new section + table update)
-  - `machine-readable/reference.yaml` (8 new entries)
-- **Confidence**: High
+**Realizado por**: agente technical-writer
+
+**Hallazgos clave**:
+- ✅ Puntuación justificada (4/5 apropiado para impacto en el ecosistema)
+- ✅ Estructura de documentación coherente (arquitectura + contexto de usuario)
+- ✅ Relevancia CLI correctamente evaluada (indirecta pero significativa)
+- ⚠️ La evaluación inicial subestimó la importancia del ecosistema
+- ⚠️ El enfoque en "uso directo de CLI" era demasiado estrecho
+
+**Ajuste de puntuación**: 2/5 (inicial) → 4/5 (revisado después del cuestionamiento)
 
 ---
 
-## 📚 Resources
+## Resultados de Verificación de Hechos
 
-- **MCP Apps blog**: https://blog.modelcontextprotocol.io/posts/2026-01-26-mcp-apps/
-- **Claude blog**: https://claude.com/blog/interactive-tools-in-claude
-- **Spec (SEP-1865)**: https://github.com/modelcontextprotocol/ext-apps
+| Afirmación | Verificada | Fuente |
+|------------|-----------|--------|
+| SEP-1865 co-autoría OpenAI+Anthropic+MCP-UI | ✅ | Perplexity (blog CopilotKit) |
+| SDK estable 26/01/2026 | ✅ | GitHub (modelcontextprotocol/ext-apps) |
+| Soporte VS Code | ✅ | Blog oficial de VS Code |
+| Soporte Claude Desktop | ✅ | claude.ai/directory (Pro/Max/Team/Enterprise) |
+| 9 apps en el lanzamiento | ✅ | Perplexity (TechCrunch, The Decoder) |
+| ChatGPT en despliegue | ✅ | Perplexity (semana del 26 de enero de 2026) |
+| Soporte CLI | ❌ N/A | Terminal solo texto (sin renderizado de iframe) |
+| Cambridge Intelligence en producción | ✅ | Perplexity (cambridge-intelligence.com) |
+| MCP Protocol 100M descargas/mes | ✅ | Perplexity |
+
+**Confianza**: Alta (todas las afirmaciones principales verificadas)
+
+---
+
+## Decisión Final
+
+- **Puntuación**: 4/5 (Alto Valor)
+- **Acción**: Integrado ✅
+- **Fecha de integración**: 2026-01-27
+- **Archivos modificados**:
+  - `guide/architecture.md` (nueva sección)
+  - `guide/ultimate-guide.md` (nueva sección + actualización de tabla)
+  - `machine-readable/reference.yaml` (8 nuevas entradas)
+- **Confianza**: Alta
+
+---
+
+## Recursos
+
+- **Blog de MCP Apps**: https://blog.modelcontextprotocol.io/posts/2026-01-26-mcp-apps/
+- **Blog de Claude**: https://claude.com/blog/interactive-tools-in-claude
+- **Especificación (SEP-1865)**: https://github.com/modelcontextprotocol/ext-apps
 - **SDK**: https://www.npmjs.com/package/@modelcontextprotocol/ext-apps
-- **VS Code announcement**: https://code.visualstudio.com/blogs/2026/01/26/mcp-apps-support
+- **Anuncio de VS Code**: https://code.visualstudio.com/blogs/2026/01/26/mcp-apps-support
 
 ---
 
-## 🔄 Revision History
+## Historial de Revisiones
 
-| Date | Action | Notes |
-|------|--------|-------|
-| 2026-01-27 | Initial evaluation | Score 3/5 (pertinent) |
-| 2026-01-27 | Technical challenge | Downgraded to 2/5 by technical-writer |
-| 2026-01-27 | Perplexity research | Upgraded to 4/5 after ecosystem analysis |
-| 2026-01-27 | Integration complete | Documentation added to 3 files |
+| Fecha | Acción | Notas |
+|-------|--------|-------|
+| 2026-01-27 | Evaluación inicial | Puntuación 3/5 (pertinente) |
+| 2026-01-27 | Cuestionamiento técnico | Bajado a 2/5 por el technical-writer |
+| 2026-01-27 | Investigación Perplexity | Subido a 4/5 después del análisis del ecosistema |
+| 2026-01-27 | Integración completa | Documentación agregada a 3 archivos |

@@ -1,105 +1,105 @@
-# Resource Evaluation: `.claude/` Config — `shanraisshan/claude-code-best-practice`
+# Evaluación de Recurso: Configuración `.claude/` — `shanraisshan/claude-code-best-practice`
 
-**Date**: 2026-02-26
-**Evaluator**: Claude (Sonnet 4.6)
-**Source**: Repo cloné localement (analyse directe)
-**Path**: `/Users/florianbruniaux/Sites/perso/claude-code-best-practice/.claude/`
-**Type**: Configuration de référence (agents, skills, commands, hooks, settings)
-
----
-
-## Summary
-
-Configuration `.claude/` exemplaire d'un repo de best practices Claude Code. 2 agents, 6 skills (dont 3 "presentation" auto-évolutives), 1 command, 1 système de hooks Python centralisé couvrant 16 événements, et un `settings.json` avec personnalisations avancées.
-
-Points clés:
-- **Pattern "self-evolving agent"**: `presentation-curator` met à jour ses propres skills après chaque exécution (Step 5 dans le prompt)
-- **Architecture Command → Agent → Skills**: `/weather-orchestrator` → agent `weather` → skills préchargées, pattern nommé et complet
-- **Hook architecture centralisée**: 1 script Python pour 16 événements + config layering shared/local JSON
-- **`allowed-tools: Bash(agent-browser:*)`**: wildcard scoping d'outil pour skill — pattern plus avancé que le format space-delimited documenté
-- **Settings avancés**: `spinnerVerbs` (mode replace), `spinnerTipsOverride` (`excludeDefault:true`), `plansDirectory`, `enableAllProjectMcpServers`
+**Fecha**: 2026-02-26
+**Evaluador**: Claude (Sonnet 4.6)
+**Fuente**: Repo clonado localmente (análisis directo)
+**Ruta**: `/Users/florianbruniaux/Sites/perso/claude-code-best-practice/.claude/`
+**Tipo**: Configuración de referencia (agents, skills, commands, hooks, settings)
 
 ---
 
-## Evaluation Scoring
+## Resumen
 
-| Criterion | Score | Notes |
-|-----------|-------|-------|
-| **Relevance** | 5/5 | Configuration Claude Code réelle, patterns avancés non documentés |
-| **Originality** | 5/5 | Self-evolving agent = pattern inédit dans notre guide |
-| **Authority** | 3/5 | Repo communautaire (non Anthropic), mais patterns vérifiables |
-| **Accuracy** | 4/5 | Patterns fonctionnels (vérifiables), settings vérifiés contre releases.md |
-| **Actionability** | 5/5 | Code directement intégrable comme exemples dans le guide |
+Configuración `.claude/` ejemplar de un repo de mejores prácticas de Claude Code. 2 agents, 6 skills (de las cuales 3 "presentation" auto-evolutivas), 1 command, 1 sistema de hooks Python centralizado que cubre 16 eventos, y un `settings.json` con personalizaciones avanzadas.
 
-**Overall Score**: **4/5 (High Value)**
+Puntos clave:
+- **Patrón "self-evolving agent"**: `presentation-curator` actualiza sus propias skills después de cada ejecución (Step 5 en el prompt)
+- **Arquitectura Command → Agent → Skills**: `/weather-orchestrator` → agent `weather` → skills precargadas, patrón nombrado y completo
+- **Arquitectura de hooks centralizada**: 1 script Python para 16 eventos + layering de configuración shared/local JSON
+- **`allowed-tools: Bash(agent-browser:*)`**: scoping wildcard de herramienta para skill — patrón más avanzado que el formato space-delimited documentado
+- **Settings avanzados**: `spinnerVerbs` (modo replace), `spinnerTipsOverride` (`excludeDefault:true`), `plansDirectory`, `enableAllProjectMcpServers`
 
 ---
 
-## Gap Analysis
+## Puntuación de Evaluación
 
-### Absents du guide (`ultimate-guide.md`)
+| Criterio | Puntuación | Notas |
+|----------|-----------|-------|
+| **Relevancia** | 5/5 | Configuración real de Claude Code, patrones avanzados no documentados |
+| **Originalidad** | 5/5 | Self-evolving agent = patrón inédito en nuestra guía |
+| **Autoridad** | 3/5 | Repo comunitario (no Anthropic), pero patrones verificables |
+| **Precisión** | 4/5 | Patrones funcionales (verificables), settings verificados contra releases.md |
+| **Accionabilidad** | 5/5 | Código directamente integrable como ejemplos en la guía |
 
-| Pattern | Gap Level | Localisation actuelle |
-|---------|-----------|-----------------------|
-| Self-evolving agent (agent met à jour ses skills) | HIGH — pattern inédit | Absent |
-| Command → Agent → Skills (nommé + exemplifié) | MEDIUM — pattern implicite seulement | Absent comme pattern nommé |
-| `allowed-tools: Bash(tool:*)` wildcard dans skills | HIGH — seul format space-delimited documenté | `guide/ultimate-guide.md:6343` |
-| `spinnerVerbs` + `spinnerTipsOverride` + `excludeDefault` | MEDIUM — dans releases.md seulement | `guide/claude-code-releases.md:323` |
-| Hooks: 1 script Python central + config layering | MEDIUM — hooks de base couverts, pas ce pattern | Absent |
-| `plansDirectory` | LOW — dans releases.md seulement | `guide/claude-code-releases.md:110` |
-| `enableAllProjectMcpServers` | LOW | Absent |
+**Puntuación General**: **4/5 (Alto Valor)**
 
-### Déjà couverts dans le guide
+---
 
-| Pattern | Localisation |
-|---------|-------------|
-| `memory: project/user/local` | `ultimate-guide.md:5646` (corrigé dans eval 069) |
+## Análisis de Brechas
+
+### Ausentes de la guía (`ultimate-guide.md`)
+
+| Patrón | Nivel de Brecha | Ubicación actual |
+|--------|----------------|------------------|
+| Self-evolving agent (el agente actualiza sus skills) | ALTO — patrón inédito | Ausente |
+| Command → Agent → Skills (nombrado + ejemplificado) | MEDIO — patrón solo implícito | Ausente como patrón nombrado |
+| `allowed-tools: Bash(tool:*)` wildcard en skills | ALTO — solo formato space-delimited documentado | `guide/ultimate-guide.md:6343` |
+| `spinnerVerbs` + `spinnerTipsOverride` + `excludeDefault` | MEDIO — solo en releases.md | `guide/claude-code-releases.md:323` |
+| Hooks: 1 script Python central + layering de configuración | MEDIO — hooks básicos cubiertos, no este patrón | Ausente |
+| `plansDirectory` | BAJO — solo en releases.md | `guide/claude-code-releases.md:110` |
+| `enableAllProjectMcpServers` | BAJO | Ausente |
+
+### Ya cubiertos en la guía
+
+| Patrón | Ubicación |
+|--------|-----------|
+| `memory: project/user/local` | `ultimate-guide.md:5646` (corregido en eval 069) |
 | `isolation: worktree` | `ultimate-guide.md:14277` |
 | `background: true` | `ultimate-guide.md:5798` |
-| Skills `context: fork` | Sections agents/skills |
-| Hooks basiques (PreToolUse, PostToolUse) | Section hooks |
+| Skills `context: fork` | Secciones de agents/skills |
+| Hooks básicos (PreToolUse, PostToolUse) | Sección de hooks |
 
 ---
 
-## Recommendations
+## Recomendaciones
 
-**Priorité 1 — High**: Documenter le pattern "Self-Evolving Agent"
-- Où: `guide/ultimate-guide.md` section agents (~ligne 5800)
-- Comment: Nouveau sous-pattern avec exemple `presentation-curator` (Step 5 du prompt)
-- Valeur: Pattern inédit qui différencie notre guide
+**Prioridad 1 — Alta**: Documentar el patrón "Self-Evolving Agent"
+- Dónde: `guide/ultimate-guide.md` sección de agents (~línea 5800)
+- Cómo: nuevo sub-patrón con ejemplo de `presentation-curator` (Step 5 del prompt)
+- Valor: patrón inédito que diferencia nuestra guía
 
-**Priorité 2 — High**: Documenter `allowed-tools: Bash(tool:*)` wildcard pour skills
-- Où: `guide/ultimate-guide.md:6343` (section allowed-tools skills)
-- Comment: Ajouter syntaxe wildcard + exemple `agent-browser`
-- Note: Plus puissant que space-delimited, permet scoping granulaire
+**Prioridad 2 — Alta**: Documentar `allowed-tools: Bash(tool:*)` wildcard para skills
+- Dónde: `guide/ultimate-guide.md:6343` (sección allowed-tools skills)
+- Cómo: agregar sintaxis wildcard + ejemplo `agent-browser`
+- Nota: más poderoso que space-delimited, permite scoping granular
 
-**Priorité 3 — Medium**: Nommer et documenter "Command → Agent → Skills"
-- Où: Section architecture / workflows agents
-- Comment: Ajouter le pattern comme archetype nommé avec diagramme
+**Prioridad 3 — Media**: Nombrar y documentar "Command → Agent → Skills"
+- Dónde: sección de arquitectura / workflows de agents
+- Cómo: agregar el patrón como arquetipo nombrado con diagrama
 
-**Priorité 4 — Low**: Compléter settings dans ultimate-guide
-- `spinnerVerbs` avec mode replace/add + `excludeDefault`
-- `plansDirectory` avec exemple
+**Prioridad 4 — Baja**: Completar settings en ultimate-guide
+- `spinnerVerbs` con modo replace/add + `excludeDefault`
+- `plansDirectory` con ejemplo
 - `enableAllProjectMcpServers`
 
 ---
 
-## Fact-Check
+## Verificación de Hechos
 
-| Affirmation | Vérifiée | Source |
-|-------------|----------|--------|
-| `spinnerVerbs` avec `mode: replace` est un setting officiel | ✅ | `guide/claude-code-releases.md:323` |
-| `plansDirectory` est un setting officiel | ✅ | `guide/claude-code-releases.md:110` |
-| 16 hook events officiels | ✅ | `examples/hooks/README.md`, HOOKS-README |
-| `allowed-tools` supporte la syntaxe wildcard `Bash(tool:*)` | ✅ | `code.claude.com/docs/en/skills` (official) |
-| Self-evolving agent pattern (agent met à jour ses skills) | ✅ | Code présent dans `presentation-curator.md` Step 5 |
+| Afirmación | Verificada | Fuente |
+|------------|-----------|--------|
+| `spinnerVerbs` con `mode: replace` es un setting oficial | ✅ | `guide/claude-code-releases.md:323` |
+| `plansDirectory` es un setting oficial | ✅ | `guide/claude-code-releases.md:110` |
+| 16 hook events oficiales | ✅ | `examples/hooks/README.md`, HOOKS-README |
+| `allowed-tools` soporta la sintaxis wildcard `Bash(tool:*)` | ✅ | `code.claude.com/docs/en/skills` (oficial) |
+| Patrón de self-evolving agent (el agente actualiza sus skills) | ✅ | Código presente en `presentation-curator.md` Step 5 |
 
-**Corrections**: Aucune — tous les patterns sont vérifiables directement dans les fichiers.
+**Correcciones**: Ninguna — todos los patrones son verificables directamente en los archivos.
 
 ---
 
-## Decision
+## Decisión
 
-- **Score final**: 4/5 (High Value)
-- **Action**: Intégrer — 2 patterns à haute valeur ajoutée (self-evolving agent + allowed-tools wildcard)
-- **Confiance**: Haute
+- **Puntuación final**: 4/5 (Alto Valor)
+- **Acción**: Integrar — 2 patrones de alto valor agregado (self-evolving agent + allowed-tools wildcard)
+- **Confianza**: Alta

@@ -1,10 +1,10 @@
-# Review Comment Template
+# Plantilla de Comentario de Revisión
 
-Use this template to generate GitHub PR review comments. Fill in each section based on the code-reviewer agent output. Comments are posted in **English** (international audience).
+Usa esta plantilla para generar comentarios de revisión de PR en GitHub. Completa cada sección basándote en la salida del agente code-reviewer. Los comentarios se publican en **inglés** (audiencia internacional).
 
 ---
 
-## Template
+## Plantilla
 
 ```markdown
 ## Review
@@ -13,33 +13,33 @@ Use this template to generate GitHub PR review comments. Fill in each section ba
 
 ### Summary
 
-{1–2 sentences: overall assessment. Be direct — what's the main takeaway?}
+{1–2 oraciones: evaluación general. Sé directo — ¿cuál es la conclusión principal?}
 
 ### Critical Issues
 
-{List blocking issues that must be fixed before merge. For each:}
-{- `file:42` — Description of the problem. Why it matters. Suggested fix.}
+{Lista de problemas bloqueantes que deben corregirse antes del merge. Para cada uno:}
+{- `file:42` — Descripción del problema. Por qué importa. Corrección sugerida.}
 
-{If none: "None found."}
+{Si no hay: "None found."}
 
 ### Important Issues
 
-{List significant issues that should be fixed. For each:}
-{- `file:42` — Description. Why it matters. Suggested fix.}
+{Lista de problemas significativos que deberían corregirse. Para cada uno:}
+{- `file:42` — Descripción. Por qué importa. Corrección sugerida.}
 
-{If none: "None found."}
+{Si no hay: "None found."}
 
 ### Suggestions
 
-{List nice-to-haves and minor improvements. For each:}
-{- Description. Context. Optional fix.}
+{Lista de mejoras opcionales y ajustes menores. Para cada uno:}
+{- Descripción. Contexto. Corrección opcional.}
 
-{If none: omit this section.}
+{Si no hay: omitir esta sección.}
 
 ### What's Good
 
-{Always include at least 1 positive point. Be specific — what works well and why.}
-{- Description of what's done right.}
+{Siempre incluir al menos 1 punto positivo. Sé específico — qué funciona bien y por qué.}
+{- Descripción de lo que se hizo correctamente.}
 
 ---
 *Automated review via Claude Code `/pr-triage` — add your project-specific checks in SKILL.md*
@@ -47,16 +47,16 @@ Use this template to generate GitHub PR review comments. Fill in each section ba
 
 ---
 
-## Formatting Rules
+## Reglas de Formato
 
-**Citation format**: `file:42` or `` `code snippet` `` for inline references
+**Formato de citación**: `file:42` o `` `fragmento de código` `` para referencias inline
 
-**Issue severity**:
-- Critical: security vulnerability, data loss risk, broken functionality, missing test for new feature
-- Important: error handling gap, performance regression, scope creep, missing validation
-- Suggestion: naming, DRY opportunity, documentation, style
+**Severidad de problemas**:
+- Crítico: vulnerabilidad de seguridad, riesgo de pérdida de datos, funcionalidad rota, test faltante para nueva funcionalidad
+- Importante: brecha en manejo de errores, regresión de rendimiento, scope creep, validación faltante
+- Sugerencia: naming, oportunidad de DRY, documentación, estilo
 
-**Tone**: Professional, constructive, factual. Challenge the code, not the person.
-No superlatives ("great", "amazing", "perfect"). No filler ("as mentioned", "it's worth noting").
+**Tono**: Profesional, constructivo, factual. Cuestiona el código, no a la persona.
+Sin superlativos ("excelente", "increíble", "perfecto"). Sin relleno ("como se mencionó", "vale la pena notar").
 
-**Length**: Aim for 200–400 words. Long enough to be useful, short enough to be read.
+**Extensión**: Apunta a 200–400 palabras. Suficientemente largo para ser útil, suficientemente corto para ser leído.

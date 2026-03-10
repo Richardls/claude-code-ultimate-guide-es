@@ -1,17 +1,17 @@
 # Scripts
 
-This directory contains executable scripts for deterministic, repeatable tasks.
+Este directorio contiene scripts ejecutables para tareas determinísticas y repetibles.
 
-## Guidelines
+## Directrices
 
-- Scripts should be self-contained and well-documented
-- Include usage examples in script headers
-- Handle errors gracefully with clear messages
-- Use appropriate exit codes (0 for success, 1 for failure)
+- Los scripts deben ser autocontenidos y estar bien documentados
+- Incluye ejemplos de uso en los encabezados de los scripts
+- Maneja errores de forma elegante con mensajes claros
+- Usa códigos de salida apropiados (0 para éxito, 1 para fallo)
 
-## Files
+## Archivos
 
-Add your scripts here. Examples:
-- `generate.py` - Main generation script
-- `validate.py` - Validation utilities
-- `transform.py` - Data transformation helpers
+Agrega tus scripts aquí. Ejemplos:
+- `generate.py` - Script principal de generación
+- `validate.py` - Utilidades de validación
+- `transform.py` - Helpers de transformación de datos

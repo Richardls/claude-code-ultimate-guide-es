@@ -1,85 +1,85 @@
-# Claude Code — For Product Managers & Product Designers
+# Claude Code — Para Product Managers y Product Designers
 
-> You don't need to become a developer to get value from Claude Code. But understanding what it does — and what it can do for you directly — changes how you work with your team and what you can ship yourself.
-
----
-
-## Two distinct use cases
-
-**1. You work alongside developers who use Claude Code**
-Understanding the tool helps you write better specs, unblock faster, and have more grounded conversations about effort and trade-offs.
-
-**2. You want to use it yourself**
-"Vibe coding" is real. PMs are increasingly prototyping features, writing scripts, and generating data analyses without a developer. Claude Code makes this accessible if you're willing to learn the basics.
+> No necesitas convertirte en desarrollador para obtener valor de Claude Code. Pero entender qué hace — y qué puede hacer por ti directamente — cambia la forma en que trabajas con tu equipo y lo que puedes entregar por tu cuenta.
 
 ---
 
-## If you work with developers who use Claude Code
+## Dos casos de uso distintos
 
-### What changes for your workflow
+**1. Trabajas junto a desarrolladores que usan Claude Code**
+Entender la herramienta te ayuda a escribir mejores specs, desbloquear más rápido y tener conversaciones más fundamentadas sobre esfuerzo y compromisos.
 
-**Specs become context** — Your PRD, acceptance criteria, and edge cases can live in a `CLAUDE.md` file at the root of a feature branch. The developer's Claude Code instance reads it automatically. Better specs = less back-and-forth.
-
-**You can review AI-assisted work** — When a developer says "Claude wrote most of this," you can ask Claude Code to explain what was generated, why, and what the trade-offs are. No code reading required.
-
-**Velocity expectations shift** — Boilerplate, tests, documentation, migrations: these take a fraction of the time with Claude Code. If your sprint estimates still reflect pre-AI effort, they're wrong.
-
-### The one thing worth reading
-
-WP05 — Deploying with a Team *(whitepaper, coming soon)* — specifically the adoption phases section. Understanding the Champion → Pilot → Team rollout pattern helps you plan feature releases that depend on the team being productive with AI tooling.
+**2. Quieres usarlo tú mismo**
+El "vibe coding" es real. Los PMs cada vez más están prototipando funcionalidades, escribiendo scripts y generando análisis de datos sin un desarrollador. Claude Code lo hace accesible si estás dispuesto a aprender lo básico.
 
 ---
 
-## If you want to use Claude Code yourself
+## Si trabajas con desarrolladores que usan Claude Code
 
-### What you can do without coding experience
+### Qué cambia en tu flujo de trabajo
 
-- **Prototype a feature** — describe what you want, Claude Code generates a working demo
-- **Query your data** — write SQL or Python scripts by describing what you need in plain language
-- **Automate repetitive tasks** — Excel → CSV → formatted report, without asking a developer
-- **Generate test cases** — paste an acceptance criteria, get a test suite
-- **Understand existing code** — "What does this function do?" works better than Stack Overflow for your codebase
+**Las specs se convierten en contexto** — Tu PRD, criterios de aceptación y casos borde pueden vivir en un archivo `CLAUDE.md` en la raíz de una rama de funcionalidad. La instancia de Claude Code del desarrollador lo lee automáticamente. Mejores specs = menos ida y vuelta.
 
-### What you actually need to get started
+**Puedes revisar trabajo asistido por IA** — Cuando un desarrollador dice "Claude escribió la mayor parte de esto," puedes pedirle a Claude Code que explique qué se generó, por qué y cuáles son los compromisos. No se requiere lectura de código.
 
-1. Install Claude Code (5 min) → [Guide Ch.1.1](../guide/ultimate-guide.md#11-installation)
-2. Learn the one prompt formula → [Guide Ch.2.8 — Structured Prompting](../guide/ultimate-guide.md#28-structured-prompting-with-xml-tags)
-3. Understand how to give it context → [Guide Ch.3.1 — CLAUDE.md](../guide/ultimate-guide.md#31-memory-files-claudemd)
+**Las expectativas de velocidad cambian** — Boilerplate, pruebas, documentación, migraciones: todo esto toma una fracción del tiempo con Claude Code. Si tus estimaciones de sprint aún reflejan el esfuerzo pre-IA, están equivocadas.
 
-That's it for the first week.
+### Lo único que vale la pena leer
 
-### The learning curve is real — here's how to manage it
-
-WP09 — Learning with AI (UVAL Protocol) *(whitepaper, coming soon)* was written specifically for this. The UVAL framework (Understand / Verify / Apply / Learn) is a structured approach to building real competency rather than copy-pasting outputs you don't understand.
-
-Key insight: **comprehension debt** is the risk. Using Claude Code to ship features you don't understand creates fragility. The protocol helps you stay in control.
+WP05 — Desplegando con un Equipo *(whitepaper, próximamente)* — específicamente la sección de fases de adopción. Entender el patrón Campeón → Piloto → Despliegue al equipo te ayuda a planificar lanzamientos de funcionalidades que dependen de que el equipo sea productivo con herramientas de IA.
 
 ---
 
-## What's NOT for you in this guide
+## Si quieres usar Claude Code tú mismo
 
-This guide is primarily for developers. Most of chapters 4-9 (Agents, Skills, Hooks, MCP, Advanced Patterns) will be irrelevant to you unless you're going deep.
+### Qué puedes hacer sin experiencia en programación
 
-For general Claude productivity (writing, research, analysis, meeting prep):
-→ **[Claude Cowork Guide](https://github.com/FlorianBruniaux/claude-cowork-guide)** — designed specifically for non-developers
+- **Prototipar una funcionalidad** — describe lo que quieres, Claude Code genera una demo funcional
+- **Consultar tus datos** — escribe scripts SQL o Python describiendo lo que necesitas en lenguaje natural
+- **Automatizar tareas repetitivas** — Excel → CSV → reporte formateado, sin pedirle a un desarrollador
+- **Generar casos de prueba** — pega un criterio de aceptación, obtén un suite de pruebas
+- **Entender código existente** — "¿Qué hace esta función?" funciona mejor que Stack Overflow para tu código base
+
+### Lo que realmente necesitas para empezar
+
+1. Instalar Claude Code (5 min) → [Guía Cap.1.1](../guide/ultimate-guide.md#11-installation)
+2. Aprender la fórmula de un prompt → [Guía Cap.2.8 — Prompting Estructurado](../guide/ultimate-guide.md#28-structured-prompting-with-xml-tags)
+3. Entender cómo darle contexto → [Guía Cap.3.1 — CLAUDE.md](../guide/ultimate-guide.md#31-memory-files-claudemd)
+
+Eso es todo para la primera semana.
+
+### La curva de aprendizaje es real — así la manejas
+
+WP09 — Aprendiendo con IA (Protocolo UVAL) *(whitepaper, próximamente)* fue escrito específicamente para esto. El framework UVAL (Understand / Verify / Apply / Learn) es un enfoque estructurado para construir competencia real en lugar de copiar y pegar outputs que no entiendes.
+
+Perspectiva clave: **la deuda de comprensión** es el riesgo. Usar Claude Code para entregar funcionalidades que no entiendes crea fragilidad. El protocolo te ayuda a mantener el control.
 
 ---
 
-## Recommended reading (30 min)
+## Lo que NO es para ti en esta guía
 
-| Document | Time | If you're... |
+Esta guía es principalmente para desarrolladores. La mayoría de los capítulos 4-9 (Agents, Skills, Hooks, MCP, Patrones Avanzados) serán irrelevantes para ti a menos que vayas a profundizar.
+
+Para productividad general con Claude (escritura, investigación, análisis, preparación de reuniones):
+> **[Claude Cowork Guide](https://github.com/FlorianBruniaux/claude-cowork-guide)** — diseñada específicamente para no-desarrolladores
+
+---
+
+## Lectura recomendada (30 min)
+
+| Documento | Tiempo | Si estás... |
 |----------|------|-------------|
-| WP09 — Learning with AI *(coming soon)* | 30 min | Considering using CC yourself |
-| [Guide Ch.1.1-1.3](../guide/ultimate-guide.md#11-installation) | 20 min | Ready to install and try |
-| WP05 — Team Deployment *(coming soon)* | 25 min | Working with a dev team that uses CC |
+| WP09 — Aprendiendo con IA *(próximamente)* | 30 min | Considerando usar CC tú mismo |
+| [Guía Cap.1.1-1.3](../guide/ultimate-guide.md#11-installation) | 20 min | Listo para instalar y probar |
+| WP05 — Despliegue en Equipo *(próximamente)* | 25 min | Trabajando con un equipo de dev que usa CC |
 
 ---
 
-## Quick links
+## Enlaces rápidos
 
-- [Claude Cowork Guide](https://github.com/FlorianBruniaux/claude-cowork-guide) — for non-dev Claude usage
-- WP09 — Learning with AI *(coming soon)*
-- [Guide Ch.1 — Quick Start](../guide/ultimate-guide.md#1-quick-start-day-1)
-- [Cheatsheet](../guide/cheatsheet.md) — daily reference once you're started
+- [Claude Cowork Guide](https://github.com/FlorianBruniaux/claude-cowork-guide) — para uso de Claude por no-devs
+- WP09 — Aprendiendo con IA *(próximamente)*
+- [Guía Cap.1 — Inicio Rápido](../guide/ultimate-guide.md#1-quick-start-day-1)
+- [Cheatsheet](../guide/cheatsheet.md) — referencia diaria una vez que hayas empezado
 
-← [Back to main README](../README.md)
+← [Volver al README principal](../README.md)

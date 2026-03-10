@@ -1,84 +1,84 @@
-# compound-engineering (Every.to) - Resource Evaluation
+# compound-engineering (Every.to) - Evaluación de Recurso
 
-**Evaluated**: 2026-03-04
-**Source**: https://github.com/EveryInc/every-marketplace (plugin compound-engineering)
-**Article**: https://every.to/p/the-compound-engineering-philosophy (Kieran Klaassen, Every.to)
-**Type**: Claude Code Plugin (agents + commands + skills) + Engineering Philosophy
-**License**: MIT
-**Status**: Active — prod-tested at Every.to on Cora (their flagship AI product)
-
----
-
-## Executive Summary
-
-**Final Score**: **4/5 (HIGH VALUE)**
-
-Compound Engineering is a production-tested engineering philosophy from Every.to, implemented as a full Claude Code plugin: 29 specialized review agents, 22 workflow commands, 20 domain skills. The philosophy formalizes a Plan → Work → Review → Compound loop with explicit 50/50 allocation between feature work and system improvement. Several patterns are absent from the guide and portable without installing the plugin: Named Perspective Agents (DHH, Kent Beck as opinion shortcuts), Swarm Mode (ad-hoc parallel reviewers), Skill Quality Gates (explicit checklist beyond frontmatter), and the Brainstorm-before-planning workflow. The multi-tool AI converter (Claude → GPT-4 → Gemini syntax) is innovative but out of scope for this guide.
+**Evaluado**: 2026-03-04
+**Fuente**: https://github.com/EveryInc/every-marketplace (plugin compound-engineering)
+**Artículo**: https://every.to/p/the-compound-engineering-philosophy (Kieran Klaassen, Every.to)
+**Tipo**: Plugin de Claude Code (agents + commands + skills) + Filosofía de Ingeniería
+**Licencia**: MIT
+**Estado**: Activo — probado en producción en Every.to con Cora (su producto insignia de IA)
 
 ---
 
-## Resource Overview
+## Resumen Ejecutivo
 
-### Plugin Structure
+**Puntuación Final**: **4/5 (HIGH VALUE)**
 
-| Component | Count | Examples |
-|-----------|-------|---------|
+Compound Engineering es una filosofía de ingeniería probada en producción por Every.to, implementada como un plugin completo de Claude Code: 29 agentes de revisión especializados, 22 comandos de flujo de trabajo, 20 skills de dominio. La filosofía formaliza un loop Plan → Work → Review → Compound con una asignación explícita 50/50 entre trabajo de features y mejora del sistema. Varios patrones están ausentes de la guía y son portables sin instalar el plugin: Named Perspective Agents (DHH, Kent Beck como atajos de opinión), Swarm Mode (revisores paralelos ad-hoc), Skill Quality Gates (checklist explícita más allá del frontmatter), y el flujo de trabajo Brainstorm-before-planning. El convertidor multi-herramienta de IA (sintaxis Claude → GPT-4 → Gemini) es innovador pero está fuera del alcance de esta guía.
+
+---
+
+## Descripción del Recurso
+
+### Estructura del Plugin
+
+| Componente | Cantidad | Ejemplos |
+|------------|----------|---------|
 | Agents | 29 | DHH reviewer, Kent Beck reviewer, swarm orchestrator |
 | Commands | 22 | /workflows:plan, /workflows:work, /workflows:review, /workflows:compound |
 | Skills | 20 | security, performance, architecture, accessibility |
-| Directory structure | 4 | docs/brainstorms/, docs/plans/, docs/solutions/, todos/ |
+| Estructura de directorios | 4 | docs/brainstorms/, docs/plans/, docs/solutions/, todos/ |
 
-### Core Concepts
+### Conceptos Centrales
 
-- **Plan → Work → Review → Compound loop**: 40% plan, 10% implement, 40% review, 10% compound
-- **50/50 rule**: Half time building features, half improving the system
-- **Named Perspective Agents**: Agents named after known engineers (DHH, Kent Beck) as compact opinion shortcuts
-- **Swarm Mode**: On-demand parallel specialist review, no predefined team structure
-- **Brainstorm-before-planning**: Check existing brainstorms before creating a plan, avoid re-solving solved problems
-- **Docs-as-memory**: Structured directory hierarchy replaces ad-hoc CLAUDE.md sprawl
+- **Loop Plan → Work → Review → Compound**: 40% planificar, 10% implementar, 40% revisar, 10% compound
+- **Regla 50/50**: La mitad del tiempo construyendo features, la otra mitad mejorando el sistema
+- **Named Perspective Agents**: Agentes con nombres de ingenieros conocidos (DHH, Kent Beck) como atajos compactos de opinión
+- **Swarm Mode**: Revisión paralela de especialistas bajo demanda, sin estructura de equipo predefinida
+- **Brainstorm-before-planning**: Verificar brainstorms existentes antes de crear un plan, evitar resolver problemas ya resueltos
+- **Docs-as-memory**: Jerarquía de directorios estructurada reemplaza la expansión ad-hoc de CLAUDE.md
 
-### Production Context
+### Contexto de Producción
 
-Compound Engineering runs in production at Every.to on Cora, their AI-native note-taking and knowledge product. Kieran Klaassen is a founding engineer. The patterns described come from a live codebase, not a theoretical framework.
-
----
-
-## Evaluation
-
-### Score: 4/5 (HIGH VALUE)
-
-**Justification**:
-
-1. **Credible source**: Every.to is a serious AI-native company. Kieran Klaassen is a practitioner, not a blogger. The plugin is open-source and contains real agents with real prompts, not marketing copy.
-
-2. **Portable patterns**: Named Perspective Agents, Swarm Mode, Skill Quality Gates, and the Brainstorm-before-planning workflow all work with any Claude Code setup. Zero dependency on the plugin itself.
-
-3. **Real implementation**: 29 agents means 29 actual system prompts you can read and learn from. Most Claude Code content describes patterns without showing real implementations. This one shows the code.
-
-4. **Novel patterns**: Named Perspective Agents and Swarm Mode are not documented anywhere in the current guide. Both are immediately applicable and distinct from existing patterns (scope-focused agents, agent teams).
-
-5. **Philosophy depth**: The 50/50 allocation rule and the adoption ladder (stages 0-5) are concrete decision tools, not vague recommendations.
-
-**Why not 5/5**:
-
-- No quantified metrics — no "X% improvement" in shipping velocity, review catch rate, or defect rate. All claims are qualitative.
-- Named Perspective Agents are opinion-based — whether a DHH agent reliably encodes "fat models, thin controllers" depends on Claude's training, which varies by version.
-- Several agents are short (<20 lines) and may not be more effective than a well-crafted inline prompt.
-- The multi-tool AI converter is the most novel feature but is completely out of scope for this guide.
-
-### Caveats
-
-- **Named personas risk drift**: DHH's opinions evolve. A static "DHH agent" may become outdated or diverge from his current thinking as Claude's training data shifts.
-- **Swarm vs Teams**: Swarm Mode (ad-hoc) and Agent Teams (persistent, coordinated) solve different problems. Conflating them is a common confusion point.
-- **Plugin install not required**: Installing the plugin adds 29 agents + 22 commands to every project, which may be excessive. The patterns work without it.
+Compound Engineering se ejecuta en producción en Every.to con Cora, su producto nativo de IA para toma de notas y gestión de conocimiento. Kieran Klaassen es ingeniero fundador. Los patrones descritos provienen de un codebase en vivo, no de un framework teórico.
 
 ---
 
-## Portable Patterns
+## Evaluación
+
+### Puntuación: 4/5 (HIGH VALUE)
+
+**Justificación**:
+
+1. **Fuente creíble**: Every.to es una empresa seria nativa de IA. Kieran Klaassen es un practicante, no un blogger. El plugin es open-source y contiene agentes reales con prompts reales, no texto de marketing.
+
+2. **Patrones portables**: Named Perspective Agents, Swarm Mode, Skill Quality Gates y el flujo de trabajo Brainstorm-before-planning funcionan con cualquier configuración de Claude Code. Cero dependencia del plugin en sí.
+
+3. **Implementación real**: 29 agentes significa 29 system prompts reales que puedes leer y de los que puedes aprender. La mayoría del contenido de Claude Code describe patrones sin mostrar implementaciones reales. Este sí muestra el código.
+
+4. **Patrones novedosos**: Named Perspective Agents y Swarm Mode no están documentados en ninguna parte de la guía actual. Ambos son aplicables de inmediato y distintos de los patrones existentes (agentes enfocados en alcance, equipos de agentes).
+
+5. **Profundidad filosófica**: La regla de asignación 50/50 y la escalera de adopción (etapas 0-5) son herramientas de decisión concretas, no recomendaciones vagas.
+
+**Por qué no 5/5**:
+
+- Sin métricas cuantificadas — no hay "X% de mejora" en velocidad de shipping, tasa de captura en revisión o tasa de defectos. Todas las afirmaciones son cualitativas.
+- Los Named Perspective Agents son basados en opinión — si un agente DHH codifica de forma confiable "fat models, thin controllers" depende del entrenamiento de Claude, que varía según la versión.
+- Varios agentes son cortos (<20 líneas) y pueden no ser más efectivos que un prompt inline bien elaborado.
+- El convertidor multi-herramienta de IA es la feature más novedosa pero está completamente fuera del alcance de esta guía.
+
+### Advertencias
+
+- **Las personas nombradas tienen riesgo de drift**: Las opiniones de DHH evolucionan. Un "agente DHH" estático puede volverse obsoleto o divergir de su pensamiento actual conforme cambian los datos de entrenamiento de Claude.
+- **Swarm vs Teams**: Swarm Mode (ad-hoc) y Agent Teams (persistentes, coordinados) resuelven problemas diferentes. Confundirlos es un punto de confusión común.
+- **No se requiere instalar el plugin**: Instalar el plugin agrega 29 agentes + 22 comandos a cada proyecto, lo cual puede ser excesivo. Los patrones funcionan sin él.
+
+---
+
+## Patrones Portables
 
 ### 1. Named Perspective Agents
 
-Instead of generic "reviewer" agents, name agents after engineers whose views you want represented:
+En lugar de agentes genéricos de "reviewer", nombra a los agentes según ingenieros cuyas perspectivas quieres representar:
 
 ```markdown
 ---
@@ -87,82 +87,82 @@ description: Review code from DHH's perspective (Rails conventions, fat models, 
 ---
 ```
 
-The name serves as a compressed prompt — it bundles a recognizable set of opinions into a single token rather than spelling them out. Works for: DHH (Rails, REST), Kent Beck (TDD, simplicity), Martin Fowler (refactoring, patterns).
+El nombre sirve como un prompt comprimido — empaqueta un conjunto reconocible de opiniones en un solo token en lugar de explicitarlas. Funciona para: DHH (Rails, REST), Kent Beck (TDD, simplicidad), Martin Fowler (refactoring, patrones).
 
-**Constraint**: Only works for engineers whose views Claude has been trained on and whose opinions map to a distinct, stable style.
+**Restricción**: Solo funciona para ingenieros cuyas opiniones Claude ha sido entrenado para conocer y cuyas opiniones se mapean a un estilo distinto y estable.
 
 ### 2. Swarm Mode
 
-On-demand parallel review across multiple specialists, without predefined coordination:
+Revisión paralela bajo demanda entre múltiples especialistas, sin coordinación predefinida:
 
 ```bash
 /slfg                      # Start swarm
 /workflows:review --swarm  # Launch all relevant reviewers in parallel
 ```
 
-Unlike Agent Teams (which have a persistent lead + member structure), swarm is stateless: each reviewer gets the PR/diff independently, reports findings, and the human synthesizes. Best for: final review before merge, unfamiliar codebase areas, thoroughness over coordination.
+A diferencia de Agent Teams (que tienen una estructura persistente de líder + miembros), swarm no tiene estado: cada revisor recibe el PR/diff de forma independiente, reporta hallazgos, y el humano sintetiza. Ideal para: revisión final antes de merge, áreas desconocidas del codebase, exhaustividad sobre coordinación.
 
 ### 3. Skill Quality Gates
 
-Beyond frontmatter validation, Compound Engineering defines explicit content quality criteria for skills:
+Más allá de la validación de frontmatter, Compound Engineering define criterios explícitos de calidad de contenido para skills:
 
-- Frontmatter must include name, description, allowed-tools
-- "When to Apply" section is required (not optional)
-- Methodology must be structured (steps, not paragraphs)
-- No TODOs or placeholder language
-- allowed-tools scoped to minimum necessary
-- Output format must be documented
-- No AskUserQuestion in cross-platform skills
+- El frontmatter debe incluir name, description, allowed-tools
+- La sección "When to Apply" es obligatoria (no opcional)
+- La metodología debe estar estructurada (pasos, no párrafos)
+- Sin TODOs ni lenguaje de placeholder
+- allowed-tools con alcance al mínimo necesario
+- El formato de salida debe estar documentado
+- Sin AskUserQuestion en skills cross-platform
 
-### 4. Brainstorm-before-planning Workflow
+### 4. Flujo de Trabajo Brainstorm-before-planning
 
-Before creating a plan, check if a brainstorm already exists:
+Antes de crear un plan, verifica si ya existe un brainstorm:
 
 ```
-docs/brainstorms/    <- Thinking documents (problem exploration)
-docs/plans/          <- Active implementation plans
-docs/solutions/      <- Solved problems with context
-todos/               <- Task tracking
+docs/brainstorms/    <- Documentos de pensamiento (exploración del problema)
+docs/plans/          <- Planes de implementación activos
+docs/solutions/      <- Problemas resueltos con contexto
+todos/               <- Seguimiento de tareas
 ```
 
-Agent instruction: "Before creating a plan for X, check docs/brainstorms/ for existing thinking on this topic."
+Instrucción para el agente: "Before creating a plan for X, check docs/brainstorms/ for existing thinking on this topic."
 
 ---
 
-## Gap Analysis
+## Análisis de Brechas
 
-### Current Guide Coverage (Before Integration)
+### Cobertura Actual de la Guía (Antes de Integración)
 
-| Pattern | Coverage |
-|---------|---------|
-| Compound Engineering philosophy | Partial (added in recent release, loop + plugin) |
-| Named Perspective Agents | Not documented |
-| Swarm Mode | Not documented |
-| Skill Quality Gates (content criteria) | Not documented (frontmatter validation only) |
-| Brainstorm-before-planning workflow | Not documented |
-| Docs directory hierarchy (brainstorms/plans/) | Partial (solutions/ mentioned, not the full hierarchy) |
+| Patrón | Cobertura |
+|--------|-----------|
+| Filosofía Compound Engineering | Parcial (agregada en release reciente, loop + plugin) |
+| Named Perspective Agents | No documentado |
+| Swarm Mode | No documentado |
+| Skill Quality Gates (criterios de contenido) | No documentado (solo validación de frontmatter) |
+| Flujo de trabajo Brainstorm-before-planning | No documentado |
+| Jerarquía de directorios de docs (brainstorms/plans/) | Parcial (solutions/ mencionado, no la jerarquía completa) |
 
-### Post-Integration Target
+### Objetivo Post-Integración
 
-- Named Perspective Agents: subsection after Pat Cullen Multi-Agent Code Review example
-- Swarm vs Sequential: comparison table after Agent Teams decision tree
-- Skill Quality Gates: checklist after "Validating Skills" section
-- Compound Engineering expansion: brainstorm workflow + docs hierarchy added to existing CE section
+- Named Perspective Agents: subsección después del ejemplo Pat Cullen Multi-Agent Code Review
+- Swarm vs Sequential: tabla comparativa después del árbol de decisión de Agent Teams
+- Skill Quality Gates: checklist después de la sección "Validating Skills"
+- Expansión de Compound Engineering: flujo de trabajo brainstorm + jerarquía de docs agregados a la sección CE existente
 
 ---
 
-## Integration Details
+## Detalles de Integración
 
-### Placement
+### Ubicación
 
-| Insert | Section | After |
-|--------|---------|-------|
-| 1A Named Perspective | 3.x Multi-Agent | Pat Cullen example (~l.6406) |
-| 1B Swarm vs Sequential | 9.20 Agent Teams | Decision tree (~l.19643) |
+| Inserción | Sección | Después de |
+|-----------|---------|------------|
+| 1A Named Perspective | 3.x Multi-Agent | Ejemplo Pat Cullen (~l.6406) |
+| 1B Swarm vs Sequential | 9.20 Agent Teams | Árbol de decisión (~l.19643) |
 | 1C Skill Quality Gates | 5.2 Skills | Validating Skills (~l.6720) |
-| 1D CE Expansion | 3.x CE Philosophy | Plugin paragraph (~l.4455) |
+| 1D Expansión CE | 3.x CE Philosophy | Párrafo del plugin (~l.4455) |
 
-### reference.yaml keys to add
+### Claves a agregar en reference.yaml
 
 ```yaml
 named_perspective_agents: "guide/ultimate-guide.md:XXXX"
@@ -175,14 +175,14 @@ compound_engineering_score: "4/5 HIGH VALUE - 2026-03-04"
 
 ---
 
-## Sources
+## Fuentes
 
-| Source | Type | Date |
-|--------|------|------|
-| [every.to compound-engineering article](https://every.to/p/the-compound-engineering-philosophy) | Primary — authored by Kieran Klaassen | 2026 |
-| [EveryInc/every-marketplace](https://github.com/EveryInc/every-marketplace) | Plugin source (agents, commands, skills) | 2026-03-04 |
-| Every.to Cora product | Production context | Ongoing |
+| Fuente | Tipo | Fecha |
+|--------|------|-------|
+| [Artículo compound-engineering de every.to](https://every.to/p/the-compound-engineering-philosophy) | Primaria — escrita por Kieran Klaassen | 2026 |
+| [EveryInc/every-marketplace](https://github.com/EveryInc/every-marketplace) | Código fuente del plugin (agents, commands, skills) | 2026-03-04 |
+| Producto Cora de Every.to | Contexto de producción | En curso |
 
 ---
 
-**End of Evaluation**
+**Fin de la Evaluación**

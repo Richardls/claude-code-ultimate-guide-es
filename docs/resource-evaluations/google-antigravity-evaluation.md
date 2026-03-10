@@ -1,115 +1,115 @@
-# Resource Evaluation: Google Antigravity (Agent-First IDE)
+# Evaluación de Recurso: Google Antigravity (IDE Agent-First)
 
-**URL (trigger)**: https://www.linkedin.com/posts/prajwal-tomar-9472081a5_claude-code-antigravity-is-the-most-slept-on-activity-7428808594835558400-pui4
-**Primary Sources**: Google Codelabs, Google Cloud Blog, Bind AI, XDA Developers, npm (antigravity-claude-proxy)
-**Type**: IDE / Development Platform
-**Evaluated**: February 16, 2026
-**Score**: 3/5 (PERTINENT — complément utile)
-
----
-
-## Executive Summary
-
-Google Antigravity is an **agent-first IDE** (VS Code fork) launched late 2025 that shifts development from traditional code editing to autonomous agent-driven workflows. It represents a fundamentally different philosophy from Claude Code: maximum agent autonomy vs explicit developer control.
-
-**Why 3/5**: Not a direct integration with Claude Code, but a significant ecosystem player that our guide should acknowledge. The philosophical contrast (terminal-first vs agent-first) is educational for readers choosing their workflow. The antigravity-claude-proxy bridge creates a concrete connection.
+**URL (disparador)**: https://www.linkedin.com/posts/prajwal-tomar-9472081a5_claude-code-antigravity-is-the-most-slept-on-activity-7428808594835558400-pui4
+**Fuentes Primarias**: Google Codelabs, Google Cloud Blog, Bind AI, XDA Developers, npm (antigravity-claude-proxy)
+**Tipo**: IDE / Plataforma de Desarrollo
+**Evaluado**: 16 de febrero de 2026
+**Puntuación**: 3/5 (PERTINENTE — complemento útil)
 
 ---
 
-## Content Analysis
+## Resumen Ejecutivo
 
-### Key Facts (Verified)
+Google Antigravity es un **IDE agent-first** (fork de VS Code) lanzado a finales de 2025 que cambia el desarrollo del paradigma tradicional de edición de código a flujos de trabajo autónomos impulsados por agentes. Representa una filosofía fundamentalmente diferente de Claude Code: máxima autonomía del agente vs control explícito del desarrollador.
 
-1. **Architecture**: Agent-first IDE (VS Code fork) with three surfaces — Editor, Agent Manager, Browser integration
-2. **Multi-model**: Uses Gemini 3 Pro, Claude 4.5, Liquid AI simultaneously for different tasks
-3. **Skills ecosystem**: Community repos with 58 to 856+ skills (GitHub repos verified: rmyndharis/antigravity-skills, sickn33/antigravity-awesome-skills)
-4. **Pricing**: $20/month (bundled) or $80-90/month
-5. **Claude bridge**: `antigravity-claude-proxy` npm package — proxy server exposing Anthropic-compatible API backed by Antigravity's Cloud Code
+**Por qué 3/5**: No es una integración directa con Claude Code, pero es un actor significativo del ecosistema que nuestra guía debería reconocer. El contraste filosófico (terminal-first vs agent-first) es educativo para los lectores que eligen su flujo de trabajo. El puente antigravity-claude-proxy crea una conexión concreta.
 
-### Philosophy Comparison
+---
 
-| Dimension | Claude Code | Google Antigravity |
+## Análisis de Contenido
+
+### Datos Clave (Verificados)
+
+1. **Arquitectura**: IDE agent-first (fork de VS Code) con tres superficies — Editor, Agent Manager, integración con Browser
+2. **Multi-modelo**: Usa Gemini 3 Pro, Claude 4.5, Liquid AI simultáneamente para diferentes tareas
+3. **Ecosistema de skills**: Repos comunitarios con 58 a 856+ skills (repos de GitHub verificados: rmyndharis/antigravity-skills, sickn33/antigravity-awesome-skills)
+4. **Precios**: $20/mes (paquete) o $80-90/mes
+5. **Puente con Claude**: Paquete npm `antigravity-claude-proxy` — servidor proxy que expone API compatible con Anthropic respaldada por Cloud Code de Antigravity
+
+### Comparación de Filosofías
+
+| Dimensión | Claude Code | Google Antigravity |
 |-----------|-------------|-------------------|
-| **Paradigm** | Terminal-first, CLI-native | Agent-first, IDE-native |
-| **Developer control** | Explicit approval per edit | Higher autonomy, agents act independently |
-| **Context model** | Codebase-level via CLAUDE.md | Multi-surface (editor + browser + terminal) |
-| **CI/CD** | Native (headless, pipelines) | Not mature |
-| **Risk profile** | Predictable, conservative | Higher autonomy = higher risk of overstep |
-| **Multi-agent** | Agent Teams (v2.1+) | Built-in multi-agent orchestration |
-| **Skills** | `.claude/skills/` (YAML frontmatter) | Directory-based, different format |
-| **Pricing** | Max plan subscription | $20-90/month |
+| **Paradigma** | Terminal-first, nativo del CLI | Agent-first, nativo del IDE |
+| **Control del desarrollador** | Aprobación explícita por edición | Mayor autonomía, los agentes actúan independientemente |
+| **Modelo de contexto** | A nivel de codebase vía CLAUDE.md | Multi-superficie (editor + browser + terminal) |
+| **CI/CD** | Nativo (headless, pipelines) | No maduro |
+| **Perfil de riesgo** | Predecible, conservador | Mayor autonomía = mayor riesgo de sobrepaso |
+| **Multi-agente** | Agent Teams (v2.1+) | Orquestación multi-agente integrada |
+| **Skills** | `.claude/skills/` (frontmatter YAML) | Basado en directorios, formato diferente |
+| **Precios** | Suscripción plan Max | $20-90/mes |
 
 ---
 
-## Fact-Check
+## Verificación de Datos
 
-| Claim | Status | Source |
-|-------|--------|--------|
-| Antigravity = VS Code fork, agent-first | ✅ Verified | Google Codelabs, Google Cloud Blog |
-| Multi-model (Gemini + Claude + Liquid AI) | ✅ Verified | Multiple reviews, Vertu, Emergent.sh |
-| $20/month pricing | ✅ Verified | Vertu review, multiple sources |
-| Skills ecosystem (community repos) | ✅ Verified | GitHub repos (rmyndharis, sickn33, Sounder25) |
-| antigravity-claude-proxy exists | ✅ Verified | npm package, GitHub repo (badrisnarayanan) |
-| "50,000+ stars" (from LinkedIn post) | ⚠️ Unverifiable | Likely refers to Antigravity repo, not skills |
-| 32 min benchmark (vs 5-10 min Copilot) | ⚠️ Single source | addshore.com blog, not peer-reviewed |
-| Google official comparison page | ✅ Verified | cloud.google.com/blog (Antigravity vs Gemini CLI) |
-
----
-
-## Gap Analysis
-
-| Aspect | Our Guide | Gap? |
-|--------|-----------|------|
-| IDE-based tools (Cursor, Windsurf, Cline) | ✅ Section 6 | No |
-| Agent-first IDEs (Antigravity) | ❌ Not mentioned | **Yes** |
-| Claude Code vs Antigravity comparison | ❌ Not covered | **Yes** |
-| antigravity-claude-proxy bridge | ❌ Not documented | **Minor gap** |
-| Skills format comparison (SKILL.md vs AG skills) | ❌ Not covered | **Minor gap** |
-| Multi-model orchestration concept | ✅ Partially (Section 8) | No |
+| Afirmación | Estado | Fuente |
+|------------|--------|--------|
+| Antigravity = fork de VS Code, agent-first | ✅ Verificado | Google Codelabs, Google Cloud Blog |
+| Multi-modelo (Gemini + Claude + Liquid AI) | ✅ Verificado | Múltiples reseñas, Vertu, Emergent.sh |
+| Precio de $20/mes | ✅ Verificado | Reseña de Vertu, múltiples fuentes |
+| Ecosistema de skills (repos comunitarios) | ✅ Verificado | Repos de GitHub (rmyndharis, sickn33, Sounder25) |
+| antigravity-claude-proxy existe | ✅ Verificado | Paquete npm, repositorio de GitHub (badrisnarayanan) |
+| "50,000+ estrellas" (de publicación de LinkedIn) | ⚠️ No verificable | Probablemente se refiere al repo de Antigravity, no a skills |
+| Benchmark de 32 min (vs 5-10 min Copilot) | ⚠️ Fuente única | Blog de addshore.com, no revisado por pares |
+| Página oficial de comparación de Google | ✅ Verificado | cloud.google.com/blog (Antigravity vs Gemini CLI) |
 
 ---
 
-## Integration Recommendation
+## Análisis de Brechas
 
-### Where
-
-**Section 6.1**: New subsection after Section 6 (IDE-Based Tools), before Section 7.
-
-Title: `## 6.1 Google Antigravity (Agent-First IDE)`
-
-### What to Include
-
-1. **What it is** (3 lines): Agent-first IDE, VS Code fork, multi-agent orchestration
-2. **Philosophy comparison**: Terminal-first vs agent-first (table)
-3. **Bridge tool**: antigravity-claude-proxy npm package
-4. **Trade-offs**: Autonomy vs predictability, CI/CD maturity, cognitive overhead
-5. **When to consider**: Vibe coding, rapid prototyping, non-CLI workflows
-
-### What NOT to Include
-
-- No tutorial (out of scope — we document Claude Code, not competitors)
-- No skills migration guide (different ecosystems)
-- No pricing deep-dive (changes too fast)
-
-### Priority
-
-**Medium** — Not urgent, but a real gap in ecosystem coverage.
+| Aspecto | Nuestra Guía | ¿Brecha? |
+|---------|-------------|----------|
+| Herramientas basadas en IDE (Cursor, Windsurf, Cline) | ✅ Sección 6 | No |
+| IDEs agent-first (Antigravity) | ❌ No mencionado | **Sí** |
+| Comparación Claude Code vs Antigravity | ❌ No cubierto | **Sí** |
+| Puente antigravity-claude-proxy | ❌ No documentado | **Brecha menor** |
+| Comparación de formatos de skills (SKILL.md vs skills AG) | ❌ No cubierto | **Brecha menor** |
+| Concepto de orquestación multi-modelo | ✅ Parcialmente (Sección 8) | No |
 
 ---
 
-## Challenge (Technical-Writer)
+## Recomendación de Integración
 
-- **Score justified**: 3/5 correct. Not 4/5 because Antigravity is a separate tool, not a Claude Code integration. Not 2/5 because the philosophical contrast is genuinely educational.
-- **Risk of non-integration**: Readers comparing tools won't find Antigravity in our guide. The AI Coding Agents Matrix (Section 11) partially covers this, but lacks the nuanced comparison we can provide.
-- **Score adjusted**: 3/5 (unchanged)
+### Dónde
+
+**Sección 6.1**: Nueva subsección después de la Sección 6 (Herramientas Basadas en IDE), antes de la Sección 7.
+
+Título: `## 6.1 Google Antigravity (IDE Agent-First)`
+
+### Qué Incluir
+
+1. **Qué es** (3 líneas): IDE agent-first, fork de VS Code, orquestación multi-agente
+2. **Comparación de filosofías**: Terminal-first vs agent-first (tabla)
+3. **Herramienta puente**: Paquete npm antigravity-claude-proxy
+4. **Compromisos**: Autonomía vs predictibilidad, madurez de CI/CD, carga cognitiva
+5. **Cuándo considerarlo**: Vibe coding, prototipado rápido, flujos de trabajo no-CLI
+
+### Qué NO Incluir
+
+- Sin tutorial (fuera de alcance — documentamos Claude Code, no competidores)
+- Sin guía de migración de skills (ecosistemas diferentes)
+- Sin análisis profundo de precios (cambia demasiado rápido)
+
+### Prioridad
+
+**Media** — No es urgente, pero es una brecha real en la cobertura del ecosistema.
 
 ---
 
-## Decision
+## Cuestionamiento (Technical-Writer)
 
-| Criterion | Value |
-|-----------|-------|
-| **Final score** | 3/5 |
-| **Action** | Integrate as Section 6.1 in ai-ecosystem.md |
-| **Confidence** | High (multiple primary sources verified) |
-| **Priority** | Medium |
+- **Puntuación justificada**: 3/5 correcto. No 4/5 porque Antigravity es una herramienta separada, no una integración de Claude Code. No 2/5 porque el contraste filosófico es genuinamente educativo.
+- **Riesgo de no integración**: Los lectores que comparan herramientas no encontrarán Antigravity en nuestra guía. La Matriz de Agentes de Codificación con IA (Sección 11) cubre parcialmente esto, pero carece de la comparación matizada que podemos proporcionar.
+- **Puntuación ajustada**: 3/5 (sin cambios)
+
+---
+
+## Decisión
+
+| Criterio | Valor |
+|----------|-------|
+| **Puntuación final** | 3/5 |
+| **Acción** | Integrar como Sección 6.1 en ai-ecosystem.md |
+| **Confianza** | Alta (múltiples fuentes primarias verificadas) |
+| **Prioridad** | Media |

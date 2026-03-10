@@ -1,51 +1,51 @@
 ---
-title: "GitHub Actions Workflows for Claude Code"
-description: "Ready-to-use CI/CD workflows integrating Claude Code into GitHub Actions"
+title: "Workflows de GitHub Actions para Claude Code"
+description: "Workflows de CI/CD listos para usar que integran Claude Code en GitHub Actions"
 tags: [ci-cd, devops, template, workflows]
 ---
 
-# GitHub Actions Workflows for Claude Code
+# Workflows de GitHub Actions para Claude Code
 
-Ready-to-use GitHub Actions workflows that integrate Claude Code into your CI/CD pipeline.
+Workflows de GitHub Actions listos para usar que integran Claude Code en tu pipeline de CI/CD.
 
-## Prerequisites
+## Prerrequisitos
 
-1. **Install the Claude GitHub App** on your org/repo (required for Actions to comment on PRs/issues)
-2. **Add API Key Secret**: In your repo, go to Settings → Secrets and variables → Actions → New repository secret
-   - Name: `ANTHROPIC_API_KEY`
-   - Value: Your Anthropic API key from [console.anthropic.com](https://console.anthropic.com)
-3. **Copy Workflows**: Place these `.yml` files in `.github/workflows/` directory
-4. **Test**: Open a test PR or issue to see them run
+1. **Instala la Claude GitHub App** en tu organización/repositorio (requerido para que Actions comente en PRs/issues)
+2. **Agrega el Secreto de API Key**: En tu repositorio, ve a Settings → Secrets and variables → Actions → New repository secret
+   - Nombre: `ANTHROPIC_API_KEY`
+   - Valor: Tu API key de Anthropic desde [console.anthropic.com](https://console.anthropic.com)
+3. **Copia los Workflows**: Coloca estos archivos `.yml` en el directorio `.github/workflows/`
+4. **Prueba**: Abre un PR o issue de prueba para verlos en acción
 
-## Available Workflows
+## Workflows Disponibles
 
-### 1. Code Review — Prompt-Based (`claude-code-review.yml`) ⭐ Recommended
+### 1. Revisión de Código — Basada en Prompt (`claude-code-review.yml`) ⭐ Recomendado
 
-**Robust pattern** with externalized prompt, anti-hallucination protocol, and `/claude-review` on-demand trigger.
+**Patrón robusto** con prompt externalizado, protocolo anti-alucinación y disparador bajo demanda `/claude-review`.
 
-The review logic lives in `.github/prompts/code-review.md`, so you can iterate on criteria without touching the workflow YAML. The prompt enforces a verification step before every finding — Claude must confirm an issue with `Read`/`Grep` before reporting it.
+La lógica de revisión vive en `.github/prompts/code-review.md`, así puedes iterar sobre los criterios sin tocar el YAML del workflow. El prompt impone un paso de verificación antes de cada hallazgo — Claude debe confirmar un problema con `Read`/`Grep` antes de reportarlo.
 
-**Features:**
-- Triggers on PR open/sync/ready **and** `/claude-review` comment
-- Externalized prompt: edit `code-review.md` to tune criteria for your stack
-- Anti-hallucination protocol: no invented line numbers or unverified claims
-- Structured output: `🔴 MUST FIX` / `🟡 SHOULD FIX` / `🟢 CAN SKIP` table + inline comments
-- Read-only `allowed_tools` (no write access to repo)
-- OAuth token support (no API key needed if Claude GitHub App is installed)
+**Características:**
+- Se activa al abrir/sincronizar/marcar como listo un PR **y** con el comentario `/claude-review`
+- Prompt externalizado: edita `code-review.md` para ajustar los criterios a tu stack
+- Protocolo anti-alucinación: no inventa números de línea ni afirmaciones sin verificar
+- Salida estructurada: tabla `🔴 DEBE CORREGIRSE` / `🟡 DEBERÍA CORREGIRSE` / `🟢 PUEDE OMITIRSE` + comentarios en línea
+- `allowed_tools` de solo lectura (sin acceso de escritura al repositorio)
+- Soporte de token OAuth (no necesitas API key si la Claude GitHub App está instalada)
 
-**Setup:**
+**Configuración:**
 ```bash
-# Copy both files into your repo
+# Copia ambos archivos a tu repositorio
 cp examples/github-actions/claude-code-review.yml .github/workflows/
 mkdir -p .github/prompts
 cp examples/github-actions/prompts/code-review.md .github/prompts/
 
-# Add secret: CLAUDE_CODE_OAUTH_TOKEN (or ANTHROPIC_API_KEY)
-# Install Claude GitHub App: https://github.com/apps/claude
+# Agrega el secreto: CLAUDE_CODE_OAUTH_TOKEN (o ANTHROPIC_API_KEY)
+# Instala la Claude GitHub App: https://github.com/apps/claude
 ```
 
-**Customization:**
-Edit `.github/prompts/code-review.md` to add your stack conventions:
+**Personalización:**
+Edita `.github/prompts/code-review.md` para agregar las convenciones de tu stack:
 ```markdown
 ## Stack Context
 - TypeScript strict mode, no `any`
@@ -56,32 +56,32 @@ Edit `.github/prompts/code-review.md` to add your stack conventions:
 
 ---
 
-### 2. Auto PR Review (`claude-pr-auto-review.yml`)
+### 2. Revisión Automática de PR (`claude-pr-auto-review.yml`)
 
-**Enhanced version** with comprehensive review criteria and smart filtering.
+**Versión mejorada** con criterios de revisión exhaustivos y filtrado inteligente.
 
-Creates a structured review with inline comments as soon as a PR opens or updates.
+Crea una revisión estructurada con comentarios en línea tan pronto como un PR se abre o actualiza.
 
-**Features:**
-- Automatic code review on PR open/update
-- 8 focus areas: Correctness, Security, Performance, Readability, Maintainability, Testing, Best Practices, Breaking Changes
-- Priority-based feedback: 🔴 Critical, 🟡 Important, 🟢 Suggestion, 💡 Tip
-- Smart file filtering (skips build artifacts, lock files)
-- Skips draft PRs to save costs
-- Summary review with risk assessment
-- Error handling and fallback notifications
-- Inline comments on specific lines
+**Características:**
+- Revisión automática de código al abrir/actualizar un PR
+- 8 áreas de enfoque: Correctitud, Seguridad, Rendimiento, Legibilidad, Mantenibilidad, Testing, Buenas Prácticas, Cambios que Rompen Compatibilidad
+- Feedback basado en prioridad: 🔴 Crítico, 🟡 Importante, 🟢 Sugerencia, 💡 Tip
+- Filtrado inteligente de archivos (omite artefactos de build, archivos lock)
+- Omite PRs en borrador para ahorrar costos
+- Revisión resumida con evaluación de riesgo
+- Manejo de errores y notificaciones de respaldo
+- Comentarios en línea en líneas específicas
 
-**Usage:**
+**Uso:**
 ```bash
-# Copy the workflow file
+# Copia el archivo del workflow
 cp examples/github-actions/claude-pr-auto-review.yml .github/workflows/
 
-# Open a PR - Claude will automatically review it
+# Abre un PR - Claude lo revisará automáticamente
 ```
 
-**Customization:**
-Add project-specific context by uncommenting the `append_system_prompt` section:
+**Personalización:**
+Agrega contexto específico del proyecto descomentando la sección `append_system_prompt`:
 ```yaml
 append_system_prompt: |
   Project conventions:
@@ -93,166 +93,166 @@ append_system_prompt: |
 
 ---
 
-### 2. Security Review (`claude-security-review.yml`)
+### 2. Revisión de Seguridad (`claude-security-review.yml`)
 
-Runs a focused security scan and comments findings directly on the PR.
+Ejecuta un escaneo enfocado en seguridad y comenta los hallazgos directamente en el PR.
 
-**Features:**
-- Security-focused analysis on every PR
-- Identifies potential vulnerabilities
-- OWASP Top 10 considerations
-- Posts findings as PR comments
+**Características:**
+- Análisis enfocado en seguridad en cada PR
+- Identifica vulnerabilidades potenciales
+- Consideraciones del OWASP Top 10
+- Publica hallazgos como comentarios en el PR
 
-**Configuration:**
+**Configuración:**
 ```yaml
-# Optional parameters in the workflow file:
-exclude-directories: "docs,examples"    # Skip certain directories
-claudecode-timeout: "20"                # Timeout in minutes
-claude-model: "claude-3-5-sonnet-20240620"  # Model to use
+# Parámetros opcionales en el archivo del workflow:
+exclude-directories: "docs,examples"    # Omitir ciertos directorios
+claudecode-timeout: "20"                # Timeout en minutos
+claude-model: "claude-3-5-sonnet-20240620"  # Modelo a usar
 ```
 
-**Usage:**
+**Uso:**
 ```bash
-# Copy the workflow file
+# Copia el archivo del workflow
 cp examples/github-actions/claude-security-review.yml .github/workflows/
 
-# Every PR will be automatically scanned for security issues
+# Cada PR será escaneado automáticamente en busca de problemas de seguridad
 ```
 
 ---
 
-### 3. Issue Triage (`claude-issue-triage.yml`)
+### 3. Triaje de Issues (`claude-issue-triage.yml`)
 
-When a new issue opens, Claude proposes labels/severity and posts a tidy triage comment.
+Cuando se abre un nuevo issue, Claude propone etiquetas/severidad y publica un comentario de triaje ordenado.
 
-**Features:**
-- Automatic issue classification
-- Label suggestions
-- Severity assessment (low, medium, high, critical)
-- Duplicate detection
-- Markdown triage comment
+**Características:**
+- Clasificación automática de issues
+- Sugerencias de etiquetas
+- Evaluación de severidad (baja, media, alta, crítica)
+- Detección de duplicados
+- Comentario de triaje en Markdown
 
-**Auto-apply Labels (Optional):**
-To automatically apply suggested labels, edit the workflow file and change:
+**Auto-aplicar Etiquetas (Opcional):**
+Para aplicar automáticamente las etiquetas sugeridas, edita el archivo del workflow y cambia:
 ```yaml
 - name: Apply labels (optional)
-  if: ${{ false }}  # Change to true to auto-apply labels
+  if: ${{ false }}  # Cambia a true para auto-aplicar etiquetas
 ```
 
-**Usage:**
+**Uso:**
 ```bash
-# Copy the workflow file
+# Copia el archivo del workflow
 cp examples/github-actions/claude-issue-triage.yml .github/workflows/
 
-# Open a new issue - Claude will automatically triage it
+# Abre un nuevo issue - Claude lo triará automáticamente
 ```
 
 ---
 
 ---
 
-## Multi-Model Review Setup
+## Configuración de Revisión Multi-Modelo
 
-Running Claude alongside other automated reviewers (Gemini, Greptile, CodeRabbit) surfaces issues that any single model misses. The pattern: each service reviews independently, then Claude synthesizes the consensus.
+Ejecutar Claude junto con otros revisores automatizados (Gemini, Greptile, CodeRabbit) detecta problemas que cualquier modelo individual pasa por alto. El patrón: cada servicio revisa independientemente, luego Claude sintetiza el consenso.
 
-**Why multi-model?**
-Each model has blind spots. Points raised by 2+ independent reviewers are high-signal; unique catches from each model add coverage you'd otherwise miss.
+**¿Por qué multi-modelo?**
+Cada modelo tiene puntos ciegos. Los hallazgos señalados por 2+ revisores independientes son de alta señal; las detecciones únicas de cada modelo agregan cobertura que de otra forma pasarías por alto.
 
-### Recommended stack ($30/month flat)
+### Stack recomendado ($30/mes fijo)
 
-| Service | Cost | Strength |
-|---------|------|----------|
-| **Claude Code Review** (this workflow) | Included in Anthropic plan | Deep reasoning, codebase-aware |
-| **Gemini Code Assist** | $0 (included in Google Workspace) | Independent LLM, different training data |
-| **Greptile** | ~$30/month flat | Cross-file context, dependency graphs |
+| Servicio | Costo | Fortaleza |
+|----------|-------|-----------|
+| **Claude Code Review** (este workflow) | Incluido en el plan de Anthropic | Razonamiento profundo, consciente del codebase |
+| **Gemini Code Assist** | $0 (incluido en Google Workspace) | LLM independiente, datos de entrenamiento diferentes |
+| **Greptile** | ~$30/mes fijo | Contexto entre archivos, grafos de dependencias |
 
-**Alternative**: CodeRabbit Pro ($15/dev/month) adds interactive Q&A and sequence diagrams.
+**Alternativa**: CodeRabbit Pro ($15/dev/mes) agrega Q&A interactivo y diagramas de secuencia.
 
-### Setup
+### Configuración
 
-**Step 1: Install Gemini Code Assist**
+**Paso 1: Instalar Gemini Code Assist**
 
-1. GitHub Marketplace → search "Gemini Code Assist"
-2. Install and authorize on your repo
-3. Gemini will automatically review new PRs (posts as `gemini-code-assist[bot]`)
-4. Optional config via `.gemini/config.yaml`:
+1. GitHub Marketplace → busca "Gemini Code Assist"
+2. Instala y autoriza en tu repositorio
+3. Gemini revisará automáticamente los nuevos PRs (publica como `gemini-code-assist[bot]`)
+4. Configuración opcional vía `.gemini/config.yaml`:
    ```yaml
    code_review:
      comment_severity_threshold: MEDIUM
      max_comments_per_review: 20
    ```
 
-**Step 2: Install Greptile**
+**Paso 2: Instalar Greptile**
 
-1. [greptile.com](https://greptile.com) → connect GitHub account
-2. Select your repo — Greptile indexes the codebase (~5 min)
-3. Configure in dashboard: target branches, focus paths
-4. Reviews post as `greptile[bot]` comments on PRs
+1. [greptile.com](https://greptile.com) → conecta tu cuenta de GitHub
+2. Selecciona tu repositorio — Greptile indexa el codebase (~5 min)
+3. Configura en el dashboard: ramas objetivo, rutas de enfoque
+4. Las revisiones se publican como comentarios de `greptile[bot]` en los PRs
 
-**Step 3: Enable synthesis job**
+**Paso 3: Habilitar el trabajo de síntesis**
 
-In `claude-code-review.yml`, remove `false &&` from the synthesis job condition:
+En `claude-code-review.yml`, elimina `false &&` de la condición del trabajo de síntesis:
 
 ```yaml
-# Before (disabled):
+# Antes (deshabilitado):
 if: |
   false &&
   (github.event_name == 'pull_request' ...
 
-# After (enabled):
+# Después (habilitado):
 if: |
   (github.event_name == 'pull_request' ...
 ```
 
-**Step 4: Configure CodeRabbit (optional)**
+**Paso 4: Configurar CodeRabbit (opcional)**
 
-Copy `.coderabbit.yaml` from this directory to your repo root. Edit `path_instructions` to match your stack.
+Copia `.coderabbit.yaml` de este directorio a la raíz de tu repositorio. Edita `path_instructions` para que coincida con tu stack.
 
-### How the synthesis works
+### Cómo funciona la síntesis
 
-The `multi-reviewer-synthesis` job in `claude-code-review.yml`:
+El trabajo `multi-reviewer-synthesis` en `claude-code-review.yml`:
 
-1. Waits 5 minutes after the Claude review (external bots post within 2-3 min)
-2. Collects all reviews and comments via GitHub API
-3. Skips silently if fewer than 2 reviewers have posted
-4. Claude identifies consensus (same finding flagged by 2+ reviewers) vs. unique catches
-5. Posts a structured synthesis comment on the PR
+1. Espera 5 minutos después de la revisión de Claude (los bots externos publican en 2-3 min)
+2. Recopila todas las revisiones y comentarios vía la API de GitHub
+3. Se omite silenciosamente si menos de 2 revisores han publicado
+4. Claude identifica consenso (mismo hallazgo señalado por 2+ revisores) vs. detecciones únicas
+5. Publica un comentario de síntesis estructurado en el PR
 
-### Files in this directory
+### Archivos en este directorio
 
 ```
 examples/github-actions/
-├── README.md                      # This file
-├── claude-code-review.yml         # Main review + optional synthesis job
-├── .coderabbit.yaml               # CodeRabbit config (copy to repo root)
-├── claude-pr-auto-review.yml      # Inline prompt auto-review (alternative)
-├── claude-security-review.yml     # Security-focused scan
-├── claude-issue-triage.yml        # Issue triage workflow
+├── README.md                      # Este archivo
+├── claude-code-review.yml         # Revisión principal + trabajo de síntesis opcional
+├── .coderabbit.yaml               # Configuración de CodeRabbit (copiar a la raíz del repo)
+├── claude-pr-auto-review.yml      # Auto-revisión con prompt en línea (alternativa)
+├── claude-security-review.yml     # Escaneo enfocado en seguridad
+├── claude-issue-triage.yml        # Workflow de triaje de issues
 └── prompts/
-    └── code-review.md             # Externalized review prompt (copy to .github/prompts/)
+    └── code-review.md             # Prompt de revisión externalizado (copiar a .github/prompts/)
 ```
 
 ---
 
-## Customization
+## Personalización
 
-### Model Selection
-Set `CLAUDE_MODEL` or `claude-model` parameter in workflows:
+### Selección de Modelo
+Establece `CLAUDE_MODEL` o el parámetro `claude-model` en los workflows:
 ```yaml
 env:
   CLAUDE_MODEL: claude-3-5-sonnet-20240620
 ```
 
-### Permissions
-Each workflow declares minimal required permissions:
-- `pull-requests: write` for PR reviews
-- `issues: write` for issue triage
-- `contents: read` for reading repository content
+### Permisos
+Cada workflow declara los permisos mínimos requeridos:
+- `pull-requests: write` para revisiones de PR
+- `issues: write` para triaje de issues
+- `contents: read` para leer el contenido del repositorio
 
-Adjust only if your organization requires stricter policies.
+Ajusta solo si tu organización requiere políticas más estrictas.
 
-### Scope Filtering
-Use `paths:` filters to limit when workflows run:
+### Filtrado de Alcance
+Usa filtros `paths:` para limitar cuándo se ejecutan los workflows:
 ```yaml
 on:
   pull_request:
@@ -261,33 +261,33 @@ on:
       - '!docs/**'
 ```
 
-## Troubleshooting
+## Solución de Problemas
 
-**No comments appear on PRs:**
-- Verify the Claude GitHub App is installed
-- Check workflow has `pull-requests: write` permission
+**No aparecen comentarios en los PRs:**
+- Verifica que la Claude GitHub App esté instalada
+- Revisa que el workflow tenga permiso `pull-requests: write`
 
-**403 when applying labels:**
-- Ensure the job has `issues: write` permission
-- Verify `GITHUB_TOKEN` has access to this repo
+**403 al aplicar etiquetas:**
+- Asegúrate de que el job tenga permiso `issues: write`
+- Verifica que `GITHUB_TOKEN` tenga acceso a este repositorio
 
-**Anthropic API errors:**
-- Confirm `ANTHROPIC_API_KEY` is set at repository level
-- Check the key is not expired
+**Errores de API de Anthropic:**
+- Confirma que `ANTHROPIC_API_KEY` esté configurado a nivel de repositorio
+- Revisa que la clave no haya expirado
 
-**YAML syntax errors:**
-- Validate spacing: two spaces per nesting level, no tabs
-- Use a YAML validator: [yamllint.com](https://www.yamllint.com/)
+**Errores de sintaxis YAML:**
+- Valida el espaciado: dos espacios por nivel de anidación, sin tabs
+- Usa un validador YAML: [yamllint.com](https://www.yamllint.com/)
 
-## Advanced Usage
+## Uso Avanzado
 
-### Combining Workflows
-Run multiple workflows together for comprehensive automation:
-- PR Review + Security Review on every PR
-- Issue Triage + Auto-labeling for new issues
+### Combinando Workflows
+Ejecuta múltiples workflows juntos para automatización integral:
+- Revisión de PR + Revisión de Seguridad en cada PR
+- Triaje de Issues + Auto-etiquetado para nuevos issues
 
-### Custom Prompts
-Edit the `direct_prompt` section in workflows to customize Claude's focus:
+### Prompts Personalizados
+Edita la sección `direct_prompt` en los workflows para personalizar el enfoque de Claude:
 ```yaml
 direct_prompt: |
   Review this PR focusing on:
@@ -297,8 +297,8 @@ direct_prompt: |
   4. Test coverage
 ```
 
-### Integration with Other Actions
-Combine with existing workflows:
+### Integración con Otras Actions
+Combina con workflows existentes:
 ```yaml
 jobs:
   tests:
@@ -308,46 +308,46 @@ jobs:
         run: npm test
 
   claude-review:
-    needs: tests  # Run after tests pass
+    needs: tests  # Ejecutar después de que pasen los tests
     runs-on: ubuntu-latest
     steps:
       - uses: anthropics/claude-code-action@main
         # ...
 ```
 
-## Cost Considerations
+## Consideraciones de Costo
 
-These workflows consume Anthropic API credits:
-- **PR Review**: ~$0.10-$0.50 per review (depending on diff size)
-- **Security Review**: ~$0.20-$0.80 per scan
-- **Issue Triage**: ~$0.05-$0.20 per issue
+Estos workflows consumen créditos de API de Anthropic:
+- **Revisión de PR**: ~$0.10-$0.50 por revisión (dependiendo del tamaño del diff)
+- **Revisión de Seguridad**: ~$0.20-$0.80 por escaneo
+- **Triaje de Issues**: ~$0.05-$0.20 por issue
 
-**Tips to reduce costs:**
-- Use `paths:` filters to skip docs/config changes
-- Set conditions: `if: github.event.pull_request.draft == false`
-- Review logs and adjust model selection
+**Tips para reducir costos:**
+- Usa filtros `paths:` para omitir cambios en docs/configuración
+- Establece condiciones: `if: github.event.pull_request.draft == false`
+- Revisa los logs y ajusta la selección de modelo
 
-## Examples in This Directory
+## Ejemplos en Este Directorio
 
 ```
 examples/github-actions/
-├── README.md                        # This file
-├── claude-code-review.yml           # Prompt-based review + optional synthesis job
-├── .coderabbit.yaml                 # CodeRabbit config (copy to repo root)
-├── claude-pr-auto-review.yml        # Inline prompt auto-review (alternative)
-├── claude-security-review.yml       # Security scanning workflow
-├── claude-issue-triage.yml          # Issue triage workflow
+├── README.md                        # Este archivo
+├── claude-code-review.yml           # Revisión basada en prompt + trabajo de síntesis opcional
+├── .coderabbit.yaml                 # Configuración de CodeRabbit (copiar a la raíz del repo)
+├── claude-pr-auto-review.yml        # Auto-revisión con prompt en línea (alternativa)
+├── claude-security-review.yml       # Workflow de escaneo de seguridad
+├── claude-issue-triage.yml          # Workflow de triaje de issues
 └── prompts/
-    └── code-review.md               # Externalized review prompt (copy to .github/prompts/)
+    └── code-review.md               # Prompt de revisión externalizado (copiar a .github/prompts/)
 ```
 
-## Resources
+## Recursos
 
-- [Claude Code Documentation](https://claude.ai/code)
-- [GitHub Actions Documentation](https://docs.github.com/en/actions)
-- [Anthropic API Documentation](https://docs.anthropic.com/)
+- [Documentación de Claude Code](https://claude.ai/code)
+- [Documentación de GitHub Actions](https://docs.github.com/en/actions)
+- [Documentación de API de Anthropic](https://docs.anthropic.com/)
 - [Claude GitHub App](https://github.com/apps/claude)
 
-## License
+## Licencia
 
-These workflows are provided as examples. Adapt them to your needs.
+Estos workflows se proporcionan como ejemplos. Adáptalos a tus necesidades.

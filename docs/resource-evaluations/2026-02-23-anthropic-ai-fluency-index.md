@@ -1,101 +1,101 @@
-# Resource Evaluation: Anthropic AI Fluency Index
+# Evaluación de Recurso: Anthropic AI Fluency Index
 
 **URL**: https://www.anthropic.com/research/AI-fluency-index
-**Date evaluated**: 2026-02-23
-**Type**: Research report — Anthropic Education Science
-**Authors**: Kristen Swanson, Drew Bent, Saffron Huang, Zoe Ludwig, Rick Dakan, Joe Feller
+**Fecha de evaluación**: 2026-02-23
+**Tipo**: Reporte de investigación — Anthropic Education Science
+**Autores**: Kristen Swanson, Drew Bent, Saffron Huang, Zoe Ludwig, Rick Dakan, Joe Feller
 
 ---
 
-## 📄 Content Summary
+## Resumen del Contenido
 
-- **Anthropic research** on 9,830 Claude.ai conversations over a 7-day window (January 2026)
-- **Framework**: 4D AI Fluency (24 behaviors total; 11 directly observable in conversation data)
-- **Finding 1 — Iteration multiplies fluency**: 85.7% of conversations showed iteration. Iterative users had 2.67 fluency behaviors vs 1.33 for non-iterative — 2× more effective. They are 5.6× more likely to question reasoning and 4× more likely to identify missing context.
-- **Finding 2 — Artifact Paradox**: Artifact production (code, docs) made users more directive (+14.7pp) but reduced critical evaluation: −5.2pp identifying missing context, −3.7pp fact-checking, −3.1pp questioning reasoning.
-- **Finding 3 — Explicit collaboration**: Only 30% of users set collaboration terms explicitly. Those who do produce structurally more effective sessions.
-- **Future directions**: Explicit mention of Claude Code platform analysis as next research target.
-
----
-
-## 🎯 Score: 4/5
-
-| Score | Meaning |
-|-------|---------|
-| 5 | Essential — major gap |
-| **4** | **High value — significant improvement** |
-| 3 | Relevant — useful complement |
-| 2 | Marginal — secondary info |
-| 1 | Out of scope |
-
-**Justification**: Source Anthropic first-party, published today. Provides empirical backing for three core guide recommendations that were previously asserted without data (plan review, CLAUDE.md investment, critical output evaluation). The Artifact Paradox is particularly critical for Claude Code: 100% of Claude Code outputs are artifacts.
+- **Investigación de Anthropic** sobre 9,830 conversaciones de Claude.ai durante una ventana de 7 días (enero 2026)
+- **Framework**: 4D AI Fluency (24 comportamientos en total; 11 directamente observables en datos de conversación)
+- **Hallazgo 1 — La iteración multiplica la fluidez**: El 85.7% de las conversaciones mostraron iteración. Los usuarios iterativos tuvieron 2.67 comportamientos de fluidez vs 1.33 para los no iterativos — 2x más efectivos. Son 5.6x más propensos a cuestionar el razonamiento y 4x más propensos a identificar contexto faltante.
+- **Hallazgo 2 — Paradoja del Artefacto**: La producción de artefactos (código, documentos) hizo a los usuarios más directivos (+14.7pp) pero redujo la evaluación crítica: −5.2pp en identificación de contexto faltante, −3.7pp en verificación de hechos, −3.1pp en cuestionamiento del razonamiento.
+- **Hallazgo 3 — Colaboración explícita**: Solo el 30% de los usuarios establecen términos de colaboración explícitamente. Quienes lo hacen producen sesiones estructuralmente más efectivas.
+- **Direcciones futuras**: Mención explícita del análisis de la plataforma Claude Code como próximo objetivo de investigación.
 
 ---
 
-## ⚖️ Gap Analysis
+## Puntuación: 4/5
 
-| Aspect | This resource | Guide (before integration) |
-|--------|--------------|--------------------------|
-| **Iteration improves results** | ✅ 2.67 vs 1.33 behaviors (Anthropic data) | ⚠️ Recommended but no empirical basis |
-| **Plan review before execution** | ✅ 5.6× ratio quantified | ⚠️ Shift+Tab recommended, no data |
-| **CLAUDE.md ROI** | ✅ 30% stat, explicit collaboration benefit | ⚠️ Documented but no motivating data |
-| **Artifact Paradox** | ✅ −5.2pp / −3.7pp / −3.1pp documented | ❌ Absent from guide |
-| **Claude Code specificity** | ❌ Study on Claude.ai (code future) | ✅ CLI-native focus |
-| **AI Fluency Framework** | ✅ 4D, 24 behaviors | ❌ Absent from guide |
+| Puntuación | Significado |
+|------------|-------------|
+| 5 | Esencial — brecha mayor |
+| **4** | **Alto valor — mejora significativa** |
+| 3 | Relevante — complemento útil |
+| 2 | Marginal — info secundaria |
+| 1 | Fuera de alcance |
 
----
-
-## 📍 Integration Applied
-
-### 1. Rev the Engine section (~line 2522)
-**What**: Callout with 5.6× stat as empirical backing for plan review
-**Why**: Justifies the "Rev the Engine" pattern with Anthropic-sourced data instead of anecdotal "30-40% catch rate"
-
-### 2. CLAUDE.md Best Practices (~line 4381)
-**What**: Callout with the 30% stat as motivation for explicit collaboration setup
-**Why**: The challenge agent correctly flagged this as belonging in the CLAUDE.md section, not generic prompting
-
-### 3. Common Pitfalls — Artifact Paradox (~line 13382)
-**What**: Full callout with all data points + 5 concrete counter-measures
-**Why**: Core finding directly applicable to Claude Code's nominal use case (100% output = artifacts)
+**Justificación**: Fuente de primera mano de Anthropic, publicada hoy. Proporciona respaldo empírico para tres recomendaciones centrales de la guía que previamente se afirmaban sin datos (revisión del plan, inversión en CLAUDE.md, evaluación crítica de outputs). La Paradoja del Artefacto es particularmente crítica para Claude Code: el 100% de los outputs de Claude Code son artefactos.
 
 ---
 
-## 🔥 Challenge Response (technical-writer)
+## Análisis de Brechas
 
-The challenge agent raised the score from 3/5 to **4/5** and identified:
-
-- The "Claude.ai vs CLI" gap is a false objection — behavioral patterns are human, not interface-specific
-- The Artifact Paradox is the most critical finding for Claude Code (100% of outputs are artifacts)
-- The 5.6× ratio justifies plan review more powerfully than existing anecdotal claims
-- The 30% stat belongs in the CLAUDE.md section, not generic prompting
-
----
-
-## ✅ Fact-Check
-
-| Claim | Verified | Source |
-|-------|----------|--------|
-| 9,830 conversations analyzed | ✅ | Article methodology section |
-| 85.7% iteration rate | ✅ | Article finding #1 |
-| 2.67 vs 1.33 fluency behaviors | ✅ | Article finding #1 |
-| 5.6× more likely to question reasoning | ✅ | Article finding #1 |
-| 4× more likely to identify missing context | ✅ | Article finding #1 |
-| −5.2pp missing context identification (artifacts) | ✅ | Article finding #2 |
-| −3.7pp fact-checking (artifacts) | ✅ | Article finding #2 — exact quote: "check facts (-3.7pp)" |
-| −3.1pp questioning reasoning (artifacts) | ✅ | Article finding #2 — exact quote: "question the model's reasoning (-3.1pp)" — NOT "3.1% of users" |
-| 30% define collaboration terms explicitly | ✅ | Article exact quote: "In only 30% of conversations do users tell Claude how they'd like it to interact with them" |
-| Publication date 2026-02-23 | ✅ | Article byline (today) |
-
-**No corrections needed.** All stats verified directly in source.
+| Aspecto | Este recurso | Guía (antes de la integración) |
+|---------|-------------|-------------------------------|
+| **La iteración mejora resultados** | ✅ 2.67 vs 1.33 comportamientos (datos de Anthropic) | ⚠️ Recomendado pero sin base empírica |
+| **Revisión del plan antes de ejecutar** | ✅ Ratio 5.6x cuantificado | ⚠️ Shift+Tab recomendado, sin datos |
+| **ROI de CLAUDE.md** | ✅ Estadística del 30%, beneficio de colaboración explícita | ⚠️ Documentado pero sin datos que lo motiven |
+| **Paradoja del Artefacto** | ✅ −5.2pp / −3.7pp / −3.1pp documentado | ❌ Ausente de la guía |
+| **Especificidad para Claude Code** | ❌ Estudio sobre Claude.ai (código como futuro) | ✅ Enfoque nativo CLI |
+| **Framework AI Fluency** | ✅ 4D, 24 comportamientos | ❌ Ausente de la guía |
 
 ---
 
-## 🎯 Final Decision
+## Integración Aplicada
 
-- **Score**: 4/5
-- **Action**: Integrated (3 insertion points)
-- **Confidence**: High — Anthropic first-party, all stats verified
+### 1. Sección Rev the Engine (~línea 2522)
+**Qué**: Callout con la estadística 5.6x como respaldo empírico para la revisión del plan
+**Por qué**: Justifica el patrón "Rev the Engine" con datos de Anthropic en lugar del anecdótico "30-40% catch rate"
 
-**Evaluation completed**: 2026-02-23
-**Next review**: 2026-06-23 (check for follow-up Claude Code platform study)
+### 2. Mejores Prácticas de CLAUDE.md (~línea 4381)
+**Qué**: Callout con la estadística del 30% como motivación para la configuración explícita de colaboración
+**Por qué**: El agente de desafío señaló correctamente que esto pertenece a la sección CLAUDE.md, no a prompting genérico
+
+### 3. Errores Comunes — Paradoja del Artefacto (~línea 13382)
+**Qué**: Callout completo con todos los puntos de datos + 5 contra-medidas concretas
+**Por qué**: Hallazgo central directamente aplicable al caso de uso nominal de Claude Code (100% output = artefactos)
+
+---
+
+## Respuesta al Desafío (technical-writer)
+
+El agente de desafío elevó la puntuación de 3/5 a **4/5** e identificó:
+
+- La brecha "Claude.ai vs CLI" es una objeción falsa — los patrones de comportamiento son humanos, no específicos de la interfaz
+- La Paradoja del Artefacto es el hallazgo más crítico para Claude Code (100% de los outputs son artefactos)
+- El ratio 5.6x justifica la revisión del plan más poderosamente que las afirmaciones anecdóticas existentes
+- La estadística del 30% pertenece a la sección CLAUDE.md, no a prompting genérico
+
+---
+
+## Verificación de Hechos
+
+| Afirmación | Verificada | Fuente |
+|-----------|-----------|--------|
+| 9,830 conversaciones analizadas | ✅ | Sección de metodología del artículo |
+| 85.7% tasa de iteración | ✅ | Hallazgo #1 del artículo |
+| 2.67 vs 1.33 comportamientos de fluidez | ✅ | Hallazgo #1 del artículo |
+| 5.6x más propensos a cuestionar razonamiento | ✅ | Hallazgo #1 del artículo |
+| 4x más propensos a identificar contexto faltante | ✅ | Hallazgo #1 del artículo |
+| −5.2pp identificación de contexto faltante (artefactos) | ✅ | Hallazgo #2 del artículo |
+| −3.7pp verificación de hechos (artefactos) | ✅ | Hallazgo #2 del artículo — cita exacta: "check facts (-3.7pp)" |
+| −3.1pp cuestionamiento del razonamiento (artefactos) | ✅ | Hallazgo #2 del artículo — cita exacta: "question the model's reasoning (-3.1pp)" — NO "3.1% of users" |
+| 30% definen términos de colaboración explícitamente | ✅ | Cita exacta del artículo: "In only 30% of conversations do users tell Claude how they'd like it to interact with them" |
+| Fecha de publicación 2026-02-23 | ✅ | Encabezado del artículo (hoy) |
+
+**No se necesitaron correcciones.** Todas las estadísticas verificadas directamente en la fuente.
+
+---
+
+## Decisión Final
+
+- **Puntuación**: 4/5
+- **Acción**: Integrado (3 puntos de inserción)
+- **Confianza**: Alta — fuente de primera mano de Anthropic, todas las estadísticas verificadas
+
+**Evaluación completada**: 2026-02-23
+**Próxima revisión**: 2026-06-23 (verificar estudio de seguimiento de la plataforma Claude Code)

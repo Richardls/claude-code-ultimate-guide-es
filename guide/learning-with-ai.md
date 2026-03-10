@@ -1,332 +1,332 @@
 ---
-title: "Learning to Code with AI: The Conscious Developer's Guide"
-description: "Research-based guide for junior developers learning to code effectively with AI assistance"
+title: "Aprender a Programar con IA: La Guía del Desarrollador Consciente"
+description: "Guía basada en investigación para desarrolladores junior que aprenden a programar de manera efectiva con asistencia de IA"
 tags: [guide, workflows]
 ---
 
-# Learning to Code with AI: The Conscious Developer's Guide
+# Aprender a Programar con IA: La Guía del Desarrollador Consciente
 
-> **Confidence**: Tier 2 — Based on academic research (2023-2025) and educator feedback
+> **Confianza**: Tier 2 — Basado en investigación académica (2023-2025) y retroalimentación de educadores
 >
-> **Audience**: Junior developers, CS students, bootcamp graduates, career changers
+> **Audiencia**: Desarrolladores junior, estudiantes de CS, graduados de bootcamp, personas en transición de carrera
 >
-> **Reading time**: ~15 minutes
+> **Tiempo de lectura**: ~15 minutos
 >
-> **Last updated**: March 2026
+> **Última actualización**: Marzo 2026
 
 ---
 
-## Table of Contents
+## Tabla de Contenidos
 
-1. [Quick Self-Check (Start Here)](#quick-self-check-start-here)
-2. [The Problem in 60 Seconds](#the-problem-in-60-seconds)
-3. [The Reality of AI Productivity](#the-reality-of-ai-productivity)
-4. [The Three Patterns](#the-three-patterns)
-5. [The UVAL Protocol](#the-uval-protocol)
-6. [Claude Code for Learning](#claude-code-for-learning-not-just-producing)
-7. [Breaking Dependency (Pattern: Dependent)](#breaking-dependency)
-8. [Embracing AI Tools (Pattern: Avoidant)](#embracing-ai-tools)
-9. [Optimizing Your Flow (Pattern: Augmented)](#optimizing-your-flow)
-10. [Case Study: Hybrid Learning Principles](#case-study-hybrid-learning-principles)
-11. [30-Day Progression Plan](#30-day-progression-plan)
-12. [For Tech Leads & Engineering Managers](#for-tech-leads--engineering-managers)
-13. [Red Flags Checklist](#red-flags-checklist)
-14. [Sources & Research](#sources--research)
-15. [See Also](#see-also)
+1. [Autoevaluación Rápida (Empieza Aquí)](#autoevaluación-rápida-empieza-aquí)
+2. [El Problema en 60 Segundos](#el-problema-en-60-segundos)
+3. [La Realidad de la Productividad con IA](#la-realidad-de-la-productividad-con-ia)
+4. [Los Tres Patrones](#los-tres-patrones)
+5. [El Protocolo UVAL](#el-protocolo-uval)
+6. [Claude Code para Aprender](#claude-code-para-aprender-no-solo-producir)
+7. [Romper la Dependencia (Patrón: Dependiente)](#romper-la-dependencia)
+8. [Adoptar las Herramientas de IA (Patrón: Evitador)](#adoptar-las-herramientas-de-ia)
+9. [Optimizar tu Flujo (Patrón: Aumentado)](#optimizar-tu-flujo)
+10. [Caso de Estudio: Principios de Aprendizaje Híbrido](#caso-de-estudio-principios-de-aprendizaje-híbrido)
+11. [Plan de Progresión de 30 Días](#plan-de-progresión-de-30-días)
+12. [Para Tech Leads y Engineering Managers](#para-tech-leads-y-engineering-managers)
+13. [Lista de Señales de Alerta](#lista-de-señales-de-alerta)
+14. [Fuentes e Investigación](#fuentes-e-investigación)
+15. [Ver También](#ver-también)
 
 ---
 
-## Quick Self-Check (Start Here)
+## Autoevaluación Rápida (Empieza Aquí)
 
-Before diving in, answer honestly:
+Antes de continuar, responde con honestidad:
 
-| # | Question | Yes | No |
+| # | Pregunta | Sí | No |
 |---|----------|-----|-----|
-| 1 | Can you explain the last code that AI generated for you? | ☐ | ☐ |
-| 2 | Have you debugged code without AI this week? | ☐ | ☐ |
-| 3 | Do you know WHY the solution works (not just THAT it works)? | ☐ | ☐ |
-| 4 | Could you write the same function without assistance? | ☐ | ☐ |
-| 5 | Do you know the AI's limitations on this type of problem? | ☐ | ☐ |
+| 1 | ¿Puedes explicar el último código que la IA generó para ti? | ☐ | ☐ |
+| 2 | ¿Has depurado código sin IA esta semana? | ☐ | ☐ |
+| 3 | ¿Sabes POR QUÉ la solución funciona (no solo QUE funciona)? | ☐ | ☐ |
+| 4 | ¿Podrías escribir la misma función sin asistencia? | ☐ | ☐ |
+| 5 | ¿Conoces las limitaciones de la IA en este tipo de problema? | ☐ | ☐ |
 
-### Your Score
+### Tu Puntaje
 
-| Score | Where You Are | Jump To |
-|-------|--------------|---------|
-| **0-2 yes** | Dependency risk — you're outsourcing thinking | [§6 Breaking Dependency](#breaking-dependency) |
-| **3-4 yes** | On track — room for optimization | [§8 Optimizing Your Flow](#optimizing-your-flow) |
-| **5 yes** | Augmented — you're using AI correctly | [§9 Case Study](#case-study-hybrid-learning-principles) |
+| Puntaje | Dónde Estás | Ir A |
+|---------|--------------|---------|
+| **0-2 sí** | Riesgo de dependencia — estás delegando el pensamiento | [§6 Romper la Dependencia](#romper-la-dependencia) |
+| **3-4 sí** | En buen camino — hay espacio para optimizar | [§8 Optimizar tu Flujo](#optimizar-tu-flujo) |
+| **5 sí** | Aumentado — estás usando la IA correctamente | [§9 Caso de Estudio](#caso-de-estudio-principios-de-aprendizaje-híbrido) |
 
-Be honest. This guide only helps if you acknowledge where you actually are.
-
----
-
-## The Problem in 60 Seconds
-
-> AI can make you 3x more productive OR unemployable in 3 years.
-> The difference? How you use it.
-
-Forget the statistics for now. Here's a simple metaphor:
-
-**AI is your GPS.**
-
-- Great for getting somewhere fast
-- Dangerous if you lose the ability to navigate without it
-- Truly useful when you understand the map AND use the GPS
-
-A developer who only copy-pastes AI output is like a driver who can't read a map. Fine until the GPS fails — or until someone asks them to explain the route.
-
-### The Skills Gap
-
-```
-Traditional learning: Problem → Struggle → Understanding → Solution
-AI-assisted (wrong): Problem → AI → Solution → ??? (no understanding)
-AI-assisted (right): Problem → Attempt → AI guidance → Understanding → Solution
-```
-
-The struggle isn't optional. It's where learning happens.
-
-### The "Vibe Coding" Trap
-
-Term coined by [Andrej Karpathy](https://x.com/karpathy/status/1886192184808149383) (Feb 2025, Collins Word of the Year 2025): coding by "fully giving in to the vibes" without understanding the generated code.
-
-> **Related**: For team and OSS contexts, see [AI Traceability](./ai-traceability.md) for disclosure policies (LLVM, Ghostty, Fedora) and attribution tools.
-
-**Symptoms:**
-- Accept All without reading diffs
-- Copy-paste errors without understanding root cause
-- Debug by asking AI for random changes until it works
-
-**Karpathy's caveat:** "Not too bad for throwaway weekend projects" — but dangerous for production code you'll need to maintain.
-
-**Antidote:** The UVAL Protocol (§5) forces understanding before acceptance.
-
-> **Related**: For context management strategies that prevent vibe coding chaos, see [Anti-Pattern: Context Overload](./ultimate-guide.md#anti-pattern-context-overload) in the main guide (§9.8).
+Sé honesto. Esta guía solo ayuda si reconoces dónde estás realmente.
 
 ---
 
-## The Reality of AI Productivity
+## El Problema en 60 Segundos
 
-Before optimizing your learning approach, understand what productivity research actually shows — it's more nuanced than the marketing suggests.
+> La IA puede hacerte 3 veces más productivo O inempleable en 3 años.
+> ¿La diferencia? Cómo la usas.
 
-### The Productivity Curve (Not a Straight Line)
+Olvida las estadísticas por ahora. Aquí va una metáfora simple:
 
-Most developers experience three distinct phases:
+**La IA es tu GPS.**
 
-| Phase | Timeline | Productivity | What's Happening |
-|-------|----------|--------------|------------------|
-| **Wow Effect** | 0-2 weeks | ~0% gain | Excitement masks learning curve; time spent prompting offsets time saved |
-| **Targeted Gains** | 2-8 weeks | +20-50% | AI accelerates specific tasks you've learned to delegate effectively |
-| **Sustainable Plateau** | 3-6 months | +20-30% | Stable gains, but only for developers who already have strong fundamentals |
+- Genial para llegar rápido a algún lugar
+- Peligrosa si pierdes la capacidad de navegar sin ella
+- Realmente útil cuando entiendes el mapa Y usas el GPS
 
-**Critical nuance**: These gains are conditional. Studies show experienced developers (5+ years) see larger, sustained gains. Junior developers often see initial spikes followed by regression — because speed without understanding creates technical debt. A 2026 RCT ([Shen & Tamkin, Anthropic Fellows](https://arxiv.org/abs/2601.20245)) measured a **17% reduction in skills acquisition** when developers learned a new library with AI assistance (n=52, p=0.01) — with no significant time savings. Only ~20% of AI users (pure delegation pattern) finished faster, at the cost of learning almost nothing.
+Un desarrollador que solo copia y pega la salida de la IA es como un conductor que no puede leer un mapa. Funciona bien hasta que el GPS falla — o hasta que alguien le pide que explique la ruta.
 
-**AI-specific stress factor**: Nondeterministic outputs (identical prompts → varying results) create cognitive anxiety distinct from traditional debugging. This variability can trigger "AI fatigue" — mental exhaustion from unpredictable tool behavior that compounds over extended sessions. Mitigation: Time-box sessions (30 min max), limit retry attempts (3 max before reverting to manual implementation), and recognize when tool unpredictability signals a need for context reset (`/clear`) or manual problem-solving.
+### La Brecha de Habilidades
 
-### Where AI Helps (And Where It Hurts)
+```
+Aprendizaje tradicional: Problema → Esfuerzo → Comprensión → Solución
+Asistido por IA (mal):    Problema → IA → Solución → ??? (sin comprensión)
+Asistido por IA (bien):   Problema → Intento → Guía de IA → Comprensión → Solución
+```
 
-| High-Gain Tasks | Low/Negative-Gain Tasks |
-|-----------------|-------------------------|
-| Boilerplate generation | Architecture decisions |
-| Test scaffolding | Domain-specific logic |
-| Refactoring known patterns | Deep debugging |
-| Documentation drafts | Fine-grained optimization |
-| Codebase onboarding | Security-critical code |
-| CRUD operations | Novel algorithm design |
+El esfuerzo no es opcional. Es donde ocurre el aprendizaje.
 
-The pattern: **AI excels at well-defined, repeatable tasks**. It struggles with ambiguous problems requiring deep context or creative judgment.
+### La Trampa del "Vibe Coding"
 
-### Why Some Teams Get Results (And Others Don't)
+Término acuñado por [Andrej Karpathy](https://x.com/karpathy/status/1886192184808149383) (Feb 2025, Collins Word of the Year 2025): programar "dejándose llevar completamente por las vibras" sin entender el código generado.
 
-**Teams that succeed**:
-- Establish clear AI usage guidelines (when to use, when not to)
-- Maintain code review standards (AI-generated code reviewed same as human code)
-- Build shared prompt libraries for common tasks
-- Pair junior developers with seniors when using AI
+> **Relacionado**: Para contextos de equipo y OSS, consulta [AI Traceability](./ai-traceability.md) para políticas de divulgación (LLVM, Ghostty, Fedora) y herramientas de atribución.
 
-**Teams that stagnate**:
-- No standards for AI-generated code quality
-- Juniors using AI without oversight
-- Measuring velocity without measuring understanding
-- Skipping code review because "AI wrote it"
+**Síntomas:**
+- Aceptar Todo sin leer los diffs
+- Copiar y pegar errores sin entender la causa raíz
+- Depurar pidiendo a la IA cambios aleatorios hasta que funcione
 
-The difference isn't the tool — it's the organizational discipline around it.
+**Salvedad de Karpathy:** "No está tan mal para proyectos desechables de fin de semana" — pero es peligroso para código de producción que necesitarás mantener.
 
-> **For team leads**: If you're responsible for structuring this — onboarding, policies, growth measurement — jump to [§12 For Tech Leads & Engineering Managers](#for-tech-leads--engineering-managers).
+**Antídoto:** El Protocolo UVAL (§5) fuerza la comprensión antes de la aceptación.
 
-**On maintainability fear**: The concern that AI-generated code creates unmaintainable codebases is not empirically supported — downstream developers show no significant difference in evolution time or code quality (Borg et al., 2025, n=151). The real risks are skill atrophy and over-delegation, not inherent quality degradation for the next developer. ([arXiv:2507.00788](https://arxiv.org/abs/2507.00788))
-
-### Implications for Learning
-
-This research shapes the rest of this guide:
-
-1. **The 70/30 rule** (§5) isn't arbitrary — it's calibrated to where AI helps vs. hurts learning
-2. **The Three Patterns** below map to these productivity outcomes
-3. **Breaking Dependency** (§6) addresses the junior developer trap specifically
+> **Relacionado**: Para estrategias de gestión de contexto que previenen el caos del vibe coding, consulta [Anti-Pattern: Context Overload](./ultimate-guide.md#anti-pattern-context-overload) en la guía principal (§9.8).
 
 ---
 
-## The Three Patterns
+## La Realidad de la Productividad con IA
 
-Every developer using AI falls into one of three patterns:
+Antes de optimizar tu enfoque de aprendizaje, entiende lo que la investigación sobre productividad realmente muestra — es más matizado de lo que sugiere el marketing.
 
-| Pattern | Signs | Risk | This Guide |
-|---------|-------|------|------------|
-| **Dependent** | Copy-paste without understanding, can't debug AI code, anxiety without AI | Unemployable | [§7](#breaking-dependency) |
-| **Avoidant** | Refuses AI "on principle", slower than peers, dismissive of tools | Left behind | [§8](#embracing-ai-tools) |
-| **Augmented** | Uses AI critically, understands everything, knows AI limits | Thriving | [§9](#optimizing-your-flow) |
+### La Curva de Productividad (No es una Línea Recta)
 
-**Productivity trajectory by pattern** (based on [§3 research](#the-reality-of-ai-productivity)):
+La mayoría de los desarrolladores experimentan tres fases distintas:
 
-| Pattern | 0-2 weeks | 2-8 weeks | 6+ months |
-|---------|-----------|-----------|-----------|
-| Dependent | +50% (illusory) | +20% | -10% (debt accumulates) |
-| Avoidant | -30% | -20% | 0% (no AI leverage) |
-| Augmented | +10% | +30-50% | +20-30% (sustainable) |
+| Fase | Línea de Tiempo | Productividad | Qué Está Pasando |
+|------|-----------------|---------------|-------------------|
+| **Efecto Wow** | 0-2 semanas | ~0% de ganancia | La emoción enmascara la curva de aprendizaje; el tiempo escribiendo prompts compensa el tiempo ahorrado |
+| **Ganancias Específicas** | 2-8 semanas | +20-50% | La IA acelera tareas específicas que has aprendido a delegar efectivamente |
+| **Meseta Sostenible** | 3-6 meses | +20-30% | Ganancias estables, pero solo para desarrolladores que ya tienen fundamentos sólidos |
 
-### Pattern 1: Dependent
+**Matiz crítico**: Estas ganancias son condicionales. Los estudios muestran que los desarrolladores experimentados (5+ años) ven ganancias mayores y sostenidas. Los desarrolladores junior frecuentemente ven picos iniciales seguidos de regresión — porque la velocidad sin comprensión crea deuda técnica. Un RCT de 2026 ([Shen & Tamkin, Anthropic Fellows](https://arxiv.org/abs/2601.20245)) midió una **reducción del 17% en la adquisición de habilidades** cuando los desarrolladores aprendieron una nueva biblioteca con asistencia de IA (n=52, p=0.01) — sin ahorros significativos de tiempo. Solo ~20% de los usuarios de IA (patrón de delegación pura) terminaron más rápido, a costa de no aprender casi nada.
 
-**How you got here**: Started with AI from day one, never built foundational skills, deadline pressure made shortcuts appealing.
+**Factor de estrés específico de la IA**: Las salidas no determinísticas (prompts idénticos → resultados variables) crean ansiedad cognitiva distinta de la depuración tradicional. Esta variabilidad puede desencadenar "fatiga de IA" — agotamiento mental por el comportamiento impredecible de la herramienta que se acumula durante sesiones prolongadas. Mitigación: Limita las sesiones (30 min máximo), limita los reintentos (3 máximo antes de volver a la implementación manual), y reconoce cuándo la imprevisibilidad de la herramienta señala la necesidad de un reinicio de contexto (`/clear`) o resolución manual de problemas.
 
-**The trap**: You ship code you can't explain. When it breaks, you're stuck. In interviews, you freeze.
+### Dónde la IA Ayuda (Y Dónde Perjudica)
 
-**What interviewers see**:
-- Can't whiteboard basic algorithms
-- Struggles with "why did you choose this approach?"
-- Asks to "look something up" for fundamental concepts
+| Tareas de Alto Rendimiento | Tareas de Bajo/Negativo Rendimiento |
+|----------------------------|-------------------------------------|
+| Generación de boilerplate | Decisiones de arquitectura |
+| Scaffolding de tests | Lógica específica del dominio |
+| Refactorización de patrones conocidos | Depuración profunda |
+| Borradores de documentación | Optimización detallada |
+| Onboarding de codebase | Código crítico de seguridad |
+| Operaciones CRUD | Diseño de algoritmos novedosos |
 
-### Pattern 2: Avoidant
+El patrón: **La IA sobresale en tareas bien definidas y repetibles**. Tiene dificultades con problemas ambiguos que requieren contexto profundo o juicio creativo.
 
-**How you got here**: Purist mindset, fear of "cheating", learned before AI tools existed, distrust of new technology.
+### Por Qué Algunos Equipos Obtienen Resultados (Y Otros No)
 
-**The trap**: You're slower than peers. You spend hours on problems AI solves instantly. You're not learning faster by struggling more — you're just slower.
+**Equipos que tienen éxito**:
+- Establecen directrices claras de uso de IA (cuándo usar, cuándo no)
+- Mantienen estándares de code review (el código generado por IA se revisa igual que el código humano)
+- Construyen bibliotecas compartidas de prompts para tareas comunes
+- Emparejan desarrolladores junior con seniors al usar IA
 
-**What teams see**:
-- Reinventing wheels unnecessarily
-- Slow on routine tasks
-- Resistance to modern tooling
+**Equipos que se estancan**:
+- Sin estándares para la calidad del código generado por IA
+- Juniors usando IA sin supervisión
+- Midiendo velocidad sin medir comprensión
+- Saltándose el code review porque "lo escribió la IA"
 
-### Pattern 3: Augmented
+La diferencia no es la herramienta — es la disciplina organizacional alrededor de ella.
 
-**How you got here**: Built foundations first OR consciously fixed Pattern 1/2 habits, treat AI as tool not crutch, verify everything.
+> **Para líderes de equipo**: Si eres responsable de estructurar esto — onboarding, políticas, medición del crecimiento — salta a [§12 Para Tech Leads y Engineering Managers](#para-tech-leads-y-engineering-managers).
 
-**The advantage**: You move fast AND understand deeply. You use AI for leverage, not replacement.
+**Sobre el miedo a la mantenibilidad**: La preocupación de que el código generado por IA crea codebases imposibles de mantener no está respaldada empíricamente — los desarrolladores posteriores no muestran diferencias significativas en el tiempo de evolución o la calidad del código (Borg et al., 2025, n=151). Los verdaderos riesgos son la atrofia de habilidades y la delegación excesiva, no la degradación inherente de la calidad para el siguiente desarrollador. ([arXiv:2507.00788](https://arxiv.org/abs/2507.00788))
 
-**What hiring managers see**:
-- Fast delivery with clear explanations
-- Can work with OR without AI
-- Uses tools appropriately for the task
+### Implicaciones para el Aprendizaje
 
----
+Esta investigación da forma al resto de esta guía:
 
-## The UVAL Protocol
-
-A systematic approach to using AI without losing your edge.
-
-### Overview
-
-| Step | Action | Why It Matters |
-|------|--------|----------------|
-| **U** | Understand First | Ask better questions, catch wrong answers |
-| **V** | Verify | Ensure you actually learned, not just copied |
-| **A** | Apply | Transform knowledge into skill through modification |
-| **L** | Learn | Capture insights for long-term retention |
+1. **La regla 70/30** (§5) no es arbitraria — está calibrada según dónde la IA ayuda vs. perjudica el aprendizaje
+2. **Los Tres Patrones** a continuación se mapean a estos resultados de productividad
+3. **Romper la Dependencia** (§6) aborda específicamente la trampa del desarrollador junior
 
 ---
 
-### U — Understand First (The 15-Minute Rule)
+## Los Tres Patrones
 
-**Not just "think for 15 minutes"** — a specific protocol:
+Todo desarrollador que usa IA cae en uno de tres patrones:
 
-#### Step 1: State the Problem (2 min)
+| Patrón | Señales | Riesgo | Esta Guía |
+|--------|---------|--------|-----------|
+| **Dependiente** | Copia y pega sin entender, no puede depurar código de IA, ansiedad sin IA | Inempleable | [§7](#romper-la-dependencia) |
+| **Evitador** | Rechaza la IA "por principio", más lento que sus pares, desdeña las herramientas | Quedarse atrás | [§8](#adoptar-las-herramientas-de-ia) |
+| **Aumentado** | Usa la IA críticamente, entiende todo, conoce los límites de la IA | Prosperando | [§9](#optimizar-tu-flujo) |
 
-Write the problem in ONE sentence. If you can't, you don't understand it yet.
+**Trayectoria de productividad por patrón** (basada en [investigación §3](#la-realidad-de-la-productividad-con-ia)):
+
+| Patrón | 0-2 semanas | 2-8 semanas | 6+ meses |
+|--------|-------------|-------------|----------|
+| Dependiente | +50% (ilusorio) | +20% | -10% (la deuda se acumula) |
+| Evitador | -30% | -20% | 0% (sin aprovechamiento de IA) |
+| Aumentado | +10% | +30-50% | +20-30% (sostenible) |
+
+### Patrón 1: Dependiente
+
+**Cómo llegaste aquí**: Empezaste con IA desde el primer día, nunca construiste habilidades fundamentales, la presión de los plazos hizo atractivos los atajos.
+
+**La trampa**: Entregas código que no puedes explicar. Cuando se rompe, te quedas atascado. En entrevistas, te paralizas.
+
+**Lo que ven los entrevistadores**:
+- No puede resolver algoritmos básicos en pizarra
+- Tiene dificultades con "¿por qué elegiste este enfoque?"
+- Pide "buscar algo" para conceptos fundamentales
+
+### Patrón 2: Evitador
+
+**Cómo llegaste aquí**: Mentalidad purista, miedo a "hacer trampa", aprendiste antes de que existieran las herramientas de IA, desconfianza de la nueva tecnología.
+
+**La trampa**: Eres más lento que tus pares. Pasas horas en problemas que la IA resuelve al instante. No estás aprendiendo más rápido al esforzarte más — simplemente eres más lento.
+
+**Lo que ven los equipos**:
+- Reinventando la rueda innecesariamente
+- Lento en tareas rutinarias
+- Resistencia a herramientas modernas
+
+### Patrón 3: Aumentado
+
+**Cómo llegaste aquí**: Construiste fundamentos primero O corregiste conscientemente los hábitos del Patrón 1/2, tratas la IA como herramienta no como muleta, verificas todo.
+
+**La ventaja**: Te mueves rápido Y entiendes a profundidad. Usas la IA como apalancamiento, no como reemplazo.
+
+**Lo que ven los hiring managers**:
+- Entrega rápida con explicaciones claras
+- Puede trabajar CON o SIN IA
+- Usa las herramientas apropiadamente para la tarea
+
+---
+
+## El Protocolo UVAL
+
+Un enfoque sistemático para usar IA sin perder tu ventaja.
+
+### Resumen
+
+| Paso | Acción | Por Qué Importa |
+|------|--------|------------------|
+| **U** | Entender Primero (Understand) | Haces mejores preguntas, detectas respuestas incorrectas |
+| **V** | Verificar (Verify) | Aseguras que realmente aprendiste, no solo copiaste |
+| **A** | Aplicar (Apply) | Transformas conocimiento en habilidad mediante modificación |
+| **L** | Aprender (Learn) | Capturas insights para retención a largo plazo |
+
+---
+
+### U — Entender Primero (La Regla de los 15 Minutos)
+
+**No es solo "piensa por 15 minutos"** — es un protocolo específico:
+
+#### Paso 1: Enuncia el Problema (2 min)
+
+Escribe el problema en UNA oración. Si no puedes, aún no lo entiendes.
 
 ```
-❌ "The code doesn't work"
-✅ "The login form doesn't show validation errors when email is empty"
+❌ "El código no funciona"
+✅ "El formulario de login no muestra errores de validación cuando el email está vacío"
 ```
 
-#### Step 2: Brainstorm Approaches (5 min)
+#### Paso 2: Lluvia de Ideas de Enfoques (5 min)
 
-List 3 possible approaches, even if you're not sure they'll work:
-
-```
-1. Add client-side validation with JavaScript
-2. Use HTML5 required attribute
-3. Add server-side validation and return errors
-```
-
-This forces you to think before asking AI.
-
-#### Step 2.5: Recognize Fatigue Signals (30 sec)
-
-Before moving forward, pause and assess your cognitive state:
-
-- **Session duration**: Been working >30 min? → Take a 5-min break, consider `/clear` to reset context
-- **Retry count**: Tried the same prompt 3+ times with inconsistent results? → Switch to manual implementation
-- **Frustration level**: Feeling anxious about unpredictable AI responses? → This is "AI fatigue" (nondeterminism stress), not your fault — it's the tool's inherent variability
-
-This checkpoint prevents compounding exhaustion from extended sessions with diminishing returns.
-
-#### Step 3: Identify Knowledge Gaps (3 min)
-
-What specifically do you NOT know?
+Lista 3 posibles enfoques, incluso si no estás seguro de que funcionen:
 
 ```
-- I know I need validation, but I don't know how to display inline errors in React
-- I've never used Zod before but it keeps coming up
+1. Agregar validación del lado del cliente con JavaScript
+2. Usar el atributo HTML5 required
+3. Agregar validación del lado del servidor y retornar errores
 ```
 
-#### Step 4: THEN Ask AI (5 min)
+Esto te obliga a pensar antes de preguntar a la IA.
 
-Now your question is 10x better:
+#### Paso 2.5: Reconoce las Señales de Fatiga (30 seg)
+
+Antes de avanzar, pausa y evalúa tu estado cognitivo:
+
+- **Duración de la sesión**: ¿Llevas trabajando más de 30 min? → Toma un descanso de 5 min, considera `/clear` para reiniciar el contexto
+- **Conteo de reintentos**: ¿Probaste el mismo prompt 3+ veces con resultados inconsistentes? → Cambia a implementación manual
+- **Nivel de frustración**: ¿Sientes ansiedad por respuestas impredecibles de la IA? → Esto es "fatiga de IA" (estrés por no determinismo), no es tu culpa — es la variabilidad inherente de la herramienta
+
+Este punto de control previene la acumulación de agotamiento en sesiones prolongadas con rendimientos decrecientes.
+
+#### Paso 3: Identifica las Lagunas de Conocimiento (3 min)
+
+¿Qué específicamente NO sabes?
 
 ```
-❌ "How do I add validation?"
-✅ "I'm building a React login form. I want to:
-   1. Validate email format client-side
-   2. Show inline error messages below the input
-   3. Use Zod for schema validation
-
-   I've tried using the HTML required attribute but need custom error messages.
-   What's the idiomatic React approach?"
+- Sé que necesito validación, pero no sé cómo mostrar errores inline en React
+- Nunca he usado Zod pero sigue apareciendo
 ```
 
-Better questions → Better answers → Faster learning.
+#### Paso 4: ENTONCES Pregunta a la IA (5 min)
 
-#### Claude Code Implementation
+Ahora tu pregunta es 10 veces mejor:
 
-Add to your `CLAUDE.md`:
+```
+❌ "¿Cómo agrego validación?"
+✅ "Estoy construyendo un formulario de login en React. Quiero:
+   1. Validar el formato del email del lado del cliente
+   2. Mostrar mensajes de error inline debajo del input
+   3. Usar Zod para validación de esquema
+
+   He intentado usar el atributo HTML required pero necesito mensajes de error personalizados.
+   ¿Cuál es el enfoque idiomático en React?"
+```
+
+Mejores preguntas → Mejores respuestas → Aprendizaje más rápido.
+
+#### Implementación en Claude Code
+
+Agrega a tu `CLAUDE.md`:
 
 ```markdown
 ## Learning Mode
-Before generating code for me, ask:
-1. What approaches have I already considered?
-2. What specifically am I stuck on?
-3. What do I expect the solution to look like?
+Antes de generar código para mí, pregunta:
+1. ¿Qué enfoques he considerado ya?
+2. ¿En qué específicamente estoy atascado?
+3. ¿Cómo espero que se vea la solución?
 
-If I skip these, remind me to think first.
+Si me salto estos pasos, recuérdame que piense primero.
 ```
 
 ---
 
-### V — Verify (Explain It Back)
+### V — Verificar (Explícalo de Vuelta)
 
-**The rule**: If you can't explain the code to a colleague, you haven't learned it.
+**La regla**: Si no puedes explicar el código a un colega, no lo has aprendido.
 
-#### The Rubber Duck Protocol
+#### El Protocolo del Patito de Hule
 
-After AI generates code:
+Después de que la IA genera código:
 
-1. Read every line out loud
-2. Explain what each part does
-3. Explain WHY it's done this way (not just what)
-4. Identify parts you don't understand
-5. Ask AI to explain those specific parts
+1. Lee cada línea en voz alta
+2. Explica qué hace cada parte
+3. Explica POR QUÉ se hace de esta manera (no solo qué)
+4. Identifica las partes que no entiendes
+5. Pide a la IA que explique esas partes específicas
 
-#### Example
+#### Ejemplo
 
-AI generates:
+La IA genera:
 ```typescript
 const schema = z.object({
   email: z.string().email(),
@@ -337,77 +337,77 @@ const schema = z.object({
 });
 ```
 
-Your explanation:
-- Line 1: Creates a Zod schema object
-- Lines 2-3: Validates email format and password length
-- Lines 4-6: Adds custom validation... **wait, what does `refine` do?**
+Tu explicación:
+- Línea 1: Crea un objeto de esquema Zod
+- Líneas 2-3: Valida formato de email y longitud de contraseña
+- Líneas 4-6: Agrega validación personalizada... **espera, ¿qué hace `refine`?**
 
-→ Now ask AI specifically about `refine` instead of just copying the whole thing.
+→ Ahora pregunta a la IA específicamente sobre `refine` en vez de solo copiar todo.
 
-#### Claude Code Implementation
+#### Implementación en Claude Code
 
-Create a custom slash command `/explain-back`:
+Crea un slash command personalizado `/explain-back`:
 
 ```markdown
 # Explain Back
 
-After I accept generated code, help me verify understanding.
+Después de aceptar código generado, ayúdame a verificar mi comprensión.
 
 ## Instructions
 
-1. Show the code I just accepted
-2. Ask me to explain what each major section does
-3. Correct any misunderstandings
-4. If I can't explain it, break it down further
+1. Muestra el código que acabo de aceptar
+2. Pídeme que explique qué hace cada sección principal
+3. Corrige cualquier malentendido
+4. Si no puedo explicarlo, desglósalo más
 
 ## Example Prompt
 
-"You just accepted this code. Can you explain:
-1. What problem does it solve?
-2. Why was this approach chosen?
-3. What would break if we removed line X?"
+"Acabas de aceptar este código. ¿Puedes explicar:
+1. ¿Qué problema resuelve?
+2. ¿Por qué se eligió este enfoque?
+3. ¿Qué se rompería si eliminamos la línea X?"
 ```
 
-See [/learn:quiz command](../examples/commands/learn/quiz.md) for a more comprehensive version.
+Consulta el [comando /learn:quiz](../examples/commands/learn/quiz.md) para una versión más completa.
 
 ---
 
-### A — Apply (Transform, Don't Copy)
+### A — Aplicar (Transforma, No Copies)
 
-**The rule**: Never copy-paste AI code directly. Always modify something.
+**La regla**: Nunca copies y pegues código de IA directamente. Siempre modifica algo.
 
-#### Why This Works
+#### Por Qué Funciona
 
-Modification forces engagement. Even small changes require understanding:
+La modificación fuerza el involucramiento. Incluso cambios pequeños requieren comprensión:
 
-| Action | Cognitive Load | Learning |
-|--------|---------------|----------|
-| Copy-paste | Zero | Zero |
-| Rename variables | Low | Some |
-| Add edge case | Medium | Good |
-| Refactor structure | High | Excellent |
+| Acción | Carga Cognitiva | Aprendizaje |
+|--------|-----------------|-------------|
+| Copiar y pegar | Cero | Cero |
+| Renombrar variables | Baja | Algo |
+| Agregar caso límite | Media | Bueno |
+| Refactorizar estructura | Alta | Excelente |
 
-#### Minimum Viable Modifications
+#### Modificaciones Mínimas Viables
 
-Always do at least ONE:
+Siempre haz al menos UNA:
 
-1. **Rename** — Change variable names to match your project conventions
-2. **Restructure** — Extract a helper function, change iteration method
-3. **Extend** — Add an edge case, validation, or error handling
-4. **Simplify** — Remove features you don't need
+1. **Renombrar** — Cambia nombres de variables para que coincidan con las convenciones de tu proyecto
+2. **Reestructurar** — Extrae una función auxiliar, cambia el método de iteración
+3. **Extender** — Agrega un caso límite, validación o manejo de errores
+4. **Simplificar** — Elimina funcionalidades que no necesitas
 
-#### Example
+#### Ejemplo
 
-AI gives you:
+La IA te da:
 ```javascript
 function calculateTotal(items) {
   return items.reduce((sum, item) => sum + item.price * item.quantity, 0);
 }
 ```
 
-You transform it:
+Tú lo transformas:
 ```javascript
-// Added: explicit type checking, edge case handling
+// Agregado: verificación explícita de tipos, manejo de casos límite
 function calculateCartTotal(cartItems) {
   if (!Array.isArray(cartItems) || cartItems.length === 0) {
     return 0;
@@ -420,120 +420,120 @@ function calculateCartTotal(cartItems) {
 }
 ```
 
-Now you've engaged with the code, added your own thinking, and learned something.
+Ahora te involucraste con el código, agregaste tu propio pensamiento y aprendiste algo.
 
 ---
 
-### L — Learn (Capture the Insight)
+### L — Aprender (Captura el Insight)
 
-**Not a daily journal** — nobody maintains those. Instead: automated capture.
+**No es un diario diario** — nadie los mantiene. En cambio: captura automatizada.
 
-#### The One-Thing Rule
+#### La Regla de Una Cosa
 
-At the end of each coding session, capture ONE thing you learned. Not ten. One.
+Al final de cada sesión de programación, captura UNA cosa que aprendiste. No diez. Una.
 
 ```markdown
 ## 2026-01-17
-**Learned**: Zod's `refine()` method for cross-field validation
-**Context**: Login form needed password ≠ email check
-**Future me**: Use refine() when validation involves multiple fields
+**Aprendí**: El método `refine()` de Zod para validación entre campos
+**Contexto**: El formulario de login necesitaba verificar que contraseña ≠ email
+**Para mi yo futuro**: Usa refine() cuando la validación involucra múltiples campos
 ```
 
-#### Claude Code Implementation
+#### Implementación en Claude Code
 
-Create a session-end hook:
+Crea un hook de fin de sesión:
 
 ```bash
 # .claude/hooks/bash/learning-capture.sh
-# Prompts for one learning at session end
+# Solicita un aprendizaje al final de la sesión
 ```
 
-See [examples/hooks/bash/learning-capture.sh](../examples/hooks/bash/learning-capture.sh) for implementation.
+Consulta [examples/hooks/bash/learning-capture.sh](../examples/hooks/bash/learning-capture.sh) para la implementación.
 
-The hook asks: "What's ONE thing you learned this session?" and logs it automatically.
+El hook pregunta: "¿Cuál es UNA cosa que aprendiste en esta sesión?" y la registra automáticamente.
 
 ---
 
-## Claude Code for Learning (Not Just Producing)
+## Claude Code para Aprender (No Solo Producir)
 
-Claude Code has specific features that support learning. Here's how to configure them.
+Claude Code tiene funcionalidades específicas que apoyan el aprendizaje. Aquí te mostramos cómo configurarlas.
 
-### CLAUDE.md Configuration for Learning Mode
+### Configuración de CLAUDE.md para Modo Aprendizaje
 
-Create this in your `CLAUDE.md`:
+Crea esto en tu `CLAUDE.md`:
 
 ```markdown
 # Learning-First Configuration
 
 ## My Learning Goals
-- I'm learning: [React hooks, TypeScript, system design, etc.]
-- My level: [beginner/intermediate] on these topics
-- I learn best when: [examples are shown first, concepts are explained, etc.]
+- Estoy aprendiendo: [React hooks, TypeScript, diseño de sistemas, etc.]
+- Mi nivel: [principiante/intermedio] en estos temas
+- Aprendo mejor cuando: [se muestran ejemplos primero, se explican conceptos, etc.]
 
 ## Response Style
-- Always explain WHY, not just WHAT
-- After code blocks, ask "What questions do you have about this?"
-- Highlight concepts I should understand deeper
-- Point out common mistakes beginners make
+- Siempre explica POR QUÉ, no solo QUÉ
+- Después de bloques de código, pregunta "¿Qué preguntas tienes sobre esto?"
+- Resalta conceptos que debería entender más a fondo
+- Señala errores comunes que cometen los principiantes
 
 ## Challenges
-- Suggest exercises to reinforce concepts after implementing
-- Point out edge cases I should consider
-- Ask me to predict output before showing it
+- Sugiere ejercicios para reforzar conceptos después de implementar
+- Señala casos límite que debería considerar
+- Pídeme que prediga la salida antes de mostrarla
 
 ## When I Ask for Help
-1. First ask what I've already tried
-2. Guide me toward the answer before giving it
-3. Explain the underlying concept, not just the fix
+1. Primero pregunta qué he intentado ya
+2. Guíame hacia la respuesta antes de darla
+3. Explica el concepto subyacente, no solo la corrección
 ```
 
-Full template: [examples/claude-md/learning-mode.md](../examples/claude-md/learning-mode.md)
+Plantilla completa: [examples/claude-md/learning-mode.md](../examples/claude-md/learning-mode.md)
 
 ---
 
-### Slash Commands for Learning
+### Slash Commands para Aprendizaje
 
-| Command | Purpose | When to Use |
-|---------|---------|-------------|
-| `/explain` | Explain existing code | Built-in — use on any confusing code |
-| `/learn:quiz` | Test your understanding | After implementing a new concept |
-| `/learn:alternatives` | Show other approaches | When you want to understand trade-offs |
-| `/learn:teach <concept>` | Step-by-step explanation | When learning something new |
+| Comando | Propósito | Cuándo Usar |
+|---------|-----------|-------------|
+| `/explain` | Explicar código existente | Integrado — úsalo en cualquier código confuso |
+| `/learn:quiz` | Prueba tu comprensión | Después de implementar un concepto nuevo |
+| `/learn:alternatives` | Muestra otros enfoques | Cuando quieres entender trade-offs |
+| `/learn:teach <concepto>` | Explicación paso a paso | Cuando aprendes algo nuevo |
 
-> **Note**: Commands use the `/learn:` namespace. Place files in `.claude/commands/learn/`.
+> **Nota**: Los comandos usan el namespace `/learn:`. Coloca los archivos en `.claude/commands/learn/`.
 
-#### Creating /learn:quiz
+#### Creando /learn:quiz
 
-Create `.claude/commands/learn/quiz.md`:
+Crea `.claude/commands/learn/quiz.md`:
 
 ```markdown
 # Quiz Me
 
-Test my understanding of the code I just wrote or accepted.
+Prueba mi comprensión del código que acabo de escribir o aceptar.
 
 ## Instructions
 
-1. Look at the last code I worked with
-2. Generate 3-5 questions testing:
-   - What does this code do?
-   - Why was this approach chosen?
-   - What would happen if X changed?
-   - How would you extend this?
-3. Wait for my answers
-4. Provide feedback with explanations
+1. Mira el último código con el que trabajé
+2. Genera 3-5 preguntas que prueben:
+   - ¿Qué hace este código?
+   - ¿Por qué se eligió este enfoque?
+   - ¿Qué pasaría si X cambiara?
+   - ¿Cómo extenderías esto?
+3. Espera mis respuestas
+4. Proporciona retroalimentación con explicaciones
 
-$ARGUMENTS (optional: focus area like "error handling" or "performance")
+$ARGUMENTS (opcional: área de enfoque como "manejo de errores" o "rendimiento")
 ```
 
-Full template: [examples/commands/learn/quiz.md](../examples/commands/learn/quiz.md)
+Plantilla completa: [examples/commands/learn/quiz.md](../examples/commands/learn/quiz.md)
 
 ---
 
-### Hooks That Build Habits
+### Hooks que Construyen Hábitos
 
-#### Learning Capture Hook (Session End)
+#### Hook de Captura de Aprendizaje (Fin de Sesión)
 
-Automatically prompts for daily learning capture:
+Solicita automáticamente la captura diaria de aprendizaje:
 
 ```json
 {
@@ -550,624 +550,624 @@ Automatically prompts for daily learning capture:
 
 ---
 
-### The 70/30 Weekly Split
+### La División Semanal 70/30
 
-Balance learning and producing:
+Equilibra aprendizaje y producción:
 
-| Activity | Time | AI Usage | Why |
-|----------|------|----------|-----|
-| **Core learning** (new concepts) | 70% | 30% AI | Struggle builds understanding |
-| **Practice/projects** (applying known skills) | 30% | 70% AI | Leverage what you already know |
+| Actividad | Tiempo | Uso de IA | Por Qué |
+|-----------|--------|-----------|---------|
+| **Aprendizaje central** (conceptos nuevos) | 70% | 30% IA | El esfuerzo construye comprensión |
+| **Práctica/proyectos** (aplicando habilidades conocidas) | 30% | 70% IA | Aprovecha lo que ya sabes |
 
-> **Research basis**: This ratio aligns with [productivity research](#the-reality-of-ai-productivity) showing AI delivers highest gains on well-defined tasks (practice/projects) while learning new concepts requires cognitive struggle that AI can't shortcut.
+> **Base de investigación**: Esta proporción se alinea con la [investigación sobre productividad](#la-realidad-de-la-productividad-con-ia) que muestra que la IA entrega las mayores ganancias en tareas bien definidas (práctica/proyectos) mientras que aprender conceptos nuevos requiere esfuerzo cognitivo que la IA no puede atajar.
 
-#### Week Structure Example
+#### Ejemplo de Estructura Semanal
 
 ```
-Monday:    Learn new React pattern     (minimal AI)
-Tuesday:   Learn new React pattern     (minimal AI)
-Wednesday: Apply to project            (full AI assistance)
-Thursday:  Learn testing approach      (minimal AI)
-Friday:    Apply + ship                (full AI assistance)
+Lunes:     Aprender nuevo patrón React    (IA mínima)
+Martes:    Aprender nuevo patrón React    (IA mínima)
+Miércoles: Aplicar en proyecto             (asistencia completa de IA)
+Jueves:    Aprender enfoque de testing     (IA mínima)
+Viernes:   Aplicar + entregar              (asistencia completa de IA)
 ```
 
-The key: Don't use AI heavily when learning NEW concepts. Use it heavily when applying concepts you already understand.
+La clave: No uses IA intensamente cuando aprendes conceptos NUEVOS. Úsala intensamente cuando aplicas conceptos que ya entiendes.
 
 ---
 
-## Breaking Dependency
+## Romper la Dependencia
 
-**For Pattern 1 developers**: You've been using AI as a crutch. Here's how to rebuild your foundation.
+**Para desarrolladores del Patrón 1**: Has estado usando la IA como muleta. Aquí te mostramos cómo reconstruir tu base.
 
-### Week 1: The Cold Turkey Period
+### Semana 1: El Período de Desintoxicación
 
-**Goal**: Prove to yourself you can code without AI.
+**Objetivo**: Demuéstrate a ti mismo que puedes programar sin IA.
 
-| Day | Exercise | Duration |
-|-----|----------|----------|
-| 1-2 | Build a simple feature WITHOUT AI | 2 hours |
-| 3-4 | Debug an issue using only documentation | 1 hour |
-| 5 | Explain code you previously AI-generated | 30 min |
+| Día | Ejercicio | Duración |
+|-----|-----------|----------|
+| 1-2 | Construye una funcionalidad simple SIN IA | 2 horas |
+| 3-4 | Depura un problema usando solo documentación | 1 hora |
+| 5 | Explica código que previamente generó la IA | 30 min |
 
-**Expect this to feel slow and frustrating.** That's the learning happening.
+**Espera que esto se sienta lento y frustrante.** Eso es el aprendizaje ocurriendo.
 
-### Week 2: Guided Reintroduction
+### Semana 2: Reintroducción Guiada
 
-**Goal**: Use AI as a teacher, not a generator.
+**Objetivo**: Usa la IA como tutor, no como generador.
 
-| Day | Exercise | AI Role |
-|-----|----------|---------|
-| 1-2 | Ask AI to explain concepts, then implement yourself | Tutor |
-| 3-4 | Write code first, then ask AI for review | Reviewer |
-| 5 | Compare your solution to AI's, understand differences | Comparator |
+| Día | Ejercicio | Rol de la IA |
+|-----|-----------|--------------|
+| 1-2 | Pide a la IA que explique conceptos, luego implementa tú | Tutor |
+| 3-4 | Escribe código primero, luego pide a la IA que lo revise | Revisor |
+| 5 | Compara tu solución con la de la IA, entiende las diferencias | Comparador |
 
-### Week 3-4: Balanced Usage
+### Semana 3-4: Uso Equilibrado
 
-**Goal**: Develop critical AI usage habits.
+**Objetivo**: Desarrolla hábitos críticos de uso de IA.
 
-Apply the UVAL protocol (§4) to every interaction:
+Aplica el protocolo UVAL (§4) a cada interacción:
 
-1. **Understand** — 15-minute rule before asking
-2. **Verify** — Explain every line back
-3. **Apply** — Transform, don't copy
-4. **Learn** — Capture one insight per session
+1. **Entender** — Regla de 15 minutos antes de preguntar
+2. **Verificar** — Explica cada línea de vuelta
+3. **Aplicar** — Transforma, no copies
+4. **Aprender** — Captura un insight por sesión
 
-### Red Flags You're Slipping
+### Señales de que Estás Retrocediendo
 
-| Sign | Action |
-|------|--------|
-| Copying without reading | Stop. Read every line first. |
-| Can't explain what code does | Use `/explain-back` command |
-| Anxiety when AI unavailable | Practice 30 min daily without AI |
-| Failed interview questions | Focus on fundamentals without AI |
-
----
-
-## Embracing AI Tools
-
-**For Pattern 2 developers**: You've been avoiding AI. Here's why that's hurting you and how to change.
-
-### Why Avoidance Is a Problem
-
-The job market has changed:
-
-- Teams expect AI-assisted productivity
-- "Pure" coding is slower for routine tasks
-- Refusing tools signals inflexibility
-
-You're not cheating by using AI. You're being inefficient by not using it.
-
-### Week 1: Low-Stakes Introduction
-
-**Goal**: Use AI for tasks that don't feel like "cheating."
-
-| Task | Why It's Safe | Try It |
-|------|---------------|--------|
-| Generate boilerplate | Nobody learns from typing imports | "Generate React component boilerplate" |
-| Explain unfamiliar code | You'd Google this anyway | `/explain this codebase` |
-| Write documentation | Documentation isn't the skill | "Document this function" |
-| Generate test cases | Tests verify YOUR understanding | "Generate test cases for this function" |
-
-### Week 2: Expanded Usage
-
-**Goal**: Use AI for tasks you'd normally struggle through.
-
-| Task | Old Way | AI-Assisted Way |
-|------|---------|-----------------|
-| Debug error message | Stack Overflow rabbit hole | "Explain this error and likely causes" |
-| Learn new library | Read entire docs | "Show me the key patterns for X" |
-| Refactor code | Manual, error-prone | "Refactor for readability, explain changes" |
-
-### Week 3-4: Integration
-
-**Goal**: AI becomes part of your normal workflow.
-
-Apply UVAL protocol to ensure you're learning, not just generating.
-
-### Mindset Shift
-
-**Old thinking**: "Using AI means I'm not a real developer."
-
-**New thinking**: "AI handles routine tasks so I can focus on architecture, design, and complex problem-solving."
-
-The best developers use every tool available. AI is a tool.
+| Señal | Acción |
+|-------|--------|
+| Copiando sin leer | Detente. Lee cada línea primero. |
+| No puedes explicar qué hace el código | Usa el comando `/explain-back` |
+| Ansiedad cuando la IA no está disponible | Practica 30 min diarios sin IA |
+| Fallar preguntas de entrevista | Enfócate en fundamentos sin IA |
 
 ---
 
-## Optimizing Your Flow
+## Adoptar las Herramientas de IA
 
-**For Pattern 3 developers**: You're using AI well. Here's how to level up.
+**Para desarrolladores del Patrón 2**: Has estado evitando la IA. Aquí te explicamos por qué eso te perjudica y cómo cambiar.
 
-### Advanced UVAL Applications
+### Por Qué la Evitación Es un Problema
 
-#### Predictive Prompting
+El mercado laboral ha cambiado:
 
-Before AI generates code, predict the approach:
+- Los equipos esperan productividad asistida por IA
+- Programar "puro" es más lento para tareas rutinarias
+- Rechazar herramientas señala inflexibilidad
 
-```
-My prediction: This will probably use reduce() with an accumulator
-Then compare to AI output — learn from differences
-```
+No estás haciendo trampa al usar IA. Estás siendo ineficiente al no usarla.
 
-#### Teaching Mode
+### Semana 1: Introducción de Bajo Riesgo
 
-Use AI to test your knowledge by teaching:
+**Objetivo**: Usa la IA para tareas que no se sienten como "trampa."
 
-```
-I'll explain how React hooks work. Correct my mistakes and fill gaps.
+| Tarea | Por Qué Es Seguro | Inténtalo |
+|-------|-------------------|-----------|
+| Generar boilerplate | Nadie aprende de escribir imports | "Genera boilerplate de componente React" |
+| Explicar código desconocido | De todas formas lo buscarías en Google | `/explain this codebase` |
+| Escribir documentación | La documentación no es la habilidad | "Documenta esta función" |
+| Generar casos de prueba | Los tests verifican TU comprensión | "Genera casos de prueba para esta función" |
 
-useState stores state that persists between renders...
-```
+### Semana 2: Uso Expandido
 
-AI acts as a smart rubber duck that can catch errors.
+**Objetivo**: Usa la IA para tareas con las que normalmente lucharías.
 
-#### Comparative Analysis
+| Tarea | Forma Anterior | Forma Asistida por IA |
+|-------|----------------|----------------------|
+| Depurar mensaje de error | Agujero de conejo en Stack Overflow | "Explica este error y sus causas probables" |
+| Aprender nueva biblioteca | Leer toda la documentación | "Muéstrame los patrones clave de X" |
+| Refactorizar código | Manual, propenso a errores | "Refactoriza para legibilidad, explica los cambios" |
 
-Ask for multiple approaches, then choose:
+### Semana 3-4: Integración
 
-```
-Show me 3 ways to implement this:
-1. Using class components
-2. Using hooks
-3. Using a state management library
+**Objetivo**: La IA se convierte en parte de tu flujo de trabajo normal.
 
-Explain trade-offs of each.
-```
+Aplica el protocolo UVAL para asegurar que estás aprendiendo, no solo generando.
 
-This builds architectural thinking.
+### Cambio de Mentalidad
+
+**Pensamiento anterior**: "Usar IA significa que no soy un desarrollador real."
+
+**Nuevo pensamiento**: "La IA maneja tareas rutinarias para que pueda enfocarme en arquitectura, diseño y resolución de problemas complejos."
+
+Los mejores desarrolladores usan todas las herramientas disponibles. La IA es una herramienta.
 
 ---
 
-### Advanced Claude Code Configuration
+## Optimizar tu Flujo
 
-#### Dynamic Learning Mode
+**Para desarrolladores del Patrón 3**: Estás usando la IA bien. Aquí te mostramos cómo subir de nivel.
+
+### Aplicaciones Avanzadas del UVAL
+
+#### Prompting Predictivo
+
+Antes de que la IA genere código, predice el enfoque:
+
+```
+Mi predicción: Esto probablemente usará reduce() con un acumulador
+Luego compara con la salida de la IA — aprende de las diferencias
+```
+
+#### Modo Enseñanza
+
+Usa la IA para probar tu conocimiento enseñando:
+
+```
+Voy a explicar cómo funcionan los React hooks. Corrige mis errores y llena los vacíos.
+
+useState almacena estado que persiste entre renders...
+```
+
+La IA actúa como un patito de hule inteligente que puede detectar errores.
+
+#### Análisis Comparativo
+
+Pide múltiples enfoques, luego elige:
+
+```
+Muéstrame 3 formas de implementar esto:
+1. Usando componentes de clase
+2. Usando hooks
+3. Usando una biblioteca de gestión de estado
+
+Explica los trade-offs de cada uno.
+```
+
+Esto construye pensamiento arquitectónico.
+
+---
+
+### Configuración Avanzada de Claude Code
+
+#### Modo de Aprendizaje Dinámico
 
 ```markdown
 # Advanced Learning Configuration
 
 ## Adaptive Responses
-- For topics I mark as "learning": explain thoroughly
-- For topics I mark as "known": be concise
-- Track my progress within this session
+- Para temas que marco como "aprendiendo": explica detalladamente
+- Para temas que marco como "conocidos": sé conciso
+- Rastrea mi progreso dentro de esta sesión
 
-## Challenge Mode (Optional)
-When I say "challenge mode on":
-- Don't give me complete solutions
-- Ask Socratic questions
-- Guide me to discover the answer
+## Challenge Mode (Opcional)
+Cuando diga "challenge mode on":
+- No me des soluciones completas
+- Haz preguntas socráticas
+- Guíame a descubrir la respuesta
 
 ## Review Mode
-After each feature, summarize:
-1. New concepts introduced
-2. Patterns worth remembering
-3. Potential interview questions from this code
+Después de cada funcionalidad, resume:
+1. Conceptos nuevos introducidos
+2. Patrones que vale la pena recordar
+3. Posibles preguntas de entrevista sobre este código
 ```
 
-#### Spaced Repetition Integration
+#### Integración con Repetición Espaciada
 
-Track concepts for future review:
+Rastrea conceptos para revisión futura:
 
 ```bash
-# In learning-capture.sh
-# Tag concepts with review dates
+# En learning-capture.sh
+# Etiqueta conceptos con fechas de revisión
 echo "2026-01-24,zod-refine,$PROJECT" >> ~/.claude/review-queue.csv
 ```
 
-Then periodically quiz yourself on past learnings.
+Luego periódicamente hazte quizzes sobre aprendizajes pasados.
 
 ---
 
-## Case Study: Hybrid Learning Principles
+## Caso de Estudio: Principios de Aprendizaje Híbrido
 
-What works best for learning with AI? Research and successful implementations point to the same pattern.
+¿Qué funciona mejor para aprender con IA? La investigación y las implementaciones exitosas apuntan al mismo patrón.
 
-### From Academic Research (2023-2025)
+### De la Investigación Académica (2023-2025)
 
-Studies on AI-assisted learning show optimal results with:
+Los estudios sobre aprendizaje asistido por IA muestran resultados óptimos con:
 
-| Component | Purpose | Without It |
-|-----------|---------|------------|
-| **Human supervision** | Motivation, critical feedback, accountability | Students drift, lose direction |
-| **AI assistance** | Immediate feedback, infinite patience, practice repetition | Slower iteration, less practice |
-| **Progressive autonomy** | Decreasing supervision as skill grows | Never become independent |
+| Componente | Propósito | Sin Ello |
+|------------|-----------|----------|
+| **Supervisión humana** | Motivación, retroalimentación crítica, rendición de cuentas | Los estudiantes divagan, pierden dirección |
+| **Asistencia de IA** | Retroalimentación inmediata, paciencia infinita, repetición de práctica | Iteración más lenta, menos práctica |
+| **Autonomía progresiva** | Supervisión decreciente conforme crece la habilidad | Nunca se vuelven independientes |
 
-The key insight: AI excels at **practice and feedback**, humans excel at **motivation and critical evaluation**.
+El insight clave: La IA sobresale en **práctica y retroalimentación**, los humanos sobresalen en **motivación y evaluación crítica**.
 
-### Real-World Implementation: Méthode Aristote
+### Implementación Real: Méthode Aristote
 
-A French educational platform (middle/high school) applies these principles at scale:
+Una plataforma educativa francesa (secundaria/preparatoria) aplica estos principios a escala:
 
-**Their Model**:
-- Dedicated human tutor = accountability + critical feedback
-- AI-powered exercises = structured practice, expert-validated content
-- Same tutor over time = relationship, understanding of progress
+**Su Modelo**:
+- Tutor humano dedicado = rendición de cuentas + retroalimentación crítica
+- Ejercicios potenciados por IA = práctica estructurada, contenido validado por expertos
+- Mismo tutor a lo largo del tiempo = relación, comprensión del progreso
 
-**Transferable Principles for Developers**:
+**Principios Transferibles para Desarrolladores**:
 
-| Aristote Principle | Developer Equivalent |
-|--------------------|---------------------|
-| Dedicated tutor | Mentor/senior + regular code reviews |
-| AI validated by teachers | AI + verification through tests/linter/review |
-| Level-based progression | Projects of increasing complexity |
-| Long-term relationship | Consistent feedback from same people |
+| Principio de Aristote | Equivalente para Desarrolladores |
+|-----------------------|----------------------------------|
+| Tutor dedicado | Mentor/senior + code reviews regulares |
+| IA validada por profesores | IA + verificación mediante tests/linter/review |
+| Progresión basada en niveles | Proyectos de complejidad creciente |
+| Relación a largo plazo | Retroalimentación consistente de las mismas personas |
 
-**Their Philosophy**: *"Exigence, bienveillance, équité"* (Rigor, kindness, equity)
+**Su Filosofía**: *"Exigence, bienveillance, équité"* (Rigor, amabilidad, equidad)
 
-Applied to coding:
-- **Rigor**: Don't accept code you can't explain
-- **Kindness**: AI is a tool, not a judge — use it without guilt
-- **Equity**: Everyone can learn, pace varies — don't compare yourself to others
+Aplicado a la programación:
+- **Rigor**: No aceptes código que no puedas explicar
+- **Amabilidad**: La IA es una herramienta, no un juez — úsala sin culpa
+- **Equidad**: Todos pueden aprender, el ritmo varía — no te compares con otros
 
 → [methode-aristote.fr](https://www.methode-aristote.fr/)
 
-### Building Your Own Support System
+### Construye Tu Propio Sistema de Apoyo
 
-You probably don't have a dedicated tutor, but you can create the structure:
+Probablemente no tienes un tutor dedicado, pero puedes crear la estructura:
 
-| Need | Solution |
-|------|----------|
-| Accountability | Weekly check-ins with peer/mentor |
-| Critical feedback | Code reviews, pair programming |
-| Structured practice | Deliberate exercises, not just project work |
-| Progress tracking | Learning journal, skill assessment |
+| Necesidad | Solución |
+|-----------|----------|
+| Rendición de cuentas | Check-ins semanales con un par/mentor |
+| Retroalimentación crítica | Code reviews, pair programming |
+| Práctica estructurada | Ejercicios deliberados, no solo trabajo de proyecto |
+| Seguimiento de progreso | Diario de aprendizaje, evaluación de habilidades |
 
-The combination of **human accountability + AI practice** beats either alone. This mirrors [what research shows about successful teams](#why-some-teams-get-results-and-others-dont): clear guidelines, code review standards, and mentorship structures.
-
----
-
-## 30-Day Progression Plan
-
-A concrete path from wherever you are to augmented developer.
-
-### Week 1: Foundations
-
-**Focus**: Build (or rebuild) core skills without heavy AI reliance.
-
-| Day | Activity | AI Usage |
-|-----|----------|----------|
-| 1-2 | Build simple feature WITHOUT AI | 0% |
-| 3 | Review: Explain your code out loud | 0% |
-| 4-5 | Refactor with AI review (not generation) | 20% |
-| 6 | Debug issue without AI | 0% |
-| 7 | Rest/reflection | — |
-
-**Success criteria**: Can explain every line you wrote.
-
-### Week 2: Understanding
-
-**Focus**: Use AI, but force understanding.
-
-| Day | Activity | AI Usage |
-|-----|----------|----------|
-| 1-2 | Ask AI to generate, explain EVERY line | 40% |
-| 3 | Write code, AI reviews, you fix | 30% |
-| 4-5 | AI explains new concept, you implement | 40% |
-| 6 | Quiz yourself on week's concepts | 10% |
-| 7 | Rest/reflection | — |
-
-**Success criteria**: Can modify AI-generated code confidently.
-
-### Week 3: Critical Usage
-
-**Focus**: Challenge AI suggestions, find their limits.
-
-| Day | Activity | AI Usage |
-|-----|----------|----------|
-| 1-2 | Ask for multiple approaches, choose best | 60% |
-| 3 | Find bugs in AI-generated code | 50% |
-| 4-5 | Complex feature with AI assistance | 60% |
-| 6 | Explain entire feature to rubber duck | 10% |
-| 7 | Rest/reflection | — |
-
-**Success criteria**: Can identify when AI is wrong.
-
-### Week 4: Augmented
-
-**Focus**: Full productivity with maintained understanding.
-
-| Day | Activity | AI Usage |
-|-----|----------|----------|
-| 1-5 | Real project work with UVAL protocol | 70% |
-| 6 | Review: What did you learn this week? | 10% |
-| 7 | Plan next learning goals | — |
-
-**Success criteria**: Fast AND you understand everything.
+La combinación de **responsabilidad humana + práctica con IA** supera a cualquiera de las dos por separado. Esto refleja [lo que muestra la investigación sobre equipos exitosos](#por-qué-algunos-equipos-obtienen-resultados-y-otros-no): directrices claras, estándares de code review y estructuras de mentoría.
 
 ---
 
-## For Tech Leads & Engineering Managers
+## Plan de Progresión de 30 Días
 
-> **Audience**: Engineering managers, tech leads, senior developers responsible for junior mentoring.
+Un camino concreto desde donde sea que estés hasta desarrollador aumentado.
+
+### Semana 1: Fundamentos
+
+**Enfoque**: Construir (o reconstruir) habilidades fundamentales sin depender fuertemente de la IA.
+
+| Día | Actividad | Uso de IA |
+|-----|-----------|-----------|
+| 1-2 | Construir funcionalidad simple SIN IA | 0% |
+| 3 | Revisión: Explica tu código en voz alta | 0% |
+| 4-5 | Refactorizar con revisión de IA (no generación) | 20% |
+| 6 | Depurar un problema sin IA | 0% |
+| 7 | Descanso/reflexión | — |
+
+**Criterio de éxito**: Puedes explicar cada línea que escribiste.
+
+### Semana 2: Comprensión
+
+**Enfoque**: Usa la IA, pero fuerza la comprensión.
+
+| Día | Actividad | Uso de IA |
+|-----|-----------|-----------|
+| 1-2 | Pide a la IA que genere, explica CADA línea | 40% |
+| 3 | Escribe código, la IA revisa, tú corriges | 30% |
+| 4-5 | La IA explica concepto nuevo, tú implementas | 40% |
+| 6 | Hazte un quiz sobre los conceptos de la semana | 10% |
+| 7 | Descanso/reflexión | — |
+
+**Criterio de éxito**: Puedes modificar código generado por IA con confianza.
+
+### Semana 3: Uso Crítico
+
+**Enfoque**: Cuestiona las sugerencias de la IA, encuentra sus límites.
+
+| Día | Actividad | Uso de IA |
+|-----|-----------|-----------|
+| 1-2 | Pide múltiples enfoques, elige el mejor | 60% |
+| 3 | Encuentra bugs en código generado por IA | 50% |
+| 4-5 | Funcionalidad compleja con asistencia de IA | 60% |
+| 6 | Explica la funcionalidad completa al patito de hule | 10% |
+| 7 | Descanso/reflexión | — |
+
+**Criterio de éxito**: Puedes identificar cuándo la IA está equivocada.
+
+### Semana 4: Aumentado
+
+**Enfoque**: Productividad total con comprensión mantenida.
+
+| Día | Actividad | Uso de IA |
+|-----|-----------|-----------|
+| 1-5 | Trabajo en proyecto real con protocolo UVAL | 70% |
+| 6 | Revisión: ¿Qué aprendiste esta semana? | 10% |
+| 7 | Planificar siguientes metas de aprendizaje | — |
+
+**Criterio de éxito**: Rápido Y entiendes todo.
+
+---
+
+## Para Tech Leads y Engineering Managers
+
+> **Audiencia**: Engineering managers, tech leads, desarrolladores senior responsables de la mentoría de juniors.
 >
-> **Problem**: The rest of this guide addresses individual developers. This section addresses the people responsible for creating the conditions where good habits form — or don't.
+> **Problema**: El resto de esta guía se dirige a desarrolladores individuales. Esta sección se dirige a las personas responsables de crear las condiciones donde los buenos hábitos se forman — o no.
 
-The UVAL protocol solves the individual problem. The organizational problem is different: how do you create conditions where juniors *want to* think before they prompt, where quality isn't traded for velocity, and where AI-generated debt doesn't accumulate silently at team scale?
-
----
-
-### The Onboarding Imperative
-
-AI access without structured training produces poor results. A 2025 Create Future study found junior developers with no AI training achieved only 14-42% time savings on key tasks. With brief structured training, that jumped to 35-65%. The tool doesn't teach itself.
-
-**Structured onboarding beats "here's your license":**
-
-| Week | Focus | Avoid |
-|------|-------|-------|
-| 1 | Codebase tour without AI — baseline assessment | Granting Copilot access on day one |
-| 2 | First features manually, AI as reviewer only | AI as generator before fundamentals are visible |
-| 3 | UVAL protocol introduction + supervised pair sessions | Solo AI usage without check-ins |
-| 4+ | Full AI usage with weekly understanding check-ins | Unmonitored velocity as success metric |
-
-Week 1 without AI isn't a punishment. It's calibration. You need to see what they actually know before AI masks the gaps. A junior who struggles week 1 needs different mentoring than one who ships confidently — and you can't distinguish them if they both use AI from day one.
+El protocolo UVAL resuelve el problema individual. El problema organizacional es diferente: ¿cómo creas condiciones donde los juniors *quieran* pensar antes de escribir prompts, donde la calidad no se sacrifique por velocidad, y donde la deuda generada por IA no se acumule silenciosamente a escala de equipo?
 
 ---
 
-### Measuring What Actually Matters
+### El Imperativo del Onboarding
 
-Velocity is a lagging indicator. It shows nothing about the skills gap forming underneath.
+El acceso a IA sin entrenamiento estructurado produce malos resultados. Un estudio de Create Future de 2025 encontró que los desarrolladores junior sin entrenamiento en IA lograban solo 14-42% de ahorro de tiempo en tareas clave. Con un breve entrenamiento estructurado, eso subió a 35-65%. La herramienta no se enseña sola.
 
-**Metrics that reveal real growth:**
+**El onboarding estructurado supera al "aquí está tu licencia":**
 
-| Metric | How to Measure | Red Flag |
-|--------|---------------|----------|
-| Can explain code in review | Ask "walk me through your approach" | "The AI suggested it" |
-| Debugs independently | Time to resolve self-reported blockers | Always needs AI to debug |
-| Predicts outcomes | Ask "what will this do?" before running | Can't answer without testing |
-| Proposes alternatives | In design discussions | Always defers to AI output |
-| Notices when AI is wrong | Review comment quality | Never catches AI errors |
+| Semana | Enfoque | Evitar |
+|--------|---------|--------|
+| 1 | Recorrido del codebase sin IA — evaluación de línea base | Otorgar acceso a Copilot el primer día |
+| 2 | Primeras funcionalidades manualmente, IA solo como revisor | IA como generador antes de que los fundamentos sean visibles |
+| 3 | Introducción del protocolo UVAL + sesiones de pair supervisadas | Uso de IA en solitario sin check-ins |
+| 4+ | Uso completo de IA con check-ins semanales de comprensión | Velocidad sin monitoreo como métrica de éxito |
 
-**Weekly growth question** (5 minutes, any format):
-
-> "What's one thing you understood deeply this week — not just shipped?"
-
-If they struggle to answer two weeks in a row, that's your signal to slow down.
+La Semana 1 sin IA no es un castigo. Es calibración. Necesitas ver qué saben realmente antes de que la IA enmascare los vacíos. Un junior que lucha en la semana 1 necesita una mentoría diferente a uno que entrega con confianza — y no puedes distinguirlos si ambos usan IA desde el día uno.
 
 ---
 
-### Scalable Mentoring Models
+### Midiendo Lo Que Realmente Importa
 
-The 1:1 senior/junior compagnonnage model doesn't scale past teams of 5-10. These three approaches do:
+La velocidad es un indicador rezagado. No muestra nada sobre la brecha de habilidades que se forma debajo.
 
-**1. Pair programming rotations (2-hour slots)**
+**Métricas que revelan crecimiento real:**
 
-Two juniors work together with AI. The constraint: neither can accept AI code they can't explain to their partner. Disagreements on the *why* are escalated to a senior. Cost: 2h/week per junior, minimal senior time.
+| Métrica | Cómo Medir | Señal de Alerta |
+|---------|------------|-----------------|
+| Puede explicar código en review | Pregunta "explícame tu enfoque" | "La IA lo sugirió" |
+| Depura independientemente | Tiempo para resolver bloqueos auto-reportados | Siempre necesita IA para depurar |
+| Predice resultados | Pregunta "¿qué hará esto?" antes de ejecutar | No puede responder sin probar |
+| Propone alternativas | En discusiones de diseño | Siempre se remite a la salida de la IA |
+| Nota cuándo la IA se equivoca | Calidad de comentarios en review | Nunca detecta errores de la IA |
 
-**2. Architecture "hot seat" (15 min/week)**
+**Pregunta semanal de crecimiento** (5 minutos, cualquier formato):
 
-Any junior can request a 15-minute slot to explain an architectural decision they made. Senior gives one piece of feedback. No code review — just the *why* behind the choice. Scales to N juniors with O(N×15min) senior time, and forces juniors to develop architectural reasoning rather than just copy AI solutions.
+> "¿Cuál es una cosa que entendiste profundamente esta semana — no solo que entregaste?"
 
-**3. Collective CLAUDE.md ownership**
-
-Juniors propose additions to the team `CLAUDE.md`. Proposals must be based on something that burned them or saved them in practice. Seniors review and accept or reject with a reason. This forces reflection, distributes knowledge horizontally, and builds shared ownership of the team's AI usage standards.
+Si tienen dificultades para responder dos semanas seguidas, esa es tu señal para desacelerar.
 
 ---
 
-### Team-Level AI Policy (CLAUDE.md for Teams)
+### Modelos de Mentoría Escalables
 
-Individual `CLAUDE.md` configuration (§6) is for one developer. Team-level policy goes in the root `CLAUDE.md` of your shared repo. Keep it short enough that people actually read it:
+El modelo 1:1 de acompañamiento senior/junior no escala más allá de equipos de 5-10. Estos tres enfoques sí:
+
+**1. Rotaciones de pair programming (sesiones de 2 horas)**
+
+Dos juniors trabajan juntos con IA. La restricción: ninguno puede aceptar código de IA que no pueda explicar a su compañero. Los desacuerdos sobre el *por qué* se escalan a un senior. Costo: 2h/semana por junior, tiempo mínimo del senior.
+
+**2. "Hot seat" de arquitectura (15 min/semana)**
+
+Cualquier junior puede solicitar un slot de 15 minutos para explicar una decisión arquitectónica que tomó. El senior da una pieza de retroalimentación. Sin code review — solo el *por qué* detrás de la elección. Escala a N juniors con O(N×15min) de tiempo del senior, y obliga a los juniors a desarrollar razonamiento arquitectónico en vez de solo copiar soluciones de IA.
+
+**3. Propiedad colectiva del CLAUDE.md**
+
+Los juniors proponen adiciones al `CLAUDE.md` del equipo. Las propuestas deben basarse en algo que les haya causado problemas o les haya ahorrado trabajo en la práctica. Los seniors revisan y aceptan o rechazan con una razón. Esto fuerza la reflexión, distribuye el conocimiento horizontalmente y construye propiedad compartida de los estándares de uso de IA del equipo.
+
+---
+
+### Política de IA a Nivel de Equipo (CLAUDE.md para Equipos)
+
+La configuración individual de `CLAUDE.md` (§6) es para un desarrollador. La política a nivel de equipo va en el `CLAUDE.md` raíz de tu repositorio compartido. Mantenlo suficientemente corto para que la gente realmente lo lea:
 
 ```markdown
 ## Team AI Usage Policy
 
-### Required before using AI on a feature
-- Write the function signature yourself
-- Write at least one test case before asking AI to implement
+### Requerido antes de usar IA en una funcionalidad
+- Escribe tú mismo la firma de la función
+- Escribe al menos un caso de prueba antes de pedir a la IA que implemente
 
-### Required after AI generates code
-- All AI-generated code undergoes the same code review as human code
-- Reviewer asks: "Can you explain this section?" for junior PRs — not optional
+### Requerido después de que la IA genera código
+- Todo código generado por IA pasa por el mismo code review que el código humano
+- El revisor pregunta: "¿Puedes explicar esta sección?" para PRs de juniors — no es opcional
 
-### Prohibited patterns
-- Accepting AI changes without reading the diff
-- AI-generated code in security-critical paths without explicit senior sign-off
-- Using "AI wrote it" as explanation for any architectural decision in a PR
+### Patrones prohibidos
+- Aceptar cambios de IA sin leer el diff
+- Código generado por IA en rutas críticas de seguridad sin aprobación explícita de un senior
+- Usar "lo escribió la IA" como explicación para cualquier decisión arquitectónica en un PR
 ```
 
-Start minimal. Add rules only when a pattern becomes a problem. A six-page policy nobody reads is worse than a three-rule policy that shapes behavior.
+Empieza con lo mínimo. Agrega reglas solo cuando un patrón se convierta en problema. Una política de seis páginas que nadie lee es peor que una política de tres reglas que moldea el comportamiento.
 
 ---
 
-### Warning Signs at Team Level
+### Señales de Advertencia a Nivel de Equipo
 
-| Pattern | What It Means | Response |
-|---------|---------------|----------|
-| PRs merged faster each week, quality dropping | Probably skipping review | Add mandatory "explain this" checklist for junior PRs |
-| Juniors never ask architectural questions | Over-delegating thinking to AI | Architecture hot seat (see above) |
-| Bugs consistently blamed on "AI-generated code" | No code ownership | Review acceptance policy — who's responsible for what they ship? |
-| Senior devs increasingly vocal about code quality | Debt accumulating silently | Slow down — introduce "explain this" gates before merge |
-| Same fundamental question asked every sprint | Not retaining, just re-prompting | Require learning log, review at 1:1s |
-| Junior velocity rises but interview performance falls | The Shen & Tamkin effect at team scale | Reset with week of no-AI exercises on known fundamentals |
+| Patrón | Qué Significa | Respuesta |
+|--------|---------------|-----------|
+| PRs se fusionan más rápido cada semana, la calidad baja | Probablemente saltándose la revisión | Agrega checklist obligatorio de "explica esto" para PRs de juniors |
+| Los juniors nunca hacen preguntas de arquitectura | Delegando el pensamiento excesivamente a la IA | Hot seat de arquitectura (ver arriba) |
+| Los bugs se culpan consistentemente al "código generado por IA" | Sin apropiación del código | Revisa la política de aceptación — ¿quién es responsable de lo que entrega? |
+| Los devs senior se quejan cada vez más de la calidad del código | Deuda acumulándose silenciosamente | Desacelera — introduce gates de "explica esto" antes del merge |
+| La misma pregunta fundamental se repite cada sprint | No retienen, solo re-promptean | Requiere registro de aprendizaje, revisa en 1:1s |
+| La velocidad de juniors sube pero el desempeño en entrevistas baja | El efecto Shen & Tamkin a escala de equipo | Reinicia con una semana de ejercicios sin IA sobre fundamentos conocidos |
 
 ---
 
-### Quick Checklist
+### Checklist Rápido
 
 ```
 Onboarding
-☐ Week 1: no AI, baseline skills visible before tooling provided
-☐ Structured AI training included (not just tool access)
-☐ UVAL protocol introduced by week 3
+☐ Semana 1: sin IA, habilidades base visibles antes de proporcionar herramientas
+☐ Entrenamiento estructurado de IA incluido (no solo acceso a la herramienta)
+☐ Protocolo UVAL introducido para la semana 3
 
-Ongoing
-☐ Code reviews include "explain this" for junior PRs
-☐ Weekly growth question asked (not just velocity reviewed)
-☐ Architecture hot seat or equivalent ritual active
+Continuo
+☐ Code reviews incluyen "explica esto" para PRs de juniors
+☐ Pregunta semanal de crecimiento hecha (no solo velocidad revisada)
+☐ Hot seat de arquitectura o ritual equivalente activo
 
-Team Policy
-☐ CLAUDE.md with AI usage guidelines exists in repo
-☐ Prohibited patterns documented and known
-☐ Someone owns updating the policy as patterns evolve
+Política de Equipo
+☐ CLAUDE.md con directrices de uso de IA existe en el repo
+☐ Patrones prohibidos documentados y conocidos
+☐ Alguien es responsable de actualizar la política conforme los patrones evolucionan
 
-Warning Signs
-☐ Velocity tracked separately from understanding signals
-☐ Debt accumulation monitored (not just feature throughput)
-☐ Juniors can explain code they shipped last sprint
+Señales de Advertencia
+☐ Velocidad rastreada por separado de señales de comprensión
+☐ Acumulación de deuda monitoreada (no solo throughput de funcionalidades)
+☐ Los juniors pueden explicar código que entregaron el sprint pasado
 ```
 
 ---
 
-## Red Flags Checklist
+## Lista de Señales de Alerta
 
-Warning signs you're becoming dependent, and what to do:
+Señales de advertencia de que te estás volviendo dependiente, y qué hacer:
 
-| Red Flag | What's Happening | Immediate Action |
-|----------|-----------------|------------------|
-| Can't start without AI | Outsourced problem decomposition | Code 30 min daily without AI |
-| Don't understand AI's code | Copying without learning | Use `/explain-back` on EVERYTHING |
-| Can't debug AI errors | Never learned debugging | Deliberately break code, fix manually |
-| Anxiety without AI | Emotional dependence | It's a tool, not a lifeline — practice without |
-| Rejected in interviews | Fundamentals atrophied | Practice whiteboard problems without AI |
-| Always ask "how" never "why" | Surface-level usage | Force yourself to ask "why this approach?" |
-| Every solution looks the same | AI has patterns, you need variety | Study multiple implementations manually |
-| Task feels easy but you can't explain it | **Perception gap** — AI users rate tasks easier while scoring 17% lower ([Shen & Tamkin 2026](https://arxiv.org/abs/2601.20245)) | After each task, explain the solution without looking at code |
-| Prolonged sessions without breaks | **Session fatigue** — identical prompts yield varying outputs, causing anxiety | Time-box sessions: 30 min limit, max 3 attempts before manual implementation |
+| Señal de Alerta | Qué Está Pasando | Acción Inmediata |
+|-----------------|-------------------|------------------|
+| No puedes empezar sin IA | Delegaste la descomposición de problemas | Programa 30 min diarios sin IA |
+| No entiendes el código de la IA | Copiando sin aprender | Usa `/explain-back` en TODO |
+| No puedes depurar errores de la IA | Nunca aprendiste a depurar | Rompe código deliberadamente, corrígelo manualmente |
+| Ansiedad sin IA | Dependencia emocional | Es una herramienta, no un salvavidas — practica sin ella |
+| Rechazado en entrevistas | Fundamentos atrofiados | Practica problemas de pizarra sin IA |
+| Siempre preguntas "cómo" nunca "por qué" | Uso superficial | Oblígate a preguntar "¿por qué este enfoque?" |
+| Todas las soluciones se ven igual | La IA tiene patrones, necesitas variedad | Estudia múltiples implementaciones manualmente |
+| La tarea se siente fácil pero no puedes explicarla | **Brecha de percepción** — los usuarios de IA califican las tareas como más fáciles mientras puntúan 17% más bajo ([Shen & Tamkin 2026](https://arxiv.org/abs/2601.20245)) | Después de cada tarea, explica la solución sin mirar el código |
+| Sesiones prolongadas sin descansos | **Fatiga de sesión** — prompts idénticos producen salidas variables, causando ansiedad | Limita las sesiones: 30 min máximo, máximo 3 intentos antes de implementación manual |
 
-### Weekly Self-Audit
+### Autoauditoría Semanal
 
-Every Friday, ask:
+Cada viernes, pregúntate:
 
-1. What did I learn this week that I didn't know before?
-2. Could I have done this week's work without AI?
-3. Did I understand everything I shipped?
-4. Am I faster than last month? Am I smarter?
+1. ¿Qué aprendí esta semana que no sabía antes?
+2. ¿Podría haber hecho el trabajo de esta semana sin IA?
+3. ¿Entendí todo lo que entregué?
+4. ¿Soy más rápido que el mes pasado? ¿Soy más inteligente?
 
-If you're faster but not smarter, you're building dependency.
+Si eres más rápido pero no más inteligente, estás construyendo dependencia.
 
 ---
 
-## Sources & Research
+## Fuentes e Investigación
 
-### Academic Research
+### Investigación Académica
 
-- **GitHub Copilot Impact Study (2024)** — [dl.acm.org](https://dl.acm.org/doi/10.1145/3613904.3642394) — Found productivity gains but identified skill atrophy risks in junior developers
-- **Student Dependency Patterns in AI-Assisted Learning** — IACIS 2024 — Documented "learned helplessness" in students over-reliant on AI
-- **Junior Developer Career Trajectories with AI Tools** — Software Engineering Institute — 3-year longitudinal study on skill development
-- **AI Impacts on Skill Formation (Shen & Tamkin, 2026)** — [arXiv:2601.20245](https://arxiv.org/abs/2601.20245) — Anthropic Fellows RCT (52 devs learning Python Trio with/without GPT-4o): AI group scored 17% lower on skills quiz (Cohen's d=0.738, p=0.01) with no significant speed gain. Identified 6 interaction patterns — 3 preserving learning (conceptual inquiry, hybrid explanation, generation-then-comprehension) via active cognitive engagement.
+- **GitHub Copilot Impact Study (2024)** — [dl.acm.org](https://dl.acm.org/doi/10.1145/3613904.3642394) — Encontró ganancias de productividad pero identificó riesgos de atrofia de habilidades en desarrolladores junior
+- **Student Dependency Patterns in AI-Assisted Learning** — IACIS 2024 — Documentó "indefensión aprendida" en estudiantes excesivamente dependientes de la IA
+- **Junior Developer Career Trajectories with AI Tools** — Software Engineering Institute — Estudio longitudinal de 3 años sobre desarrollo de habilidades
+- **AI Impacts on Skill Formation (Shen & Tamkin, 2026)** — [arXiv:2601.20245](https://arxiv.org/abs/2601.20245) — RCT de Anthropic Fellows (52 devs aprendiendo Python Trio con/sin GPT-4o): el grupo con IA puntuó 17% más bajo en el quiz de habilidades (Cohen's d=0.738, p=0.01) sin ganancia significativa de velocidad. Identificó 6 patrones de interacción — 3 que preservan el aprendizaje (consulta conceptual, explicación híbrida, generación-luego-comprensión) mediante engagement cognitivo activo.
 
-### Industry Reports
+### Reportes de la Industria
 
-- **Stack Overflow Developer Survey 2025** — AI tool adoption and perceived impact on learning
-- **State of Developer Ecosystem 2025** — JetBrains — AI usage patterns by experience level
-- **GitHub Octoverse 2025** — Code generation adoption rates and practices
+- **Stack Overflow Developer Survey 2025** — Adopción de herramientas de IA e impacto percibido en el aprendizaje
+- **State of Developer Ecosystem 2025** — JetBrains — Patrones de uso de IA por nivel de experiencia
+- **GitHub Octoverse 2025** — Tasas de adopción y prácticas de generación de código
 
-### Productivity Research
+### Investigación de Productividad
 
-Sources for [§3 The Reality of AI Productivity](#the-reality-of-ai-productivity):
+Fuentes para [§3 La Realidad de la Productividad con IA](#la-realidad-de-la-productividad-con-ia):
 
-- **GitHub Copilot Productivity Study (2024)** — [GitHub Blog](https://github.blog/news-insights/research/research-quantifying-github-copilots-impact-in-the-enterprise-with-accenture/) — Enterprise productivity measurements with Accenture
-- **McKinsey Developer Productivity Report (2024)** — [mckinsey.com](https://www.mckinsey.com/capabilities/mckinsey-digital/our-insights/unleashing-developer-productivity-with-generative-ai) — Comprehensive analysis of AI impact across dev workflows
-- **Stack Overflow 2024: AI Sentiment** — [stackoverflow.co](https://stackoverflow.co/labs/developer-sentiment-ai-ml/) — Developer attitudes toward AI tools, productivity perceptions
-- **Uplevel Engineering Intelligence (2024)** — Burnout and productivity metrics with AI coding tools
-- **METR Experienced Developer RCT (2025)** — [arXiv:2507.09089](https://arxiv.org/abs/2507.09089) — Randomized controlled trial (16 experienced devs, 246 issues, repos 1M+ lines): AI tools made developers 19% slower on familiar codebases, despite perceiving themselves 20% faster (39-point perception gap). Strongest evidence for skill atrophy risk in experienced developers.
-- **Borg et al. "Echoes of AI" RCT (2025)** — [arXiv:2507.00788](https://arxiv.org/abs/2507.00788) — 2-phase blind RCT (151 participants, 95% professional developers): AI users 30.7% faster (median), habitual users ~55.9% faster. Phase 2: downstream developers evolving AI-generated code showed no significant difference in evolution time or code quality vs. human-generated code. First RCT to explicitly target maintainability of AI-assisted code. Co-authored by Dave Farley ("Continuous Delivery"). Note: arXiv preprint (v2 Dec 2025), not yet published in peer-reviewed proceedings.
-- **DORA/Google DevOps Research (2024)** — AI tool adoption impact on team performance
+- **GitHub Copilot Productivity Study (2024)** — [GitHub Blog](https://github.blog/news-insights/research/research-quantifying-github-copilots-impact-in-the-enterprise-with-accenture/) — Mediciones de productividad empresarial con Accenture
+- **McKinsey Developer Productivity Report (2024)** — [mckinsey.com](https://www.mckinsey.com/capabilities/mckinsey-digital/our-insights/unleashing-developer-productivity-with-generative-ai) — Análisis comprensivo del impacto de la IA en los flujos de trabajo de desarrollo
+- **Stack Overflow 2024: AI Sentiment** — [stackoverflow.co](https://stackoverflow.co/labs/developer-sentiment-ai-ml/) — Actitudes de desarrolladores hacia herramientas de IA, percepciones de productividad
+- **Uplevel Engineering Intelligence (2024)** — Métricas de burnout y productividad con herramientas de programación con IA
+- **METR Experienced Developer RCT (2025)** — [arXiv:2507.09089](https://arxiv.org/abs/2507.09089) — Ensayo controlado aleatorizado (16 devs experimentados, 246 issues, repos de 1M+ líneas): las herramientas de IA hicieron a los desarrolladores 19% más lentos en codebases familiares, a pesar de percibirse 20% más rápidos (brecha de percepción de 39 puntos). La evidencia más fuerte del riesgo de atrofia de habilidades en desarrolladores experimentados.
+- **Borg et al. "Echoes of AI" RCT (2025)** — [arXiv:2507.00788](https://arxiv.org/abs/2507.00788) — RCT doble ciego en 2 fases (151 participantes, 95% desarrolladores profesionales): usuarios de IA 30.7% más rápidos (mediana), usuarios habituales ~55.9% más rápidos. Fase 2: los desarrolladores posteriores evolucionando código generado por IA no mostraron diferencia significativa en tiempo de evolución o calidad de código vs. código generado por humanos. Primer RCT en apuntar explícitamente a la mantenibilidad del código asistido por IA. Co-autorado por Dave Farley ("Continuous Delivery"). Nota: preprint de arXiv (v2 Dic 2025), aún no publicado en proceedings revisados por pares.
+- **DORA/Google DevOps Research (2024)** — Impacto de la adopción de herramientas de IA en el rendimiento del equipo
 
-### Team & Organizational Research
+### Investigación de Equipos y Organizaciones
 
-- **Create Future: AI Training Impact on Junior Developers (2025)** — Structured AI training raises junior time savings from 14-42% (untrained) to 35-65% (trained) on key tasks. Source for [§12 Onboarding Imperative](#the-onboarding-imperative).
-- **Stanford Digital Economy Study (2025)** — Software developer employment for ages 22-25 declined ~20% by July 2025. Context for the urgency of structured junior development. [understandingai.org analysis](https://www.understandingai.org/p/new-evidence-strongly-suggest-ai)
-- **LeadDev: Tech CEOs reckon with AI impact on junior developers (2025)** — [leaddev.com](https://leaddev.com/leadership/tech-ceos-reckon-with-impact-junior-developers) — Organizational perspectives from engineering leaders on structuring junior growth in AI-heavy teams.
-- **Stack Overflow: AI vs Gen Z (2025)** — [stackoverflow.blog](https://stackoverflow.blog/2025/12/26/ai-vs-gen-z/) — Career pathway shifts for junior developers with AI adoption data by experience level.
+- **Create Future: AI Training Impact on Junior Developers (2025)** — El entrenamiento estructurado en IA eleva el ahorro de tiempo de los juniors de 14-42% (sin entrenamiento) a 35-65% (con entrenamiento) en tareas clave. Fuente para [§12 El Imperativo del Onboarding](#el-imperativo-del-onboarding).
+- **Stanford Digital Economy Study (2025)** — El empleo de desarrolladores de software de 22-25 años disminuyó ~20% para julio de 2025. Contexto para la urgencia del desarrollo estructurado de juniors. [Análisis de understandingai.org](https://www.understandingai.org/p/new-evidence-strongly-suggest-ai)
+- **LeadDev: Tech CEOs reckon with AI impact on junior developers (2025)** — [leaddev.com](https://leaddev.com/leadership/tech-ceos-reckon-with-impact-junior-developers) — Perspectivas organizacionales de líderes de ingeniería sobre la estructuración del crecimiento junior en equipos con uso intensivo de IA.
+- **Stack Overflow: AI vs Gen Z (2025)** — [stackoverflow.blog](https://stackoverflow.blog/2025/12/26/ai-vs-gen-z/) — Cambios en las trayectorias de carrera para desarrolladores junior con datos de adopción de IA por nivel de experiencia.
 
-### Practitioner Perspectives
+### Perspectivas de Profesionales
 
-- **Anthropic Claude Code Best Practices** — [anthropic.com](https://www.anthropic.com/engineering/claude-code-best-practices) — Official guidance on effective usage
-- **ThoughtWorks Technology Radar** — AI-assisted development maturity model
-- **Martin Fowler on AI Pair Programming** — Patterns for effective human-AI collaboration
-- **OCTO Technology: Le développement à l'ère des agents IA** — [blog.octo.com](https://blog.octo.com/le-developpement-logiciel-a-l-ere-des-agents-ia) — Organizational perspective on AI-augmented development: pairs as minimal team unit (bus factor), bottleneck shifts from technical to functional requirements, junior developer integration via pair programming and deliberate practice. Managerial focus — useful context for team leads.
-- **Matteo Collina: The Human in the Loop** — [adventures.nodeland.dev](https://adventures.nodeland.dev/archive/the-human-in-the-loop/) — Node.js TSC Chair on the bottleneck shift from coding to reviewing. Response to Arnaldi's "Death of Software Development." Key thesis: AI amplifies productivity, but judgment and accountability remain human responsibilities. Quote: "The human in the loop isn't a limitation. It's the point." See [detailed analysis](./ai-ecosystem.md#matteo-collina-nodejs-tsc-chair).
+- **Anthropic Claude Code Best Practices** — [anthropic.com](https://www.anthropic.com/engineering/claude-code-best-practices) — Guía oficial sobre uso efectivo
+- **ThoughtWorks Technology Radar** — Modelo de madurez de desarrollo asistido por IA
+- **Martin Fowler on AI Pair Programming** — Patrones para colaboración efectiva humano-IA
+- **OCTO Technology: Le développement à l'ère des agents IA** — [blog.octo.com](https://blog.octo.com/le-developpement-logiciel-a-l-ere-des-agents-ia) — Perspectiva organizacional sobre desarrollo aumentado por IA: pares como unidad mínima de equipo (bus factor), cambio de cuello de botella de requisitos técnicos a funcionales, integración de desarrolladores junior mediante pair programming y práctica deliberada. Enfoque gerencial — contexto útil para líderes de equipo.
+- **Matteo Collina: The Human in the Loop** — [adventures.nodeland.dev](https://adventures.nodeland.dev/archive/the-human-in-the-loop/) — El presidente del TSC de Node.js sobre el cambio de cuello de botella de programar a revisar. Respuesta a "Death of Software Development" de Arnaldi. Tesis clave: la IA amplifica la productividad, pero el juicio y la responsabilidad siguen siendo humanos. Cita: "The human in the loop isn't a limitation. It's the point." Ver [análisis detallado](./ai-ecosystem.md#matteo-collina-nodejs-tsc-chair).
 
-### Educational Frameworks
+### Marcos Educativos
 
-- **Méthode Aristote** — [methode-aristote.fr](https://www.methode-aristote.fr/) — Hybrid human+AI tutoring model
-- **Bloom's Taxonomy Applied to AI Learning** — Cognitive levels in AI-assisted education
-- **Zone of Proximal Development with AI** — Vygotsky's theory applied to AI scaffolding
+- **Méthode Aristote** — [methode-aristote.fr](https://www.methode-aristote.fr/) — Modelo de tutoría híbrida humano+IA
+- **Bloom's Taxonomy Applied to AI Learning** — Niveles cognitivos en educación asistida por IA
+- **Zone of Proximal Development with AI** — Teoría de Vygotsky aplicada al scaffolding con IA
 
-### Methodology References
+### Referencias Metodológicas
 
-See [methodologies.md](./methodologies.md) for:
-- TDD with AI assistance
+Consulta [methodologies.md](./methodologies.md) para:
+- TDD con asistencia de IA
 - Spec-Driven Development
-- Eval-Driven Development for AI outputs
+- Eval-Driven Development para salidas de IA
 
-### Community Experiences
+### Experiencias de la Comunidad
 
-Practitioner reports from real-world usage provide empirical validation of theoretical patterns. Croce (2025)[^croce2025] documents efficiency gains for isolated algorithmic tasks (90s vs 60min average on Advent of Code puzzles), but highlights collaboration trade-offs during solo challenges: decreased team engagement, fewer creative discussions, and reduced diverse approach sharing.
+Los reportes de profesionales sobre uso real proporcionan validación empírica de patrones teóricos. Croce (2025)[^croce2025] documenta ganancias de eficiencia para tareas algorítmicas aisladas (90s vs 60min promedio en puzzles de Advent of Code), pero destaca trade-offs de colaboración durante desafíos en solitario: menor engagement del equipo, menos discusiones creativas y menor compartición de enfoques diversos.
 
-**Caveat**: These findings are based on N=1 self-reports in competitive programming contexts (Advent of Code), not peer-reviewed research or representative production environments. The collaboration cost observed may be specific to solo challenge contexts rather than team development workflows.
+**Salvedad**: Estos hallazgos se basan en auto-reportes de N=1 en contextos de programación competitiva (Advent of Code), no en investigación revisada por pares ni entornos de producción representativos. El costo de colaboración observado puede ser específico de contextos de desafíos en solitario más que de flujos de trabajo de desarrollo en equipo.
 
-[^croce2025]: Steve Croce, ["What I Learned Challenging Claude to a Coding Competition"](https://www.anaconda.com/blog/challenging-claude-code-coding-competition), Anaconda Blog, Jan 16, 2026. Field CTO perspective from 12 days of Advent of Code competition (human vs Claude Code). Reported metrics: Claude 90s/puzzle average, human 60min/puzzle average, no debugging until day 6. Note: Single-participant study on algorithmic puzzles, not production development.
-
----
-
-## See Also
-
-### In This Guide
-
-- [AI Roles & Career Paths](./ai-roles.md) — Map of emerging AI roles (Prompt Engineer → Harness Engineer) with career matrix and salary benchmarks
-- [Methodologies: TDD with Claude](./methodologies.md#tier-5-implementation) — Write tests first, then implement
-- [Workflows: Spec-First](./workflows/spec-first.md) — Understand requirements before code
-- [Workflows: Plan-Driven](./workflows/plan-driven.md) — Use /plan mode for complex work
-- [Ultimate Guide: Mental Models](./ultimate-guide.md#mental-model) — How to think about Claude interactions
-
-### Templates & Examples
-
-- [Learning Mode CLAUDE.md](../examples/claude-md/learning-mode.md) — Configuration template
-- [/learn:quiz Command](../examples/commands/learn/quiz.md) — Self-testing slash command
-- [/learn:teach Command](../examples/commands/learn/teach.md) — Step-by-step concept explanations
-- [/learn:alternatives Command](../examples/commands/learn/alternatives.md) — Compare different approaches
-- [Learning Capture Hook](../examples/hooks/bash/learning-capture.sh) — Automated insight logging
-
-### External Resources
-
-- [Anthropic Prompt Engineering Guide](https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview) — Better prompts = better learning
-- [The Pragmatic Programmer](https://pragprog.com/titles/tpp20/the-pragmatic-programmer-20th-anniversary-edition/) — Timeless principles for deliberate practice
-- [AI for Engineers](https://leerob.com/ai) — AI fundamentals (ML, transformers, tokenization)
+[^croce2025]: Steve Croce, ["What I Learned Challenging Claude to a Coding Competition"](https://www.anaconda.com/blog/challenging-claude-code-coding-competition), Anaconda Blog, Ene 16, 2026. Perspectiva de Field CTO de 12 días de competencia Advent of Code (humano vs Claude Code). Métricas reportadas: Claude 90s/puzzle promedio, humano 60min/puzzle promedio, sin depuración hasta el día 6. Nota: Estudio de un solo participante sobre puzzles algorítmicos, no desarrollo de producción.
 
 ---
 
-## Quick Reference Card
+## Ver También
 
-### UVAL Protocol Summary
+### En Esta Guía
 
-```
-U — UNDERSTAND FIRST
-    State → Brainstorm → Identify gaps → THEN ask AI
+- [AI Roles & Career Paths](./ai-roles.md) — Mapa de roles emergentes de IA (Prompt Engineer → Harness Engineer) con matriz de carrera y benchmarks salariales
+- [Methodologies: TDD with Claude](./methodologies.md#tier-5-implementation) — Escribe tests primero, luego implementa
+- [Workflows: Spec-First](./workflows/spec-first.md) — Entiende los requisitos antes del código
+- [Workflows: Plan-Driven](./workflows/plan-driven.md) — Usa el modo /plan para trabajo complejo
+- [Ultimate Guide: Mental Models](./ultimate-guide.md#mental-model) — Cómo pensar sobre las interacciones con Claude
 
-V — VERIFY
-    Read every line → Explain out loud → Ask about gaps
+### Plantillas y Ejemplos
 
-A — APPLY
-    Never copy raw → Rename/Restructure/Extend/Simplify
+- [Learning Mode CLAUDE.md](../examples/claude-md/learning-mode.md) — Plantilla de configuración
+- [/learn:quiz Command](../examples/commands/learn/quiz.md) — Slash command de autoevaluación
+- [/learn:teach Command](../examples/commands/learn/teach.md) — Explicaciones paso a paso de conceptos
+- [/learn:alternatives Command](../examples/commands/learn/alternatives.md) — Compara diferentes enfoques
+- [Learning Capture Hook](../examples/hooks/bash/learning-capture.sh) — Registro automatizado de insights
 
-L — LEARN
-    One insight per session → Log it → Review later
-```
+### Recursos Externos
 
-### The 70/30 Rule
+- [Anthropic Prompt Engineering Guide](https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview) — Mejores prompts = mejor aprendizaje
+- [The Pragmatic Programmer](https://pragprog.com/titles/tpp20/the-pragmatic-programmer-20th-anniversary-edition/) — Principios atemporales para la práctica deliberada
+- [AI for Engineers](https://leerob.com/ai) — Fundamentos de IA (ML, transformers, tokenización)
 
-```
-Learning new things: 70% struggle, 30% AI
-Applying known skills: 30% struggle, 70% AI
-```
+---
 
-### Daily Minimums
+## Tarjeta de Referencia Rápida
 
-```
-☐ 15 min: Code something without AI
-☐ 5 min: Explain one piece of code out loud
-☐ 1 min: Log one thing you learned
-```
-
-### Claude Code Commands for Learning
+### Resumen del Protocolo UVAL
 
 ```
-/explain              — Understand existing code
-/learn:quiz           — Test your understanding
-/learn:teach <topic>  — Learn something new
-/learn:alternatives   — Compare approaches
+U — ENTENDER PRIMERO (UNDERSTAND)
+    Enunciar → Lluvia de ideas → Identificar vacíos → ENTONCES preguntar a la IA
+
+V — VERIFICAR (VERIFY)
+    Leer cada línea → Explicar en voz alta → Preguntar sobre los vacíos
+
+A — APLICAR (APPLY)
+    Nunca copiar en crudo → Renombrar/Reestructurar/Extender/Simplificar
+
+L — APRENDER (LEARN)
+    Un insight por sesión → Registrarlo → Revisar después
+```
+
+### La Regla 70/30
+
+```
+Aprender cosas nuevas:       70% esfuerzo, 30% IA
+Aplicar habilidades conocidas: 30% esfuerzo, 70% IA
+```
+
+### Mínimos Diarios
+
+```
+☐ 15 min: Programa algo sin IA
+☐ 5 min: Explica una pieza de código en voz alta
+☐ 1 min: Registra una cosa que aprendiste
+```
+
+### Comandos de Claude Code para Aprendizaje
+
+```
+/explain              — Entender código existente
+/learn:quiz           — Probar tu comprensión
+/learn:teach <tema>   — Aprender algo nuevo
+/learn:alternatives   — Comparar enfoques
 ```
 
 ---
 
-*This guide is part of the [Claude Code Ultimate Guide](./ultimate-guide.md). For questions or contributions, see the main repository.*
+*Esta guía es parte de la [Claude Code Ultimate Guide](./ultimate-guide.md). Para preguntas o contribuciones, consulta el repositorio principal.*

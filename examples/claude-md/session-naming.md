@@ -1,22 +1,22 @@
 ---
-title: "Session Auto-Rename"
-description: "CLAUDE.md snippet to make Claude automatically name sessions with descriptive titles"
+title: "Auto-Renombrado de Sesión"
+description: "Fragmento de CLAUDE.md para que Claude nombre automáticamente las sesiones con títulos descriptivos"
 tags: [session, resume, productivity, workflow]
 ---
 
-# Session Auto-Rename — CLAUDE.md Snippet
+# Auto-Renombrado de Sesión — Fragmento de CLAUDE.md
 
-Add this block to your global `~/.claude/CLAUDE.md` to make Claude automatically rename sessions with descriptive titles after 2-3 exchanges. Helps enormously when running parallel sessions (WebStorm, split terminals, multiple projects).
+Agrega este bloque a tu `~/.claude/CLAUDE.md` global para que Claude renombre automáticamente las sesiones con títulos descriptivos después de 2-3 intercambios. Ayuda enormemente cuando ejecutas sesiones en paralelo (WebStorm, terminales divididas, múltiples proyectos).
 
-## The Problem
+## El Problema
 
-When running multiple Claude Code sessions in parallel, they all appear as "claude" or a truncated first prompt in session pickers. Finding the right session to `/resume` becomes guesswork.
+Cuando ejecutas múltiples sesiones de Claude Code en paralelo, todas aparecen como "claude" o un primer prompt truncado en los selectores de sesión. Encontrar la sesión correcta para `/resume` se convierte en adivinanza.
 
-## The Solution
+## La Solución
 
-A behavioral instruction in CLAUDE.md — no scripts, no hooks, no plugins. Claude understands the session subject early and calls `/rename` proactively.
+Una instrucción de comportamiento en CLAUDE.md — sin scripts, sin hooks, sin plugins. Claude entiende el tema de la sesión tempranamente y llama a `/rename` de forma proactiva.
 
-## Snippet
+## Fragmento
 
 ```markdown
 # Session Naming (auto-rename)
@@ -47,41 +47,41 @@ A behavioral instruction in CLAUDE.md — no scripts, no hooks, no plugins. Clau
 - Only propose confirmation for end-of-session re-rename if title changed
 ```
 
-## Usage
+## Uso
 
-**Global** (all projects): Add to `~/.claude/CLAUDE.md`
+**Global** (todos los proyectos): Agrega a `~/.claude/CLAUDE.md`
 
-**Project-level**: Add to `.claude/CLAUDE.md` or `CLAUDE.md` in the project root
+**A nivel de proyecto**: Agrega a `.claude/CLAUDE.md` o `CLAUDE.md` en la raíz del proyecto
 
-## How it works
+## Cómo funciona
 
-This is a pure behavioral instruction — no tooling required. Claude:
-1. Infers the session's main subject from the first 2-3 exchanges
-2. Calls `/rename "fix auth middleware"` automatically (no confirmation prompt)
-3. If the work pivots significantly, proposes a re-rename at end of session
+Esta es una instrucción puramente de comportamiento — no requiere herramientas. Claude:
+1. Infiere el tema principal de la sesión a partir de los primeros 2-3 intercambios
+2. Llama a `/rename "fix auth middleware"` automáticamente (sin solicitar confirmación)
+3. Si el trabajo cambia significativamente de dirección, propone un re-renombrado al final de la sesión
 
-Named sessions appear in the `/resume` picker with their descriptive titles, making it easy to find and continue the right session.
+Las sesiones nombradas aparecen en el selector de `/resume` con sus títulos descriptivos, facilitando encontrar y continuar la sesión correcta.
 
-## Limitations
+## Limitaciones
 
-- **Tab renaming**: Terminal tab names (WebStorm, iTerm2) are NOT renamed. JetBrains filters ANSI escape sequences used for tab title changes. The Claude session itself gets renamed, not the terminal tab.
-- **Timing**: Claude renames after understanding the subject, not immediately on first message.
+- **Renombrado de pestañas**: Los nombres de las pestañas del terminal (WebStorm, iTerm2) NO se renombran. JetBrains filtra las secuencias de escape ANSI usadas para cambiar títulos de pestañas. La sesión de Claude en sí se renombra, no la pestaña del terminal.
+- **Temporización**: Claude renombra después de entender el tema, no inmediatamente en el primer mensaje.
 
-## Verification
+## Verificación
 
 ```bash
-# After a session with this configured:
+# Después de una sesión con esto configurado:
 claude --resume
-# → Session list shows descriptive names like "fix auth middleware"
-# instead of timestamps or truncated prompts
+# → La lista de sesiones muestra nombres descriptivos como "fix auth middleware"
+# en lugar de timestamps o prompts truncados
 ```
 
-## Trade-offs
+## Comparación de Enfoques
 
-| Approach | Pros | Cons |
-|----------|------|------|
-| This (behavioral instruction) | Zero tooling, works everywhere | Claude must infer timing |
-| Manual `/rename` | Full control | Requires user action |
-| Hook (Stop event) | Automatic | No access to conversation context |
+| Enfoque | Ventajas | Desventajas |
+|---------|----------|-------------|
+| Este (instrucción de comportamiento) | Cero herramientas, funciona en todos lados | Claude debe inferir el momento adecuado |
+| `/rename` manual | Control total | Requiere acción del usuario |
+| Hook (evento Stop) | Automático | Sin acceso al contexto de la conversación |
 
-The behavioral instruction wins on simplicity and portability.
+La instrucción de comportamiento gana en simplicidad y portabilidad.

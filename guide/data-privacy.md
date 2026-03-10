@@ -1,184 +1,185 @@
 ---
-title: "Data Privacy & Retention Guide"
-description: "What data Claude Code sends to Anthropic servers and how to protect sensitive information"
+title: "Guía de Privacidad de Datos y Retención"
+description: "Qué datos envía Claude Code a los servidores de Anthropic y cómo proteger información sensible"
 tags: [privacy, security, guide]
 ---
 
-# Data Privacy & Retention Guide
+# Guía de Privacidad de Datos y Retención
 
-> **Critical**: Everything you share with Claude Code is sent to Anthropic servers. This guide explains what data leaves your machine and how to protect sensitive information.
+> **Crítico**: Todo lo que compartes con Claude Code se envía a los servidores de Anthropic. Esta guía explica qué datos salen de tu máquina y cómo proteger información sensible.
 
-## TL;DR - Retention Summary
+## TL;DR - Resumen de Retención
 
-| Configuration | Retention Period | Training | How to Enable |
-|---------------|------------------|----------|---------------|
-| **Consumer (default)** | 5 years | Yes | (default state) |
-| **Consumer (opt-out)** | 30 days | No | [claude.ai/settings](https://claude.ai/settings/data-privacy-controls) |
-| **Team / Enterprise / API** | 30 days | No (default) | Use Team, Enterprise plan, or API keys |
-| **ZDR (Zero Data Retention)** | 0 days server-side | No | Appropriately configured API keys |
+| Configuración | Período de Retención | Entrenamiento | Cómo Habilitar |
+|---------------|----------------------|---------------|-----------------|
+| **Consumer (por defecto)** | 5 años | Sí | (estado por defecto) |
+| **Consumer (opt-out)** | 30 días | No | [claude.ai/settings](https://claude.ai/settings/data-privacy-controls) |
+| **Team / Enterprise / API** | 30 días | No (por defecto) | Usar plan Team, Enterprise o API keys |
+| **ZDR (Zero Data Retention)** | 0 días del lado del servidor | No | API keys configuradas apropiadamente |
 
-**Immediate action**: [Disable training data usage](https://claude.ai/settings/data-privacy-controls) to reduce retention from 5 years to 30 days.
+**Acción inmediata**: [Deshabilita el uso de datos para entrenamiento](https://claude.ai/settings/data-privacy-controls) para reducir la retención de 5 años a 30 días.
 
 ---
 
-## 1. Understanding the Data Flow
+## 1. Entendiendo el Flujo de Datos
 
-### What Leaves Your Machine
+### Qué Sale de Tu Máquina
 
-When you use Claude Code, the following data is sent to Anthropic:
+Cuando usas Claude Code, los siguientes datos se envían a Anthropic:
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
-│                    YOUR LOCAL MACHINE                       │
+│                      TU MÁQUINA LOCAL                        │
 ├─────────────────────────────────────────────────────────────┤
-│  • Prompts you type                                         │
-│  • Files Claude reads (including .env if not excluded!)     │
-│  • MCP server results (SQL queries, API responses)          │
-│  • Bash command outputs                                     │
-│  • Error messages and stack traces                          │
+│  • Prompts que escribes                                      │
+│  • Archivos que Claude lee (¡incluyendo .env si no se excluye!) │
+│  • Resultados de servidores MCP (consultas SQL, respuestas de API) │
+│  • Salidas de comandos Bash                                  │
+│  • Mensajes de error y stack traces                          │
 └───────────┬──────────────────┬──────────────┬───────────────┘
             │                  │              │
             ▼ HTTPS/TLS       ▼ HTTPS        ▼ HTTPS
 ┌───────────────────┐ ┌──────────────┐ ┌─────────────────────┐
 │   ANTHROPIC API   │ │   STATSIG    │ │       SENTRY        │
 ├───────────────────┤ ├──────────────┤ ├─────────────────────┤
-│ • Your prompts    │ │ • Latency,   │ │ • Error logs        │
-│ • Model responses │ │   reliability│ │ • No code or        │
-│ • Retention per   │ │ • No code or │ │   file paths        │
-│   your tier       │ │   file paths │ │                     │
+│ • Tus prompts     │ │ • Latencia,  │ │ • Logs de errores   │
+│ • Respuestas del  │ │   fiabilidad │ │ • Sin código ni     │
+│   modelo          │ │ • Sin código │ │   rutas de archivos │
+│ • Retención según │ │   ni rutas   │ │                     │
+│   tu tier         │ │              │ │                     │
 └───────────────────┘ └──────────────┘ └─────────────────────┘
                        (opt-out:        (opt-out:
                        DISABLE_         DISABLE_ERROR_
                        TELEMETRY=1)     REPORTING=1)
 ```
 
-### What This Means in Practice
+### Qué Significa Esto en la Práctica
 
-| Scenario | Data Sent to Anthropic |
-|----------|------------------------|
-| You ask Claude to read `src/app.ts` | Full file contents |
-| You run `git status` via Claude | Command output |
-| MCP executes `SELECT * FROM users` | Query results with user data |
-| Claude reads `.env` file | API keys, passwords, secrets |
-| Error occurs in your code | Full stack trace with paths |
+| Escenario | Datos Enviados a Anthropic |
+|-----------|---------------------------|
+| Le pides a Claude que lea `src/app.ts` | Contenido completo del archivo |
+| Ejecutas `git status` via Claude | Salida del comando |
+| MCP ejecuta `SELECT * FROM users` | Resultados de la consulta con datos de usuarios |
+| Claude lee el archivo `.env` | API keys, contraseñas, secretos |
+| Ocurre un error en tu código | Stack trace completo con rutas |
 
 ---
 
-## 2. Anthropic Retention Policies
+## 2. Políticas de Retención de Anthropic
 
-### Tier 1: Consumer Default (Training Enabled)
+### Tier 1: Consumer por Defecto (Entrenamiento Habilitado)
 
-- **Retention**: 5 years
-- **Usage**: Model improvement, training data
-- **Applies to**: Free, Pro, Max plans with training setting ON
+- **Retención**: 5 años
+- **Uso**: Mejora del modelo, datos de entrenamiento
+- **Aplica a**: Planes Free, Pro, Max con configuración de entrenamiento ACTIVADA
 
-### Tier 2: Consumer Opt-Out (Training Disabled)
+### Tier 2: Consumer Opt-Out (Entrenamiento Deshabilitado)
 
-- **Retention**: 30 days
-- **Usage**: Safety monitoring, abuse prevention only
-- **How to enable**:
-  1. Go to https://claude.ai/settings/data-privacy-controls
-  2. Disable "Allow model training on your conversations"
-  3. Changes apply immediately
+- **Retención**: 30 días
+- **Uso**: Solo monitoreo de seguridad, prevención de abuso
+- **Cómo habilitar**:
+  1. Ve a https://claude.ai/settings/data-privacy-controls
+  2. Deshabilita "Allow model training on your conversations"
+  3. Los cambios se aplican inmediatamente
 
-### Tier 3: Commercial (Team / Enterprise / API)
+### Tier 3: Comercial (Team / Enterprise / API)
 
-- **Retention**: 30 days
-- **Usage**: Safety monitoring, abuse prevention only
-- **Training**: Not used for training by default (no opt-out needed)
-- **Applies to**: Team plans, Enterprise plans, API users, third-party platforms, Claude Gov
+- **Retención**: 30 días
+- **Uso**: Solo monitoreo de seguridad, prevención de abuso
+- **Entrenamiento**: No se usa para entrenamiento por defecto (no necesita opt-out)
+- **Aplica a**: Planes Team, planes Enterprise, usuarios de API, plataformas de terceros, Claude Gov
 
 ### Tier 4: Zero Data Retention (ZDR)
 
-- **Retention**: 0 days server-side (local client cache may persist up to 30 days)
-- **Usage**: None retained on Anthropic servers
-- **Requires**: Appropriately configured API keys (see [Anthropic documentation](https://www.anthropic.com/enterprise))
-- **Use cases**: HIPAA (requires separate BAA), GDPR, PCI-DSS compliance, government contracts
+- **Retención**: 0 días del lado del servidor (la caché local del cliente puede persistir hasta 30 días)
+- **Uso**: Nada se retiene en servidores de Anthropic
+- **Requiere**: API keys configuradas apropiadamente (consulta la [documentación de Anthropic](https://www.anthropic.com/enterprise))
+- **Casos de uso**: Cumplimiento HIPAA (requiere BAA separado), GDPR, PCI-DSS, contratos gubernamentales
 
-> **Important**: Data is encrypted in transit via TLS but is **not encrypted at rest** on Anthropic servers. Factor this into your security assessments.
+> **Importante**: Los datos se cifran en tránsito via TLS pero **no se cifran en reposo** en los servidores de Anthropic. Ten esto en cuenta en tus evaluaciones de seguridad.
 
 ---
 
-## 3. Known Risks
+## 3. Riesgos Conocidos
 
-### Risk 1: Automatic File Reading
+### Riesgo 1: Lectura Automática de Archivos
 
-Claude Code reads files to understand context. By default, this includes:
+Claude Code lee archivos para entender el contexto. Por defecto, esto incluye:
 
-- `.env` and `.env.local` files (API keys, passwords)
-- `credentials.json`, `secrets.yaml` (service accounts)
-- SSH keys if in workspace scope
-- Database connection strings
+- Archivos `.env` y `.env.local` (API keys, contraseñas)
+- `credentials.json`, `secrets.yaml` (cuentas de servicio)
+- Llaves SSH si están en el alcance del workspace
+- Cadenas de conexión a bases de datos
 
-**Mitigation**: Configure `excludePatterns` (see Section 4).
+**Mitigación**: Configura `excludePatterns` (ver Sección 4).
 
-### Risk 2: MCP Database Access
+### Riesgo 2: Acceso a Base de Datos via MCP
 
-When you configure database MCP servers (Neon, Supabase, PlanetScale):
+Cuando configuras servidores MCP de bases de datos (Neon, Supabase, PlanetScale):
 
 ```
-Your Query: "Show me recent orders"
+Tu Consulta: "Show me recent orders"
             ↓
-MCP Executes: SELECT * FROM orders LIMIT 100
+MCP Ejecuta: SELECT * FROM orders LIMIT 100
             ↓
-Results Sent: 100 rows with customer names, emails, addresses
+Resultados Enviados: 100 filas con nombres, emails, direcciones de clientes
             ↓
-Stored at Anthropic: According to your retention tier
+Almacenado en Anthropic: Según tu tier de retención
 ```
 
-**Mitigation**: Never connect production databases. Use dev/staging with anonymized data.
+**Mitigación**: Nunca conectes bases de datos de producción. Usa dev/staging con datos anonimizados.
 
-### Risk 3: Shell Command Output
+### Riesgo 3: Salida de Comandos de Shell
 
-Bash commands and their output are included in context:
+Los comandos Bash y su salida se incluyen en el contexto:
 
 ```bash
-# This output goes to Anthropic:
+# Esta salida va a Anthropic:
 $ env | grep API
 OPENAI_API_KEY=sk-abc123...
 STRIPE_SECRET_KEY=sk_live_...
 ```
 
-**Mitigation**: Use hooks to filter sensitive command outputs.
+**Mitigación**: Usa hooks para filtrar salidas sensibles de comandos.
 
-### Risk 4: The `/bug` Command Sends Everything (Retained 5 Years)
+### Riesgo 4: El Comando `/bug` Envía Todo (Retenido 5 Años)
 
-When you run `/bug` in Claude Code, your **full conversation history** (including all code, file contents, and potentially secrets) is sent to Anthropic for bug triage. This data is retained for **5 years**, regardless of your training opt-out setting.
+Cuando ejecutas `/bug` en Claude Code, tu **historial completo de conversación** (incluyendo todo el código, contenido de archivos y potencialmente secretos) se envía a Anthropic para triaje de bugs. Estos datos se retienen por **5 años**, independientemente de tu configuración de opt-out de entrenamiento.
 
-This is independent of your privacy preferences: even with training disabled and 30-day retention, bug reports follow their own 5-year retention policy.
+Esto es independiente de tus preferencias de privacidad: incluso con entrenamiento deshabilitado y retención de 30 días, los reportes de bugs siguen su propia política de retención de 5 años.
 
-**Mitigation**: Disable the command entirely if you work with sensitive codebases:
+**Mitigación**: Deshabilita el comando completamente si trabajas con bases de código sensibles:
 
 ```bash
 export DISABLE_BUG_COMMAND=1
 ```
 
-Or add it to your shell profile (`~/.zshrc`, `~/.bashrc`) to make it permanent.
+O agrégalo a tu perfil de shell (`~/.zshrc`, `~/.bashrc`) para hacerlo permanente.
 
-### Risk 5: Documented Community Incidents
+### Riesgo 5: Incidentes Documentados de la Comunidad
 
-| Incident | Source |
-|----------|--------|
-| Claude reads `.env` by default | r/ClaudeAI, GitHub issues |
-| DROP TABLE attempts on poorly configured MCP | r/ClaudeAI |
-| Credentials exposed via environment variables | GitHub issues |
-| Prompt injection via malicious MCP servers | r/programming |
+| Incidente | Fuente |
+|-----------|--------|
+| Claude lee `.env` por defecto | r/ClaudeAI, GitHub issues |
+| Intentos de DROP TABLE en MCP mal configurado | r/ClaudeAI |
+| Credenciales expuestas via variables de entorno | GitHub issues |
+| Inyección de prompt via servidores MCP maliciosos | r/programming |
 
 ---
 
-## 4. Protective Measures
+## 4. Medidas de Protección
 
-### Immediate Actions
+### Acciones Inmediatas
 
-#### 4.1 Opt-Out of Training
+#### 4.1 Opt-Out de Entrenamiento
 
-1. Visit https://claude.ai/settings/data-privacy-controls
-2. Toggle OFF "Allow model training"
-3. Retention reduces from 5 years to 30 days
+1. Visita https://claude.ai/settings/data-privacy-controls
+2. Desactiva "Allow model training"
+3. La retención se reduce de 5 años a 30 días
 
-#### 4.2 Configure File Exclusions
+#### 4.2 Configurar Exclusiones de Archivos
 
-In `.claude/settings.json`, use `permissions.deny` to block access to sensitive files:
+En `.claude/settings.json`, usa `permissions.deny` para bloquear el acceso a archivos sensibles:
 
 ```json
 {
@@ -199,13 +200,13 @@ In `.claude/settings.json`, use `permissions.deny` to block access to sensitive 
 }
 ```
 
-> **Note**: The old `excludePatterns` and `ignorePatterns` settings were deprecated in October 2025. Use `permissions.deny` instead.
+> **Nota**: Las configuraciones antiguas `excludePatterns` e `ignorePatterns` fueron deprecadas en octubre 2025. Usa `permissions.deny` en su lugar.
 
-> **Warning**: `permissions.deny` has [known limitations](./security-hardening.md#known-limitations-of-permissionsdeny). For defense-in-depth, combine with security hooks and external secrets management.
+> **Advertencia**: `permissions.deny` tiene [limitaciones conocidas](./security-hardening.md#known-limitations-of-permissionsdeny). Para defensa en profundidad, combina con hooks de seguridad y gestión externa de secretos.
 
-#### 4.3 Use Security Hooks
+#### 4.3 Usar Hooks de Seguridad
 
-Create `.claude/hooks/PreToolUse.sh`:
+Crea `.claude/hooks/PreToolUse.sh`:
 
 ```bash
 #!/bin/bash
@@ -223,173 +224,173 @@ if [[ "$TOOL_NAME" == "Read" ]]; then
 fi
 ```
 
-#### 4.4 Opt-Out of Telemetry and Error Reporting
+#### 4.4 Opt-Out de Telemetría y Reporte de Errores
 
-Claude Code connects to third-party services for operational metrics (Statsig) and error logging (Sentry). These do not include your code or file paths, but you can disable them entirely:
+Claude Code se conecta a servicios de terceros para métricas operativas (Statsig) y registro de errores (Sentry). Estos no incluyen tu código ni rutas de archivos, pero puedes deshabilitarlos completamente:
 
-| Variable | What it Disables |
+| Variable | Qué Deshabilita |
 |----------|-----------------|
-| `DISABLE_TELEMETRY=1` | Statsig operational metrics (latency, reliability, usage patterns) |
-| `DISABLE_ERROR_REPORTING=1` | Sentry error logging |
-| `DISABLE_BUG_COMMAND=1` | The `/bug` command (prevents sending full conversation history) |
-| `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1` | All non-essential network traffic at once |
-| `CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY=1` | Session quality surveys (note: surveys only send your numeric rating, never transcripts) |
+| `DISABLE_TELEMETRY=1` | Métricas operativas de Statsig (latencia, fiabilidad, patrones de uso) |
+| `DISABLE_ERROR_REPORTING=1` | Registro de errores de Sentry |
+| `DISABLE_BUG_COMMAND=1` | El comando `/bug` (previene envío del historial completo de conversación) |
+| `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1` | Todo el tráfico de red no esencial de una vez |
+| `CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY=1` | Encuestas de calidad de sesión (nota: las encuestas solo envían tu calificación numérica, nunca transcripciones) |
 
-Add these to your shell profile for permanent effect:
+Agrega estos a tu perfil de shell para efecto permanente:
 
 ```bash
-# In ~/.zshrc or ~/.bashrc
+# En ~/.zshrc o ~/.bashrc
 export DISABLE_TELEMETRY=1
 export DISABLE_ERROR_REPORTING=1
 export DISABLE_BUG_COMMAND=1
 ```
 
-> **Note**: When using Bedrock, Vertex, or Foundry providers, all non-essential traffic (telemetry, error reporting, bug command, surveys) is disabled by default.
+> **Nota**: Cuando usas proveedores Bedrock, Vertex o Foundry, todo el tráfico no esencial (telemetría, reporte de errores, comando bug, encuestas) se deshabilita por defecto.
 
-### MCP Best Practices
+### Mejores Prácticas para MCP
 
-| Rule | Rationale |
-|------|-----------|
-| **Never connect production databases** | All query results sent to Anthropic |
-| **Use read-only database users** | Prevents DROP/DELETE/UPDATE accidents |
-| **Anonymize development data** | Reduces PII exposure risk |
-| **Create minimal test datasets** | Less data = less risk |
-| **Audit MCP server sources** | Third-party MCPs may have vulnerabilities |
+| Regla | Justificación |
+|-------|---------------|
+| **Nunca conectes bases de datos de producción** | Todos los resultados de consultas se envían a Anthropic |
+| **Usa usuarios de base de datos de solo lectura** | Previene accidentes de DROP/DELETE/UPDATE |
+| **Anonimiza datos de desarrollo** | Reduce el riesgo de exposición de PII |
+| **Crea conjuntos de datos de prueba mínimos** | Menos datos = menos riesgo |
+| **Audita las fuentes de servidores MCP** | MCPs de terceros pueden tener vulnerabilidades |
 
-### For Teams
+### Para Equipos
 
-| Environment | Recommendation |
-|-------------|----------------|
-| **Development** | Opt-out + exclusions + anonymized data |
-| **Staging** | Consider Enterprise API if handling real data |
-| **Production** | NEVER connect Claude Code directly |
-
----
-
-## 5. Comparison with Other Tools
-
-| Feature | Claude Code + MCP | Cursor | GitHub Copilot |
-|---------|-------------------|--------|----------------|
-| Data scope sent | Full SQL results, files | Code snippets | Code snippets |
-| Production DB access | Yes (via MCP) | Limited | Not designed for |
-| Default retention | 5 years | Variable | 30 days |
-| Training by default | Yes | Opt-in | Opt-in |
-
-**Key difference**: MCP creates a unique attack surface because MCP servers are separate processes with independent network/filesystem access.
+| Entorno | Recomendación |
+|---------|---------------|
+| **Desarrollo** | Opt-out + exclusiones + datos anonimizados |
+| **Staging** | Considera Enterprise API si manejas datos reales |
+| **Producción** | NUNCA conectes Claude Code directamente |
 
 ---
 
-## 6. Enterprise Considerations
+## 5. Comparación con Otras Herramientas
 
-### When to Use Enterprise API (ZDR)
+| Característica | Claude Code + MCP | Cursor | GitHub Copilot |
+|----------------|-------------------|--------|----------------|
+| Alcance de datos enviados | Resultados SQL completos, archivos | Fragmentos de código | Fragmentos de código |
+| Acceso a BD de producción | Sí (via MCP) | Limitado | No diseñado para eso |
+| Retención por defecto | 5 años | Variable | 30 días |
+| Entrenamiento por defecto | Sí | Opt-in | Opt-in |
 
-- Handling PII (names, emails, addresses)
-- Regulated industries (HIPAA, GDPR, PCI-DSS)
-- Client data processing
-- Government contracts
-- Financial services
-
-### Evaluation Checklist
-
-- [ ] Data classification policy exists for your organization
-- [ ] API tier matches data sensitivity requirements
-- [ ] Team trained on privacy controls
-- [ ] Incident response plan for potential data exposure
-- [ ] Legal/compliance review completed
+**Diferencia clave**: MCP crea una superficie de ataque única porque los servidores MCP son procesos separados con acceso independiente a la red/sistema de archivos.
 
 ---
 
-## 7. Quick Reference
+## 6. Consideraciones Empresariales
 
-### Links
+### Cuándo Usar Enterprise API (ZDR)
 
-| Resource | URL |
-|----------|-----|
-| Privacy settings | https://claude.ai/settings/data-privacy-controls |
-| Anthropic usage policy | https://www.anthropic.com/policies |
-| Enterprise information | https://www.anthropic.com/enterprise |
-| Terms of service | https://www.anthropic.com/legal/consumer-terms |
+- Manejo de PII (nombres, emails, direcciones)
+- Industrias reguladas (HIPAA, GDPR, PCI-DSS)
+- Procesamiento de datos de clientes
+- Contratos gubernamentales
+- Servicios financieros
 
-### Commands
+### Lista de Verificación de Evaluación
+
+- [ ] Existe una política de clasificación de datos para tu organización
+- [ ] El tier de API coincide con los requisitos de sensibilidad de datos
+- [ ] El equipo está capacitado en controles de privacidad
+- [ ] Existe un plan de respuesta a incidentes para posible exposición de datos
+- [ ] Se completó la revisión legal/de cumplimiento
+
+---
+
+## 7. Referencia Rápida
+
+### Enlaces
+
+| Recurso | URL |
+|---------|-----|
+| Configuración de privacidad | https://claude.ai/settings/data-privacy-controls |
+| Política de uso de Anthropic | https://www.anthropic.com/policies |
+| Información empresarial | https://www.anthropic.com/enterprise |
+| Términos de servicio | https://www.anthropic.com/legal/consumer-terms |
+
+### Comandos
 
 ```bash
-# Check current Claude config
+# Verificar configuración actual de Claude
 claude /config
 
-# Verify exclusions are loaded
+# Verificar que las exclusiones estén cargadas
 claude /status
 
-# Run privacy audit
+# Ejecutar auditoría de privacidad
 ./examples/scripts/audit-scan.sh
 ```
 
-### Quick Checklist
+### Lista de Verificación Rápida
 
-- [ ] Training opt-out enabled at claude.ai/settings
-- [ ] `.env*` files blocked via `permissions.deny` in settings.json
-- [ ] No production database connections via MCP
-- [ ] Security hooks installed for sensitive file access
-- [ ] Team aware of data flow to Anthropic
-
----
-
-## 8. Intellectual Property Considerations
-
-> **Disclaimer**: This is not legal advice. Consult a qualified attorney for your specific situation.
-
-When using AI code generation tools, discuss these points with your legal team:
-
-| Consideration | What to Discuss |
-|---------------|-----------------|
-| **Ownership** | Copyright status of AI-generated code remains legally unsettled in most jurisdictions |
-| **License contamination** | Training data may include open-source code with copyleft licenses (GPL, AGPL) that could affect your codebase |
-| **Vendor indemnification** | Some enterprise plans offer legal protection (e.g., Microsoft Copilot Enterprise includes IP indemnification) |
-| **Sector compliance** | Regulated industries (healthcare, finance, government) may have additional IP requirements |
-
-This guide focuses on Claude Code usage—not legal strategy. For IP guidance, consult specialized legal resources or your organization's legal counsel.
+- [ ] Opt-out de entrenamiento habilitado en claude.ai/settings
+- [ ] Archivos `.env*` bloqueados via `permissions.deny` en settings.json
+- [ ] Sin conexiones de bases de datos de producción via MCP
+- [ ] Hooks de seguridad instalados para acceso a archivos sensibles
+- [ ] El equipo está al tanto del flujo de datos hacia Anthropic
 
 ---
 
-## 9. Claude's Governance & Values
+## 8. Consideraciones de Propiedad Intelectual
 
-### Constitutional AI Framework
+> **Descargo de responsabilidad**: Esto no es asesoría legal. Consulta a un abogado calificado para tu situación específica.
 
-Anthropic published Claude's constitution in January 2026 (CC0 license - public domain). This document defines the value hierarchy that guides Claude's behavior:
+Cuando uses herramientas de generación de código con IA, discute estos puntos con tu equipo legal:
 
-**Priority Order** (used to resolve conflicts):
+| Consideración | Qué Discutir |
+|---------------|--------------|
+| **Propiedad** | El estado de copyright del código generado por IA permanece legalmente indefinido en la mayoría de las jurisdicciones |
+| **Contaminación de licencias** | Los datos de entrenamiento pueden incluir código open-source con licencias copyleft (GPL, AGPL) que podrían afectar tu base de código |
+| **Indemnización del proveedor** | Algunos planes enterprise ofrecen protección legal (ej., Microsoft Copilot Enterprise incluye indemnización por PI) |
+| **Cumplimiento sectorial** | Industrias reguladas (salud, finanzas, gobierno) pueden tener requisitos adicionales de PI |
 
-1. **Broadly safe** - Never compromise human supervision and control
-2. **Broadly ethical** - Honesty, harm avoidance, good conduct
-3. **Anthropic compliance** - Internal guidelines and policies
-4. **Genuinely helpful** - Real utility for users and society
-
-### What This Means for Claude Code Users
-
-| Scenario | Expected Behavior |
-|----------|-------------------|
-| Security-sensitive requests | Claude prioritizes safety over helpfulness (may be more conservative) |
-| Borderline biology/chemistry | May decline or ask for context to assess safety implications |
-| Ethical conflicts | Will follow hierarchy: safety > ethics > compliance > utility |
-
-### Why This Matters
-
-- **Training data source**: Constitution is used to generate synthetic training examples
-- **Behavior specification**: Reference document explaining intended vs. accidental outputs
-- **Audit & governance**: Provides legal/ethical foundation for compliance reviews
-- **Your own agents**: CC0 license allows reuse/adaptation for custom models
-
-### Resources
-
-- Constitution full text: https://www.anthropic.com/constitution
-- PDF version: https://www-cdn.anthropic.com/.../claudes-constitution.pdf
-- Announcement: https://www.anthropic.com/news/claude-new-constitution
-- Alignment research: https://alignment.anthropic.com/
+Esta guía se enfoca en el uso de Claude Code — no en estrategia legal. Para orientación sobre PI, consulta recursos legales especializados o el área legal de tu organización.
 
 ---
 
-## Changelog
+## 9. Gobernanza y Valores de Claude
 
-- 2026-02: Fixed retention model (3 tiers to 4 tiers), added /bug command warning, telemetry opt-out variables, encryption-at-rest disclosure, updated ZDR conditions
-- 2026-01: Added Claude's governance & constitutional AI framework section
-- 2026-01: Added intellectual property considerations section
-- 2026-01: Initial version - documenting retention policies and protective measures
+### Framework de Constitutional AI
+
+Anthropic publicó la constitución de Claude en enero de 2026 (licencia CC0 - dominio público). Este documento define la jerarquía de valores que guía el comportamiento de Claude:
+
+**Orden de Prioridad** (usado para resolver conflictos):
+
+1. **Ampliamente seguro** - Nunca comprometer la supervisión y control humano
+2. **Ampliamente ético** - Honestidad, evitar daños, buena conducta
+3. **Cumplimiento con Anthropic** - Guías y políticas internas
+4. **Genuinamente útil** - Utilidad real para usuarios y sociedad
+
+### Qué Significa Esto para los Usuarios de Claude Code
+
+| Escenario | Comportamiento Esperado |
+|-----------|------------------------|
+| Solicitudes sensibles en seguridad | Claude prioriza la seguridad sobre la utilidad (puede ser más conservador) |
+| Biología/química en zona gris | Puede declinar o pedir contexto para evaluar implicaciones de seguridad |
+| Conflictos éticos | Seguirá la jerarquía: seguridad > ética > cumplimiento > utilidad |
+
+### Por Qué Esto Importa
+
+- **Fuente de datos de entrenamiento**: La constitución se usa para generar ejemplos sintéticos de entrenamiento
+- **Especificación de comportamiento**: Documento de referencia que explica salidas intencionales vs accidentales
+- **Auditoría y gobernanza**: Proporciona fundamento legal/ético para revisiones de cumplimiento
+- **Tus propios agentes**: La licencia CC0 permite reutilización/adaptación para modelos personalizados
+
+### Recursos
+
+- Texto completo de la constitución: https://www.anthropic.com/constitution
+- Versión PDF: https://www-cdn.anthropic.com/.../claudes-constitution.pdf
+- Anuncio: https://www.anthropic.com/news/claude-new-constitution
+- Investigación de alineamiento: https://alignment.anthropic.com/
+
+---
+
+## Registro de Cambios
+
+- 2026-02: Modelo de retención corregido (de 3 tiers a 4 tiers), agregada advertencia del comando /bug, variables de opt-out de telemetría, divulgación de cifrado en reposo, condiciones ZDR actualizadas
+- 2026-01: Agregada sección de gobernanza de Claude y framework de constitutional AI
+- 2026-01: Agregada sección de consideraciones de propiedad intelectual
+- 2026-01: Versión inicial - documentando políticas de retención y medidas de protección

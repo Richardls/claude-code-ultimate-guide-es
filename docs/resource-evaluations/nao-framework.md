@@ -1,86 +1,86 @@
-# Resource Evaluation: nao Framework
+# Evaluación de Recurso: nao Framework
 
 **URL**: https://github.com/getnao/nao/
-**Type**: Open-source framework for building analytics agents
-**Evaluation Date**: 2026-02-10
-**Evaluator**: Claude Code (with technical-writer challenge)
-**Target Guide**: Claude Code Ultimate Guide
+**Tipo**: Framework open-source para construir agentes de analítica
+**Fecha de Evaluación**: 2026-02-10
+**Evaluador**: Claude Code (con cuestionamiento del technical-writer)
+**Guía Objetivo**: Claude Code Ultimate Guide
 
 ---
 
-## Summary
+## Resumen
 
-**nao** is an open-source framework for building and deploying analytics agents with a two-step architecture: build agent context via CLI tools, then deploy chat UI for end users to query data conversationally.
+**nao** es un framework open-source para construir y desplegar agentes de analítica con una arquitectura de dos pasos: construir el contexto del agente vía herramientas CLI, luego desplegar una UI de chat para que los usuarios finales consulten datos conversacionalmente.
 
-**Key Features**:
-- Context builder supporting flexible data, metadata, documentation, and tool integrations
-- Database agnostic (PostgreSQL, BigQuery, Snowflake, Databricks)
-- Built-in evaluation framework with unit testing capabilities
-- Self-hosted deployment with Docker containerization
-- Native data visualization within chat interface
-- Tech stack: Fastify, Drizzle ORM, tRPC, React, shadcn UI (TypeScript 58.9%, Python 38.5%)
-
----
-
-## Relevance Score: 3/5 (Moderate - Useful Complement)
-
-### Initial Score: 2/5 → Adjusted to 3/5 after technical challenge
-
-**Justification for 3/5**:
-
-**Relevance (+2 points)**:
-- ✅ **Transposable architecture patterns** to Claude Code agents (.claude/agents/)
-- ✅ **Evaluation framework** addresses critical gap in guide (no section on agent evaluation)
-- ✅ **Database context patterns** applicable to agents with DB integrations
-
-**Limitations (-2 points)**:
-- ❌ No direct integration with Claude Code CLI (not a plugin/MCP server)
-- ❌ Deployment scope (production chat UI) differs from guide's dev CLI focus
-
-**Partial overlap**: Agent concepts and evaluation patterns are transposable, but final product (deployed analytics UI) is not guide's focus.
+**Características Clave**:
+- Constructor de contexto que soporta datos flexibles, metadatos, documentación e integraciones de herramientas
+- Agnóstico de base de datos (PostgreSQL, BigQuery, Snowflake, Databricks)
+- Framework de evaluación integrado con capacidades de pruebas unitarias
+- Despliegue self-hosted con containerización Docker
+- Visualización nativa de datos dentro de la interfaz de chat
+- Stack tecnológico: Fastify, Drizzle ORM, tRPC, React, shadcn UI (TypeScript 58.9%, Python 38.5%)
 
 ---
 
-## Comparative Analysis
+## Puntuación de Relevancia: 3/5 (Moderado - Complemento Útil)
 
-| Aspect | nao | Current Guide | Gap? |
-|--------|-----|---------------|------|
-| **Custom Agents** | ✅ Complete build + deploy framework | ✅ Extensive docs (.claude/agents/) | ➖ No |
-| **Agent Architecture** | ➕ Structured context builder pattern | ⚠️ No complex context patterns | ✅ **Minor gap** |
-| **Agent Evaluation** | ➕ Integrated framework (metrics, unit tests, feedback) | ❌ No mention | ✅ **Critical gap** |
-| **Database Integrations** | ➕ Native support: BigQuery, Snowflake, Databricks, PostgreSQL | ✅ Mentioned (database-branch-setup.md) | ➖ No |
-| **Agent Deployment** | ➕ Deployable chat UI with visualizations | ❌ Not covered (CLI focus) | ⚠️ Out of scope |
-| **Analytics-Specific** | ➕ Specialized for conversational analytics | ❌ No analytics focus | ➖ No |
-| **Context Management** | ✅ Context builder with docs/metadata | ✅ CLAUDE.md, .claude/rules/ | ➖ No |
-| **Self-Hosted** | ✅ Docker + deployment guides | ✅ Mentioned (security-hardening.md) | ➖ No |
+### Puntuación Inicial: 2/5 → Ajustada a 3/5 después del cuestionamiento técnico
 
----
+**Justificación del 3/5**:
 
-## Integration Recommendations
+**Relevancia (+2 puntos)**:
+- ✅ **Patrones de arquitectura transferibles** a agentes de Claude Code (.claude/agents/)
+- ✅ **Framework de evaluación** aborda una brecha crítica en la guía (sin sección sobre evaluación de agentes)
+- ✅ **Patrones de contexto de base de datos** aplicables a agentes con integraciones de BD
 
-**Score 3/5 → Integrate (3 approaches)**
+**Limitaciones (-2 puntos)**:
+- ❌ Sin integración directa con Claude Code CLI (no es un plugin/servidor MCP)
+- ❌ El alcance de despliegue (UI de chat en producción) difiere del enfoque CLI de desarrollo de la guía
 
-### ✅ Priority 1: Dedicated Section (Recommended)
-
-**Create**: `guide/agent-evaluation.md` (~800 tokens)
-
-**Content**:
-- **Why Evaluate?**: Measure quality, track usage, identify bottlenecks
-- **Metrics to Track**: Response time, tool call success rate, context relevance, error rate
-- **Implementation Patterns**: Logging hooks, metrics aggregation, A/B testing, feedback collection
-- **Reference**: Mention nao as complete evaluation framework
-
-**Estimated tokens**: 500-800
-**Suggested timeline**: Week 1
-**Insertion point**: After `guide/ultimate-guide.md` section 4 (Agents)
+**Solapamiento parcial**: Los conceptos de agentes y patrones de evaluación son transferibles, pero el producto final (UI de analítica desplegada) no es el enfoque de la guía.
 
 ---
 
-### ✅ Priority 2: Agent Template with Evaluation (Optional)
+## Análisis Comparativo
 
-**Create**: `examples/agents/analytics-with-eval/`
+| Aspecto | nao | Guía Actual | ¿Brecha? |
+|---------|-----|-------------|----------|
+| **Agentes Personalizados** | ✅ Framework completo de build + deploy | ✅ Documentación extensa (.claude/agents/) | ➖ No |
+| **Arquitectura de Agentes** | ➕ Patrón de constructor de contexto estructurado | ⚠️ Sin patrones de contexto complejos | ✅ **Brecha menor** |
+| **Evaluación de Agentes** | ➕ Framework integrado (métricas, pruebas unitarias, feedback) | ❌ Sin mención | ✅ **Brecha crítica** |
+| **Integraciones de Base de Datos** | ➕ Soporte nativo: BigQuery, Snowflake, Databricks, PostgreSQL | ✅ Mencionado (database-branch-setup.md) | ➖ No |
+| **Despliegue de Agentes** | ➕ UI de chat desplegable con visualizaciones | ❌ No cubierto (enfoque CLI) | ⚠️ Fuera de alcance |
+| **Específico de Analítica** | ➕ Especializado en analítica conversacional | ❌ Sin enfoque en analítica | ➖ No |
+| **Gestión de Contexto** | ✅ Constructor de contexto con docs/metadatos | ✅ CLAUDE.md, .claude/rules/ | ➖ No |
+| **Self-Hosted** | ✅ Docker + guías de despliegue | ✅ Mencionado (security-hardening.md) | ➖ No |
 
-**Structure**:
+---
+
+## Recomendaciones de Integración
+
+**Puntuación 3/5 → Integrar (3 enfoques)**
+
+### ✅ Prioridad 1: Sección Dedicada (Recomendado)
+
+**Crear**: `guide/agent-evaluation.md` (~800 tokens)
+
+**Contenido**:
+- **¿Por qué Evaluar?**: Medir calidad, rastrear uso, identificar cuellos de botella
+- **Métricas a Rastrear**: Tiempo de respuesta, tasa de éxito de tool calls, relevancia del contexto, tasa de errores
+- **Patrones de Implementación**: Hooks de logging, agregación de métricas, pruebas A/B, recolección de feedback
+- **Referencia**: Mencionar nao como framework de evaluación completo
+
+**Tokens estimados**: 500-800
+**Cronología sugerida**: Semana 1
+**Punto de inserción**: Después de la sección 4 (Agents) de `guide/ultimate-guide.md`
+
+---
+
+### ✅ Prioridad 2: Plantilla de Agente con Evaluación (Opcional)
+
+**Crear**: `examples/agents/analytics-with-eval/`
+
+**Estructura**:
 ```
 analytics-with-eval/
 ├── config.yaml          # Agent config
@@ -92,111 +92,111 @@ analytics-with-eval/
     └── post_response.sh # Log response metrics
 ```
 
-**Estimated tokens**: 300-400 (code + README)
-**Suggested timeline**: Week 2-3
-**Value**: Demonstrates concrete evaluation patterns
+**Tokens estimados**: 300-400 (código + README)
+**Cronología sugerida**: Semana 2-3
+**Valor**: Demuestra patrones concretos de evaluación
 
 ---
 
-### ✅ Priority 3: Ecosystem Mention (Minimal)
+### ✅ Prioridad 3: Mención en el Ecosistema (Mínimo)
 
-**Add**: Section "Domain-Specific Agent Frameworks" in `guide/ai-ecosystem.md`
+**Agregar**: Sección "Domain-Specific Agent Frameworks" en `guide/ai-ecosystem.md`
 
-**Content**: 1 paragraph + link to nao
+**Contenido**: 1 párrafo + enlace a nao
 
-**Estimated tokens**: 100-150
-**Suggested timeline**: Immediate
-**Suggested line**: After orchestration frameworks section (~line 2200)
-
----
-
-## Technical Challenge Results
-
-The technical-writer agent identified several biases in the initial evaluation:
-
-### Missed Points in Initial Evaluation
-
-1. **Transposable agent architecture**: nao's `context builder` pattern applicable to Claude Code agents
-2. **Evaluation framework = critical gap**: Guide has NO mention of agent evaluation (metrics, testing, feedback)
-3. **Database context patterns**: Patterns for context injection from databases not documented
-
-### Score Justification
-
-**Correction**: 2/5 → **3/5** (Moderate)
-
-**Arguments for 3/5**:
-- Transposable architecture patterns (+1)
-- Evaluation framework addresses identified gap (+1)
-- Usable database context patterns (+0.5)
-- Open-source, well-documented (+0.5)
-
-### Gap "Agent Evaluation" Must Be Addressed
-
-**YES, the guide MUST have this section** because:
-- Devs create agents without knowing how to measure quality
-- Anthropic docs mention evaluations but not in Claude Code context
-- nao proves this is feasible and useful (production-ready)
-
-### Risks of Non-Integration
-
-1. **Evaluation gap remains undocumented** → Devs don't know how to measure agent quality
-2. **Database context patterns undocumented** → Devs reinvent already-proven patterns
-3. **Loss of credibility** → If evaluation becomes standard, guide will be behind
-
-### Why Initial Evaluation Was Biased
-
-1. **Confusion between scope and relevance**: Different scope ≠ not relevant
-2. **Focus on final product**: Evaluated nao as *competing product*, not *pattern source*
-3. **Underestimation of gaps**: Agent evaluation = critical gap not previously identified
-4. **Premature rejection**: "Don't integrate" despite identifying 2 major gaps
-
-**Lesson**: Evaluate resources for *transposable patterns*, not just direct integration.
+**Tokens estimados**: 100-150
+**Cronología sugerida**: Inmediato
+**Línea sugerida**: Después de la sección de frameworks de orquestación (~línea 2200)
 
 ---
 
-## Fact-Check Results
+## Resultados del Cuestionamiento Técnico
 
-All technical claims verified by re-fetching GitHub repository:
+El agente technical-writer identificó varios sesgos en la evaluación inicial:
 
-| Claim | Verified | Source |
-|-------|----------|--------|
-| TypeScript 58.9%, Python 38.5% | ✅ | Repository footer |
-| Stack: Fastify, Drizzle, tRPC, React, shadcn, TanStack Query | ✅ | "Stack" section |
-| Databases: PostgreSQL, BigQuery, Snowflake, Databricks | ✅ | Repository topics |
-| Evaluation framework with unit testing | ✅ | "Evaluation framework" section |
-| GitHub repo integration + Slack bot | ✅ | Quickstart + topics |
-| Docker containerization + self-hosted | ✅ | "Docker" section + docs |
+### Puntos Omitidos en la Evaluación Inicial
 
-**Corrections made**: None (all initial claims were accurate)
+1. **Arquitectura de agentes transferible**: El patrón `context builder` de nao es aplicable a agentes de Claude Code
+2. **Framework de evaluación = brecha crítica**: La guía NO tiene mención de evaluación de agentes (métricas, pruebas, feedback)
+3. **Patrones de contexto de base de datos**: Los patrones para inyección de contexto desde bases de datos no están documentados
 
-**Stats requiring external research**: None (all verifiable on GitHub page)
+### Justificación de la Puntuación
+
+**Corrección**: 2/5 → **3/5** (Moderado)
+
+**Argumentos para 3/5**:
+- Patrones de arquitectura transferibles (+1)
+- Framework de evaluación aborda brecha identificada (+1)
+- Patrones de contexto de base de datos utilizables (+0.5)
+- Open-source, bien documentado (+0.5)
+
+### La Brecha "Evaluación de Agentes" Debe Abordarse
+
+**SÍ, la guía DEBE tener esta sección** porque:
+- Los desarrolladores crean agentes sin saber cómo medir la calidad
+- La documentación de Anthropic menciona evaluaciones pero no en el contexto de Claude Code
+- nao demuestra que esto es factible y útil (listo para producción)
+
+### Riesgos de la No-Integración
+
+1. **La brecha de evaluación permanece sin documentar** → Los desarrolladores no saben cómo medir la calidad de los agentes
+2. **Patrones de contexto de BD sin documentar** → Los desarrolladores reinventan patrones ya probados
+3. **Pérdida de credibilidad** → Si la evaluación se convierte en estándar, la guía quedará atrasada
+
+### Por Qué la Evaluación Inicial Estaba Sesgada
+
+1. **Confusión entre alcance y relevancia**: Alcance diferente ≠ no relevante
+2. **Enfoque en el producto final**: Se evaluó nao como *producto competidor*, no como *fuente de patrones*
+3. **Subestimación de brechas**: Evaluación de agentes = brecha crítica no identificada previamente
+4. **Rechazo prematuro**: "No integrar" a pesar de identificar 2 brechas mayores
+
+**Lección**: Evaluar recursos por *patrones transferibles*, no solo integración directa.
 
 ---
 
-## Final Decision
+## Resultados de Verificación de Hechos
 
-- **Final Score**: **3/5 (Moderate - Useful Complement)**
-- **Action**: **Integrate** via 3 approaches (priority 1 + 2 + 3)
-- **Confidence**: **High** (all claims fact-checked ✅)
+Todas las afirmaciones técnicas verificadas volviendo a buscar el repositorio de GitHub:
 
-### Concrete Action Plan
+| Afirmación | Verificada | Fuente |
+|------------|-----------|--------|
+| TypeScript 58.9%, Python 38.5% | ✅ | Pie del repositorio |
+| Stack: Fastify, Drizzle, tRPC, React, shadcn, TanStack Query | ✅ | Sección "Stack" |
+| Bases de datos: PostgreSQL, BigQuery, Snowflake, Databricks | ✅ | Temas del repositorio |
+| Framework de evaluación con pruebas unitarias | ✅ | Sección "Evaluation framework" |
+| Integración de repositorio GitHub + bot de Slack | ✅ | Quickstart + temas |
+| Containerización Docker + self-hosted | ✅ | Sección "Docker" + docs |
 
-1. **Immediate** (today): Add mention in `guide/ai-ecosystem.md` section "Domain-Specific Agent Frameworks"
-2. **Week 1**: Create `guide/agent-evaluation.md` with patterns inspired by nao
-3. **Week 2-3**: Create template `examples/agents/analytics-with-eval/` with metrics
+**Correcciones realizadas**: Ninguna (todas las afirmaciones iniciales eran precisas)
 
-### Added Value for Guide
-
-- ✅ Addresses critical gap (agent evaluation)
-- ✅ Adds transposable patterns (context builder, DB integrations)
-- ✅ Demonstrates complete lifecycle (build → eval → iterate)
-- ✅ References production-ready framework in specific domain
+**Estadísticas que requieren investigación externa**: Ninguna (todas verificables en la página de GitHub)
 
 ---
 
-## Metadata
+## Decisión Final
 
-**Evaluation performed with**: WebFetch (2×), Grep (3×), Task (technical-writer challenge)
-**Evaluation time**: ~15 minutes
-**Quality**: Complete challenge + fact-check ✅
-**Follow-up**: Implement integration recommendations (A, B, C)
+- **Puntuación Final**: **3/5 (Moderado - Complemento Útil)**
+- **Acción**: **Integrar** vía 3 enfoques (prioridad 1 + 2 + 3)
+- **Confianza**: **Alta** (todas las afirmaciones verificadas ✅)
+
+### Plan de Acción Concreto
+
+1. **Inmediato** (hoy): Agregar mención en `guide/ai-ecosystem.md` sección "Domain-Specific Agent Frameworks"
+2. **Semana 1**: Crear `guide/agent-evaluation.md` con patrones inspirados en nao
+3. **Semana 2-3**: Crear plantilla `examples/agents/analytics-with-eval/` con métricas
+
+### Valor Agregado para la Guía
+
+- ✅ Aborda brecha crítica (evaluación de agentes)
+- ✅ Agrega patrones transferibles (constructor de contexto, integraciones de BD)
+- ✅ Demuestra ciclo de vida completo (build → eval → iterar)
+- ✅ Referencia framework listo para producción en un dominio específico
+
+---
+
+## Metadatos
+
+**Evaluación realizada con**: WebFetch (2×), Grep (3×), Task (cuestionamiento del technical-writer)
+**Tiempo de evaluación**: ~15 minutos
+**Calidad**: Cuestionamiento completo + verificación de hechos ✅
+**Seguimiento**: Implementar recomendaciones de integración (A, B, C)

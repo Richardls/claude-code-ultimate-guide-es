@@ -1,17 +1,17 @@
-# References
+# Referencias
 
-This directory contains documentation that will be loaded contextually during skill execution.
+Este directorio contiene documentación que se cargará contextualmente durante la ejecución del skill.
 
-## Guidelines
+## Directrices
 
-- Keep files focused and well-organized
-- Use markdown format for readability
-- Include concrete examples where possible
-- Update when domain knowledge changes
+- Mantén los archivos enfocados y bien organizados
+- Usa formato markdown para legibilidad
+- Incluye ejemplos concretos cuando sea posible
+- Actualiza cuando el conocimiento del dominio cambie
 
-## Files
+## Archivos
 
-Add your reference documents here. Examples:
-- `api-docs.md` - API documentation
-- `style-guide.md` - Formatting guidelines
-- `domain-knowledge.md` - Domain-specific information
+Agrega tus documentos de referencia aquí. Ejemplos:
+- `api-docs.md` - Documentación de API
+- `style-guide.md` - Directrices de formato
+- `domain-knowledge.md` - Información específica del dominio

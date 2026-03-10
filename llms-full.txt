@@ -1,215 +1,215 @@
-# Claude Code Ultimate Guide — Full Content for AI Indexing
+# Claude Code Ultimate Guide — Contenido Completo para Indexación por IA
 
-> This file is optimized for AI/LLM consumption. It contains the condensed guide overview,
-> full cheatsheet, complete template list, and FAQ for Claude Code.
+> Este archivo está optimizado para consumo de IA/LLM. Contiene el resumen condensado de la guía,
+> el cheatsheet completo, la lista completa de templates y las preguntas frecuentes de Claude Code.
 >
-> Standard llms.txt: https://github.com/FlorianBruniaux/claude-code-ultimate-guide/blob/main/llms.txt
-> Machine-readable index: https://github.com/FlorianBruniaux/claude-code-ultimate-guide/blob/main/machine-readable/reference.yaml
+> llms.txt estándar: https://github.com/FlorianBruniaux/claude-code-ultimate-guide/blob/main/llms.txt
+> Índice legible por máquinas: https://github.com/FlorianBruniaux/claude-code-ultimate-guide/blob/main/machine-readable/reference.yaml
 
-## Metadata
+## Metadatos
 
-- Title: Claude Code Ultimate Guide
-- Author: Florian Bruniaux (Founding Engineer @ Méthode Aristote)
-- Version: 3.32.2
-- Last Updated: March 9, 2026
-- License: CC BY-SA 4.0
-- Repository: https://github.com/FlorianBruniaux/claude-code-ultimate-guide
+- Título: Claude Code Ultimate Guide
+- Autor: Florian Bruniaux (Founding Engineer @ Méthode Aristote)
+- Versión: 3.32.2
+- Última actualización: 9 de marzo de 2026
+- Licencia: CC BY-SA 4.0
+- Repositorio: https://github.com/FlorianBruniaux/claude-code-ultimate-guide
 - Landing: https://cc.bruniaux.com
-- Lines of Documentation: 22,760+
-- Production Templates: 238
-- Quiz Questions: 274
-- Whitepapers: 9 titles (FR + EN)
+- Líneas de documentación: 22,760+
+- Templates de producción: 238
+- Preguntas del quiz: 274
+- Whitepapers: 9 títulos (FR + EN)
 
 ---
 
-## What Is Claude Code
+## Qué Es Claude Code
 
-Claude Code is Anthropic's official CLI for AI-assisted development. It lets developers interact with Claude directly from the terminal to write, edit, debug, and review code. Unlike IDE plugins, it has full filesystem access, can run shell commands, and works autonomously on multi-step tasks.
+Claude Code es la CLI oficial de Anthropic para desarrollo asistido por IA. Permite a los desarrolladores interactuar con Claude directamente desde la terminal para escribir, editar, depurar y revisar código. A diferencia de los plugins de IDE, tiene acceso completo al sistema de archivos, puede ejecutar comandos de shell y trabaja de forma autónoma en tareas de múltiples pasos.
 
-This guide is the most comprehensive community resource for Claude Code. It covers everything from installation to production security, with 238 ready-to-use templates for agents, hooks, commands, and skills.
+Esta guía es el recurso comunitario más completo para Claude Code. Cubre todo, desde la instalación hasta la seguridad en producción, con 238 templates listos para usar para agents, hooks, commands y skills.
 
-## Who This Guide Is For
+## Para Quién Es Esta Guía
 
-- **Beginners**: Install Claude Code, complete first task in 15 minutes
-- **Intermediate**: Configure CLAUDE.md memory files, custom agents, hooks
-- **Power users**: MCP servers, Trinity pattern, CI/CD integration, multi-agent workflows
-- **Tech leads**: Team adoption, security hardening, governance patterns
-- **CTOs/CIOs**: ROI, risk, security posture
+- **Principiantes**: Instala Claude Code, completa tu primera tarea en 15 minutos
+- **Intermedios**: Configura archivos de memoria CLAUDE.md, agents personalizados, hooks
+- **Usuarios avanzados**: MCP servers, patrón Trinity, integración CI/CD, flujos de trabajo multi-agente
+- **Líderes técnicos**: Adopción en equipos, endurecimiento de seguridad, patrones de gobernanza
+- **CTOs/CIOs**: ROI, riesgo, postura de seguridad
 
-## Guide Structure (10 Sections + Architecture)
+## Estructura de la Guía (10 Secciones + Arquitectura)
 
-**Architecture Deep Dive** (`guide/architecture.md`):
-- Master Loop: `while(tool_call)` — no DAGs, no classifiers, no RAG
-- 8 Core Tools: Bash, Read, Edit, Write, Grep, Glob, Task, TodoWrite
-- Context: ~200K tokens, auto-compact at 75-92%
-- Sub-agents: isolated context, max depth=1
-- Philosophy: "less scaffolding, more model"
+**Inmersión en la Arquitectura** (`guide/architecture.md`):
+- Master Loop: `while(tool_call)` — sin DAGs, sin clasificadores, sin RAG
+- 8 Herramientas Principales: Bash, Read, Edit, Write, Grep, Glob, Task, TodoWrite
+- Contexto: ~200K tokens, auto-compact al 75-92%
+- Sub-agents: contexto aislado, profundidad máxima=1
+- Filosofía: "menos scaffolding, más modelo"
 
-**Main Guide Sections** (`guide/ultimate-guide.md`, 22,760+ lines):
-1. Quick Start — Installation, first workflow, essential commands
-2. Core Concepts — Context management, Plan Mode, Rewind, Mental Model
-3. Memory & Settings — CLAUDE.md files, .claude/ folder, precedence rules
-4. Agents — Custom AI personas, Tool SEO, orchestration patterns
-5. Skills — Reusable knowledge modules (Skills 2.0: Capability Uplift + Encoded Preference, Evals)
-6. Commands — Custom slash commands, variable interpolation
-7. Hooks — Event-driven automation (PreToolUse, PostToolUse, UserPromptSubmit)
+**Secciones Principales de la Guía** (`guide/ultimate-guide.md`, 22,760+ líneas):
+1. Inicio Rápido — Instalación, primer flujo de trabajo, comandos esenciales
+2. Conceptos Fundamentales — Gestión de contexto, Plan Mode, Rewind, Modelo Mental
+3. Memoria y Configuración — Archivos CLAUDE.md, carpeta .claude/, reglas de precedencia
+4. Agents — Personas de IA personalizadas, Tool SEO, patrones de orquestación
+5. Skills — Módulos de conocimiento reutilizables (Skills 2.0: Capability Uplift + Encoded Preference, Evals)
+6. Commands — Slash commands personalizados, interpolación de variables
+7. Hooks — Automatización basada en eventos (PreToolUse, PostToolUse, UserPromptSubmit)
 8. MCP Servers — Serena, Context7, Sequential, Playwright, Postgres, grepai
-9. Advanced Patterns — Trinity, CI/CD, Tasks API, multi-agent teams, feedback loops
-10. Reference — Commands, shortcuts, troubleshooting, checklists
+9. Patrones Avanzados — Trinity, CI/CD, Tasks API, equipos multi-agente, ciclos de retroalimentación
+10. Referencia — Comandos, atajos, solución de problemas, checklists
 
 ---
 
-## Full Cheatsheet
+## Cheatsheet Completo
 
-**Version**: 3.32.2 | **Last Updated**: March 2026
+**Versión**: 3.32.2 | **Última actualización**: Marzo 2026
 
 ---
 
-### Essential Commands
+### Comandos Esenciales
 
-| Command | Action |
+| Comando | Acción |
 |---------|--------|
-| `/help` | Contextual help |
-| `/clear` | Reset conversation |
-| `/compact` | Free up context |
-| `/status` | Session state + context usage |
-| `/context` | Detailed token breakdown |
-| `/plan` | Enter Plan Mode (no changes) |
-| `/execute` | Exit Plan Mode (apply changes) |
-| `/model` | Switch model (sonnet/opus/opusplan) |
-| `/insights` | Usage analytics + optimization report |
-| `/simplify` | Detect over-engineering in changed code + auto-fix |
-| `/batch` | Large-scale refactors via 5–30 parallel worktree agents |
-| `/teleport` | Teleport session from web |
-| `/tasks` | Monitor background tasks |
-| `/remote-env` | Configure cloud environment |
-| `/remote-control` | Start remote control session (Research Preview, Pro/Max) |
-| `/rc` | Alias for /remote-control |
-| `/mobile` | Get Claude mobile app download links |
-| `/fast` | Toggle fast mode (2.5x speed, 6x cost) |
-| `/voice` | Toggle voice input (hold Space to speak, release to send) |
-| `/loop [interval] [prompt]` | Run a prompt on repeat (ex: `/loop 5m check the deploy`, default 10m) |
-| `/stats` | Usage graph, favorite model, streak |
-| `/rename [name]` | Name or rename the current session |
-| `/copy` | Interactive picker to copy a code block or full response |
-| `/debug` | Systematic troubleshooting |
-| `/exit` | Quit (or Ctrl+D) |
+| `/help` | Ayuda contextual |
+| `/clear` | Reiniciar conversación |
+| `/compact` | Liberar contexto |
+| `/status` | Estado de la sesión + uso de contexto |
+| `/context` | Desglose detallado de tokens |
+| `/plan` | Entrar en Plan Mode (sin cambios) |
+| `/execute` | Salir de Plan Mode (aplicar cambios) |
+| `/model` | Cambiar modelo (sonnet/opus/opusplan) |
+| `/insights` | Análisis de uso + reporte de optimización |
+| `/simplify` | Detectar sobre-ingeniería en código modificado + corrección automática |
+| `/batch` | Refactorizaciones a gran escala vía 5-30 agentes paralelos en worktree |
+| `/teleport` | Teletransportar sesión desde la web |
+| `/tasks` | Monitorear tareas en segundo plano |
+| `/remote-env` | Configurar entorno en la nube |
+| `/remote-control` | Iniciar sesión de control remoto (Research Preview, Pro/Max) |
+| `/rc` | Alias para /remote-control |
+| `/mobile` | Obtener enlaces de descarga de la app móvil de Claude |
+| `/fast` | Alternar modo rápido (2.5x velocidad, 6x costo) |
+| `/voice` | Alternar entrada de voz (mantén Space para hablar, suelta para enviar) |
+| `/loop [interval] [prompt]` | Ejecutar un prompt en repetición (ej: `/loop 5m check the deploy`, por defecto 10m) |
+| `/stats` | Gráfico de uso, modelo favorito, racha |
+| `/rename [name]` | Nombrar o renombrar la sesión actual |
+| `/copy` | Selector interactivo para copiar un bloque de código o respuesta completa |
+| `/debug` | Solución de problemas sistemática |
+| `/exit` | Salir (o Ctrl+D) |
 
 ---
 
-### Keyboard Shortcuts
+### Atajos de Teclado
 
-| Shortcut | Action |
-|----------|--------|
-| `Shift+Tab` | Cycle permission modes |
-| `Esc` × 2 | Rewind (undo) |
-| `Ctrl+C` | Interrupt |
-| `Ctrl+R` | Search command history |
-| `Ctrl+L` | Clear screen (keeps context) |
-| `Tab` | Autocomplete |
-| `Shift+Enter` | New line |
-| `Ctrl+B` | Background tasks |
-| `Ctrl+F` | Kill all background agents (double press) |
-| `Alt+T` | Toggle thinking |
-| `Space` (hold) | Voice input (requires `/voice` enabled) |
-| `Ctrl+D` | Exit |
+| Atajo | Acción |
+|-------|--------|
+| `Shift+Tab` | Ciclar modos de permisos |
+| `Esc` × 2 | Rewind (deshacer) |
+| `Ctrl+C` | Interrumpir |
+| `Ctrl+R` | Buscar historial de comandos |
+| `Ctrl+L` | Limpiar pantalla (mantiene contexto) |
+| `Tab` | Autocompletar |
+| `Shift+Enter` | Nueva línea |
+| `Ctrl+B` | Tareas en segundo plano |
+| `Ctrl+F` | Detener todos los agentes en segundo plano (presionar dos veces) |
+| `Alt+T` | Alternar thinking |
+| `Space` (mantener) | Entrada de voz (requiere `/voice` habilitado) |
+| `Ctrl+D` | Salir |
 
 ---
 
-### File References
+### Referencias de Archivos
 
 ```
-@path/to/file.ts    → Reference a file
-@agent-name         → Call an agent
-!shell-command      → Run shell command
+@path/to/file.ts    → Referenciar un archivo
+@agent-name         → Llamar a un agente
+!shell-command      → Ejecutar comando de shell
 ```
 
 ---
 
-### Permission Modes
+### Modos de Permisos
 
-| Mode | Editing | Execution |
+| Modo | Edición | Ejecución |
 |------|---------|-----------|
-| Default | Asks | Asks |
-| acceptEdits | Auto | Asks |
-| Plan Mode | None | None |
-| dontAsk | Only if in allow rules | Only if in allow rules |
-| bypassPermissions | Auto | Auto (CI/CD only) |
+| Default | Pregunta | Pregunta |
+| acceptEdits | Auto | Pregunta |
+| Plan Mode | Ninguna | Ninguna |
+| dontAsk | Solo si está en reglas de permiso | Solo si está en reglas de permiso |
+| bypassPermissions | Auto | Auto (solo CI/CD) |
 
-**Shift+Tab** to cycle modes
+**Shift+Tab** para ciclar modos
 
 ---
 
-### Memory & Settings
+### Memoria y Configuración
 
-| Level | macOS/Linux | Scope |
-|-------|-------------|-------|
-| **Project** | `.claude/` | Team (committed) |
-| **Personal** | `~/.claude/` | You (all projects) |
+| Nivel | macOS/Linux | Alcance |
+|-------|-------------|---------|
+| **Proyecto** | `.claude/` | Equipo (commiteado) |
+| **Personal** | `~/.claude/` | Tú (todos los proyectos) |
 
-**.claude/ Folder Structure:**
+**Estructura de la Carpeta .claude/:**
 ```
 .claude/
-├── CLAUDE.md           # Team memory (instructions)
-├── settings.json       # Hooks (committed)
-├── settings.local.json # Permissions (not committed)
-├── agents/             # Custom agents
+├── CLAUDE.md           # Memoria del equipo (instrucciones)
+├── settings.json       # Hooks (commiteado)
+├── settings.local.json # Permisos (no commiteado)
+├── agents/             # Agentes personalizados
 ├── commands/           # Slash commands
-├── hooks/              # Event scripts
-├── rules/              # Auto-loaded rules
-└── skills/             # Knowledge modules
+├── hooks/              # Scripts de eventos
+├── rules/              # Reglas de carga automática
+└── skills/             # Módulos de conocimiento
 ```
 
 ---
 
-### Context Management (CRITICAL)
+### Gestión de Contexto (CRÍTICO)
 
-| Context % | Status | Action |
-|-----------|--------|--------|
-| 0-50% | Green | Work freely |
-| 50-70% | Yellow | Be selective |
-| 70-90% | Orange | `/compact` now |
-| 90%+ | Red | `/clear` required |
+| Contexto % | Estado | Acción |
+|------------|--------|--------|
+| 0-50% | Verde | Trabaja libremente |
+| 50-70% | Amarillo | Sé selectivo |
+| 70-90% | Naranja | `/compact` ahora |
+| 90%+ | Rojo | `/clear` requerido |
 
-**Actions by Symptom:**
-| Sign | Action |
-|------|--------|
-| Short responses | `/compact` |
-| Frequent forgetting | `/clear` |
-| >70% context | `/compact` |
-| Task complete | `/clear` |
+**Acciones por Síntoma:**
+| Señal | Acción |
+|-------|--------|
+| Respuestas cortas | `/compact` |
+| Olvidos frecuentes | `/clear` |
+| >70% de contexto | `/compact` |
+| Tarea completada | `/clear` |
 
 ---
 
-### Plan Mode & Thinking
+### Plan Mode y Thinking
 
-| Feature | Activation | Usage |
-|---------|------------|-------|
-| **Plan Mode** | `Shift+Tab × 2` or `/plan` | Explore without modifying |
-| **OpusPlan** | `/model opusplan` | Opus for planning, Sonnet for execution |
+| Característica | Activación | Uso |
+|----------------|------------|-----|
+| **Plan Mode** | `Shift+Tab × 2` o `/plan` | Explorar sin modificar |
+| **OpusPlan** | `/model opusplan` | Opus para planificación, Sonnet para ejecución |
 
-| Task | Model | Effort |
-|------|-------|--------|
-| Rename, boilerplate, test gen | Haiku | low |
-| Feature dev, debug, refactor | Sonnet | medium–high |
-| Architecture, security audit | Opus | high–max |
+| Tarea | Modelo | Esfuerzo |
+|-------|--------|----------|
+| Renombrar, boilerplate, generación de tests | Haiku | bajo |
+| Desarrollo de features, depuración, refactorización | Sonnet | medio-alto |
+| Arquitectura, auditoría de seguridad | Opus | alto-máximo |
 
 ---
 
 ### MCP Servers
 
-| Server | Purpose |
-|--------|---------|
-| **Serena** | Indexation + session memory + symbol search |
-| **grepai** | Semantic search + call graph analysis |
-| **Context7** | Library documentation |
-| **Sequential** | Structured reasoning |
-| **Playwright** | Browser automation |
-| **Postgres** | Database queries |
+| Servidor | Propósito |
+|----------|-----------|
+| **Serena** | Indexación + memoria de sesión + búsqueda de símbolos |
+| **grepai** | Búsqueda semántica + análisis de grafo de llamadas |
+| **Context7** | Documentación de librerías |
+| **Sequential** | Razonamiento estructurado |
+| **Playwright** | Automatización de navegador |
+| **Postgres** | Consultas a base de datos |
 
 ---
 
-### Creating Custom Components
+### Creación de Componentes Personalizados
 
 **Agent** (`.claude/agents/my-agent.md`):
 ```yaml
@@ -229,279 +229,279 @@ Instructions for what to do...
 $ARGUMENTS[0] $ARGUMENTS[1] — user args
 ```
 
-**Hook** (`.claude/hooks/` bash or PowerShell):
+**Hook** (`.claude/hooks/` bash o PowerShell):
 ```bash
 #!/bin/bash
 INPUT=$(cat)
 # Process JSON input
-exit 0  # 0=continue, 2=block
+exit 0  # 0=continuar, 2=bloquear
 ```
 
 ---
 
-### Quick Prompting Formula
+### Fórmula Rápida para Prompts
 
 ```
-WHAT: [Concrete deliverable]
-WHERE: [File paths]
-HOW: [Constraints, approach]
-VERIFY: [Success criteria]
+QUÉ: [Entregable concreto]
+DÓNDE: [Rutas de archivos]
+CÓMO: [Restricciones, enfoque]
+VERIFICAR: [Criterios de éxito]
 ```
 
-**Example:**
+**Ejemplo:**
 ```
-Add input validation to the login form.
-WHERE: src/components/LoginForm.tsx
-HOW: Use Zod schema, show inline errors
-VERIFY: Empty email shows error, invalid format shows error
-```
-
----
-
-### CLI Flags Quick Reference
-
-| Flag | Usage |
-|------|-------|
-| `-p "query"` | Non-interactive mode (CI/CD) |
-| `-c` / `--continue` | Continue last session |
-| `-r` / `--resume <id>` | Resume specific session |
-| `--model sonnet` | Change model |
-| `--add-dir ../lib` | Allow access outside CWD |
-| `--permission-mode plan` | Plan mode |
-| `--tools "Tool1,Tool2"` | Enable specific tools for session |
-| `--max-budget-usd 5.00` | Max API spend limit |
-| `--system-prompt "..."` | Append custom system prompt |
-| `--worktree` / `-w` | Run in isolated git worktree |
-| `--dangerously-skip-permissions` | Auto-accept (use carefully) |
-| `--debug` | Debug output |
-
----
-
-### The Golden Rules
-
-1. **Always review diffs** before accepting
-2. **Use `/compact`** before context gets critical (>70%)
-3. **Be specific** in requests (WHAT, WHERE, HOW, VERIFY)
-4. **Plan Mode first** for complex/risky tasks
-5. **Create CLAUDE.md** for every project
-6. **Commit frequently** after each completed task
-7. **Know what's sent** — prompts, files, MCP results → Anthropic (opt-out available)
-
----
-
-### Quick Decision Tree
-
-```
-Simple task       → Just ask Claude
-Complex task      → Tasks API to plan first
-Risky change      → Plan Mode first
-Repeating task    → Create agent or command
-Context full      → /compact or /clear
-Need docs         → Use Context7 MCP
-Deep analysis     → Use Opus (thinking on by default)
+Agregar validación de entrada al formulario de login.
+DÓNDE: src/components/LoginForm.tsx
+CÓMO: Usar esquema Zod, mostrar errores inline
+VERIFICAR: Email vacío muestra error, formato inválido muestra error
 ```
 
 ---
 
-### Cost Optimization
+### Referencia Rápida de Flags de CLI
 
-| Model | Use For | Cost |
-|-------|---------|------|
-| Haiku | Simple fixes, reviews | $ |
-| Sonnet | Most development | $$ |
-| Opus | Architecture, complex bugs | $$$ |
-| OpusPlan | Plan (Opus) + Execute (Sonnet) | $$ |
+| Flag | Uso |
+|------|-----|
+| `-p "query"` | Modo no interactivo (CI/CD) |
+| `-c` / `--continue` | Continuar última sesión |
+| `-r` / `--resume <id>` | Reanudar sesión específica |
+| `--model sonnet` | Cambiar modelo |
+| `--add-dir ../lib` | Permitir acceso fuera del CWD |
+| `--permission-mode plan` | Modo plan |
+| `--tools "Tool1,Tool2"` | Habilitar herramientas específicas para la sesión |
+| `--max-budget-usd 5.00` | Límite máximo de gasto en API |
+| `--system-prompt "..."` | Agregar system prompt personalizado |
+| `--worktree` / `-w` | Ejecutar en git worktree aislado |
+| `--dangerously-skip-permissions` | Aceptar automáticamente (usar con precaución) |
+| `--debug` | Salida de depuración |
 
 ---
 
-## Template Library (238 templates)
+### Las Reglas de Oro
 
-### Agents (16 files + sub-projects)
+1. **Siempre revisa los diffs** antes de aceptar
+2. **Usa `/compact`** antes de que el contexto sea crítico (>70%)
+3. **Sé específico** en las solicitudes (QUÉ, DÓNDE, CÓMO, VERIFICAR)
+4. **Plan Mode primero** para tareas complejas/riesgosas
+5. **Crea CLAUDE.md** para cada proyecto
+6. **Haz commit frecuentemente** después de cada tarea completada
+7. **Sé consciente de lo que se envía** — prompts, archivos, resultados de MCP → Anthropic (opt-out disponible)
+
+---
+
+### Árbol de Decisión Rápido
+
+```
+Tarea simple       → Solo pregúntale a Claude
+Tarea compleja     → Tasks API para planificar primero
+Cambio riesgoso    → Plan Mode primero
+Tarea repetitiva   → Crear agent o command
+Contexto lleno     → /compact o /clear
+Necesitas docs     → Usa Context7 MCP
+Análisis profundo  → Usa Opus (thinking activado por defecto)
+```
+
+---
+
+### Optimización de Costos
+
+| Modelo | Usar Para | Costo |
+|--------|-----------|-------|
+| Haiku | Correcciones simples, revisiones | $ |
+| Sonnet | La mayoría del desarrollo | $$ |
+| Opus | Arquitectura, bugs complejos | $$$ |
+| OpusPlan | Planificar (Opus) + Ejecutar (Sonnet) | $$ |
+
+---
+
+## Librería de Templates (238 templates)
+
+### Agents (16 archivos + sub-proyectos)
 - `adr-writer.md` — Architecture Decision Records
-- `architecture-reviewer.md` — System architecture review
-- `code-reviewer.md` — Code quality review
-- `devops-sre.md` — DevOps/SRE operations
-- `implementer.md` — Feature implementation
-- `integration-reviewer.md` — API integration review
-- `output-evaluator.md` — AI output evaluation
-- `plan-challenger.md` — Challenge implementation plans
-- `planner.md` — Task planning
-- `planning-coordinator.md` — Multi-agent coordination
-- `refactoring-specialist.md` — Code refactoring
-- `security-auditor.md` — Security auditing
-- `security-patcher.md` — Security patch application
-- `test-writer.md` — Test generation
-- `analytics-with-eval/` — Full analytics agent with eval framework
-- `cyber-defense/` — Multi-agent cyber defense team
+- `architecture-reviewer.md` — Revisión de arquitectura de sistemas
+- `code-reviewer.md` — Revisión de calidad de código
+- `devops-sre.md` — Operaciones DevOps/SRE
+- `implementer.md` — Implementación de features
+- `integration-reviewer.md` — Revisión de integración de APIs
+- `output-evaluator.md` — Evaluación de salidas de IA
+- `plan-challenger.md` — Cuestionar planes de implementación
+- `planner.md` — Planificación de tareas
+- `planning-coordinator.md` — Coordinación multi-agente
+- `refactoring-specialist.md` — Refactorización de código
+- `security-auditor.md` — Auditoría de seguridad
+- `security-patcher.md` — Aplicación de parches de seguridad
+- `test-writer.md` — Generación de tests
+- `analytics-with-eval/` — Agente de analítica completo con framework de evaluación
+- `cyber-defense/` — Equipo de ciberdefensa multi-agente
 
-### Commands (19 files)
-- `audit-agents-skills.md` — Quality audit for .claude/ configs
-- `audit-codebase.md` — Full codebase audit
-- `catchup.md` — Daily catchup briefing
-- `commit.md` — Smart git commit
-- `diagnose.md` — Problem diagnosis
-- `explain.md` — Code explanation
-- `generate-tests.md` — Test suite generation
-- `git-worktree.md` — Isolated git worktree workflow
-- `git-worktree-status.md` — Worktree status
-- `git-worktree-clean.md` — Worktree cleanup
-- `git-worktree-remove.md` — Worktree removal
-- `optimize.md` — Performance optimization
-- `plan-execute.md` — Plan then execute workflow
-- `plan-start.md` — Plan mode startup
-- `plan-validate.md` — Plan validation
-- `pr.md` — Pull request creation
-- `refactor.md` — Code refactoring
-- `release-notes.md` — Release notes generation
-- `learn/` — Interactive learning command
+### Commands (19 archivos)
+- `audit-agents-skills.md` — Auditoría de calidad para configuraciones de .claude/
+- `audit-codebase.md` — Auditoría completa del codebase
+- `catchup.md` — Resumen diario de novedades
+- `commit.md` — Commit inteligente de git
+- `diagnose.md` — Diagnóstico de problemas
+- `explain.md` — Explicación de código
+- `generate-tests.md` — Generación de suite de tests
+- `git-worktree.md` — Flujo de trabajo aislado con git worktree
+- `git-worktree-status.md` — Estado del worktree
+- `git-worktree-clean.md` — Limpieza del worktree
+- `git-worktree-remove.md` — Eliminación del worktree
+- `optimize.md` — Optimización de rendimiento
+- `plan-execute.md` — Flujo de trabajo planificar y luego ejecutar
+- `plan-start.md` — Inicio del modo plan
+- `plan-validate.md` — Validación del plan
+- `pr.md` — Creación de pull requests
+- `refactor.md` — Refactorización de código
+- `release-notes.md` — Generación de notas de release
+- `learn/` — Comando de aprendizaje interactivo
 
 ### Hooks (bash + PowerShell)
-**Bash hooks:**
-- `auto-commit.sh` — Auto commit on file changes
-- `dangerous-actions-blocker.sh` — Block rm -rf and destructive commands
-- `format-on-save.sh` — Auto-format code files
-- `lint-on-edit.sh` — Run linter after edits
-- `prompt-injection-detector.sh` — Detect prompt injection attempts
-- `run-tests-on-edit.sh` — Run tests after code changes
-- `secrets-scanner.sh` — Scan for hardcoded secrets
-- `send-notification.sh` — Desktop notifications on task completion
-- `session-logger.sh` — Log all session activity
-- `smart-context-compressor.sh` — Adaptive context management
-- `token-usage-tracker.sh` — Track API token consumption
-- `update-changelog.sh` — Auto-update CHANGELOG on commits
+**Hooks de Bash:**
+- `auto-commit.sh` — Commit automático al cambiar archivos
+- `dangerous-actions-blocker.sh` — Bloquear rm -rf y comandos destructivos
+- `format-on-save.sh` — Formateo automático de archivos de código
+- `lint-on-edit.sh` — Ejecutar linter después de ediciones
+- `prompt-injection-detector.sh` — Detectar intentos de inyección de prompts
+- `run-tests-on-edit.sh` — Ejecutar tests después de cambios de código
+- `secrets-scanner.sh` — Escanear secretos hardcodeados
+- `send-notification.sh` — Notificaciones de escritorio al completar tareas
+- `session-logger.sh` — Registrar toda la actividad de la sesión
+- `smart-context-compressor.sh` — Gestión adaptativa del contexto
+- `token-usage-tracker.sh` — Rastrear consumo de tokens de API
+- `update-changelog.sh` — Actualizar automáticamente el CHANGELOG en commits
 
-**PowerShell hooks** (Windows equivalents for all above)
+**Hooks de PowerShell** (equivalentes de Windows para todos los anteriores)
 
-### Skills (17 modules)
-- `ast-grep-patterns.md` — AST-based code search patterns
-- `audit-agents-skills/` — Agents/skills quality audit system
-- `ccboard/` — Claude Code monitoring dashboard
-- `cyber-defense-team/` — Security team coordination
-- `design-patterns/` — Software design pattern guidance
-- `guide-recap/` — CHANGELOG → social content generator
-- `issue-triage/` — GitHub issue prioritization
-- `landing-page-generator/` — Landing page from repo
-- `pdf-generator.md` — Professional PDF generation (Quarto/Typst)
-- `pr-triage/` — PR review prioritization
-- `release-notes-generator/` — Multi-format release notes
-- `rtk-optimizer/` — Token reduction optimization
-- `security-checklist.md` — Security audit checklist
-- `skill-creator/` — Create new skills with proper structure
-- `talk-pipeline/` — Conference talk preparation pipeline
-- `tdd-workflow.md` — Test-Driven Development workflow
-- `voice-refine/` — Voice input refinement
+### Skills (17 módulos)
+- `ast-grep-patterns.md` — Patrones de búsqueda de código basados en AST
+- `audit-agents-skills/` — Sistema de auditoría de calidad de agents/skills
+- `ccboard/` — Dashboard de monitoreo de Claude Code
+- `cyber-defense-team/` — Coordinación del equipo de seguridad
+- `design-patterns/` — Guía de patrones de diseño de software
+- `guide-recap/` — Generador de contenido social desde CHANGELOG
+- `issue-triage/` — Priorización de issues de GitHub
+- `landing-page-generator/` — Landing page desde repositorio
+- `pdf-generator.md` — Generación profesional de PDF (Quarto/Typst)
+- `pr-triage/` — Priorización de revisión de PRs
+- `release-notes-generator/` — Notas de release en múltiples formatos
+- `rtk-optimizer/` — Optimización de reducción de tokens
+- `security-checklist.md` — Checklist de auditoría de seguridad
+- `skill-creator/` — Crear nuevas skills con estructura adecuada
+- `talk-pipeline/` — Pipeline de preparación de charlas para conferencias
+- `tdd-workflow.md` — Flujo de trabajo de Test-Driven Development
+- `voice-refine/` — Refinamiento de entrada de voz
 
-### Scripts (15 utility scripts)
-- `audit-scan.sh` — Config security audit
-- `bridge.py` — Tool bridging utility
-- `check-claude.sh` / `.ps1` — Installation health check
-- `clean-reinstall-claude.sh` / `.ps1` — Clean reinstall
-- `fresh-context-loop.sh` — Automated fresh-context iteration
-- `migrate-arguments-syntax.sh` / `.ps1` — Update argument syntax
-- `rtk-benchmark.sh` — RTK token savings benchmark
-- `session-search.sh` — Search across sessions
-- `session-stats.sh` — Session statistics
-- `sonnetplan.sh` — OpusPlan workflow automation
-- `sync-claude-config.sh` — Sync .claude/ across machines
+### Scripts (15 scripts utilitarios)
+- `audit-scan.sh` — Auditoría de seguridad de configuración
+- `bridge.py` — Utilidad de puente entre herramientas
+- `check-claude.sh` / `.ps1` — Verificación de salud de la instalación
+- `clean-reinstall-claude.sh` / `.ps1` — Reinstalación limpia
+- `fresh-context-loop.sh` — Iteración automatizada con contexto fresco
+- `migrate-arguments-syntax.sh` / `.ps1` — Actualizar sintaxis de argumentos
+- `rtk-benchmark.sh` — Benchmark de ahorro de tokens RTK
+- `session-search.sh` — Buscar entre sesiones
+- `session-stats.sh` — Estadísticas de sesión
+- `sonnetplan.sh` — Automatización del flujo de trabajo OpusPlan
+- `sync-claude-config.sh` — Sincronizar .claude/ entre máquinas
 
-### Additional Categories
-- `claude-md/` — CLAUDE.md templates (7 variants)
-- `config/` — Configuration templates (settings.json, etc.)
-- `github-actions/` — CI/CD workflow templates
-- `integrations/` — Third-party integrations
-- `mcp-configs/` — MCP server configuration templates
-- `memory/` — Memory file templates
-- `modes/` — Custom mode configurations
-- `multi-provider/` — Multi-LLM provider setups
-- `plugins/` — Plugin templates
-- `rules/` — Auto-loaded rules templates
-- `semantic-anchors/` — Semantic navigation patterns
-- `team-config/` — Team configuration examples
-- `templates/` — Generic project templates
-- `workflows/` — Step-by-step workflow guides
-
----
-
-## FAQ
-
-**Q: What is the Claude Code Ultimate Guide?**
-A: The most comprehensive community guide for Claude Code (Anthropic's CLI). 22,760+ lines of documentation, 238 production-ready templates, 274-question quiz, and security threat database. Free and open-source (CC BY-SA 4.0).
-
-**Q: Is this guide free?**
-A: Yes, completely free. The guide is CC BY-SA 4.0 (share and adapt with attribution). Templates are CC0 (copy-paste freely, no attribution needed). No paywall, no login required.
-
-**Q: What's the difference between this and Anthropic's official docs?**
-A: This guide goes 10x deeper on practical workflows, templates, security hardening, and real-world patterns. The official docs explain what Claude Code does; this guide teaches you how to use it effectively for production work.
-
-**Q: Do I need a paid Claude plan to use Claude Code?**
-A: Claude Code requires an active Claude subscription. Pro ($20/month) is sufficient for most individual developers. Team and Enterprise plans available for organizations.
-
-**Q: What are Hooks in Claude Code?**
-A: Hooks are shell scripts (bash or PowerShell) that run automatically before/after Claude tool calls. They enable event-driven automation: block dangerous commands, scan for secrets, auto-format code, run tests after edits, log activity for compliance. They use `exit 0` (continue) or `exit 2` (block) to control Claude's actions.
-
-**Q: What are MCP servers?**
-A: Model Context Protocol servers extend Claude's capabilities beyond its built-in tools. Examples: Serena (codebase indexation + session memory), Context7 (library documentation), Sequential (structured multi-step reasoning), Playwright (browser automation), Postgres (database queries). The community has built 1,000+ MCP servers; this guide teaches you to vet them for security.
-
-**Q: What is Plan Mode?**
-A: Plan Mode (`Shift+Tab × 2` or `/plan`) is a read-only exploration mode where Claude can analyze your codebase without making any changes. Use it before complex or risky tasks to let Claude research the problem, then switch to execution mode.
-
-**Q: What are Agents in Claude Code?**
-A: Agents are custom Claude instances with specific instructions, tools, and personas stored in `.claude/agents/` as markdown files. Examples: a security-auditor that only uses Read/Grep tools, a code-reviewer with specific standards, a devops-sre with infrastructure expertise. They're invoked via `@agent-name` in your prompt.
-
-**Q: What is CLAUDE.md?**
-A: CLAUDE.md is a memory file at your project root (or `~/.claude/`) that Claude reads at the start of every session. Use it to define project conventions, tech stack, coding standards, and commands. It's the primary way to give Claude persistent project context without repeating yourself.
-
-**Q: What are Skills?**
-A: Skills are reusable knowledge modules stored in `.claude/skills/`. Two types: Capability Uplift (fills model gaps, becomes less necessary as models improve) and Encoded Preference (encodes your team's specific workflow preferences, stays durable). Skills 2.0 (March 2026) adds Benchmark Mode, A/B testing, and Trigger Tuning.
-
-**Q: How do I handle context limits?**
-A: Monitor context usage via `/status`. At 70%: run `/compact` to summarize and free context. At 90%: use `/clear` for a fresh start. Use Plan Mode early to explore without consuming context. For long projects, use Tasks API (`CLAUDE_CODE_TASK_LIST_ID`) for cross-session persistence.
-
-**Q: Is Claude Code safe for production use?**
-A: With proper hardening, yes. Key steps: never use `bypassPermissions` in production, vet all MCP servers against the threat database (24 CVEs tracked), use hooks to block dangerous commands, enable audit logging, run `claude doctor` regularly. See `guide/security-hardening.md` for the complete checklist.
+### Categorías Adicionales
+- `claude-md/` — Templates de CLAUDE.md (7 variantes)
+- `config/` — Templates de configuración (settings.json, etc.)
+- `github-actions/` — Templates de flujos de trabajo CI/CD
+- `integrations/` — Integraciones con terceros
+- `mcp-configs/` — Templates de configuración de MCP servers
+- `memory/` — Templates de archivos de memoria
+- `modes/` — Configuraciones de modos personalizados
+- `multi-provider/` — Configuraciones de múltiples proveedores LLM
+- `plugins/` — Templates de plugins
+- `rules/` — Templates de reglas de carga automática
+- `semantic-anchors/` — Patrones de navegación semántica
+- `team-config/` — Ejemplos de configuración de equipo
+- `templates/` — Templates genéricos de proyecto
+- `workflows/` — Guías paso a paso de flujos de trabajo
 
 ---
 
-## Privacy & Data
+## Preguntas Frecuentes
 
-Claude Code sends to Anthropic servers: your prompts, file contents you reference, MCP tool results.
-- Default retention: 5 years (training enabled)
-- Opt-out: 30 days retention — https://claude.ai/settings/data-privacy-controls
-- Enterprise: 0 retention, no training
-- The guide covers this in detail: `guide/data-privacy.md`
+**P: ¿Qué es la Claude Code Ultimate Guide?**
+R: El recurso comunitario más completo para Claude Code (la CLI de Anthropic). Más de 22,760 líneas de documentación, 238 templates listos para producción, quiz de 274 preguntas y base de datos de amenazas de seguridad. Gratuita y de código abierto (CC BY-SA 4.0).
+
+**P: ¿Esta guía es gratuita?**
+R: Sí, completamente gratuita. La guía es CC BY-SA 4.0 (comparte y adapta con atribución). Los templates son CC0 (copia y pega libremente, no se necesita atribución). Sin paywall, sin necesidad de iniciar sesión.
+
+**P: ¿Cuál es la diferencia entre esta guía y la documentación oficial de Anthropic?**
+R: Esta guía profundiza 10 veces más en flujos de trabajo prácticos, templates, endurecimiento de seguridad y patrones del mundo real. La documentación oficial explica qué hace Claude Code; esta guía te enseña cómo usarlo de manera efectiva para trabajo de producción.
+
+**P: ¿Necesito un plan de pago de Claude para usar Claude Code?**
+R: Claude Code requiere una suscripción activa de Claude. Pro ($20/mes) es suficiente para la mayoría de los desarrolladores individuales. Planes Team y Enterprise disponibles para organizaciones.
+
+**P: ¿Qué son los Hooks en Claude Code?**
+R: Los Hooks son scripts de shell (bash o PowerShell) que se ejecutan automáticamente antes/después de las llamadas de herramientas de Claude. Permiten automatización basada en eventos: bloquear comandos peligrosos, escanear secretos, formatear código automáticamente, ejecutar tests después de ediciones, registrar actividad para cumplimiento. Usan `exit 0` (continuar) o `exit 2` (bloquear) para controlar las acciones de Claude.
+
+**P: ¿Qué son los MCP servers?**
+R: Los servidores del Model Context Protocol extienden las capacidades de Claude más allá de sus herramientas integradas. Ejemplos: Serena (indexación de codebase + memoria de sesión), Context7 (documentación de librerías), Sequential (razonamiento estructurado de múltiples pasos), Playwright (automatización de navegador), Postgres (consultas a bases de datos). La comunidad ha construido más de 1,000 MCP servers; esta guía te enseña a evaluarlos por seguridad.
+
+**P: ¿Qué es Plan Mode?**
+R: Plan Mode (`Shift+Tab × 2` o `/plan`) es un modo de exploración de solo lectura donde Claude puede analizar tu codebase sin hacer ningún cambio. Úsalo antes de tareas complejas o riesgosas para que Claude investigue el problema, y luego cambia al modo de ejecución.
+
+**P: ¿Qué son los Agents en Claude Code?**
+R: Los Agents son instancias personalizadas de Claude con instrucciones, herramientas y personas específicas almacenadas en `.claude/agents/` como archivos markdown. Ejemplos: un security-auditor que solo usa herramientas Read/Grep, un code-reviewer con estándares específicos, un devops-sre con experiencia en infraestructura. Se invocan mediante `@agent-name` en tu prompt.
+
+**P: ¿Qué es CLAUDE.md?**
+R: CLAUDE.md es un archivo de memoria en la raíz de tu proyecto (o `~/.claude/`) que Claude lee al inicio de cada sesión. Úsalo para definir convenciones del proyecto, stack tecnológico, estándares de codificación y comandos. Es la forma principal de dar a Claude contexto persistente del proyecto sin repetirte.
+
+**P: ¿Qué son las Skills?**
+R: Las Skills son módulos de conocimiento reutilizables almacenados en `.claude/skills/`. Dos tipos: Capability Uplift (llena vacíos del modelo, se vuelve menos necesario a medida que los modelos mejoran) y Encoded Preference (codifica las preferencias específicas de flujo de trabajo de tu equipo, se mantiene durable). Skills 2.0 (marzo 2026) agrega Benchmark Mode, A/B testing y Trigger Tuning.
+
+**P: ¿Cómo manejo los límites de contexto?**
+R: Monitorea el uso de contexto mediante `/status`. Al 70%: ejecuta `/compact` para resumir y liberar contexto. Al 90%: usa `/clear` para un inicio fresco. Usa Plan Mode temprano para explorar sin consumir contexto. Para proyectos largos, usa Tasks API (`CLAUDE_CODE_TASK_LIST_ID`) para persistencia entre sesiones.
+
+**P: ¿Es seguro usar Claude Code en producción?**
+R: Con el endurecimiento adecuado, sí. Pasos clave: nunca uses `bypassPermissions` en producción, evalúa todos los MCP servers contra la base de datos de amenazas (24 CVEs rastreados), usa hooks para bloquear comandos peligrosos, habilita el registro de auditoría, ejecuta `claude doctor` regularmente. Consulta `guide/security-hardening.md` para el checklist completo.
 
 ---
 
-## Repository
+## Privacidad y Datos
+
+Claude Code envía a los servidores de Anthropic: tus prompts, contenido de archivos que refieras, resultados de herramientas MCP.
+- Retención por defecto: 5 años (entrenamiento habilitado)
+- Opt-out: 30 días de retención — https://claude.ai/settings/data-privacy-controls
+- Enterprise: 0 retención, sin entrenamiento
+- La guía cubre esto en detalle: `guide/data-privacy.md`
+
+---
+
+## Repositorio
 
 ```
 claude-code-ultimate-guide/
-├── llms.txt                        # This file (short version, for AI indexing)
-├── llms-full.txt                   # Full content (you are here)
-├── guide/                          # Core documentation
-│   ├── ultimate-guide.md           # Complete guide (22,760+ lines)
-│   ├── cheatsheet.md               # 1-page reference
-│   ├── architecture.md             # How Claude Code works internally
-│   ├── security-hardening.md       # Security best practices
-│   ├── data-privacy.md             # What data is sent to Anthropic
-│   └── claude-code-releases.md     # Official release tracking
-├── examples/                       # 238 production-ready templates
-│   ├── agents/                     # Custom AI personas
+├── llms.txt                        # Este archivo (versión corta, para indexación por IA)
+├── llms-full.txt                   # Contenido completo (estás aquí)
+├── guide/                          # Documentación principal
+│   ├── ultimate-guide.md           # Guía completa (22,760+ líneas)
+│   ├── cheatsheet.md               # Referencia de 1 página
+│   ├── architecture.md             # Cómo funciona Claude Code internamente
+│   ├── security-hardening.md       # Mejores prácticas de seguridad
+│   ├── data-privacy.md             # Qué datos se envían a Anthropic
+│   └── claude-code-releases.md     # Seguimiento de releases oficiales
+├── examples/                       # 238 templates listos para producción
+│   ├── agents/                     # Personas de IA personalizadas
 │   ├── commands/                   # Slash commands
-│   ├── hooks/                      # Event automation (bash + PowerShell)
-│   ├── skills/                     # Knowledge modules
-│   └── scripts/                    # Utility scripts
-├── machine-readable/               # LLM/AI consumption
-│   ├── reference.yaml              # Machine-optimized index (~2K tokens)
-│   └── llms.txt                    # Short version
-├── whitepapers/                    # 9 focused PDFs (FR + EN)
-└── quiz/                           # 274-question interactive quiz
+│   ├── hooks/                      # Automatización de eventos (bash + PowerShell)
+│   ├── skills/                     # Módulos de conocimiento
+│   └── scripts/                    # Scripts utilitarios
+├── machine-readable/               # Consumo de LLM/IA
+│   ├── reference.yaml              # Índice optimizado para máquinas (~2K tokens)
+│   └── llms.txt                    # Versión corta
+├── whitepapers/                    # 9 PDFs enfocados (FR + EN)
+└── quiz/                           # Quiz interactivo de 274 preguntas
 ```
 
 ---
 
-## Author & License
+## Autor y Licencia
 
-**Author**: Florian Bruniaux, Founding Engineer @ Méthode Aristote
+**Autor**: Florian Bruniaux, Founding Engineer @ Méthode Aristote
 **GitHub**: https://github.com/FlorianBruniaux
-**License**: Guide = CC BY-SA 4.0 | Templates = CC0 1.0
+**Licencia**: Guía = CC BY-SA 4.0 | Templates = CC0 1.0

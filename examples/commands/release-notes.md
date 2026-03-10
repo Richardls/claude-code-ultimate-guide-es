@@ -1,116 +1,117 @@
 ---
 name: release-notes
-description: "Generate release notes in multiple formats from git commits"
+description: "Generar notas de release en múltiples formatos a partir de commits de git"
 ---
 
-# Release Notes Generator
+# Generador de Notas de Release
 
-Generate release notes in 3 formats from git commits for production releases.
+Genera notas de release en 3 formatos a partir de commits de git para releases de producción.
 
-## Process
+## Proceso
 
-1. **Analyze Git History**: Scan commits since last release tag
-2. **Fetch PR Details**: Get titles, descriptions via `gh api`
-3. **Categorize Changes**: Group by type (feat, fix, perf, etc.)
-4. **Check Migrations**: Detect database migration files
-5. **Generate 3 Outputs**: CHANGELOG, PR body, communication message
-6. **Transform Language**: Convert tech jargon to product language
+1. **Analizar Historial de Git**: Escanear commits desde el último tag de release
+2. **Obtener Detalles de PR**: Obtener títulos, descripciones vía `gh api`
+3. **Categorizar Cambios**: Agrupar por tipo (feat, fix, perf, etc.)
+4. **Verificar Migraciones**: Detectar archivos de migración de base de datos
+5. **Generar 3 Salidas**: CHANGELOG, cuerpo del PR, mensaje de comunicación
+6. **Transformar Lenguaje**: Convertir jerga técnica a lenguaje de producto
 
-## Output Formats
+## Formatos de Salida
 
-### 1. CHANGELOG.md Section
+### 1. Sección de CHANGELOG.md
 
 ```markdown
 ## [X.Y.Z] - YYYY-MM-DD
 
 ### Summary
-[1-2 sentence overview of this release]
+[Resumen de 1-2 oraciones de este release]
 
 ### New Features
 #### [Feature Name] (#PR)
-- **Description**: User-facing functionality added
-- **Impact**: How it benefits users
+- **Description**: Funcionalidad agregada visible para el usuario
+- **Impact**: Cómo beneficia a los usuarios
 
 ### Bug Fixes
-- **[Module]**: Description (#issue, tracking-ID)
+- **[Module]**: Descripción (#issue, tracking-ID)
 
 ### Technical Improvements
-- [Internal improvements, refactoring, performance]
+- [Mejoras internas, refactorización, rendimiento]
 
 ### Database Migrations
-[If applicable - list migration files]
+[Si aplica - listar archivos de migración]
 
 ### Statistics
 - PRs: X | Features: Y | Fixes: Z | Files changed: N
 ```
 
-### 2. PR Release Body
+### 2. Cuerpo del PR de Release
 
-Uses your project's release template:
+Usa la plantilla de release de tu proyecto:
 - `.github/PULL_REQUEST_TEMPLATE/release.md`
 - `.github/pull_request_template_release.md`
-- Or custom location specified in project config
+- O ubicación personalizada especificada en la configuración del proyecto
 
-### 3. Communication Announcement
+### 3. Anuncio de Comunicación
 
-Generate user-facing announcement (Slack, email, etc.):
-- Non-technical language
-- Focus on user impact
-- Readable formatting (emojis optional)
+Genera anuncio orientado al usuario (Slack, email, etc.):
+- Lenguaje no técnico
+- Enfoque en el impacto para el usuario
+- Formato legible (emojis opcionales)
 
-Template location examples:
+Ubicaciones de plantillas de ejemplo:
 - `.github/COMMUNICATION_TEMPLATE/slack-release.md`
 - `docs/templates/release-announcement.md`
 
-## Migration Alert
+## Alerta de Migración
 
-**If migrations detected:**
+**Si se detectan migraciones:**
 
 ```
 ╔══════════════════════════════════════════════════════════════════╗
-║  ⚠️  [ATTENTION] DATABASE MIGRATIONS REQUIRED                    ║
+║  ⚠️  [ATENCIÓN] MIGRACIONES DE BASE DE DATOS REQUERIDAS          ║
 ╠══════════════════════════════════════════════════════════════════╣
-║  This release contains X migration(s):                           ║
+║  Este release contiene X migración(es):                           ║
 ║  • 20250110_add_user_preferences                                 ║
 ║  • 20250112_create_audit_log_table                               ║
-║  Action required: Run migration command after deployment         ║
+║  Acción requerida: Ejecutar comando de migración después del     ║
+║  despliegue                                                      ║
 ╚══════════════════════════════════════════════════════════════════╝
 ```
 
-**If no migrations:**
+**Si no hay migraciones:**
 ```
-✅ [OK] No database migrations required
+✅ [OK] No se requieren migraciones de base de datos
 ```
 
-## Tech-to-Product Transformation
+## Transformación Técnica a Producto
 
-Convert technical commits to user-friendly descriptions:
+Convierte commits técnicos en descripciones amigables para el usuario:
 
-| Technical | Product/User Language |
-|-----------|----------------------|
-| "Optimize N+1 queries with DataLoader" | "Faster loading times for lists" |
-| "Implement AI embeddings with pgvector" | "New intelligent search feature" |
-| "Fix permissions scope bug" | "Resolved access issue for certain users" |
-| "Migration webpack -> Turbopack" | *Internal only - don't communicate* |
-| "Refactor React hooks architecture" | *Internal only - don't communicate* |
-| "Add rate limiting to API endpoints" | "Improved system stability and security" |
+| Técnico | Lenguaje de Producto/Usuario |
+|---------|------------------------------|
+| "Optimize N+1 queries with DataLoader" | "Tiempos de carga más rápidos para listas" |
+| "Implement AI embeddings with pgvector" | "Nueva función de búsqueda inteligente" |
+| "Fix permissions scope bug" | "Se resolvió un problema de acceso para ciertos usuarios" |
+| "Migration webpack -> Turbopack" | *Solo interno - no comunicar* |
+| "Refactor React hooks architecture" | *Solo interno - no comunicar* |
+| "Add rate limiting to API endpoints" | "Estabilidad y seguridad del sistema mejoradas" |
 
-## Commit Categories
+## Categorías de Commits
 
-| Prefix | Category | Include in Announcement? |
-|--------|----------|--------------------------|
-| `feat:` | New Features | Yes |
-| `fix:` | Bug Fixes | Yes (if user-facing) |
-| `perf:` | Performance | Yes (simplified) |
-| `security:` | Security | Yes |
-| `refactor:` | Architecture | No |
-| `chore:` | Maintenance | No |
-| `docs:` | Documentation | No |
+| Prefijo | Categoría | ¿Incluir en Anuncio? |
+|---------|-----------|----------------------|
+| `feat:` | Nuevas Funcionalidades | Sí |
+| `fix:` | Correcciones de Bugs | Sí (si es visible para el usuario) |
+| `perf:` | Rendimiento | Sí (simplificado) |
+| `security:` | Seguridad | Sí |
+| `refactor:` | Arquitectura | No |
+| `chore:` | Mantenimiento | No |
+| `docs:` | Documentación | No |
 | `test:` | Tests | No |
-| `build:` | Build System | No |
+| `build:` | Sistema de Build | No |
 | `ci:` | CI/CD | No |
 
-## Commands to Execute
+## Comandos a Ejecutar
 
 ```bash
 # 1. Get last release tag
@@ -141,40 +142,40 @@ FEATURES=$(git log $LAST_TAG..HEAD --oneline --no-merges | grep -c 'feat:')
 FIXES=$(git log $LAST_TAG..HEAD --oneline --no-merges | grep -c 'fix:')
 ```
 
-## Semantic Versioning
+## Versionado Semántico
 
-Determine version number based on changes:
+Determina el número de versión basándote en los cambios:
 
-| Change Type | Version Bump | Example |
-|-------------|--------------|---------|
-| Breaking change | MAJOR (X.0.0) | API removed, incompatible change |
-| New feature | MINOR (0.X.0) | New functionality, backward-compatible |
-| Bug fix / patch | PATCH (0.0.X) | Bug fixes only |
+| Tipo de Cambio | Incremento de Versión | Ejemplo |
+|----------------|----------------------|---------|
+| Cambio que rompe compatibilidad | MAJOR (X.0.0) | API eliminada, cambio incompatible |
+| Nueva funcionalidad | MINOR (0.X.0) | Nueva funcionalidad, compatible con versiones anteriores |
+| Corrección de bug / parche | PATCH (0.0.X) | Solo correcciones de bugs |
 
-**Indicators**:
-- `BREAKING CHANGE:` in commit body → MAJOR
-- `feat:` commits present → MINOR
-- Only `fix:` / `perf:` → PATCH
+**Indicadores**:
+- `BREAKING CHANGE:` en el cuerpo del commit → MAJOR
+- Commits `feat:` presentes → MINOR
+- Solo `fix:` / `perf:` → PATCH
 
-## Workflow Integration
+## Integración con Flujo de Trabajo
 
-Typical release workflow:
+Flujo de trabajo típico de release:
 
 ```
-1. Verify all PRs merged to develop branch
-2. Run: /release-notes (or specify version/range)
-3. Review generated outputs for accuracy
-4. Create PR: develop -> main with "release" label
-5. Add generated CHANGELOG section to CHANGELOG.md
-6. Use generated PR body as PR description
-7. After merge: Create and push git tag
-8. Post communication announcement (Slack/email/etc.)
-9. Monitor deployment and migrations
+1. Verificar que todos los PRs estén mergeados a la rama develop
+2. Ejecutar: /release-notes (o especificar versión/rango)
+3. Revisar las salidas generadas para verificar precisión
+4. Crear PR: develop -> main con etiqueta "release"
+5. Agregar la sección generada del CHANGELOG a CHANGELOG.md
+6. Usar el cuerpo generado del PR como descripción del PR
+7. Después del merge: Crear y subir el tag de git
+8. Publicar anuncio de comunicación (Slack/email/etc.)
+9. Monitorear despliegue y migraciones
 ```
 
-## Git Tag Creation
+## Creación de Tag de Git
 
-After PR merge, create annotated tag:
+Después del merge del PR, crear tag anotado:
 
 ```bash
 # Create annotated tag
@@ -187,15 +188,15 @@ git push origin v1.2.3
 git push --tags
 ```
 
-## Project-Specific Customization
+## Personalización Específica del Proyecto
 
-Adapt these paths to your project:
+Adapta estas rutas a tu proyecto:
 
 ```
 # Migration detection (adjust ORM path)
-prisma/migrations/        → Your ORM migration directory
-db/migrate/               → Rails migrations
-alembic/versions/         → Alembic migrations
+prisma/migrations/        → Tu directorio de migraciones del ORM
+db/migrate/               → Migraciones de Rails
+alembic/versions/         → Migraciones de Alembic
 
 # Template files (create if needed)
 .github/PULL_REQUEST_TEMPLATE/release.md
@@ -203,42 +204,42 @@ alembic/versions/         → Alembic migrations
 docs/templates/release-notes.md
 ```
 
-## Tips
+## Consejos
 
-- **Run from repository root**: Ensures git commands work correctly
-- **Authenticate GitHub CLI**: Run `gh auth login` if needed
-- **Review before publishing**: Always verify generated content
-- **Breaking changes**: Search commit messages for `BREAKING CHANGE:`
-- **Linked issues**: Include issue/ticket numbers for traceability
-- **Database migrations**: Test in staging before production
+- **Ejecuta desde la raíz del repositorio**: Asegura que los comandos de git funcionen correctamente
+- **Autentica GitHub CLI**: Ejecuta `gh auth login` si es necesario
+- **Revisa antes de publicar**: Siempre verifica el contenido generado
+- **Cambios que rompen compatibilidad**: Busca `BREAKING CHANGE:` en los mensajes de commit
+- **Issues vinculados**: Incluye números de issue/ticket para trazabilidad
+- **Migraciones de base de datos**: Prueba en staging antes de producción
 
-## Edge Cases
+## Casos Límite
 
-| Scenario | Behavior |
-|----------|----------|
-| No tags found | Start from first commit |
-| No commits since last tag | Error: "No changes to release" |
-| Multiple tags on same commit | Use most recent by date |
-| Pre-release tags (v1.0.0-beta.1) | Exclude from "last release" search |
-| Commits without conventional format | Categorize as "Other Changes" |
+| Escenario | Comportamiento |
+|-----------|----------------|
+| No se encontraron tags | Iniciar desde el primer commit |
+| Sin commits desde el último tag | Error: "Sin cambios para el release" |
+| Múltiples tags en el mismo commit | Usar el más reciente por fecha |
+| Tags de pre-release (v1.0.0-beta.1) | Excluir de la búsqueda de "último release" |
+| Commits sin formato convencional | Categorizar como "Otros Cambios" |
 
-## Usage Examples
+## Ejemplos de Uso
 
 ```bash
-# Generate release notes from last tag to HEAD
+# Generar notas de release desde el último tag hasta HEAD
 /release-notes
 
-# Specify version manually
+# Especificar versión manualmente
 /release-notes v1.5.0
 
-# Specify range
+# Especificar rango
 /release-notes from v1.4.0 to HEAD
 
-# Preview without creating files
+# Vista previa sin crear archivos
 /release-notes --preview
 
-# Include pre-release commits
+# Incluir commits de pre-release
 /release-notes --include-pre-release
 ```
 
-Version/Range: $ARGUMENTS
+Versión/Rango: $ARGUMENTS

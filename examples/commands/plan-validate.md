@@ -1,77 +1,77 @@
 ---
 name: plan-validate
-description: "2-layer plan validation: instant structural checks + trigger-based specialist agents. Auto-fixes issues using ADRs and first principles. Every issue must be resolved before execution."
+description: "Validación de plan en 2 capas: verificaciones estructurales instantáneas + agentes especialistas activados por disparadores. Auto-corrige problemas usando ADRs y primeros principios. Cada problema debe resolverse antes de la ejecución."
 ---
 
-# Plan Validate — 2-Layer Validation
+# Plan Validate — Validación en 2 Capas
 
-Independently validate the plan produced by `/plan-start`. No code is written. Run `/clear` after this command before running `/plan-execute`.
+Valida de forma independiente el plan producido por `/plan-start`. No se escribe código. Ejecuta `/clear` después de este comando antes de ejecutar `/plan-execute`.
 
-Validation is separate from planning by design: validators that didn't write the plan are not anchored to its assumptions.
-
----
-
-## Prerequisite
-
-A committed plan file must exist at `docs/plans/plan-{name}.md`. If multiple plans exist, list them and ask the user which to validate.
+La validación es separada de la planificación por diseño: los validadores que no escribieron el plan no están anclados a sus suposiciones.
 
 ---
 
-## Layer 1: Structural Validation
+## Prerrequisito
 
-Run immediately, no agents required. Check the plan document for:
-
-**Format & Completeness**
-- [ ] All required sections present (Summary, Decisions, Architecture, Tasks, Test Plan, Out of Scope)
-- [ ] Each task has: description, files affected, acceptance criteria, layer assignment
-
-**Dependency Chain**
-- [ ] No circular dependencies between tasks
-- [ ] Tasks in higher layers only depend on tasks in lower layers
-- [ ] All stated dependencies exist in the plan
-
-**File Existence**
-- [ ] Every file listed for modification actually exists in the codebase (use Glob)
-- [ ] New files are in appropriate directories per project conventions
-
-**ADR Consistency**
-- [ ] Plan decisions align with ADRs created during `/plan-start`
-- [ ] No contradiction with existing ADRs in `docs/adr/`
-
-**CLAUDE.md Compliance**
-- [ ] Plan respects all hard rules in CLAUDE.md
-- [ ] No first principles violations (no workarounds, no backward-compat shims)
-
-**Test Coverage**
-- [ ] Every new function/component has a corresponding test task
-- [ ] TDD-marked tasks have failing test written before implementation task
-
-Record all Layer 1 issues with severity (BLOCKER / WARNING / INFO) before proceeding to Layer 2.
+Debe existir un archivo de plan commiteado en `docs/plans/plan-{name}.md`. Si existen múltiples planes, lístalos y pregunta al usuario cuál validar.
 
 ---
 
-## Layer 2: Specialist Review
+## Capa 1: Validación Estructural
 
-Select agents by applying trigger rules to the plan content. No user input needed — triggers are objective.
+Se ejecuta inmediatamente, sin agentes necesarios. Verifica el documento del plan para:
 
-**Validation agent pool:**
+**Formato y Completitud**
+- [ ] Todas las secciones requeridas presentes (Summary, Decisions, Architecture, Tasks, Test Plan, Out of Scope)
+- [ ] Cada tarea tiene: descripción, archivos afectados, criterios de aceptación, asignación de capa
 
-| Agent | Trigger | Model |
-|-------|---------|-------|
-| `security-reviewer` | Auth, payments, PII, RBAC, new public APIs | Opus |
-| `db-migration-reviewer` | New tables, columns, indexes, or migration files | Opus |
-| `performance-reviewer` | New queries, resolvers, routes, or added dependencies | Sonnet |
-| `design-system-reviewer` | New UI components or visual styling changes | Sonnet |
-| `ux-reviewer` | New pages, forms, modals, or interaction patterns | Sonnet |
-| `cross-platform-reviewer` | Changes touching both web and mobile, or shared packages | Sonnet |
-| `native-app-reviewer` | Mobile screens, native UI package changes | Sonnet |
-| `integration-reviewer` | New external services, libraries, or OTEL config | Opus |
+**Cadena de Dependencias**
+- [ ] Sin dependencias circulares entre tareas
+- [ ] Las tareas en capas superiores solo dependen de tareas en capas inferiores
+- [ ] Todas las dependencias declaradas existen en el plan
 
-Spawn triggered agents in parallel (Task tool, run_in_background: true). Each agent receives: the plan file, relevant ADRs, and targeted questions based on its domain.
+**Existencia de Archivos**
+- [ ] Cada archivo listado para modificación realmente existe en el codebase (usar Glob)
+- [ ] Los archivos nuevos están en directorios apropiados según las convenciones del proyecto
 
-Monitor via TaskOutput polling loop. Report progress to user.
+**Consistencia de ADRs**
+- [ ] Las decisiones del plan se alinean con los ADRs creados durante `/plan-start`
+- [ ] Sin contradicción con ADRs existentes en `docs/adr/`
 
-Each agent must return structured findings:
+**Cumplimiento con CLAUDE.md**
+- [ ] El plan respeta todas las reglas estrictas en CLAUDE.md
+- [ ] Sin violaciones de primeros principios (sin soluciones temporales, sin shims de compatibilidad retroactiva)
+
+**Cobertura de Tests**
+- [ ] Cada nueva función/componente tiene una tarea de test correspondiente
+- [ ] Las tareas marcadas como TDD tienen test fallido escrito antes de la tarea de implementación
+
+Registra todos los problemas de la Capa 1 con severidad (BLOCKER / WARNING / INFO) antes de proceder a la Capa 2.
+
+---
+
+## Capa 2: Revisión de Especialistas
+
+Selecciona agentes aplicando reglas de activación al contenido del plan. No se necesita input del usuario — los disparadores son objetivos.
+
+**Pool de agentes de validación:**
+
+| Agente | Disparador | Modelo |
+|--------|-----------|--------|
+| `security-reviewer` | Auth, pagos, PII, RBAC, nuevas APIs públicas | Opus |
+| `db-migration-reviewer` | Nuevas tablas, columnas, índices o archivos de migración | Opus |
+| `performance-reviewer` | Nuevas consultas, resolvers, rutas o dependencias agregadas | Sonnet |
+| `design-system-reviewer` | Nuevos componentes de UI o cambios de estilo visual | Sonnet |
+| `ux-reviewer` | Nuevas páginas, formularios, modales o patrones de interacción | Sonnet |
+| `cross-platform-reviewer` | Cambios que tocan tanto web como móvil, o paquetes compartidos | Sonnet |
+| `native-app-reviewer` | Pantallas móviles, cambios en paquete de UI nativo | Sonnet |
+| `integration-reviewer` | Nuevos servicios externos, bibliotecas o configuración de OTEL | Opus |
+
+Genera los agentes activados en paralelo (herramienta Task, run_in_background: true). Cada agente recibe: el archivo del plan, ADRs relevantes y preguntas dirigidas basadas en su dominio.
+
+Monitorea mediante un bucle de polling con TaskOutput. Reporta progreso al usuario.
+
+Cada agente debe devolver hallazgos estructurados:
 ```
 FINDING: [BLOCKER|WARNING|INFO]
 Location: [plan section or file reference]
@@ -82,31 +82,31 @@ Suggestion: [specific fix or alternative]
 
 ---
 
-## Auto-Fix Phase
+## Fase de Auto-Corrección
 
-Merge Layer 1 structural issues + Layer 2 specialist findings into a single issue list. Every issue must be resolved. No skipping.
+Fusiona los problemas estructurales de la Capa 1 + hallazgos de especialistas de la Capa 2 en una sola lista de problemas. Cada problema debe resolverse. No se puede omitir ninguno.
 
-**Triage each issue:**
+**Clasifica cada problema:**
 
-**Bucket A — Auto-resolve:**
-- Issue matches an existing ADR decision → cite ADR, mark resolved
-- Issue matches a confirmed pattern in PATTERNS.md → cite pattern, mark resolved
-- Issue resolvable from first principles in CLAUDE.md → apply rule, mark resolved
+**Categoría A — Resolución automática:**
+- El problema coincide con una decisión ADR existente → cita el ADR, marca como resuelto
+- El problema coincide con un patrón confirmado en PATTERNS.md → cita el patrón, marca como resuelto
+- El problema se puede resolver desde primeros principios en CLAUDE.md → aplica la regla, marca como resuelto
 
-**Bucket B — Needs human input:**
-- Novel architectural question not covered by existing decisions
-- Conflicting ADRs with no clear precedent
-- Blocker with no obvious resolution
+**Categoría B — Requiere input humano:**
+- Pregunta arquitectónica nueva no cubierta por decisiones existentes
+- ADRs en conflicto sin precedente claro
+- Bloqueador sin resolución obvia
 
-For Bucket B items: present the issue, explain why it can't be auto-resolved, propose options, wait for decision. Record the decision in the plan's `## Decisions` section and create a new ADR if it's architecturally significant.
+Para los elementos de Categoría B: presenta el problema, explica por qué no se puede resolver automáticamente, propón opciones, espera la decisión. Registra la decisión en la sección `## Decisions` del plan y crea un nuevo ADR si es arquitectónicamente significativo.
 
-**Apply all fixes in one batch** once all issues are triaged. Update the plan file. Commit the updated plan.
+**Aplica todas las correcciones en un solo lote** una vez que todos los problemas estén clasificados. Actualiza el archivo del plan. Haz commit del plan actualizado.
 
 ---
 
-## Issue Persistence
+## Persistencia de Problemas
 
-Record every issue in `docs/plans/metrics/{name}.json` under `validation.issues`:
+Registra cada problema en `docs/plans/metrics/{name}.json` bajo `validation.issues`:
 
 ```json
 {
@@ -122,31 +122,31 @@ Record every issue in `docs/plans/metrics/{name}.json` under `validation.issues`
 }
 ```
 
-This data feeds `/plan-metrics` for pattern analysis over time.
+Estos datos alimentan `/plan-metrics` para análisis de patrones a lo largo del tiempo.
 
 ---
 
-## Auto-Transition
+## Auto-Transición
 
-If all issues are auto-resolved (Bucket A only): auto-start `/plan-execute` without asking.
+Si todos los problemas se resolvieron automáticamente (solo Categoría A): inicia automáticamente `/plan-execute` sin preguntar.
 
-If any human input was required (Bucket B): ask "All issues resolved. Ready to execute?" before proceeding.
+Si se requirió algún input humano (Categoría B): pregunta "Todos los problemas resueltos. ¿Listo para ejecutar?" antes de proceder.
 
 ---
 
-## Usage
+## Uso
 
 ```
 /plan-validate
 ```
 
-Picks up the most recent uncommitted plan automatically. Or specify:
+Toma automáticamente el plan no commiteado más reciente. O especifica:
 
 ```
 /plan-validate plan-user-authentication
 ```
 
-## Output
+## Salida
 
 ```
 Layer 1: Structural validation...
@@ -176,12 +176,12 @@ All 3 issues resolved. Plan updated.
 → Auto-starting /plan-execute
 ```
 
-## When to Use
+## Cuándo Usarlo
 
-Always — before any `/plan-execute` call. The cost of validation ($0.20-3.00) is negligible against the cost of discovering issues mid-execution.
+Siempre — antes de cualquier llamada a `/plan-execute`. El costo de la validación ($0.20-3.00) es insignificante comparado con el costo de descubrir problemas a mitad de la ejecución.
 
-## See Also
+## Ver También
 
-- [Plan-Validate-Execute Pipeline](../../guide/workflows/plan-pipeline.md)
-- [Integration Reviewer Agent](../agents/integration-reviewer.md)
-- [Plan Challenger Agent](../agents/plan-challenger.md)
+- [Pipeline Plan-Validate-Execute](../../guide/workflows/plan-pipeline.md)
+- [Agente Integration Reviewer](../agents/integration-reviewer.md)
+- [Agente Plan Challenger](../agents/plan-challenger.md)

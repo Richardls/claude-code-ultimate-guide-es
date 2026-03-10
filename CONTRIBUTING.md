@@ -1,43 +1,43 @@
-# Contributing to Claude Code Ultimate Guide
+# Contribuir a Claude Code Ultimate Guide
 
-**Welcome!** Whether you're fixing a typo or adding a new section, every contribution helps developers worldwide master Claude Code.
+**¡Bienvenido!** Ya sea que estés corrigiendo un error tipográfico o agregando una nueva sección, cada contribución ayuda a desarrolladores de todo el mundo a dominar Claude Code.
 
-## Quick Links
+## Enlaces Rápidos
 
-- [Report an Issue](../../issues/new)
-- [Start a Discussion](../../discussions)
-- [Code of Conduct](./CODE_OF_CONDUCT.md)
-
----
-
-## Ways to Contribute
-
-| Type | Examples | Effort |
-|------|----------|--------|
-| **Report** | Bugs, outdated info, broken links | 2 min |
-| **Improve** | Fix typos, clarify explanations | 5-15 min |
-| **Add Examples** | New templates, workflows, hooks | 15-60 min |
-| **Translate** | Help reach non-English speakers | Varies |
-| **Share** | Your workflows, success stories | 5 min |
-
-**Not sure where to start?** Check [issues labeled `good first issue`](../../issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22).
+- [Reportar un problema](../../issues/new)
+- [Iniciar una discusión](../../discussions)
+- [Código de conducta](./CODE_OF_CONDUCT.md)
 
 ---
 
-## Reporting Issues
+## Formas de Contribuir
 
-Found something wrong or have a suggestion?
+| Tipo | Ejemplos | Esfuerzo |
+|------|----------|----------|
+| **Reportar** | Bugs, información desactualizada, enlaces rotos | 2 min |
+| **Mejorar** | Corregir errores tipográficos, clarificar explicaciones | 5-15 min |
+| **Agregar ejemplos** | Nuevos templates, workflows, hooks | 15-60 min |
+| **Traducir** | Ayudar a alcanzar hablantes no angloparlantes | Variable |
+| **Compartir** | Tus flujos de trabajo, casos de éxito | 5 min |
 
-1. **Search existing issues** — Someone may have reported it
-2. **Open a new issue** with:
-   - Clear description
-   - Location (file, section, line)
-   - Your platform (macOS/Linux/Windows)
-   - For Windows: PowerShell version
+**¿No sabes por dónde empezar?** Revisa los [issues etiquetados como `good first issue`](../../issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22).
 
 ---
 
-## Pull Request Process
+## Reportar Problemas
+
+¿Encontraste algo incorrecto o tienes una sugerencia?
+
+1. **Busca issues existentes** — Puede que alguien ya lo haya reportado
+2. **Abre un nuevo issue** con:
+   - Descripción clara
+   - Ubicación (archivo, sección, línea)
+   - Tu plataforma (macOS/Linux/Windows)
+   - Para Windows: versión de PowerShell
+
+---
+
+## Proceso de Pull Request
 
 ### 1. Fork & Clone
 
@@ -46,64 +46,64 @@ git clone https://github.com/YOUR_USERNAME/claude-code-ultimate-guide.git
 cd claude-code-ultimate-guide
 ```
 
-### 2. Create a Branch
+### 2. Crea una rama
 
 ```bash
 git checkout -b fix/typo-in-section-3
-# or
+# o
 git checkout -b feature/add-debugging-guide
 ```
 
-### 3. Make Changes
+### 3. Realiza los cambios
 
-Follow [Content Guidelines](#content-guidelines) below.
+Sigue las [Pautas de contenido](#pautas-de-contenido) a continuación.
 
-### 4. Test Your Changes
+### 4. Prueba tus cambios
 
-- Preview markdown rendering
-- Test code snippets on your platform
-- Verify all links work
+- Previsualiza el renderizado del markdown
+- Prueba los fragmentos de código en tu plataforma
+- Verifica que todos los enlaces funcionen
 
-### 5. Submit PR
+### 5. Envía el PR
 
-Include:
-- Clear description of changes
-- Why the change is needed
-- What you tested
+Incluye:
+- Descripción clara de los cambios
+- Por qué el cambio es necesario
+- Qué probaste
 
 ---
 
-## Content Guidelines
+## Pautas de Contenido
 
-### Writing Style
+### Estilo de Escritura
 
-- **Concise**: Bullet points > long paragraphs
-- **Practical**: Include examples for every concept
-- **Cross-platform**: Support macOS/Linux AND Windows
-- **Accurate**: Test all code before submitting
+- **Conciso**: Viñetas > párrafos largos
+- **Práctico**: Incluye ejemplos para cada concepto
+- **Multiplataforma**: Soporta macOS/Linux Y Windows
+- **Preciso**: Prueba todo el código antes de enviar
 
-### Documentation Structure
+### Estructura de la Documentación
 
 ```markdown
-## Section Title
+## Título de Sección
 
-Brief intro (1-2 sentences).
+Introducción breve (1-2 oraciones).
 
-### Subsection
+### Subsección
 
-| Column 1 | Column 2 |
+| Columna 1 | Columna 2 |
 |----------|----------|
-| Data     | Data     |
+| Datos    | Datos    |
 
-**Example:**
+**Ejemplo:**
 ```bash
-code example here
+ejemplo de código aquí
 ```
 ```
 
-### Platform-Specific Code
+### Código Específico por Plataforma
 
-Always provide both when commands differ:
+Siempre proporciona ambos cuando los comandos difieran:
 
 ```bash
 # macOS/Linux
@@ -115,58 +115,58 @@ Always provide both when commands differ:
 
 ---
 
-## Quality Checklist
+## Lista de Verificación de Calidad
 
-Before submitting:
+Antes de enviar:
 
-- [ ] Markdown renders correctly (preview on GitHub)
-- [ ] All links work
-- [ ] Code snippets tested on your platform
-- [ ] Windows equivalents provided (if applicable)
-- [ ] Spell-checked
-- [ ] Follows existing style
-
----
-
-## Windows Contributions (Especially Welcome!)
-
-The maintainer works on macOS. If you're a Windows user:
-
-- Test PowerShell scripts with PS 5.1+
-- Verify path handling
-- Report Windows-specific issues
-- Add batch file alternatives when possible
-
-**Your contributions are especially valuable!**
+- [ ] El markdown se renderiza correctamente (previsualiza en GitHub)
+- [ ] Todos los enlaces funcionan
+- [ ] Los fragmentos de código fueron probados en tu plataforma
+- [ ] Se proporcionaron equivalentes para Windows (si aplica)
+- [ ] Revisión ortográfica realizada
+- [ ] Sigue el estilo existente
 
 ---
 
-## What We Don't Accept
+## Contribuciones de Windows (¡Especialmente Bienvenidas!)
 
-- Marketing language or promotional content
-- Unverified or speculative claims
-- Large structural changes without prior discussion
-- Breaking changes to existing examples
+El mantenedor trabaja en macOS. Si eres usuario de Windows:
 
----
+- Prueba los scripts de PowerShell con PS 5.1+
+- Verifica el manejo de rutas
+- Reporta problemas específicos de Windows
+- Agrega alternativas en archivos batch cuando sea posible
 
-## Recognition
-
-Contributors are recognized through:
-
-- **Git history** — Your commits are permanently attributed
-- **GitHub contributors** — Visible on repository page
-
-Significant contributions may be highlighted in release notes.
+**¡Tus contribuciones son especialmente valiosas!**
 
 ---
 
-## Questions?
+## Lo Que No Aceptamos
 
-- **General questions**: [GitHub Discussions](../../discussions)
-- **Bug reports**: [Issues](../../issues)
-- **Direct contact**: [LinkedIn](https://www.linkedin.com/in/florian-bruniaux-43408b83/)
+- Lenguaje de marketing o contenido promocional
+- Afirmaciones no verificadas o especulativas
+- Cambios estructurales grandes sin discusión previa
+- Cambios que rompan ejemplos existentes
 
 ---
 
-**Thank you for helping improve this guide!**
+## Reconocimiento
+
+Los contribuidores son reconocidos a través de:
+
+- **Historial de Git** — Tus commits quedan atribuidos permanentemente
+- **Contribuidores de GitHub** — Visibles en la página del repositorio
+
+Las contribuciones significativas pueden ser destacadas en las notas de release.
+
+---
+
+## ¿Preguntas?
+
+- **Preguntas generales**: [GitHub Discussions](../../discussions)
+- **Reportes de bugs**: [Issues](../../issues)
+- **Contacto directo**: [LinkedIn](https://www.linkedin.com/in/florian-bruniaux-43408b83/)
+
+---
+
+**¡Gracias por ayudar a mejorar esta guía!**

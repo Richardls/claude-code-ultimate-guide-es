@@ -1,149 +1,149 @@
 ---
 name: learn-quiz
-description: "Test understanding of recently written or accepted code"
+description: "Evaluar la comprensión del código recientemente escrito o aceptado"
 ---
 
-# Quiz Me
+# Ponme a Prueba
 
-Test understanding of recently written or accepted code.
+Evalúa la comprensión del código recientemente escrito o aceptado.
 
-## Usage
+## Uso
 
 ```
-/learn:quiz                     # Quiz on last code worked with
-/learn:quiz error handling      # Focus on specific aspect
-/learn:quiz --hard              # More challenging questions
+/learn:quiz                     # Quiz sobre el último código trabajado
+/learn:quiz error handling      # Enfocarse en un aspecto específico
+/learn:quiz --hard              # Preguntas más desafiantes
 ```
 
-## Instructions
+## Instrucciones
 
-1. Identify the last code I worked with (wrote, edited, or accepted from AI)
-2. Generate 3-5 questions that test understanding at different levels:
-   - **Recall**: What does this code do?
-   - **Understanding**: Why was this approach chosen?
-   - **Application**: What would happen if X changed?
-   - **Analysis**: What are the trade-offs of this approach?
-   - **Synthesis**: How would you extend this?
-3. Present questions one at a time
-4. Wait for my answer before revealing the correct response
-5. Provide explanations with each answer, not just "correct/incorrect"
+1. Identifica el último código con el que trabajé (escribí, edité o acepté de la IA)
+2. Genera 3-5 preguntas que evalúen la comprensión en diferentes niveles:
+   - **Recordar**: ¿Qué hace este código?
+   - **Comprender**: ¿Por qué se eligió este enfoque?
+   - **Aplicar**: ¿Qué pasaría si X cambiara?
+   - **Analizar**: ¿Cuáles son los trade-offs de este enfoque?
+   - **Sintetizar**: ¿Cómo extenderías esto?
+3. Presenta las preguntas una a la vez
+4. Espera mi respuesta antes de revelar la respuesta correcta
+5. Proporciona explicaciones con cada respuesta, no solo "correcto/incorrecto"
 
-## Question Types
+## Tipos de Preguntas
 
-### Level 1: Recall
-- "What does the function X return?"
-- "What parameters does Y accept?"
-- "What happens when Z is called?"
+### Nivel 1: Recordar
+- "¿Qué retorna la función X?"
+- "¿Qué parámetros acepta Y?"
+- "¿Qué sucede cuando se llama a Z?"
 
-### Level 2: Understanding
-- "Why do we use X instead of Y here?"
-- "What problem does this pattern solve?"
-- "Why is this line necessary?"
+### Nivel 2: Comprender
+- "¿Por qué usamos X en lugar de Y aquí?"
+- "¿Qué problema resuelve este patrón?"
+- "¿Por qué es necesaria esta línea?"
 
-### Level 3: Application
-- "What would happen if we removed line X?"
-- "How would you add feature Y to this code?"
-- "What would break if input Z was provided?"
+### Nivel 3: Aplicar
+- "¿Qué pasaría si eliminamos la línea X?"
+- "¿Cómo agregarías la funcionalidad Y a este código?"
+- "¿Qué se rompería si se proporcionara la entrada Z?"
 
-### Level 4: Analysis
-- "What are the performance implications of this approach?"
-- "What edge cases might cause issues?"
-- "How does this compare to alternative X?"
+### Nivel 4: Analizar
+- "¿Cuáles son las implicaciones de rendimiento de este enfoque?"
+- "¿Qué casos límite podrían causar problemas?"
+- "¿Cómo se compara esto con la alternativa X?"
 
-### Level 5: Synthesis
-- "How would you refactor this for better testability?"
-- "What would need to change to support X?"
-- "Design an extension that adds Y"
+### Nivel 5: Sintetizar
+- "¿Cómo refactorizarías esto para mejorar la testeabilidad?"
+- "¿Qué necesitaría cambiar para soportar X?"
+- "Diseña una extensión que agregue Y"
 
-## Focus Areas
+## Áreas de Enfoque
 
-When focus is specified (e.g., `/learn:quiz error handling`), prioritize questions about:
+Cuando se especifica un enfoque (ej., `/learn:quiz error handling`), prioriza preguntas sobre:
 
-| Focus | Question Themes |
-|-------|-----------------|
-| `error handling` | Try/catch, error types, recovery strategies |
-| `performance` | Big-O, optimization, bottlenecks |
-| `security` | Input validation, XSS, injection |
-| `testing` | Test cases, edge cases, mocking |
-| `architecture` | Patterns, separation of concerns, SOLID |
-| `types` | TypeScript types, inference, generics |
+| Enfoque | Temas de Preguntas |
+|---------|-------------------|
+| `error handling` | Try/catch, tipos de error, estrategias de recuperación |
+| `performance` | Big-O, optimización, cuellos de botella |
+| `security` | Validación de entrada, XSS, inyección |
+| `testing` | Casos de test, casos límite, mocking |
+| `architecture` | Patrones, separación de responsabilidades, SOLID |
+| `types` | Tipos de TypeScript, inferencia, generics |
 
-## Difficulty Modes
+## Modos de Dificultad
 
-### Default
-- 3 questions
-- Mix of Level 1-3
-- Focus on understanding current code
+### Por defecto
+- 3 preguntas
+- Mezcla de Nivel 1-3
+- Enfoque en entender el código actual
 
 ### `--hard`
-- 5 questions
-- Levels 3-5
-- Include hypothetical modifications
-- Ask about trade-offs and alternatives
+- 5 preguntas
+- Niveles 3-5
+- Incluir modificaciones hipotéticas
+- Preguntar sobre trade-offs y alternativas
 
-## Response Format
+## Formato de Respuesta
 
-For each question:
+Para cada pregunta:
 
 ```
-## Question 1 of 3
+## Pregunta 1 de 3
 
-[Question text]
+[Texto de la pregunta]
 
-What's your answer?
+¿Cuál es tu respuesta?
 
 ---
-(After user responds)
+(Después de que el usuario responda)
 
-### Feedback
+### Retroalimentación
 
-[Whether correct and why]
+[Si es correcto y por qué]
 
-**Key insight**: [The concept this tests]
+**Concepto clave**: [El concepto que evalúa esta pregunta]
 
-**Related concept**: [Something to explore further]
+**Concepto relacionado**: [Algo para explorar más]
 
-Ready for the next question?
+¿Listo para la siguiente pregunta?
 ```
 
-## After Quiz Complete
+## Después de Completar el Quiz
 
-Summarize:
-- Score: X/Y correct
-- Strengths: [Topics understood well]
-- Review needed: [Topics to revisit]
-- Suggested practice: [Specific exercise]
+Resume:
+- Puntaje: X/Y correctas
+- Fortalezas: [Temas bien entendidos]
+- Para repasar: [Temas a revisar]
+- Práctica sugerida: [Ejercicio específico]
 
-## Example Session
+## Ejemplo de Sesión
 
 ```
-User: /learn:quiz
+Usuario: /learn:quiz
 
-Claude: Looking at your last code - the useEffect hook for data fetching.
+Claude: Mirando tu último código - el hook useEffect para obtención de datos.
 
-## Question 1 of 3
+## Pregunta 1 de 3
 
-In your useEffect, you have an empty dependency array [].
-What does this mean for when the effect runs?
+En tu useEffect, tienes un array de dependencias vacío [].
+¿Qué significa esto para cuándo se ejecuta el efecto?
 
-User: It runs only once when the component mounts
+Usuario: Se ejecuta solo una vez cuando el componente se monta
 
-Claude: ### Feedback
-Correct! An empty dependency array means the effect runs only on mount
-(and cleanup on unmount).
+Claude: ### Retroalimentación
+¡Correcto! Un array de dependencias vacío significa que el efecto se ejecuta solo al montar
+(y la limpieza al desmontar).
 
-**Key insight**: The dependency array controls WHEN effects re-run.
+**Concepto clave**: El array de dependencias controla CUÁNDO se re-ejecutan los efectos.
 
-**Related concept**: What happens with no array vs. [someValue]?
+**Concepto relacionado**: ¿Qué pasa sin array vs. con [someValue]?
 
-Ready for Question 2?
+¿Listo para la Pregunta 2?
 ```
 
-## Tips for Users
+## Consejos para Usuarios
 
-1. **Be honest** — Wrong answers are learning opportunities
-2. **Explain your reasoning** — Helps identify gaps even in correct answers
-3. **Ask follow-ups** — If feedback is unclear, dig deeper
-4. **Track weak areas** — Note topics that need more practice
+1. **Sé honesto** — Las respuestas incorrectas son oportunidades de aprendizaje
+2. **Explica tu razonamiento** — Ayuda a identificar brechas incluso en respuestas correctas
+3. **Haz preguntas de seguimiento** — Si la retroalimentación no es clara, profundiza más
+4. **Registra áreas débiles** — Anota los temas que necesitan más práctica
 
 $ARGUMENTS

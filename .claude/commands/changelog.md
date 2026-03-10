@@ -1,33 +1,33 @@
 ---
 name: changelog
-description: View recent CHANGELOG entries
+description: Ver entradas recientes del CHANGELOG
 argument-hint: "[count]"
 ---
 
-# CHANGELOG Viewer
+# Visor de CHANGELOG
 
-Display recent entries from CHANGELOG.md with optional count limit.
+Muestra las entradas recientes de CHANGELOG.md con un límite opcional de cantidad.
 
-## Usage
-
-```
-/changelog       # Show last 5 entries (default)
-/changelog 10    # Show last 10 entries
-/changelog all   # Show all entries
-```
-
-## What to Display
-
-Read `CHANGELOG.md` and extract the last N version entries with:
-- Version number
-- Release date
-- All sections (Added, Changed, Fixed, etc.)
-- Full content per section
-
-## Output Format
+## Uso
 
 ```
-📋 Recent CHANGELOG Entries
+/changelog       # Mostrar las últimas 5 entradas (predeterminado)
+/changelog 10    # Mostrar las últimas 10 entradas
+/changelog all   # Mostrar todas las entradas
+```
+
+## Qué mostrar
+
+Lee `CHANGELOG.md` y extrae las últimas N entradas de versión con:
+- Número de versión
+- Fecha de publicación
+- Todas las secciones (Added, Changed, Fixed, etc.)
+- Contenido completo por sección
+
+## Formato de salida
+
+```
+📋 Entradas Recientes del CHANGELOG
 
 ═══════════════════════════════════════════════════════════
 
@@ -59,25 +59,25 @@ Read `CHANGELOG.md` and extract the last N version entries with:
 
 ═══════════════════════════════════════════════════════════
 
-[... more entries ...]
+[... más entradas ...]
 
 ───────────────────────────────────────────────────────────
-Showing 5 of N total entries
-Use /changelog 10 for more, or /changelog all for complete history
+Mostrando 5 de N entradas en total
+Usa /changelog 10 para más, o /changelog all para el historial completo
 ```
 
-## Implementation
+## Implementación
 
-1. Read CHANGELOG.md
-2. Parse entries using regex: `## \[(\d+\.\d+\.\d+)\] - (\d{4}-\d{2}-\d{2})`
-3. Extract content between version headers
-4. Limit to N entries (default 5)
-5. Format with clear separators
-6. Add footer with total count
+1. Leer CHANGELOG.md
+2. Parsear las entradas usando regex: `## \[(\d+\.\d+\.\d+)\] - (\d{4}-\d{2}-\d{2})`
+3. Extraer el contenido entre encabezados de versión
+4. Limitar a N entradas (predeterminado 5)
+5. Formatear con separadores claros
+6. Agregar pie de página con el total
 
-## Special Handling
+## Manejo especial
 
-- Skip `[Unreleased]` section if present at top
-- Handle missing dates gracefully
-- Preserve markdown formatting in descriptions
-- Show section hierarchy (###, bullet points)
+- Omitir la sección `[Unreleased]` si está presente al inicio
+- Manejar fechas faltantes de forma elegante
+- Preservar el formato markdown en las descripciones
+- Mostrar la jerarquía de secciones (###, viñetas)

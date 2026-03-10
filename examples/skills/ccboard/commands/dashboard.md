@@ -1,65 +1,65 @@
 ---
 name: dashboard
-description: Launch ccboard TUI dashboard
+description: Iniciar dashboard TUI de ccboard
 category: monitoring
 ---
 
-# Dashboard Command
+# Comando de Dashboard
 
-Launch the interactive ccboard TUI to visualize and monitor your Claude Code usage.
+Inicia el TUI interactivo de ccboard para visualizar y monitorear tu uso de Claude Code.
 
-## Features
+## Características
 
-- **8 Interactive Tabs**: Dashboard, Sessions, Config, Hooks, Agents, Costs, History, MCP
-- **Real-time Monitoring**: File watcher for live updates
-- **MCP Management**: Server status and configuration
-- **Cost Tracking**: Token usage and pricing analytics
-- **Session Explorer**: Browse and search conversation history
-- **File Editing**: Press `e` to edit files in $EDITOR
+- **8 Pestañas Interactivas**: Dashboard, Sesiones, Configuración, Hooks, Agentes, Costos, Historial, MCP
+- **Monitoreo en Tiempo Real**: Observador de archivos para actualizaciones en vivo
+- **Gestión de MCP**: Estado de servidores y configuración
+- **Seguimiento de Costos**: Análisis de uso de tokens y precios
+- **Explorador de Sesiones**: Navega y busca historial de conversaciones
+- **Edición de Archivos**: Presiona `e` para editar archivos en $EDITOR
 
-## Usage
+## Uso
 
 ```bash
-# Launch TUI dashboard
+# Iniciar dashboard TUI
 /dashboard
 
-# Alternative: run directly
+# Alternativa: ejecutar directamente
 ccboard
 ```
 
-## Navigation
+## Navegación
 
-- `1-8` : Jump to specific tab
-- `Tab` / `Shift+Tab` : Navigate tabs
-- `q` : Quit
-- `F5` : Refresh data
-- `e` : Edit selected file
-- `o` : Reveal file in finder
+- `1-8` : Saltar a pestaña específica
+- `Tab` / `Shift+Tab` : Navegar pestañas
+- `q` : Salir
+- `F5` : Refrescar datos
+- `e` : Editar archivo seleccionado
+- `o` : Revelar archivo en el explorador
 
-## Requirements
+## Requisitos
 
-ccboard must be installed. If not installed, run:
+ccboard debe estar instalado. Si no está instalado, ejecuta:
 ```bash
 /ccboard-install
 ```
 
-## Implementation
+## Implementación
 
 ```bash
 #!/bin/bash
 
-# Check if ccboard is installed
+# Verificar si ccboard está instalado
 if ! command -v ccboard &> /dev/null; then
-    echo "❌ ccboard is not installed"
+    echo "❌ ccboard no está instalado"
     echo ""
-    echo "Install with:"
+    echo "Instala con:"
     echo "  /ccboard-install"
     echo ""
-    echo "Or manually:"
+    echo "O manualmente:"
     echo "  cargo install ccboard"
     exit 1
 fi
 
-# Launch ccboard TUI
+# Iniciar TUI de ccboard
 exec ccboard
 ```

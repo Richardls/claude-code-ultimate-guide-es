@@ -1,150 +1,150 @@
-# Évaluation de Ressource: GET SHIT DONE (GSD)
+# Evaluación de Recurso: GET SHIT DONE (GSD)
 
 **URL**: https://github.com/glittercowboy/get-shit-done
-**Type**: GitHub repository
-**Date d'évaluation**: 2026-01-25
-**Évaluateur**: Claude Code Ultimate Guide Team
-**Version guide**: 3.12.0
+**Tipo**: Repositorio de GitHub
+**Fecha de evaluación**: 2026-01-25
+**Evaluador**: Equipo de Claude Code Ultimate Guide
+**Versión de la guía**: 3.12.0
 
 ---
 
-## 📄 Résumé du contenu
+## Resumen del contenido
 
-- **Système de meta-prompting** pour Claude Code résolvant le "context rot" (dégradation qualité avec contexte accumulé)
-- **Workflow en 6 phases**: Initialize → Discuss → Plan → Execute → Verify → Complete
-- **Multi-agent orchestration**: Agents parallèles spécialisés (researchers, planners, executors, debuggers)
-- **Documents structurés**: PROJECT.md, REQUIREMENTS.md, ROADMAP.md, STATE.md, PLAN.md
-- **Fresh executor contexts**: Chaque plan s'exécute dans un contexte isolé de 200k tokens
-- **Quick mode**: Fast-track pour tâches ad-hoc sans planification complète
+- **Sistema de meta-prompting** para Claude Code que resuelve el "context rot" (degradación de calidad con contexto acumulado)
+- **Flujo de trabajo en 6 fases**: Initialize → Discuss → Plan → Execute → Verify → Complete
+- **Orquestación multi-agente**: Agentes paralelos especializados (researchers, planners, executors, debuggers)
+- **Documentos estructurados**: PROJECT.md, REQUIREMENTS.md, ROADMAP.md, STATE.md, PLAN.md
+- **Fresh executor contexts**: Cada plan se ejecuta en un contexto aislado de 200k tokens
+- **Modo rápido**: Fast-track para tareas ad-hoc sin planificación completa
 
 ---
 
-## 🎯 Score de pertinence: 2/5
+## Puntuación de pertinencia: 2/5
 
-| Score | Signification |
-|-------|---------------|
-| ~~5~~ | ~~Essentiel - Gap majeur dans le guide~~ |
-| ~~4~~ | ~~Très pertinent - Amélioration significative~~ |
-| ~~3~~ | ~~Pertinent - Complément utile~~ |
-| **2** | **Marginal - Info secondaire / Redondant** |
-| ~~1~~ | ~~Hors scope - Non pertinent~~ |
+| Puntuación | Significado |
+|------------|-------------|
+| ~~5~~ | ~~Esencial - Brecha mayor en la guía~~ |
+| ~~4~~ | ~~Muy pertinente - Mejora significativa~~ |
+| ~~3~~ | ~~Pertinente - Complemento útil~~ |
+| **2** | **Marginal - Info secundaria / Redundante** |
+| ~~1~~ | ~~Fuera de alcance - No pertinente~~ |
 
-**Justification**: Les concepts clés de GSD sont déjà couverts sous d'autres noms dans le guide:
+**Justificación**: Los conceptos clave de GSD ya están cubiertos bajo otros nombres en la guía:
 
-| Concept GSD | Équivalent dans le guide | Emplacement |
-|-------------|-------------------------|-------------|
+| Concepto GSD | Equivalente en la guía | Ubicación |
+|--------------|------------------------|-----------|
 | "Context rot" | Fresh Context Pattern | `guide/ultimate-guide.md:1547-1593` |
 | "Fresh executor contexts" | Ralph Loop | `guide/ultimate-guide.md:1561` |
-| Multi-agent orchestration | Gas Town, multiclaude | `guide/ai-ecosystem.md:816-890` |
-| Workflow multi-phases | BMAD methodology | `guide/methodologies.md:44-55` |
-| Documents structurés | CLAUDE.md + TodoWrite | Sections 3.4, 4.5 |
+| Orquestación multi-agente | Gas Town, multiclaude | `guide/ai-ecosystem.md:816-890` |
+| Flujo de trabajo multi-fases | Metodología BMAD | `guide/methodologies.md:44-55` |
+| Documentos estructurados | CLAUDE.md + TodoWrite | Secciones 3.4, 4.5 |
 
 ---
 
-## ⚖️ Comparatif détaillé
+## Comparativo detallado
 
-| Aspect | GSD | Notre guide |
-|--------|-----|-------------|
-| Context rot / dégradation | ✅ Concept central | ✅ Couvert (Chroma research, 16K threshold) |
-| Fresh context per task | ✅ "Fresh executor contexts" | ✅ Fresh Context Pattern + Ralph Loop |
-| Multi-agent parallel | ✅ Researchers, planners, executors | ✅ Gas Town, multiclaude, Task subagents |
-| Workflow phases | ✅ 6 phases spécifiques | ✅ BMAD (5 agents), TDD/SDD/BDD workflows |
-| XML-structured plans | ✅ Nouveau format | ⚠️ Pas documenté (mais TodoWrite + Markdown) |
-| State persistence | ✅ STATE.md pattern | ✅ Serena memory, CLAUDE.md |
-| Quick mode for ad-hoc | ✅ Fast-track option | ❌ Non documenté explicitement |
+| Aspecto | GSD | Nuestra guía |
+|---------|-----|--------------|
+| Context rot / degradación | ✅ Concepto central | ✅ Cubierto (investigación de Chroma, umbral de 16K) |
+| Fresh context por tarea | ✅ "Fresh executor contexts" | ✅ Fresh Context Pattern + Ralph Loop |
+| Multi-agente en paralelo | ✅ Researchers, planners, executors | ✅ Gas Town, multiclaude, Task subagents |
+| Fases de flujo de trabajo | ✅ 6 fases específicas | ✅ BMAD (5 agents), flujos TDD/SDD/BDD |
+| Planes estructurados en XML | ✅ Nuevo formato | ⚠️ No documentado (pero TodoWrite + Markdown) |
+| Persistencia de estado | ✅ Patrón STATE.md | ✅ Memoria Serena, CLAUDE.md |
+| Modo rápido para ad-hoc | ✅ Opción fast-track | ❌ No documentado explícitamente |
 
-**Delta réel**: XML formatting et "Quick mode" uniquement.
+**Delta real**: Solo formato XML y "Modo rápido".
 
 ---
 
-## 📍 Recommandations
+## Recomendaciones
 
-### Option retenue: **Ne pas intégrer** (ou mention minimale)
+### Opción retenida: **No integrar** (o mención mínima)
 
-**Raisons**:
-1. **Overlap >90%** avec concepts existants
-2. **Pas d'adoption mesurable significative** (7.5k stars mais repo récent créé 2025-12-14, pas d'historique prouvé)
-3. **Coût de maintenance** (liens morts, versions obsolètes)
-4. **Le guide a déjà BMAD** pour multi-agent governance
-5. **Claims non vérifiées** ("Trusted by Amazon, Google..." sans preuve)
+**Razones**:
+1. **Solapamiento >90%** con conceptos existentes
+2. **Sin adopción medible significativa** (7.5k estrellas pero repo reciente creado el 2025-12-14, sin historial probado)
+3. **Costo de mantenimiento** (enlaces rotos, versiones obsoletas)
+4. **La guía ya tiene BMAD** para gobernanza multi-agente
+5. **Afirmaciones no verificadas** ("Trusted by Amazon, Google..." sin pruebas)
 
-**Si vraiment nécessaire** (mention minimale):
-- **Où**: `guide/methodologies.md` Tier 1 (à côté de BMAD)
-- **Format**: 1-2 lignes dans le tableau existant
-- **Contenu suggéré**:
+**Si fuera realmente necesario** (mención mínima):
+- **Dónde**: `guide/methodologies.md` Tier 1 (al lado de BMAD)
+- **Formato**: 1-2 líneas en la tabla existente
+- **Contenido sugerido**:
   ```markdown
   | **GSD** | Meta-prompting phases (6-stage workflow) | Solo devs, Claude Code | ⭐⭐ Similar to BMAD |
   ```
 
 ---
 
-## 🔥 Challenge (technical-writer)
+## Cuestionamiento (technical-writer)
 
-### Score ajusté
-**2/5** (inchangé après challenge)
+### Puntuación ajustada
+**2/5** (sin cambios después del cuestionamiento)
 
-### Points manqués identifiés
-- Maturité du projet non évaluée initialement (repo créé 2025-12-14)
-- Delta précis BMAD vs GSD non explicité
-- Coût d'intégration/maintenance ignoré
+### Puntos omitidos identificados
+- Madurez del proyecto no evaluada inicialmente (repo creado el 2025-12-14)
+- Delta preciso BMAD vs GSD no explicitado
+- Costo de integración/mantenimiento ignorado
 
-### Risques de non-intégration
-**Négligeables**:
-- Aucun utilisateur ne cherchera "GSD" dans le guide
-- Concepts couverts sous d'autres noms
-- Ajout possible ultérieur si popularité croît
-
----
-
-## ✅ Fact-Check
-
-| Affirmation | Vérifiée | Source/Commentaire |
-|-------------|----------|-------------------|
-| Auteur: TÂCHES (glittercowboy) | ⚠️ Partiel | Username = glittercowboy, "TÂCHES" = signature README non vérifiable |
-| MIT License | ✅ | Badge visible + fichier LICENSE |
-| "Trusted by Amazon, Google, Shopify, Webflow" | ⚠️ Non vérifiable | **Aucune preuve, témoignages ou liens fournis** |
-| 6-stage workflow | ✅ | Confirmé: Initialize → Discuss → Plan → Execute → Verify → Complete |
-| 7.5k stars | ✅ | Snapshot au 2026-01-25 |
-| Repo créé | ✅ | 2025-12-14 (commit initial) |
-
-**⚠️ Warning**: La claim "Trusted by engineers at Amazon, Google, Shopify, and Webflow" n'est pas vérifiable. Aucune attribution, lien, ou témoignage. Considérer comme marketing non validé.
+### Riesgos de no integración
+**Insignificantes**:
+- Ningún usuario buscará "GSD" en la guía
+- Conceptos cubiertos bajo otros nombres
+- Posible agregar posteriormente si la popularidad crece
 
 ---
 
-## 🎯 Décision finale
+## Verificación de Datos
 
-| Critère | Valeur |
-|---------|--------|
-| **Score final** | 2/5 |
-| **Action** | **Ne pas intégrer** (concepts déjà couverts) |
-| **Confiance** | Haute |
-| **Révision suggérée** | Dans 3-6 mois si adoption significative |
+| Afirmación | Verificada | Fuente/Comentario |
+|------------|-----------|-------------------|
+| Autor: TÂCHES (glittercowboy) | ⚠️ Parcial | Username = glittercowboy, "TÂCHES" = firma del README no verificable |
+| Licencia MIT | ✅ | Badge visible + archivo LICENSE |
+| "Trusted by Amazon, Google, Shopify, Webflow" | ⚠️ No verificable | **Ninguna prueba, testimonios o enlaces proporcionados** |
+| Flujo de trabajo en 6 etapas | ✅ | Confirmado: Initialize → Discuss → Plan → Execute → Verify → Complete |
+| 7.5k estrellas | ✅ | Captura al 2026-01-25 |
+| Repo creado | ✅ | 2025-12-14 (commit inicial) |
 
-### Synthèse
-
-GSD est un framework bien structuré mais **conceptuellement redondant** avec le contenu existant du guide:
-- Le "context rot" = Fresh Context Pattern
-- Les "fresh executor contexts" = Ralph Loop
-- Le multi-agent = Gas Town/multiclaude/BMAD
-
-L'absence de données empiriques uniques, combinée à l'overlap >90%, ne justifie pas d'alourdir le guide avec une entrée supplémentaire.
-
-**Alternative recommandée**: Si des utilisateurs demandent spécifiquement GSD, référencer vers les sections existantes du guide couvrant les mêmes concepts.
+**⚠️ Advertencia**: La afirmación "Trusted by engineers at Amazon, Google, Shopify, and Webflow" no es verificable. Sin atribución, enlace o testimonio. Considerar como marketing no validado.
 
 ---
 
-## 📚 Références croisées internes
+## Decisión final
 
-Les utilisateurs cherchant les concepts GSD trouveront déjà:
+| Criterio | Valor |
+|----------|-------|
+| **Puntuación final** | 2/5 |
+| **Acción** | **No integrar** (conceptos ya cubiertos) |
+| **Confianza** | Alta |
+| **Revisión sugerida** | En 3-6 meses si hay adopción significativa |
 
-| Concept recherché | Section du guide |
-|-------------------|------------------|
-| Context management | `guide/ultimate-guide.md:1547-1593` (Fresh Context Pattern) |
-| Multi-agent workflows | `guide/ai-ecosystem.md:816-890` (Gas Town, multiclaude) |
-| Structured planning | `guide/methodologies.md:44-55` (BMAD) |
-| State persistence | `guide/ultimate-guide.md` Section 3.4 (CLAUDE.md) |
-| Task tracking | `guide/ultimate-guide.md` Section 4.5 (TodoWrite) |
+### Síntesis
+
+GSD es un framework bien estructurado pero **conceptualmente redundante** con el contenido existente de la guía:
+- El "context rot" = Fresh Context Pattern
+- Los "fresh executor contexts" = Ralph Loop
+- El multi-agente = Gas Town/multiclaude/BMAD
+
+La ausencia de datos empíricos únicos, combinada con el solapamiento >90%, no justifica sobrecargar la guía con una entrada adicional.
+
+**Alternativa recomendada**: Si los usuarios preguntan específicamente sobre GSD, referenciar las secciones existentes de la guía que cubren los mismos conceptos.
 
 ---
 
-*Rapport généré par /eval-resource — Claude Code Ultimate Guide v3.12.0*
+## Referencias cruzadas internas
+
+Los usuarios que busquen los conceptos de GSD ya encontrarán:
+
+| Concepto buscado | Sección de la guía |
+|------------------|--------------------|
+| Gestión de contexto | `guide/ultimate-guide.md:1547-1593` (Fresh Context Pattern) |
+| Flujos de trabajo multi-agente | `guide/ai-ecosystem.md:816-890` (Gas Town, multiclaude) |
+| Planificación estructurada | `guide/methodologies.md:44-55` (BMAD) |
+| Persistencia de estado | `guide/ultimate-guide.md` Sección 3.4 (CLAUDE.md) |
+| Seguimiento de tareas | `guide/ultimate-guide.md` Sección 4.5 (TodoWrite) |
+
+---
+
+*Informe generado por /eval-resource — Claude Code Ultimate Guide v3.12.0*

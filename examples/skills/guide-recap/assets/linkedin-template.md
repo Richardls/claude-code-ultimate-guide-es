@@ -1,8 +1,8 @@
-# LinkedIn Template
+# Plantilla de LinkedIn
 
-Target: ~1300 characters. Structure: hook + context + bullets + CTA + hashtags.
+Objetivo: ~1300 caracteres. Estructura: gancho + contexto + viñetas + CTA + hashtags.
 
-## FR Template
+## Plantilla FR
 
 ```
 {hook_line_fr}
@@ -18,7 +18,7 @@ Target: ~1300 characters. Structure: hook + context + bullets + CTA + hashtags.
 #ClaudeCode #CodingWithAI #DeveloperTools
 ```
 
-## EN Template
+## Plantilla EN
 
 ```
 {hook_line_en}
@@ -34,42 +34,42 @@ Target: ~1300 characters. Structure: hook + context + bullets + CTA + hashtags.
 #ClaudeCode #CodingWithAI #DeveloperTools
 ```
 
-## Field Rules
+## Reglas de campos
 
-### hook_line (1 line, max 150 chars)
+### hook_line (1 línea, máx 150 caracteres)
 
-The highest-scored highlight, transformed to user value. May include 0-1 emoji.
+El destacado con mayor puntuación, transformado a valor para el usuario. Puede incluir 0-1 emoji.
 
-| Pattern | FR Example | EN Example |
-|---------|------------|------------|
-| Number-led | `30 nouvelles questions quiz pour tester vos connaissances Claude Code` | `30 new quiz questions to test your Claude Code knowledge` |
-| Question | `Vous apprenez mieux en visuel ? 4 nouveaux diagrammes ASCII` | `Visual learner? 4 new ASCII diagrams just added` |
-| Source-led | `Pat Cullen partage son workflow de code review multi-agent` | `Pat Cullen shares his multi-agent code review workflow` |
+| Patrón | Ejemplo FR | Ejemplo EN |
+|--------|------------|------------|
+| Liderado por número | `30 nouvelles questions quiz pour tester vos connaissances Claude Code` | `30 new quiz questions to test your Claude Code knowledge` |
+| Pregunta | `Vous apprenez mieux en visuel ? 4 nouveaux diagrammes ASCII` | `Visual learner? 4 new ASCII diagrams just added` |
+| Liderado por fuente | `Pat Cullen partage son workflow de code review multi-agent` | `Pat Cullen shares his multi-agent code review workflow` |
 
-### context_line (1-2 lines, max 200 chars)
+### context_line (1-2 líneas, máx 200 caracteres)
 
-Version reference + what changed at a high level.
+Referencia de versión + qué cambió a alto nivel.
 
 ```
 FR: "Guide v3.20.5 - mise a jour de la reference visuelle."
 EN: "Guide v3.20.5 - visual reference update."
 ```
 
-For week mode:
+Para modo semanal:
 ```
 FR: "N releases cette semaine dans le Claude Code Ultimate Guide."
 EN: "N releases this week in the Claude Code Ultimate Guide."
 ```
 
-### bullets (3 items, each max 200 chars)
+### bullets (3 elementos, cada uno máx 200 caracteres)
 
-Top 3 highlights by score. Each starts with a relevant emoji (max 1 per bullet).
+Los 3 principales destacados por puntuación. Cada uno comienza con un emoji relevante (máx 1 por viñeta).
 
 ```
 FR:
-- [emoji] [Transformed highlight in vous-form]
-- [emoji] [Transformed highlight in vous-form]
-- [emoji] [Transformed highlight in vous-form]
+- [emoji] [Destacado transformado en forma vous]
+- [emoji] [Destacado transformado en forma vous]
+- [emoji] [Destacado transformado en forma vous]
 
 EN:
 - [emoji] [Transformed highlight, direct "you" address]
@@ -77,25 +77,25 @@ EN:
 - [emoji] [Transformed highlight, direct "you" address]
 ```
 
-### cta (1 line, max 150 chars)
+### cta (1 línea, máx 150 caracteres)
 
-Soft value statement or genuine question. Links to landing site.
+Declaración de valor suave o pregunta genuina. Enlaza al sitio landing.
 
 ```
 FR: "Guide complet disponible en open source : {landing_url}"
 EN: "Full guide available open source: {landing_url}"
 ```
 
-### hashtags (1 line, exactly 3)
+### hashtags (1 línea, exactamente 3)
 
-Fixed: `#ClaudeCode #CodingWithAI #DeveloperTools`
+Fijos: `#ClaudeCode #CodingWithAI #DeveloperTools`
 
-Add 1 topic-specific tag if clearly relevant: `#CodeReview`, `#Security`, `#TDD`
+Agregar 1 etiqueta específica del tema si es claramente relevante: `#CodeReview`, `#Security`, `#TDD`
 
-## Constraints
+## Restricciones
 
-- Total post: 1100-1500 characters
-- Emoji budget: 3-4 total (0-1 hook, 1 per bullet, 0-1 CTA)
-- No hype words (see tone-guidelines.md)
+- Publicación total: 1100-1500 caracteres
+- Presupuesto de emojis: 3-4 total (0-1 gancho, 1 por viñeta, 0-1 CTA)
+- Sin palabras exageradas (ver tone-guidelines.md)
 - FR: vouvoiement
 - EN: American English

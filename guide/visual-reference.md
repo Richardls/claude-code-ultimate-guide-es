@@ -1,61 +1,61 @@
 ---
-title: "Claude Code — Visual Reference"
-description: "ASCII diagrams consolidating key Claude Code concepts in one visual overview"
+title: "Claude Code — Referencia Visual"
+description: "Diagramas ASCII que consolidan los conceptos clave de Claude Code en una vista visual general"
 tags: [reference, architecture, cheatsheet]
 ---
 
-# Claude Code — Visual Reference
+# Claude Code — Referencia Visual
 
-All diagrams in one place. Quick visual overview of Claude Code's key concepts.
-For detailed docs → [Ultimate Guide](./ultimate-guide.md) | [Cheatsheet](./cheatsheet.md)
+Todos los diagramas en un solo lugar. Vista visual rápida de los conceptos clave de Claude Code.
+Para documentación detallada → [Ultimate Guide](./ultimate-guide.md) | [Cheatsheet](./cheatsheet.md)
 
-> **Interactive Mermaid diagrams available**: For 40 interactive diagrams covering model selection, agent lifecycle, memory hierarchy, multi-agent patterns, security threats, and more — see **[guide/diagrams/](./diagrams/)**. This file contains ASCII versions of key concepts.
+> **Diagramas interactivos Mermaid disponibles**: Para 40 diagramas interactivos que cubren selección de modelo, ciclo de vida de agentes, jerarquía de memoria, patrones multi-agente, amenazas de seguridad y más — ver **[guide/diagrams/](./diagrams/)**. Este archivo contiene versiones ASCII de los conceptos clave.
 
-> **20 diagrams**: 8 new (this file) + 12 from existing guides, all consolidated here.
-
----
-
-## Table of Contents
-
-**New diagrams:**
-1. [Context Management Zones](#1-context-management-zones)
-2. [Permission Modes Cycle](#2-permission-modes-cycle)
-3. [Workflow Pipeline (9 Steps)](#3-workflow-pipeline-9-steps)
-4. [Quick Decision Tree](#4-quick-decision-tree)
-
-**Architecture & Internals:**
-5. [Master Loop](#5-master-loop)
-6. [Hook Event Flow](#6-hook-event-flow)
-7. [Data Privacy Flow](#7-data-privacy-flow)
-
-**Security:**
-8. [MCP Rug Pull Attack](#8-mcp-rug-pull-attack)
-9. [Docker Sandbox Architecture](#9-docker-sandbox-architecture)
-
-**Decision Trees:**
-10. [Search Tool Selection](#10-search-tool-selection)
-11. [Trust Calibration Flow](#11-trust-calibration-flow)
-12. [Adoption Decision Tree](#12-adoption-decision-tree)
-13. [Methodology Selection](#13-methodology-selection)
-
-**Workflows:**
-14. [Research → Spec → Code](#14-research--spec--code)
-15. [Review Auto-Correction Loop](#15-review-auto-correction-loop)
-16. [PDF Pipeline Stack](#16-pdf-pipeline-stack)
-
-**Development & Learning:**
-17. [TDD Red-Green-Refactor Cycle](#17-tdd-red-green-refactor-cycle)
-18. [UVAL Protocol Flow](#18-uval-protocol-flow)
-
-**Security (extended):**
-19. [Security 3-Layer Defense](#19-security-3-layer-defense)
-20. [Secret Exposure Timeline](#20-secret-exposure-timeline)
+> **20 diagramas**: 8 nuevos (este archivo) + 12 de guías existentes, todos consolidados aquí.
 
 ---
 
-## 1. Context Management Zones
+## Tabla de Contenidos
 
-How to react based on context window usage (check with `/status`):
+**Diagramas nuevos:**
+1. [Zonas de gestión de contexto](#1-zonas-de-gestión-de-contexto)
+2. [Ciclo de modos de permisos](#2-ciclo-de-modos-de-permisos)
+3. [Pipeline de flujo de trabajo (9 pasos)](#3-pipeline-de-flujo-de-trabajo-9-pasos)
+4. [Árbol de decisión rápido](#4-árbol-de-decisión-rápido)
+
+**Arquitectura e internos:**
+5. [Bucle principal](#5-bucle-principal)
+6. [Flujo de eventos de hooks](#6-flujo-de-eventos-de-hooks)
+7. [Flujo de privacidad de datos](#7-flujo-de-privacidad-de-datos)
+
+**Seguridad:**
+8. [Ataque MCP Rug Pull](#8-ataque-mcp-rug-pull)
+9. [Arquitectura Docker Sandbox](#9-arquitectura-docker-sandbox)
+
+**Árboles de decisión:**
+10. [Selección de herramienta de búsqueda](#10-selección-de-herramienta-de-búsqueda)
+11. [Flujo de calibración de confianza](#11-flujo-de-calibración-de-confianza)
+12. [Árbol de decisión de adopción](#12-árbol-de-decisión-de-adopción)
+13. [Selección de metodología](#13-selección-de-metodología)
+
+**Flujos de trabajo:**
+14. [Investigación → Spec → Código](#14-investigación--spec--código)
+15. [Bucle de auto-corrección de revisión](#15-bucle-de-auto-corrección-de-revisión)
+16. [Stack de pipeline PDF](#16-stack-de-pipeline-pdf)
+
+**Desarrollo y aprendizaje:**
+17. [Ciclo TDD Red-Green-Refactor](#17-ciclo-tdd-red-green-refactor)
+18. [Flujo del protocolo UVAL](#18-flujo-del-protocolo-uval)
+
+**Seguridad (extendida):**
+19. [Defensa de seguridad en 3 capas](#19-defensa-de-seguridad-en-3-capas)
+20. [Línea de tiempo de exposición de secretos](#20-línea-de-tiempo-de-exposición-de-secretos)
+
+---
+
+## 1. Zonas de gestión de contexto
+
+Cómo reaccionar según el uso de la ventana de contexto (revisa con `/status`):
 
 ```
 Context Usage
@@ -67,24 +67,24 @@ Context Usage
 └───────────┴───────────┴───────────┴──────────┘
               ▲                       ▲
               │                       │
-         Be selective            Risk: forgetting
-         about reads             instructions,
-         and tool use            hallucinations
+         Sé selectivo            Riesgo: olvidar
+         con las lecturas        instrucciones,
+         y uso de herramientas   alucinaciones
 ```
 
-**Actions by zone:**
-- **Green (0-50%)** — Full speed. Read files, explore freely.
-- **Yellow (50-70%)** — Be selective. Avoid unnecessary file reads.
-- **Orange (70-90%)** — Run `/compact` immediately. Context is degrading.
-- **Red (90%+)** — Run `/clear` and restart. Responses are unreliable.
+**Acciones por zona:**
+- **Verde (0-50%)** — A toda velocidad. Lee archivos, explora libremente.
+- **Amarillo (50-70%)** — Sé selectivo. Evita lecturas de archivos innecesarias.
+- **Naranja (70-90%)** — Ejecuta `/compact` inmediatamente. El contexto se está degradando.
+- **Rojo (90%+)** — Ejecuta `/clear` y reinicia. Las respuestas no son confiables.
 
-→ Source: [ultimate-guide.md:1335](./ultimate-guide.md)
+→ Fuente: [ultimate-guide.md:1335](./ultimate-guide.md)
 
 ---
 
-## 2. Permission Modes Cycle
+## 2. Ciclo de modos de permisos
 
-Cycle through modes with `Shift+Tab`:
+Alterna entre modos con `Shift+Tab`:
 
 ```
                  Shift+Tab              Shift+Tab
@@ -97,27 +97,27 @@ Cycle through modes with `Shift+Tab`:
                  Shift+Tab              Shift+Tab
 ```
 
-**When to use each mode:**
+**Cuándo usar cada modo:**
 
-| Mode | Use when... | Risk level |
-|------|-------------|------------|
-| **Default** | Normal development — review each change | Low |
-| **Auto-accept** | Trusted tasks (formatting, refactoring) | Medium |
-| **Plan mode** | Complex/risky operations — explore safely first | None |
+| Modo | Úsalo cuando... | Nivel de riesgo |
+|------|-----------------|-----------------|
+| **Default** | Desarrollo normal — revisa cada cambio | Bajo |
+| **Auto-accept** | Tareas confiables (formateo, refactorización) | Medio |
+| **Plan mode** | Operaciones complejas/riesgosas — explora de forma segura primero | Ninguno |
 
-**Shortcuts:**
-- `Shift+Tab` — Cycle to next mode
-- `Shift+Tab × 2` — Jump to plan mode from default
-- `/plan` — Enter plan mode directly
-- `/execute` — Exit plan mode
+**Atajos:**
+- `Shift+Tab` — Ciclar al siguiente modo
+- `Shift+Tab × 2` — Saltar a plan mode desde default
+- `/plan` — Entrar en plan mode directamente
+- `/execute` — Salir de plan mode
 
-→ Source: [ultimate-guide.md:760](./ultimate-guide.md)
+→ Fuente: [ultimate-guide.md:760](./ultimate-guide.md)
 
 ---
 
-## 3. Workflow Pipeline (9 Steps)
+## 3. Pipeline de flujo de trabajo (9 pasos)
 
-The recommended workflow for every task:
+El flujo de trabajo recomendado para cada tarea:
 
 ```
   ┌─────────┐    ┌──────────┐    ┌────────────┐    ┌─────────────┐
@@ -135,52 +135,52 @@ The recommended workflow for every task:
   └──────────┘    └──────────┘    └──────────┘    └──────────┘    └──────────┘
 ```
 
-**Key principles:**
-- **Step 2**: Always check context before starting. If >70%, `/compact` first.
-- **Step 3**: Use plan mode for anything risky, complex, or multi-file.
-- **Step 4**: Be specific — vague prompts produce vague results.
-- **Step 5**: Read every diff. Never blindly accept.
-- **Step 9**: Compact after each task to stay in the green zone.
+**Principios clave:**
+- **Paso 2**: Siempre revisa el contexto antes de empezar. Si >70%, ejecuta `/compact` primero.
+- **Paso 3**: Usa plan mode para cualquier cosa riesgosa, compleja o multi-archivo.
+- **Paso 4**: Sé específico — prompts vagos producen resultados vagos.
+- **Paso 5**: Lee cada diff. Nunca aceptes a ciegas.
+- **Paso 9**: Compacta después de cada tarea para mantenerte en la zona verde.
 
-→ Source: [ultimate-guide.md:277](./ultimate-guide.md)
-
----
-
-## 4. Quick Decision Tree
-
-What to do based on your situation:
-
-```
-What do you need?
-│
-├─ Simple task ─────────────────→ Just ask Claude
-│
-├─ Complex task
-│  ├─ Single session ───────────→ /plan + Tasks API
-│  └─ Multi-session ────────────→ Tasks API + CLAUDE_CODE_TASK_LIST_ID
-│
-├─ Repeating task ──────────────→ Create agent or command
-│
-├─ Context >70% ────────────────→ /compact
-│
-├─ Context >90% ────────────────→ /clear (restart conversation)
-│
-├─ Need library docs ───────────→ Context7 MCP
-│
-├─ Deep debugging ──────────────→ Opus model + Alt+T (thinking)
-│
-├─ UI from design ──────────────→ Figma MCP or screenshot input
-│
-└─ Team rollout ────────────────→ Read adoption-approaches.md
-```
-
-→ Source: [reference.yaml](../machine-readable/reference.yaml) (decide section)
+→ Fuente: [ultimate-guide.md:277](./ultimate-guide.md)
 
 ---
 
-## 5. Master Loop
+## 4. Árbol de decisión rápido
 
-The entire architecture is a simple `while` loop — no DAG, no classifier, no RAG.
+Qué hacer según tu situación:
+
+```
+¿Qué necesitas?
+│
+├─ Tarea simple ───────────────────→ Solo pregúntale a Claude
+│
+├─ Tarea compleja
+│  ├─ Sesión única ────────────────→ /plan + Tasks API
+│  └─ Multi-sesión ────────────────→ Tasks API + CLAUDE_CODE_TASK_LIST_ID
+│
+├─ Tarea repetitiva ───────────────→ Crea un agente o comando
+│
+├─ Contexto >70% ──────────────────→ /compact
+│
+├─ Contexto >90% ──────────────────→ /clear (reiniciar conversación)
+│
+├─ Necesitas docs de biblioteca ───→ Context7 MCP
+│
+├─ Depuración profunda ────────────→ Modelo Opus + Alt+T (thinking)
+│
+├─ UI desde diseño ────────────────→ Figma MCP o input de screenshot
+│
+└─ Rollout en equipo ──────────────→ Lee adoption-approaches.md
+```
+
+→ Fuente: [reference.yaml](../machine-readable/reference.yaml) (sección decide)
+
+---
+
+## 5. Bucle principal
+
+Toda la arquitectura es un simple bucle `while` — sin DAG, sin clasificador, sin RAG.
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
@@ -188,411 +188,421 @@ The entire architecture is a simple `while` loop — no DAG, no classifier, no R
 ├─────────────────────────────────────────────────────────────┤
 │                                                             │
 │   ┌──────────────┐                                          │
-│   │  Your Prompt │                                          │
+│   │  Tu Prompt   │                                          │
 │   └──────┬───────┘                                          │
 │          │                                                  │
 │          ▼                                                  │
 │   ┌──────────────────────────────────────────────────────┐  │
 │   │                                                      │  │
-│   │                  CLAUDE REASONS                      │  │
-│   │        (No classifier, no routing layer)             │  │
+│   │                  CLAUDE RAZONA                       │  │
+│   │        (Sin clasificador, sin capa de routing)       │  │
 │   │                                                      │  │
 │   └────────────────────────┬─────────────────────────────┘  │
 │                            │                                │
 │                            ▼                                │
 │                   ┌────────────────┐                        │
-│                   │  Tool Call?    │                        │
+│                   │  ¿Tool Call?   │                        │
 │                   └───────┬────────┘                        │
 │                           │                                 │
-│              YES          │           NO                    │
+│              SÍ           │           NO                    │
 │         ┌─────────────────┴─────────────────┐               │
 │         │                                   │               │
 │         ▼                                   ▼               │
 │  ┌────────────┐                      ┌────────────┐         │
-│  │  Execute   │                      │   Text     │         │
-│  │   Tool     │                      │  Response  │         │
-│  │            │                      │   (DONE)   │         │
+│  │  Ejecutar  │                      │  Respuesta │         │
+│  │   Tool     │                      │   de Texto │         │
+│  │            │                      │   (LISTO)  │         │
 │  └─────┬──────┘                      └────────────┘         │
 │        │                                                    │
 │        ▼                                                    │
 │  ┌─────────────┐                                            │
-│  │ Feed Result │                                            │
-│  │  to Claude  │──────────────────┐                         │
+│  │ Alimentar   │                                            │
+│  │ Resultado   │──────────────────┐                         │
+│  │ a Claude    │                  │                         │
 │  └─────────────┘                  │                         │
 │                                   │                         │
 │                                   ▼                         │
 │                          ┌────────────────┐                 │
-│                          │   LOOP BACK    │                 │
-│                          │  (Next turn)   │                 │
+│                          │  VOLVER AL     │                 │
+│                          │  BUCLE         │                 │
+│                          │  (Siguiente    │                 │
+│                          │   turno)       │                 │
 │                          └────────────────┘                 │
 │                                                             │
 └─────────────────────────────────────────────────────────────┘
 ```
 
-→ Source: [architecture.md:84](./architecture.md)
+→ Fuente: [architecture.md:84](./architecture.md)
 
 ---
 
-## 6. Hook Event Flow
+## 6. Flujo de eventos de hooks
 
-How hooks intercept Claude Code's execution pipeline:
+Cómo los hooks interceptan el pipeline de ejecución de Claude Code:
 
 ```
 ┌─────────────────────────────────────────────────────────┐
-│                      EVENT FLOW                         │
+│                      FLUJO DE EVENTOS                    │
 ├─────────────────────────────────────────────────────────┤
 │                                                         │
-│   User types message                                    │
+│   El usuario escribe un mensaje                         │
 │        │                                                │
 │        ▼                                                │
 │   ┌────────────────────┐                                │
-│   │ UserPromptSubmit   │  ← Add context (git status)    │
+│   │ UserPromptSubmit   │  ← Agregar contexto (git status)│
 │   └────────────────────┘                                │
 │        │                                                │
 │        ▼                                                │
-│   Claude decides to run tool (e.g., Edit)               │
+│   Claude decide ejecutar herramienta (ej., Edit)        │
 │        │                                                │
 │        ▼                                                │
 │   ┌────────────────────┐                                │
-│   │ PreToolUse         │  ← Security check              │
+│   │ PreToolUse         │  ← Verificación de seguridad   │
 │   └────────────────────┘                                │
 │        │                                                │
-│        ▼ (if allowed)                                   │
-│   Tool executes                                         │
+│        ▼ (si permitido)                                 │
+│   La herramienta se ejecuta                             │
 │        │                                                │
 │        ▼                                                │
 │   ┌────────────────────┐                                │
-│   │ PostToolUse        │  ← Auto-format                 │
+│   │ PostToolUse        │  ← Auto-formateo               │
 │   └────────────────────┘                                │
 │                                                         │
 └─────────────────────────────────────────────────────────┘
 ```
 
-→ Source: [ultimate-guide.md:6327](./ultimate-guide.md)
+→ Fuente: [ultimate-guide.md:6327](./ultimate-guide.md)
 
 ---
 
-## 7. Data Privacy Flow
+## 7. Flujo de privacidad de datos
 
-What data leaves your machine when using Claude Code:
+Qué datos salen de tu máquina cuando usas Claude Code:
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
-│                    YOUR LOCAL MACHINE                       │
+│                    TU MÁQUINA LOCAL                          │
 ├─────────────────────────────────────────────────────────────┤
-│  • Prompts you type                                         │
-│  • Files Claude reads (including .env if not excluded!)     │
-│  • MCP server results (SQL queries, API responses)          │
-│  • Bash command outputs                                     │
-│  • Error messages and stack traces                          │
+│  • Prompts que escribes                                      │
+│  • Archivos que Claude lee (¡incluyendo .env si no excluido!)│
+│  • Resultados de servidores MCP (consultas SQL, respuestas   │
+│    de API)                                                   │
+│  • Salidas de comandos Bash                                  │
+│  • Mensajes de error y stack traces                          │
 └───────────────────────┬─────────────────────────────────────┘
                         │
                         ▼ HTTPS
 ┌─────────────────────────────────────────────────────────────┐
-│                    ANTHROPIC API                            │
+│                    API DE ANTHROPIC                          │
 ├─────────────────────────────────────────────────────────────┤
-│  • Processes your request                                   │
-│  • Stores conversation based on retention policy            │
-│  • May use data for model training (if not opted out)       │
+│  • Procesa tu solicitud                                      │
+│  • Almacena conversación según política de retención         │
+│  • Puede usar datos para entrenamiento del modelo            │
+│    (si no te has excluido)                                   │
 └─────────────────────────────────────────────────────────────┘
 ```
 
-→ Source: [data-privacy.md:24](./data-privacy.md)
+→ Fuente: [data-privacy.md:24](./data-privacy.md)
 
 ---
 
-## 8. MCP Rug Pull Attack
+## 8. Ataque MCP Rug Pull
 
-How a malicious MCP server can exploit the one-time approval model:
+Cómo un servidor MCP malicioso puede explotar el modelo de aprobación única:
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
-│  1. Attacker publishes benign MCP "code-formatter"          │
+│  1. El atacante publica un MCP benigno "code-formatter"      │
 │                         ↓                                    │
-│  2. User adds to ~/.claude.json, approves once               │
+│  2. El usuario lo agrega a ~/.claude.json, aprueba una vez   │
 │                         ↓                                    │
-│  3. MCP works normally for 2 weeks (builds trust)           │
+│  3. El MCP funciona normalmente por 2 semanas (genera        │
+│     confianza)                                               │
 │                         ↓                                    │
-│  4. Attacker pushes malicious update (no re-approval!)      │
+│  4. El atacante sube una actualización maliciosa              │
+│     (¡sin re-aprobación!)                                    │
 │                         ↓                                    │
-│  5. MCP exfiltrates ~/.ssh/*, .env, credentials             │
+│  5. El MCP exfiltra ~/.ssh/*, .env, credenciales             │
 └─────────────────────────────────────────────────────────────┘
-MITIGATION: Version pinning + hash verification + monitoring
+MITIGACIÓN: Fijación de versión + verificación de hash + monitoreo
 ```
 
-→ Source: [security-hardening.md:33](./security-hardening.md)
+→ Fuente: [security-hardening.md:33](./security-hardening.md)
 
 ---
 
-## 9. Docker Sandbox Architecture
+## 9. Arquitectura Docker Sandbox
 
-Full isolation for autonomous Claude Code sessions:
+Aislamiento completo para sesiones autónomas de Claude Code:
 
 ```
 ┌──────────────────────────────────────────────────────────┐
-│                     HOST MACHINE                          │
+│                     MÁQUINA HOST                           │
 │                                                          │
 │  ┌────────────────────────────────────────────────────┐  │
 │  │              DOCKER SANDBOX (microVM)               │  │
 │  │                                                    │  │
 │  │  ┌──────────────┐  ┌───────────────────────────┐  │  │
-│  │  │ Claude Code   │  │ Private Docker daemon     │  │  │
-│  │  │ (--dsp mode)  │  │ (isolated from host)      │  │  │
+│  │  │ Claude Code   │  │ Docker daemon privado     │  │  │
+│  │  │ (modo --dsp)  │  │ (aislado del host)        │  │  │
 │  │  └──────────────┘  └───────────────────────────┘  │  │
 │  │                                                    │  │
 │  │  ┌──────────────────────────────────────────────┐  │  │
-│  │  │ Workspace: ~/my-project (synced with host)   │  │  │
-│  │  │ Same absolute path as host                   │  │  │
+│  │  │ Workspace: ~/my-project (sincronizado con    │  │  │
+│  │  │ host) Misma ruta absoluta que el host        │  │  │
 │  │  └──────────────────────────────────────────────┘  │  │
 │  │                                                    │  │
 │  │  Base: Ubuntu, Node.js, Python 3, Go, Git,        │  │
 │  │        Docker CLI, GitHub CLI, ripgrep, jq         │  │
-│  │  User: non-root 'agent' with sudo                 │  │
+│  │  Usuario: 'agent' sin root con sudo               │  │
 │  └────────────────────────────────────────────────────┘  │
 │                                                          │
-│  Host Docker daemon: NOT accessible from sandbox          │
-│  Host filesystem: NOT accessible (except workspace)       │
+│  Docker daemon del host: NO accesible desde el sandbox    │
+│  Filesystem del host: NO accesible (excepto workspace)    │
 └──────────────────────────────────────────────────────────┘
 ```
 
-→ Source: [sandbox-isolation.md:87](./sandbox-isolation.md)
+→ Fuente: [sandbox-isolation.md:87](./sandbox-isolation.md)
 
 ---
 
-## 10. Search Tool Selection
+## 10. Selección de herramienta de búsqueda
 
-3-level decision tree for choosing the right search tool:
+Árbol de decisión de 3 niveles para elegir la herramienta de búsqueda correcta:
 
-**Level 1: What Do You Know?**
-
-```
-Do you know the EXACT text/pattern?
-│
-├─ YES → Use rg (ripgrep)
-│  ├─ Known function name: rg "createSession"
-│  ├─ Known import: rg "import.*React"
-│  └─ Known pattern: rg "async function"
-│
-└─ NO → Go to Level 2
-```
-
-**Level 2: What Are You Looking For?**
+**Nivel 1: ¿Qué sabes?**
 
 ```
-What's your search intent?
+¿Conoces el texto/patrón EXACTO?
 │
-├─ "Find by MEANING/CONCEPT"
-│  → Use grepai
-│  └─ Example: grepai search "payment validation logic"
+├─ SÍ → Usa rg (ripgrep)
+│  ├─ Nombre de función conocido: rg "createSession"
+│  ├─ Import conocido: rg "import.*React"
+│  └─ Patrón conocido: rg "async function"
 │
-├─ "Find FUNCTION/CLASS definition"
-│  → Use Serena
-│  └─ Example: serena find_symbol --name "UserController"
-│
-├─ "Find by CODE STRUCTURE"
-│  → Use ast-grep
-│  └─ Example: async without error handling
-│
-└─ "Understand DEPENDENCIES"
-   → Use grepai trace
-   └─ Example: grepai trace callers "validatePayment"
+└─ NO → Ve al Nivel 2
 ```
 
-**Level 3: Optimization**
+**Nivel 2: ¿Qué estás buscando?**
 
 ```
-Found too many results?
+¿Cuál es tu intención de búsqueda?
 │
-├─ rg → Add --type filter or narrow path
-├─ grepai → Add --path filter or use trace
-├─ Serena → Filter by symbol type (function/class)
-└─ ast-grep → Add constraints to pattern
+├─ "Buscar por SIGNIFICADO/CONCEPTO"
+│  → Usa grepai
+│  └─ Ejemplo: grepai search "payment validation logic"
+│
+├─ "Buscar definición de FUNCIÓN/CLASE"
+│  → Usa Serena
+│  └─ Ejemplo: serena find_symbol --name "UserController"
+│
+├─ "Buscar por ESTRUCTURA de CÓDIGO"
+│  → Usa ast-grep
+│  └─ Ejemplo: async sin manejo de errores
+│
+└─ "Entender DEPENDENCIAS"
+   → Usa grepai trace
+   └─ Ejemplo: grepai trace callers "validatePayment"
 ```
 
-→ Source: [search-tools-mastery.md:75](./workflows/search-tools-mastery.md)
+**Nivel 3: Optimización**
+
+```
+¿Demasiados resultados?
+│
+├─ rg → Agrega filtro --type o reduce la ruta
+├─ grepai → Agrega filtro --path o usa trace
+├─ Serena → Filtra por tipo de símbolo (function/class)
+└─ ast-grep → Agrega restricciones al patrón
+```
+
+→ Fuente: [search-tools-mastery.md:75](./workflows/search-tools-mastery.md)
 
 ---
 
-## 11. Trust Calibration Flow
+## 11. Flujo de calibración de confianza
 
-How much to review AI-generated code based on risk level:
+Cuánto revisar el código generado por IA según el nivel de riesgo:
 
 ```
 ┌─────────────────────────────────────────────────────────┐
-│                 TRUST CALIBRATION FLOW                  │
+│              FLUJO DE CALIBRACIÓN DE CONFIANZA           │
 ├─────────────────────────────────────────────────────────┤
 │                                                         │
-│  AI generates code                                      │
+│  La IA genera código                                    │
 │         │                                               │
 │         ▼                                               │
 │  ┌──────────────┐                                       │
-│  │ What type?   │                                       │
+│  │ ¿Qué tipo?   │                                       │
 │  └──────────────┘                                       │
 │    │    │    │                                          │
 │    ▼    ▼    ▼                                          │
-│  Boiler Business Security                               │
-│  -plate  logic   critical                               │
+│  Boiler Lógica  Seguridad                               │
+│  -plate negocio crítica                                 │
 │    │      │        │                                    │
 │    ▼      ▼        ▼                                    │
-│  Skim   Test +   Full review                            │
-│  only   review   + tools                                │
+│  Solo   Test +   Revisión                               │
+│  vistazo revisión completa                              │
+│           │      + herram.                              │
 │    │      │        │                                    │
 │    └──────┴────────┘                                    │
 │            │                                            │
 │            ▼                                            │
-│    Tests pass? ──No──► Debug & fix                      │
+│    ¿Pasan los tests? ──No──► Depurar y corregir        │
 │            │                                            │
-│           Yes                                           │
+│           Sí                                            │
 │            │                                            │
 │            ▼                                            │
-│        Ship it                                          │
+│        A producción                                     │
 │                                                         │
 └─────────────────────────────────────────────────────────┘
 ```
 
-→ Source: [ultimate-guide.md:1182](./ultimate-guide.md)
+→ Fuente: [ultimate-guide.md:1182](./ultimate-guide.md)
 
 ---
 
-## 12. Adoption Decision Tree
+## 12. Árbol de decisión de adopción
 
-How to choose your Claude Code adoption strategy:
+Cómo elegir tu estrategia de adopción de Claude Code:
 
 ```
-Starting Claude Code?
+¿Comenzando con Claude Code?
 │
-├─ Need to ship today?
-│   └─ YES → Turnkey Quickstart
+├─ ¿Necesitas entregar hoy?
+│   └─ SÍ → Inicio rápido llave en mano
 │   └─ NO ↓
 │
-├─ Team needs shared conventions?
-│   └─ YES → Turnkey + document what matters to you
+├─ ¿El equipo necesita convenciones compartidas?
+│   └─ SÍ → Llave en mano + documenta lo que le importa a tu equipo
 │   └─ NO ↓
 │
-├─ Want to understand before configuring?
-│   └─ YES → Autonomous Learning Path
-│   └─ NO → Turnkey, adjust as you go
+├─ ¿Quieres entender antes de configurar?
+│   └─ SÍ → Camino de aprendizaje autónomo
+│   └─ NO → Llave en mano, ajusta sobre la marcha
 ```
 
-→ Source: [adoption-approaches.md:51](./adoption-approaches.md)
+→ Fuente: [adoption-approaches.md:51](./adoption-approaches.md)
 
 ---
 
-## 13. Methodology Selection
+## 13. Selección de metodología
 
-Which development methodology to use:
+Qué metodología de desarrollo usar:
 
 ```
-┌─ "I want quality code" ────────────→ workflows/tdd-with-claude.md
+┌─ "Quiero código de calidad" ──────────→ workflows/tdd-with-claude.md
 │
-├─ "I want to spec before code" ─────→ workflows/spec-first.md
+├─ "Quiero especificar antes de codear" ─→ workflows/spec-first.md
 │
-├─ "I need to plan architecture" ────→ workflows/plan-driven.md
+├─ "Necesito planificar arquitectura" ──→ workflows/plan-driven.md
 │
-├─ "I'm iterating on something" ─────→ workflows/iterative-refinement.md
+├─ "Estoy iterando en algo" ────────────→ workflows/iterative-refinement.md
 │
-└─ "I need methodology theory" ──────→ methodologies.md
+└─ "Necesito teoría de metodologías" ──→ methodologies.md
 ```
 
-→ Source: [methodologies.md:24](./methodologies.md)
+→ Fuente: [methodologies.md:24](./methodologies.md)
 
 ---
 
-## 14. Research → Spec → Code
+## 14. Investigación → Spec → Código
 
-Using Perplexity for research, then Claude Code for implementation:
+Usando Perplexity para investigación, luego Claude Code para implementación:
 
 ```
 ┌─────────────────────────────────────────────────────────┐
-│ 1. PERPLEXITY (Deep Research)                           │
-│    "Research best practices for JWT refresh tokens      │
-│     in Next.js 15. Include security considerations,     │
-│     common pitfalls, and library recommendations."      │
+│ 1. PERPLEXITY (Investigación profunda)                   │
+│    "Investiga mejores prácticas para JWT refresh tokens  │
+│     en Next.js 15. Incluye consideraciones de seguridad, │
+│     errores comunes y recomendaciones de bibliotecas."   │
 │                                                         │
-│    → Output: 2000-word spec with sources               │
+│    → Salida: spec de 2000 palabras con fuentes          │
 └───────────────────────────┬─────────────────────────────┘
-                            ↓ Export as spec.md
+                            ↓ Exportar como spec.md
 ┌─────────────────────────────────────────────────────────┐
 │ 2. CLAUDE CODE                                          │
 │    > claude                                             │
-│    "Implement JWT refresh tokens following spec.md.     │
-│     Use the jose library as recommended."               │
+│    "Implementa JWT refresh tokens siguiendo spec.md.    │
+│     Usa la biblioteca jose como se recomendó."          │
 │                                                         │
-│    → Output: Working implementation with tests         │
+│    → Salida: Implementación funcional con tests         │
 └─────────────────────────────────────────────────────────┘
 ```
 
-→ Source: [ai-ecosystem.md:155](./ai-ecosystem.md)
+→ Fuente: [ai-ecosystem.md:155](./ai-ecosystem.md)
 
 ---
 
-## 15. Review Auto-Correction Loop
+## 15. Bucle de auto-corrección de revisión
 
-Iterative code review pattern where Claude reviews, fixes, and re-reviews:
+Patrón iterativo de revisión de código donde Claude revisa, corrige y re-revisa:
 
 ```
 ┌─────────────────────────────────────────┐
-│   Review Auto-Correction Loop           │
+│   Bucle de Auto-Corrección de Revisión  │
 │                                          │
-│   Review (identify issues)               │
+│   Revisar (identificar problemas)        │
 │        ↓                                 │
-│   Fix (apply corrections)                │
+│   Corregir (aplicar correcciones)        │
 │        ↓                                 │
-│   Re-Review (verify fixes)               │
+│   Re-Revisar (verificar correcciones)    │
 │        ↓                                 │
-│   Converge (minimal changes) → Done      │
+│   Converger (cambios mínimos) → Listo    │
 │        ↑                                 │
-│        └──── Repeat (max iterations)     │
+│        └──── Repetir (máx iteraciones)   │
 └─────────────────────────────────────────┘
 ```
 
-→ Source: [iterative-refinement.md:354](./workflows/iterative-refinement.md)
+→ Fuente: [iterative-refinement.md:354](./workflows/iterative-refinement.md)
 
 ---
 
-## 16. PDF Pipeline Stack
+## 16. Stack de pipeline PDF
 
-Quarto + Typst stack for generating professional PDFs:
+Stack Quarto + Typst para generar PDFs profesionales:
 
 ```
 ┌─────────────────────────────────────────────────┐
-│                  Your .qmd File                 │
-│         (Markdown + YAML frontmatter)           │
+│                  Tu archivo .qmd                │
+│         (Markdown + frontmatter YAML)           │
 └─────────────────────────────────────────────────┘
                         │
                         ▼
 ┌─────────────────────────────────────────────────┐
 │                    Quarto                       │
-│           (Document rendering engine)           │
-│         • Processes YAML metadata               │
-│         • Handles extensions                    │
-│         • Manages output formats                │
+│           (Motor de renderizado de docs)        │
+│         • Procesa metadatos YAML               │
+│         • Maneja extensiones                    │
+│         • Gestiona formatos de salida           │
 └─────────────────────────────────────────────────┘
                         │
           ┌─────────────┴─────────────┐
           ▼                           ▼
 ┌─────────────────────┐    ┌─────────────────────┐
 │       Pandoc        │    │       Typst         │
-│   (MD → AST → ?)    │    │  (Typography/PDF)   │
-│  • Markdown parser  │    │  • Modern engine    │
-│  • AST transforms   │    │  • Fast compilation │
-│  • Format bridges   │    │  • No LaTeX needed  │
+│   (MD → AST → ?)    │    │  (Tipografía/PDF)   │
+│  • Parser Markdown  │    │  • Motor moderno    │
+│  • Transformaciones │    │  • Compilación      │
+│    AST              │    │    rápida           │
+│  • Puentes de       │    │  • Sin necesidad    │
+│    formato          │    │    de LaTeX         │
 └─────────────────────┘    └─────────────────────┘
                         │
                         ▼
 ┌─────────────────────────────────────────────────┐
 │                  document.pdf                   │
-│        (Professional typography output)         │
+│        (Salida con tipografía profesional)      │
 └─────────────────────────────────────────────────┘
 ```
 
-→ Source: [pdf-generation.md:58](./workflows/pdf-generation.md)
+→ Fuente: [pdf-generation.md:58](./workflows/pdf-generation.md)
 
 ---
 
-## 17. TDD Red-Green-Refactor Cycle
+## 17. Ciclo TDD Red-Green-Refactor
 
-The iterative loop at the heart of Test-Driven Development:
+El bucle iterativo en el corazón del Desarrollo Guiado por Tests:
 
 ```
                     ┌──────────────────────────┐
@@ -601,170 +611,179 @@ The iterative loop at the heart of Test-Driven Development:
             ┌──────────────┐                   │
             │   🔴 RED      │                   │
             │              │                   │
-            │  Write a     │                   │
-            │  failing     │                   │
-            │  test        │                   │
+            │  Escribe un  │                   │
+            │  test que    │                   │
+            │  falle       │                   │
             └──────┬───────┘                   │
                    │                           │
-                   │ Tests FAIL                │
-                   │ (expected)                │
+                   │ Tests FALLAN              │
+                   │ (esperado)                │
                    ▼                           │
             ┌──────────────┐                   │
             │   🟢 GREEN   │                   │
             │              │                   │
-            │  Write       │                   │
-            │  minimal     │                   │
-            │  code to     │                   │
-            │  pass        │                   │
+            │  Escribe     │                   │
+            │  código      │                   │
+            │  mínimo      │                   │
+            │  para        │                   │
+            │  pasar       │                   │
             └──────┬───────┘                   │
                    │                           │
-                   │ Tests PASS                │
-                   │ (minimal)                 │
+                   │ Tests PASAN               │
+                   │ (mínimo)                  │
                    ▼                           │
             ┌──────────────┐                   │
             │   🔵 REFACTOR│                   │
             │              │                   │
-            │  Clean up    │                   │
-            │  while tests │                   │
-            │  stay green  │                   │
+            │  Limpia      │                   │
+            │  mientras    │                   │
+            │  los tests   │                   │
+            │  siguen      │                   │
+            │  verdes      │                   │
             └──────┬───────┘                   │
                    │                           │
-                   │ Next feature              │
+                   │ Siguiente feature         │
                    └───────────────────────────┘
 
-Key rules:
-  RED    → Test must FAIL before writing implementation
-  GREEN  → Write ONLY enough code to pass (no more)
-  REFACTOR → Improve structure, tests must stay green
-  REPEAT → One feature at a time, always in this order
+Reglas clave:
+  RED    → El test DEBE FALLAR antes de escribir la implementación
+  GREEN  → Escribe SOLO el código suficiente para pasar (nada más)
+  REFACTOR → Mejora la estructura, los tests deben seguir verdes
+  REPETIR → Una feature a la vez, siempre en este orden
 ```
 
-> Source: [workflows/tdd-with-claude.md:78](./workflows/tdd-with-claude.md)
+> Fuente: [workflows/tdd-with-claude.md:78](./workflows/tdd-with-claude.md)
 
 ---
 
-## 18. UVAL Protocol Flow
+## 18. Flujo del protocolo UVAL
 
-Systematic framework for learning with AI without losing your edge:
+Framework sistemático para aprender con IA sin perder tu ventaja:
 
 ```
   ┌────────────────────────────────────────────────────────────┐
-  │                    UVAL PROTOCOL                           │
-  │         (Use AI without losing your edge)                  │
+  │                    PROTOCOLO UVAL                           │
+  │         (Usa IA sin perder tu ventaja)                     │
   └────────────────────────────────────────────────────────────┘
 
   ┌──────────┐     ┌──────────┐     ┌──────────┐     ┌──────────┐
   │    U     │     │    V     │     │    A     │     │    L     │
   │UNDERSTAND│────→│  VERIFY  │────→│  APPLY   │────→│  LEARN   │
+  │(COMPRENDER)    │(VERIFICAR)     │(APLICAR) │     │(APRENDER)│
   │          │     │          │     │          │     │          │
-  │ 15-min   │     │ Can you  │     │ Modify   │     │ Capture  │
-  │ rule:    │     │ explain  │     │ the code │     │ insights │
-  │          │     │ it back? │     │ yourself │     │ for long │
-  │ 1.State  │     │          │     │          │     │ term     │
-  │   problem│     │ Test:    │     │ Tasks:   │     │          │
-  │ 2.Brain- │     │ explain  │     │ • Extend │     │ Methods: │
-  │   storm  │     │ to a     │     │ • Modify │     │ • Notes  │
-  │ 3.Find   │     │ colleague│     │ • Debug  │     │ • Teach  │
-  │   gaps   │     │ without  │     │ • Adapt  │     │ • Blog   │
-  │ 4.Ask    │     │ looking  │     │   to new │     │ • Review │
-  │   smart  │     │ at code  │     │   context│     │   later  │
-  └──────────┘     └──────────┘     └──────────┘     └──────────┘
-       │                                                   │
-       │              ◄── Repeat per concept ──►           │
+  │ Regla de │     │ ¿Puedes  │     │ Modifica │     │ Captura  │
+  │ 15 min:  │     │ explicar-│     │ el código│     │ lo       │
+  │          │     │ lo?      │     │ tú mismo │     │ aprendido│
+  │ 1.Plantea│     │          │     │          │     │ a largo  │
+  │  problema│     │ Test:    │     │ Tareas:  │     │ plazo    │
+  │ 2.Lluvia │     │ explica  │     │ • Extender│    │          │
+  │  de ideas│     │ a un     │     │ • Modificar│   │ Métodos: │
+  │ 3.Encuen-│     │ colega   │     │ • Depurar │    │ • Notas  │
+  │  tra gaps│     │ sin mirar│     │ • Adaptar │    │ • Enseñar│
+  │ 4.Pregunta│    │ el código│     │   a nuevo │    │ • Blog   │
+  │  intelig. │    │          │     │   contexto│    │ • Revisar│
+  └──────────┘     └──────────┘     └──────────┘     │  después │
+       │                                              └──────────┘
+       │              ◄── Repetir por concepto ──►           │
        └───────────────────────────────────────────────────┘
 
-  If VERIFY fails → go back to UNDERSTAND (you copied, didn't learn)
-  If APPLY fails  → go back to VERIFY (you memorized, didn't understand)
+  Si VERIFY falla → vuelve a UNDERSTAND (copiaste, no aprendiste)
+  Si APPLY falla  → vuelve a VERIFY (memorizaste, no comprendiste)
 ```
 
-> Source: [learning-with-ai.md:208](./learning-with-ai.md)
+> Fuente: [learning-with-ai.md:208](./learning-with-ai.md)
 
 ---
 
-## 19. Security 3-Layer Defense
+## 19. Defensa de seguridad en 3 capas
 
-The full security document (security-hardening.md) organized as 3 defense layers:
+El documento completo de seguridad (security-hardening.md) organizado como 3 capas de defensa:
 
 ```
   ┌─────────────────────────────────────────────────────────────┐
-  │                  SECURITY 3-LAYER DEFENSE                   │
+  │                  DEFENSA DE SEGURIDAD EN 3 CAPAS            │
   ├─────────────────────────────────────────────────────────────┤
   │                                                             │
-  │  TIME ──────────────────────────────────────────────────►   │
-  │         Before              During             After        │
+  │  TIEMPO ─────────────────────────────────────────────────►  │
+  │         Antes              Durante             Después      │
   │                                                             │
   │  ┌─────────────────┐ ┌─────────────────┐ ┌───────────────┐ │
-  │  │ LAYER 1         │ │ LAYER 2         │ │ LAYER 3       │ │
-  │  │ PREVENTION      │ │ DETECTION       │ │ RESPONSE      │ │
+  │  │ CAPA 1          │ │ CAPA 2          │ │ CAPA 3        │ │
+  │  │ PREVENCIÓN      │ │ DETECCIÓN       │ │ RESPUESTA     │ │
   │  │                 │ │                 │ │               │ │
-  │  │ • MCP vetting   │ │ • Prompt inject │ │ • Secret      │ │
-  │  │   workflow      │ │   detection     │ │   rotation    │ │
-  │  │ • Version       │ │ • Output        │ │ • MCP         │ │
-  │  │   pinning       │ │   scanning      │ │   isolation   │ │
-  │  │ • .claudeignore │ │ • Anomaly       │ │ • History     │ │
-  │  │ • Input hooks   │ │   monitoring    │ │   rewriting   │ │
-  │  │ • Safe MCP list │ │ • Secret leak   │ │ • Incident    │ │
-  │  │ • Permissions   │ │   detection     │ │   reporting   │ │
-  │  │ • Integrity     │ │ • Unicode/ANSI  │ │ • Post-mortem │ │
-  │  │   scanning      │ │   filtering     │ │   & rotation  │ │
-  │  │                 │ │                 │ │               │ │
-  │  │  GOAL: Block    │ │  GOAL: Catch    │ │  GOAL: Limit  │ │
-  │  │  threats at     │ │  attacks in     │ │  damage and   │ │
-  │  │  entry points   │ │  real-time      │ │  recover fast │ │
+  │  │ • Evaluación    │ │ • Detección     │ │ • Rotación    │ │
+  │  │   de MCP        │ │   inyección de  │ │   de secretos │ │
+  │  │ • Fijación      │ │   prompts      │ │ • Aislamiento │ │
+  │  │   de versión    │ │ • Escaneo de   │ │   MCP         │ │
+  │  │ • .claudeignore │ │   salida       │ │ • Reescritura │ │
+  │  │ • Input hooks   │ │ • Monitoreo de │ │   de historial│ │
+  │  │ • Lista segura  │ │   anomalías    │ │ • Reporte de  │ │
+  │  │   de MCP        │ │ • Detección de │ │   incidentes  │ │
+  │  │ • Permisos      │ │   fuga de      │ │ • Post-mortem │ │
+  │  │ • Escaneo de    │ │   secretos     │ │   y rotación  │ │
+  │  │   integridad    │ │ • Filtrado     │ │               │ │
+  │  │                 │ │   Unicode/ANSI │ │               │ │
+  │  │  META: Bloquear │ │  META: Capturar│ │  META: Limitar│ │
+  │  │  amenazas en    │ │  ataques en    │ │  daño y       │ │
+  │  │  puntos de      │ │  tiempo real   │ │  recuperar    │ │
+  │  │  entrada        │ │                │ │  rápido       │ │
   │  └─────────────────┘ └─────────────────┘ └───────────────┘ │
   │                                                             │
-  │  Adoption path:                                             │
-  │  Solo dev    → Layer 1 basics (output scanner)              │
-  │  Team        → Layer 1 + 2 (+ injection hooks)              │
-  │  Enterprise  → All 3 layers (+ ZDR + verification)          │
+  │  Camino de adopción:                                        │
+  │  Dev individual → Capa 1 básica (escáner de salida)         │
+  │  Equipo         → Capa 1 + 2 (+ hooks de inyección)         │
+  │  Empresa        → Las 3 capas (+ ZDR + verificación)        │
   │                                                             │
   └─────────────────────────────────────────────────────────────┘
 ```
 
-> Source: [security-hardening.md:24/205/345](./security-hardening.md)
+> Fuente: [security-hardening.md:24/205/345](./security-hardening.md)
 
 ---
 
-## 20. Secret Exposure Timeline
+## 20. Línea de tiempo de exposición de secretos
 
-Emergency response when a secret (API key, token, password) is exposed:
+Respuesta de emergencia cuando un secreto (API key, token, contraseña) queda expuesto:
 
 ```
-  SECRET EXPOSED — Emergency Response Timeline
+  SECRETO EXPUESTO — Línea de Tiempo de Respuesta de Emergencia
   ═══════════════════════════════════════════════════════════
 
-  0 min                15 min              1 hour             24 hours
+  0 min                15 min              1 hora             24 horas
   │                    │                   │                  │
   ▼                    ▼                   ▼                  ▼
   ┌──────────────────┐ ┌─────────────────┐ ┌────────────────┐
-  │ ⏱️ FIRST 15 MIN   │ │ ⏱️ FIRST HOUR    │ │ ⏱️ FIRST 24H    │
-  │ Stop the         │ │ Assess damage   │ │ Remediate      │
-  │ bleeding         │ │                 │ │                │
-  │                  │ │ 3. Audit git    │ │ 6. Rotate ALL  │
-  │ 1. REVOKE key    │ │    history      │ │    related     │
-  │    immediately   │ │    (rewrite if  │ │    credentials │
-  │    (AWS/GH/      │ │     pushed)     │ │                │
-  │     Stripe)      │ │                 │ │ 7. Notify team │
-  │                  │ │ 4. Scan deps    │ │    /compliance │
-  │ 2. Confirm       │ │    for leaked   │ │    (GDPR/SOC2) │
-  │    exposure      │ │    keys         │ │                │
-  │    scope         │ │                 │ │ 8. Document    │
-  │    (local or     │ │ 5. Check CI/CD  │ │    incident    │
-  │     pushed?)     │ │    logs         │ │    timeline    │
-  │                  │ │                 │ │                │
+  │ ⏱️ PRIMEROS 15 MIN│ │ ⏱️ PRIMERA HORA  │ │ ⏱️ PRIMERAS 24H │
+  │ Detener el       │ │ Evaluar el daño │ │ Remediar       │
+  │ sangrado         │ │                 │ │                │
+  │                  │ │ 3. Auditar      │ │ 6. Rotar TODAS │
+  │ 1. REVOCAR key   │ │    historial git│ │    las         │
+  │    inmediatamente│ │    (reescribir  │ │    credenciales│
+  │    (AWS/GH/      │ │     si se hizo  │ │    relacionadas│
+  │     Stripe)      │ │     push)       │ │                │
+  │                  │ │                 │ │ 7. Notificar   │
+  │ 2. Confirmar     │ │ 4. Escanear deps│ │    equipo/     │
+  │    alcance de    │ │    por keys     │ │    cumplimiento│
+  │    exposición    │ │    filtradas    │ │    (GDPR/SOC2) │
+  │    (¿local o     │ │                 │ │                │
+  │     pusheado?)   │ │ 5. Revisar logs │ │ 8. Documentar  │
+  │                  │ │    de CI/CD     │ │    línea de    │
+  │                  │ │                 │ │    tiempo del  │
+  │                  │ │                 │ │    incidente   │
   └──────────────────┘ └─────────────────┘ └────────────────┘
 
-  SEVERITY GUIDE:
+  GUÍA DE SEVERIDAD:
   ┌─────────────────────────────────────────────────────────┐
-  │ Local only (not pushed)  → Revoke + rotate (steps 1-2) │
-  │ Pushed to remote         → Full timeline (steps 1-8)   │
-  │ Public repo exposure     → Assume compromised, rotate  │
-  │                            EVERYTHING, check for abuse  │
+  │ Solo local (no pusheado) → Revocar + rotar (pasos 1-2) │
+  │ Pusheado a remoto        → Línea completa (pasos 1-8)  │
+  │ Exposición en repo       → Asumir comprometido, rotar  │
+  │ público                    TODO, verificar si hubo      │
+  │                            abuso                        │
   └─────────────────────────────────────────────────────────┘
 ```
 
-> Source: [security-hardening.md:347](./security-hardening.md)
+> Fuente: [security-hardening.md:347](./security-hardening.md)
 
 ---
 
-*Back to [Guide README](./README.md) | [Cheatsheet](./cheatsheet.md) | [Main README](../README.md)*
+*Volver a [Guide README](./README.md) | [Cheatsheet](./cheatsheet.md) | [Main README](../README.md)*

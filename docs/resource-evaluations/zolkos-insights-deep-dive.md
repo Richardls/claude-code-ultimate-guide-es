@@ -1,157 +1,157 @@
-# Evaluation: Rob Zolkos - Deep Dive: How Claude Code's /insights Command Works
+# Evaluación: Rob Zolkos - Deep Dive: How Claude Code's /insights Command Works
 
-**Resource Type**: Blog Article (Technical Deep Dive)
-**Author**: Rob Zolkos (@zolkos)
-**Date**: 2026-02-04
+**Tipo de recurso**: Artículo de blog (deep dive técnico)
+**Autor**: Rob Zolkos (@zolkos)
+**Fecha**: 2026-02-04
 **URL**: https://www.zolkos.com/2026/02/04/deep-dive-how-claude-codes-insights-command-works.html
-**Evaluation Date**: 2026-02-06
-**Evaluator**: Claude Sonnet 4.5
+**Fecha de evaluación**: 2026-02-06
+**Evaluador**: Claude Sonnet 4.5
 
 ---
 
-## 1. Content Summary
+## 1. Resumen del contenido
 
-Technical deep dive documenting the architecture and implementation of Claude Code's `/insights` command. Comprehensive coverage of the analysis pipeline, facets classification system, and technical specifications.
+Deep dive técnico que documenta la arquitectura e implementación del comando `/insights` de Claude Code. Cobertura completa del pipeline de análisis, sistema de clasificación por facetas y especificaciones técnicas.
 
-**Key Content**:
-- **7-stage analysis pipeline** (session filtering → transcript summarization → facet extraction → aggregated analysis → executive summary → report generation)
-- **Facets classification system** (13 goal types, 6 satisfaction levels, 4 outcome states, 12 friction types, 5 helpfulness scale, 5 session types, 7 success categories)
-- **Technical specifications** (Claude Haiku, 8,192 max tokens, 50 sessions per run, caching system, storage locations)
-- **Analysis features** (repeated instructions detection, pattern identification, feature recommendations)
-- **Privacy & performance** (local analysis, facet caching, code pattern focus vs content)
+**Contenido clave**:
+- **Pipeline de análisis de 7 etapas** (filtrado de sesiones → resumen de transcripciones → extracción de facetas → análisis agregado → resumen ejecutivo → generación de reporte)
+- **Sistema de clasificación por facetas** (13 tipos de objetivo, 6 niveles de satisfacción, 4 estados de resultado, 12 tipos de fricción, 5 niveles de utilidad, 5 tipos de sesión, 7 categorías de éxito)
+- **Especificaciones técnicas** (Claude Haiku, 8,192 max tokens, 50 sesiones por ejecución, sistema de caching, ubicaciones de almacenamiento)
+- **Características del análisis** (detección de instrucciones repetidas, identificación de patrones, recomendaciones de features)
+- **Privacidad y rendimiento** (análisis local, caching de facetas, enfoque en patrones de código vs contenido)
 
-**Depth**: ~1,500 words, technical specification level (not user tutorial)
-
----
-
-## 2. Initial Scoring: 4/5 (High Value)
-
-| Score | Signification | Action |
-|-------|---------------|--------|
-| 5 | Critical - Must integrate immediately | < 24h |
-| **4** | **High Value - Major improvement** | **< 1 week** |
-| 3 | Moderate - Useful addition | When time available |
-| 2 | Marginal - Secondary info | Minimal mention or skip |
-| 1 | Low - Reject | - |
-
-### Justification
-
-**Points forts**:
-- ✅ **Comprehensive technical architecture** - 7-stage pipeline fully documented
-- ✅ **Facets system detailed** - All classification categories enumerated (13 goals, 12 friction types, 7 success categories)
-- ✅ **Actionable specifications** - Storage paths, model details, token limits, caching behavior
-- ✅ **Implementation depth** - Explains chunking (25K chars), filtering rules (min 2 messages, 1 min duration), caching strategy
-- ✅ **Fills major guide gap** - `/insights` was completely undocumented before this
-- ✅ **Source credibility** - Technical deep dive, not marketing content
-
-**Comparaison avec post Kajan**:
-- Post Kajan (2/5): "ça existe, teste-le" = 0% technique
-- Deep dive Zolkos (4/5): Pipeline + facets + specs + caching = 95% technique
-
-**Pourquoi 4/5 et pas 5/5**:
-- ❌ Pas de screenshots du rapport HTML (décrit mais pas montré)
-- ❌ Pas d'exemples de prompts utilisés pour l'analyse
-- ❌ Pas de guidance utilisateur (comment interpréter le rapport, quelles actions prendre)
-- ❌ Aucune mention de limitations ou edge cases
-- ⚠️ Discrepancy: Says "max 4,096 output tokens" in Stage 3 but "8,192 max tokens" in specs (need to verify which is correct)
-
-**Score 4/5** = High value technical resource qui mérite intégration rapide, mais pas critique (5/5) car manque guidance utilisateur et exemples visuels.
+**Profundidad**: ~1,500 palabras, nivel de especificación técnica (no tutorial de usuario)
 
 ---
 
-## 3. Comparative Analysis
+## 2. Puntuación inicial: 4/5 (Alto valor)
 
-### Comparison avec notre guide (v3.23.1, post-documentation)
+| Puntuación | Significado | Acción |
+|------------|-------------|--------|
+| 5 | Crítico - Integrar inmediatamente | < 24h |
+| **4** | **Alto valor - Mejora mayor** | **< 1 semana** |
+| 3 | Moderado - Adición útil | Cuando haya tiempo disponible |
+| 2 | Marginal - Info secundaria | Mención mínima u omitir |
+| 1 | Bajo - Rechazar | - |
 
-| Aspect | Deep dive Zolkos | Notre guide (après doc /insights) |
-|--------|------------------|-----------------------------------|
-| **Pipeline architecture** | ✅ 7 étapes détaillées | ⚠️ Mentionné génériquement (pas détaillé) |
-| **Facets system** | ✅ 13 goals, 12 friction types, 7 success, 6 satisfaction | ❌ Non documenté |
-| **Technical specs** | ✅ Haiku, 8192 tokens, 50 sessions, storage paths | ✅ Documenté (basé sur usage réel) |
-| **Caching system** | ✅ facets/<session-id>.json, incremental | ❌ Non mentionné |
-| **Report structure** | ⚠️ Énumère sections mais pas de détail | ✅ 8 sections détaillées + interactive elements |
-| **User guidance** | ❌ Architecture focus, pas usage | ✅ How to use, when to run, interpretation |
-| **Integration examples** | ❌ Absent | ✅ Monthly optimization, git cross-ref, ccboard combo |
-| **Limitations** | ❌ Non mentionnées | ✅ Requires history, recency bias, model-estimated satisfaction |
+### Justificación
 
-**Complémentarité**:
-- **Zolkos** = Architecture interne (pipeline, facets, caching)
-- **Notre guide** = Usage externe (how to, when, interpret, integrate)
-- **Ensemble** = Documentation complète (architecture + pratique)
+**Puntos fuertes**:
+- ✅ **Arquitectura técnica completa** - Pipeline de 7 etapas completamente documentado
+- ✅ **Sistema de facetas detallado** - Todas las categorías de clasificación enumeradas (13 objetivos, 12 tipos de fricción, 7 categorías de éxito)
+- ✅ **Especificaciones accionables** - Rutas de almacenamiento, detalles del modelo, límites de tokens, comportamiento de caching
+- ✅ **Profundidad de implementación** - Explica chunking (25K caracteres), reglas de filtrado (mín 2 mensajes, 1 min de duración), estrategia de caching
+- ✅ **Llena una brecha mayor de la guía** - `/insights` no estaba documentado antes de esto
+- ✅ **Credibilidad de la fuente** - Deep dive técnico, no contenido de marketing
+
+**Comparación con el post de Kajan**:
+- Post de Kajan (2/5): "esto existe, pruébalo" = 0% técnico
+- Deep dive de Zolkos (4/5): Pipeline + facetas + specs + caching = 95% técnico
+
+**Por qué 4/5 y no 5/5**:
+- ❌ Sin screenshots del reporte HTML (descrito pero no mostrado)
+- ❌ Sin ejemplos de prompts usados para el análisis
+- ❌ Sin guía para el usuario (cómo interpretar el reporte, qué acciones tomar)
+- ❌ Sin mención de limitaciones o casos límite
+- ⚠️ Discrepancia: Dice "max 4,096 output tokens" en la Etapa 3 pero "8,192 max tokens" en las specs (necesita verificación)
+
+**Puntuación 4/5** = Recurso técnico de alto valor que merece integración rápida, pero no crítico (5/5) por la falta de guía de usuario y ejemplos visuales.
+
+---
+
+## 3. Análisis comparativo
+
+### Comparación con nuestra guía (v3.23.1, post-documentación)
+
+| Aspecto | Deep dive de Zolkos | Nuestra guía (después de documentar /insights) |
+|---------|---------------------|------------------------------------------------|
+| **Arquitectura del pipeline** | ✅ 7 etapas detalladas | ⚠️ Mencionado genéricamente (no detallado) |
+| **Sistema de facetas** | ✅ 13 objetivos, 12 tipos de fricción, 7 éxito, 6 satisfacción | ❌ No documentado |
+| **Specs técnicas** | ✅ Haiku, 8192 tokens, 50 sesiones, rutas de almacenamiento | ✅ Documentado (basado en uso real) |
+| **Sistema de caching** | ✅ facets/<session-id>.json, incremental | ❌ No mencionado |
+| **Estructura del reporte** | ⚠️ Enumera secciones pero sin detalle | ✅ 8 secciones detalladas + elementos interactivos |
+| **Guía de usuario** | ❌ Enfoque en arquitectura, no uso | ✅ Cómo usar, cuándo ejecutar, interpretación |
+| **Ejemplos de integración** | ❌ Ausente | ✅ Optimización mensual, cross-ref git, combo ccboard |
+| **Limitaciones** | ❌ No mencionadas | ✅ Requiere historial, sesgo de recencia, satisfacción estimada por modelo |
+
+**Complementariedad**:
+- **Zolkos** = Arquitectura interna (pipeline, facetas, caching)
+- **Nuestra guía** = Uso externo (cómo, cuándo, interpretar, integrar)
+- **Juntos** = Documentación completa (arquitectura + práctica)
 
 ---
 
 ## 4. Fact-Check
 
-| Claim | Verified | Source | Notes |
-|-------|----------|--------|-------|
-| 7-stage pipeline | ✅ | Confirmed by report structure | Matches observed report sections |
-| Claude Haiku used | ✅ | Technical specs section | Consistent with fast, cost-effective analysis |
-| 50 sessions per run | ✅ | Confirmed in technical specs | Matches observed behavior |
-| Storage: ~/.claude/usage-data/ | ✅ | Confirmed by actual report location | report.html + facets/ subdirectory |
-| **Max tokens: 8,192** | ⚠️ | **Discrepancy** | Article says "4,096 output tokens" (Stage 3) but "8,192 max tokens" (specs) |
-| Facet caching | ✅ | Logical (performance optimization) | Explains fast subsequent runs |
-| 13 goal categories | ✅ | Enumerated list | Debug, Implement, Fix Bug, Write Script, Refactor, Configure, PR/Commit, Analyze, Understand, Tests, Docs, Deploy, Cache Warmup |
-| 12 friction types | ✅ | Enumerated list | Misunderstood, wrong approach, buggy code, user rejection, blocked, early stop, wrong files, over-engineering, slow/verbose, tool failures, unclear, external |
-| Session filtering rules | ✅ | Detailed (min 2 messages, 1 min) | Explains why some sessions excluded |
-| Transcript chunking | ✅ | 25K chars per chunk for >30K sessions | Handles long sessions |
+| Afirmación | Verificada | Fuente | Notas |
+|------------|-----------|--------|-------|
+| Pipeline de 7 etapas | ✅ | Confirmado por estructura del reporte | Coincide con secciones observadas del reporte |
+| Claude Haiku utilizado | ✅ | Sección de specs técnicas | Consistente con análisis rápido y costo-efectivo |
+| 50 sesiones por ejecución | ✅ | Confirmado en specs técnicas | Coincide con comportamiento observado |
+| Almacenamiento: ~/.claude/usage-data/ | ✅ | Confirmado por ubicación real del reporte | report.html + subdirectorio facets/ |
+| **Max tokens: 8,192** | ⚠️ | **Discrepancia** | El artículo dice "4,096 output tokens" (Etapa 3) pero "8,192 max tokens" (specs) |
+| Caching de facetas | ✅ | Lógico (optimización de rendimiento) | Explica las ejecuciones rápidas subsiguientes |
+| 13 categorías de objetivo | ✅ | Lista enumerada | Debug, Implement, Fix Bug, Write Script, Refactor, Configure, PR/Commit, Analyze, Understand, Tests, Docs, Deploy, Cache Warmup |
+| 12 tipos de fricción | ✅ | Lista enumerada | Misunderstood, wrong approach, buggy code, user rejection, blocked, early stop, wrong files, over-engineering, slow/verbose, tool failures, unclear, external |
+| Reglas de filtrado de sesiones | ✅ | Detalladas (mín 2 mensajes, 1 min) | Explica por qué algunas sesiones son excluidas |
+| Chunking de transcripciones | ✅ | 25K caracteres por chunk para sesiones >30K | Maneja sesiones largas |
 
-**Corrections needed**:
-- ⚠️ Token limit discrepancy (4,096 vs 8,192) — Need to verify which is correct
-  - Stage 3: "Claude Haiku (max 4,096 output tokens)"
-  - Technical Specifications: "Max tokens per prompt: 8,192"
-  - **Hypothesis**: 8,192 INPUT tokens, 4,096 OUTPUT tokens (standard Haiku limits)
+**Correcciones necesarias**:
+- ⚠️ Discrepancia en límite de tokens (4,096 vs 8,192) — Necesita verificación
+  - Etapa 3: "Claude Haiku (max 4,096 output tokens)"
+  - Especificaciones técnicas: "Max tokens per prompt: 8,192"
+  - **Hipótesis**: 8,192 tokens de INPUT, 4,096 tokens de OUTPUT (límites estándar de Haiku)
 
 ---
 
-## 5. Technical Challenge (by technical-writer agent)
+## 5. Challenge técnico (por agente technical-writer)
 
-### Challenge Questions
+### Preguntas del challenge
 
-**Q1**: "Score 4/5 pour un article technique complet sur un sujet non-documenté. Pourquoi pas 5/5?"
+**P1**: "Puntuación 4/5 para un artículo técnico completo sobre un tema no documentado. ¿Por qué no 5/5?"
 
-**A1**: Distinction entre **architecture interne** vs **impact utilisateur**:
-- **Architecture (Zolkos)**: 95% complet (pipeline, facets, specs)
-- **User value (manquant)**: 0% guidance pratique (comment interpréter, quelles actions, quand l'utiliser)
-- **Score 5/5** nécessite: Technical depth + Actionable guidance + Visual examples
-- **Score 4/5** = Excellent technical documentation mais manque couche pratique
+**R1**: Distinción entre **arquitectura interna** vs **impacto en el usuario**:
+- **Arquitectura (Zolkos)**: 95% completa (pipeline, facetas, specs)
+- **Valor para el usuario (faltante)**: 0% guía práctica (cómo interpretar, qué acciones, cuándo usarlo)
+- **Puntuación 5/5** requiere: Profundidad técnica + Guía accionable + Ejemplos visuales
+- **Puntuación 4/5** = Excelente documentación técnica pero falta la capa práctica
 
-**Analogie**: C'est comme avoir les specs PostgreSQL (excellent) sans guide "How to optimize your queries" (manquant).
+**Analogía**: Es como tener las specs de PostgreSQL (excelente) sin una guía "Cómo optimizar tus queries" (faltante).
 
-**Q2**: "Le guide documente déjà /insights après notre travail. La valeur de Zolkos n'est-elle pas réduite?"
+**P2**: "La guía ya documenta /insights después de nuestro trabajo. ¿El valor de Zolkos no se reduce?"
 
-**A2**: **Non, complémentarité forte**:
+**R2**: **No, complementariedad fuerte**:
 
-| Dimension | Notre doc (générique) | Zolkos (architecture) |
+| Dimensión | Nuestra doc (genérica) | Zolkos (arquitectura) |
 |-----------|----------------------|----------------------|
-| **What it does** | ✅ User perspective | ✅ System perspective |
-| **How it works** | ❌ Black box | ✅ 7-stage pipeline |
-| **Why these insights** | ❌ Mystère | ✅ Facets classification |
-| **Performance** | ❌ Non abordé | ✅ Caching system |
-| **How to use** | ✅ Detailed | ❌ Absent |
+| **Qué hace** | ✅ Perspectiva del usuario | ✅ Perspectiva del sistema |
+| **Cómo funciona** | ❌ Caja negra | ✅ Pipeline de 7 etapas |
+| **Por qué estos insights** | ❌ Misterio | ✅ Clasificación por facetas |
+| **Rendimiento** | ❌ No abordado | ✅ Sistema de caching |
+| **Cómo usarlo** | ✅ Detallado | ❌ Ausente |
 
-**Valeur ajoutée**: Permet aux power users de comprendre:
-- Pourquoi certaines sessions sont exclues (min 2 messages, 1 min)
-- Comment optimiser pour meilleure analyse (éviter sessions <2 messages)
-- Quelles catégories de friction sont trackées (12 types → savoir lesquelles éviter)
-- Pourquoi le rapport est rapide après première run (facet caching)
+**Valor agregado**: Permite a los power users entender:
+- Por qué ciertas sesiones son excluidas (mín 2 mensajes, 1 min)
+- Cómo optimizar para mejor análisis (evitar sesiones <2 mensajes)
+- Qué categorías de fricción se rastrean (12 tipos → saber cuáles evitar)
+- Por qué el reporte es rápido después de la primera ejecución (caching de facetas)
 
-**Q3**: "Devrait-on intégrer toute l'architecture dans le guide ou juste référencer Zolkos?"
+**P3**: "¿Deberíamos integrar toda la arquitectura en la guía o solo referenciar a Zolkos?"
 
-**A3**: **Hybrid approach optimal**:
+**R3**: **Enfoque híbrido óptimo**:
 
-**À intégrer dans le guide**:
-- ✅ Facets categories (13 goals, 12 friction types) → Aide interprétation rapport
-- ✅ Session filtering rules (min 2 messages, 1 min) → Explique pourquoi sessions manquantes
-- ✅ Caching behavior → Explique pourquoi 2e run rapide
-- ✅ Storage structure (facets/, report.html) → Troubleshooting
+**A integrar en la guía**:
+- ✅ Categorías de facetas (13 objetivos, 12 tipos de fricción) → Ayuda a interpretar el reporte
+- ✅ Reglas de filtrado de sesiones (mín 2 mensajes, 1 min) → Explica por qué faltan sesiones
+- ✅ Comportamiento de caching → Explica por qué la 2da ejecución es rápida
+- ✅ Estructura de almacenamiento (facets/, report.html) → Troubleshooting
 
-**À référencer comme source externe**:
-- Pipeline stages 1-7 (détail implémentation) → Trop technique pour guide utilisateur
-- Transcript chunking logic → Implementation detail
-- Model prompts → Proprietary/complex
+**A referenciar como fuente externa**:
+- Etapas del pipeline 1-7 (detalle de implementación) → Demasiado técnico para guía de usuario
+- Lógica de chunking de transcripciones → Detalle de implementación
+- Prompts del modelo → Propietario/complejo
 
-**Format recommandé**:
+**Formato recomendado**:
 ```markdown
 ### How /insights Works (Architecture Overview)
 
@@ -174,43 +174,43 @@ Results cached in `~/.claude/usage-data/facets/` for fast subsequent runs.
 Source: [Zolkos Technical Deep Dive](url)
 ```
 
-**Q4**: "Discrepancy 4,096 vs 8,192 tokens — Impact sur la documentation?"
+**P4**: "Discrepancia 4,096 vs 8,192 tokens — ¿Impacto en la documentación?"
 
-**A4**: **Clarification nécessaire**:
-- **Hypothesis probable**: 8,192 INPUT tokens, 4,096 OUTPUT tokens (Haiku standard)
-- **Impact guide**: Documenter "up to 8,192 tokens per analysis pass" (INPUT)
-- **Action**: Vérifier dans CHANGELOG officiel Claude Code ou tester empiriquement
+**R4**: **Clarificación necesaria**:
+- **Hipótesis probable**: 8,192 tokens de INPUT, 4,096 tokens de OUTPUT (Haiku estándar)
+- **Impacto en la guía**: Documentar "up to 8,192 tokens per analysis pass" (INPUT)
+- **Acción**: Verificar en el CHANGELOG oficial de Claude Code o probar empíricamente
 
-**Pas bloquant**: La valeur reste identique (architecture compréhensible), juste précision à affiner.
+**No bloqueante**: El valor se mantiene idéntico (arquitectura comprensible), solo precisión a afinar.
 
-### Adjusted Score After Challenge
+### Puntuación ajustada después del challenge
 
-**Score maintenu**: **4/5** (High Value)
+**Puntuación mantenida**: **4/5** (Alto valor)
 
-**Rationale confirmée**:
-- Architecture technique excellente (95% complet)
-- Complémentaire avec notre doc utilisateur
-- Manque guidance pratique + screenshots pour 5/5
-- Discrepancy tokens mineure (clarifiable)
+**Justificación confirmada**:
+- Arquitectura técnica excelente (95% completa)
+- Complementaria con nuestra doc de usuario
+- Falta guía práctica + screenshots para 5/5
+- Discrepancia de tokens menor (clarificable)
 
 ---
 
-## 6. Integration Decision
+## 6. Decisión de integración
 
-### Decision: **INTEGRATE** ✅ (avec hybrid approach)
+### Decisión: **INTEGRAR** ✅ (con enfoque híbrido)
 
-**Rationale**:
-1. **Fills architecture gap** - Notre doc explique usage, Zolkos explique fonctionnement interne
-2. **Power user value** - Comprendre facets → optimiser workflows pour meilleure analyse
-3. **Troubleshooting aid** - Session filtering rules expliquent pourquoi certaines sessions absentes
-4. **Credible source** - Technical deep dive, pas marketing fluff
-5. **Complementary not redundant** - Architecture (Zolkos) + Usage (notre guide) = complet
+**Justificación**:
+1. **Llena la brecha de arquitectura** - Nuestra doc explica el uso, Zolkos explica el funcionamiento interno
+2. **Valor para power users** - Entender las facetas → optimizar workflows para mejor análisis
+3. **Ayuda al troubleshooting** - Las reglas de filtrado de sesiones explican por qué ciertas sesiones están ausentes
+4. **Fuente creíble** - Deep dive técnico, no marketing fluff
+5. **Complementario no redundante** - Arquitectura (Zolkos) + Uso (nuestra guía) = completo
 
-### Integration Strategy
+### Estrategia de integración
 
-**Phase 1: Architecture Overview dans guide (< 1 week)**
+**Fase 1: Overview de arquitectura en la guía (< 1 semana)**
 
-Ajouter sous-section "How /insights Works" dans Section 6.1:
+Agregar subsección "How /insights Works" en la Sección 6.1:
 
 ```markdown
 ### How /insights Works (Architecture Overview)
@@ -267,9 +267,9 @@ Understanding these categories helps interpret the report:
 **Source**: [Zolkos Technical Deep Dive](https://www.zolkos.com/2026/02/04/deep-dive-how-claude-codes-insights-command-works.html)
 ```
 
-**Phase 2: Reference dans Troubleshooting (optionnel)**
+**Fase 2: Referencia en Troubleshooting (opcional)**
 
-Ajouter FAQ:
+Agregar FAQ:
 ```markdown
 **Q: Why are some of my sessions missing from /insights?**
 
@@ -282,7 +282,7 @@ A: The analysis filters out:
 This focuses the report on meaningful interactions. To ensure sessions are included, avoid extremely short exchanges.
 ```
 
-**Phase 3: Update resource evaluation index**
+**Fase 3: Actualizar índice de evaluación de recursos**
 
 ```markdown
 | **Zolkos** (/insights deep dive) | 4/5 | **4/5** | ✅ Integrated (architecture section) | [zolkos-insights-deep-dive.md](./zolkos-insights-deep-dive.md) |
@@ -290,78 +290,78 @@ This focuses the report on meaningful interactions. To ensure sessions are inclu
 
 ---
 
-## 7. Implementation Notes
+## 7. Notas de implementación
 
-### What to integrate
+### Qué integrar
 
-**High priority** (do now):
-- ✅ Facets categories (all 6 classification systems)
-- ✅ Session filtering rules (min 2 messages, 1 min)
-- ✅ Storage paths + caching behavior
-- ✅ Technical specs (Haiku, 8192 tokens, 50 sessions)
-- ✅ Source attribution with link
+**Alta prioridad** (hacer ahora):
+- ✅ Categorías de facetas (los 6 sistemas de clasificación)
+- ✅ Reglas de filtrado de sesiones (mín 2 mensajes, 1 min)
+- ✅ Rutas de almacenamiento + comportamiento de caching
+- ✅ Specs técnicas (Haiku, 8192 tokens, 50 sesiones)
+- ✅ Atribución de fuente con enlace
 
-**Medium priority** (later):
-- Pipeline stages overview (simplified)
-- Troubleshooting FAQ (why sessions excluded)
+**Prioridad media** (después):
+- Overview de etapas del pipeline (simplificado)
+- FAQ de troubleshooting (por qué se excluyen sesiones)
 
-**Low priority** (reference only):
-- Stage-by-stage implementation details
-- Prompt engineering specifics
-- Transcript chunking algorithm
+**Baja prioridad** (solo referencia):
+- Detalles de implementación etapa por etapa
+- Especificidades de prompt engineering
+- Algoritmo de chunking de transcripciones
 
-### Where to integrate
+### Dónde integrar
 
-**Primary location**: Section 6.1 "The /insights Command"
-- Add new subsection "### How /insights Works (Architecture Overview)"
-- Insert after "#### Technical Details" subsection
-- Before "#### Limitations" subsection
+**Ubicación primaria**: Sección 6.1 "The /insights Command"
+- Agregar nueva subsección "### How /insights Works (Architecture Overview)"
+- Insertar después de la subsección "#### Technical Details"
+- Antes de la subsección "#### Limitations"
 
-**Secondary mentions**:
-- Section 9 (Troubleshooting): FAQ about missing sessions
-- machine-readable/reference.yaml: Add facets categories as reference
+**Menciones secundarias**:
+- Sección 9 (Troubleshooting): FAQ sobre sesiones faltantes
+- machine-readable/reference.yaml: Agregar categorías de facetas como referencia
 
-### Token budget estimate
+### Estimación de presupuesto de tokens
 
-Integration adds ~800 tokens to guide (facets tables + architecture overview).
+La integración agrega ~800 tokens a la guía (tablas de facetas + overview de arquitectura).
 
-**Trade-off acceptable**: Architecture transparency > brevity for power user command.
-
----
-
-## 8. Related Resources
-
-| Resource | Priority | Status | Estimated Score |
-|----------|----------|--------|-----------------|
-| **Zolkos deep dive** | 🔴 High | **✅ Evaluated** | **4/5** |
-| Kajan Siva post | ⚪ Low | ✅ Evaluated | 2/5 |
-| Claude Code CHANGELOG (identify release) | 🟡 Medium | ⏳ Pending | N/A (official source) |
+**Compromiso aceptable**: Transparencia arquitectónica > brevedad para un comando de power users.
 
 ---
 
-## 9. Final Metadata
+## 8. Recursos relacionados
 
-**Initial Score**: 4/5
-**Final Score**: 4/5
-**Decision**: Integrate ✅
-**Confidence**: High
-
-**Integration Timeline**:
-1. ✅ Evaluation complete (2026-02-06)
-2. ⏳ Add architecture overview to guide (< 1 week)
-3. ⏳ Update resource evaluation index
-4. ⏳ Optional: FAQ in troubleshooting
-
-**Next Actions**:
-1. ✅ Evaluation documented
-2. ⏳ Integrate facets + architecture in Section 6.1
-3. ⏳ Verify token discrepancy (4,096 vs 8,192)
-4. ⏳ Check CHANGELOG for /insights release version
-
-**Archive Location**: `docs/resource-evaluations/zolkos-insights-deep-dive.md`
+| Recurso | Prioridad | Estado | Puntuación estimada |
+|---------|----------|--------|---------------------|
+| **Deep dive de Zolkos** | Alta | **✅ Evaluado** | **4/5** |
+| Post de Kajan Siva | Baja | ✅ Evaluado | 2/5 |
+| CHANGELOG de Claude Code (identificar release) | Media | ⏳ Pendiente | N/A (fuente oficial) |
 
 ---
 
-**Evaluation complete**: 2026-02-06
+## 9. Metadatos finales
 
-**Attribution**: Rob Zolkos, [zolkos.com](https://www.zolkos.com/2026/02/04/deep-dive-how-claude-codes-insights-command-works.html)
+**Puntuación inicial**: 4/5
+**Puntuación final**: 4/5
+**Decisión**: Integrar ✅
+**Confianza**: Alta
+
+**Cronograma de integración**:
+1. ✅ Evaluación completa (2026-02-06)
+2. ⏳ Agregar overview de arquitectura a la guía (< 1 semana)
+3. ⏳ Actualizar índice de evaluación de recursos
+4. ⏳ Opcional: FAQ en troubleshooting
+
+**Próximas acciones**:
+1. ✅ Evaluación documentada
+2. ⏳ Integrar facetas + arquitectura en Sección 6.1
+3. ⏳ Verificar discrepancia de tokens (4,096 vs 8,192)
+4. ⏳ Verificar CHANGELOG para versión de release de /insights
+
+**Ubicación del archivo**: `docs/resource-evaluations/zolkos-insights-deep-dive.md`
+
+---
+
+**Evaluación completa**: 2026-02-06
+
+**Atribución**: Rob Zolkos, [zolkos.com](https://www.zolkos.com/2026/02/04/deep-dive-how-claude-codes-insights-command-works.html)

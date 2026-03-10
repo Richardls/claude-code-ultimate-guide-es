@@ -1,68 +1,68 @@
 ---
-title: "claude-mem Plugin Template"
-description: "Automatic persistent memory plugin capturing tool calls and decisions across sessions"
+title: "Plantilla del Plugin claude-mem"
+description: "Plugin de memoria persistente automática que captura llamadas a herramientas y decisiones entre sesiones"
 tags: [plugin, memory, integration]
 ---
 
-# claude-mem Plugin Template
+# Plantilla del Plugin claude-mem
 
-**Purpose**: Automatic persistent memory across Claude Code sessions
-**Repository**: https://github.com/thedotmack/claude-mem
-**Type**: Official plugin (26.5k+ stars)
-**License**: AGPL-3.0 + PolyForm Noncommercial
-
----
-
-## What It Does
-
-claude-mem automatically captures **everything Claude does** during your coding sessions:
-- Tool calls (Read, Edit, Bash, Grep, etc.)
-- Observations and discoveries
-- Architectural decisions
-- File modifications
-
-Then **intelligently injects** relevant context when you reconnect to the project.
-
-**Result**: No more "what did we do last time?" → Claude remembers.
+**Propósito**: Memoria persistente automática entre sesiones de Claude Code
+**Repositorio**: https://github.com/thedotmack/claude-mem
+**Tipo**: Plugin oficial (26.5k+ estrellas)
+**Licencia**: AGPL-3.0 + PolyForm Noncommercial
 
 ---
 
-## Installation
+## Qué Hace
 
-### Via Plugin Marketplace (Recommended)
+claude-mem captura automáticamente **todo lo que Claude hace** durante tus sesiones de programación:
+- Llamadas a herramientas (Read, Edit, Bash, Grep, etc.)
+- Observaciones y descubrimientos
+- Decisiones arquitectónicas
+- Modificaciones de archivos
+
+Luego **inyecta de manera inteligente** el contexto relevante cuando te reconectas al proyecto.
+
+**Resultado**: No más "¿qué hicimos la última vez?" → Claude recuerda.
+
+---
+
+## Instalación
+
+### Vía Plugin Marketplace (Recomendado)
 
 ```bash
-# Add marketplace
+# Agregar marketplace
 /plugin marketplace add thedotmack/claude-mem
 
-# Install plugin
+# Instalar plugin
 /plugin install claude-mem
 
-# Restart Claude Code
+# Reiniciar Claude Code
 exit
 claude
 ```
 
-### Manual Installation
+### Instalación Manual
 
 ```bash
-# Clone repository
+# Clonar repositorio
 git clone https://github.com/thedotmack/claude-mem.git ~/.claude/plugins/claude-mem
 
-# Install dependencies
+# Instalar dependencias
 cd ~/.claude/plugins/claude-mem
 bun install
 
-# Restart Claude Code
+# Reiniciar Claude Code
 ```
 
 ---
 
-## Configuration
+## Configuración
 
-### Default Configuration
+### Configuración por Defecto
 
-claude-mem works **out of the box** with sensible defaults:
+claude-mem funciona **directamente** con valores por defecto sensatos:
 
 ```json
 {
@@ -84,9 +84,9 @@ claude-mem works **out of the box** with sensible defaults:
 }
 ```
 
-### Custom Configuration
+### Configuración Personalizada
 
-Create `~/.claude-mem/config.json`:
+Crea `~/.claude-mem/config.json`:
 
 ```json
 {
@@ -109,102 +109,102 @@ Create `~/.claude-mem/config.json`:
 }
 ```
 
-**Options**:
+**Opciones**:
 
-| Option | Values | Description |
-|--------|--------|-------------|
-| `compression.enabled` | true/false | Enable AI compression (default: true) |
-| `compression.summaryLength` | short/medium/long | Summary verbosity |
-| `privacy.autoDetectSecrets` | true/false | Auto-detect API keys (default: false) |
-| `storage.maxObservations` | number | Max observations to store |
-| `storage.retentionDays` | number | Auto-delete after N days |
+| Opción | Valores | Descripción |
+|--------|---------|-------------|
+| `compression.enabled` | true/false | Habilitar compresión con IA (por defecto: true) |
+| `compression.summaryLength` | short/medium/long | Verbosidad del resumen |
+| `privacy.autoDetectSecrets` | true/false | Auto-detectar API keys (por defecto: false) |
+| `storage.maxObservations` | número | Máximo de observaciones a almacenar |
+| `storage.retentionDays` | número | Auto-eliminar después de N días |
 
 ---
 
-## Usage
+## Uso
 
-### Automatic Capture (Default Behavior)
+### Captura Automática (Comportamiento por Defecto)
 
-**No commands needed** — claude-mem automatically:
+**No se necesitan comandos** — claude-mem automáticamente:
 
-1. **Captures** tool usage via lifecycle hooks
-2. **Compresses** observations with AI summaries
-3. **Indexes** via Chroma vector database
-4. **Injects** relevant context at session start
+1. **Captura** el uso de herramientas vía lifecycle hooks
+2. **Comprime** las observaciones con resúmenes de IA
+3. **Indexa** vía base de datos vectorial Chroma
+4. **Inyecta** contexto relevante al inicio de sesión
 
-**Example Session Flow**:
+**Ejemplo de Flujo de Sesión**:
 
 ```
-Session 1 (Day 1):
+Sesión 1 (Día 1):
 User: "Explore auth module"
-Claude: [Reads auth.service.ts, session.middleware.ts]
-claude-mem: [Captures] "Auth exploration: JWT validation, session middleware"
+Claude: [Lee auth.service.ts, session.middleware.ts]
+claude-mem: [Captura] "Exploración de auth: validación JWT, middleware de sesión"
 
-Session 2 (Day 2):
-Claude: [Auto-injected]
-"Previously: Explored auth module.
- Files: auth.service.ts, session.middleware.ts
- Key finding: JWT validation in validateToken()"
+Sesión 2 (Día 2):
+Claude: [Auto-inyectado]
+"Anteriormente: Exploró módulo de auth.
+ Archivos: auth.service.ts, session.middleware.ts
+ Hallazgo clave: Validación JWT en validateToken()"
 User: "Refactor auth to use jose library"
-Claude: [Already has context, no re-reading]
+Claude: [Ya tiene contexto, sin re-lectura]
 ```
 
 ---
 
-### Natural Language Search (Skill)
+### Búsqueda en Lenguaje Natural (Skill)
 
-Search your session history using natural language:
+Busca en tu historial de sesiones usando lenguaje natural:
 
 ```bash
-# Search for specific topics
+# Buscar temas específicos
 "Search my memory for authentication decisions"
 "What files did we modify for the payment bug?"
 "Remind me why we chose Zod over Yup"
 "Show me all sessions where we worked on the API"
 ```
 
-The skill returns:
-- Matching sessions with summaries
-- Relevant observations
-- File modification history
-- Architectural decisions
+El skill devuelve:
+- Sesiones coincidentes con resúmenes
+- Observaciones relevantes
+- Historial de modificación de archivos
+- Decisiones arquitectónicas
 
 ---
 
-### Web Dashboard
+### Dashboard Web
 
-Access real-time UI at `http://localhost:37777`:
+Accede a la interfaz en tiempo real en `http://localhost:37777`:
 
 ```bash
-# Open dashboard
+# Abrir dashboard
 open http://localhost:37777
 
-# Features:
-# - Timeline view (all sessions chronologically)
-# - Natural language search bar
-# - Observation details (tool calls + results)
-# - Session statistics (duration, tool usage, files modified)
-# - Export/import functionality
+# Funcionalidades:
+# - Vista de línea de tiempo (todas las sesiones cronológicamente)
+# - Barra de búsqueda en lenguaje natural
+# - Detalles de observaciones (llamadas a herramientas + resultados)
+# - Estadísticas de sesión (duración, uso de herramientas, archivos modificados)
+# - Funcionalidad de exportar/importar
 ```
 
-**Dashboard Sections**:
+**Secciones del Dashboard**:
 
-| Section | Description |
+| Sección | Descripción |
 |---------|-------------|
-| **Timeline** | Chronological view of all sessions |
-| **Search** | Natural language query interface |
-| **Sessions** | List view with filters |
-| **Statistics** | Usage analytics and trends |
-| **Settings** | Privacy controls, storage management |
+| **Timeline** | Vista cronológica de todas las sesiones |
+| **Search** | Interfaz de consulta en lenguaje natural |
+| **Sessions** | Vista en lista con filtros |
+| **Statistics** | Analítica de uso y tendencias |
+| **Settings** | Controles de privacidad, gestión de almacenamiento |
 
 ---
 
-### Privacy Controls
+### Controles de Privacidad
 
-#### Using `<private>` Tags
+#### Usando Tags `<private>`
 
 ```markdown
-<!-- In your prompts -->
+<!-- En tus prompts -->
 Modify the database connection to use:
 <private>
 Host: prod-db-123.aws.com
@@ -213,64 +213,64 @@ Password: super-secret-password
 API Key: sk-1234567890abcdef
 </private>
 
-<!-- claude-mem excludes content between <private> tags -->
+<!-- claude-mem excluye el contenido entre tags <private> -->
 ```
 
-#### Manually Exclude Observations
+#### Eliminar Observaciones Manualmente
 
 ```bash
-# Delete specific observation
+# Eliminar observación específica
 curl -X DELETE http://localhost:37777/api/observations/obs_123
 
-# Clear all observations for a session
+# Eliminar todas las observaciones de una sesión
 curl -X DELETE http://localhost:37777/api/sessions/session_456/observations
 ```
 
-#### Data Location
+#### Ubicación de los Datos
 
 ```bash
-# Database location
+# Ubicación de la base de datos
 ~/.claude-mem/claude-mem.db
 
-# Chroma index
+# Índice Chroma
 ~/.claude-mem/chroma/
 
-# View database size
+# Ver tamaño de la base de datos
 du -sh ~/.claude-mem/
 ```
 
 ---
 
-## Advanced Features
+## Funcionalidades Avanzadas
 
-### Progressive Disclosure
+### Divulgación Progresiva
 
-claude-mem uses a 3-layer approach to minimize tokens:
+claude-mem usa un enfoque de 3 capas para minimizar tokens:
 
 ```
-Layer 1: Search (50-100 tokens)
-├─ Query: "Find authentication work"
-├─ Returns: 5 session summaries
+Capa 1: Búsqueda (50-100 tokens)
+├─ Consulta: "Find authentication work"
+├─ Devuelve: 5 resúmenes de sesión
 │
-Layer 2: Timeline (500-1000 tokens)
-├─ Query: "Show session abc123 timeline"
-├─ Returns: Observation list
+Capa 2: Línea de Tiempo (500-1000 tokens)
+├─ Consulta: "Show session abc123 timeline"
+├─ Devuelve: Lista de observaciones
 │
-Layer 3: Details (full context)
-└─ Query: "Get observation obs_456 details"
-    Returns: Complete tool call + result
+Capa 3: Detalles (contexto completo)
+└─ Consulta: "Get observation obs_456 details"
+    Devuelve: Llamada a herramienta completa + resultado
 ```
 
-**Token savings**: ~10x reduction vs loading full history.
+**Ahorro de tokens**: ~10x de reducción vs cargar todo el historial.
 
 ---
 
-### Endless Mode (Beta)
+### Modo Endless (Beta)
 
-Experimental feature for extended sessions:
+Funcionalidad experimental para sesiones extendidas:
 
 ```bash
-# Enable in config
+# Habilitar en configuración
 {
   "experimental": {
     "endlessMode": true
@@ -278,34 +278,34 @@ Experimental feature for extended sessions:
 }
 ```
 
-**Claims** (not independently verified):
-- ~95% context reduction
-- 20x more tool calls before hitting limits
-- Aggressive compression + smart summarization
+**Afirmaciones** (no verificadas independientemente):
+- ~95% de reducción de contexto
+- 20x más llamadas a herramientas antes de alcanzar límites
+- Compresión agresiva + resumen inteligente
 
-⚠️ **Note**: Beta feature, use with caution in production.
+⚠️ **Nota**: Funcionalidad beta, usa con precaución en producción.
 
 ---
 
-### Export/Import
+### Exportar/Importar
 
-**Export session history**:
+**Exportar historial de sesiones**:
 
 ```bash
-# Via dashboard
+# Vía dashboard
 http://localhost:37777/export
 
-# Via CLI
+# Vía CLI
 curl http://localhost:37777/api/export > claude-mem-backup.json
 ```
 
-**Import on another machine**:
+**Importar en otra máquina**:
 
 ```bash
-# Via dashboard
+# Vía dashboard
 http://localhost:37777/import
 
-# Via CLI
+# Vía CLI
 curl -X POST http://localhost:37777/api/import \
   -H "Content-Type: application/json" \
   -d @claude-mem-backup.json
@@ -313,19 +313,19 @@ curl -X POST http://localhost:37777/api/import \
 
 ---
 
-## Cost Considerations
+## Consideraciones de Costo
 
-### API Compression Costs
+### Costos de Compresión de API
 
-| Usage Level | Sessions/Month | Observations | Est. Cost |
-|-------------|----------------|--------------|-----------|
-| **Light** | 10-20 | 200-400 | $0.30-0.60 |
-| **Medium** | 50-80 | 1000-1600 | $1.50-2.40 |
-| **Heavy** | 100-150 | 2000-3000 | $3.00-4.50 |
+| Nivel de Uso | Sesiones/Mes | Observaciones | Costo Est. |
+|--------------|--------------|---------------|------------|
+| **Ligero** | 10-20 | 200-400 | $0.30-0.60 |
+| **Medio** | 50-80 | 1000-1600 | $1.50-2.40 |
+| **Intenso** | 100-150 | 2000-3000 | $3.00-4.50 |
 
-**Formula**: ~$0.15 per 100 observations processed
+**Fórmula**: ~$0.15 por cada 100 observaciones procesadas
 
-**Reducing costs**:
+**Reducir costos**:
 
 ```json
 {
@@ -336,21 +336,21 @@ curl -X POST http://localhost:37777/api/import \
 }
 ```
 
-Batch compression (hourly) reduces API calls vs per-observation compression.
+La compresión por lotes (cada hora) reduce las llamadas a la API vs compresión por observación.
 
 ---
 
-### Storage Costs
+### Costos de Almacenamiento
 
-**Local storage** (SQLite + Chroma):
+**Almacenamiento local** (SQLite + Chroma):
 
-| Usage Level | Storage |
-|-------------|---------|
-| **Light** (10 sessions/week) | 10-20 MB/month |
-| **Medium** (50 sessions/week) | 50-100 MB/month |
-| **Heavy** (100 sessions/week) | 100-200 MB/month |
+| Nivel de Uso | Almacenamiento |
+|--------------|----------------|
+| **Ligero** (10 sesiones/semana) | 10-20 MB/mes |
+| **Medio** (50 sesiones/semana) | 50-100 MB/mes |
+| **Intenso** (100 sesiones/semana) | 100-200 MB/mes |
 
-**Cleanup strategies**:
+**Estrategias de limpieza**:
 
 ```json
 {
@@ -363,148 +363,148 @@ Batch compression (hourly) reduces API calls vs per-observation compression.
 
 ---
 
-## Troubleshooting
+## Solución de Problemas
 
-### Dashboard Not Loading
+### El Dashboard No Carga
 
 ```bash
-# Check if worker is running
+# Verificar si el worker está corriendo
 curl http://localhost:37777/health
-# Expected: {"status":"ok"}
+# Esperado: {"status":"ok"}
 
-# Restart worker
+# Reiniciar worker
 claude-mem restart
 
-# Check logs
+# Revisar logs
 tail -f ~/.claude-mem/logs/worker.log
 ```
 
 ---
 
-### High API Costs
+### Costos de API Altos
 
 ```bash
-# Check observation count
+# Verificar conteo de observaciones
 curl http://localhost:37777/api/stats
-# Returns: {"observations": 5234, "sessions": 123}
+# Devuelve: {"observations": 5234, "sessions": 123}
 
-# If too many observations:
-# 1. Enable batching
-# 2. Increase compression interval
-# 3. Lower retention days
+# Si hay demasiadas observaciones:
+# 1. Habilitar procesamiento por lotes
+# 2. Aumentar el intervalo de compresión
+# 3. Reducir los días de retención
 ```
 
 ---
 
-### Memory Not Injected
+### La Memoria No Se Inyecta
 
 ```bash
-# Verify indexation
+# Verificar indexación
 curl http://localhost:37777/api/index/status
-# Expected: {"indexed": true, "observations": 1234}
+# Esperado: {"indexed": true, "observations": 1234}
 
-# Manually trigger re-indexation
+# Disparar re-indexación manualmente
 curl -X POST http://localhost:37777/api/index/rebuild
 ```
 
 ---
 
-### Database Corruption
+### Corrupción de Base de Datos
 
 ```bash
-# Backup first
+# Respaldar primero
 cp ~/.claude-mem/claude-mem.db ~/.claude-mem/claude-mem.db.backup
 
-# Rebuild index
+# Reconstruir índice
 claude-mem index rebuild
 
-# If still broken, reset (⚠️ loses all data)
+# Si sigue roto, reiniciar (⚠️ pierde todos los datos)
 rm -rf ~/.claude-mem/
 claude-mem init
 ```
 
 ---
 
-## License Considerations
+## Consideraciones de Licencia
 
 ### AGPL-3.0
 
-**What it means**:
+**Qué significa**:
 
-- ✅ Free for personal use
-- ✅ Free for open-source projects
-- ⚠️ Network use = must disclose source
-- ⚠️ Modifications = must disclose source
-- ❌ Can't use in closed-source SaaS without compliance
+- ✅ Gratis para uso personal
+- ✅ Gratis para proyectos open-source
+- ⚠️ Uso en red = debes divulgar el código fuente
+- ⚠️ Modificaciones = debes divulgar el código fuente
+- ❌ No se puede usar en SaaS de código cerrado sin cumplimiento
 
-**Commercial use**:
+**Uso comercial**:
 
-If using in commercial product:
-1. Review AGPL-3.0 requirements
-2. Consider legal compliance
-3. Alternative: Contact author for commercial license
+Si lo usas en un producto comercial:
+1. Revisa los requisitos de AGPL-3.0
+2. Considera el cumplimiento legal
+3. Alternativa: Contacta al autor para una licencia comercial
 
-**PolyForm Noncommercial** (ragtime/ directory):
-- Separate license for specific components
-- Stricter commercial restrictions
-
----
-
-## When to Use claude-mem
-
-### ✅ Use When:
-
-- Multi-session projects (>1 week)
-- Need to remember decisions across days/weeks
-- Frequently reconnect to same project
-- Value automatic capture over manual note-taking
-- Want web dashboard for exploration
-
-### ❌ Don't Use When:
-
-- One-off quick tasks (<10 minutes)
-- Extremely sensitive data (consider manual Serena instead)
-- Commercial projects without AGPL compliance review
-- Need cross-machine sync (not supported natively)
-- Budget constraints (<$5/month for API compression)
+**PolyForm Noncommercial** (directorio ragtime/):
+- Licencia separada para componentes específicos
+- Restricciones comerciales más estrictas
 
 ---
 
-## Comparison to Alternatives
+## Cuándo Usar claude-mem
 
-| Tool | Purpose | Capture | Query |
-|------|---------|---------|-------|
-| **claude-mem** | Session memory | Auto (hooks) | Natural language |
-| **Serena** | Symbol memory | Manual (`write_memory`) | Key lookup |
-| **grepai** | Semantic search | N/A (search only) | Semantic |
-| **CLAUDE.md** | Project context | Manual (write file) | Claude reads on start |
+### ✅ Úsalo Cuando:
 
-**Best used together**:
-- claude-mem: Automatic session capture
-- Serena: Manual architectural decisions
-- grepai: Code discovery
-- CLAUDE.md: Project guidelines
+- Proyectos multi-sesión (>1 semana)
+- Necesitas recordar decisiones a través de días/semanas
+- Te reconectas frecuentemente al mismo proyecto
+- Valoras la captura automática sobre la toma de notas manual
+- Quieres un dashboard web para exploración
+
+### ❌ No Lo Uses Cuando:
+
+- Tareas rápidas puntuales (<10 minutos)
+- Datos extremadamente sensibles (considera Serena manual en su lugar)
+- Proyectos comerciales sin revisión de cumplimiento AGPL
+- Necesitas sincronización entre máquinas (no soportado nativamente)
+- Restricciones de presupuesto (<$5/mes para compresión de API)
 
 ---
 
-## Resources
+## Comparación con Alternativas
 
-**Official**:
-- [GitHub Repository](https://github.com/thedotmack/claude-mem)
-- [Documentation](https://github.com/thedotmack/claude-mem/wiki)
-- [Release Notes](https://github.com/thedotmack/claude-mem/releases)
+| Herramienta | Propósito | Captura | Consulta |
+|-------------|-----------|---------|----------|
+| **claude-mem** | Memoria de sesión | Automática (hooks) | Lenguaje natural |
+| **Serena** | Memoria de símbolos | Manual (`write_memory`) | Búsqueda por clave |
+| **grepai** | Búsqueda semántica | N/A (solo búsqueda) | Semántica |
+| **CLAUDE.md** | Contexto del proyecto | Manual (escribir archivo) | Claude lee al inicio |
 
-**Guides**:
-- [Corti.com: Deep Dive](https://corti.com/claude-mem-persistent-memory-for-ai-coding-assistants/)
-- [yuv.ai: Setup Guide](https://yuv.ai/blog/claude-mem)
-- [YouTube: 5-Minute Setup](https://www.youtube.com/watch?v=ryqpGVWRQxA)
+**Mejor usados juntos**:
+- claude-mem: Captura automática de sesiones
+- Serena: Decisiones arquitectónicas manuales
+- grepai: Descubrimiento de código
+- CLAUDE.md: Guías del proyecto
 
-**Community**:
+---
+
+## Recursos
+
+**Oficial**:
+- [Repositorio GitHub](https://github.com/thedotmack/claude-mem)
+- [Documentación](https://github.com/thedotmack/claude-mem/wiki)
+- [Notas de Versión](https://github.com/thedotmack/claude-mem/releases)
+
+**Guías**:
+- [Corti.com: Análisis Profundo](https://corti.com/claude-mem-persistent-memory-for-ai-coding-assistants/)
+- [yuv.ai: Guía de Configuración](https://yuv.ai/blog/claude-mem)
+- [YouTube: Configuración en 5 Minutos](https://www.youtube.com/watch?v=ryqpGVWRQxA)
+
+**Comunidad**:
 - [GitHub Issues](https://github.com/thedotmack/claude-mem/issues)
 - [GitHub Discussions](https://github.com/thedotmack/claude-mem/discussions)
 
 ---
 
-**Template Version**: 1.0.0
-**Last Updated**: 2026-02-10
-**Guide Version**: 3.24.0
+**Versión de la Plantilla**: 1.0.0
+**Última Actualización**: 2026-02-10
+**Versión de la Guía**: 3.24.0

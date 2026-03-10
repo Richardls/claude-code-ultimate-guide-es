@@ -1,29 +1,29 @@
 ---
-description: "Test review criteria for plan and code reviews"
+description: "Criterios de revisión de tests para revisiones de planes y código"
 ---
 
-# Test Review Criteria
+# Criterios de Revisión de Tests
 
-When reviewing tests, evaluate these dimensions:
+Al revisar tests, evalúa estas dimensiones:
 
-## Coverage Gaps
-- Are there untested public functions or API endpoints?
-- Is there unit, integration, AND e2e coverage where appropriate?
-- Are critical paths (auth, payments, data mutations) fully tested?
+## Brechas de Cobertura
+- ¿Hay funciones públicas o endpoints de API sin testear?
+- ¿Hay cobertura unitaria, de integración Y e2e donde corresponda?
+- ¿Los caminos críticos (autenticación, pagos, mutaciones de datos) están completamente testeados?
 
-## Test Quality
-- Do assertions test behavior, not implementation details?
-- Are test descriptions clear about what they verify?
-- Do tests fail for the right reasons (not brittle/flaky)?
-- Is each test independent (no shared mutable state)?
+## Calidad de los Tests
+- ¿Las aserciones prueban comportamiento, no detalles de implementación?
+- ¿Las descripciones de los tests son claras sobre lo que verifican?
+- ¿Los tests fallan por las razones correctas (no son frágiles/flaky)?
+- ¿Cada test es independiente (sin estado mutable compartido)?
 
-## Edge Cases
-- Are boundary values tested (empty, null, max, negative)?
-- Are error paths tested (network failures, invalid input, timeouts)?
-- Are race conditions and concurrent access scenarios covered?
+## Casos Límite
+- ¿Se prueban los valores límite (vacío, null, máximo, negativo)?
+- ¿Se prueban los caminos de error (fallas de red, entrada inválida, timeouts)?
+- ¿Se cubren las condiciones de carrera y los escenarios de acceso concurrente?
 
-## Failure Modes
-- What happens when external services are unavailable?
-- Are retry and fallback mechanisms tested?
-- Do tests verify graceful degradation?
-- Are error messages and status codes correct for each failure?
+## Modos de Falla
+- ¿Qué pasa cuando los servicios externos no están disponibles?
+- ¿Los mecanismos de retry y fallback están testeados?
+- ¿Los tests verifican la degradación elegante?
+- ¿Los mensajes de error y códigos de estado son correctos para cada falla?

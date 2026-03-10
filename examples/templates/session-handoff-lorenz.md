@@ -1,168 +1,168 @@
 ---
-title: "Session Handoff Template"
-description: "Structured context handoff template triggered at 85% context usage to preserve intent"
+title: "Plantilla de Traspaso de Sesión"
+description: "Plantilla estructurada de traspaso de contexto que se activa al 85% de uso de contexto para preservar la intención"
 tags: [template, memory, workflows]
 ---
 
-# Session Handoff Template
+# Plantilla de Traspaso de Sesión
 
-**Inspired by**: [Robin Lorenz's Context Engineering approach](https://www.linkedin.com/posts/robin-lorenz-54055412a_claudecode-contextengineering-aiengineering-activity-7425136701515251713) (Feb 2026)
+**Inspirado por**: [El enfoque de Ingeniería de Contexto de Robin Lorenz](https://www.linkedin.com/posts/robin-lorenz-54055412a_claudecode-contextengineering-aiengineering-activity-7425136701515251713) (Feb 2026)
 
-**Purpose**: Structured handoff to preserve intent when approaching context limits. Triggers at **85% context usage** to prevent auto-compact quality degradation.
-
----
-
-## Session Metadata
-
-**Date**: YYYY-MM-DD
-**Project**: [Project Name]
-**Context Trigger**: X% (recommended: 85%)
-**Session ID**: [Optional - for reference]
+**Propósito**: Traspaso estructurado para preservar la intención al acercarse a los límites de contexto. Se activa al **85% de uso de contexto** para prevenir la degradación de calidad por auto-compactación.
 
 ---
 
-## ✅ Completed Work
+## Metadatos de Sesión
 
-List all work finished in this session with commit references:
+**Fecha**: AAAA-MM-DD
+**Proyecto**: [Nombre del Proyecto]
+**Disparador de Contexto**: X% (recomendado: 85%)
+**ID de Sesión**: [Opcional - para referencia]
 
-- **[Task 1]**: Description of what was accomplished
+---
+
+## Trabajo Completado
+
+Lista todo el trabajo terminado en esta sesión con referencias de commits:
+
+- **[Tarea 1]**: Descripción de lo que se logró
   - Commit: `abc123`
-  - Files: `src/feature.ts`, `tests/feature.test.ts`
+  - Archivos: `src/feature.ts`, `tests/feature.test.ts`
 
-- **[Task 2]**: Another completed item
+- **[Tarea 2]**: Otro elemento completado
   - Commit: `def456`
-  - Files: `config/settings.json`
+  - Archivos: `config/settings.json`
 
-**Git status check**:
+**Verificación de estado git**:
 ```bash
-# Run before handoff to capture state
+# Ejecutar antes del traspaso para capturar el estado
 git status
 git log -5 --oneline
 ```
 
 ---
 
-## 🔄 Pending Tasks
+## Tareas Pendientes
 
-Tasks started but not completed, with percentage and blockers:
+Tareas iniciadas pero no completadas, con porcentaje y bloqueos:
 
-- **[Task 3]**: Brief description
-  - **Progress**: 80% complete
-  - **Blocker**: Waiting for API key / Need to clarify requirements
-  - **Next action**: [Specific next step]
-  - **Files touched**: `src/pending-feature.ts`
+- **[Tarea 3]**: Descripción breve
+  - **Progreso**: 80% completado
+  - **Bloqueo**: Esperando clave de API / Necesidad de clarificar requisitos
+  - **Siguiente acción**: [Paso siguiente específico]
+  - **Archivos modificados**: `src/pending-feature.ts`
 
-- **[Task 4]**: Another pending item
-  - **Progress**: Research phase (20%)
-  - **Blocker**: Need architectural decision on X
-  - **Next action**: Review options A vs B
-
----
-
-## 🚧 Blockers & Issues
-
-Critical blockers that need resolution before proceeding:
-
-1. **[Blocker 1]**: Detailed description of what's blocking progress
-   - **Impact**: What this blocks
-   - **Workaround**: Temporary solution if any
-   - **Resolution path**: How to unblock
-
-2. **[Issue 1]**: Technical debt or bug discovered
-   - **Severity**: High/Medium/Low
-   - **Workaround**: Current mitigation
+- **[Tarea 4]**: Otro elemento pendiente
+  - **Progreso**: Fase de investigación (20%)
+  - **Bloqueo**: Necesita decisión arquitectónica sobre X
+  - **Siguiente acción**: Revisar opciones A vs B
 
 ---
 
-## ➡️ Next Steps
+## Bloqueos y Problemas
 
-Prioritized action items for the next session:
+Bloqueos críticos que necesitan resolución antes de continuar:
 
-1. **[High Priority]**: First action to take when resuming
-2. **[High Priority]**: Second critical action
-3. **[Medium]**: Follow-up task after priorities
-4. **[Low]**: Nice-to-have or exploratory task
+1. **[Bloqueo 1]**: Descripción detallada de lo que está bloqueando el progreso
+   - **Impacto**: Qué bloquea esto
+   - **Solución temporal**: Solución temporal si existe
+   - **Ruta de resolución**: Cómo desbloquear
 
-**Immediate start**: When resuming, begin with [specific file/task].
-
----
-
-## 📌 Essential Context
-
-Critical information that MUST be preserved (decisions, patterns, constraints):
-
-### Architectural Decisions
-- **Decision 1**: We chose approach X over Y because [rationale]
-- **Pattern established**: All new features must follow [pattern]
-
-### Technical Constraints
-- **Constraint 1**: Can't use library X due to [reason]
-- **Constraint 2**: Must maintain compatibility with [system]
-
-### Domain Knowledge
-- **Business rule**: Important rule discovered during implementation
-- **Edge case**: [Unusual scenario] requires [special handling]
-
-### Dependencies
-- **External**: Waiting on [team/service] for [dependency]
-- **Internal**: Feature X depends on completion of Y
+2. **[Problema 1]**: Deuda técnica o bug descubierto
+   - **Severidad**: Alta/Media/Baja
+   - **Solución temporal**: Mitigación actual
 
 ---
 
-## 🔄 Resume Instructions
+## Siguientes Pasos
 
-**For next session**:
+Elementos de acción priorizados para la siguiente sesión:
+
+1. **[Alta Prioridad]**: Primera acción a tomar al retomar
+2. **[Alta Prioridad]**: Segunda acción crítica
+3. **[Media]**: Tarea de seguimiento después de las prioridades
+4. **[Baja]**: Deseable o tarea exploratoria
+
+**Inicio inmediato**: Al retomar, comienza con [archivo/tarea específica].
+
+---
+
+## Contexto Esencial
+
+Información crítica que DEBE preservarse (decisiones, patrones, restricciones):
+
+### Decisiones Arquitectónicas
+- **Decisión 1**: Elegimos el enfoque X sobre Y porque [justificación]
+- **Patrón establecido**: Todas las nuevas funcionalidades deben seguir [patrón]
+
+### Restricciones Técnicas
+- **Restricción 1**: No se puede usar la biblioteca X debido a [razón]
+- **Restricción 2**: Se debe mantener compatibilidad con [sistema]
+
+### Conocimiento del Dominio
+- **Regla de negocio**: Regla importante descubierta durante la implementación
+- **Caso límite**: [Escenario inusual] requiere [manejo especial]
+
+### Dependencias
+- **Externa**: Esperando a [equipo/servicio] por [dependencia]
+- **Interna**: La funcionalidad X depende de completar Y
+
+---
+
+## Instrucciones de Reanudación
+
+**Para la siguiente sesión**:
 
 ```bash
-# Load this handoff into new session
+# Cargar este traspaso en una nueva sesión
 cat claudedocs/handoffs/handoff-YYYY-MM-DD.md | claude -p
 
-# Or reference manually
+# O referenciar manualmente
 claude
-# Then: "Continue from handoff document in claudedocs/handoffs/handoff-YYYY-MM-DD.md"
+# Luego: "Continue from handoff document in claudedocs/handoffs/handoff-YYYY-MM-DD.md"
 ```
 
-**Context check**:
+**Verificación de contexto**:
 ```bash
-# After resuming, verify context state
+# Después de reanudar, verificar el estado del contexto
 /status
 ```
 
-**If context still high (>70%)**: Consider breaking into smaller focused sessions.
+**Si el contexto sigue alto (>70%)**: Considera dividir en sesiones enfocadas más pequeñas.
 
 ---
 
-## 📊 Session Stats (Optional)
+## Estadísticas de Sesión (Opcional)
 
-- **Turns**: ~X (approaching degradation threshold at 15-25 turns)
-- **Context usage**: X% (triggered handoff at 85%)
-- **Duration**: X hours
-- **Commits**: X commits pushed
-
----
-
-## 💡 Why This Template?
-
-**Research-backed rationale**:
-
-- **Auto-compact degrades quality**: LLM performance drops 50-70% on complex tasks at high context ([Context Rot Research](https://research.trychroma.com/context-rot))
-- **Manual handoff preserves intent**: Structured documentation captures "what matters" vs "degraded version of everything"
-- **85% threshold prevents auto-compact**: Auto-compact triggers at ~75% (VS Code) or ~95% (CLI), so 85% provides safety margin
-- **Logical breakpoint > automatic compression**: Community consensus favors manual `/compact` at breakpoints
-
-**Key principle**: "A handoff gives you a clean version of what matters" — Robin Lorenz
+- **Turnos**: ~X (acercándose al umbral de degradación en 15-25 turnos)
+- **Uso de contexto**: X% (traspaso activado al 85%)
+- **Duración**: X horas
+- **Commits**: X commits enviados
 
 ---
 
-## 📚 Related Resources
+## Por Qué Esta Plantilla
 
-- [Session Handoffs (Ultimate Guide)](../../guide/ultimate-guide.md#session-handoffs)
-- [Auto-Compaction Research (Architecture)](../../guide/architecture.md#auto-compaction)
-- [Fresh Context Pattern (Ultimate Guide)](../../guide/ultimate-guide.md#fresh-context-pattern)
-- [Lorenz's Original Post](https://www.linkedin.com/posts/robin-lorenz-54055412a_claudecode-contextengineering-aiengineering-activity-7425136701515251713)
+**Justificación basada en investigación**:
+
+- **La auto-compactación degrada la calidad**: El rendimiento del LLM cae 50-70% en tareas complejas con contexto alto ([Investigación de Context Rot](https://research.trychroma.com/context-rot))
+- **El traspaso manual preserva la intención**: La documentación estructurada captura "lo que importa" vs "versión degradada de todo"
+- **El umbral del 85% previene la auto-compactación**: La auto-compactación se activa al ~75% (VS Code) o ~95% (CLI), así que el 85% proporciona margen de seguridad
+- **Punto de quiebre lógico > compresión automática**: El consenso de la comunidad favorece `/compact` manual en puntos de quiebre
+
+**Principio clave**: "Un traspaso te da una versión limpia de lo que importa" — Robin Lorenz
 
 ---
 
-**Template Version**: 1.0
-**Last Updated**: 2026-02-08
-**Maintenance**: Update as research evolves
+## Recursos Relacionados
+
+- [Traspasos de Sesión (Guía Definitiva)](../../guide/ultimate-guide.md#session-handoffs)
+- [Investigación de Auto-Compactación (Arquitectura)](../../guide/architecture.md#auto-compaction)
+- [Patrón de Contexto Fresco (Guía Definitiva)](../../guide/ultimate-guide.md#fresh-context-pattern)
+- [Post Original de Lorenz](https://www.linkedin.com/posts/robin-lorenz-54055412a_claudecode-contextengineering-aiengineering-activity-7425136701515251713)
+
+---
+
+**Versión de la plantilla**: 1.0
+**Última actualización**: 2026-02-08
+**Mantenimiento**: Actualizar conforme la investigación evolucione

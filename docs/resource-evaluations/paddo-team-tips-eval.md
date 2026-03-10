@@ -1,91 +1,91 @@
-# Resource Evaluation: 10 Tips from Inside the Claude Code Team
+# Evaluación de Recurso: 10 Tips from Inside the Claude Code Team
 
-**Date**: 2026-02-01
-**Evaluator**: Claude (Opus 4.5)
-**Status**: Integrated (4 sections in ultimate-guide.md)
+**Fecha**: 2026-02-01
+**Evaluador**: Claude (Opus 4.5)
+**Estado**: Integrado (4 secciones en ultimate-guide.md)
 
 ---
 
-## Resource Details
+## Detalles del Recurso
 
-**Source**: Blog post (thread synthesis)
+**Fuente**: Post de blog (síntesis de hilo)
 **URL**: https://paddo.dev/blog/claude-code-team-tips/
-**Title**: "10 Tips from Inside the Claude Code Team"
-**Author**: paddo.dev (synthesis of Boris Cherny thread)
-**Original thread**: x.com/bcherny/status/2017742741636321619
-**Date**: February 2026
+**Título**: "10 Tips from Inside the Claude Code Team"
+**Autor**: paddo.dev (síntesis del hilo de Boris Cherny)
+**Hilo original**: x.com/bcherny/status/2017742741636321619
+**Fecha**: Febrero 2026
 
-**Content type**: Practitioner tips from the Claude Code team at Anthropic (10 patterns)
-
----
-
-## Summary
-
-Synthesis of 10 tips from the Claude Code team (Boris Cherny and colleagues at Anthropic). Covers parallelization, re-planning, self-improving rules, skills as institutional knowledge, bug-fixing workflows, prompting philosophy, terminal setup, subagent patterns, database skills, and learning workflows.
+**Tipo de contenido**: Consejos de practicantes del equipo de Claude Code en Anthropic (10 patrones)
 
 ---
 
-## Evaluation Score: 4/5
+## Resumen
 
-**Rating**: High Value — 3 novel patterns + complements to existing sections
-
-### Justification
-
-**Strengths**:
-- Primary authoritative source (the actual Claude Code team at Anthropic)
-- 3 genuinely novel patterns not covered in guide:
-  1. **Prompting as Provocation** — challenge-based prompting philosophy with concrete patterns
-  2. **Model-as-Security-Gate** — using Opus as hook-based permission screener
-  3. **Shell aliases for worktrees** — practical navigation optimization
-- Enriches existing Boris Cherny case study with broader team context
-- Concrete, actionable examples (not abstract advice)
-
-**Weaknesses**:
-- Significant overlap with existing content (~50%):
-  - Parallelization via worktrees: already covered extensively
-  - CLAUDE.md as compounding memory: already documented in Boris case study
-  - Skills system: already documented (though team examples add value)
-  - Re-plan when stuck: Plan Mode already covered
-- Blog post is a synthesis, not primary source (original is a Twitter thread)
-- Some tips lack implementation detail (e.g., Opus security gate is conceptual)
-
-### Gap Analysis
-
-| Tip | Status in Guide | Action |
-|-----|----------------|--------|
-| 1. Parallelization (worktrees) | Already covered (section 10.3) | No action |
-| 2. Re-plan when stuck | Plan Mode covered (section 2.4) | Added to team patterns |
-| 3. Claude writes its own rules | CLAUDE.md covered (section 3.2) | Added to team patterns |
-| 4. Skills as institutional knowledge | Skills covered (section 5.3) | Added team examples |
-| 5. Claude fixes its own bugs | Debugging covered (section 9.1) | No action |
-| 6. Prompting as Provocation | **NEW** — not in guide | **Integrated** as section 2.6.1 |
-| 7. Terminal setup | Partially covered (Ghostty, statusline) | No action (marginal) |
-| 8. Subagents / Security gate | **NEW** — model-as-gate pattern | **Integrated** in hooks section |
-| 9. Claude replaces SQL | **NEW detail** — BigQuery skill example | Added to team patterns |
-| 10. Learning with Claude | Learning guide exists | No action |
-
-### Fact-Check
-
-- Boris Cherny is confirmed creator of Claude Code (verified in existing case study)
-- Thread is from verified @bcherny account
-- Patterns are consistent with Claude Code capabilities (hooks, skills, worktrees)
-- Opus-as-gate pattern is conceptual but technically feasible with current hook system
-- No invented metrics or unverifiable claims
+Síntesis de 10 consejos del equipo de Claude Code (Boris Cherny y colegas en Anthropic). Cubre paralelización, re-planificación, reglas auto-mejorables, skills como conocimiento institucional, flujos de trabajo de corrección de bugs, filosofía de prompting, configuración de terminal, patrones de subagents, skills de base de datos, y flujos de trabajo de aprendizaje.
 
 ---
 
-## Integration Decision
+## Puntuación de Evaluación: 4/5
 
-**Score**: 4/5 — Integrate within 1 week
+**Calificación**: Alto Valor — 3 patrones novedosos + complementos a secciones existentes
 
-**Integrated as**:
-1. New section `### 2.6.1 Prompting as Provocation` (~30 lines) — after XML Prompting
-2. New section `### Advanced Pattern: Model-as-Security-Gate` (~25 lines) — after Testing Security Hooks
-3. Enriched Boris Cherny case study with "Team patterns" block (~18 lines)
-4. Shell aliases tip in worktrees section (~12 lines)
+### Justificación
 
-**Not integrated** (already covered or marginal):
-- Parallelization tips (extensive existing coverage)
-- Terminal setup details (Ghostty already mentioned)
-- Bug-fixing workflow (debugging section sufficient)
-- Learning patterns (learning guide exists)
+**Fortalezas**:
+- Fuente primaria autoritativa (el equipo real de Claude Code en Anthropic)
+- 3 patrones genuinamente novedosos no cubiertos en la guía:
+  1. **Prompting as Provocation** — filosofía de prompting basada en desafíos con patrones concretos
+  2. **Model-as-Security-Gate** — uso de Opus como filtro de permisos basado en hooks
+  3. **Shell aliases para worktrees** — optimización práctica de navegación
+- Enriquece el caso de estudio existente de Boris Cherny con contexto más amplio del equipo
+- Ejemplos concretos y accionables (no consejos abstractos)
+
+**Debilidades**:
+- Solapamiento significativo con contenido existente (~50%):
+  - Paralelización vía worktrees: ya cubierto extensamente
+  - CLAUDE.md como memoria acumulativa: ya documentado en el caso de estudio de Boris
+  - Sistema de skills: ya documentado (aunque los ejemplos del equipo agregan valor)
+  - Re-planificar cuando estás atascado: Plan Mode ya cubierto
+- El post de blog es una síntesis, no fuente primaria (el original es un hilo de Twitter)
+- Algunos consejos carecen de detalles de implementación (ej., la puerta de seguridad con Opus es conceptual)
+
+### Análisis de Brechas
+
+| Consejo | Estado en la Guía | Acción |
+|---------|-------------------|--------|
+| 1. Paralelización (worktrees) | Ya cubierto (sección 10.3) | Sin acción |
+| 2. Re-planificar cuando estás atascado | Plan Mode cubierto (sección 2.4) | Agregado a patrones del equipo |
+| 3. Claude escribe sus propias reglas | CLAUDE.md cubierto (sección 3.2) | Agregado a patrones del equipo |
+| 4. Skills como conocimiento institucional | Skills cubierto (sección 5.3) | Agregados ejemplos del equipo |
+| 5. Claude corrige sus propios bugs | Debugging cubierto (sección 9.1) | Sin acción |
+| 6. Prompting as Provocation | **NUEVO** — no en la guía | **Integrado** como sección 2.6.1 |
+| 7. Configuración de terminal | Parcialmente cubierto (Ghostty, statusline) | Sin acción (marginal) |
+| 8. Subagents / Puerta de seguridad | **NUEVO** — patrón model-as-gate | **Integrado** en sección de hooks |
+| 9. Claude reemplaza SQL | **NUEVO detalle** — ejemplo de skill BigQuery | Agregado a patrones del equipo |
+| 10. Aprender con Claude | Guía de aprendizaje existe | Sin acción |
+
+### Verificación de Hechos
+
+- Boris Cherny confirmado como creador de Claude Code (verificado en el caso de estudio existente)
+- El hilo es de la cuenta verificada @bcherny
+- Los patrones son consistentes con las capacidades de Claude Code (hooks, skills, worktrees)
+- El patrón de Opus-como-puerta es conceptual pero técnicamente factible con el sistema actual de hooks
+- Sin métricas inventadas ni afirmaciones no verificables
+
+---
+
+## Decisión de Integración
+
+**Puntuación**: 4/5 — Integrar dentro de 1 semana
+
+**Integrado como**:
+1. Nueva sección `### 2.6.1 Prompting as Provocation` (~30 líneas) — después de XML Prompting
+2. Nueva sección `### Advanced Pattern: Model-as-Security-Gate` (~25 líneas) — después de Testing Security Hooks
+3. Bloque de "Patrones del equipo" enriquecido en el caso de estudio de Boris Cherny (~18 líneas)
+4. Consejo de shell aliases en la sección de worktrees (~12 líneas)
+
+**No integrado** (ya cubierto o marginal):
+- Consejos de paralelización (cobertura existente extensa)
+- Detalles de configuración de terminal (Ghostty ya mencionado)
+- Flujo de trabajo de corrección de bugs (sección de debugging suficiente)
+- Patrones de aprendizaje (la guía de aprendizaje existe)

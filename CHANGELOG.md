@@ -1,20 +1,20 @@
-# Changelog
+# Registro de Cambios
 
-All notable changes to this project will be documented in this file.
+Todos los cambios notables de este proyecto se documentarán en este archivo.
 
-The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
+El formato está basado en [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
-## [Unreleased]
+## [No publicado]
 
-### Changed
+### Cambiado
 
 - **GEO/SEO optimization — llms.txt, llms-full.txt, guide meta descriptions** — Phase 1 (repo): `machine-readable/llms.txt` updated (v3.8.0→3.32.2, 87→238 templates, 9.6K→22.7K lines); `llms.txt` created at repo root (convention llmstxt.org — AI crawlers expect root); `llms-full.txt` created (~20KB: full cheatsheet, 238-template catalog, 10 Q&A FAQ); `mcp-server/content/llms.txt` synced. Phase 2 (landing): `public/llms.txt` synced, `public/llms-full.txt` created; stale root `robots.txt` (wrong sitemap URL, missing 6 AI bots) and `sitemap.xml` (6 URLs only) deleted — `public/` versions are canonical. Phase 3 (landing): JSON-LD counts fixed (113→238 in `examples/index.astro`, description sync in `index.astro`); `twitter:site` + `twitter:creator` added to `Layout.astro`; CVE stat 19→24 in security page; `lastmod` added to all sitemap entries in `astro.config.mjs`. Phase 4 (README): invisible HTML keyword comment replaced with visible 5 Q&A mini-FAQ (GEO crawlers + humans). Phase 5 (guide section): 13 `CHAPTERS` descriptions rewritten in `scripts/prepare-guide-content.mjs` (source of truth for Starlight frontmatter) — avg 40→150 chars, now include specific agent names, hook event types, MCP server names, pattern names.
 
-### Documentation
+### Documentación
 
 - **README navigation indexes synced with disk** (11 files) — Full audit revealed 40+ missing entries accumulated over time. `examples/README.md`: agents 9→16 (+2 collections), commands 26→31, hooks 31→34, skills 15→17, config 5→8, claude-md 6→7, scripts 13→16, integrations 4→1; 3 new sections: Rules (5), Team Config (3), Templates (1). `guide/README.md`: diagrams 40→41, +5 missing guide files (ai-roles, production-safety, remarkable-ai, sandbox-native, search-tools-cheatsheet), workflows 6→18. `guide/workflows/README.md`: new "Multi-Agent & Advanced" section (agent-teams, agent-teams-quick-start, dual-instance-planning, event-driven-agents, plan-pipeline, task-management), Quick Selection Guide extended, date updated. `examples/hooks/README.md`: +3 hooks (auto-rename-session, security-gate, velocity-governor). `examples/scripts/README.md`: +6 scripts (bridge-plan-schema.json, migrate-arguments-syntax.sh/.ps1, rtk-benchmark, sync-claude-config, sonnetplan). `guide/diagrams/README.md`: frontmatter 40→41. `docs/resource-evaluations/README.md`: 72→115. `README.md` root: resource evals 84→115.
 
-### Changed
+### Cambiado
 
 - **`tools/onboarding-prompt.md` updated for guide v3.32.2** — 7 changes: (1) "Who This Is For" table enriched (sandbox modes, Plan-Validate-Execute, Skills 2.0 taxonomy, threat DB mentioned by goal); (2) version refs `v3.23.0+` and `v3.21-3.22` updated to `v3.32.2+` / `v3.21-3.32` (6 occurrences); (3) 5 new adaptive triggers documented (`permission|allow|deny → permission_modes`, `memory|persist|session → memory_files`, `template|structure|format → skill_template`, `validation|checklist|deploy → agent_validation_checklist`, `plan|pipeline → plan_pipeline_workflow`); (4) time option "📖 2+ hours" added to the time profile question; (5) fallback roadmap `learn_security` enriched with `permission_modes`; (6) quiz count 274 → 271, per-profile subtotals removed (inconsistent), guide lines 11K+ → 22K+; (7) localization status updated (v3.23.0 → v3.32.2, `plan_pipeline` added in topics, quiz 274 → 271).
 
@@ -22,7 +22,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 - **`machine-readable/reference.yaml` — Onboarding Matrix v2.1.0** (`machine-readable/reference.yaml`) — 5 changes: (1) metadata `version 2.0.0 → 2.1.0`, `last_updated → 2026-03-09`, new changelog entry v2.1.0; (2) 3 new deep_dive keys: `skills_taxonomy: 6718` (§5.0 Two Kinds of Skills), `skills_evals: 6954` (§5.Y Skill Evals), `session_auto_rename: 859` (distinct from `session_naming_guide: 815`); (3) quiz count `264 → 271` (4 occurrences: `quiz_count`, `unique` array, `code_landing.features`, comment); (4) adaptive triggers `plan|pipeline[|validate|execute]` added in 3 profiles: `optimize.power_60min`, `build_agents.power_60min`, `learn_everything.power_120min` → topic `plan_pipeline_workflow`; (5) version refs `v3.21-3.22 → v3.21-3.32` in profile notes (4 occurrences).
 
-### Documentation
+### Documentación
 
 - **`/loop` command added to Commands Table §10.1** (`guide/ultimate-guide.md`) — `/loop [interval] [prompt]` runs a prompt or slash command on a recurring interval (e.g. `/loop 5m check the deploy`). v2.1.71+. Was already in cheatsheet (v3.32.2), now present in the reference table.
 
@@ -34,29 +34,29 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 - **Diagrams updated — 3 files** (`guide/diagrams/`) — Mermaid diagrams updated following releases v2.1.59–v2.1.69 and documentation corrections v3.29–v3.31. (1) `02-context-and-sessions.md`: Memory Hierarchy goes from 5 to 6 types — addition of **Native Auto-Memory** (`~/.claude/projects/*/memory/MEMORY.md`, v2.1.59+) between Subdirectory CLAUDE.md and In-Conversation Context, cross-session scope, distinct green style from ephemeral types. (2) `03-configuration-system.md`: Hooks Event Pipeline enriched with 3 new events — `InstructionsLoaded` (v2.1.69+, session start), `UserPromptSubmit` (before PreToolUse, exit 2 = feedback), `Stop / SessionEnd` (renamed) — and a note on the HTTP type (POST JSON, v2.1.63+). (3) `05-mcp-ecosystem.md`: Official Servers goes from 3 to 5 entries — added `git-mcp` (official Anthropic, 12 git tools) and `github-mcp` (official GitHub, full platform).
 
-### Changed
+### Cambiado
 
 - **`/pr-triage` skill — Phase 4 Worktree Setup** (`examples/skills/pr-triage/SKILL.md`) — porting the worktree pattern developed on Méthode Aristote to the guide's generic template. The skill goes from 3 to 4 phases: Phase 4 is opt-in, accessible from a navigation menu after Phase 1 (without going through Phase 2/3). Integrated content: 30min cache-check on Phase 1 data, automatic filtering of draft PRs and bots (Dependabot, renovate, snyk), grouped display by author, multiSelect selection via AskUserQuestion, sequential execution per PR with structured status codes (CREATED / EXISTING / FETCH_FAILED / GITIGNORE_MISSING / ALREADY_CHECKED_OUT / CREATE_FAILED), automatic `node_modules` symlink if present (Node.js), `.worktreeinclude` convention to copy local config files into each worktree, git pull `--ff-only` for existing worktrees with guided rebase fallback, final summary with next steps `cd .worktrees/<branch> && claude`. Phase 4 edge cases added (5 cases). Related table and frontmatter description updated (3-phase → 4-phase, `worktree` tag).
 
 ## [3.32.2] - 2026-03-09
 
-### Documentation
+### Documentación
 
 - **Cheatsheet updated** (`guide/cheatsheet.md` + landing `cheatsheet/index.astro`) — 4 new commands from releases v2.1.59–v2.1.71: `/loop [interval] [prompt]` (recurring scheduler, e.g. `/loop 5m check the deploy`), `/stats` (usage chart + streak), `/rename [name]` (name a session), `/copy` (interactive picker to copy a code block). New shortcut `Ctrl+F` (kills all background agents, double press). `/loop` added to "Hidden Features" with version v2.1.71. Landing version synced 3.29.2 → 3.32.0.
 
 ## [3.32.1] - 2026-03-08
 
-### Added
+### Agregado
 
 - **`auto-rename-session.sh` hook template** (`examples/hooks/bash/auto-rename-session.sh`) — SessionEnd hook that automatically generates a descriptive title for each session. Reads the session JSONL directly, extracts the first 3 user messages, calls `claude -p --model claude-haiku-4-5-20251001` to generate a 4-6 word title (`verb + subject` format), falls back to the cleaned first message if Haiku is unavailable. Updates the slug in the native JSONL (for `/resume`) and in `sessions-index.jsonl`. Output via `/dev/tty` to bypass Claude Code's JSON parsing.
 
-### Documentation
+### Documentación
 
 - **"Session Auto-Rename" section updated** (`guide/ultimate-guide.md`) — now presents two complementary approaches: Approach A (CLAUDE.md instruction, mid-session renaming via `/rename`, zero tooling) and Approach B (SessionEnd hook, title generated by Haiku post-session, direct JSONL reading). Removed the "Why not a hook?" paragraph which was incorrect since the introduction of session data access via JSONL.
 
 ## [3.32.0] - 2026-03-06
 
-### Added
+### Agregado
 
 - **Plan-Validate-Execute Pipeline** (`guide/workflows/plan-pipeline.md`) — new complete 3-command workflow for AI-first teams: `/plan-start` (5 phases: PRD analysis, design, technical decisions, dynamic research team, metrics), `/plan-validate` (2 layers: inline structural checks + specialist agents triggered by triggers), `/plan-execute` (isolated worktree, TDD scaffolding, parallel execution by levels, quality gate with smoke test, PR creation and merge, cleanup). Includes: "non-prescriptive" philosophy (say what, never how), first principles "No Bandaids, No Workarounds" (state-of-the-art always, build time irrelevant, zero workaround), ADR learning loop (Watching → Emerging → Confirmed → CLAUDE.md promotion), CLAUDE.md discipline (120-line limit, pointer strategy to sub-files, dynamic loading), context management (`/clear` between each command). Cost profile: $2-10 for a typical Tier 2 feature with compounding over time.
 
@@ -72,19 +72,19 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [3.31.0] - 2026-03-06
 
-### Added
+### Agregado
 
-- **Skills 2.0 — Taxonomy, Evals and Lifecycle** (`guide/ultimate-guide.md` §5.0, §5.X, §5.Y) — 3 new blocks: Capability Uplift vs Encoded Preference taxonomy, Skill Lifecycle (Catch Regressions + Spot Outgrowth + retirement checklist), Skill Evals (Benchmark Mode / A/B Testing / Trigger Tuning). "What Makes a Good Skill?" table enriched (Expected Lifespan column). `guide/cheatsheet.md` + `machine-readable/llms.txt` updated. 3 new landing quiz questions (019-021). Sources: ainews.com, mexc.co, claudecode.jp — March 2026.
+- **Skills 2.0 — Taxonomy, Evals and Lifecycle** (`guide/ultimate-guide.md` §5.0, §5.X, §5.Y) — 3 new blocks: Capability Uplift vs Encoded Preference taxonomy, Skill Lifecycle (Catch Regressions + Spot Outgrowth + retirement checklist), Skill Evals (Benchmark Mode / A/B Testing / Trigger Tuning). "What Makes a Good Skill?" table enriched (Expected Lifespan column). `guide/cheatsheet.md` + `machine-readable/llms.txt` updated. 3 new landing quiz questions (019-021). Fuentes: ainews.com, mexc.co, claudecode.jp — March 2026.
 
 - **Featured Community Plugins — Vitals + SE-CoVe** (`guide/ultimate-guide.md` §8.5) — Vitals (chopratejas/vitals, v0.1 alpha): hotspot detection using `git churn × structural complexity × coupling centrality` formula, Claude semantic diagnostics, zero dependencies. SE-CoVe (vertti/se-cove-claude-plugin, v1.1.1): 5-step Chain-of-Verification pipeline (Baseline → Planner → Executor → Synthesizer → Output), verifier without access to the initial solution. Evaluation: `docs/resource-evaluations/vitals-codebase-health-plugin.md` (3/5). `machine-readable/reference.yaml` entries updated.
 
-### Documentation
+### Documentación
 
 - **Memory system — 3 corrections** (`guide/ultimate-guide.md`): Auto-Memories version corrected (v2.1.32+ → v2.1.59+, confirmed 2026-02-26), context thresholds unified (<70% optimal / 75% auto-compact / 85% handoff / 95% force), WHAT/WHY/HOW framework added (§3.1 Minimum Viable CLAUDE.md) with Next.js example and anti-pattern "do not auto-generate your CLAUDE.md".
 
 ## [3.30.2] - 2026-03-05
 
-### Documentation
+### Documentación
 
 - **Conductor section enriched** (`guide/third-party-tools.md:376`) — section rewritten from 5 generic bullets to 6 structured subsections, verified against official changelog (conductor.build). Added: workspace status system (backlog → done, v0.35.0), Next Workspace button for agent queue navigation (v0.36.4), turn-by-turn diff viewer (v0.22.0), Manual Mode built-in editor replacing VSCode for quick edits (v0.37.0), full GitHub/CI integration details (Actions tab v0.33.2, failing CI → Claude auto-fix v0.12.0, PR workflow with `⌘⇧P`), Linear deeplinks, Codex support alongside Claude, Melty Labs attribution. Community workflow pattern added: 5+ parallel features across multiple repos, BMAD + Conductor combo for spec-driven development (user-reported, unverified claim clearly marked).
 
@@ -93,37 +93,37 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   - v2.1.68: ultrathink keyword re-introduced, Opus 4.6 medium effort default, Opus 4/4.1 removed from first-party API
 
 
-### Added
+### Agregado
 
-- **OpenClaw security hardening — personal documentation (boldguy/obsidian)** — 4 files created after security audit (score 5/10 → target 8+/10). (1) `securisation-openclaw.md`: complete 5-level guide — gateway bind loopback + 32-char token, exec allowlist + filesystem denied paths, memory-lancedb reconfigured with local Ollama (nomic-embed-text, `dimensions: 768` required because `config.ts:66-72` throws for non-OpenAI model without this field), Cloudflare Access Zero Trust on `webhook.bruniaux.com`, iMessage DM Policy (pairing or allowlist), hardened docker-compose. (2) `checklist-openclaw.md`: 5 checkable sections (pre-install, network, sandbox, memory/data, channels) + monthly monitoring. (3) `scripts/verify-openclaw-security.sh`: bash script with 8 automated checks (port binding, JSON config, Ollama, active OpenAI connections, injection session scan, built-in audit, FileVault). (4) `rapport-audit-openclaw.md`: Addendum section with additional findings (Ollama local support verified in `config.ts:10,147`, community 3-tier guide, DM Policy modes). Key audit finding: `memory-lancedb` sends embeddings to OpenAI by default — reconfigure with `baseUrl: "http://localhost:11434/v1"` + `dimensions: 768` to stay 100% local.
+- **OpenClaw security hardening — personal documentation (boldguy/obsidian)** — 4 archivos creados after security audit (score 5/10 → target 8+/10). (1) `securisation-openclaw.md`: complete 5-level guide — gateway bind loopback + 32-char token, exec allowlist + filesystem denied paths, memory-lancedb reconfigured with local Ollama (nomic-embed-text, `dimensions: 768` required because `config.ts:66-72` throws for non-OpenAI model without this field), Cloudflare Access Zero Trust on `webhook.bruniaux.com`, iMessage DM Policy (pairing or allowlist), hardened docker-compose. (2) `checklist-openclaw.md`: 5 checkable sections (pre-install, network, sandbox, memory/data, channels) + monthly monitoring. (3) `scripts/verify-openclaw-security.sh`: bash script with 8 automated checks (port binding, JSON config, Ollama, active OpenAI connections, injection session scan, built-in audit, FileVault). (4) `rapport-audit-openclaw.md`: Addendum section with additional findings (Ollama local support verified in `config.ts:10,147`, community 3-tier guide, DM Policy modes). Key audit finding: `memory-lancedb` sends embeddings to OpenAI by default — reconfigure with `baseUrl: "http://localhost:11434/v1"` + `dimensions: 768` to stay 100% local.
 
-### Fixed
+### Corregido
 
 - **Remote Control §9.22 — iOS bugs documented and workarounds** (`guide/ultimate-guide.md:20075`) — troubleshooting enriched following field testing (iPhone, March 2026). Confirmed bug: QR code scan opens the Claude app but the session does not appear in the list (Research Preview, reproducible on iOS, documented by MacStories). Two reliable workarounds added: (1) `claude.ai/code` in Safari — session visible directly, (2) URL copied from terminal and pasted in Safari. Explanatory note added in troubleshooting table with MacStories reference.
 
-### Added
+### Agregado
 
-- **Entire CLI enrichment (6 sections, 4 files)** — integration of production analysis issue #802 (Méthode Aristote) into the guide. Content added: (1) `guide/ai-traceability.md` — complete "workflow without vs with Entire" diagram showing the 7 hooks and what they capture (UserPromptSubmit, PreToolUse, PostToolUse, Stop...), actual checkpoint structure (`entire/checkpoints/v1/` with metadata.json + full.jsonl + prompt.txt + context.md), orphan branch diagram (no common ancestor = zero merge conflict), Go/No-Go table with measurable thresholds (< 10 MB/session, push < 5s, < 100 MB/week) and 2h spike commands. (2) `guide/ai-ecosystem.md` — Claude → Gemini agent handoffs diagram with context preservation (reasoning trace, touched files, decisions, rejected approaches), "no cold start" explanation. (3) `guide/third-party-tools.md` — delta table vs existing setups (7-day JSONL vs permanent checkpoints, absent human/AI attribution vs % per line, silent handoffs vs auto-passed context). (4) `guide/security-hardening.md` — approval gate flow diagram (policy check → low risk auto-OK / high risk → reviewer transcript + diffs → approve/reject → immutable audit trail). Source: [github.com/methode-aristote/app/issues/802](https://github.com/methode-aristote/app/issues/802).
+- **Entire CLI enrichment (6 sections, 4 files)** — integration of production analysis issue #802 (Méthode Aristote) into the guide. Content added: (1) `guide/ai-traceability.md` — complete "workflow without vs with Entire" diagram showing the 7 hooks and what they capture (UserPromptSubmit, PreToolUse, PostToolUse, Stop...), actual checkpoint structure (`entire/checkpoints/v1/` with metadata.json + full.jsonl + prompt.txt + context.md), orphan branch diagram (no common ancestor = zero merge conflict), Go/No-Go table with measurable thresholds (< 10 MB/session, push < 5s, < 100 MB/week) and 2h spike commands. (2) `guide/ai-ecosystem.md` — Claude → Gemini agent handoffs diagram with context preservation (reasoning trace, touched files, decisions, rejected approaches), "no cold start" explanation. (3) `guide/third-party-tools.md` — delta table vs existing setups (7-day JSONL vs permanent checkpoints, absent human/AI attribution vs % per line, silent handoffs vs auto-passed context). (4) `guide/security-hardening.md` — approval gate flow diagram (policy check → low risk auto-OK / high risk → reviewer transcript + diffs → approve/reject → immutable audit trail). Fuente: [github.com/methode-aristote/app/issues/802](https://github.com/methode-aristote/app/issues/802).
 
 - **`issue-triage` skill** (`examples/skills/issue-triage/`) — 3-phase issue backlog management for maintainers: automated audit of all open issues (categorization, Jaccard duplicate detection against open + 20 recent closed, risk classification Red/Yellow/Green, staleness 30/90-day thresholds, cross-reference to open PRs), opt-in deep analysis via parallel agents (full body + comments, duplicate verification, missing-info detection, effort estimate), and validated triage actions with mandatory `AskUserQuestion` gate (comment / label / close with close-reason). Jaccard algorithm is self-contained at runtime (no external library: normalize → tokenize → set intersection/union → threshold 0.60). Cross-referenced with `/pr-triage` for PR-side backlog management.
 
 - **`pr-triage` skill** (`examples/skills/pr-triage/`) — 3-phase PR backlog management for maintainers: automated audit of all open PRs (size classification, overlap detection, cluster analysis, staleness, CI status, PR-issue linking), opt-in deep review via parallel `code-reviewer` agents, and validated comment posting with mandatory `AskUserQuestion` gate. Stack-agnostic (Node/TS, Python, Rust, Go checklists included), cross-platform clipboard (pbcopy/xclip/wl-copy/clip.exe), and cross-referenced with `/review-pr` for single-PR use cases.
 
-- **External Orchestration Frameworks** (`guide/third-party-tools.md`, new section) — new category architecturally distinct from existing multi-instance tools (Gas Town, multiclaude). Documented distinction: launching multiple Claude Code instances in parallel vs. replacing/augmenting the internal orchestration layer with a full runtime. Two tools covered: (1) **Ruflo** (formerly claude-flow, 18.9k stars) — most adopted framework, hierarchical queen + workers swarms, 60+ specialized agents, Q-Learning router, 42+ skills, 17 hooks, SQLite persistence. Install recommendation via `npx ruflo@latest` (not curl|bash). Performance claims (84.8% SWE-Bench, 352x WASM) marked unverified, ongoing rebrand documented. (2) **Athena Flow** — different architecture (hooks → UDS → NDJSON → Node.js runtime → TUI), intercepts hook events rather than augmenting the agent layer. First workflow: autonomous Playwright E2E test builder. Status "Watch — not recommended yet" (project too recent, source audit missing). Complete evaluations: `docs/resource-evaluations/073-athena-flow-workflow-runtime.md` (2/5 Watch) and `074-ruflo-multi-agent-orchestration.md` (3/5 Pertinent).
+- **External Orchestration Frameworks** (`guide/third-party-tools.md`, new section) — new category architecturally distinct from existing multi-instance tools (Gas Town, multiclaude). Documented distinction: launching multiple Claude Code instances in parallel vs. replacing/augmenting the internal orchestration layer with a full runtime. Two tools covered: (1) **Ruflo** (formerly claude-flow, 18.9k stars) — most adopted framework, hierarchical queen + workers swarms, 60+ specialized agents, Q-Learning router, 42+ skills, 17 hooks, SQLite persistence. Install recommendation via `npx ruflo@latest` (not curl|bash). Performance claims (84.8% SWE-Bench, 352x WASM) marked unverified, ongoing rebrand documented. (2) **Athena Flow** — different architecture (hooks → UDS → NDJSON → Node.js runtime → TUI), intercepts hook events rather than augmenting the agent layer. First workflow: autonomous Playwright E2E test builder. Status "Watch — not recommended yet" (project too recent, source audit missing). Evaluación completas: `docs/resource-evaluations/073-athena-flow-workflow-runtime.md` (2/5 Watch) and `074-ruflo-multi-agent-orchestration.md` (3/5 Pertinent).
 
-- **For Tech Leads & Engineering Managers** (`guide/learning-with-ai.md`, new §12) — dedicated section for tech leads and engineering managers, a blind spot identified through resource evaluation (Mathieu Eveillard, "Génération LLM"). The guide only covered the individual perspective; this section addresses organizational responsibility. Content: 4-week onboarding model (week 1 without AI for calibration before the tool masks gaps, validated by Create Future 2025: structured training → 14-42% → 35-65% time savings), 5 real growth metrics vs. velocity, 3 scalable mentoring models (pair rotations, 15min/week architecture hot seat, collective CLAUDE.md), AI team policy template for shared `CLAUDE.md`, 6 team-level warning signs with specific responses, quick checklist. New "Team & Organizational Research" section in sources (Create Future 2025, Stanford Digital Economy 2025, LeadDev, Stack Overflow Gen Z). Evaluation file created: `docs/resource-evaluations/2026-03-04-eveillard-generation-llm.md`.
+- **For Tech Leads & Engineering Managers** (`guide/learning-with-ai.md`, new §12) — dedicated section for tech leads and engineering managers, a blind spot identified through resource evaluation (Mathieu Eveillard, "Génération LLM"). The guide only covered the individual perspective; this section addresses organizational responsibility. Content: 4-week onboarding model (week 1 without AI for calibration before the tool masks gaps, validated by Create Future 2025: structured training → 14-42% → 35-65% time savings), 5 real growth metrics vs. velocity, 3 scalable mentoring models (pair rotations, 15min/week architecture hot seat, collective CLAUDE.md), AI team policy template for shared `CLAUDE.md`, 6 team-level warning signs with specific responses, quick checklist. New "Team & Organizational Research" section in sources (Create Future 2025, Stanford Digital Economy 2025, LeadDev, Stack Overflow Gen Z). Archivo de evaluación created: `docs/resource-evaluations/2026-03-04-eveillard-generation-llm.md`.
 
-- **Compound Engineering patterns** (`guide/ultimate-guide.md`, 4 insertions) — portable patterns from Every.to's compound-engineering plugin (Kieran Klaassen, prod-tested on Cora), previously absent from the guide. (1) **Named Perspective Agents**: distinction between persona roleplay (anti-pattern, prohibited §3.x) and named perspective (DHH = fat models + thin controllers + pragmatic REST condensed into one token), with caveat on drift between Claude versions. (2) **Swarm vs Sequential**: comparison table of the two multi-agent coordination modes, decision rule (Swarm = independent + thoroughness, Teams = sequential dependencies). (3) **Skill Quality Gates**: 9-criteria checklist going beyond frontmatter validation (`/audit-agents-skills`). (4) **Brainstorm-before-planning + documentary hierarchy**: `docs/brainstorms/ → docs/plans/` workflow before coding, table of 5 directories with their distinct roles (CLAUDE.md = rules, solutions/ = solved problems, brainstorms/ = thinking, plans/ = active plans, todos/ = ephemeral tasks). Formal evaluation: `docs/resource-evaluations/2026-03-04-compound-engineering-every-to.md` (4/5 HIGH VALUE).
+- **Compound Engineering patterns** (`guide/ultimate-guide.md`, 4 insertions) — portable patterns from Every.to's compound-engineering plugin (Kieran Klaassen, prod-tested on Cora), previously absent from the guide. (1) **Named Perspective Agents**: distinction between persona roleplay (anti-pattern, prohibited §3.x) and named perspective (DHH = fat models + thin controllers + pragmatic REST condensed into one token), with caveat on drift between Claude versions. (2) **Swarm vs Sequential**: tabla comparativa of the two multi-agent coordination modes, decision rule (Swarm = independent + thoroughness, Teams = sequential dependencies). (3) **Skill Quality Gates**: 9-criteria checklist going beyond frontmatter validation (`/audit-agents-skills`). (4) **Brainstorm-before-planning + documentary hierarchy**: `docs/brainstorms/ → docs/plans/` workflow before coding, table of 5 directories with their distinct roles (CLAUDE.md = rules, solutions/ = solved problems, brainstorms/ = thinking, plans/ = active plans, todos/ = ephemeral tasks). Formal evaluation: `docs/resource-evaluations/2026-03-04-compound-engineering-every-to.md` (4/5 HIGH VALUE).
 
-- **Session Auto-Rename pattern** — behavioral instruction in `~/.claude/CLAUDE.md` that makes Claude automatically rename sessions after 2-3 exchanges, without any hook or script. Format `[action] [subject]` (e.g. "fix auth middleware", "refactor hook system"), max 50 chars, action verb first. Useful for finding sessions via `/resume` when multiple are running in parallel. Documented limitation: the WebStorm terminal tab cannot be renamed (ANSI sequences filtered by JetBrains). Template: `examples/claude-md/session-naming.md`. Guide: new "Session Auto-Rename" subsection in §1.3 Session Continuation. Template counter 175→176.
+- **Session Auto-Rename pattern** — behavioral instruction in `~/.claude/CLAUDE.md` that makes Claude automatically rename sessions after 2-3 exchanges, without any hook or script. Format `[action] [subject]` (e.g. "fix auth middleware", "refactor hook system"), max 50 chars, action verb first. Useful for finding sessions via `/resume` when multiple are running in parallel. Documented limitation: the WebStorm terminal tab cannot be renamed (ANSI sequences filtered by JetBrains). Template: `examples/claude-md/session-naming.md`. Guide: new "Session Auto-Rename" subsection in §1.3 Session Continuation. Cantidad de templateser 175→176.
 
 - **Design Reference File pattern** (`examples/claude-md/design-reference-file.md`) — field pattern from Boris Paillard / mixt.care evaluation (March 2026). Principle: keep `brand-book.html` and `ui-kit.html` at the project root as permanent context files — Claude Code reads them before any UI generation, ensuring design system consistency across sessions without re-prompting. Content: CLAUDE.md activation snippet, 4 complete prompts (brand-book with integrated WCAG, Tailwind ui-kit, WCAG 2.1 color audit + color blindness simulation, vanilla JS Intersection Observer scroll animations), palette example with CSS semantic roles (mixt.care), WCAG correction notes (e.g. copper #B87333 fails for normal text → fix to #9B5F20). Evaluation: `docs/resource-evaluations/075-paillard-design-system-first-website.md` (3/5).
 
-- **Straude** (`guide/third-party-tools.md`, Token & Cost Tracking section) — complete entry for straude.com, a social dashboard for tracking Claude Code usage with leaderboard and streaks. Includes: functional description, table of data transmitted to the server (costs, tokens, models, hostname), security analysis based on direct source code inspection (`npm pack straude@0.1.9`), verdict (no malware, reservations about maturity and lack of privacy policy), `--dry-run` recommendation on first use. Complete evaluation: `docs/resource-evaluations/straude-evaluation.md`. Entries added in `machine-readable/reference.yaml`.
+- **Straude** (`guide/third-party-tools.md`, Token & Cost Tracking section) — complete entry for straude.com, a social dashboard for tracking Claude Code usage with leaderboard and streaks. Includes: functional description, table of data transmitted to the server (costs, tokens, models, hostname), security analysis based on direct source code inspection (`npm pack straude@0.1.9`), verdict (no malware, reservations about maturity and lack of privacy policy), `--dry-run` recommendation on first use. Evaluación completa: `docs/resource-evaluations/straude-evaluation.md`. Entries added in `machine-readable/reference.yaml`.
 
 ## [3.30.1] - 2026-03-04
 
-### Documentation
+### Documentación
 
 - **Claude Code Releases**: Updated tracking to v2.1.66
   - v2.1.66: Reduced spurious error logging
@@ -131,13 +131,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   - v2.1.62: Prompt suggestion cache fix
   - v2.1.61: Windows config file corruption fix
 
-### Added
+### Agregado
 
-- **Native LSP documented** (`guide/ultimate-guide.md`, `guide/cheatsheet.md`, landing cheatsheet) — complete section on Claude Code's native LSP support (v2.0.74+, December 2025). Content: performance gain explanation (50ms vs 45s for codebase navigation, 900x), activation via `ENABLE_LSP_TOOL=1` or `~/.claude/settings.json`, table of 11 supported languages with install commands (`tsserver`, `pylsp`, `gopls`, `rust-analyzer`, `kotlin-language-server`, `sourcekit-lsp`...), `.lsp.json` configuration for timeouts. Enriched cheatsheet: LSP line with perf stat + activation note. Sources: [aifreeapi.com/en/posts/claude-code-lsp](https://aifreeapi.com/en/posts/claude-code-lsp), Perplexity fact-check March 2026.
+- **Native LSP documented** (`guide/ultimate-guide.md`, `guide/cheatsheet.md`, landing cheatsheet) — complete section on Claude Code's native LSP support (v2.0.74+, December 2025). Content: performance gain explanation (50ms vs 45s for codebase navigation, 900x), activation via `ENABLE_LSP_TOOL=1` or `~/.claude/settings.json`, table of 11 supported languages with install commands (`tsserver`, `pylsp`, `gopls`, `rust-analyzer`, `kotlin-language-server`, `sourcekit-lsp`...), `.lsp.json` configuration for timeouts. Enriched cheatsheet: LSP line with perf stat + activation note. Fuentes: [aifreeapi.com/en/posts/claude-code-lsp](https://aifreeapi.com/en/posts/claude-code-lsp), Perplexity fact-check March 2026.
 
 - **`docs/solutions/` pattern documented** (`guide/ultimate-guide.md` §CLAUDE.md as Compounding Memory) — complementary pattern to CLAUDE.md for capturing solved problems between PRs, inspired by the [Compound Engineering (Every.to)](https://every.to/guides/compound-engineering) framework. Clear distinction: CLAUDE.md = behavioral rules, `docs/solutions/` = solved problems with full context. Includes example structure with 3 illustrative files (auth, iOS StoreKit, Kotlin coroutines).
 
-- **Voice Mode documented** (`guide/ultimate-guide.md`, `guide/cheatsheet.md`) — native feature rolling out (~5% of Pro/Max/Team/Enterprise users). `/voice` to activate, hold `Space` to speak, release to send. Can be mixed with text input in the same prompt. Free transcription, does not count toward rate limits. 4 places updated: quick commands table §1.3, built-in commands table §6.1, voice workarounds section §11 (switching from superwhisper/MacWhisper workaround to native feature), cheatsheet (commands + shortcuts + hidden features). Source: [Charly Wargnier / LinkedIn](https://www.linkedin.com/posts/charlywargnier_voice-mode-is-officially-coming-to-claude-ugcPost-7434514836211863552-JvKw).
+- **Voice Mode documented** (`guide/ultimate-guide.md`, `guide/cheatsheet.md`) — native feature rolling out (~5% of Pro/Max/Team/Enterprise users). `/voice` to activate, hold `Space` to speak, release to send. Can be mixed with text input in the same prompt. Free transcription, does not count toward rate limits. 4 places updated: quick commands table §1.3, built-in commands table §6.1, voice workarounds section §11 (switching from superwhisper/MacWhisper workaround to native feature), cheatsheet (commands + shortcuts + hidden features). Fuente: [Charly Wargnier / LinkedIn](https://www.linkedin.com/posts/charlywargnier_voice-mode-is-officially-coming-to-claude-ugcPost-7434514836211863552-JvKw).
 
 - **Smart Concierge + Retex system** — porting the system developed on Méthode Aristote to this project. `UserPromptSubmit` hook (`smart-suggest.sh`) that analyzes each prompt in natural language and suggests 0 or 1 relevant tool (max 1 per prompt, silent on slash commands, dedup if the tool is already in the prompt, ROI log in `~/.claude/logs/smart-suggest.jsonl`). 22 patterns in 2 tiers adapted to this project's tools: Tier 1 discovery (retex, whitepaper-density/journalist/coherence, pdf-generator, sync, security-audit, audit-repo-docs, boldguy-linkedin-answer, guide-recap, park, update-whitepapers), Tier 2 contextual (release, changelog, version, code-reviewer, debugger, audit-agents-skills, update-threat-db, audit-prose, release-notes-generator, security-check).
 - **`/retex` command** — captures lessons learned (dead ends, bugs, rollbacks) in `.claude/memories/retex-*.md` with global index `retex-index.md`. Structure: what happened, root cause, prevention rule, tags, severity, scope. Direct mode (`/retex "description"`) and interactive mode.
@@ -145,11 +145,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [3.30.0] - 2026-03-03
 
-### Added
+### Agregado
 
-- **10 advanced patterns documented** — systematic audit of 10 patterns identified from expert practitioners, fact-checked via 9 Perplexity searches (March 2026). 5 new files created, 4 existing files enriched, 3 sections added to the main guide.
+- **10 advanced patterns documented** — systematic audit of 10 patterns identified from expert practitioners, fact-checked via 9 Perplexity searches (March 2026). 5 new archivos creados, 4 existing files enriched, 3 sections added to the main guide.
 
-  **New files**:
+  **Nuevo archivos**:
   - `examples/agents/plan-challenger.md` — adversarial agent for challenging plans before implementation (+52.8% security, +80% bug detection, sources: DrillAgent/nsfocusglobal.com, milvus.io)
   - `examples/agents/adr-writer.md` — automatic ADR generation agent with C1/C2/C3 criticality matrix, `mcp-adr-analysis-server` MCP reference (tosin2013/GitHub)
   - `examples/commands/audit-codebase.md` — codebase scoring command in 7 categories (Secrets, Security, Dependencies, Structure, Tests, Imports, AI Patterns), 3 severity levels, progression plan by tiers 5→8→10 (inspired by Variant Systems open-source plugin)
@@ -159,58 +159,58 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   **Main guide modifications** (`guide/ultimate-guide.md`):
   - §3.1 — new "Modular Context Architecture" subsection: CLAUDE.md-as-index (<100 lines), `paths:` frontmatter for conditional loading, 3-tier architecture root→rules/→skills/ (undocumented official feature)
   - §9.3 — new "Deployment Automation" subsection: Vercel building blocks (3 required variables), Infisical as open-source Vault alternative, deploy skill, non-negotiable guardrails (staging-first, confirmation hook, rollback)
-  - §9.12 (worktrees) — new "Coordinating Parallel Worktrees: Task Dependencies" subsection: manual analysis of touched files, explicit `blockedBy`, decision matrix, `coderabbitai/git-worktree-runner` reference, clarification: auto-detection does not exist
+  - §9.12 (worktrees) — new "Coordinating Parallel Worktrees: Task Dependencies" subsection: manual analysis of touched files, explicit `blockedBy`, matriz de decisión, `coderabbitai/git-worktree-runner` reference, clarification: auto-detection does not exist
 
   **Workflow modifications**:
-  - `guide/workflows/iterative-refinement.md` — "Community Patterns & Known Limitations" section: Ralph Loop (nathanonn.com), Auto-Continue Skill (mcpmarket.com), Stop Hooks integration, post-3-iterations escalation strategy, caveats GitHub issues #28489 and #28843
+  - `guide/workflows/iterative-refinement.md` — "Community Patterns & Known Limitaciones" section: Ralph Loop (nathanonn.com), Auto-Continue Skill (mcpmarket.com), Stop Hooks integration, post-3-iterations escalation strategy, caveats GitHub issues #28489 and #28843
   - `guide/workflows/agent-teams.md` — nuance of >5 agents anti-pattern: context window table 10K/50K/100K+, model-per-role (desired feature, not supported by API March 2026), Gartner 40% enterprise prediction 2026
 
 - **SonnetPlan hack documented** (`guide/ultimate-guide.md` §OpusPlan Mode) — budget Sonnet→Haiku variant via `ANTHROPIC_DEFAULT_OPUS_MODEL` + `ANTHROPIC_DEFAULT_SONNET_MODEL` remap: `sonnetplan()` shell function, Plan/Act routing, unreliable self-report caveat, GitHub issue link [#9749](https://github.com/anthropics/claude-code/issues/9749). New template `examples/scripts/sonnetplan.sh` with installation instructions and verification note (status bar vs self-report).
 
-- **Auto-memory documented as 3rd native memory system** (`guide/ultimate-guide.md` §Session vs Persistent Memory) — transition from 2 to 3 systems (session / native auto-memory / Serena MCP), new 5×4 table, dedicated "Auto-Memory (native, v2.1.59+)" section with MEMORY.md path and `/memory` management. Correction: the old description linked `/memory` to CLAUDE.md (inaccurate) and ignored the native system. "When to use which" guidance updated.
+- **Auto-memory documented as 3rd native memory system** (`guide/ultimate-guide.md` §Session vs Persistent Memory) — transition from 2 to 3 systems (session / native auto-memory / Serena MCP), new 5×4 table, dedicated "Auto-Memory (native, v2.1.59+)" section with MEMORY.md path and `/memory` management. Correction: the old description linked `/memory` to CLAUDE.md (inaccurate) and ignored the native system. "Cuándo usar which" guidance updated.
 - **`/memory` and `/copy` — command descriptions updated** (`guide/ultimate-guide.md` §Command Reference) — `/memory`: corrected to auto-memory + MEMORY.md (v2.1.59+). `/copy`: enriched with interactive code block picker and "Always copy full response" option (v2.1.59+).
 
 - **`/batch` highlighted** (`guide/cheatsheet.md`, `whitepapers/fr/07`, `whitepapers/fr/08`, `whitepapers/en/07`, `whitepapers/en/08`) — `/batch` = 5-30 parallel agents in isolated Git worktrees, each opens a PR. Dedicated sections in whitepapers 07 (table /batch vs manual agent teams) and 08 (native alternative). Cheatsheet updated with `/simplify` + `/batch`.
 
-- **skills.sh security audits** (`guide/ultimate-guide.md` §Skills Marketplace) — new "Security Audits (February 2026)" subsection: 3 independent partners (Socket static analysis 97% F1, Snyk mcp-scan 0% false positives, Gen Agent Trust Hub continuous monitoring), 4 risk levels (Safe/Low/High/Critical), post-install monitoring, mental model "skill = executable dependency". Trade-offs updated: removed "Early stage" warning, added ✅ automated audits + continuous monitoring. 3 source references added (Vercel changelog, Snyk blog, Gen/PRNewswire). Source: [Vercel, Feb 17 2026](https://vercel.com/changelog/automated-security-audits-now-available-for-skills-sh).
+- **skills.sh security audits** (`guide/ultimate-guide.md` §Skills Marketplace) — new "Security Audits (February 2026)" subsection: 3 independent partners (Socket static analysis 97% F1, Snyk mcp-scan 0% false positives, Gen Agent Trust Hub continuous monitoring), 4 risk levels (Safe/Low/High/Critical), post-install monitoring, mental model "skill = executable dependency". Trade-offs updated: removed "Early stage" warning, added ✅ automated audits + continuous monitoring. 3 source references added (Vercel changelog, Snyk blog, Gen/PRNewswire). Fuente: [Vercel, Feb 17 2026](https://vercel.com/changelog/automated-security-audits-now-available-for-skills-sh).
 
 ## [3.29.2] - 2026-03-02
 
-### Added
+### Agregado
 - **`/simplify` command documentation** (`guide/ultimate-guide.md` §6.1) — dedicated section for the v2.1.63 bundled command: official description (over-engineering, redundant abstractions), 3 analyzed dimensions (reuse/quality/efficiency), targeted usage examples (`/simplify focus on error handling`), positioning table vs linters/formatters.
 - **`/batch` command documentation** (`guide/ultimate-guide.md` §6.1) — dedicated section for the v2.1.63 bundled command: processing multiple items in a single invocation.
-- **Built-in Commands table updated** — `/simplify` and `/batch` added §6.1 and §1.3. Sources: official GitHub release notes + Perplexity.
+- **Built-in Commands table updated** — `/simplify` and `/batch` added §6.1 and §1.3. Fuentes: official GitHub release notes + Perplexity.
 
 ## [3.29.1] - 2026-03-02
 
-### Added
+### Agregado
 
 - **Git MCP Server + GitHub MCP Server** (`guide/ultimate-guide.md` §8.2 MCP Server Catalog) — Git MCP Server (official Anthropic): 12 tools for local Git operations (git_status, git_diff, git_commit, git_log, git_create_branch…), `uvx` setup, multi-repo config, comparison vs Bash, typical workflows. GitHub MCP Server (official GitHub): Issues, PRs, Projects, Code search, Enterprise — remote mode via `api.githubcopilot.com/mcp/` (Copilot required) + self-hosted PAT-only. Fix documented for the `Incompatible auth server: does not support dynamic client registration` error: `gh auth token` + `Authorization: Bearer` header in `~/.claude.json`, expired token maintenance note.
-- **Resource evaluation: MCP servers watch** (`docs/resource-evaluations/2026-03-02-mcp-servers-veille.md`) — 3 servers evaluated post-challenge + fact-check: GitHub MCP 4/5 (integrated), Exa 2/5 (rejected, unverifiable stars), Graphiti 2/5 (rejected, Kairn already covers the need).
-- **Tool comparison table extended to 5 tools** (`guide/ultimate-guide.md` §Migration from Other Tools) — added Windsurf and Zed, fixed Cursor pricing.
+- **Evaluación de recurso: MCP servers watch** (`docs/resource-evaluations/2026-03-02-mcp-servers-veille.md`) — 3 servers evaluated post-challenge + fact-check: GitHub MCP 4/5 (integrated), Exa 2/5 (rejected, unverifiable stars), Graphiti 2/5 (rejected, Kairn already covers the need).
+- **Tool tabla comparativa extended to 5 tools** (`guide/ultimate-guide.md` §Migration from Other Tools) — added Windsurf and Zed, fixed Cursor pricing.
 - **Subscription quotas: "Claude Code prompts / 5h" column** (`guide/ultimate-guide.md` §Subscription Plans & Limits) — Pro ~10-40, Max 5x ~50-200, Max 20x ~200-800.
-- **Resource evaluation: benchmark AI coding tools Feb 2026** (`docs/resource-evaluations/benchmark-ai-coding-tools-feb2026.md`) — score 3/5, 2 items integrated.
+- **Evaluación de recurso: benchmark AI coding tools Feb 2026** (`docs/resource-evaluations/benchmark-ai-coding-tools-feb2026.md`) — score 3/5, 2 items integrated.
 - **Claude Code v2.1.63 release tracking** — `machine-readable/claude-code-releases.yaml` + `guide/claude-code-releases.md`: v2.1.61–v2.1.63 (HTTP hooks, worktree config sharing, `/simplify` + `/batch`, `ENABLE_CLAUDEAI_MCP_SERVERS`).
 - **HTTP hooks documentation** (`guide/ultimate-guide.md` §7.2) — `"http"` type (v2.1.63+): POST JSON → JSON response, config example with `allowedEnvVars`.
-- **Resource evaluation W09-2026** (`docs/resource-evaluations/weekly-intel-2026-W09.md`) — score 4/5, 3 items integrated.
+- **Evaluación de recurso W09-2026** (`docs/resource-evaluations/weekly-intel-2026-W09.md`) — score 4/5, 3 items integrated.
 - **Section 9.23 — Configuration Lifecycle & The Update Loop** (`guide/ultimate-guide.md`) — continuous improvement loop, `detect-friction.sh` script, skills lifecycle, "The Update Loop" pattern.
 - **Observability: Reading for Quality, Not Just Quantity** (`guide/observability.md`) — 3 qualitative patterns with `jq` commands.
 - **MCP Server: 3 new tools** — `compare_versions`, `get_threat`/`list_threats`, `search_examples` (8 → 12 tools total).
 - **Terminal Personalization Settings** (`guide/ultimate-guide.md` §3.3) — `spinnerVerbs`, `spinnerTipsOverride`, complete example `examples/config/settings-personalization.json`.
 
-### Added
+### Agregado
 
-- **Tool comparison table extended to 5 tools** (`guide/ultimate-guide.md` §Migration from Other Tools) — comparison table extended from 3 to 5 tools: added Windsurf (Cascade multi-agents, Wave 13, credit-based $15/mo) and Zed (native Rust, Ollama offline, token-based $10/mo + list price +10%). New rows: inline autocomplete, offline/local models, best for. Factual fix: Cursor pricing corrected from "$20/month flat" → credit-based (since June 2025, $20 included + overages).
+- **Tool tabla comparativa extended to 5 tools** (`guide/ultimate-guide.md` §Migration from Other Tools) — tabla comparativa extended from 3 to 5 tools: added Windsurf (Cascade multi-agents, Wave 13, credit-based $15/mo) and Zed (native Rust, Ollama offline, token-based $10/mo + list price +10%). New rows: inline autocomplete, offline/local models, best for. Factual fix: Cursor pricing corrected from "$20/month flat" → credit-based (since June 2025, $20 included + overages).
 
 - **Subscription quotas: "Claude Code prompts / 5h" column** (`guide/ultimate-guide.md` §Subscription Plans & Limits) — token budgets table enriched with a practical "Claude Code prompts/5h" column: Pro ~10-40, Max 5x ~50-200, Max 20x ~200-800. Warning note completed: ~50 active windows monthly cap + sub-agents/1M context impact on consumption.
 
-- **Resource evaluation: benchmark AI coding tools Feb 2026** (`docs/resource-evaluations/benchmark-ai-coding-tools-feb2026.md`) — evaluation of a comparative 5-tool benchmark (Claude Code, Cursor, Windsurf, Zed, Copilot Workspace), text copied without source URL. Score 3/5 (relevant, selective integration). 2 net items integrated: prompts/5h quotas + comparison table extension. 4 recommendations rejected (already covered).
+- **Evaluación de recurso: benchmark AI coding tools Feb 2026** (`docs/resource-evaluations/benchmark-ai-coding-tools-feb2026.md`) — evaluation of a comparative 5-tool benchmark (Claude Code, Cursor, Windsurf, Zed, Copilot Workspace), text copied without source URL. Puntuación 3/5 (relevant, selective integration). 2 net items integrated: prompts/5h quotas + tabla comparativa extension. 4 recommendations rejected (already covered).
 
 - **Claude Code v2.1.63 release tracking** — `machine-readable/claude-code-releases.yaml` + `guide/claude-code-releases.md` updated with v2.1.61, v2.1.62, v2.1.63 (HTTP hooks, worktree config sharing, `/simplify` + `/batch` bundled commands, `ENABLE_CLAUDEAI_MCP_SERVERS` env var, wave of memory leak fixes)
 
 - **HTTP hooks documentation** (`guide/ultimate-guide.md` §7.2 Creating Hooks) — new hook type `"http"` (v2.1.63+): POST JSON to a URL, receives JSON in return. Added to the Configuration Fields table, descriptive bullet point, and complete config example with `allowedEnvVars`
 
-- **Resource evaluation W09-2026** (`docs/resource-evaluations/weekly-intel-2026-W09.md`) — evaluation of the Anthropic/Claude Code weekly watch report (Feb 24 – Mar 1, 2026): score 4/5, 3 items integrated (v2.1.63 releases, HTTP hooks, Haiku 3 deadline note already present), 3 items rejected (Cowork, DoW, Vercept)
+- **Evaluación de recurso W09-2026** (`docs/resource-evaluations/weekly-intel-2026-W09.md`) — evaluation of the Anthropic/Claude Code weekly watch report (Feb 24 – Mar 1, 2026): score 4/5, 3 items integrated (v2.1.63 releases, HTTP hooks, Haiku 3 deadline note already present), 3 items rejected (Cowork, DoW, Vercept)
 
 - **Section 9.23 — Configuration Lifecycle & The Update Loop** (`guide/ultimate-guide.md`) — continuous improvement loop for Claude Code configurations: friction detection from JSONL logs (`detect-friction.sh` script), skills lifecycle management (semantic versioning, deprecation, CI staleness check GitHub Actions), "The Update Loop" pattern (observe → analyze → delta update → canary test), handoff integration, DSPy/TextGrad mentions
 - **Observability: Reading for Quality, Not Just Quantity** (`guide/observability.md`) — new subsection in "Analyzing Session Data": 3 qualitative patterns (repeated reads, tool failures, high edit frequency) with ready-to-use `jq` commands, linked to §9.23
@@ -219,10 +219,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   - **Git MCP Server** (official Anthropic, `mcp-server-git`): 12 tools for local Git operations (git_status, git_diff, git_commit, git_log, git_create_branch, etc.), `uvx` setup, multi-repo config, Git MCP vs Bash comparison, typical workflows. Status: early dev.
   - **GitHub MCP Server** (official GitHub, `github/github-mcp-server`): full GitHub platform access (Issues, PRs, Projects, Code search, Enterprise), remote MCP via `api.githubcopilot.com/mcp/` (Copilot required) + self-hosted PAT-only. Documented fix for the `Incompatible auth server: does not support dynamic client registration` error: inject token via `gh auth token` + manual header in `~/.claude.json`. Expired maintenance token note included.
 
-- **Resource evaluation: MCP servers watch** (`docs/resource-evaluations/2026-03-02-mcp-servers-veille.md`) — evaluation of a watch report on 3 MCP servers (GitHub MCP, Exa, Graphiti). Final post-challenge scores: GitHub MCP 4/5 (integrated), Exa 2/5 (rejected, unverifiable stars 220 vs claim 3.1k), Graphiti 2/5 (rejected, heavy stack, Kairn already covers the need). Git MCP 5/5 (CRITICAL, previous evaluation) integrated simultaneously.
+- **Evaluación de recurso: MCP servers watch** (`docs/resource-evaluations/2026-03-02-mcp-servers-veille.md`) — evaluation of a watch report on 3 MCP servers (GitHub MCP, Exa, Graphiti). Final post-challenge scores: GitHub MCP 4/5 (integrated), Exa 2/5 (rejected, unverifiable stars 220 vs claim 3.1k), Graphiti 2/5 (rejected, heavy stack, Kairn already covers the need). Git MCP 5/5 (CRITICAL, previous evaluation) integrated simultaneously.
 
 - **MCP Server: 3 new tools** — compare_versions, get_threat/list_threats, search_examples
-  - `compare_versions(from, to?)` — diff between two Claude Code CLI versions: all releases in the range, aggregated highlights, aggregated breaking changes
+  - `compare_versions(from, to?)` — diff between two Claude Code CLI versions: all releases in the range, aggregated highlights, aggregated cambio incompatibles
   - `get_threat(id)` — lookup CVE (e.g. `CVE-2025-53109`) or attack technique (e.g. `T001`) from the threat database v2.4.0
   - `list_threats(category?)` — browse the threat-db: global summary with counts (no category) or detailed list by section (`cves`, `authors`, `skills`, `techniques`, `mitigations`, `sources`)
   - `search_examples(query, limit?)` — semantic search across 175 templates by intent (e.g. `"hook lint"`, `"agent code review"`) — complementary to `get_example` (exact name) and `list_examples` (category)
@@ -230,24 +230,24 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   - Total: 8 tools → 12 tools (+ 3 resources + 1 prompt)
 
 - **Terminal Personalization Settings** — documentation `spinnerVerbs` + `spinnerTipsOverride` in `guide/ultimate-guide.md` §3.3 Settings & Permissions
-  - New section "Terminal Personalization Settings" (line 4978): JSON examples for `spinnerVerbs` (replace/add mode) and `spinnerTipsOverride` (with `excludeDefault: true`)
+  - Nueva sección "Terminal Personalization Settings" (line 4978): JSON examples for `spinnerVerbs` (replace/add mode) and `spinnerTipsOverride` (with `excludeDefault: true`)
   - `settings.json` available keys enriched: added `spinnerVerbs`, `spinnerTipsOverride`, `plansDirectory`, `enableAllProjectMcpServers`
   - Link to complete example in the guide section
-  - New file `examples/config/settings-personalization.json` — 183 lines, 19 custom verbs, 113+ tips in 13 categories (Context, Shortcuts, Prompting, Models, Plan Mode, Memory, Golden Rules, MCP, Tasks, CI/CD, Cost, Debug, Remote, Worktrees, Security, Hooks, Agents, Resources)
+  - Nuevo archivo `examples/config/settings-personalization.json` — 183 lines, 19 custom verbs, 113+ tips in 13 categories (Context, Shortcuts, Prompting, Models, Plan Mode, Memory, Golden Rules, MCP, Tasks, CI/CD, Cost, Debug, Remote, Worktrees, Security, Hooks, Agents, Resources)
   - `machine-readable/reference.yaml`: new entry `spinner_personalization` + line number fix `permissions_deny_tool_qualified` (4978→5008)
-  - Source: LinkedIn post on spinner verbs (evaluation score 3/5, gap confirmed from eval #070)
+  - Fuente: LinkedIn post on spinner verbs (evaluation score 3/5, gap confirmed from eval #070)
 
 - **Tool-qualified deny format documentation** — new section in §3.3 Settings & Permissions (`guide/ultimate-guide.md`)
   - Permission Patterns table enriched: `Read(file_path:*.env*)`, `Edit(file_path:*.pem)`, `Write(file_path:*.key)`, `Bash(command:*rm -rf*)`
-  - New section "Tool-qualified deny format" with complete example inspired by real production configs (strangebee, aristote): `Read(file_path:...)` syntax vs simple `".env"` format, glob patterns, note on known `permissions.deny` limitation (GitHub #4160)
+  - Nueva sección "Tool-qualified deny format" with complete example inspired by real production configs (strangebee, aristote): `Read(file_path:...)` syntax vs simple `".env"` format, glob patterns, note on known `permissions.deny` limitation (GitHub #4160)
   - Reference section §10.3 Permission Patterns updated with the 3 new lines
-  - Source: comparative analysis of 3 production `.claude/` configs (StrangeBee/TheHive, Méthode Aristote, ccboard)
+  - Fuente: comparative analysis of 3 production `.claude/` configs (StrangeBee/TheHive, Méthode Aristote, ccboard)
 
-- **Resource evaluations** — 2 new evaluations in `docs/resource-evaluations/`
+- **Evaluación de recursos** — 2 new evaluations in `docs/resource-evaluations/`
   - `069-claude-code-best-practice-repo-eval.md` — Evaluation of repo `shanraisshan/claude-code-best-practice` (score 4/5): bug fixed line 5646 (official agent fields misclassified as "community patterns"), interesting patterns identified
   - `070-claude-code-best-practice-dot-claude-eval.md` — Evaluation of `.claude/` config from the same repo (score 4/5): self-evolving agent pattern, Command→Agent→Skills architecture, `allowed-tools` wildcard scoping
 
-### Fixed
+### Corregido
 
 - **MCP Server v1.0.3 — content path bug** (`mcp-server/src/lib/content.ts`)
   - ENOENT at production startup: `CONTENT_DIR` resolved `../../content` from `dist/` (2 levels), landing in `node_modules/` instead of the package root
@@ -256,17 +256,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 - **Bug line 5646 `guide/ultimate-guide.md`** — agent frontmatter fields `skills`, `background`, `isolation`, `memory` were incorrectly labeled "community patterns / not official spec". Replaced by complete official table verified against `code.claude.com/docs/en/sub-agents`. Fields concerned: `model`, `tools`, `disallowedTools`, `permissionMode`, `maxTurns`, `skills`, `mcpServers`, `hooks`, `memory`, `background`, `isolation`, `color` — all official.
 
-### Changed
+### Cambiado
 
 - **`ccboard/.claude/settings.json`** — added `permissions.deny` with tool-qualified format (14 rules): protection for sensitive files (`.env*`, `.pem`, `.key`, `credentials`, `secrets`) and destructive commands (`rm -rf`, force-push, reset --hard). Config went from `budget`-only to complete security config.
 
 - **Boris Cherny / Lenny's Newsletter integration** — 3 insights from Head of Claude Code interview (Feb 19, 2026, Lenny's Newsletter)
   - `guide/ultimate-guide.md` l. 2350 — Empirical "80% Plan Mode" ratio: Boris Cherny starts ~80% of his tasks in Plan Mode, blockquote in the "When to Use Plan Mode" table
-  - `guide/ultimate-guide.md` l. 4285 — New section "Build for the Model 6 Months Out" in CLAUDE.md compounding memory: strategic principle for designing workflows in anticipation of future models
-  - `guide/ultimate-guide.md` l. 5492 — New section "Boris Cherny's 3 Principles for AI Teams" (end of §3.5): underfund projects, unlimited tokens first, go faster — management advice verified Business Insider
-  - `docs/resource-evaluations/2026-02-25-boris-cherny-lenny-newsletter-podcast.md` — Complete evaluation (4/5, technical-writer challenge, Perplexity fact-check)
+  - `guide/ultimate-guide.md` l. 4285 — Nueva sección "Build for the Model 6 Months Out" in CLAUDE.md compounding memory: strategic principle for designing workflows in anticipation of future models
+  - `guide/ultimate-guide.md` l. 5492 — Nueva sección "Boris Cherny's 3 Principles for AI Teams" (end of §3.5): underfund projects, unlimited tokens first, go faster — management advice verified Business Insider
+  - `docs/resource-evaluations/2026-02-25-boris-cherny-lenny-newsletter-podcast.md` — Evaluación completa (4/5, technical-writer challenge, Perplexity fact-check)
 
-- **Remote Control (Mobile Access) — Section 9.22** — New section in `guide/ultimate-guide.md` documenting the Remote Control feature (Research Preview, v2.1.51+, Pro/Max only)
+- **Remote Control (Mobile Access) — Section 9.22** — Nueva sección in `guide/ultimate-guide.md` documenting the Remote Control feature (Research Preview, v2.1.51+, Pro/Max only)
   - Two activation modes: `claude remote-control` CLI subcommand and `/rc` slash command
   - QR code + session URL connection workflow, `/mobile` command for app download
   - Community-sourced limitations: slash commands (`/new`, `/compact`) don't work in remote UI (undocumented in official Anthropic docs)
@@ -276,7 +276,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   - TOC entry added: `[9.22 Remote Control (Mobile Access)]`
 
 - **`guide/cheatsheet.md`** — Dedicated "Remote Control" section + Hidden Features entry
-  - New section with full workflow: commands, QR/URL/app connection, limitations table, tmux pattern, auto-enable
+  - Nueva sección with full workflow: commands, QR/URL/app connection, limitations table, tmux pattern, auto-enable
   - Added to Hidden Features: v2.1.51 Remote Control
   - CLI flags table: `remote-control` subcommand
   - Slash commands table: `/remote-control`, `/rc`, `/mobile`
@@ -285,20 +285,20 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   - Architecture diagram (outbound-only HTTPS relay model)
   - Threat model: session URL leak, RCE surface, corporate policy, persistent exposure
   - Community perspective (senior dev security concerns)
-  - Best practices + enterprise considerations
-  - Comparison table: Remote Control vs SSH, ngrok, VPN+SSH
+  - Mejores prácticas + enterprise considerations
+  - Tabla comparativa: Remote Control vs SSH, ngrok, VPN+SSH
 
 - **`machine-readable/reference.yaml`** — Remote Control entries
   - Slash commands: `/remote-control`, `/rc`, `/mobile`
   - CLI: `remote-control` subcommand
   - Deep dive: `remote_control: 18843` line reference
 
-- **`docs/resource-evaluations/2026-02-25-claude-code-remote-control.md`** — Resource evaluation (score 4/5)
+- **`docs/resource-evaluations/2026-02-25-claude-code-remote-control.md`** — Evaluación de recurso (score 4/5)
   - Full fact-check, community feedback (FR Slack), 9 press articles found
   - Challenge section with risk analysis
   - Original insights: slash command limitation, tmux pattern, security concerns
 
-### Documentation
+### Documentación
 
 - **Claude Code Releases**: Updated tracking to v2.1.56 (v2.1.52 → v2.1.56)
   - v2.1.56: VSCode extension crash fix on Windows
@@ -307,7 +307,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [3.29.0] - 2026-02-24
 
-### Changed
+### Cambiado
 
 - **docs/resource-evaluations/agents-md-empirical-study-2602-11988.md** — Added "Community Reception" section
   - Key nuance: the `/init` command generates an LLM-generated context file → -3% performance (not "delete your CLAUDE.md")
@@ -316,13 +316,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [3.29.0] - 2026-02-24
 
-### Added
+### Agregado
 
 - **guide/ultimate-guide.md §5.5** — Design Intelligence: UI UX Pro Max skill
   - Most popular repository in the ecosystem (33.7k stars, 3.3k forks, MIT, v2.2.1)
   - BM25 offline design reasoning engine on ~400 local JSON rules (67 UI styles, 96 palettes, 57 typographies)
   - Compatible with 14 AI assistants (Claude Code, Cursor, Copilot, Windsurf…)
-  - Installation guide, workflows, usage examples
+  - Instalación guide, workflows, usage examples
 
 - **guide/observability.md** — Complete MLflow Tracing section (~120 lines)
   - CLI mode (zero Python) + SDK mode with API wrapping
@@ -339,7 +339,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - **guide/ultimate-guide.md** — 3 empirical callouts from Anthropic AI Fluency Index
   - Rev the Engine pattern: users who challenge reasoning are 5.6× more likely to catch errors
   - CLAUDE.md: only 30% explicitly define collaboration terms before starting
-  - Source: Swanson et al., "The AI Fluency Index", Anthropic (2026-02-23)
+  - Fuente: Swanson et al., "The AI Fluency Index", Anthropic (2026-02-23)
 
 - **guide/ultimate-guide.md** — New docs v2.1.47-v2.1.50
   - `WorktreeCreate`, `WorktreeRemove`, `ConfigChange` hook events with bash examples
@@ -354,13 +354,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   - `2026-02-23-veille-cc-releases-2144-2150.md` — CC releases watch
   - `ui-ux-pro-max-skill.md` — UI UX Pro Max skill score 4/5
 
-### Documentation
+### Documentación
 
 - **Claude Code Releases**: Updated tracking to v2.1.52
   - v2.1.51: `claude remote-control` subcommand, BashTool login shell perf, SDK account env vars, /model human-readable labels
   - v2.1.52: VSCode crash fix on Windows
 
-### Changed
+### Cambiado
 
 - **README.md** — 41 diagrams (was 40), 84 evaluations (was 78)
 - **machine-readable/reference.yaml** — Entries added for new content
@@ -371,23 +371,23 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - Bumped guide version: 3.28.1 → 3.29.0
 - Reason: new MLflow observability section, UI UX Pro Max, AI Fluency diagram + empirical callouts, 4 resource evaluations
 
-### Added
+### Agregado
 
-- **guide/ultimate-guide.md §9.21** — New section "Legacy Codebase Modernization" (4-step workflow validated by independent research)
+- **guide/ultimate-guide.md §9.21** — Nueva sección "Legacy Codebase Modernization" (4-step workflow validated by independent research)
   - Trigger: Anthropic COBOL article (Feb 23, 2026) + IBM -13% drop same day (worst day since Oct. 2000)
   - Workflow: Discovery → Risk Analysis → Strategic Planning → Incremental Implementation
   - Concrete prompt patterns for each phase, realistic expectations table (-25% to -88% depending on context)
   - Stats verified via Perplexity: 220B COBOL lines (IBM), ~95% ATM (Reuters/industry), 93% accuracy COBOL→Java (arXiv Apr. 2025)
   - Documented anti-patterns: big bang migration, no parallel run, skip discovery, blind trust on business logic
-  - Sources: arXiv 2504.11335, AWS EKS case study (Jul. 2025), WJAETS 2025, Airbnb case (6 weeks vs 1.5 years)
-  - Resource evaluation: score 2/5 maintained (marketing article without technical depth) — workflow integrated via independent research
+  - Fuentes: arXiv 2504.11335, AWS EKS case study (Jul. 2025), WJAETS 2025, Airbnb case (6 weeks vs 1.5 years)
+  - Evaluación de recurso: score 2/5 maintained (marketing article without technical depth) — workflow integrated via independent research
 
 - **Anthropic AI Fluency Index (Feb 23, 2026)** — Integration of official Anthropic research (9,830 conversations analyzed) in 3 targeted points + diagram
   - **§2.3 Rev the Engine** — Empirical callout: 5.6× more error catches for users who question reasoning (justifies plan review)
   - **§3.1 CLAUDE.md Best Practices** — 30% callout: only 30% of users explicitly define collaboration terms → CLAUDE.md structurally fills this gap
   - **§9.11 Common Pitfalls** — "⚠️ Artifact Paradox" callout: polished artifacts (code, files) → −5.2pp gap identification, −3.7pp fact-checking, −3.1pp questioning (with 5 concrete countermeasures)
   - **guide/diagrams/06-development-workflows.md** — 5th diagram: "AI Fluency — High vs Low Fluency Paths" (Bold Guy flowchart, standard palette, click hrefs + ASCII fallback), total diagrams: 40 → **41**
-  - **docs/resource-evaluations/2026-02-23-anthropic-ai-fluency-index.md** — Evaluation file (score 4/5, complete fact-check with exact article citations)
+  - **docs/resource-evaluations/2026-02-23-anthropic-ai-fluency-index.md** — Archivo de evaluación (score 4/5, complete fact-check with exact article citations)
   - **machine-readable/reference.yaml** — 16 `ai_fluency_*` entries + `ai_fluency_diagram`, `resource_evaluations_count` 83→84, `mermaid_diagrams.description` updated
 
 - **docs/resource-evaluations/2026-02-23-agentsview-session-analytics.md** — AgentsView evaluation (score 3/5, to integrate in 2-4 weeks)
@@ -398,7 +398,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   - Integration plan: `guide/observability.md` External Monitoring Tools section + mention in `guide/third-party-tools.md`
   - Initial score 4/5 → challenged to 3/5 (adoption not established) + placement corrected to `observability.md`
 
-- **guide/ultimate-guide.md §5.5** — New entry "Design Intelligence: UI UX Pro Max" in Community Skill Repositories
+- **guide/ultimate-guide.md §5.5** — Nueva entrada "Design Intelligence: UI UX Pro Max" in Community Skill Repositories
   - Most popular design skill in the ecosystem (33.7k stars, 3.3k forks, MIT, v2.2.1)
   - Covers: 67 UI styles, 96 palettes, 57 typographies, 99 UX guidelines, 100 industry rules
   - Documentation of the Design System Generator (BM25 Python engine, offline) with exact commands
@@ -418,11 +418,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   **P2 — Model deprecations + agents**
   - §1.7 Pricing Model — Warning box: `claude-3-haiku-20240307` deprecated Feb 19, 2026, retirement April 20, 2026, migration to `claude-haiku-4-5-20251001`
   - §4.2 Frontmatter Fields — `background: true` (non-blocking, v2.1.49+) and `isolation: "worktree"` (isolated spawn, v2.1.50+) added to table
-  - §4.4 Best Practices — New section "Background Agents": behavior, management (ctrl+f, double ESC/ctrl+C), default vs background mode comparison
-  - §4.4 Best Practices — New section "`claude agents` CLI": command + annotated output example (v2.1.50+)
+  - §4.4 Best Practices — Nueva sección "Background Agents": behavior, management (ctrl+f, double ESC/ctrl+C), default vs background mode comparison
+  - §4.4 Best Practices — Nueva sección "`claude agents` CLI": command + annotated output example (v2.1.50+)
 
   **P3 — Native worktree isolation + security cross-ref**
-  - §9.11 Git Worktrees — New subsection "Claude Code Native Worktree Features": `--worktree`/`-w` flag, declarative `isolation: "worktree"`, `WorktreeCreate`/`WorktreeRemove` hooks with complete `settings.json` example
+  - §9.11 Git Worktrees — Nueva subsección "Claude Code Native Worktree Features": `--worktree`/`-w` flag, declarative `isolation: "worktree"`, `WorktreeCreate`/`WorktreeRemove` hooks with complete `settings.json` example
   - §7.4 Security Hooks — Cross-ref callout to `security-hardening.md#claude-code-as-security-scanner-research-preview`
 
 - **docs/resource-evaluations/2026-02-22-veille-hebdo-anthropic-17-23-fev.md** — Anthropic weekly watch evaluation file Feb 17-23, 2026 (score 3/5, partial integration)
@@ -435,12 +435,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   - Community pattern documented: *Sonnet for Plan → Haiku for Implementation* on Teams Standard $25/mo
   - ASCII version updated with the budget modifier
   - Note added in Decision Table §2.5 for the same modifier
-  - Source: Frédéric Camblor feedback (community)
+  - Fuente: Frédéric Camblor feedback (community)
 
 - **guide/ultimate-guide.md — §2.7 Configuration Decision Guide** (new section, ~73 lines)
   - Unified view "which mechanism for what?" for the 7 configuration mechanisms (CLAUDE.md, rules, commands, hooks, agents, skills, MCP)
   - **Semantic Roles table** — conceptual role → mechanism mapping in 6 lines
-  - **Mechanism Comparison table** — 7 mechanisms with loading timing, optimal usage, token cost, reliability
+  - **Mechanism Tabla comparativa** — 7 mechanisms with loading timing, optimal usage, token cost, reliability
   - **Decision Tree** — binary tree covering all 7 mechanisms in priority order
   - **56% Reliability Warning** — Gao 2026 stat + practical implications + safe CLAUDE.md/skill pattern
   - **Common Mistakes table** — 4 common anti-patterns with corrections
@@ -448,20 +448,20 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   - TOC, quick-jump bar, and 3 backlinks (§2.6, §3.4, §5.1) updated
   - `reference.yaml`: 4 new entries with anchors and line numbers
 
-### Research
+### Investigación
 
-- **Resource Evaluation: fp.dev** (score 2/5 — watchlist)
+- **Evaluación de Recurso: fp.dev** (score 2/5 — watchlist)
   - fp.dev = agent-native local-first issue tracker for Claude Code (issues as git-committable `.md`, skills `/fp-plan` `/fp-implement` `/fp-review`, diff viewer)
   - Real differentiator vs Tasks API: committable issues in the repo. But insufficient adoption + Apple Silicon only + partial overlap with native Tasks API
   - File: `docs/resource-evaluations/2026-02-22-fp-dev-issue-tracker.md`
   - **Known Gap added** in `guide/third-party-tools.md`: "Agent-native issue tracking (markdown-based, git-committable)"
   - **Watch List**: re-evaluate when GitHub stars visible + release cadence + practitioner prod write-up
 
-## [3.28.1] - 2026-02-22 (security patch)
+## [3.28.1] - 2026-02-22 (parche de seguridad)
 
-### Security
+### Seguridad
 
-- **Threat Database v2.1.0 → v2.2.0** — 2 new CVEs, 5 new scanning tools, 1 new attack technique
+- **Base de Datos de Amenazas v2.1.0 → v2.2.0** — 2 new CVEs, 5 new scanning tools, 1 new attack technique
   - **CVE-2026-0755** (Critical, CVSS 9.8) — gemini-mcp-tool RCE via command injection; LLM-generated args passed to shell without validation; no auth, network-reachable; **no fix as of 2026-02-22**
   - **SNYK-PYTHON-MCPRUNPYTHON-15250607** (High) — mcp-run-python SSRF via overly permissive Deno sandbox allowing localhost access
   - **T010 Attack Technique** — Agent-to-Agent Communication Injection: attacker injects malicious instructions into Slack/GitHub/ticketing channels monitored autonomously by AI agents
@@ -472,7 +472,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [3.28.1] - 2026-02-22
 
-### Added
+### Agregado
 
 - **Visual Diagrams Series** — 40 Mermaid interactive diagrams in new `guide/diagrams/` directory (10 thematic files)
   - Files: 01-foundations, 02-context-and-sessions, 03-configuration-system, 04-architecture-internals, 05-mcp-ecosystem, 06-development-workflows, 07-multi-agent-patterns, 08-security-and-production, 09-cost-and-optimization, 10-adoption-and-learning
@@ -487,13 +487,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   - Mention of community tool cc-setup (TUI registry with health checks)
 - **guide/workflows/plan-driven.md — Section "Advanced: Custom Markdown Plans (Boris Tane Pattern)"** (+169 lines)
   - 3-phase workflow: Emphatic Research → Annotation Cycle → Mechanical Implementation
-  - Comparison table `/plan` native vs custom `.md` (selection criteria)
+  - Tabla comparativa `/plan` native vs custom `.md` (selection criteria)
   - Annotation Cycle diagram with loop, guard prompt and exit criteria
   - Phase 1: why emphatic language changes Claude's behavior
   - Phase 2: Aristote-ready plan.md structure, exit criteria, Boris Tane quote
   - Phase 3: mechanical mindset, terse feedback
   - Complementary techniques table (cherry-picking, scope trimming, revert & re-scope)
-  - Source: Boris Tane (Engineering Lead @ Cloudflare), Feb 2026
+  - Fuente: Boris Tane (Engineering Lead @ Cloudflare), Feb 2026
 - **guide/ultimate-guide.md — AI Code Disclosure Policy** (section 3.5)
   - Threshold >10 consecutive lines = mandatory declaration
   - PR template: "What the AI did / What I did"
@@ -502,7 +502,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - **guide/ultimate-guide.md — claude-mem with Gemini** (section claude-mem)
   - Gemini 2.5 Flash alternative: $14/month vs Haiku $102/month (-86%)
   - Configuration instructions via localhost:37777 dashboard
-  - Model comparison table with measured monthly cost (400 sessions/month)
+  - Model tabla comparativa with measured monthly cost (400 sessions/month)
 - **guide/ultimate-guide.md — critical claude-mem gotchas** (section claude-mem)
   - Hooks coexistence: before/after JSON, silent overwrite risk documented
   - Fail-open v9.1.0+: worker down doesn't block Claude Code, restart instructions
@@ -532,8 +532,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - **docs/resource-evaluations/2026-02-22-guillaume-moigneu-worktree-linkedin.md**: evaluation of Guillaume Moigneu LinkedIn (Solution Architect @ Upsun) — built-in git worktree support
 
 - **guide/observability.md — 3 new monitoring sections** (+214 lines)
-  - **Activity Monitoring**: audit of Claude Code actions via session JSONL — which files were read, commands executed, URLs fetched. Ready-to-use `jq` queries. Table of sensitive patterns (.env, rm -rf, external WebFetch)
-  - **External Monitoring Tools**: comparison table ccusage / claude-code-otel / Akto / MLflow / ccboard with decision guide and install examples
+  - **Activity Monitoring**: audit of Claude Code actions via session JSONL — which files were read, commands executed, URLs fetched. Listo para usar `jq` queries. Table of sensitive patterns (.env, rm -rf, external WebFetch)
+  - **External Monitoring Tools**: tabla comparativa ccusage / claude-code-otel / Akto / MLflow / ccboard with decision guide and install examples
   - **Proxying Claude Code**: why Proxyman/Charles fail (Node.js ignores system proxies), 4 solutions: `NODE_EXTRA_CA_CERTS`, `ANTHROPIC_API_URL`, mitmproxy (recommended), minimal Python proxy
 - **docs/resource-evaluations/ccboard-activity-module-plan.md**: complete plan for the ccboard Activity module (Tab 10)
   - Rust data models (`ToolCall`, `FileAccess`, `BashCommand`, `NetworkCall`, `Alert`)
@@ -547,7 +547,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [3.28.0] - 2026-02-21
 
-### Added
+### Agregado
 
 - **Section 2.5 — Model Selection & Thinking Guide**: canonical section consolidated in `guide/ultimate-guide.md`
   - 4-column decision table (Task / Model / Effort / Estimated cost per task)
@@ -562,7 +562,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - **7 new quiz questions** (09-037 → 09-043) in `quiz/questions/09-advanced-patterns.yaml`
   - Covers: model selection by task, `model:` frontmatter, `effort` parameter, Adaptive Thinking Opus 4.6
 
-### Changed
+### Cambiado
 
 - **3 redundant tables replaced** by cross-refs to Section 2.5:
   - Tactical Model Selection Matrix (Section 4)
@@ -576,7 +576,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [3.27.9] - 2026-02-21
 
-### Documentation
+### Documentación
 
 - **Claude Code Releases**: Updated tracking to v2.1.50
   - `WorktreeCreate`/`WorktreeRemove` hook events; `isolation: worktree` in agent definitions
@@ -584,10 +584,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   - Opus 4.6 fast mode now has full 1M context window
   - Major memory leak fixes + headless mode startup performance improvements
 
-### Added
+### Agregado
 
 - **Talk Preparation Pipeline** — 6-stage skill pipeline: raw material → conference talk → Kimi slides
-  - New workflow guide: `guide/workflows/talk-pipeline.md` (REX vs Concept modes, stage-by-stage guide, design patterns, real-world example)
+  - Nuevo flujo de trabajo guide: `guide/workflows/talk-pipeline.md` (REX vs Concept modes, stage-by-stage guide, design patterns, real-world example)
   - New skill templates: `examples/skills/talk-pipeline/` (7 SKILL.md files + 2 templates)
     - Stage 1: Extract (source → structured summary, type auto-detection)
     - Stage 2: Research (REX only — git archaeology, changelog analysis, verified timeline)
@@ -602,24 +602,24 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   - `reference.yaml`: 16 entries for talk pipeline components
   - `guide/workflows/README.md`: Talk Pipeline entry under Design & Content + Quick Selection Table
 
-- **Resource evaluation**: Mergify "Cross-System Support Investigator" (score 4/5)
+- **Evaluación de recurso**: Mergify "Cross-System Support Investigator" (score 4/5)
   - Production case study: Claude Code + 5 MCP servers (Datadog, Sentry, PostgreSQL, Linear, GitHub) for support ticket triage
   - Architecture pattern: Claude Code as operational orchestrator with parallel fan-out across MCP adapters
   - Results (self-reported): triage 15 min → <5 min; 75% first-pass accuracy
   - Integrated in `guide/ultimate-guide.md` §8.4 → new "Production Case Study" subsection with architecture diagram
-  - Evaluation archived: `docs/resource-evaluations/2026-02-20-mergify-cross-system-support-investigator.md`
+  - Evaluación archivada: `docs/resource-evaluations/2026-02-20-mergify-cross-system-support-investigator.md`
 
-/- **Resource evaluation**: "Evaluating AGENTS.md" — ETH Zürich arXiv 2602.11988 (score 4/5)
+/- **Evaluación de recurso**: "Evaluating AGENTS.md" — ETH Zürich arXiv 2602.11988 (score 4/5)
   - First empirical study on repository-level context files (AGENTS.md/CLAUDE.md) effectiveness
   - Developer-written context files: **+4% agent success rate**; LLM-generated: **-3%** vs no context file
   - Inference cost penalty: **+20-23% in all cases** when file contains non-essential information
   - Mechanism: agents follow all instructions faithfully, even irrelevant ones → broader exploration, longer reasoning chains
   - Recommendation: include only build/test commands + project-specific tooling; style guides → separate docs
   - Benchmark: AGENTbench (138 instances, 12 repos) + SWE-bench Lite; 4 coding agents (Claude Code, Codex, Qwen Code)
-  - Source: Gloaguen, Mündler, Müller, Raychev, Vechev — ETH Zürich, February 2026
-  - Evaluation archived: `docs/resource-evaluations/agents-md-empirical-study-2602-11988.md`
+  - Fuente: Gloaguen, Mündler, Müller, Raychev, Vechev — ETH Zürich, February 2026
+  - Evaluación archivada: `docs/resource-evaluations/agents-md-empirical-study-2602-11988.md`
 
-### Changed
+### Cambiado
 
 - `guide/ultimate-guide.md`: Added empirical research backing to CLAUDE.md Token-Saving Techniques section (~l.13393-13411)
   - New callout: context files with non-essential info add +20-23% inference cost regardless of line count (Gloaguen et al., 2026)
@@ -638,12 +638,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 - `machine-readable/reference.yaml`: 3 new index entries (`spec_task_granularity`, `spec_prd_checklist`, `atdd_with_agents`)
 
-- **Resource evaluation**: Sylvain Chabaud — Spec-to-Code Factory (score 3/5)
+- **Evaluación de recurso**: Sylvain Chabaud — Spec-to-Code Factory (score 3/5)
   - Multi-agent pipeline BREAK→MODEL→ACT→DEBRIEF with 6 tooled validation gates (Node.js)
   - "No Spec No Code" + "No Task No Commit" invariants enforced via hooks — enforcement pattern not documented in the guide
   - Transparent token budget per phase (~900K total) — unique concrete estimate in the ecosystem
   - Mention added in `guide/methodologies.md` (SDD Tools table) and `guide/workflows/spec-first.md` (See Also)
-  - Evaluation archived: `docs/resource-evaluations/sylvain-chabaud-spec-to-code-factory.md`
+  - Evaluación archivada: `docs/resource-evaluations/sylvain-chabaud-spec-to-code-factory.md`
 
 - **New Section 3.5**: Team Configuration at Scale — Profile-Based Module Assembly pattern
   - Covers N×M×P fragmentation problem (N devs × M tools × P OS) with modular solution
@@ -653,10 +653,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   - 5-step replication guide + trade-offs table (when NOT to use)
   - Inserted between Section 3.4 (Precedence Rules) and Section 4 (Agents)
 
-- **New workflow**: `guide/workflows/team-ai-instructions.md` — step-by-step setup guide
+- **Nuevo flujo de trabajo**: `guide/workflows/team-ai-instructions.md` — step-by-step setup guide
   - 6 phases: Audit → Extract Modules → Create Profiles → Assembler Script → CI Integration → Onboarding
   - Scaling thresholds: 1-2 devs (shared CLAUDE.md) → 3-5 (modules only) → 5+ (full profile assembly)
-  - Troubleshooting table for common issues
+  - Solución de problemas table for common issues
 
 - **New templates**: `examples/team-config/` — ready-to-use Profile-Based Assembly templates
   - `profile-template.yaml`: developer profile with core + conditional modules
@@ -667,7 +667,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [3.27.8] - 2026-02-19
 
-### Added
+### Agregado
 
 - **New GitHub Actions workflow**: `examples/github-actions/claude-code-review.yml` — prompt-based code review pattern
   - Uses `anthropics/claude-code-action@v1` with OAuth token support (API key as fallback)
@@ -680,28 +680,28 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   - 4-step workflow: gather context → analyze → verify → structured review output
   - Stack-agnostic with explicit "Stack Context" customization hook
 
-- **Resource evaluation**: SKILLMIND/Boris Cherny workflow practices (score 2/5)
+- **Evaluación de recurso**: SKILLMIND/Boris Cherny workflow practices (score 2/5)
   - LinkedIn post by @stasbel (64K followers) sharing SKILL.md file attributed to Boris Cherny (Claude Code creator)
   - 6 workflow orchestration practices + 6 task management items + 3 core principles
   - Key concept: `tasks/lessons.md` self-improvement loop (Claude captures corrections as rules, reviewed each session)
-  - Score 2/5: majority of content already covered in guide; novel delta = lessons.md naming convention vs PROGRESS.md
-  - Evaluation file: `docs/resource-evaluations/2026-02-19-stasbel-skillmind-boris-cherny-workflow.md`
+  - Puntuación 2/5: majority of content already covered in guide; novel delta = lessons.md naming convention vs PROGRESS.md
+  - Archivo de evaluación: `docs/resource-evaluations/2026-02-19-stasbel-skillmind-boris-cherny-workflow.md`
 
-- **Resource evaluation**: Augment Context Engine MCP (score 3/5)
+- **Evaluación de recurso**: Augment Context Engine MCP (score 3/5)
   - Cloud-hosted semantic code search MCP (launched Feb 6, 2026); indexes up to 500K files across repos/wikis
   - Self-published benchmark: 80% quality improvement on 300 Elasticsearch PRs (Claude Opus 4.5, not 4.6 as stated on product page)
   - Relevant as cloud alternative to grepai: managed, multi-repo, no local setup, but paid ($20+/month) and cloud-hosted
-  - Evaluation file: `docs/resource-evaluations/2026-02-19-augment-context-engine-mcp.md`
+  - Archivo de evaluación: `docs/resource-evaluations/2026-02-19-augment-context-engine-mcp.md`
 
-- **Resource evaluation**: LinkedIn "Context Engineering" post (score 2/5)
+- **Evaluación de recurso**: LinkedIn "Context Engineering" post (score 2/5)
   - Promotional LinkedIn post on "prompt engineering is dead, context engineering is king" — marginal relevance
-  - Evaluation file: `docs/resource-evaluations/2026-02-19-linkedin-context-engineering-augment.md`
+  - Archivo de evaluación: `docs/resource-evaluations/2026-02-19-linkedin-context-engineering-augment.md`
 
-- **Resource evaluation**: LinkedIn activity-7428930570451083264 (inaccessible)
+- **Evaluación de recurso**: LinkedIn activity-7428930570451083264 (inaccessible)
   - Could not fetch — LinkedIn authentication required
-  - Evaluation file: `docs/resource-evaluations/2026-02-19-linkedin-activity-7428930570451083264.md`
+  - Archivo de evaluación: `docs/resource-evaluations/2026-02-19-linkedin-activity-7428930570451083264.md`
 
-### Changed
+### Cambiado
 
 - `examples/github-actions/README.md`: added entry for prompt-based workflow (⭐ Recommended), updated directory tree
 - `guide/ultimate-guide.md`: Added `tasks/lessons.md` variant to Fresh Context Pattern (Ralph Loop) section
@@ -710,7 +710,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   - Clarifies distinction from PROGRESS.md (task state) vs lessons.md (behavioral rules)
 - `CLAUDE.md`: Added Whitepaper Generation section (PDF + EPUB commands, stack documentation)
 
-### Documentation
+### Documentación
 
 - **Claude Code Releases**: Updated tracking to v2.1.47 (from v2.1.45)
   - v2.1.47: VS Code plan preview auto-updates, `ctrl+f` kills all background agents, `last_assistant_message` hook field, 70+ bug fixes
@@ -718,17 +718,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [3.27.7] - 2026-02-19
 
-### Added
+### Agregado
 
-- **Resource evaluation**: Borg et al. "Echoes of AI" RCT (arXiv:2507.00788)
+- **Evaluación de recurso**: Borg et al. "Echoes of AI" RCT (arXiv:2507.00788)
   - 2-phase blind controlled experiment, 151 participants (95% professional developers)
   - AI users 30.7% faster (median), habitual users ~55.9% faster
   - No significant maintainability impact for downstream developers — first RCT to explicitly target this question
   - Fact-checked against primary source; v2 (Dec 2025) confirmed via Perplexity
   - Co-authored by Dave Farley ("Continuous Delivery")
-  - Evaluation file: `docs/resource-evaluations/2026-02-19-echoes-of-ai-maintainability-study.md`
+  - Archivo de evaluación: `docs/resource-evaluations/2026-02-19-echoes-of-ai-maintainability-study.md`
 
-### Changed
+### Cambiado
 
 - `guide/learning-with-ai.md`: Added Borg et al. 2025 RCT citation in Productivity Research bibliography (revised to factual/neutral wording after technical-writer audit)
 - `guide/learning-with-ai.md`: Added "On maintainability fear" note in "Why Some Teams Get Results" section — the real risks are skill atrophy and over-delegation, not downstream quality degradation
@@ -738,19 +738,19 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [3.27.6] - 2026-02-18
 
-### Added
-- New subsection "200K vs 1M Context: Performance, Cost & Use Cases" with MRCR benchmark table, cost-per-session table, decision guide, and key facts
+### Agregado
+- Nueva subsección "200K vs 1M Context: Performance, Cost & Use Cases" with MRCR benchmark table, cost-per-session table, decision guide, and key facts
 - Community findings from Reddit/HN/blogs: Gemini comparison, "70% context → new session" workaround, real-world use case limits
 - HN community validation reference: Opus 4.6 retrieves 49/50 spells across ~733K tokens (Harry Potter test)
 - `machine-readable/reference.yaml`: 5 new entries for Sonnet 4.6 + context window comparison
 
-### Changed
+### Cambiado
 - Pricing table: Sonnet 4.6 now listed as default model (replaced Sonnet 4.5)
 - Context Management section: updated to mention 1M beta with link to comparison subsection
 - `threat-db.yaml` v2.1.0: added CVE-2026-23744 (MCPJam RCE), hightower6eu publisher (314+ malicious skills), Slopsquatting technique T009, Mcpwn scanner, OWASP Agentic AI Top 10 2026, new sources (VirusTotal, SentinelOne, Immersive Labs, arXiv)
 - `cheatsheet.pdf`: updated binary
 
-### Fixed
+### Corregido
 - Beta header corrected: `interleaved-thinking-2025-05-14` → `context-1m-2025-08-07` (different feature, deprecated on Opus 4.6)
 - Sonnet 4.6 long-context pricing: added premium tier ($3→$6 / $15→$22.50 above 200K — applies to all models)
 - Cost estimates recalculated: Sonnet 4.6 @ 1M ~$4.13 (was $2.25), Opus 4.6 @ 1M ~$6.88 (was $8.75)
@@ -760,7 +760,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [3.27.5] - 2026-02-17
 
-### Documentation
+### Documentación
 
 - **Claude Code Releases**: Updated tracking to v2.1.45
   - Claude Sonnet 4.6 model support
@@ -770,7 +770,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [3.27.4] - 2026-02-17
 
-### Added
+### Agregado
 
 - **Review Plan command template** (`examples/commands/review-plan.md`)
   - Structured plan review across 4 axes: architecture, code quality, tests, performance
@@ -785,9 +785,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 - **AI Kill Switch & Containment Architecture** (`guide/security-hardening.md` §3.5)
   - Three-level kill switch mapped to Claude Code mechanisms (scoped revocation → velocity governor → global hard stop)
-  - Ready-to-use `velocity-governor.sh` hook example (rate-limiter for runaway agents)
+  - Listo para usar `velocity-governor.sh` hook example (rate-limiter for runaway agents)
   - Regulatory context: EU AI Act (Aug 2025), CoSAI AI Incident Response Framework V1.0, governance-containment gap stats
-  - Sources: Fortune Dec 2025, CDOTrends Jan 2026, OASIS/CoSAI Nov 2025
+  - Fuentes: Fortune Dec 2025, CDOTrends Jan 2026, OASIS/CoSAI Nov 2025
 - **AI-specific incident cross-reference** (`guide/devops-sre.md`)
   - Added pointer from "When NOT to Use Claude" to security-hardening.md for AI incidents (prompt injection, MCP compromise, agent exfiltration)
 
@@ -797,25 +797,25 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   - `git-worktree-remove.md`: New — safe removal with branch cleanup, merge verification, DB teardown
   - `git-worktree-clean.md`: New — batch cleanup of stale/merged worktrees
 
-### Updated
+### Actualizado
 
 - **Claude Code Releases**: Updated tracking v2.1.42 → v2.1.44
   - v2.1.44: Auth refresh error fix
   - v2.1.43: AWS auth refresh timeout (3min), structured-outputs beta header fix on Vertex/Bedrock, non-agent markdown warnings fix
 - **`reference.yaml`**: Added 12 new entries (review-plan, rules templates, git-worktree suite, security kill switch), updated resource evaluations count 67 → 74
-- **Template count**: 113 → 116 (review-plan command, git-worktree-status/remove/clean commands, rules templates) — updated across README, CLAUDE.md, reference badges
-- **Commands count**: 23 → 26 (git-worktree-status, git-worktree-remove, git-worktree-clean)
+- **Cantidad de templates**: 113 → 116 (review-plan command, git-worktree-status/remove/clean commands, rules templates) — updated across README, CLAUDE.md, reference badges
+- **Cantidad de comandos**: 23 → 26 (git-worktree-status, git-worktree-remove, git-worktree-clean)
 
 ## [3.27.3] - 2026-02-16
 
-### Updated
+### Actualizado
 
 - **Claude Code Releases**: Updated tracking v2.1.41 → v2.1.42
   - v2.1.42: Startup optimization (deferred Zod schema), prompt cache hit rate improvement (date outside system prompt), Opus 4.6 effort callout, `/resume` and image error UX fixes
 
 ## [3.27.2] - 2026-02-15
 
-### Added
+### Agregado
 
 - **YAML frontmatter on 90 markdown files** across `guide/` and `examples/`
   - Schema A (title, description, tags): 24 guide top-level + 15 workflow files
@@ -828,7 +828,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [3.27.1] - 2026-02-15
 
-### Added
+### Agregado
 
 - **Grepai MCP documentation** (`guide/mcp-servers-ecosystem.md`)
   - New "Code Search & Analysis" section (~130 lines): semantic search, call graph tracing, setup guide
@@ -846,7 +846,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 - **Watch list entry**: o16g (Outcome Engineering) — emerging framework by Cory Ondrejka (ex-VP Google/Meta)
 
-### Changed
+### Cambiado
 
 - **RTK documentation overhaul** (v0.7.0 → v0.16.0, 446 stars, rtk-ai org)
   - Updated 15+ files across guide + landing: org migration (rtk-ai/rtk), removed fork distinction
@@ -858,11 +858,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 - **Exports deprecated** — Moved `kimi.pdf` and `notebooklm.pdf` to `exports/deprecated/` (generated from ~9K line v1.x era, guide now ~19K lines)
 
-### Fixed
+### Corregido
 
 - **Fact-check corrections across 22 files** (866 insertions, 308 deletions)
   - CVEs: 22→18 (7 files: README, CHANGELOG, SECURITY, competitive-analysis, etc.)
-  - Resource evaluations: 56→67 (README), 55→67 (reference.yaml), 14→68 (CLAUDE.md)
+  - Evaluación de recursos: 56→67 (README), 55→67 (reference.yaml), 14→68 (CLAUDE.md)
   - Templates: 111→120 (badges), breakdown 22 commands→23, 18 hooks→30
   - Quiz questions: 257→264 (README, CLAUDE.md, reference.yaml, ai-ecosystem)
   - Guide lines: 11K→19K (competitive-analysis, CLAUDE.md, ai-ecosystem, audit-cheatsheet-prompt)
@@ -870,15 +870,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   - MCP ecosystem: updated date Jan→Feb 2026, added Code Search TOC entry
 
 - **README positioning fact-check** (4 files, 21 edits)
-  - Template count: 120/123 → **108** (ground truth recount: hooks 30→31, workflows 2→3, multi-provider removed)
+  - Cantidad de templates: 120/123 → **108** (ground truth recount: hooks 30→31, workflows 2→3, multi-provider removed)
   - Ratio: 14× → **24×** (19,000 ÷ 784 = 24.2×, added "16 specialized guides" context)
   - everything-claude-code stars: 31.9k → **45k+** (verified 2026-02-15)
-  - Commands count in README: 20→23 (aligned with examples/README.md)
+  - Cantidad de comandos in README: 20→23 (aligned with examples/README.md)
   - Added missing entries to `examples/README.md`: `session-summary-config.sh` (hook), `memory-stack-integration.md` (workflow)
 
 ## [3.27.0] - 2026-02-12
 
-### Added
+### Agregado
 
 - **Watch List** (`docs/resource-evaluations/watch-list.md`)
   - Public tracker for resources monitored but not yet integrated (tools, MCP servers, articles, libraries)
@@ -899,13 +899,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   - Quick reference added to community tools section
   - Formal resource evaluation created (docs/resource-evaluations/entire-cli.md) with 5/5 critical scoring
 
-### Fixed
+### Corregido
 
 - **Corrected git-ai references** (ai-traceability.md section 5.1) - repo is 404, replaced with Entire CLI
 
 ## [3.26.0] - 2026-02-11
 
-### Added
+### Agregado
 
 - **Security Threat Intelligence Database** (`examples/commands/resources/threat-db.yaml` v2.0.0)
   - Comprehensive threat DB compiled from Perplexity Deep Research across 15 sources
@@ -918,7 +918,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   - **8 attack techniques** taxonomy (T001-T008) mapped to campaigns
   - **6 scanning tools** documented (mcp-scan, skills-ref, Garak, MCP Fortress, SafeDep vet, Koi Clawdex)
   - **5 defensive resources** (SAFE-MCP framework, VirusTotal integration, Docker MCP Gateway, Snyk AI-BOM, Bitsight TRACE)
-  - Sources: Koi Security, Snyk, JFrog, Flatt Security, SentinelOne, Cymulate, Checkpoint, Bitsight, SafeDep, SAFE-MCP
+  - Fuentes: Koi Security, Snyk, JFrog, Flatt Security, SentinelOne, Cymulate, Checkpoint, Bitsight, SafeDep, SAFE-MCP
 
 - **New Slash Command**: `/security-check` (`examples/commands/security-check.md`)
   - Quick (~30s) configuration security check against known threats database
@@ -937,38 +937,38 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 - **Threat DB Badge** in README: red badge linking to security-hardening.md showing CVE and malicious skill counts
 
-- **Resource Evaluation**: "AI Fatigue is Real" by Siddhant Khare (`docs/resource-evaluations/siddhant-khare-ai-fatigue.md`)
-  - Score: 3/5 — Time-boxing tactics, nondeterminism stress recognition
+- **Evaluación de Recurso**: "AI Fatigue is Real" by Siddhant Khare (`docs/resource-evaluations/siddhant-khare-ai-fatigue.md`)
+  - Puntuación: 3/5 — Time-boxing tactics, nondeterminism stress recognition
 
-### Changed
+### Cambiado
 
-- **README**: Commands count updated 18→22, 3 new security commands listed in examples library
+- **README**: Cantidad de comandos updated 18→22, 3 new security commands listed in examples library
 - **CLAUDE.md**: Slash commands table updated with `/security-check`, `/security-audit`, `/update-threat-db`
 - **reference.yaml**: 4 new entries (security_check_command, security_audit_command, security_threat_db, security_update_threat_db)
 - **Learning Guide Enhancement**: AI fatigue symptom recognition integrated into `guide/learning-with-ai.md`
   - Red Flags Checklist, Productivity Reality, UVAL Protocol sections updated
 
-### Fixed
+### Corregido
 
 - **Extended Thinking Documentation**: Corrected `effort` parameter documentation based on [official Anthropic docs](https://platform.claude.com/docs/en/build-with-claude/effort)
   - API syntax, scope clarification, official descriptions, control table, effort and tool use subsection
 
 ## [3.25.0] - 2026-02-10
 
-### Added
+### Agregado
 
 - **New Mental Model Section**: "From Chatbot to Context System" (§2.5)
   - Addresses critical gap identified by [Robin Lorenz](https://www.linkedin.com/in/robin-lorenz-54055412a/) ([comment](https://www.linkedin.com/feed/update/urn:li:activity:7426936437746352128?commentUrn=urn%3Ali%3Acomment%3A%28activity%3A7426936437746352128%2C7426941635306987520%29))
   - AI Engineer, 17-agent orchestration in production
   - Four-layer framework unifying CLAUDE.md, skills, hooks, and project memory
-  - Comparison table: What each layer does, when to set up (Week 1-3 + Ongoing)
+  - Tabla comparativa: What each layer does, when to set up (Week 1-3 + Ongoing)
   - Before/After examples: Chatbot mode vs Context system mode
   - Cross-references to §3.1 (Memory Files), §5 (Skills), §7 (Hooks), §9.10 (Continuous Improvement)
   - Location: guide/ultimate-guide.md line 2636 (after "You Are the Main Thread", before "Communicating Effectively")
-  - **Impact**: Presents CLAUDE.md/skills/hooks/memory not as independent features but as layers of a unified context system
+  - **Impacto**: Presents CLAUDE.md/skills/hooks/memory not as independent features but as layers of a unified context system
   - **Concept**: "Stop treating it like a chatbot. Give it structured context. Changes everything." — Robin Lorenz
 
-### Changed
+### Cambiado
 
 - **Mistake #8 Rewritten**: "Not Using CLAUDE.md" → "Treating Claude Code Like a Chatbot" (§1.8)
   - Expanded scope: From single-feature warning to systematic context building approach
@@ -976,9 +976,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   - Cross-reference to new §2.5 section for full framework
   - Location: guide/ultimate-guide.md line 1274
 
-- **Key Mindset Shift Updated**: Section 1.6 comparison table
-  - Before: "conversational coding partner, not an autocomplete tool"
-  - After: "structured context system, not a chatbot or autocomplete tool"
+- **Key Mindset Shift Updated**: Section 1.6 tabla comparativa
+  - Antes: "conversational coding partner, not an autocomplete tool"
+  - Después: "structured context system, not a chatbot or autocomplete tool"
   - Added cross-reference to §2.5 for context system framework
   - Location: guide/ultimate-guide.md line 849
 
@@ -992,11 +992,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [3.24.0] - 2026-02-10
 
-### Added
+### Agregado
 
-- **Resource Evaluation**: nao framework (`docs/resource-evaluations/nao-framework.md`)
+- **Evaluación de Recurso**: nao framework (`docs/resource-evaluations/nao-framework.md`)
   - Evaluated open-source framework for building analytics agents
-  - Score: 3/5 (Moderate - Useful Complement)
+  - Puntuación: 3/5 (Moderate - Useful Complement)
   - Identified critical gap: Agent evaluation not documented in guide
   - Technical challenge by technical-writer agent adjusted score from 2/5 to 3/5
   - All technical claims fact-checked (TypeScript 58.9%, Python 38.5%, stack verified)
@@ -1011,7 +1011,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   - Navigation: After `guide/ultimate-guide.md` Section 4 (Agents)
 
 - **AI Ecosystem Update**: Section 8.2 Domain-Specific Agent Frameworks (`guide/ai-ecosystem.md`)
-  - New subsection after "Multi-Agent Orchestration Systems"
+  - Nueva subsección after "Multi-Agent Orchestration Systems"
   - **nao (Analytics Agents)**: Database-agnostic framework with built-in evaluation
   - Transposable patterns: Context builder architecture, evaluation hooks, database integrations
   - Links to new `guide/agent-evaluation.md` for implementation details
@@ -1026,21 +1026,21 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   - Demonstrates patterns from `guide/agent-evaluation.md` in complete implementation
   - Includes safety checks (destructive operations), performance monitoring, feedback loops
 
-### Changed
+### Cambiado
 
 - **Agent Evaluation Guide**: Updated template reference (line 434)
   - Changed "(coming soon)" to "with hooks, scripts, and report template"
   - Added reference to complete template in "Example" section (line 277)
   - All links verified and functional
 
-- **Landing Site**: Templates count synchronized
+- **Landing Site**: Cantidad de templates synchronized
   - Updated index.html: 110 → 114 templates
   - Updated examples/index.html: 110 → 114 templates
   - Reflects addition of analytics-with-eval template (5 new files)
 
 ## [3.23.5] - 2026-02-10
 
-### Added
+### Agregado
 
 - **Prompt Template**: `claudedocs/prompts/analyze-claude-mem-integration.md`
   - Comprehensive 6-phase analysis framework for claude-mem integration
@@ -1052,16 +1052,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [3.23.4] - 2026-02-09
 
-### Added
+### Agregado
 
 - **Agent Anti-Patterns Section** (§9.17): Critical guidance on proper agent usage
   - Citation from Dex Horty: "Subagents are not for anthropomorphizing roles, they are for controlling context"
   - Wrong vs Right table: Anthropomorphizing (Frontend Agent) vs Context Control (scope-focused agents)
-  - When to use agents (good reasons): Context isolation, parallel processing, scope limitation
-  - When NOT to use agents (bad reasons): Fake teams, roleplaying, mimicking human org structure
+  - Cuándo usar agents (good reasons): Context isolation, parallel processing, scope limitation
+  - Cuándo NO usar agents (bad reasons): Fake teams, roleplaying, mimicking human org structure
   - Section location: guide/ultimate-guide.md line 3662
 
-### Changed
+### Cambiado
 
 - **Agent Terminology Refactoring** (Breaking conceptual change): Systematic replacement of role-based language with scope-focused terminology
   - **Section renames**: "Split-Role Sub-Agents" → "Scope-Focused Agents" (line 3709)
@@ -1071,8 +1071,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
     - debugger: "You are a systematic debugger" → "Perform systematic debugging with isolated context"
     - backend-architect: "You are a senior backend architect" → "Analyze backend architecture with isolated context"
   - **Prompt examples** (8+ refactored): All agent prompts now specify scope boundaries with explicit context
-    - Before: "Security Agent: Check for vulnerabilities"
-    - After: "Security Scope: Check for vulnerabilities (context: auth, input validation code)"
+    - Antes: "Security Agent: Check for vulnerabilities"
+    - Después: "Security Scope: Check for vulnerabilities (context: auth, input validation code)"
   - **Production examples**: Pat Cullen's Multi-Agent Code Review, Fountain case study (line 5335, 16623)
   - **Workflow files**: agent-teams-quick-start.md, agent-teams.md, tdd-with-claude.md, iterative-refinement.md
   - **Terminology replacements**:
@@ -1082,13 +1082,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
     - "Diversify expertise" → "Diversify analysis angles"
   - **Example agents** (5 files in examples/agents/): All refactored to use functional language instead of role-based personas
 
-### Fixed
+### Corregido
 
 - **Methodologies**: Added clarification note to BMAD description about role-based naming (guide/methodologies.md line 49)
 
 ## [3.23.3] - 2026-02-09
 
-### Added
+### Agregado
 
 - **Opus 4.6 Integration**: Comprehensive documentation update for Claude Opus 4.6 features (Feb 2026)
   - **Adaptive Thinking**: Replaced budget-based thinking with dynamic depth calibration
@@ -1136,9 +1136,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   - **Risk documentation**: Secrets, paths, MCP mismatches explicitly warned
   - **Community tool mention**: Jim Weller's claude-migrate-session skill (with 0 adoption caveat)
   - **GitHub issue tracking**: Issue #1516 for native cross-folder support
-  - Section: Session Resume Limitations & Cross-Folder Migration (observability.md:117)
+  - Section: Session Resume Limitaciones & Cross-Folder Migration (observability.md:117)
   - FAQ entry: "Can I continue a session from a different project folder?" (ultimate-guide.md:~18312)
-  - Resource evaluation: docs/resource-evaluations/weller-session-migration-skill.md
+  - Evaluación de recurso: docs/resource-evaluations/weller-session-migration-skill.md
   - Reference: machine-readable/reference.yaml (session_resume_limitations, session_migration_*)
   - Clarified: Claude Agent SDK ≠ Claude Code (shared framework, different products)
 - **machine-readable/reference.yaml**: 24 new entries
@@ -1155,24 +1155,24 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   - **Repository example**: References this guide's own `machine-readable/llms.txt` implementation
   - Section: Documentation Formats for Agents (line 14544)
   - Resource: docs/resource-evaluations/wasp-fullstack-essentials-eval.md (score 3/5)
-  - Source: llmstxt.org specification (official standard)
-  - Gap addressed: Repository had llms.txt file without conceptual documentation
+  - Fuente: llmstxt.org specification (official standard)
+  - Brecha atendida: Repository had llms.txt file without conceptual documentation
 - **Background Tasks Workflow** (Section 9.5): Fullstack development patterns with Ctrl+B
   - **When to background**: 5 scenarios (dev server, test watcher, build, migration, docker)
   - **Fullstack workflow pattern**: Dev server backgrounded while iterating on frontend
   - **Real-world example**: API + frontend iteration maintaining tight feedback loops
   - **Context rot prevention**: `/tasks` monitoring strategies
-  - **Limitations**: No foreground command, session-scoped tasks, output visibility
+  - **Limitaciones**: No foreground command, session-scoped tasks, output visibility
   - **Teleportation integration**: Background tasks not transferred, restart required
   - **Disable flag**: `CLAUDE_CODE_DISABLE_BACKGROUND_TASKS` environment variable (v2.1.4+)
   - Section: Background Tasks for Fullstack Development (line 11057)
   - Resource: docs/resource-evaluations/wasp-fullstack-essentials-eval.md (score 3/5)
-  - Gap addressed: Ctrl+B documented as feature, now complete workflow strategy
+  - Brecha atendida: Ctrl+B documented as feature, now complete workflow strategy
 - **Chrome DevTools MCP Server** (mcp-servers-ecosystem.md): Debugging and inspection capabilities
   - **Official Anthropic server**: Chrome DevTools Protocol integration
-  - **Use case**: Debugging web apps, runtime inspection, complements Playwright MCP
-  - **Key features**: Console access, network monitoring, DOM inspection, JS execution, profiling
-  - **Comparison table**: Chrome DevTools (debugging) vs Playwright (testing)
+  - **Caso de uso**: Debugging web apps, runtime inspection, complements Playwright MCP
+  - **Funcionalidades clave**: Console access, network monitoring, DOM inspection, JS execution, profiling
+  - **Tabla comparativa**: Chrome DevTools (debugging) vs Playwright (testing)
   - **Setup and limitations**: Manual Chrome launch with remote debugging port
   - Section: Browser Automation (line 418)
   - Statistics: 3 browser servers (was 2), 6 official servers (was 5)
@@ -1181,26 +1181,26 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - **Convention-Over-Configuration for AI** (Section 9.18.1): Framework selection impact
   - **Problem**: Custom architectures require extensive CLAUDE.md documentation
   - **Solution**: Opinionated frameworks reduce agent cognitive load through conventions
-  - **Comparison table**: Custom vs opinionated architectures (file organization, routing, testing)
+  - **Tabla comparativa**: Custom vs opinionated architectures (file organization, routing, testing)
   - **Framework examples**: Next.js, Rails, Phoenix, Django with convention benefits
   - **Real-world impact**: Fewer mistakes, faster boilerplate, smaller CLAUDE.md files
   - **Trade-offs**: Faster onboarding vs architectural flexibility
   - **CLAUDE.md connection**: Convention-over-config directly reduces token requirements
   - Section: Convention-Over-Configuration for AI Agents (line 14380)
   - Resource: docs/resource-evaluations/wasp-fullstack-essentials-eval.md (score 3/5)
-  - Gap addressed: Existing AX framework concept reinforced with framework angle
+  - Brecha atendida: Existing AX framework concept reinforced with framework angle
 
-### Changed
+### Cambiado
 
 - **Pricing Model**: Updated default model from "Sonnet 3.5" to "Sonnet 4.5" (line 1720)
 - **Model References**: 8 mentions "Opus 4.5" updated to "Opus 4.6" or context-appropriate version
   - Status line example, Trinity pattern description, TDD workflow, benchmarks
 - **Comparative Tools Table**: Corrected PowerPoint capability
-  - Before: "No PPTX output capability"
-  - After: "Limited PPTX (via Claude in PowerPoint add-in, research preview)"
+  - Antes: "No PPTX output capability"
+  - Después: "Limited PPTX (via Claude in PowerPoint add-in, research preview)"
   - Note: Claude in PowerPoint exists but limited to add-in (line 17251)
 
-### Security
+### Seguridad
 
 - **CVE Update**: Added Claude Code v2.1.34 security fix to security-hardening.md
   - Critical sandbox bypass vulnerability patched
@@ -1208,14 +1208,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   - Details undisclosed pending broader adoption
   - Added to CVE Summary table (guide/security-hardening.md)
 
-### Documentation
+### Documentación
 
 - **Fact-Checking**: All Opus 4.6 details verified via Perplexity Pro
   - Pricing confirmed: $5/$25 (standard), $10/$37.50 (1M), $30/$150 (fast)
   - Adaptive thinking syntax validated: effort parameter, API examples
   - Fast mode behavior confirmed: 2.5x speed, 6x cost, persistent toggle
   - Auto-memories verified: opt-in, per-project, cross-session recall
-  - Sources: Anthropic official docs, pricepertoken.com, eesel.ai, help.apiyi.com
+  - Fuentes: Anthropic official docs, pricepertoken.com, eesel.ai, help.apiyi.com
 
 - **Templates**: Session handoff template based on Robin Lorenz's context engineering approach
   - Structured handoff at 85% context to prevent auto-compact degradation
@@ -1223,7 +1223,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   - Complete workflow: metadata, completed work, pending tasks, blockers, next steps, essential context
   - File: `examples/templates/session-handoff-lorenz.md`
 
-### Changed
+### Cambiado
 
 - **Architecture**: Auto-compaction confidence upgraded 50% → 75% (Tier 3 → Tier 2)
   - Added platform-specific thresholds: VS Code (~75% usage), CLI (1-5% remaining)
@@ -1238,9 +1238,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   - Clarified auto-compact triggers: ~75% (VS Code), ~95% (CLI) with quality impact
   - File: `guide/ultimate-guide.md` (lines ~734, ~3582)
 
-### Documentation
+### Documentación
 
-- **Resource Evaluation**: Lorenz session handoffs post (score 4/5)
+- **Evaluación de Recurso**: Lorenz session handoffs post (score 4/5)
   - Initial score 2/5 → upgraded to 4/5 after Perplexity validation
   - 3 research queries validated core claims (auto-compact degradation, LLM performance, handoff best practices)
   - Technical-writer challenge identified 4 critical gaps in initial assessment
@@ -1255,20 +1255,20 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [3.23.2] - 2026-02-08
 
-### Documentation
+### Documentación
 
 - **Claude Code Releases**: Updated tracking v2.1.33 → v2.1.37
   - v2.1.37: Fixed /fast availability after /extra-usage
   - v2.1.36: Fast mode now available for Opus 4.6
   - v2.1.34: Security fix for sandbox-excluded commands bypass + agent teams crash fix
 
-### Added
+### Agregado
 
 - **Workflows**: Agent Teams Quick Start Guide (`guide/workflows/agent-teams-quick-start.md`)
   - Practical 8-10 min guide vs 30 min full documentation
   - 5-minute setup walkthrough (prerequisites → first test)
   - 4 copy-paste patterns for real projects (Guide pre-release review, landing sync, multi-file doc updates, RTK security PR review)
-  - Decision matrix with 10+ scenarios (when YES, when NO, when MAYBE)
+  - Matriz de decisión with 10+ scenarios (when YES, when NO, when MAYBE)
   - Success metrics framework (convergence rate, unique insights, false positive rate, time saving, bug catch rate)
   - Minimal workflow template (bash + prompt examples)
   - Red flags section (when NOT to use agent teams to avoid waste)
@@ -1290,41 +1290,41 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   - Skill template: `examples/skills/audit-agents-skills/SKILL.md` (~400 lines)
   - Scoring grids: `examples/skills/audit-agents-skills/scoring/criteria.yaml` (~120 lines, 16 criteria × 3 types)
 
-### Documentation
+### Documentación
 
-- **Resource Evaluations**: Added Gur Sannikov "Claude Code as Embedded OS" evaluation (4/5 - High Value)
-  - Score: 4/5 (ADR workflow gap + native capabilities checklist + community validation)
+- **Evaluación de Recursos**: Added Gur Sannikov "Claude Code as Embedded OS" evaluation (4/5 - High Value)
+  - Puntuación: 4/5 (ADR workflow gap + native capabilities checklist + community validation)
   - Decision: Integrate 4 sections across 3 guide files
-  - Gap addressed: ADR-driven development pattern, capabilities onboarding checklist, dynamic model switching
+  - Brecha atendida: ADR-driven development pattern, capabilities onboarding checklist, dynamic model switching
   - Integration: ADR workflow (methodologies.md), Native Capabilities Audit (architecture.md), Dynamic Model Switching (cheatsheet.md), Community Validation (architecture.md)
   - Community validation: Cursor power user adopting Agent Skills standard (validates "less scaffolding, more model" philosophy)
-  - Source: [LinkedIn post](https://www.linkedin.com/posts/gursannikov_claudecode-embeddedengineering-aiagents-activity-7423851983331328001-DrFb) (2026-02-01)
-- **Resource Evaluations Index**: Updated count from 24 to 55 evaluations
+  - Fuente: [LinkedIn post](https://www.linkedin.com/posts/gursannikov_claudecode-embeddedengineering-aiagents-activity-7423851983331328001-DrFb) (2026-02-01)
+- **Evaluación de Recursos Index**: Updated count from 24 to 55 evaluations
 - **Slash Commands**: Added comprehensive documentation for `/insights` command (Section 6.1) with architecture deep dive
   - **Architecture Overview** subsection (7-stage pipeline: session filtering, transcript summarization, facet extraction, aggregated analysis, executive summary, report generation, facet caching)
   - **Facets Classification System**: 6 dimensions documented (13 goal types, 12 friction categories, 6 satisfaction levels, 4 outcome states, 7 success categories, 5 session types)
   - **Performance optimization**: Caching system explanation (facets/<session-id>.json for incremental analysis)
   - **Interpretation guidance**: How facets categories help understand report recommendations
-  - **Source attribution**: Zolkos Technical Deep Dive (2026-02-04) as architecture reference
+  - **Atribución de fuente**: Zolkos Technical Deep Dive (2026-02-04) as architecture reference
 - **Agent/Skill Quality**: Added 2 strategic references in ultimate-guide.md
   - After Agent Validation Checklist (line 4951): Automated audit call-out with methodology reference
   - After Skill Validation (line 5495): Beyond spec validation note explaining quality scoring extension
-- **Resource Evaluations**: Added Mathieu Grenier agent/skill quality evaluation (3/5 - Moderate Value)
-  - Score: 3/5 (real-world observations, identifies automation gap, aligns with LangChain 2026 data)
+- **Evaluación de Recursos**: Added Mathieu Grenier agent/skill quality evaluation (3/5 - Moderate Value)
+  - Puntuación: 3/5 (real-world observations, identifies automation gap, aligns with LangChain 2026 data)
   - Decision: Integrate selectively via audit tooling creation
-  - Gap addressed: Guide had conceptual best practices but no automated enforcement
+  - Brecha atendida: Guide had conceptual best practices but no automated enforcement
   - Industry context: 29.5% deploy agents without evaluation (LangChain Agent Report 2026)
   - Integration: Created `/audit-agents-skills` command + skill + criteria YAML
-- **Resource Evaluations**: Added Zolkos /insights deep dive evaluation (4/5 - High Value)
-  - Score: 4/5 (comprehensive technical architecture, fills guide gap, complementary with usage documentation)
+- **Evaluación de Recursos**: Added Zolkos /insights deep dive evaluation (4/5 - High Value)
+  - Puntuación: 4/5 (comprehensive technical architecture, fills guide gap, complementary with usage documentation)
   - Decision: Integrate architecture + facets classification system
   - Integration: Architecture overview added to Section 6.1 (~800 tokens)
   - Complementarity: Zolkos (internal architecture) + Guide (external usage) = complete documentation
-- **Resource Evaluations Index**: Updated count from 23 to 24 evaluations (added Grenier entry)
+- **Evaluación de Recursos Index**: Updated count from 23 to 24 evaluations (added Grenier entry)
 
 ## [3.23.1] - 2026-02-06
 
-### Documentation
+### Documentación
 
 - **Claude Code Releases**: Updated tracking to v2.1.33 (2026-02-06)
   - Agent teams fixes (tmux sessions, availability warnings)
@@ -1336,9 +1336,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [3.23.0] - 2026-02-06
 
-### Changed
+### Cambiado
 
-- **Adaptive Onboarding Architecture v2.0.0** — Major redesign of interactive onboarding system addressing 8 critical gaps identified by technical-writer challenge (~2,100 lines modified, 2 validation scripts, metrics plan)
+- **Adaptive Onboarding Architecture v2.0.0** — Major redesign of interactive onboarding system addressing 8 critical gaps identified by technical-writer challenge (~2,100 líneas modificadas, 2 validation scripts, metrics plan)
   - **Adaptive topic selection**: Each profile now has **core topics** (always shown) + **adaptive topics** (context-based via keyword triggers). Claude analyzes user messages (e.g., "I work in a team and use git") to surface relevant v3.21-3.22 content (config_hierarchy, git_mcp_guide, mcp_secrets_management, dual_instance_planning, sandbox_native_guide) based on relevance, not chronology
   - **Security-first fix**: Moved `sandbox_native_guide` from `beginner_30min` → `beginner_5min` (CRITICAL fix). New users now learn sandboxing security **BEFORE** running commands, addressing technical-writer's "security gap HIGH RISK" finding
   - **Time budget validation**: All 18 profiles validated (6-8 min/topic average), respects `topics_max` limits. Prevents overwhelming users (e.g., power_30min: 4 topics max, not 6). Addresses "time budget impossible" challenge finding
@@ -1352,14 +1352,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
     - `detect-new-onboarding-topics.sh`: Scans resource evaluations for CRITICAL/HIGH VALUE topics not in any profile, run monthly to prevent future drift
   - **Version metadata system**: `onboarding_matrix_meta` section added with version tracking (v2.0.0), changelog, maintenance guidelines (review trigger: every CRITICAL/HIGH feature), automation pointer (detect-new-topics script), responsible party (quarterly reviews)
   - **Files modified**: `reference.yaml` (+150 lines: onboarding_matrix_meta, adaptive matrix, learn_security goal, quiz deep_dive entries), `onboarding-prompt.md` (+80 lines: adaptive logic Phase 1/2, learn_security in Phase 1.5, quiz recommendations Phase 4, portability warnings), `scripts/validate-onboarding.sh` (350 lines), `scripts/detect-new-onboarding-topics.sh` (200 lines), `claudedocs/adaptive-onboarding-design.md` (1,100 lines design doc with 12 sections + 2 appendices)
-  - **Impact**: Adoption improvement (30% of users use onboarding → 30% now discover v3.21-3.22 features), Security enhancement (beginners learn sandbox FIRST, not eventually), Support reduction (users following updated paths avoid "Why wasn't I told about X?" issues), Maintenance automation (gap detection prevents future drift), Portability transparency (users know AskUserQuestion limitation, localization accuracy warnings)
+  - **Impacto**: Adoption improvement (30% of users use onboarding → 30% now discover v3.21-3.22 features), Security enhancement (beginners learn sandbox FIRST, not eventually), Support reduction (users following updated paths avoid "Why wasn't I told about X?" issues), Maintenance automation (gap detection prevents future drift), Portability transparency (users know AskUserQuestion limitation, localization accuracy warnings)
   - **Challenge validation**: Technical-writer agent challenged initial analysis, identified 8 missing angles (severity underestimation, sandbox placement wrong, quiz integration superficial, time budget violations, fallback design misunderstanding, user flow continuity gaps, maintenance burden unquantified, metrics plan missing). All 8 addressed in v2.0.0 design
   - **Effort**: 95 min actual (85 min estimated, +10 min for comprehensive testing/localization check)
   - **Credits**: Technical-writer agent (challenge phase identifying 8 critical gaps, adaptive architecture recommendation, time budget validation requirement, quiz UX correction, fallback graceful degradation insight), user request for onboarding sync verification
 
 ## [3.22.1] - 2026-02-05
 
-### Documentation
+### Documentación
 
 - **Claude Code Releases**: Updated tracking to v2.1.32 (2026-02-05)
   - ⭐ **Opus 4.6 is now available**
@@ -1372,82 +1372,82 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [3.22.0] - 2026-02-04
 
-### Documentation
+### Documentación
 
 - **Claude Code Releases**: Updated tracking to v2.1.31 (2026-02-04)
   - v2.1.31 (2026-02-03): Session resume hint, PDF/bash/LSP fixes, system improvements
   - v2.1.30 (2026-02-02): PDF page range support (`pages` parameter), pre-configured OAuth for MCP (Slack), `/debug` command, git log/show flags, task tool metrics
   - Notable features: PDF pages parameter for large documents (>10 pages), built-in OAuth for servers without Dynamic Client Registration, new troubleshooting command, reduced motion accessibility mode
 
-### Added
+### Agregado
 
 - **Dual-Instance Planning Pattern (Jon Williams)** — Vertical separation workflow (planner/implementer) as complement to horizontal scaling (Boris pattern), addressing solo dev and budget-conscious audience gap (~1,100 lines, scored 4/5 High Value after technical-writer challenge)
-  - **New section: Alternative Pattern: Dual-Instance Planning** (`guide/ultimate-guide.md:12884-13230`, ~350 lines) — Comprehensive documentation covering when to use dual-instance pattern (solo devs, spec-heavy work, $100-200/month vs $500-1K Boris pattern), setup instructions (2 Claude instances with distinct roles: Claude Zero planner/reviewer never touches code, Claude One implementer executes approved plans), complete 5-phase workflow (planning with interview-based requirements clarification → human review checkpoint → implementation → verification by planner → archive), Plans/ directory structure (Review/Active/Completed as Kanban-style workflow), comparison table Boris horizontal scaling vs Jon vertical separation (8 dimensions: scaling axis, primary goal, monthly cost, entry barrier, audience, context pollution, accountability, tooling, coordination, best for), cost analysis (2 instances sequential vs 1 instance with correction loops, breakeven at ≥2 corrections), agent-ready plan best practices (file paths + line numbers reduce implementation time), limitations and tips (when not to use, overhead management), see also links
-  - **New workflow file: dual-instance-planning.md** (`guide/workflows/dual-instance-planning.md`, ~750 lines) — Complete workflow guide with TL;DR, when-to-use checklist, detailed setup (directory structure, role enforcement in first messages), 5-phase workflow with concrete JWT authentication example (~500 lines showing plan structure, human approval, implementation, verification, archival), ready-to-use plan template (Summary, Requirements Clarified, Files to Create with line numbers, Files to Modify with before/after, Implementation Steps, Success Criteria, Security Checklist, Risks & Mitigation, Questions for Implementer, Estimated Effort Breakdown), cost analysis breakdown (simple/medium/complex features, monthly budget estimates for light/moderate/heavy users, breakeven calculations), tips and troubleshooting (role enforcement via CLAUDE.md, context pollution prevention, plan drift solutions, bash aliases for directory movement automation)
-  - **Resource evaluation** (`docs/resource-evaluations/jon-williams-dual-instance-pattern.md`, ~300 lines) — Scored 4/5 (High Value, initially 2-3/5 corrected after technical-writer challenge), fact-check 100% (10 claims verified: author role/date, transition context, model used, workflow steps, directory structure, all verified via primary LinkedIn source), challenge results documented (score underestimation due to LinkedIn origin bias, gap identification for vertical vs horizontal scaling, audience gap for $100-200/month budget, pattern recognition of two-phase commit engineering principle, cost analysis gap filled), risk assessment if not integrated (80% probability audience gap, 90% probability pattern missing, quantified impact), lessons learned (don't undervalue practitioner sources, pattern orthogonality matters, challenge agents catch bias)
+  - **Nueva sección: Alternative Pattern: Dual-Instance Planning** (`guide/ultimate-guide.md:12884-13230`, ~350 lines) — Comprehensive documentation covering when to use dual-instance pattern (solo devs, spec-heavy work, $100-200/month vs $500-1K Boris pattern), setup instructions (2 Claude instances with distinct roles: Claude Zero planner/reviewer never touches code, Claude One implementer executes approved plans), complete 5-phase workflow (planning with interview-based requirements clarification → human review checkpoint → implementation → verification by planner → archive), Plans/ directory structure (Review/Active/Completed as Kanban-style workflow), tabla comparativa Boris horizontal scaling vs Jon vertical separation (8 dimensions: scaling axis, primary goal, monthly cost, entry barrier, audience, context pollution, accountability, tooling, coordination, best for), cost analysis (2 instances sequential vs 1 instance with correction loops, breakeven at ≥2 corrections), agent-ready plan best practices (file paths + line numbers reduce implementation time), limitations and tips (when not to use, overhead management), see also links
+  - **Nuevo flujo de trabajo file: dual-instance-planning.md** (`guide/workflows/dual-instance-planning.md`, ~750 lines) — Complete workflow guide with TL;DR, when-to-use checklist, detailed setup (directory structure, role enforcement in first messages), 5-phase workflow with concrete JWT authentication example (~500 lines showing plan structure, human approval, implementation, verification, archival), ready-to-use plan template (Summary, Requirements Clarified, Files to Create with line numbers, Files to Modify with before/after, Implementation Steps, Success Criteria, Security Checklist, Risks & Mitigation, Questions for Implementer, Estimated Effort Breakdown), cost analysis breakdown (simple/medium/complex features, monthly budget estimates for light/moderate/heavy users, breakeven calculations), tips and troubleshooting (role enforcement via CLAUDE.md, context pollution prevention, plan drift solutions, bash aliases for directory movement automation)
+  - **Evaluación de recurso** (`docs/resource-evaluations/jon-williams-dual-instance-pattern.md`, ~300 lines) — Scored 4/5 (High Value, initially 2-3/5 corrected after technical-writer challenge), fact-check 100% (10 claims verified: author role/date, transition context, model used, workflow steps, directory structure, all verified via primary LinkedIn source), challenge results documented (score underestimation due to LinkedIn origin bias, gap identification for vertical vs horizontal scaling, audience gap for $100-200/month budget, pattern recognition of two-phase commit engineering principle, cost analysis gap filled), risk assessment if not integrated (80% probability audience gap, 90% probability pattern missing, quantified impact), lessons learned (don't undervalue practitioner sources, pattern orthogonality matters, challenge agents catch bias)
   - **Machine-readable index** (`reference.yaml`, +15 entries) — Added: dual_instance_planning (12884), dual_instance_workflow, dual_instance_overview, dual_instance_setup, dual_instance_complete_workflow, dual_instance_plan_template, dual_instance_cost_analysis, dual_instance_comparison (13074 Boris vs Jon table), dual_instance_source (LinkedIn URL), dual_instance_author (Jon Williams Product Designer UK), dual_instance_date (2026-02-03), dual_instance_pattern (vertical separation description), dual_instance_cost ($100-200/month), dual_instance_audience (solo devs spec-heavy quality over speed); Updated: resource_evaluations_count (46→47)
   - **References updated**: `guide/workflows/plan-driven.md` See Also section (+1 link to dual-instance-planning.md with description "Advanced: Use two Claude instances planner + implementer for quality-focused workflows"), `README.md` evaluation count harmonized (46/45/44 inconsistencies → 47 across 4 locations)
   - **Gap filled**: Vertical separation (planner ↔ implementer) pattern — 0% documented, only Boris horizontal scaling (5-15 parallel instances) → 100% comprehensive with workflow/template/cost analysis; Solo dev budget ($100-200/month) — underserved by $500-1K Boris pattern → complete alternative with lower entry barrier; Agent-ready plan structure — implicit in /plan mode → explicit best practice teaching (file paths, line numbers, acceptance criteria); Human-in-the-loop persistent planning approval — single /plan approval → persistent review checkpoint workflow (Review/Active/Completed directories); Cost analysis 2 instances vs correction loops — not documented → breakeven calculations, monthly budget estimates, decision criteria
-  - **Impact**: Audience expansion (solo devs, product designers, spec-heavy workflows now served), Cost accessibility (lower barrier $100-200 vs $500-1K enables adoption), Quality improvement (separation of concerns reduces implementation errors via two-phase commit pattern), Pattern complementarity (vertical + horizontal scaling strategies documented, not competing choices), Practical tooling (bash aliases, directory structure, plan template ready to use)
+  - **Impacto**: Audience expansion (solo devs, product designers, spec-heavy workflows now served), Cost accessibility (lower barrier $100-200 vs $500-1K enables adoption), Quality improvement (separation of concerns reduces implementation errors via two-phase commit pattern), Pattern complementarity (vertical + horizontal scaling strategies documented, not competing choices), Practical tooling (bash aliases, directory structure, plan template ready to use)
   - **Source**: [Jon Williams LinkedIn post](https://www.linkedin.com/posts/thatjonwilliams_ive-been-using-cursor-for-six-months-now-activity-7424481861802033153-k8bu) (Product Designer UK, Feb 3 2026, transition from Cursor 6 months to Claude Code with Opus 4.5)
   - **Credits**: Jon Williams (pattern practitioner), technical-writer agent (challenge phase: 2-3/5 → 4/5 score revision, identified undervaluation due to source bias, gap analysis for vertical separation, audience gap quantification, engineering pattern recognition two-phase commit), fact-check validation (100% verified via primary source)
 
 
 - **Git MCP Server (Official) Documentation** — Integration of Anthropic's official Git MCP server addressing version control automation gap (~1600 words, scored 5/5 CRITICAL after technical-writer challenge)
-  - **New section: Version Control (Official Servers)** (`guide/mcp-servers-ecosystem.md:102-255`) — Comprehensive documentation covering official Git MCP server (12 tools: git_status, git_log, git_diff, git_commit, git_add, git_reset, git_branch, git_create_branch, git_checkout, git_show, git_diff_unstaged, git_diff_staged), 3 installation methods (uvx one-liner, pip, Docker), multi-repo configuration, advanced log filtering (ISO 8601, relative dates "2 weeks ago", absolute dates), context_lines parameter for token efficiency, IDE integrations (Claude Desktop, VS Code, Zed, Zencoder with one-click install buttons), quality score 8.5/10, limitations & workarounds (early development API changes, no interactive rebase/reflog/bisect)
-  - **Decision Matrix: Git MCP vs GitHub MCP vs Bash Tool** (`guide/mcp-servers-ecosystem.md:212-255`) — Comprehensive comparison table (11 operations: local commits, branch management, diff/log analysis, PR creation, issue management, CI/CD checks, interactive rebase, reflog recovery, git bisect, multi-tool pipelines), decision tree workflow, 7 workflow examples with justifications (feature development, commit history analysis, code review preparation, cleanup commits, recover lost commits, bug hunting, automated release flow)
+  - **Nueva sección: Version Control (Official Servers)** (`guide/mcp-servers-ecosystem.md:102-255`) — Comprehensive documentation covering official Git MCP server (12 tools: git_status, git_log, git_diff, git_commit, git_add, git_reset, git_branch, git_create_branch, git_checkout, git_show, git_diff_unstaged, git_diff_staged), 3 installation methods (uvx one-liner, pip, Docker), multi-repo configuration, advanced log filtering (ISO 8601, relative dates "2 weeks ago", absolute dates), context_lines parameter for token efficiency, IDE integrations (Claude Desktop, VS Code, Zed, Zencoder with one-click install buttons), quality score 8.5/10, limitations & workarounds (early development API changes, no interactive rebase/reflog/bisect)
+  - **Decision Matrix: Git MCP vs GitHub MCP vs Bash Tool** (`guide/mcp-servers-ecosystem.md:212-255`) — Comprehensive tabla comparativa (11 operations: local commits, branch management, diff/log analysis, PR creation, issue management, CI/CD checks, interactive rebase, reflog recovery, git bisect, multi-tool pipelines), árbol de decisión workflow, 7 workflow examples with justifications (feature development, commit history analysis, code review preparation, cleanup commits, recover lost commits, bug hunting, automated release flow)
   - **Machine-readable index** (`reference.yaml`, +11 entries) — Added: git_mcp (description), git_mcp_guide (line pointer), git_mcp_tools (12 tools list), git_mcp_install (uvx command), git_mcp_decision_matrix (line pointer), git_mcp_repo (GitHub URL), git_mcp_score (8.5/10), git_mcp_status (early development), git_mcp_advanced_filtering (date formats), git_mcp_use_cases (5 use cases); Updated: reference.yaml updated timestamp (2026-02-03)
-  - **Gap filled**: Official Git server documentation — mentioned in official servers table (line 29) but 0% documented → 100% comprehensive with use cases/config/decision matrix; Git vs GitHub vs Bash tool clarity — confusion not addressed → decision tree + comparison table + 7 workflow examples; Multi-repo workflows — not documented → configuration example with multiple instances; Token efficiency strategies — general advice → specific git_diff context_lines parameter, structured output benefits quantified
-  - **Impact**: Workflow automation (AI-assisted commits, branch creation, log analysis without Bash tool), Token efficiency (structured output, context_lines control vs parsing text), Cross-platform safety (MCP vs direct Bash Git commands), Multi-tool composition (Git MCP + GitHub MCP pipelines documented), Developer experience (decision tree prevents tool selection confusion)
+  - **Gap filled**: Official Git server documentation — mentioned in official servers table (line 29) but 0% documented → 100% comprehensive with use cases/config/matriz de decisión; Git vs GitHub vs Bash tool clarity — confusion not addressed → árbol de decisión + tabla comparativa + 7 workflow examples; Multi-repo workflows — not documented → configuration example with multiple instances; Token efficiency strategies — general advice → specific git_diff context_lines parameter, structured output benefits quantified
+  - **Impacto**: Workflow automation (AI-assisted commits, branch creation, log analysis without Bash tool), Token efficiency (structured output, context_lines control vs parsing text), Cross-platform safety (MCP vs direct Bash Git commands), Multi-tool composition (Git MCP + GitHub MCP pipelines documented), Developer experience (árbol de decisión prevents tool selection confusion)
   - **Source**: [Official Git MCP Server](https://github.com/modelcontextprotocol/servers/tree/main/src/git) (MIT License, 77,908+ stars parent repo), Anthropic MCP ecosystem
-  - **Credits**: Anthropic (official server), technical-writer agent (challenge phase: 3/5 → 5/5 score revision, placement critique, decision matrix requirement), fact-check validation (100% verified: 12 tools, installation methods, date filtering, IDE integrations, early development status, MIT license)
+  - **Credits**: Anthropic (official server), technical-writer agent (challenge phase: 3/5 → 5/5 score revision, placement critique, matriz de decisión requirement), fact-check validation (100% verified: 12 tools, installation methods, date filtering, IDE integrations, early development status, MIT license)
 
-### Fixed
+### Corregido
 
 - **Ctrl+R Keybinding Documentation** — Corrected incorrect "Retry" label to accurate "Search command history" in 5 locations
   - **Guide corrections** (`guide/cheatsheet.md:39`, `guide/ultimate-guide.md:358,15508,15521,16032`) — Updated from "Retry last operation"/"Retry last"/"Retry" to "Search command history"/"Search history"/"Search" reflecting official `history:search` action (Global context) and `historySearch:next` (HistorySearch context)
   - **Verification method** — Tested against official keybindings documentation (`~/.claude/keybindings.json` schema) and CLI behavior confirmation
-  - **Resource evaluation** (`docs/resource-evaluations/sankalp-claude-code-experience.md`) — Sankalp's blog (Dec 27, 2025) correctly identified guide error, scored 2/5 (marginal overlap but accurate Ctrl+R identification), evaluation documents correction workflow + CLI test results
-  - **Impact** — Users now have accurate keybinding documentation matching actual behavior (search command history similar to shell Ctrl+R reverse-i-search)
+  - **Evaluación de recurso** (`docs/resource-evaluations/sankalp-claude-code-experience.md`) — Sankalp's blog (Dec 27, 2025) correctly identified guide error, scored 2/5 (marginal overlap but accurate Ctrl+R identification), evaluation documents correction workflow + CLI test results
+  - **Impacto** — Users now have accurate keybinding documentation matching actual behavior (search command history similar to shell Ctrl+R reverse-i-search)
   - **Credits** — Sankalp (@dejavucoder) for identifying error in [blog post](https://sankalp.bearblog.dev/my-experience-with-claude-code-20-and-how-to-get-better-at-using-coding-agents/), verification via official keybindings schema
 
 ## [3.21.1] - 2026-02-02
 
-### Added
+### Agregado
 
 - **Native Sandboxing Comprehensive Documentation** — Integration of official Anthropic sandboxing documentation (v2.1.0+) addressing critical security gap (~1800 words missing content, scored 5/5 CRITICAL)
-  - **New guide: sandbox-native.md** (`guide/sandbox-native.md`, ~3000 lines) — Complete technical reference covering OS primitives (Seatbelt for macOS, bubblewrap for Linux/WSL2), filesystem isolation (read all/write CWD), network isolation (SOCKS5 proxy with domain filtering), sandbox modes (Auto-allow vs Regular permissions), escape hatch (`dangerouslyDisableSandbox`), security limitations (domain fronting, Unix sockets privilege escalation, filesystem permission escalation), open-source runtime (`@anthropic-ai/sandbox-runtime`), platform support (macOS ✅, Linux ✅, WSL2 ✅, WSL1 ❌, Windows planned), decision tree (Native vs Docker vs Cloud), configuration examples (Strict/Balanced/Development), best practices, troubleshooting
-  - **Enhanced: sandbox-isolation.md** (`guide/sandbox-isolation.md`, +800 lines) — Added Section 4 "Native Claude Code Sandbox" with architecture diagram, OS primitives comparison, quick start guide, configuration example, Native vs Docker decision tree, security limitations summary, deep dive reference; Updated TL;DR table (Native CC repositioned #2 with enriched details); Updated Comparison Matrix (Native CC enriched with kernel isolation, overhead, setup details); Sections renumbered (4→5 Cloud Sandboxes, 5→6 Comparison Matrix, 6→7 Safe Autonomy, 7→8 Anti-Patterns)
+  - **New guide: sandbox-native.md** (`guide/sandbox-native.md`, ~3000 lines) — Complete technical reference covering OS primitives (Seatbelt for macOS, bubblewrap for Linux/WSL2), filesystem isolation (read all/write CWD), network isolation (SOCKS5 proxy with domain filtering), sandbox modes (Auto-allow vs Regular permissions), escape hatch (`dangerouslyDisableSandbox`), security limitations (domain fronting, Unix sockets privilege escalation, filesystem permission escalation), open-source runtime (`@anthropic-ai/sandbox-runtime`), platform support (macOS ✅, Linux ✅, WSL2 ✅, WSL1 ❌, Windows planned), árbol de decisión (Native vs Docker vs Cloud), configuration examples (Strict/Balanced/Development), best practices, troubleshooting
+  - **Enhanced: sandbox-isolation.md** (`guide/sandbox-isolation.md`, +800 lines) — Added Section 4 "Native Claude Code Sandbox" with architecture diagram, OS primitives comparison, quick start guide, configuration example, Native vs Docker árbol de decisión, security limitations summary, deep dive reference; Updated TL;DR table (Native CC repositioned #2 with enriched details); Updated Comparison Matrix (Native CC enriched with kernel isolation, overhead, setup details); Sections renumbered (4→5 Cloud Sandboxes, 5→6 Comparison Matrix, 6→7 Safe Autonomy, 7→8 Anti-Patterns)
   - **Enhanced: architecture.md** (`guide/architecture.md:523`, +80 lines) — Added Section 5.1 "Native Sandbox (v2.1.0+)" in Permission & Security Model with architecture diagram (sandbox wrapper flow), OS primitives table, isolation model (filesystem/network/process), sandbox modes, security trade-offs table (Native vs Docker), security limitations, when-to-use guide, deep dive reference
-  - **Resource evaluation** (`docs/resource-evaluations/native-sandbox-official-docs.md`, ~600 lines) — Scored 5/5 (CRITICAL), official Anthropic documentation, gap analysis quantified (~1800 words missing), fact-check 100% (11 claims verified), technical-writer agent challenge (3/5 → 5/5 score revision), risks of non-integration documented (security incidents, adoption friction, configuration errors)
+  - **Evaluación de recurso** (`docs/resource-evaluations/native-sandbox-official-docs.md`, ~600 lines) — Scored 5/5 (CRITICAL), official Anthropic documentation, gap analysis quantified (~1800 words missing), fact-check 100% (11 claims verified), technical-writer agent challenge (3/5 → 5/5 score revision), risks of non-integration documented (security incidents, adoption friction, configuration errors)
   - **Production templates** (3 files):
     - `examples/config/sandbox-native.json` — Native sandbox configuration (denylist mode, domain allowlist, denied credentials paths, excluded commands)
     - `examples/commands/sandbox-status.md` — `/sandbox-status` command for sandbox inspection (platform check, config display, recent violations, open-source runtime)
     - `examples/hooks/bash/sandbox-validation.sh` — PreToolUse hook for production sandbox validation (strict mode, platform-specific checks, exit 2 blocking)
   - **Machine-readable index** (`reference.yaml`, +24 entries) — Added: sandbox_native_guide, sandbox_native_why, sandbox_native_os_primitives, sandbox_native_filesystem, sandbox_native_network, sandbox_native_modes, sandbox_native_escape_hatch, sandbox_native_security_limits, sandbox_native_opensource, sandbox_native_platforms, sandbox_native_decision_tree, sandbox_native_config_examples, sandbox_native_best_practices, sandbox_native_troubleshooting, sandbox_runtime_oss, sandbox_runtime_npm, sandbox_official_docs, sandbox_comparison_native_docker, sandbox_native_evaluation, sandbox_native_score, sandbox_native_config_template, sandbox_status_command, sandbox_validation_hook; Updated: sandbox_safe_autonomy (320→486), sandbox_anti_patterns (372→538), sandbox_comparison_matrix (306→469)
   - **Gap filled**: Native sandbox technical details (OS primitives, network proxy, security limitations) — 0% documented → 100% comprehensive; Trade-off Docker microVM vs Native process-level — not quantified → detailed comparison matrix; Open-source runtime — 0% mentioned → complete walkthrough with GitHub/npm links; Platform incompatibility (WSL1, Windows) — not documented → explicit status + migration guidance
-  - **Impact**: Security (domain fronting/Unix sockets/filesystem attacks documented with mitigations), Production readiness (templates enable safe autonomous workflows), Developer experience (decision tree helps choose Native vs Docker vs Cloud), Community (open-source runtime enables audits/contributions)
+  - **Impacto**: Security (domain fronting/Unix sockets/filesystem attacks documented with mitigations), Production readiness (templates enable safe autonomous workflows), Developer experience (árbol de decisión helps choose Native vs Docker vs Cloud), Community (open-source runtime enables audits/contributions)
   - **Source**: [Official Anthropic Documentation](https://code.claude.com/docs/en/sandboxing), [Open-source runtime](https://github.com/anthropic-experimental/sandbox-runtime), Claude Code v2.1.0+ feature
   - **Credits**: Anthropic (official documentation), technical-writer agent (challenge phase identified under-scoring), fact-check validation (100% verified claims)
 
 ## [3.21.0] - 2026-02-02
 
-### Added
+### Agregado
 
-- **Configuration Management & Backup** — Two major new sections addressing critical gap in Claude Code configuration strategy (1,591 lines added, 3 templates, 22 reference entries)
+- **Configuration Management & Backup** — Two major new sections addressing critical gap in Claude Code configuration strategy (1,591 líneas agregadas, 3 templates, 22 reference entries)
   - **Section 3.2.1 "Version Control & Backup"** (`guide/ultimate-guide.md:4085`) — 611 lines covering configuration hierarchy (global → project → local), Git strategies for both project `.claude/` and global `~/.claude/`, backup strategies comparison (Git remote, cloud sync, cron, third-party tools), multi-machine sync workflows (Git, cloud storage, hybrid), security considerations, disaster recovery procedures, community solutions (brianlovin/claude-config + Martin Ratinaud approach)
   - **Documented `.claude/settings.local.json`** — Previously undocumented feature for machine-specific overrides (gitignored) now explained with hierarchy precedence rules and use cases
   - **Section 8.3.1 "MCP Secrets Management"** (`guide/ultimate-guide.md:8113`) — 293 lines covering security principles, three practical approaches (OS Keychain with encryption at rest, .env + .gitignore with template substitution, Secret Vaults for enterprise), secrets rotation workflow, pre-commit detection hook, verification checklist, best practices summary
   - **Template: sync-claude-config.sh** (`examples/scripts/sync-claude-config.sh`) — 350-line automation script with 5 commands (setup, sync, backup, restore, validate), .env parsing + envsubst for variable substitution, Git repo creation with symlinks, validation checks (secrets not in Git, file permissions), optional cloud backup support
   - **Template: pre-commit-secrets.sh** (`examples/hooks/bash/pre-commit-secrets.sh`) — 163-line Git hook detecting 10+ secret patterns (OpenAI, GitHub, AWS, Anthropic, JWT, etc.), whitelist system for false positives, skip files (*.md, *example*, *template*), clear error messages with remediation steps, blocks commits if secrets detected
   - **Template: settings.local.json.example** (`examples/config/settings.local.json.example`) — 145-line template for machine-specific overrides with examples (skip expensive checks on laptop, local MCP endpoints, personal permissions, machine-specific hooks)
-  - **Resource Evaluation: Martin Ratinaud Configuration Management** (`docs/resource-evaluations/ratinaud-config-management-evaluation.md`) — Scored 5/5 (CRITICAL), 294-line evaluation with content summary, comparative analysis, 3× Perplexity fact-checks, technical-writer agent challenge, integration plan. Source: [LinkedIn post](https://www.linkedin.com/posts/martinratinaud_claudecode-devtools-buildinpublic-activity-7424055660247629824-hBsL) by Martin Ratinaud (11 years experience, "Claude Code Max Addict", 504 sessions validation)
+  - **Evaluación de Recurso: Martin Ratinaud Configuration Management** (`docs/resource-evaluations/ratinaud-config-management-evaluation.md`) — Scored 5/5 (CRITICAL), 294-line evaluation with content summary, comparative analysis, 3× Perplexity fact-checks, technical-writer agent challenge, integration plan. Fuente: [LinkedIn post](https://www.linkedin.com/posts/martinratinaud_claudecode-devtools-buildinpublic-activity-7424055660247629824-hBsL) by Martin Ratinaud (11 years experience, "Claude Code Max Addict", 504 sessions validation)
   - **Community Validation**: GitHub Issue [#16204](https://github.com/anthropics/claude-code/issues/16204) "Proactive migration guidance for backup/restore workflows", brianlovin/claude-config repo with sync.sh script, claudebot backup tool (third-party)
   - **Machine-readable index**: 22 new entries in `reference.yaml` (config_hierarchy, config_git_strategy_project, config_git_strategy_global, config_backup_strategies, config_multi_machine_sync, config_security_considerations, config_disaster_recovery, config_community_solutions, config_github_issue, config_brianlovin_repo, config_ratinaud_approach, config_ratinaud_evaluation, mcp_secrets_management, mcp_secrets_principles, mcp_secrets_os_keychain, mcp_secrets_env_file, mcp_secrets_vaults, mcp_secrets_rotation, mcp_secrets_pre_commit, mcp_secrets_verification, mcp_secrets_best_practices, sync_claude_config_script, pre_commit_secrets_hook, settings_local_example)
   - **Gap filled**: Version control strategy for `~/.claude/` (previously undocumented), MCP secrets storage workflows (theory → practice), multi-machine sync (project-level documented, global-level missing), disaster recovery procedures (0 → complete coverage), team onboarding for `~/.claude/` setup
-  - **Impact**: Security (pre-commit hook prevents secret leaks), Productivity (multi-machine sync saves 80% reconfiguration time), Team coordination (onboarding workflow for consistent setup), Disaster recovery (backup strategies protect against config loss)
+  - **Impacto**: Security (pre-commit hook prevents secret leaks), Productivity (multi-machine sync saves 80% reconfiguration time), Team coordination (onboarding workflow for consistent setup), Disaster recovery (backup strategies protect against config loss)
   - **Credits**: Martin Ratinaud (504 sessions, symlinks approach), brianlovin/claude-config (community sync.sh example), GitHub community (Issue #16204 request), Perplexity (3× fact-check searches validating gap and community demand)
-- **Resource Evaluation: Alan Engineering "Tour Eiffel Paradigm"** (scored 5/5, CRITICAL) — Integration of paradigm shift framework from Alan Engineering team (Charles Gorintin, CTO + Maxime Le Bras, Talent Lead) validating production-scale AI transformation (`docs/resource-evaluations/alan-tour-eiffel-paradigm.md`)
+- **Evaluación de Recurso: Alan Engineering "Tour Eiffel Paradigm"** (scored 5/5, CRITICAL) — Integration of paradigm shift framework from Alan Engineering team (Charles Gorintin, CTO + Maxime Le Bras, Talent Lead) validating production-scale AI transformation (`docs/resource-evaluations/alan-tour-eiffel-paradigm.md`)
   - **Source**: LinkedIn Newsletter "Intelligence Humaine" (Feb 2, 2026, 3,897 followers), French healthtech company (15K+ companies, 300K+ members, €500M raised, heavily regulated industry)
   - **Key frameworks**: (1) Eiffel Tower Principle — AI tools transform what's architecturally possible (like elevators enabled Eiffel Tower shape), not just acceleration, (2) Ralph Wiggum Programming — agentic loops where engineers become architects/editors, (3) **Verification Paradox** — 99% AI success makes human vigilance fragile for 1% errors, need automated guardrails, (4) Precision as Currency — clear spec definition (WHAT/WHERE/HOW) is new engineer superpower, (5) Ambition Scaling — pursue previously impossible goals enabled by tools
   - **Production Safety Rule 7** added (`guide/production-safety.md:639-791`): "The Verification Paradox" — when AI reliability crosses 95%, shift from manual review to automated guardrails (tests, types, lints, CI/CD gates). Anti-patterns vs Better Approaches table, 3 implementation options (automated stack, verification contracts, pre-merge checklist), integration with Rules 2/3/6
@@ -1463,45 +1463,45 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   - **AGENTS.md Support Status**: Clarified Claude Code does NOT natively support AGENTS.md ([GitHub issue #6235](https://github.com/anthropics/claude-code/issues/6235), 171 comments, open as of Feb 2026) — workaround via symlink documented
   - **Compatibility matrix**: AGENTS.md standard supported by Cursor, Windsurf, Cline, GitHub Copilot (see [AI Coding Agents Matrix](https://coding-agents-matrix.dev))
   - **Machine-readable index**: Added `ai_ecosystem_multi_ide_sync` and `agents_md_support_status` entries to `reference.yaml`
-- **Resource Evaluation: Addy Osmani LinkedIn Post** (scored 2/5, Marginal - Tracking mention only) — Post about Anthropic study (17% comprehension gap) evaluated but not integrated due to 100% overlap with primary source already documented (`docs/resource-evaluations/addy-osmani-linkedin-anthropic-study.md`)
+- **Evaluación de Recurso: Addy Osmani LinkedIn Post** (scored 2/5, Marginal - Tracking mention only) — Post about Anthropic study (17% comprehension gap) evaluated but not integrated due to 100% overlap with primary source already documented (`docs/resource-evaluations/addy-osmani-linkedin-anthropic-study.md`)
   - **Content**: LinkedIn post (Feb 1, 2026, 246K reach) citing Shen & Tamkin 2026 study on AI-assisted learning
   - **Key claims verified**: 17% comprehension gap, 2-minute productivity gain, "thinking partner vs code vending machine" framing
   - **Overlap**: 100% with arXiv:2601.20245 already cited 3× in `guide/learning-with-ai.md` (lines 114, 868, 890)
   - **Decision**: Minimal integration (1-2 line tracking mention) to document mainstream diffusion timeline without content duplication
   - **Challenge phase**: Technical-writer agent confirmed score 2/5 content but noted 3/5 ecosystem context (authority messager + diffusion milestone)
   - **New criterion documented**: "Influencer Amplification" pattern for future evaluations (reach >100K + timeline awareness)
-- **Resource Evaluation: "Beyond Vibe Coding" Book** (scored 3/5, Pertinent - Minimal integration) — Comprehensive O'Reilly book by Addy Osmani evaluated for 90%+ overlap with existing guide content (`docs/resource-evaluations/beyond-vibe-coding.md`)
+- **Evaluación de Recurso: "Beyond Vibe Coding" Book** (scored 3/5, Pertinent - Minimal integration) — Comprehensive O'Reilly book by Addy Osmani evaluated for 90%+ overlap with existing guide content (`docs/resource-evaluations/beyond-vibe-coding.md`)
   - **Content**: 6-chapter book (Intro/Principles/Advanced Techniques/CLI Agents/Production/Future Trends) published 2025, paid format ($B0F6S5425Y Amazon), freemium web content at beyond.addy.ie
   - **Key frameworks**: The 70% Problem (AI accelerates 70%, final 30% needs rigor), Context Engineering as RAM metaphor, Critique-Driven Development, MCP as "USB-C for AI", Multi-Agent Orchestration
   - **Overlap analysis**: 14 aspects compared — 10/14 already covered 100% (Vibe Coding, Context Engineering, MCP, Multi-Agent, Plan Mode, TDD, Spec-First, Visual Context, Production Safety)
-  - **Gap identified**: Critique-Driven Development framework not explicitly documented (conceptually covered via code review workflows), Few-Shot Prompting technique, Cost-Benefit Analysis Framework
+  - **Brecha identificada**: Critique-Driven Development framework not explicitly documented (conceptually covered via code review workflows), Few-Shot Prompting technique, Cost-Benefit Analysis Framework
   - **Cross-validation**: Osmani's "80% Problem" article already evaluated 3/5 (ai-ecosystem.md:2024), "Good Spec" article already integrated 4/5 (workflows/spec-first.md)
   - **Decision**: Tracking mention (3-5 lines in ai-ecosystem.md:2024) + cross-ref citations (1-2 lines in 4-5 overlapping sections) + "Context as RAM" metaphor note (methodologies.md:192)
   - **Rationale**: Book = external validation/synthesis, but guide already more comprehensive (11K lines vs paid book). Rejected full integration (paid resource, 90% duplication, 2 Osmani articles already integrated)
 
 ## [3.20.8] - 2026-02-01
 
-### Updated
+### Actualizado
 
 - **RTK (Rust Token Killer) Evaluation** — Major update from v0.2.0 to v0.7.0 (score upgraded from 4/5 to 4.5/5, +0.43 points) (`docs/resource-evaluations/rtk-evaluation.md`)
   - **All critical gaps resolved**: pnpm support (v0.6.0), npm/vitest (v0.6.0), git arg parsing bug fixed (v0.7.0), grep/ls broken commands fixed (v0.7.0), GitHub CLI support (v0.6.0), Cargo commands (v0.6.0), analytics system (`rtk gain` v0.4.0, `rtk discover` v0.7.0), auto-rewrite hook for Claude Code PreToolUse (v0.7.0)
   - **Evolution**: 5 major releases in 9 days (2026-01-23 → 2026-02-01) with 10+ community PRs merged (FlorianBruniaux contributions integrated upstream)
   - **Architecture maturity**: 24 command modules (was 12), 9 filtering strategies (50-99% reduction), SQLite token tracking (`~/.local/share/rtk/history.db`), configuration system (`~/.config/rtk/config.toml`), ARCHITECTURE.md documentation
   - **Community growth**: 17 stars (+113% from 8), 2 forks (+200% from 0), 1 open issue, 2+ contributors (active development)
-  - **Score breakdown**: Accuracy +1 (3→4, bugs fixed), Comprehensiveness +1 (4→5, full stack coverage), Production Readiness +1 (3→4, architecture docs), Community +1 (2→3, growth trajectory)
+  - **Puntuación breakdown**: Accuracy +1 (3→4, bugs fixed), Comprehensiveness +1 (4→5, full stack coverage), Production Readiness +1 (3→4, architecture docs), Community +1 (2→3, growth trajectory)
   - **Token reduction**: 72.6% (git only, v0.2.0) → 89.4% (full stack estimate, v0.7.0) with 85% command coverage (was 40%)
   - **Recommendation updated**: "GOOD (4/5) - git-only, bugs, experimental" → "EXCELLENT (4.5/5) - production-ready for early adopters, full modern dev stack (git, pnpm, npm, cargo, gh)"
   - **Fork status**: Fork (FlorianBruniaux/rtk) no longer needed — all features merged upstream, use `pszymkowiak/rtk` v0.7.0 directly
 
 ## [3.20.7] - 2026-02-01
 
-### Added
+### Agregado
 
 - **Addy Osmani Spec-Writing Evaluation** (scored 4/5, High Value) — Integration of ["How to write a good spec for AI agents"](https://addyosmani.com/blog/good-spec/) by Addy Osmani (former Head of Chrome Developer Experience at Google, 14 years Chrome team, O'Reilly author)
-  - **Resource evaluation**: Systematic 5-point assessment with fact-checking (Perplexity verified credentials, all claims sourced) and technical-writer agent challenge phase (corrected initial 3/5 → 4/5 score) (`docs/resource-evaluations/addy-osmani-good-spec.md`)
+  - **Evaluación de recurso**: Systematic 5-point assessment with fact-checking (Perplexity verified credentials, all claims sourced) and technical-writer agent challenge phase (corrected initial 3/5 → 4/5 score) (`docs/resource-evaluations/addy-osmani-good-spec.md`)
   - **Gaps filled**: Modular prompts strategy, operational boundaries framework (Always/Ask First/Never), command spec templates, anti-pattern documentation for monolithic CLAUDE.md
   - **Integration priority**: High (within 1 week) — addresses daily user pain points (context pollution, spec clarity, operational decision-making)
-- **Spec-First Workflow: 4 New Sections** (~180 lines added to `guide/workflows/spec-first.md`, 327 → 507 lines total)
+- **Spec-First Workflow: 4 New Sections** (~180 líneas agregadas to `guide/workflows/spec-first.md`, 327 → 507 líneas en total)
   - **"Modular Spec Design"** (line 322): Pattern for splitting large CLAUDE.md files into focused domain files (CLAUDE-auth.md, CLAUDE-api.md, etc.). When to split (>200 lines threshold), 3 split strategies (feature-based, role-based, workflow-based), implementation pattern with @file references
   - **"Operational Boundaries"** (line 372): Three-tier boundary system (Always/Ask First/Never) mapped to Claude Code permission modes (auto-accept/default/plan mode). Decision framework table, API development example, quarterly review guidelines
   - **"Command Spec Template"** (line 432): Template for executable command specifications (testing, build, deployment, database commands) with expected outputs and error handling. Examples: `pnpm test`, `pnpm build`, `pnpm db:migrate` with safety checks
@@ -1509,8 +1509,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - **Reference Index**: 8 new entries in `machine-readable/reference.yaml` (spec_first_workflow, spec_modular_design, spec_operational_boundaries, spec_command_template, spec_anti_monolithic, spec_osmani_source, spec_osmani_evaluation, spec_osmani_score)
 - **README.md**: Incremented resource evaluations count (35 → 36 assessments)
 - **Fresh Context Pattern**: New "Session-per-Concern Pipeline" variant — dedicates a fresh session to each quality dimension (plan → test → implement → security review → perf → code review) instead of looping the same task. References OpusPlan and TDD. (`guide/ultimate-guide.md:1595`)
-- **Resource Evaluation #19: dclaude** (Patrick Debois) — Dockerized Claude Code wrapper evaluated at 2/5 (Marginal). Fills a narrow gap (Linux + Docker Engine without Docker Desktop) but uses standard containers with host Docker socket mount — weaker isolation than Docker Sandboxes' microVMs. Footnote added in `guide/sandbox-isolation.md` Limitations subsection. (`docs/resource-evaluations/dclaude-docker-wrapper.md`)
-- **Resource Evaluation #20: 10 Tips from Inside the Claude Code Team** (paddo.dev / Boris Cherny thread) — Scored 4/5 (High Value). 4 integrations in ultimate-guide.md:
+- **Evaluación de Recurso #19: dclaude** (Patrick Debois) — Dockerized Claude Code wrapper evaluated at 2/5 (Marginal). Fills a narrow gap (Linux + Docker Engine without Docker Desktop) but uses standard containers with host Docker socket mount — weaker isolation than Docker Sandboxes' microVMs. Footnote added in `guide/sandbox-isolation.md` Limitaciones subsection. (`docs/resource-evaluations/dclaude-docker-wrapper.md`)
+- **Evaluación de Recurso #20: 10 Tips from Inside the Claude Code Team** (paddo.dev / Boris Cherny thread) — Scored 4/5 (High Value). 4 integrations in ultimate-guide.md:
   - **Prompting as Provocation** (section 2.6.1): 3 challenge patterns — Gatekeeper, Proof Demand, Reset — treating Claude as a peer to convince rather than an assistant to direct (`guide/ultimate-guide.md:3029`)
   - **Model-as-Security-Gate** hook pattern: Route permission requests to Opus 4.5 via PreToolUse hook for intelligent security screening beyond static rules (`guide/ultimate-guide.md:6907`)
   - **Boris Cherny team patterns**: Skills as institutional knowledge (/techdebt, context dumps, BigQuery agents), CLI-over-MCP rationale, re-plan when stuck, Claude writes its own rules (`guide/ultimate-guide.md:11822`)
@@ -1518,20 +1518,20 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [3.20.6] - 2026-02-01
 
-### Added
+### Agregado
 
 - **agentskills.io Open Standard integration** (scored 4/5) — Agent Skills follow the [agentskills.io](https://agentskills.io) specification, created by Anthropic, supported by 26+ platforms (Cursor, VS Code, GitHub, Codex, Gemini CLI, Goose, Roo Code, etc.)
   - SKILL.md frontmatter table now distinguishes spec fields (`name`, `description`, `allowed-tools`, `license`, `compatibility`, `metadata`) from Claude Code-only extensions (`context`, `agent`) (`guide/ultimate-guide.md:5180`)
   - `skills-ref validate` / `skills-ref to-prompt` CLI tool added to skill creation workflow (`guide/ultimate-guide.md:5188`)
   - Skill Portability section in Goose comparison (`guide/ai-ecosystem.md:1876`)
   - 16 new reference.yaml entries (spec, CLI, anthropics/skills repo, SafeDep threat model, blog)
-- **Agent Skills Supply Chain Risks** — New section 1.2 in security-hardening.md based on SafeDep threat model (8-14% of public skills have vulnerabilities). 4 mitigations: review SKILL.md, validate with skills-ref, pin versions, audit scripts/ (`guide/security-hardening.md:121`)
+- **Agent Skills Supply Chain Risks** — Nueva sección 1.2 in security-hardening.md based on SafeDep threat model (8-14% of public skills have vulnerabilities). 4 mitigations: review SKILL.md, validate with skills-ref, pin versions, audit scripts/ (`guide/security-hardening.md:121`)
 - **anthropics/skills** (60K+⭐) added to README Complementary Resources table
-- **Resource Evaluations**: Skill Doctor GitHub Action (2/5, marginal), agentskills.io specification (4/5, high value) (`docs/resource-evaluations/skill-doctor-github-action.md`, `docs/resource-evaluations/agentskills-io-specification.md`)
+- **Evaluación de Recursos**: Skill Doctor GitHub Action (2/5, marginal), agentskills.io specification (4/5, high value) (`docs/resource-evaluations/skill-doctor-github-action.md`, `docs/resource-evaluations/agentskills-io-specification.md`)
 
 ## [3.20.5] - 2026-01-31
 
-### Added
+### Agregado
 
 - **Visual Reference**: 4 new high-value ASCII diagrams (16 → 20 total)
   - **#17 TDD Red-Green-Refactor Cycle** — Cyclic loop showing the iterative nature of TDD
@@ -1542,13 +1542,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [3.20.4] - 2026-01-31
 
-### Added
+### Agregado
 
 - **30 New Quiz Questions** (227 → 257 total) across 11 categories
   - **Advanced Patterns** (+8): Mechanic Stacking, Permutation Frameworks, "You Are the Main Thread", Task Lists as Diagnostic, Anti-hallucination occurrence rule, Multi-Agent PR Review, Comprehension Debt, CLAUDE.md compounding memory
   - **MCP Servers** (+3): MCP Apps (SEP-1865), `auto:N` lazy loading, Semgrep top score (9.0/10)
   - **Architecture** (+3): Tasks API (replaces TodoWrite), Tasks API N+1 overhead, TeammateTool experimental status
-  - **Reference** (+3): `--from-pr` flag, `$ARGUMENTS` bracket syntax breaking change, Myths vs Reality
+  - **Reference** (+3): `--from-pr` flag, `$ARGUMENTS` bracket syntax cambio incompatible, Myths vs Reality
   - **Hooks** (+2): Async hook `async: true` config, async hook limitations
   - **Learning with AI** (+2): Addy Osmani's 80% Problem failure modes, vibe coding context overload symptoms
   - **Security** (+2): Docker sandbox isolation, GitHub Issue Auto-Creation Bug (#13797)
@@ -1559,14 +1559,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   - Difficulty distribution: 4 junior, 4 intermediate, 14 senior, 8 power
   - Also fixed pre-existing "14 categories" → "15 categories" in landing quiz page
 
-### Changed
+### Cambiado
 
 - **README.md**: Quiz badge updated (227 → 257), quiz section updated
 - **Landing site**: All quiz counts updated (index.html, quiz/index.html, learning/index.html, CLAUDE.md)
 
 ## [3.20.3] - 2026-01-31
 
-### Added
+### Agregado
 
 - **Competitive Analysis: 9 Gaps Filled from claudelog.com** — Systematic veille against claudelog.com (313 pages, InventorBlack/r/ClaudeAI)
   - **Section 9.19: Permutation Frameworks** (~180 lines, `guide/ultimate-guide.md`)
@@ -1585,7 +1585,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
     - Integrated after OpusPlan in Plan Mode section
   - **Mechanic Stacking** (~30 lines, `guide/ultimate-guide.md`)
     - 5-layer intelligence stack: Plan Mode → Extended Thinking → Rev → Split-Role → Permutation
-    - Decision matrix matching stack depth to decision impact (Low → Critical)
+    - Matriz de decisión matching stack depth to decision impact (Low → Critical)
   - **Split-Role Sub-Agents** (~60 lines, `guide/ultimate-guide.md`)
     - Multi-perspective analysis pattern with custom agent YAML templates
     - Security Expert + Performance Analyst + UX/API Reviewer example
@@ -1598,28 +1598,28 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   - **Smart Hook Dispatching** (~80 lines, `guide/ultimate-guide.md`)
     - Single dispatcher routing events by file type and tool to specialized handlers
     - Handler directory structure with language-specific hooks (TypeScript, Python, Rust, SQL)
-  - **Reference updates**: `machine-readable/reference.yaml` (+17 entries)
+  - **Actualizaciones de referencia**: `machine-readable/reference.yaml` (+17 entries)
     - `permutation_frameworks`, `rev_the_engine`, `mechanic_stacking`, `split_role_sub_agents`,
       `task_lists_diagnostic`, `main_thread_orchestrator`, `continuous_context_update`,
       `smart_hook_dispatching`, `skeleton_projects_workflow`
   - **Workflows README**: Updated `guide/workflows/README.md` with Skeleton Projects entry + Quick Selection Guide
 
-### Changed
+### Cambiado
 
-- **README.md**: Guide line count updated (15K → 16K), version bumped to 3.20.3
+- **README.md**: Guide line count updated (15K → 16K), incremento de versióned to 3.20.3
 - **Guide line count**: 15,771 → 16,293 (+522 lines)
 
 ---
 
 - **Sandbox Isolation for Coding Agents** — `guide/sandbox-isolation.md` (NEW), `machine-readable/reference.yaml`, `guide/ultimate-guide.md`
-  - Score: 4/5 (High Value — official Docker docs + verified vendor documentation)
-  - Source: [docs.docker.com/ai/sandboxes/](https://docs.docker.com/ai/sandboxes/) (Docker Desktop 4.58+, Jan 2026)
+  - Puntuación: 4/5 (High Value — official Docker docs + verified vendor documentation)
+  - Fuente: [docs.docker.com/ai/sandboxes/](https://docs.docker.com/ai/sandboxes/) (Docker Desktop 4.58+, Jan 2026)
   - New guide file: Docker Sandboxes (microVM isolation, network policies, custom templates, supported agents)
   - Alternatives landscape: Fly.io Sprites, Cloudflare Sandbox SDK, E2B, Vercel Sandboxes, native CC sandbox
-  - Comparison matrix (6 solutions, 7 criteria) + decision tree (Mermaid flowchart)
+  - Comparison matrix (6 solutions, 7 criteria) + árbol de decisión (Mermaid flowchart)
   - Safe autonomy workflows: Docker Sandbox + `--dangerously-skip-permissions` pattern, CI/CD sketch
   - Anti-patterns table (6 entries)
-  - Cross-reference added after `--dangerously-skip-permissions` warning (ultimate-guide.md:3953)
+  - Referencia cruzada agregada after `--dangerously-skip-permissions` warning (ultimate-guide.md:3953)
   - 18 new `sandbox_*` entries in reference.yaml
   - Evaluation: `docs/resource-evaluations/docker-sandboxes-isolation.md`
 
@@ -1630,17 +1630,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   - Landing synced: banner + timeline card in index.html
 
 - **Contribution Metrics (Anthropic blog, Jan 29 2026)** — `guide/ultimate-guide.md`, `machine-readable/reference.yaml`
-  - Score: 4/5 (High Value — official source with harder metrics superseding Aug 2025 data)
-  - Source: [claude.com/blog/contribution-metrics](https://claude.com/blog/contribution-metrics)
-  - New subsection after Anthropic Internal Study: +67% PRs merged/engineer/day, 70-90% AI-assisted code
+  - Puntuación: 4/5 (High Value — official source with harder metrics superseding Aug 2025 data)
+  - Fuente: [claude.com/blog/contribution-metrics](https://claude.com/blog/contribution-metrics)
+  - Nueva subsección after Anthropic Internal Study: +67% PRs merged/engineer/day, 70-90% AI-assisted code
   - Contribution Metrics dashboard: public beta, Team & Enterprise plans (GitHub integration)
   - Methodological note: PR-based measurement vs Aug 2025 self-reported surveys
   - ROI cross-reference added in cost optimization section
   - Evaluation: `docs/resource-evaluations/026-contribution-metrics-blog.md`
 
 - **Learning guide: Shen & Tamkin RCT integration** — `guide/learning-with-ai.md`
-  - Source: [arXiv:2601.20245](https://arxiv.org/abs/2601.20245) (Shen & Tamkin, Anthropic Fellows, Jan 2026)
-  - Score: 3/5 (Relevant - Useful complement, high overlap with existing content)
+  - Fuente: [arXiv:2601.20245](https://arxiv.org/abs/2601.20245) (Shen & Tamkin, Anthropic Fellows, Jan 2026)
+  - Puntuación: 3/5 (Relevant - Useful complement, high overlap with existing content)
   - Added RCT data point in §3 "Reality of AI Productivity": 17% skill reduction (n=52, Cohen's d=0.738, p=0.01), no significant speed gain, only ~20% delegation users finished faster
   - Added new Red Flag: "Perception gap" — AI users rate tasks easier while scoring lower
   - Added full reference in §12 Sources (Academic Research) with 6 interaction patterns summary
@@ -1648,11 +1648,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [3.20.1] - 2026-01-30
 
-### Added
+### Agregado
 
-- **Resource Evaluation: Vercel AGENTS.md vs Skills Eval** — `docs/resource-evaluations/025-vercel-agents-md-vs-skills-eval.md`
-  - Score: 3/5 (Pertinent — confirms existing CLAUDE.md architecture)
-  - Source: [Jude Gao (Vercel), Jan 27 2026](https://vercel.com/blog/agents-md-outperforms-skills-in-our-agent-evals)
+- **Evaluación de Recurso: Vercel AGENTS.md vs Skills Eval** — `docs/resource-evaluations/025-vercel-agents-md-vs-skills-eval.md`
+  - Puntuación: 3/5 (Pertinent — confirms existing CLAUDE.md architecture)
+  - Fuente: [Jude Gao (Vercel), Jan 27 2026](https://vercel.com/blog/agents-md-outperforms-skills-in-our-agent-evals)
   - First quantified benchmark: eager context (AGENTS.md) 100% vs lazy invocation (skills) 53-79%
   - Key finding: skills auto-invoked only 56% of the time by coding agents
   - Compression benchmark: 40KB → 8KB docs index with zero performance loss
@@ -1660,7 +1660,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   - Fact-check: 13/13 claims verified
   - Conflict of interest noted: Vercel operates both skills.sh and the AGENTS.md codemod
 
-### Changed
+### Cambiado
 
 - **CLAUDE.md sizing** (ultimate-guide.md:3527): Added Vercel 8KB compression benchmark as evidence for 4-8KB target
 - **Memory Loading insight** (ultimate-guide.md:4082): Added warning about 56% skill invocation rate — critical instructions should use CLAUDE.md/rules, not skills
@@ -1668,12 +1668,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [3.20.0] - 2026-01-30
 
-### Added
+### Agregado
 
 - **Code Review Automation: Multi-Agent PR Review** — Production-grade review patterns from Pat Cullen & Méthode Aristote
-  - **Resource evaluation**: `docs/resource-evaluations/017-pat-cullen-final-review.md`
-    - Score: 5/5 (Critical - Must integrate immediately)
-    - Source: [Pat Cullen's Final Review Gist](https://gist.github.com/patyearone/c9a091b97e756f5ed361f7514d88ef0b) (Jan 28, 2026)
+  - **Evaluación de recurso**: `docs/resource-evaluations/017-pat-cullen-final-review.md`
+    - Puntuación: 5/5 (Critical - Must integrate immediately)
+    - Fuente: [Pat Cullen's Final Review Gist](https://gist.github.com/patyearone/c9a091b97e756f5ed361f7514d88ef0b) (Jan 28, 2026)
     - Multi-agent workflow with 3 specialized agents: Consistency Auditor, SOLID Analyst, Defensive Code Auditor
     - Anti-hallucination safeguards: pre-flight check (git log Co-Authored-By detection), verification protocol, occurrence rule
     - Production patterns: reconciliation step, severity classification (🔴🟡🟢), auto-fix convergence loop
@@ -1720,55 +1720,55 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
     - Key patterns beyond generic Split Role: pre-flight check, anti-hallucination (Grep/Glob verification), reconciliation, severity classification, convergence loop
     - Production safeguards: full file context, conditional loading, protected files, quality gates
     - Attribution: Pat Cullen's Final Review Gist + implementation references
-  - **Reference updates**: `machine-readable/reference.yaml` (+3 entries)
+  - **Actualizaciones de referencia**: `machine-readable/reference.yaml` (+3 entries)
     - `review_pr_advanced: "examples/commands/review-pr.md:81"`
     - `review_anti_hallucination: "examples/agents/code-reviewer.md:75"`
     - `review_auto_fix_loop: "guide/workflows/iterative-refinement.md:347"`
-  - **Impact**: Transforms basic `/review-pr` template into production-grade multi-agent system
+  - **Impacto**: Transforms basic `/review-pr` template into production-grade multi-agent system
     - Beginner-friendly: simple template preserved (lines 1-80)
     - Advanced users: comprehensive patterns for critical code review
     - Anti-hallucination safeguards prevent false suggestions
     - Defensive code audit catches silent failures (empty catches, hidden fallbacks, unchecked nulls)
     - Convergence loop ensures quality through iterative refinement
-  - **Design principles**: Enrich existing files (no fragmentation), no breaking changes (review-pr.md not renamed), complete attribution (Pat Cullen + Méthode Aristote), audience-aware (simple → advanced progression)
+  - **Design principles**: Enrich existing files (no fragmentation), no cambio incompatibles (review-pr.md not renamed), complete attribution (Pat Cullen + Méthode Aristote), audience-aware (simple → advanced progression)
 
 ## [3.19.0] - 2026-01-30
 
-### Added
+### Agregado
 
 - **Practitioner Insight: Addy Osmani (Google Chrome Team)** — Added to AI Ecosystem Practitioner Insights
-  - **New entry**: `guide/ai-ecosystem.md` line ~2024 "Addy Osmani (Google Chrome Team)" (~32 lines)
+  - **Nueva entrada**: `guide/ai-ecosystem.md` line ~2024 "Addy Osmani (Google Chrome Team)" (~32 lines)
     - "The 80% Problem in Agentic Coding" synthesis (January 28, 2026)
     - Three new failure modes: overengineering, assumption propagation, sycophantic agreement
     - Comprehension debt concept (distinct from technical debt)
     - Productivity paradox data: +98% PRs, +91% review time, no workload reduction
     - Alignment table mapping Osmani concepts to existing guide sections
-  - **Reference updates**: `machine-readable/reference.yaml` — 4 new entries
+  - **Actualizaciones de referencia**: `machine-readable/reference.yaml` — 4 new entries
     - `practitioner_addy_osmani: "guide/ai-ecosystem.md:2024"`
     - `practitioner_osmani_source: "https://addyo.substack.com/p/the-80-problem-in-agentic-coding"`
     - `eighty_percent_problem`, `comprehension_debt_secondary`
-  - **Resource evaluation**: `docs/resource-evaluations/024-addy-osmani-80-percent-problem.md`
-    - Score: 3/5 (Pertinent) — Useful synthesis, but 90% overlap with existing content
+  - **Evaluación de recurso**: `docs/resource-evaluations/024-addy-osmani-80-percent-problem.md`
+    - Puntuación: 3/5 (Pertinent) — Useful synthesis, but 90% overlap with existing content
     - Minimal integration approach (32 lines vs rejected 250 lines proposal)
     - Fact-check: 6 stats verified, 1 Stack Overflow stat found incorrect
     - Challenge by technical-writer agent validated downgrade from 4/5 to 3/5
     - Transparent note: "secondary synthesis, primary sources already documented"
 
 - **Hook Execution Model Documentation** — New comprehensive section documenting async vs sync hooks (v2.1.0+)
-  - **New section**: `guide/ultimate-guide.md` line ~6075 "Hook Execution Model (v2.1.0+)" (~97 lines)
+  - **Nueva sección**: `guide/ultimate-guide.md` line ~6075 "Hook Execution Model (v2.1.0+)" (~97 lines)
     - Synchronous vs Asynchronous execution explained
     - Configuration examples with `async: true` parameter
-    - **Decision matrix**: 15 use cases (formatting, linting, type checking, security, logging, notifications, etc.)
+    - **Matriz de decisión**: 15 use cases (formatting, linting, type checking, security, logging, notifications, etc.)
     - Performance impact analysis (example: -5-10s per session with async formatting)
-    - Limitations of async hooks (no exit code feedback, no additionalContext, no blocking)
+    - Limitaciones of async hooks (no exit code feedback, no additionalContext, no blocking)
     - Version history (v2.1.0 introduction, v2.1.23 cancellation fix)
-  - **Reference updates**: `machine-readable/reference.yaml` — 7 new entries
+  - **Actualizaciones de referencia**: `machine-readable/reference.yaml` — 7 new entries
     - `hooks_execution_model: 6075` (section pointer)
     - `hooks_async_support`, `hooks_async_use_cases`, `hooks_sync_use_cases`
     - `hooks_decision_matrix: 6091`, `hooks_async_limitations`, `hooks_async_bug_fix`
-  - **Resource evaluation**: `docs/resource-evaluations/melvyn-malherbe-async-hooks-linkedin.md`
-    - Score: 1/5 (Low - Reject) — Marketing post without technical value
-    - **Gap identified**: Async hooks behavior not explicitly documented in guide
+  - **Evaluación de recurso**: `docs/resource-evaluations/melvyn-malherbe-async-hooks-linkedin.md`
+    - Puntuación: 1/5 (Low - Reject) — Marketing post without technical value
+    - **Brecha identificada**: Async hooks behavior not explicitly documented in guide
     - Fact-checked via Perplexity Deep Research (comprehensive 5K+ token report)
     - Challenge by technical-writer agent validated rejection + gap discovery
     - LinkedIn post (Jan 30, 2026) from Melvyn Malherbe redirects to commercial product (mlv.sh/ccli → codelynx.dev)
@@ -1778,11 +1778,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
     - 4 hooks kept sync (dangerous-actions-blocker, typecheck-feedback, post-release-doc-update, git-context)
     - Step-by-step migration plan with verification checklist
     - Complete modified configuration in `claudedocs/aristote-hooks-migration.json`
-  - **Impact**: Critical documentation gap filled — async hooks introduced in v2.1.0 but execution model never explicitly documented
+  - **Impacto**: Critical documentation gap filled — async hooks introduced in v2.1.0 but execution model never explicitly documented
     - Users can now optimize hook performance by migrating non-critical hooks to async
-    - Decision matrix provides clear guidance on when to use sync vs async
+    - Matriz de decisión provides clear guidance on when to use sync vs async
     - Real-world case study demonstrates 30-40% reduction in blocked time per session
-  - **Discovery method**: Resource evaluation workflow successfully identified gap through:
+  - **Discovery method**: Evaluación de recurso workflow successfully identified gap through:
     1. LinkedIn post analysis (low technical value)
     2. Perplexity Deep Research confirming async hooks exist
     3. Guide audit revealing missing documentation
@@ -1790,40 +1790,40 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [3.18.2] - 2026-01-30
 
-### Added
+### Agregado
 
 - **Practitioner Insights** — Peter Steinberger (PSPDFKit Founder, Moltbot Creator)
   - Added new practitioner insight in `guide/ai-ecosystem.md` documenting model-agnostic workflow patterns
   - **Patterns documented**: Stream monitoring, multi-project juggling (3-8 concurrent projects), fresh context validation, iterative exploration
   - **Source**: [Shipping at Inference-Speed](https://steipete.me/posts/2025/shipping-at-inference-speed) (Dec 2025 blog post)
-  - **Evaluation**: Score 3/5 (Relevant - Useful complement)
-    - Complete evaluation in `docs/resource-evaluations/steinberger-inference-speed.md`
+  - **Evaluation**: Puntuación 3/5 (Relevant - Useful complement)
+    - Evaluación completa in `docs/resource-evaluations/steinberger-inference-speed.md`
     - Fact-checked GPT-5.2 claims (confirmed real, Dec 2024 release)
     - Validated PSPDFKit credentials (60+ employees, Dropbox/DocuSign/SAP clients)
   - **Alignment with guide**: Validates existing patterns (Fresh Context Section 2.2, Multi-Instance Section 9.13, Iterative Refinement workflows)
   - **Scope**: Model-agnostic patterns only, zero model comparisons (Codex/Opus excluded as per evaluation decision)
   - **Note**: Patterns originate from non-Claude workflow (Moltbot/GPT-5.2); validation in Claude Code context recommended
   - **Files modified**:
-    - `guide/ai-ecosystem.md`: New entry after Matteo Collina (~26 lines, H3 format with alignment table)
-    - `docs/resource-evaluations/steinberger-inference-speed.md`: Complete evaluation with challenge agent review
+    - `guide/ai-ecosystem.md`: Nueva entrada after Matteo Collina (~26 lines, H3 format with alignment table)
+    - `docs/resource-evaluations/steinberger-inference-speed.md`: Evaluación completa with challenge agent review
     - `docs/resource-evaluations/README.md`: Index updated (15→16 evaluations)
     - `machine-readable/reference.yaml`: Added `practitioner_steinberger` references (line 1997)
 
 ## [3.18.1] - 2026-01-30
 
-### Changed
+### Cambiado
 
 - **Claude Code Releases Tracking** — Updated to v2.1.25
   - **v2.1.25** (2026-01-30): Fixed beta header validation for Bedrock/Vertex gateway users
   - **v2.1.23** (2026-01-29): Customizable spinner verbs, mTLS/proxy fixes, terminal performance improvements
-  - **Files updated**:
+  - **Archivos actualizados**:
     - `machine-readable/claude-code-releases.yaml`: Updated latest version, added 2 new releases
     - `guide/claude-code-releases.md`: Synchronized with YAML, added detailed release notes
   - **Landing sync**: Updated Claude Code version badge v2.1.22 → v2.1.25
 
 ## [3.18.0] - 2026-01-28
 
-### Added
+### Agregado
 
 - **MCP Servers Ecosystem Documentation** — New `guide/mcp-servers-ecosystem.md` (893 lines) documenting validated community MCP servers
   - **8 validated production-ready servers**:
@@ -1841,13 +1841,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   - **Monthly watch methodology**: Template for maintaining guide with ecosystem updates
   - **Quality scoring system**: 5 dimensions (Maintenance, Documentation, Tests, Performance, Adoption) normalized to /10
   - **Files modified**:
-    - `guide/ultimate-guide.md`: Added Community MCP Servers section with comparison table and quick start
+    - `guide/ultimate-guide.md`: Added Community MCP Servers section with tabla comparativa and quick start
     - `guide/README.md`: Added mcp-servers-ecosystem.md to docs table
-  - **Impact**: Fills critical gap in guide - community MCP servers were previously undocumented
+  - **Impacto**: Fills critical gap in guide - community MCP servers were previously undocumented
 
 ## [3.18.0] - 2026-01-28
 
-### Added
+### Agregado
 
 - **Known Issues Tracker** — New `guide/known-issues.md` (285 lines) documenting verified critical bugs
   - **GitHub Issue Auto-Creation Bug**: Verified Issue #13797 (Dec 2025), 17+ confirmed accidental public disclosures
@@ -1866,11 +1866,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
     - Official Anthropic postmortem: 3 infrastructure bugs (traffic misrouting, output corruption, XLA:TPU miscompilation)
     - Not intentional model degradation (community theories debunked)
     - All bugs fixed by mid-September 2025
-    - Source: https://www.anthropic.com/engineering/a-postmortem-of-three-recent-issues
+    - Fuente: https://www.anthropic.com/engineering/a-postmortem-of-three-recent-issues
   - **Stats verified via GitHub API** (Jan 28, 2026): 5,702 open issues (not 4,697 reported), 527 invalid labels (not 263), 80+ releases
   - **Fact-checking methodology**: Perplexity Pro (4 searches) + direct GitHub API queries (gh api, gh search issues, gh issue view)
   - **References**: Official links to GitHub issues, Anthropic postmortem, The Register article
-  - **Impact**: Critical security awareness for users, actionable workarounds, transparent issue tracking
+  - **Impacto**: Critical security awareness for users, actionable workarounds, transparent issue tracking
   - **Files modified**:
     - `guide/README.md`: Added known-issues.md to docs table
     - `machine-readable/reference.yaml`: 4 new entries (known_issues, github_bug:16, token_consumption:136, model_quality:231)
@@ -1889,12 +1889,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
     - `examples/skills/rtk-optimizer/SKILL.md`: Auto-suggestion skill for high-verbosity commands
     - `examples/hooks/bash/rtk-auto-wrapper.sh`: PreToolUse hook for automatic RTK wrapping
   - **Upstream contributions**: `claudedocs/rtk-pr-proposals.md` with 7 PR proposals (grep fix, ls fix, npm support)
-  - **Limitations documented**: grep broken (v0.2.0), ls worse (-274%), low adoption (8 stars), early-stage
-  - **Use cases**: Git workflows, file finding, large file reading (avoid: ls, grep, small outputs)
-  - **Impact**: Proven 72.6% token reduction for git operations, validates preprocessing optimization strategy
+  - **Limitaciones documented**: grep broken (v0.2.0), ls worse (-274%), low adoption (8 stars), early-stage
+  - **Caso de usos**: Git workflows, file finding, large file reading (avoid: ls, grep, small outputs)
+  - **Impacto**: Proven 72.6% token reduction for git operations, validates preprocessing optimization strategy
   - **Reference**: https://github.com/pszymkowiak/rtk
 
-### Fixed
+### Corregido
 
 - **Corrected "mgrep" misattribution in Everything Claude Code evaluation**
   - **Issue**: Incorrectly claimed Everything Claude Code contained "mgrep (50% token reduction)" tool
@@ -1906,11 +1906,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
     - `guide/ultimate-guide.md:14821`: Replaced with verified patterns (hookify, strategic compaction)
     - `CHANGELOG.md`: Updated v3.17.0 and v3.15.0 entries
   - **Verified patterns now documented**: hookify, pass@k metrics, sandboxed subagents, strategic compaction skills
-  - **Impact**: Maintains guide credibility, prevents user confusion, ensures accuracy of ecosystem documentation
+  - **Impacto**: Maintains guide credibility, prevents user confusion, ensures accuracy of ecosystem documentation
 
 ## [3.17.1] - 2026-01-27
 
-### Added
+### Agregado
 
 - **Repository Structure diagram** in README.md
   - Interactive Mermaid diagram (graph LR layout) with 6 main directories
@@ -1918,7 +1918,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   - ASCII art fallback in collapsible section for detailed structure
   - Shows key metrics: 15K lines guide, 86 templates, 227 questions, 22 evaluations
 
-### Changed
+### Cambiado
 
 - **README V3** — Merged best elements from two versions (README.md + README-new.md)
   - Kept "WHY vs HOW" positioning and quiz prominence from new version
@@ -1939,23 +1939,23 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 - **Ecosystem section** — Added direct link to AI Ecosystem Guide for integration patterns
 
-### Removed
+### Eliminado
 
-- **README-new.md** — No longer needed after V3 merge
+- **README-new.md** — Ya no es necesario after V3 merge
 
 ## [3.17.0] - 2026-01-27
 
-### Added
+### Agregado
 
 - **Tasks API field visibility limitations** (Gang Rui analysis, 2026-01-27)
-  - **guide/ultimate-guide.md:3133**: Added 3 rows to comparison table (description visibility, metadata visibility, multi-call overhead)
-  - **guide/ultimate-guide.md:3195**: New subsection "⚠️ Tasks API Limitations (Critical)" (~40 lines)
+  - **guide/ultimate-guide.md:3133**: Added 3 rows to tabla comparativa (description visibility, metadata visibility, multi-call overhead)
+  - **guide/ultimate-guide.md:3195**: Nueva subsección "⚠️ Tasks API Limitaciones (Critical)" (~40 lines)
     - Field visibility constraint table (TaskList vs TaskGet)
-    - Impact analysis: 11x API overhead for 10 tasks, no metadata scanning, session resumption friction
+    - Impacto analysis: 11x API overhead for 10 tasks, no metadata scanning, session resumption friction
     - Cost example with bash code block
     - 3 workaround patterns: Hybrid approach (recommended), subject-as-summary, selective fetching
-    - Source attribution: Community practitioner feedback (Gang Rui, Jan 2026)
-  - **guide/workflows/task-management.md:223**: New subsection "⚠️ Field Visibility Limitations" (~35 lines)
+    - Atribución de fuente: Community practitioner feedback (Gang Rui, Jan 2026)
+  - **guide/workflows/task-management.md:223**: Nueva subsección "⚠️ Field Visibility Limitaciones" (~35 lines)
     - TaskList field visibility details (id, subject, status, owner, blockedBy only)
     - Workflow adjustment examples (DON'T vs DO patterns)
     - Cost awareness: quantified overhead for N tasks
@@ -1973,40 +1973,40 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
     - Comprehensive fact-check (8/8 claims verified)
     - Challenge phase with technical-writer agent (score adjusted 4→5)
     - Integration details with exact line numbers for all 6 modified files
-  - **Score justification**: Breaks recommended workflow, 11x-51x cost overhead, metadata invisibility affects all custom fields
-  - **Impact**: Prevents user frustration, maintains guide credibility, transparent cost implications
+  - **Puntuación justification**: Breaks recommended workflow, 11x-51x cost overhead, metadata invisibility affects all custom fields
+  - **Impacto**: Prevents user frustration, maintains guide credibility, transparent cost implications
 
-### Changed
+### Cambiado
 
 - **everything-claude-code stats update** (31.9k stars, 2026-01-27)
   - Updated star count from 16k → 31.9k across all files (`CHANGELOG.md`, `machine-readable/reference.yaml`, `guide/ultimate-guide.md`)
   - Added unique patterns documentation: hookify (conversational hooks), pass@k metrics, sandboxed subagents, strategic compaction
-  - Created comprehensive evaluation: `docs/resource-evaluations/015-everything-claude-code-github-repo.md` (Score 5/5 CRITICAL)
+  - Created comprehensive evaluation: `docs/resource-evaluations/015-everything-claude-code-github-repo.md` (Puntuación 5/5 CRITICAL)
   - Added new "Production Config Collections" section in guide (line ~14768)
   - Positioning clarified: Complementary to Ultimate Guide (production configs vs educational content)
 
 ## [3.16.0] - 2026-01-27
 
-### Added
+### Agregado
 
 - **TeammateTool & Myths vs Reality Documentation** (`guide/ultimate-guide.md`, `guide/cheatsheet.md`, `machine-readable/reference.yaml`, `docs/resource-evaluations/`)
-  - **guide/ultimate-guide.md:3294**: New section "TeammateTool (Experimental)" (~60 lines)
+  - **guide/ultimate-guide.md:3294**: Nueva sección "TeammateTool (Experimental)" (~60 lines)
     - Capabilities: Multi-agent coordination, team messaging, swarm patterns
     - Operations table: spawnTeam, discoverTeams, requestJoin, approveJoin
     - Execution backends (in-process, tmux, iTerm2) with auto-detection
     - Pattern examples: Parallel Specialists, Swarm Pattern
-    - Limitations: 5-minute heartbeat timeout, feature flags non-documented, experimental status
-    - When to use vs when NOT to use guidance
+    - Limitaciones: 5-minute heartbeat timeout, feature flags non-documented, experimental status
+    - Cuándo usar vs when NOT to use guidance
     - 3 community sources cited (kieranklaassen gist, GitHub Issue #3013, claude-sneakpeek)
     - Warning: Unstable, no official Anthropic support
   - **guide/ultimate-guide.md:15257**: New appendix "Appendix D: Myths vs Reality" (~160 lines)
-    - Myth #1: "Hidden features with secret flags" → Reality: Progressive rollout, not secrets
-    - Myth #2: "Tasks API = autonomous agents" → Reality: Coordination, not autonomy
-    - Myth #3: "100x faster than competitors" → Reality: Honest comparison, no marketing hyperbole
+    - Myth #1: "Hidden features with secret flags" → Realidad: Progressive rollout, not secrets
+    - Myth #2: "Tasks API = autonomous agents" → Realidad: Coordination, not autonomy
+    - Myth #3: "100x faster than competitors" → Realidad: Honest comparison, no marketing hyperbole
     - Section: "What Makes Claude Code Actually Special" (documented strengths with sources)
     - Section: "How to Spot Reliable Information" (red flags checklist, trusted sources)
     - Contribution process for new myths
-  - **guide/cheatsheet.md**: New section "Hidden Features (But Official!)" (~15 lines)
+  - **guide/cheatsheet.md**: Nueva sección "Hidden Features (But Official!)" (~15 lines)
     - Lists 5 under-utilized features: Tasks API, Background Agents, TeammateTool, Session Forking, LSP Tool
     - Pro tip: "Read the CHANGELOG—these aren't secrets!"
     - Placed after "File References" for visibility
@@ -2017,20 +2017,20 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
     - appendix_d_myths_vs_reality: 15257
     - myths_hidden_features, myths_tasks_api_autonomous, myths_100x_faster, myths_reliable_sources (4 line references)
   - **docs/resource-evaluations/2026-01-27-claude-code-hidden-feature-social-post.md**: New evaluation (307 lines)
-    - Score: 1/5 (Reject - Marketing misinformation)
+    - Puntuación: 1/5 (Reject - Marketing misinformation)
     - Fact-check: 5 claims verified (3 false, 2 partially true)
     - Technical writer challenge: 3/5 → 1/5 (score revised down after critique)
     - Decision: Reject source, but document real gaps (TeammateTool, Myths section) with official sources only
     - 12 sources consulted (official CHANGELOG, community gists, Perplexity search, GitHub Issues)
-  - **Total documentation**: ~235 lines across guide files
-  - **Resources evaluated**: Social media post (rejected), community gists (validated)
-  - **Key facts verified**:
+  - **Documentación total**: ~235 lines across guide files
+  - **Recursos evaluados**: Social media post (rejected), community gists (validated)
+  - **Datos clave verificados**:
     - TeammateTool: Real feature, partially feature-flagged, community-discovered
     - Tasks API (v2.1.16+): Official, public, documented in CHANGELOG
     - CLAUDE_CODE_ENABLE_TASKS: Migration flag (revert to old system), not activation flag
     - No "hidden features": All public features documented in official CHANGELOG
 - **MCP Apps (SEP-1865) Documentation** (`guide/architecture.md`, `guide/ultimate-guide.md`, `machine-readable/reference.yaml`)
-  - **guide/architecture.md:656**: New section "MCP Extensions: Apps (SEP-1865)" (~150 lines)
+  - **guide/architecture.md:656**: Nueva sección "MCP Extensions: Apps (SEP-1865)" (~150 lines)
     - Technical architecture (2 primitives: tools with UI metadata + UI resources via `ui://` scheme)
     - Communication flow diagram (MCP Client → Server → Sandboxed Iframe)
     - Multi-layered security model (sandbox, pre-declared templates, auditable JSON-RPC, user consent, content blocking)
@@ -2040,9 +2040,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
     - 5 official example servers (threejs, map, pdf, system-monitor, sheet-music)
     - Production adoption table (9 tools at launch: Asana, Slack, Figma, Amplitude, Box, Canva, Clay, Hex, monday.com)
     - Relationship to prior work (MCP-UI, OpenAI Apps SDK)
-    - Decision tree for MCP server developers (when to use Apps vs traditional tools)
+    - Árbol de decisión for MCP server developers (when to use Apps vs traditional tools)
     - 6 resource links (spec, SDK, blogs, VS Code announcement)
-  - **guide/ultimate-guide.md:6509**: New section "MCP Evolution: Apps Extension" (~90 lines)
+  - **guide/ultimate-guide.md:6509**: Nueva sección "MCP Evolution: Apps Extension" (~90 lines)
     - Context gap problem (before/after comparison)
     - What are MCP Apps (4 interface types: dashboards, wizards, viewers, monitors)
     - Available interactive tools table (9 tools with capabilities)
@@ -2061,16 +2061,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
     - mcp_apps_announcement_date: "2026-01-26"
     - mcp_apps_cli_relevance: "Indirect (ecosystem understanding, MCP server dev, hybrid workflows)"
   - **docs/resource-evaluations/mcp-apps-announcement.md**: New evaluation (159 lines)
-    - Score: 4/5 (High Value - Integrate within 1 week)
+    - Puntuación: 4/5 (High Value - Integrate within 1 week)
     - 4 criteria evaluated (Relevance: 4/5, Reliability: 5/5, Applicability: 3/5, Completeness: 4/5)
     - Technical review challenge (2/5 initial → 4/5 revised after ecosystem analysis)
     - Fact-check with Perplexity (9 claims verified)
     - Decision justification and integration tracking
-  - **Total documentation**: ~240 lines across 3 guide files
-  - **Resources evaluated**:
+  - **Documentación total**: ~240 lines across 3 guide files
+  - **Recursos evaluados**:
     - https://blog.modelcontextprotocol.io/posts/2026-01-26-mcp-apps/
     - https://claude.com/blog/interactive-tools-in-claude
-  - **Key facts verified**:
+  - **Datos clave verificados**:
     - First official MCP extension (co-authored OpenAI + Anthropic + MCP-UI creators)
     - SDK stable 2026-01-26
     - 9 interactive tools at launch (Asana, Slack, Figma, Amplitude, Box, Canva, Clay, Hex, monday.com)
@@ -2083,17 +2083,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   - Automated detection and conversion of `$ARGUMENTS.0` → `$ARGUMENTS[0]` in custom commands
   - Dry-run mode with preview, automatic backups, safe batch processing
 
-### Changed
+### Cambiado
 
-- **Updated $ARGUMENTS Syntax Documentation** (Claude Code v2.1.19 breaking change)
+- **Updated $ARGUMENTS Syntax Documentation** (Claude Code v2.1.19 cambio incompatible)
   - `guide/ultimate-guide.md` (7 occurrences): Updated all custom command examples to use bracket syntax `$ARGUMENTS[0]` or shorthand `$0`, `$1`
-  - Added migration note in § 6.2 Variable Interpolation explaining breaking change and migration path
+  - Added migration note in § 6.2 Variable Interpolation explaining cambio incompatible and migration path
   - `guide/cheatsheet.md`: Updated command template to show new syntax
   - All examples now demonstrate both bracket notation and shorthand alternatives
 
 ## [3.14.0] - 2026-01-26
 
-### Added
+### Agregado
 
 - **NotebookLM MCP Integration Documentation** (`guide/ai-ecosystem.md`, `guide/ultimate-guide.md`)
   - **§ 4.1 NotebookLM MCP Integration** (~240 lines): Complete installation and usage guide
@@ -2101,8 +2101,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
     - Multi-account authentication workflow (authuser parameter for secondary Google accounts)
     - Share links library building pattern (isolated Chrome profile, no auto-sync)
     - Query notebooks with persistent conversation context (session_id)
-    - Comparison table: MCP integration vs Web UI
-    - Troubleshooting guide and example onboarding workflow
+    - Tabla comparativa: MCP integration vs Web UI
+    - Solución de problemas guide and example onboarding workflow
   - **§ 4.2 Advanced Features (Full Profile)** (~110 lines)
     - `remove_notebook`: Clean up library, fix duplicates
     - `re_auth`: Switch Google accounts without full cleanup
@@ -2123,19 +2123,19 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
     - Notebook lifecycle management
   - **guide/ultimate-guide.md**: Updated Complementary Tools table with "MCP integration" mention
   - **Total**: ~630 lines of comprehensive MCP documentation covering all 16 tools
-- **Resource Evaluations Public Documentation** (`docs/resource-evaluations/`)
+- **Evaluación de Recursos Public Documentation** (`docs/resource-evaluations/`)
   - New tracked directory with 14 community resource evaluations (gsd, worktrunk, boris-cowork-video, astgrep, etc.)
   - Standardized filenames (removed date prefixes for stable linking)
   - Comprehensive methodology documentation with scoring grid (1-5 scale)
   - Index table with all evaluations, scores, and integration decisions
   - Working documents (prompts, private audits) remain in `claudedocs/` (gitignored)
-  - New workflow section in CLAUDE.md documenting evaluation process
+  - Nuevo flujo de trabajo section in CLAUDE.md documenting evaluation process
   - Transparency: Contributors can now see why resources were integrated/rejected
 - **Task Management Workflow** (`guide/workflows/task-management.md`)
   - Comprehensive 775-line guide for Claude Code's task management system
   - Complete API reference: TaskCreate, TaskUpdate, TaskGet, TaskList, TaskDelete
   - 5 practical workflows: startup → feature work → bug fixing → code review → cleanup
-  - Best practices: when to use tasks, granularity guidelines, status lifecycle
+  - Mejores prácticas: when to use tasks, granularity guidelines, status lifecycle
   - Anti-patterns section: over-tasking, status confusion, orphaned tasks
   - Integration with other workflows (TDD, Plan-Driven, GSD)
   - Quick reference added to cheatsheet
@@ -2143,7 +2143,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   - New §9.18 "Task Management System" section (145 lines)
   - Core concepts, tool reference, practical patterns
   - Links to full workflow guide for details
-- **Appendix C: Resource Evaluation Process** (`guide/ultimate-guide.md:15034`)
+- **Appendix C: Evaluación de Recurso Process** (`guide/ultimate-guide.md:15034`)
   - New appendix section documenting systematic evaluation methodology
   - 5-point scoring system (Critical → Low) with decision criteria and timelines
   - List of 14 documented assessments organized by categories (methodologies, tools, content, research)
@@ -2151,27 +2151,27 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   - Links to full methodology in `docs/resource-evaluations/README.md`
   - Browse all evaluations link to `docs/resource-evaluations/` directory
 
-### Changed
+### Cambiado
 
 - **guide/methodologies.md:55**: Corrected GSD evaluation link
   - Old: `../claudedocs/resource-evaluations/gsd-evaluation.md` (private)
   - New: `../docs/resource-evaluations/gsd-evaluation.md` (public)
 - **machine-readable/reference.yaml**: Added resource evaluations metadata
-  - New section: resource_evaluations_directory, count (14), methodology link
+  - Nueva sección: resource_evaluations_directory, count (14), methodology link
   - Added references: appendix (line 15034), README section (line 278)
   - Corrected gsd_evaluation path from private claudedocs to public docs
 - **README.md**: Updated documentation metrics for accuracy and landing site synchronization
-  - Guide length: ~10K → ~15K lines (actual: 15,053 lines)
-  - Reading time: ~3 hours → ~4 hours (reflects actual guide size)
+  - Longitud de la guía: ~10K → ~15K lines (actual: 15,053 lines)
+  - Tiempo de lectura: ~3 hours → ~4 hours (reflects actual guide size)
   - Security hooks: 15+ → 18 (precise count)
-  - Templates count: maintained at 86 (consistent with check-landing-sync.sh logic)
+  - Cantidad de templates: maintained at 86 (consistent with check-landing-sync.sh logic)
   - Repository Structure section: updated ultimate-guide.md from "~13,425 lines" to "~15K lines"
-  - Added **Resource Evaluations** section (14 assessments) with methodology links
+  - Added **Evaluación de Recursos** section (14 assessments) with methodology links
   - All changes verified with `./scripts/check-landing-sync.sh` for full synchronization
 
 ## [3.13.0] - 2026-01-26
 
-### Added
+### Agregado
 
 - **Boris Cherny mental models integration** (from YouTube interview analysis)
   - **CLAUDE.md as Compounding Memory** (`guide/ultimate-guide.md:3254`)
@@ -2199,14 +2199,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
     - Opus 4.5 ROI explanation: higher per-token cost but fewer corrections = net savings
     - Supervision model description: "tending to multiple agents" vs sequential execution
     - YouTube source citation added alongside InfoQ article
-  - Resource evaluation saved in `claudedocs/resource-evaluations/boris-cowork-video-eval.md` (score: 3/5 - relevant, moderate improvement)
-  - Source: [YouTube - I got a private lesson on Claude Cowork & Claude Code](https://www.youtube.com/watch?v=DW4a1Cm8nG4)
+  - Evaluación de recurso saved in `claudedocs/resource-evaluations/boris-cowork-video-eval.md` (score: 3/5 - relevant, moderate improvement)
+  - Fuente: [YouTube - I got a private lesson on Claude Cowork & Claude Code](https://www.youtube.com/watch?v=DW4a1Cm8nG4)
 - **Advanced Worktree Tooling section** (`guide/ultimate-guide.md:10748`)
-  - New section "Advanced Tooling for Worktree Management (Optional)" in §9.17 Multi-Instance Workflows
+  - Nueva sección "Advanced Tooling for Worktree Management (Optional)" in §9.17 Multi-Instance Workflows
   - Pattern validation: 3 independent teams created worktree wrappers (incident.io, GitHub #1052, Worktrunk)
   - **"Do I Need Worktrunk?" self-assessment** (`guide/ultimate-guide.md:10762`)
     - 3 quick questions (volume, multi-instance, team context)
-    - Decision matrix: 4 user profiles (Beginner, Casual, Power user, Boris scale)
+    - Matriz de decisión: 4 user profiles (Beginner, Casual, Power user, Boris scale)
     - Quick alias alternative for "Casual user" profile (2 min setup, -79% typing vs vanilla git)
     - Bottom line guidance: "80% of readers should start with vanilla git or alias"
     - Prevents tool adoption without need assessment (YAGNI principle applied to tooling)
@@ -2217,21 +2217,21 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   - Philosophy: "Tools amplify knowledge. Master git patterns before adding convenience layers."
   - ROI evidence: incident.io measured 18% improvement (30s) on API generation time with worktree workflow
   - Fact-checked analysis: 4 sources analyzed (Worktrunk GitHub, incident.io blog, Anthropic best practices, GitHub issue #1052)
-  - Resource evaluation saved in `claudedocs/resource-evaluations/worktrunk-evaluation.md` (score: 3/5 - relevant, useful complement)
-  - Total additions: ~260 lines (121 original + 139 self-assessment)
+  - Evaluación de recurso saved in `claudedocs/resource-evaluations/worktrunk-evaluation.md` (score: 3/5 - relevant, useful complement)
+  - Adiciones totales: ~260 lines (121 original + 139 self-assessment)
 - **machine-readable/reference.yaml**: Added `advanced_worktree_tooling: 10748`, `worktree_tooling_self_assessment: 10762`, and updated line references for all sections after worktrees
 - **GSD (Get Shit Done) methodology mention** (`guide/methodologies.md:47-55`)
   - Added to Tier 1: Strategic Orchestration alongside BMAD
   - Meta-prompting 6-phase workflow (Initialize → Discuss → Plan → Execute → Verify → Complete)
   - Fresh 200k-token contexts per task to avoid context rot
   - Note: Core concepts overlap with existing patterns (Ralph Loop, Gas Town, BMAD)
-  - Resource evaluation saved in `claudedocs/resource-evaluations/gsd-evaluation.md` (score: 2/5 - marginal/redundant)
-  - Source: https://github.com/glittercowboy/get-shit-done (7.5k stars, created Dec 2025)
+  - Evaluación de recurso saved in `claudedocs/resource-evaluations/gsd-evaluation.md` (score: 2/5 - marginal/redundant)
+  - Fuente: https://github.com/glittercowboy/get-shit-done (7.5k stars, created Dec 2025)
 - **ClawdBot FAQ enrichment** (`guide/ultimate-guide.md:14375,14385`)
   - Added community adoption analysis link (5,600+ social mentions on X/Twitter)
   - Updated final note with adoption metrics and real-world use case examples
   - Link to comprehensive community analysis: https://docs.google.com/document/d/1Mz4xt1yAqb2gDxjr0Vs_YOu9EeO-6JYQMSx4WWI8KUA/preview
-  - Resource evaluation saved in `claudedocs/resource-evaluations/2026-01-25-clawdbot-twitter-analysis.md` (score: 2/5 - marginal, partial integration)
+  - Evaluación de recurso saved in `claudedocs/resource-evaluations/2026-01-25-clawdbot-twitter-analysis.md` (score: 2/5 - marginal, partial integration)
 - **MCP architecture visual diagram** (`guide/architecture.md:513`, SVG)
   - 7-layer security model showing LLM/MCP Server/Tools separation
   - Visual representation of "No Data Access" (LLM layer) and "Hidden From AI" (Real Systems layer)
@@ -2241,7 +2241,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   - Golden rule banner: "LLM Thinks → MCP Controls → Tools Execute → Data Locked"
 - **machine-readable/reference.yaml**: Added `architecture_mcp_visual` (SVG diagram reference)
 
-### Changed
+### Cambiado
 
 - **README.md**: Updated templates count from 83 to 86 (badge and description text)
   - Reflects addition of 3 new evaluation documents in `claudedocs/resource-evaluations/`
@@ -2249,7 +2249,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [3.12.1] - 2026-01-25
 
-### Added
+### Agregado
 
 - **Bridge Script: Claude Code → doobidoo → LM Studio** (`examples/scripts/bridge.py`)
   - Python CLI for executing Claude Code plans locally via LM Studio
@@ -2264,13 +2264,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - **examples/scripts/README.md**: New documentation for all utility scripts
 - **machine-readable/reference.yaml**: Added bridge_script, bridge_schema, bridge_guide entries
 
-### Changed
+### Cambiado
 
 - **.gitignore**: Added `__pycache__/` and `*.pyc` for Python artifacts
 
 ## [3.12.0] - 2026-01-25
 
-### Added
+### Agregado
 
 - **External orchestration systems documentation** (`guide/ai-ecosystem.md:808`)
   - Gas Town (Steve Yegge): Multi-agent workspace manager using Claude Code instances
@@ -2278,27 +2278,27 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   - agent-chat (Justin Abrahms): Real-time monitoring UI for orchestrator communications (v0.2.0)
   - Architecture patterns for transposing monitoring to native Claude Code workflows
   - Security and cost warnings for experimental orchestration systems
-  - Decision matrix: when to use orchestrators vs single Claude Code sessions
+  - Matriz de decisión: when to use orchestrators vs single Claude Code sessions
 - **machine-readable/reference.yaml**: Added `external_orchestrators` section with structured data
   - Programmatic access to Gas Town, multiclaude, agent-chat metadata
   - Links to guide sections, GitHub repos, author attribution
 - **guide/observability.md:117**: Cross-reference to multi-agent orchestration monitoring
   - Architecture pattern for custom implementations (hooks + SQLite + SSE)
-  - Comparison table: external orchestrator monitoring vs native Claude Code monitoring
+  - Tabla comparativa: external orchestrator monitoring vs native Claude Code monitoring
 
 ## [3.11.7] - 2026-01-25
 
-### Added
+### Agregado
 
 - **Vibe Coding: Context Overload Anti-Pattern** (`guide/ultimate-guide.md:8746`)
-  - New subsection in §9.8 Vibe Coding documenting the "context overload" anti-pattern
+  - Nueva subsección in §9.8 Vibe Coding documenting the "context overload" anti-pattern
   - Identifies symptoms: big-bang context dumps, 5K+ line prompts, performance degradation
   - Phased context strategy: Exploration (plan mode) → Implementation (focused) → Fresh start (handoffs)
   - Unifies 3 existing patterns (plan mode, fresh context, session handoffs) under explicit framework
   - Attribution to Jens Rusitschka ("Vibe Coding, Level 2", Jan 2026)
   - Practical workflow examples with bash commands
   - Cross-references to §2.2 (Fresh Context Pattern, line 1525), §2.3 (Plan Mode, line 2100)
-  - Total additions: ~60 lines
+  - Adiciones totales: ~60 lines
 - **machine-readable/reference.yaml**: Added `vibe_coding_context_overload`, `vibe_coding_context_overload_source`, `vibe_coding_phased_strategy`
 - **guide/learning-with-ai.md:96**: Added cross-reference from "Vibe Coding Trap" to new anti-pattern section
 
@@ -2309,7 +2309,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   - Reality check: "emerging area with limited community validation" (1 practitioner report, tool not adopted long-term)
   - Guidance: CLI appropriate for technical PMs, Claude Desktop better for non-technical workflows
   - Cross-references: AI Ecosystem Guide, Cowork Guide, Design-to-Code Workflow
-  - Source: [LinkedIn article (Jan 23, 2026)](https://www.linkedin.com/pulse/how-i-currently-ai-product-manager-stilyan-mitrev-ycvvf/)
+  - Fuente: [LinkedIn article (Jan 23, 2026)](https://www.linkedin.com/pulse/how-i-currently-ai-product-manager-stilyan-mitrev-ycvvf/)
   - Decision: Minimal integration (proportional to source), invite community contribution
   - Reference YAML: Added `faq_product_managers: 14335`
 
@@ -2332,26 +2332,26 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [3.11.7] - 2026-01-25
 
-### Added
+### Agregado
 
 - **ClawdBot vs Claude Code FAQ** (`guide/ultimate-guide.md:14263`)
   - New Appendix B: FAQ section addressing community confusion between ClawdBot and Claude Code
-  - Comprehensive comparison table (9 dimensions): interface, audience, use cases, pricing, architecture
-  - Decision tree: when to choose each tool, when to use both together
+  - Comprehensive tabla comparativa (9 dimensions): interface, audience, use cases, pricing, architecture
+  - Árbol de decisión: when to choose each tool, when to use both together
   - Early warning note in "Before You Start" section (line 33) to alert readers immediately
   - Community misconceptions addressed: different architectures, complementary not competitive
   - Resources: ClawdBot website, GitHub repo, setup guides
   - Context: Jan 2026 buzz on X/Reddit created confusion ("dominated X timeline over 1-2 months")
   - Related: ClawdBot is self-hosted chatbot for messaging apps (personal automation, smart home); Claude Code is CLI for developers (terminal/IDE, code generation)
-  - Total additions: +76 lines in guide, +3 lines in reference.yaml
+  - Adiciones totales: +76 lines in guide, +3 lines in reference.yaml
 
 - **Architecture Diagrams as Context (Advanced Pattern)** (`guide/ai-ecosystem.md:1379`)
   - Pattern documentation for using architecture diagrams in OOP codebases
   - MCP tools reference: Archy MCP, Mermaid MCP, Blueprint MCP (ArcadeAI)
   - ACM 2024 research validation for LLM OOP limitations
   - Recommended workflow: Serena → Archy MCP → Manual inline Mermaid
-  - Use cases: OOP codebases >20 modules, Java/Spring projects with deep polymorphism
-  - Source: [LinkedIn discussion (Jan 2026)](https://www.linkedin.com/posts/tigraff_uml-claude-wibecoding-activity-7420595633826258944-gGO5)
+  - Caso de usos: OOP codebases >20 modules, Java/Spring projects with deep polymorphism
+  - Fuente: [LinkedIn discussion (Jan 2026)](https://www.linkedin.com/posts/tigraff_uml-claude-wibecoding-activity-7420595633826258944-gGO5)
   - Evaluation report: `claudedocs/resource-evaluations/uml-oop-diagrams-eval.md`
 
 - **AI Traceability & Attribution Guide** (`guide/ai-traceability.md`)
@@ -2364,18 +2364,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   - Four-level disclosure spectrum: None → Minimal → Standard → Full
   - Policy comparison matrix across LLVM, Ghostty, Fedora
   - Implementation guides for solo dev, team, and enterprise contexts
-  - Source: [Vibe coding needs git blame](https://quesma.com/blog/vibe-code-git-blame/) (Piotr Migdał)
+  - Fuente: [Vibe coding needs git blame](https://quesma.com/blog/vibe-code-git-blame/) (Piotr Migdał)
 
 - **AI Disclosure Templates** (`examples/config/`)
   - `CONTRIBUTING-ai-disclosure.md`: Section template for CONTRIBUTING.md
   - `PULL_REQUEST_TEMPLATE-ai.md`: PR template with AI disclosure checkboxes
   - Based on Ghostty, LLVM, and Fedora policies
 
-- **Cross-references added**
+- **Referencias cruzadas agregadas**
   - `guide/ultimate-guide.md:9256`: Link to AI Traceability Guide after Co-Authored-By section
   - `guide/learning-with-ai.md:85`: Related note after Vibe Coding Trap
   - `guide/security-hardening.md:476`: PromptPwnd reference in See Also
-  - `guide/README.md`: New entry in contents table
+  - `guide/README.md`: Nueva entrada in contents table
 
 - **Reference YAML expansion** (`machine-readable/reference.yaml`)
   - 14 new entries for AI traceability topics
@@ -2386,13 +2386,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   - MCP tools reference: Archy MCP, Mermaid MCP, Blueprint MCP (ArcadeAI)
   - ACM 2024 research validation for LLM OOP limitations
   - Recommended workflow: Serena → Archy MCP → Manual inline Mermaid
-  - Use cases: OOP codebases >20 modules, Java/Spring projects with deep polymorphism
-  - Source: [LinkedIn discussion (Jan 2026)](https://www.linkedin.com/posts/tigraff_uml-claude-wibecoding-activity-7420595633826258944-gGO5)
+  - Caso de usos: OOP codebases >20 modules, Java/Spring projects with deep polymorphism
+  - Fuente: [LinkedIn discussion (Jan 2026)](https://www.linkedin.com/posts/tigraff_uml-claude-wibecoding-activity-7420595633826258944-gGO5)
   - Evaluation report: `claudedocs/resource-evaluations/uml-oop-diagrams-eval.md`
 
 ## [3.11.6] - 2026-01-24
 
-### Added
+### Agregado
 
 - **Plugin System Section 8.5 major update** (`guide/ultimate-guide.md:7092-7280`)
   - **CRITICAL FIX**: Corrected plugin structure (`.claude-plugin/plugin.json` not root `plugin.json`)
@@ -2400,7 +2400,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   - Added skill namespacing documentation (`/plugin-name:skill`)
   - Added warning about common mistake (components outside `.claude-plugin/`)
   - Added link to official Anthropic docs: code.claude.com/docs/en/plugins
-  - Source: [Anthropic Official Plugin Docs](https://code.claude.com/docs/en/plugins)
+  - Fuente: [Anthropic Official Plugin Docs](https://code.claude.com/docs/en/plugins)
 
 - **Community Marketplaces subsection** (`guide/ultimate-guide.md:7246`)
   - **wshobson/agents**: 67 plugins, 99 agents, 107 skills (verified Jan 2026)
@@ -2408,8 +2408,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   - **claudemarketplaces.com**: Auto-scan GitHub for marketplaces
   - Popular plugins with install counts: Context7 (~72k), Ralph Wiggum (~57k), Figma MCP (~18k), Linear MCP (~9.5k)
   - Curated lists: awesome-claude-code (20k+ stars)
-  - Installation examples for wshobson/agents
-  - Sources: [wshobson/agents](https://github.com/wshobson/agents), [claude-plugins.dev](https://claude-plugins.dev), [Firecrawl analysis](https://www.firecrawl.dev/blog/best-claude-code-plugins)
+  - Instalación examples for wshobson/agents
+  - Fuentes: [wshobson/agents](https://github.com/wshobson/agents), [claude-plugins.dev](https://claude-plugins.dev), [Firecrawl analysis](https://www.firecrawl.dev/blog/best-claude-code-plugins)
 
 - **Plugin ecosystem YAML index expansion** (`machine-readable/reference.yaml:137-164`)
   - `plugins_official_docs`: Official Anthropic plugin documentation URL
@@ -2420,9 +2420,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   - `plugins_registry_claudemarketplaces`: Auto-scan description
   - `plugins_popular`: Top 4 plugins with install counts
   - `plugins_awesome_list`: 20k+ stars curated list
-  - `plugins_community_marketplaces: 7246`: New section line number
+  - `plugins_community_marketplaces: 7246`: Nueva sección line number
 
-- **Resource evaluation: Nick Jensen plugins article** (`claudedocs/resource-evaluations/2026-01-24-nick-jensen-plugins.md`)
+- **Evaluación de recurso: Nick Jensen plugins article** (`claudedocs/resource-evaluations/2026-01-24-nick-jensen-plugins.md`)
   - Initial score 3/5 → Challenge 4/5 → Perplexity verification 2/5 (Marginal)
   - Rejected as direct source: outdated stats (63/85/47 vs 67/99/107), unverified onboarding claim
   - Perplexity research revealed better primary sources (Anthropic docs, wshobson README, claude-plugins.dev)
@@ -2435,12 +2435,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   - 5-stage pipeline: Baseline → Planner → Executor → Synthesizer → Output
   - Critical innovation: Verifier operates without draft code access (prevents confirmation bias)
   - Performance metrics from research (Llama 65B): +23-112% accuracy depending on task, ~2x token cost
-  - When to use: Critical code review, architectural decisions, complex debugging (when correctness > speed)
-  - When NOT to use: Trivial changes, tight token budgets, exploratory coding
-  - Installation via `/plugin marketplace add vertti/se-cove-claude-plugin` then `/plugin install chain-of-verification`
-  - Limitations documented: Reduces hallucinations (not eliminates), model-specific (Llama 65B tested), task-dependent performance
+  - Cuándo usar: Critical code review, architectural decisions, complex debugging (when correctness > speed)
+  - Cuándo NO usar: Trivial changes, tight token budgets, exploratory coding
+  - Instalación via `/plugin marketplace add vertti/se-cove-claude-plugin` then `/plugin install chain-of-verification`
+  - Limitaciones documented: Reduces hallucinations (not eliminates), model-specific (Llama 65B tested), task-dependent performance
   - Plugin System gap filled: First concrete example for Section 8.5 (previously theoretical docs only)
-  - Sources: [GitHub repo](https://github.com/vertti/se-cove-claude-plugin) v1.1.1, [arXiv paper](https://arxiv.org/abs/2309.11495), [ACL Anthology](https://aclanthology.org/2024.findings-acl.212/)
+  - Fuentes: [GitHub repo](https://github.com/vertti/se-cove-claude-plugin) v1.1.1, [arXiv paper](https://arxiv.org/abs/2309.11495), [ACL Anthology](https://aclanthology.org/2024.findings-acl.212/)
 
 - **Plugin system YAML index entries** (`machine-readable/reference.yaml:124-132`)
   - `plugins_system: 6863` (existing section reference)
@@ -2452,8 +2452,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   - `chain_of_verification_paper: "https://arxiv.org/abs/2309.11495"`
   - `chain_of_verification_acl: "https://aclanthology.org/2024.findings-acl.212/"`
 
-- **Resource evaluation documentation** (`claudedocs/resource-evaluations/2026-01-24-se-cove-plugin.md`)
-  - Complete evaluation workflow: Fetch → Gap Analysis → Technical Writer Challenge → Fact-Check (Perplexity) → Documentation
+- **Evaluación de recurso documentation** (`claudedocs/resource-evaluations/2026-01-24-se-cove-plugin.md`)
+  - Evaluación completa workflow: Fetch → Gap Analysis → Technical Writer Challenge → Fact-Check (Perplexity) → Documentation
   - Fact-check findings: Marketing claim "28% improvement" contextualized (task-specific: 23-112%, omitted 2x cost and -26% output)
   - Curation policy established: Academic validation + Claims fact-checked + Trade-offs disclosed
   - Approach B (Neutral Academic) validated: Cite paper metrics, not marketing claims
@@ -2462,7 +2462,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   - Confidence assessment: High (methodology), Medium (generalization), Low (marketing accuracy)
 
 - **Claude Reflect System documentation** (`guide/ultimate-guide.md:5161`, ~135 lines)
-  - New subsection: "Automatic Skill Improvement: Claude Reflect System"
+  - Nueva subsección: "Automatic Skill Improvement: Claude Reflect System"
   - Repository: [haddock-development/claude-reflect-system](https://github.com/haddock-development/claude-reflect-system)
   - Marketplace: [Agent Skills Index](https://agent-skills.md/skills/haddock-development/claude-reflect-system/reflect)
   - Pattern documented: Self-improving skills via feedback analysis (complementary to Claudeception)
@@ -2470,10 +2470,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   - 8-step workflow: Monitor → Parse → Classify → Propose → Review → Backup → Apply → Commit
   - Safety features table: User review gate, Git backups, syntax validation, confidence levels, locking
   - Security warnings table: 4 risks (Feedback Poisoning, Memory Poisoning, Prompt Injection, Skill Bloat) with mitigations
-  - Installation instructions: Git clone + Stop hook configuration (Bash/PowerShell)
-  - Use case example: Terraform validation skill evolution
+  - Instalación instructions: Git clone + Stop hook configuration (Bash/PowerShell)
+  - Caso de uso example: Terraform validation skill evolution
   - Activation commands: `/reflect-on`, `/reflect-off`, `/reflect [skill]`, `/reflect status`
-  - Comparison table: Claudeception (generation) vs Reflect System (improvement)
+  - Tabla comparativa: Claudeception (generation) vs Reflect System (improvement)
   - Recommended combined workflow: Bootstrap → Iterate → Refine → Curate
   - Timeline example: 8-week skill evolution (80% → 95% accuracy)
   - Resources: GitHub, Agent Skills, YouTube tutorial, Anthropic Memory Cookbook
@@ -2491,19 +2491,19 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   - `skill_improvement_comparison: 5263` (Claudeception vs Reflect)
   - `skill_improvement_workflow: 5275` (combined workflow)
 
-- **Resource evaluation: Self-improve skill pattern** (`claudedocs/resource-evaluations/2026-01-24_self-improve-skill.md`)
+- **Evaluación de recurso: Self-improve skill pattern** (`claudedocs/resource-evaluations/2026-01-24_self-improve-skill.md`)
   - Investigation workflow: Repository search (failed) → Pattern validation via Perplexity (success)
   - Findings: Announced plugin unavailable, but pattern validated by Claude Reflect System
-  - Score: 2/5 (announced resource) → REJECT with REDIRECT to proven alternative
+  - Puntuación: 2/5 (announced resource) → REJECT with REDIRECT to proven alternative
   - Decision rationale: Availability > Announcement, Verification > Claims, Alternatives > Gaps
   - Tools used: GitHub search (failed), Perplexity Pro (found alternative), WebSearch (baseline)
   - Curation policy reinforced: Only document publicly accessible resources with verified functionality
   - Research foundation: Anthropic Memory Cookbook, Agent Skills Index
   - Evaluation status: COMPLETE with HIGH confidence
 
-### Changed
+### Cambiado
 
-- **README.md**: Templates count 82 → 83 (added SE-CoVe plugin)
+- **README.md**: Cantidad de templates 82 → 83 (added SE-CoVe plugin)
   - Badge updated: `Templates-82` → `Templates-83`
   - "Examples Library" section updated (line 228)
   - Ecosystem table updated (line 377)
@@ -2511,19 +2511,19 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [3.11.5] - 2026-01-23
 
-### Added
+### Agregado
 
 - **skills.sh marketplace documentation** (`guide/ultimate-guide.md:5172`, `guide/ai-ecosystem.md:1284`)
-  - New subsection in Section 5.5: "Skills Marketplace: skills.sh"
+  - Nueva subsección in Section 5.5: "Skills Marketplace: skills.sh"
   - Vercel Labs project (launched Jan 21, 2026): centralized skill discovery + one-command install
   - 200+ skills, leaderboard with 35K+ installs (vercel-react-best-practices top skill)
   - Format 100% compatible with `.claude/skills/` structure
-  - Installation: `npx add-skill <owner/repo>` → copies to `~/.claude/skills/`
+  - Instalación: `npx add-skill <owner/repo>` → copies to `~/.claude/skills/`
   - Supported agents: 20+ (Claude Code, Cursor, GitHub Copilot, Windsurf, etc.)
   - Top skills by category: Frontend (vercel-react, web-design), Database (supabase-postgres), Auth (better-auth), Testing (TDD)
   - Status documented: Community project (Vercel Labs, not official Anthropic), early stage
   - Trade-offs: Centralized discovery vs GitHub distribution, multi-agent focus vs Claude Code specific
-  - Cross-reference added to `guide/ai-ecosystem.md` Section 11.3 (Skills Distribution Platforms)
+  - Referencia cruzada agregada to `guide/ai-ecosystem.md` Section 11.3 (Skills Distribution Platforms)
   - Complementary resources table updated in README.md
   - YAML index entries:
     - `skills_marketplace: 5172`
@@ -2535,7 +2535,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [3.11.4] - 2026-01-23
 
-### Added
+### Agregado
 
 - **Matteo Collina practitioner insight** (`guide/ai-ecosystem.md:1243`)
   - Node.js TSC Chair's perspective on AI-assisted development
@@ -2543,7 +2543,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   - Key quote: "The human in the loop isn't a limitation. It's the point."
   - Context: Response to Arnaldi's "The Death of Software Development" (January 2026)
   - Data points: Review time +91% (CodeRabbit), 96% devs don't trust AI code (Sonar 2026)
-  - Cross-reference added to `guide/learning-with-ai.md` Practitioner Perspectives
+  - Referencia cruzada agregada to `guide/learning-with-ai.md` Practitioner Perspectives
   - YAML index entries: `practitioner_matteo_collina`, `practitioner_collina_source`
 
 - **Claude Code releases tracking update** (`machine-readable/claude-code-releases.yaml`, `guide/claude-code-releases.md`)
@@ -2551,17 +2551,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   - Added v2.1.16: ⭐ New task management system with dependency tracking, VSCode native plugin management, OAuth remote session browsing
   - Added v2.1.15: npm installations deprecated (migrate to native installer), React Compiler performance improvements
   - New milestone: v2.1.16 (task management system)
-  - New breaking change: npm installations deprecated
+  - New cambio incompatible: npm installations deprecated
 
-### Changed
+### Cambiado
 
 - Updated landing site releases section with 3 new versions (v2.1.15-v2.1.17)
 - Fixed landing release descriptions to match official CHANGELOG (v2.1.12, v2.1.11 corrections)
-- Release count: 39 → 42
+- Cantidad de releases: 39 → 42
 
 ## [3.11.3] - 2026-01-23
 
-### Added
+### Agregado
 
 - **Verification Loops pattern** (`guide/methodologies.md:145`)
   - Formalized pattern for autonomous iteration with tests as termination condition
@@ -2577,7 +2577,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   - Author: Affaan Mustafa (Anthropic hackathon winner - Zenith project)
   - Unique patterns: hookify (conversational hooks), pass@k metrics, sandboxed subagents, strategic compaction
   - Plugin ecosystem: One-command installation, skill creator from git history
-  - Comprehensive evaluation (Score 5/5): `docs/resource-evaluations/015-everything-claude-code-github-repo.md`
+  - Evaluación exhaustiva (Puntuación 5/5): `docs/resource-evaluations/015-everything-claude-code-github-repo.md`
   - Caveats documented: hackathon win was indirect, Node.js hooks not officially recommended
 
 - **deep_dive index entries** (`machine-readable/reference.yaml`)
@@ -2595,12 +2595,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   - **Sources**: Perplexity research (Jan 2026), Anthropic support docs, Reddit/GitHub community reports
 
 - **Goose comparison section** (`guide/ai-ecosystem.md:1116-1204`)
-  - New section "11.1 Goose: Open-Source Alternative (Block)"
-  - Technical comparison table: Claude Code vs Goose on 7 criteria
+  - Nueva sección "11.1 Goose: Open-Source Alternative (Block)"
+  - Technical tabla comparativa: Claude Code vs Goose on 7 criteria
   - GitHub stats: 15,400+ stars, 350+ contributors, Apache 2.0 license
-  - Use cases and trade-offs with honest advantages/limitations
+  - Caso de usos and trade-offs with honest advantages/limitations
   - Hardware requirements by LLM type (cloud vs local models)
-  - Quick start installation commands
+  - Inicio rápido installation commands
   - Updated Table of Contents
 
 - **machine-readable/reference.yaml**: Additional entries
@@ -2611,7 +2611,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   - `ai_ecosystem_goose_comparison: "guide/ai-ecosystem.md:1132"`
 
 - **Practitioner Insights section** (`guide/ai-ecosystem.md:1209-1241`)
-  - New section "11.2 Practitioner Insights" for external validation
+  - Nueva sección "11.2 Practitioner Insights" for external validation
   - Dave Van Veen (PhD Stanford, Principal AI Scientist @ HOPPR)
   - Validates guide patterns: TDD, git worktrees, manual commits, planning phase
   - Academic credential: Co-author "Agentic Systems in Radiology" (ArXiv 2025)
@@ -2629,12 +2629,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   - Key insights: pairs as minimal team unit (bus factor), bottleneck shifts to functional requirements
   - Caveat: managerial focus, useful context for team leads
 
-### Changed
+### Cambiado
 
 - **Subscription limits section** (`guide/ultimate-guide.md`) rewritten with concrete data
 - **reference.yaml**: Updated line numbers for `subscription_limits` (1914 → 1933) and `ai_ecosystem_context_packing` (1114 → 1208)
 
-### Research
+### Investigación
 
 - **Comprehensive fact-check** of everything-claude-code repository
   - Verified "Anthropic hackathon winner" claim (true for Zenith project, indirect for this repo)
@@ -2647,10 +2647,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [3.11.2] - 2026-01-22
 
-### Added
+### Agregado
 
 - **Context Packing Tools section** (`guide/ai-ecosystem.md:1114`)
-  - New section "12. Context Packing Tools" documenting gitingest, repo2txt usage patterns
+  - Nueva sección "12. Context Packing Tools" documenting gitingest, repo2txt usage patterns
   - Clarifies when to use external context extraction vs native Claude Code file access
   - Updated Table of Contents with sections 11 (AI Coding Agents Matrix) and 12
   - **machine-readable/reference.yaml**: Added `ai_ecosystem_context_packing` entry
@@ -2660,7 +2660,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   - Validates spec-first, TDD, git checkpoints workflow patterns
 
 - **MCP Tool Search documentation** (`guide/architecture.md`)
-  - New section "MCP Tool Search (Lazy Loading)" with complete technical details
+  - Nueva sección "MCP Tool Search (Lazy Loading)" with complete technical details
   - Explains how Claude Code uses Anthropic's Advanced Tool Use API feature (v2.1.7+)
   - Includes ASCII diagram of Tool Search flow
   - Documents 85% token reduction benchmark and accuracy improvements
@@ -2669,32 +2669,32 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   - **Sources**: Anthropic Engineering blog, Scott Spence documentation, Perplexity verification
   - **machine-readable/reference.yaml**: Added `tool_search`, `tool_search_config`, `tool_search_deep_dive` entries
 
-### Changed
+### Cambiado
 
 - **Release notes enrichment** (`guide/claude-code-releases.md`)
   - v2.1.7: Added 85% token reduction stats, accuracy improvements, Anthropic blog link
   - v2.1.9: Added `auto:N` configuration examples and cross-reference to architecture.md
 
-### Fixed
+### Corregido
 
-- **Template count**: Corrected from 83 to 82 (actual count in examples/)
+- **Cantidad de templates**: Corrected from 83 to 82 (actual count in examples/)
 
 ---
 
 ## [3.11.1] - 2026-01-22
 
-### Added
+### Agregado
 
 - **Agent Vibes TTS Integration** (`examples/integrations/agent-vibes/`)
   - **8 documentation files, 2,400+ lines**: Complete text-to-speech integration guide
-  - **Integration guide** (`README.md`): Quick start with decision matrix, 30-second overview, architecture diagram, essential commands
-  - **Installation guide** (`installation.md`): 18-minute step-by-step procedure across 5 phases (bash 5.x, dependencies, Agent Vibes, Piper TTS, French voices)
+  - **Integration guide** (`README.md`): Inicio rápido with matriz de decisión, 30-second overview, architecture diagram, essential commands
+  - **Instalación guide** (`installation.md`): 18-minute step-by-step procedure across 5 phases (bash 5.x, dependencies, Agent Vibes, Piper TTS, French voices)
   - **Voice catalog** (`voice-catalog.md`): Detailed catalog of 15 voices (4 French models with 128 total speakers via multi-speaker models)
-  - **Troubleshooting guide** (`troubleshooting.md`): Solutions for 7 common issues with diagnostic script
+  - **Solución de problemas guide** (`troubleshooting.md`): Solutions for 7 common issues with diagnostic script
   - **Workflow** (`guide/workflows/tts-setup.md`): 18-minute guided workflow with decision scoring system and 5 checkpointed phases
   - **Custom hook example** (`examples/hooks/bash/tts-selective.sh`): Selective TTS activation (errors only) with pattern matching
   - **Project template** (`examples/claude-md/tts-enabled.md`): CLAUDE.md template for TTS-enabled projects with team guidelines
-  - **Key features**:
+  - **Funcionalidades clave**:
     - Offline TTS with Piper (no cloud dependency)
     - French voice support (4 models: tom, siwis, upmc, mls-124speakers)
     - Mute hierarchy system (project override → project mute → global mute)
@@ -2702,25 +2702,25 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
     - Audio effects pipeline (reverb, echo, background music)
   - **Documentation**: Added section 5.1 "Text-to-Speech Tools" in `guide/ai-ecosystem.md` (80+ lines with tables, quick start, recommendations)
 
-### Changed
+### Cambiado
 
-- **Template count**: 71 → 83 (+12 templates including integration docs, hook, workflow, CLAUDE.md template)
+- **Cantidad de templates**: 71 → 83 (+12 templates including integration docs, hook, workflow, CLAUDE.md template)
 - **README.md**: Updated badges (71→83), template counts (66→83, 74→83), version footer (3.11.0→3.11.1)
 - **guide/README.md**: Added TTS workflow reference and ai-ecosystem.md section update
 - **machine-readable/reference.yaml**: Added 8 TTS-related entries (tts_integration_guide, tts_installation, tts_voice_catalog, tts_troubleshooting, tts_workflow, tts_ai_ecosystem, tts_hook_example, tts_claude_md_template)
 - **.gitignore**: Added audio file exclusions (*.wav, *.mp3, *.onnx)
 
-### Context
+### Contexto
 
-- **Use case**: Add audible narration to Claude Code for multitasking during code reviews, debugging, or long-running operations
-- **Target audience**: Developers wanting TTS feedback without cloud dependencies, preference for high-quality French voices
+- **Caso de uso**: Add audible narration to Claude Code for multitasking during code reviews, debugging, or long-running operations
+- **Audiencia objetivo**: Developers wanting TTS feedback without cloud dependencies, preference for high-quality French voices
 - **Methodology**: Community MCP server (Agent Vibes v3.0.0) + Piper TTS + offline voice models from Hugging Face
 
 ---
 
 ## [3.11.0] - 2026-01-21
 
-### Added
+### Agregado
 
 - **Skill: Design Patterns Analyzer** (`examples/skills/design-patterns/`)
   - **9 files, 5,690 lines**: Comprehensive GoF design patterns analyzer with stack-aware suggestions
@@ -2735,7 +2735,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
     - `detection-rules.yaml`: Grep patterns and heuristics for 23 patterns
     - `code-smells.yaml`: Mapping from 15+ code smells to suggested patterns
   - **checklists/** (450 lines): Quality evaluation system (5 criteria: Correctness, Testability, SRP, Open/Closed, Documentation)
-  - **Key features**:
+  - **Funcionalidades clave**:
     - Detects 23 Gang of Four design patterns in TypeScript/JavaScript codebases
     - Stack-aware detection (analyzes package.json, tsconfig.json, config files)
     - Prefers stack-native alternatives (e.g., React Context over Singleton, RxJS over manual Observer)
@@ -2747,23 +2747,23 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
     - Suggested: React Context instead of Singleton, Strategy pattern for switch statements
     - Identified: Large service files (2,396 and 2,221 lines) requiring extraction
 
-### Changed
+### Cambiado
 
-- **Template count**: 65 → 66 (added design-patterns skill)
+- **Cantidad de templates**: 65 → 66 (added design-patterns skill)
 - **examples/README.md**: Added design-patterns entry with ⭐ marker
 - **machine-readable/reference.yaml**: Added design_patterns_skill entries (line numbers, location, modes, coverage)
 
-### Context
+### Contexto
 
-- **Use case**: Analyze existing patterns, suggest refactoring with stack-native patterns, evaluate pattern implementation quality
-- **Target audience**: Developers working on TypeScript/JavaScript projects wanting to detect anti-patterns and improve architecture
+- **Caso de uso**: Analyze existing patterns, suggest refactoring with stack-native patterns, evaluate pattern implementation quality
+- **Audiencia objetivo**: Developers working on TypeScript/JavaScript projects wanting to detect anti-patterns and improve architecture
 - **Methodology**: Glob → Grep → Read pipeline for detection, stack-aware suggestions prioritizing framework idioms
 
 ---
 
 ## [3.10.0] - 2026-01-21
 
-### Added
+### Agregado
 
 - **Section 9.18: Codebase Design for Agent Productivity** (~1809 lines)
   - **Based on**: [Agent Experience Best Practices](https://marmelab.com/blog/2026/01/21/agent-experience.html) by François Zaninotto (Marmelab, Jan 21, 2026)
@@ -2784,23 +2784,23 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - **Section 9 Recap**: Added "Codebase Design for Agents" item to quality awareness checklist
 - **machine-readable/reference.yaml**: Added `codebase_design_agents` entry with line number and source attribution
 
-### Changed
+### Cambiado
 
-- **VERSION**: Bumped from 3.9.11 to 3.10.0 (minor version bump for major new section)
-- **Guide size**: Increased from ~11,560 lines to 13,425 lines (+1,865 lines, +16.1%)
+- **VERSION**: Incrementado de 3.9.11 to 3.10.0 (minor incremento de versión for major new section)
+- **Tamaño de la guía**: Increased from ~11,560 lines to 13,425 lines (+1,865 lines, +16.1%)
 
-### Context
+### Contexto
 
-- **Gap identified**: Guide lacked comprehensive codebase design patterns for agent productivity
+- **Brecha identificada**: Guide lacked comprehensive codebase design patterns for agent productivity
 - **Timing**: Article published 2 days ago (Jan 21, 2026), validated by Netlify AX research and ArXiv papers
-- **Target audience**: Teams extensively using Claude Code (>50% commits by agents), greenfield projects
+- **Audiencia objetivo**: Teams extensively using Claude Code (>50% commits by agents), greenfield projects
 - **Complementary sources**: Netlify "Agent Experience" research, Speakeasy API DX guide (includes AX patterns)
 
 ---
 
 ## [3.9.11] - 2026-01-21
 
-### Added
+### Agregado
 - **Production Safety Rules Guide** (`guide/production-safety.md`): Comprehensive production safety rules for teams deploying Claude Code in production environments
   - Port Stability: Prevent accidental port changes breaking local dev/Docker/deployed configs
   - Database Safety: Backup enforcement via PreToolUse hooks to prevent data loss
@@ -2811,27 +2811,27 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - Cross-references to production-safety.md in `ultimate-guide.md` section 3.1 and `adoption-approaches.md` (Medium/Large teams)
 - New deep_dive entry in `machine-readable/reference.yaml` for production safety topics
 
-### Context
+### Contexto
 - Adapted from community "10 non-negotiable CLAUDE.md rules" (6/10 rules integrated, 4/10 already covered in existing guide)
 - Verified gaps using grepai searches: Rule #5 (ports) genuinely absent, Rule #6 (DB) partially covered
-- Target audience: 20% production teams (vs 80% learners in main guide)
+- Audiencia objetivo: 20% production teams (vs 80% learners in main guide)
 
 ---
 
 ## [3.9.10] - 2026-01-21
 
-### Added
+### Agregado
 
 - **Section 9.17: Scaling Patterns - Multi-Instance Workflows** (~390 lines)
   - **Boris Cherny case study**: 259 PRs/30 days with 5-15 parallel Claude instances (InfoQ interview, Jan 2026)
   - **Anthropic internal study**: 132 engineers, +50% productivity, 21.2 consecutive autonomous actions (Aug 2025)
-  - **Decision matrix by team size**: Solo (❌) → Startup (⚠️) → Scale-up (✅) → Enterprise (✅)
+  - **Matriz de decisión by team size**: Solo (❌) → Startup (⚠️) → Scale-up (✅) → Enterprise (✅)
   - **Cost-benefit analysis**: $240-1000/month with ROI thresholds (3-5% productivity gain to justify)
   - **Git worktrees foundation**: Critical prerequisite for multi-instance isolation (non-negotiable)
   - **Orchestration frameworks**: Headless PM (open-source REST API), Cursor, Windsurf
   - **Progressive implementation**: 3-phase guide (single mastery → dual testing → multi-instance)
   - **Monitoring guidelines**: Merge conflicts, PRs/month, test pass rates, skill atrophy
-  - **Anti-patterns**: When NOT to use (legacy monoliths, solo devs, <$500/mo budget, <5 PRs/week)
+  - **Anti-patterns**: Cuándo NO usar (legacy monoliths, solo devs, <$500/mo budget, <5 PRs/week)
   - **Primary sources**: InfoQ "Claude Code Creator Workflow" (2026-01-09), Anthropic Research "How AI is Transforming Work" (2025-08)
 - **machine-readable/reference.yaml**: 10 new entries for multi-instance topics
   - `multi_instance_workflows`, `boris_cherny_case_study`, `anthropic_study_metrics`
@@ -2839,24 +2839,24 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   - `headless_pm_framework`, `multi_instance_implementation`, `multi_instance_monitoring`
   - `multi_instance_decision_matrix`
 
-### Fixed
+### Corregido
 
 - **Table of Contents**: Added missing sections 9.12-9.17 (git, cost, methodologies, prompts, teleportation, multi-instance)
 - **Section 9 checklist**: Added multi-instance scaling item to advanced workflows recap
 
 ## [3.9.9] - 2026-01-20
 
-### Changed
+### Cambiado
 
 - **README.md: Ecosystem cross-reference** — Added bidirectional link to Claude Cowork Guide
-  - New section "Not a Developer?" (lines 75-81) linking to Cowork Guide for non-technical users
+  - Nueva sección "Not a Developer?" (lines 75-81) linking to Cowork Guide for non-technical users
   - Improves ecosystem discovery and audience routing between dev and non-dev guides
   - Cowork Guide also received reciprocal cross-reference (commit ceadd82 in Cowork repo)
 - **CLAUDE.md: Version reference update** — Updated current version from 3.9.7 to 3.9.9
 
-### Fixed
+### Corregido
 
-- **README.md: Template count correction** — Fixed template count from 69 to accurate count of 65
+- **README.md: Cantidad de templates correction** — Fixed template count from 69 to accurate count of 65
   - Badge (line 9): 69 → 65
   - Examples Library summary (line 198): 66 → 65
   - Ecosystem table (line 341): 66 → 65
@@ -2865,10 +2865,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [3.9.9] - 2026-01-20
 
-### Added
+### Agregado
 
 - **DevOps & SRE Guide** — Comprehensive infrastructure diagnosis guide (~900 lines)
-  - **New file**: `guide/devops-sre.md` — The FIRE Framework for infrastructure troubleshooting
+  - **Nuevo archivo**: `guide/devops-sre.md` — The FIRE Framework for infrastructure troubleshooting
     - **F**irst Response → **I**nvestigate → **R**emediate → **E**valuate
     - Kubernetes troubleshooting with copy-paste prompts by symptom (CrashLoopBackOff, OOMKilled, ImagePullBackOff, etc.)
     - Solo incident response workflow (designed for 3 AM scenarios)
@@ -2877,12 +2877,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
     - Guardrails & team adoption checklist
     - Claude limitations table (what Claude can't do for DevOps)
     - Case studies: Production outage root cause, OpsWorker.ai MTTR reduction
-  - **New file**: `examples/agents/devops-sre.md` — DevOps/SRE agent persona (~130 lines)
+  - **Nuevo archivo**: `examples/agents/devops-sre.md` — DevOps/SRE agent persona (~130 lines)
     - FIRE framework implementation
     - Kubernetes, network, and resource debugging checklists
     - Response templates (assessment, root cause, remediation)
     - Safety rules for production environments
-  - **New file**: `examples/claude-md/devops-sre.md` — CLAUDE.md template for DevOps teams (~170 lines)
+  - **Nuevo archivo**: `examples/claude-md/devops-sre.md` — CLAUDE.md template for DevOps teams (~170 lines)
     - Infrastructure context configuration
     - Environment, service map, access patterns
     - Team conventions and runbook format
@@ -2894,12 +2894,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [3.9.8] - 2026-01-20
 
-### Added
+### Agregado
 
 - **AI Ecosystem: AI Coding Agents Matrix integration** — Comprehensive ecosystem resource
   - **New Section 11** in `guide/ai-ecosystem.md` (~60 lines): "AI Coding Agents Matrix"
     - Interactive comparison of 23 AI coding agents across 11 technical criteria
-    - What Is It, Why It's Useful, Complementarity table, Interactive Features, Limitations
+    - What Is It, Why It's Useful, Complementarity table, Interactive Features, Limitaciones
     - Positioning: Discovery (Matrix) → Mastery (This Guide)
     - Maintainers: Packmind (Cédric Teyton, Arthur Magne)
   - **Enhanced `machine-readable/reference.yaml`** (lines 397-412):
@@ -2907,14 +2907,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
     - Added: 4 features (11 criteria, sortable/filterable, community-driven, JSON-based)
     - Added: positioning note, data freshness warning
   - **Updated `README.md`** (Section 8: Ecosystem):
-    - Converted complementary resources to comparison table (4 projects)
+    - Converted complementary resources to tabla comparativa (4 projects)
     - Added dedicated paragraph for AI Coding Agents Matrix with use case
     - Positioning: "Use Matrix to discover/compare → Choose Claude Code → Use this guide to master it"
   - Cross-promotion with [coding-agents-matrix.dev](https://coding-agents-matrix.dev/) (updated Jan 19, 2026)
 
 ## [3.9.7] - 2026-01-20
 
-### Changed
+### Cambiado
 
 - **CLAUDE.md: Model Configuration** — OpusPlan workflow recommendation (replaces thinking mode disable)
   - Hybrid intelligence: Opus (planning) → Sonnet (execution)
@@ -2924,15 +2924,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [3.9.6] - 2026-01-20
 
-### Added
+### Agregado
 
 - **ultimate-guide.md: Section 5.5 "Infrastructure as Code Skills"** — New community skill repository (~50 lines)
   - Anton Babenko's terraform-skill (creator of terraform-aws-modules, 1B+ downloads)
   - Covers testing, module development, CI/CD, security, patterns
   - Notable for marketplace distribution (.claude-plugin/), structured references, test coverage
-  - Source: [GitHub repo](https://github.com/antonbabenko/terraform-skill)
+  - Fuente: [GitHub repo](https://github.com/antonbabenko/terraform-skill)
 
-- **ultimate-guide.md: Section 1.7 "Trust Calibration: When and How Much to Verify"** — New section (~155 lines)
+- **ultimate-guide.md: Section 1.7 "Trust Calibration: When and How Much to Verify"** — Nueva sección (~155 lines)
   - Research-backed stats table (ACM, Veracode, CodeRabbit, Cortex.io sources)
   - Verification spectrum (boilerplate → security-critical)
   - Solo vs Team verification strategies with workflow diagrams
@@ -2942,7 +2942,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 - **ultimate-guide.md: New pitfall** — "Trust AI output without proportional verification"
 
-- **learning-with-ai.md: Section 3 "The Reality of AI Productivity"** — New section (~55 lines)
+- **learning-with-ai.md: Section 3 "The Reality of AI Productivity"** — Nueva sección (~55 lines)
   - Productivity curve phases (Wow Effect → Targeted Gains → Sustainable Plateau)
   - High-gain vs low/negative-gain task categorization
   - Team success factors (guidelines, code review, mentorship)
@@ -2956,14 +2956,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 - **IDEAS.md: "Vibe Coding Discourse"** — New Watching entry
   - Tracks "developer as architect" narrative evolution
-  - Source: Craig Adam "Agile is Out, Architecture is Back" (Medium)
+  - Fuente: Craig Adam "Agile is Out, Architecture is Back" (Medium)
 
 - **learning-with-ai.md: External Resources** — Added [leerob.com/ai](https://leerob.com/ai) link
   - AI fundamentals for engineers (ML, neural networks, transformers, tokenization)
-  - Score 3/5 eval: complement utile, not deep integration
-  - Source: Lee Robinson (Nov 2024)
+  - Puntuación 3/5 eval: complement utile, not deep integration
+  - Fuente: Lee Robinson (Nov 2024)
 
-### Changed
+### Cambiado
 
 - **reference.yaml**: Complete line number synchronization (~55 entries updated)
   - Guide grew from ~9900 to 11154 lines; all deep_dive references now accurate
@@ -2976,14 +2976,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [3.9.5] - 2026-01-19
 
-### Added
+### Agregado
 
 - **IDEAS.md "Watching" section** — New category for tracking ideas awaiting demand
   - Multi-LLM Consultation Patterns (Gemini/GPT-4 as second opinion)
   - Research done: bash scripts vs Plano (overkill for solo devs)
   - Criteria: implement if 3+ reader requests
 
-### Changed
+### Cambiado
 
 - **README.md restructuration** — Reduced cognitive load by ~40% (benchmarked)
   - Removed duplicate "5 Rules to Remember" section (content already in "Golden Rules")
@@ -2998,7 +2998,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [3.9.4] - 2026-01-19
 
-### Added
+### Agregado
 
 - **Session Teleportation documentation** — New Section 9.16 in Ultimate Guide (~105 lines)
   - Evolution timeline (2.0.24 → 2.1.0)
@@ -3007,8 +3007,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   - Workflow example with step-by-step
   - Environment support table (CLI, VS Code, Cursor, Web, iOS)
   - Current limitations (research preview, unidirectional, GitHub only)
-  - Troubleshooting table
-  - Best practices
+  - Solución de problemas table
+  - Mejores prácticas
   - Environment variables (`CLAUDE_CODE_DISABLE_BACKGROUND_TASKS`)
 - Updated Section 9 Recap with "Advanced Workflows" category
 - Updated `guide/cheatsheet.md` with teleportation commands
@@ -3024,7 +3024,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [3.9.3] - 2026-01-19
 
-### Added
+### Agregado
 
 - **Claude Cowork documentation** — Complete guide for the new agentic desktop feature
   - `guide/cowork.md` (NEW, ~460 lines) — Full documentation
@@ -3036,12 +3036,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
     - Known issues & troubleshooting
     - Availability & roadmap
   - `guide/ai-ecosystem.md` Section 9 (~90 lines) — Condensed integration guide
-    - Quick comparison table
-    - When to use what decision flow
+    - Quick tabla comparativa
+    - Cuándo usar what decision flow
     - Security considerations summary
     - Cross-reference to full guide
   - `guide/ultimate-guide.md` — Cowork subsection in Section 11
-    - Comparison table and collaboration pattern
+    - Tabla comparativa and collaboration pattern
     - Table of Contents updated
   - `machine-readable/reference.yaml` — 8 new deep_dive entries for Cowork
   - Updated `guide/README.md` navigation table
@@ -3049,7 +3049,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [3.9.2] - 2026-01-19
 
-### Added
+### Agregado
 
 - **Alternative Providers section** in `guide/ai-ecosystem.md` (~55 lines)
   - Documents existence of community workarounds (ANTHROPIC_BASE_URL, etc.)
@@ -3062,7 +3062,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [3.9.1] - 2026-01-19
 
-### Added
+### Agregado
 
 - **AI Ecosystem: Complementary Tools** — New Section 11 documenting tool complementarity
   - `guide/ultimate-guide.md` Section 11 (~250 lines)
@@ -3078,17 +3078,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
     - NotebookLM (doc synthesis + audio overviews)
     - IDE tools (Cursor, Windsurf, Cline)
     - UI Prototypers (v0, Bolt, Lovable)
-    - Ready-to-use prompts appendix
+    - Listo para usar prompts appendix
     - Cost optimization strategies
   - Updated `guide/README.md` with navigation link
   - Updated main `README.md` navigation table
   - Updated `machine-readable/reference.yaml` with 6 new line number references
 
-### Changed
+### Cambiado
 
 - **tools/mobile-access.md** - Enhanced with verified data and alternatives
   - Added Architecture Comparison section with 3 ASCII diagrams (ttyd, Happy Coder, Remoto.sh)
-  - Restructured comparison table with Type/Pros/Cons/ToS/Stars columns
+  - Restructured tabla comparativa with Type/Pros/Cons/ToS/Stars columns
   - Added Happy Coder section: 7.8K ⭐ (verified 2026-01-19), MIT, Tauri/Expo stack, ToS-safe
   - Added Remoto.sh warning: ToS risk documented (Anthropic §4.2 proxy policy)
   - Added Sources section with all referenced projects
@@ -3097,7 +3097,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [3.9.0] - 2026-01-19
 
-### Added
+### Agregado
 
 - **Semantic Anchors** — New concept integrated for better LLM prompting
   - Section 2.7 "Semantic Anchors" in `guide/ultimate-guide.md` (~93 lines)
@@ -3108,10 +3108,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
     - Comprehensive catalog organized by domain (Testing, Architecture, Design, etc.)
     - Before/after examples showing prompt improvement
     - CLAUDE.md template with anchors integrated
-  - Source attribution: Alexandre Soyer, [github.com/LLM-Coding/Semantic-Anchors](https://github.com/LLM-Coding/Semantic-Anchors) (Apache-2.0)
+  - Atribución de fuente: Alexandre Soyer, [github.com/LLM-Coding/Semantic-Anchors](https://github.com/LLM-Coding/Semantic-Anchors) (Apache-2.0)
   - Section numbering fixed: 2.6 Data Flow → 2.8, 2.7 Under the Hood → 2.9
 
-- **Subscription Plans & Limits** — New section documenting subscription concepts
+- **Subscription Plans & Limits** — Nueva sección documenting subscription concepts
   - Section "#### Subscription Plans & Limits" in `guide/ultimate-guide.md` (~42 lines)
     - Explains message windows, hybrid counting, weekly caps, model weighting
     - Tier-specific strategies (limited → unlimited quota)
@@ -3165,9 +3165,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   - 8 common mistakes with symptoms and solutions
   - Prevention patterns for each mistake
 
-- **Commands vs Skills vs Agents** enhanced comparison table (Section 5.1, ~50 lines)
+- **Commands vs Skills vs Agents** enhanced tabla comparativa (Section 5.1, ~50 lines)
   - Detailed comparison across 8 aspects
-  - When to use each type with decision criteria
+  - Cuándo usar each type with decision criteria
   - Combination patterns for complex workflows
 
 - **Learning with AI guide** for junior developers (`guide/learning-with-ai.md`, ~900 lines)
@@ -3190,7 +3190,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   - Figma MCP Integration with official Anthropic server
   - Image Optimization for Claude Vision with resolution guidelines
 
-### Changed
+### Cambiado
 
 - **README.md** updates:
   - Lines badge: 9,800+ → 10,500+
@@ -3213,32 +3213,32 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   - `guide/cheatsheet.md`: MCP Servers table updated
   - Rationale: grepai is fully open-source, runs locally (privacy)
 
-### Stats
+### Estadísticas
 
-- 6 new command files created (~1,039 lines total)
-- ~385 lines added to ultimate-guide.md
-- Templates count: 56 → 63
-- Focus on competitive analysis gaps vs community resources
+- 6 new command archivos creados (~1,039 líneas en total)
+- ~385 líneas agregadas to ultimate-guide.md
+- Cantidad de templates: 56 → 63
+- Enfoque en competitive analysis gaps vs community resources
 - Named patterns and beginner-friendly content added
 
 ---
 
 ## [3.8.2] - 2026-01-17
 
-### Added
+### Agregado
 
 - **Landing Site Synchronization System**
   - New script `scripts/check-landing-sync.sh` verifying 4 metrics:
     - Version (`VERSION` vs landing index.html)
-    - Templates count (`find examples/` vs landing badges)
+    - Cantidad de templates (`find examples/` vs landing badges)
     - Quiz questions (`questions.json` vs index.html + quiz.html)
     - Guide lines (with ±500 tolerance)
   - CLAUDE.md updated with sync documentation and expected output
   - Landing site CLAUDE.md created with sync workflow and line numbers
 
-### Fixed
+### Corregido
 
-- **Templates count corrected**: 87 → 49 in README.md badges and text
+- **Cantidad de templates corrected**: 87 → 49 in README.md badges and text
   - Badge count was wrong since original creation
   - Actual count verified with `find examples/ -type f`
 
@@ -3246,15 +3246,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [3.8.1] - 2026-01-16
 
-### Added
+### Agregado
 
 - **PDF Generation documentation**
-  - New workflow guide: `guide/workflows/pdf-generation.md`
+  - Nuevo flujo de trabajo guide: `guide/workflows/pdf-generation.md`
   - New skill template: `examples/skills/pdf-generator.md`
   - Covers Quarto + Typst stack, YAML frontmatter, design system, troubleshooting
   - Updated `machine-readable/reference.yaml` with deep_dive entries
 
-### Changed
+### Cambiado
 
 - **Whitepapers PDF template modernized** (internal)
   - New color palette: Slate + Indigo (WCAG AA compliant)
@@ -3267,7 +3267,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [3.8.0] - 2026-01-16
 
-### Added
+### Agregado
 
 - **TL;DR Quick Start section** in README.md
   - Quick reference table: Cheat Sheet (2 min), Starter CLAUDE.md (30 sec), 5 Rules (1 min)
@@ -3276,7 +3276,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   - Prominent badges at top: version, license, Claude Code support
 
 - **French Whitepapers documentation** in README.md
-  - New section documenting 8 whitepapers in French (~185 pages total)
+  - Nueva sección documenting 8 whitepapers in French (~185 pages total)
   - Learning paths by profile: Junior (25 min), Senior (1h15), Tech Lead (1h15)
   - Files in `whitepapers/` directory using Quarto (.qmd) format
 
@@ -3285,11 +3285,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   - Standard OSS community guidelines
 
 - **Distribution playbooks** (internal, gitignored)
-  - `claudedocs/distribution-playbook.md`: Ready-to-use content for awesome-claude-code PR, Reddit, dev.to, Twitter
+  - `claudedocs/distribution-playbook.md`: Listo para usar content for awesome-claude-code PR, Reddit, dev.to, Twitter
   - `claudedocs/github-discussions-setup.md`: Step-by-step GitHub Discussions setup
   - French distribution strategy: Dev With AI Slack, LinkedIn FR
 
-### Changed
+### Cambiado
 
 - **CONTRIBUTING.md completely rewritten**
   - Added welcome message and contribution types table
@@ -3302,7 +3302,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   - Repository structure updated to include whitepapers/
   - Dev With AI community reference added
 
-### Internal
+### Interno
 
 - Added `claudedocs/` and `whitepapers/` to `.gitignore` (internal docs)
 
@@ -3310,7 +3310,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [3.7.1] - 2026-01-15
 
-### Added
+### Agregado
 
 - **Intellectual Property Considerations** section in `guide/data-privacy.md`
   - Disclaimer about legal advice limitations
@@ -3321,13 +3321,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [3.7.0] - 2026-01-15
 
-### Added - Session Search v2.1
+### Agregado - Búsqueda de Sesiones v2.1
 
 Major upgrade to the session search utility (`cs`) with new features and bug fixes.
 
-#### New Features
+#### Nuevas Funcionalidades
 
-| Feature | Description | Example |
+| Funcionalidad | Descripción | Ejemplo |
 |---------|-------------|---------|
 | **Multi-word AND search** | All words must match (was broken in v1) | `cs "prisma migration"` |
 | **Project filter** | Filter by project name (substring) | `cs -p myproject "bug"` |
@@ -3336,15 +3336,15 @@ Major upgrade to the session search utility (`cs`) with new features and bug fix
 | **Timeout** | 3-second timeout prevents long searches | Automatic |
 | **Clean previews** | XML tags stripped, unicode filtered | No more `<local-command-caveat>` |
 
-#### Performance
+#### Rendimiento
 
-| Operation | Time |
+| Operación | Tiempo |
 |-----------|------|
-| Cache lookup | ~16ms |
-| Index rebuild | ~6s (239 sessions) |
-| Fulltext search | 3-4s (timeout-bounded) |
+| Búsqueda en caché | ~16ms |
+| Reconstrucción del índice | ~6s (239 sessions) |
+| Búsqueda de texto completo | 3-4s (timeout-bounded) |
 
-#### Usage Examples
+#### Ejemplos de Uso
 
 ```bash
 cs                          # 10 most recent sessions
@@ -3355,16 +3355,16 @@ cs --since today -n 20      # Today's sessions
 cs --json "test" | jq .     # JSON for scripting
 ```
 
-#### Files Modified
+#### Archivos Modificados
 
 - `examples/scripts/session-search.sh` - Script v2.1 (367 lines)
 - `guide/observability.md` - Documentation updated with new options
 
-#### Quality Score Progression
+#### Progresión de Puntuación de Calidad
 
-| Version | Score | Key Improvements |
+| Versión | Puntuación | Mejoras Clave |
 |---------|-------|------------------|
-| v1.0 | 6/10 | Basic functionality |
+| v1.0 | 6/10 | Funcionalidad básica |
 | v2.0 | 8/10 | +AND search, +filters, +JSON |
 | v2.1 | **9.3/10** | +JSON fix, +clean previews |
 
@@ -3372,7 +3372,7 @@ cs --json "test" | jq .     # JSON for scripting
 
 ## [3.6.1] - 2026-01-15
 
-### Fixed - Critical Factual Corrections
+### Corregido - Correcciones Críticas de Datos
 
 Major audit identifying and correcting factual errors that could mislead users about Claude Code's actual behavior.
 
@@ -3381,7 +3381,7 @@ Major audit identifying and correcting factual errors that could mislead users a
 **Before**: Documented as "loading directories into context" / "focused context"
 **Reality**: Grants tool access to directories outside CWD (permissions only, no token impact)
 
-| File | Correction |
+| Archivo | Corrección |
 |------|------------|
 | guide/ultimate-guide.md | "focused context" → "allow tool access outside CWD" |
 | guide/cheatsheet.md | "Add directory" → "Allow access outside CWD" |
@@ -3393,7 +3393,7 @@ Major audit identifying and correcting factual errors that could mislead users a
 **Before**: Documented `excludePatterns` as a valid settings key
 **Reality**: Never existed - the correct syntax is `permissions.deny`
 
-| File | Correction |
+| Archivo | Corrección |
 |------|------------|
 | guide/ultimate-guide.md | New syntax + warning |
 | guide/data-privacy.md | New syntax + deprecation note |
@@ -3405,7 +3405,7 @@ Major audit identifying and correcting factual errors that could mislead users a
 **Before**: Documented as a file exclusion mechanism like `.gitignore`
 **Reality**: Not an official feature - use `permissions.deny` instead
 
-| File | Correction |
+| Archivo | Corrección |
 |------|------------|
 | guide/ultimate-guide.md | References → `permissions.deny` |
 | guide/data-privacy.md | Section removed |
@@ -3416,9 +3416,9 @@ Major audit identifying and correcting factual errors that could mislead users a
 **Before**: Implied Claude loads entire codebase or selectively loads directories
 **Reality**: Claude uses lazy loading - reads files on-demand via Read/Grep tools
 
-| File | Correction |
+| Archivo | Corrección |
 |------|------------|
-| guide/ultimate-guide.md | New section explaining lazy loading |
+| guide/ultimate-guide.md | Nueva sección explaining lazy loading |
 | guide/cheatsheet.md | "Giant context loads" → "Vague prompts" |
 | machine-readable/reference.yaml | "load giant context" → "bloated CLAUDE.md" |
 
@@ -3427,22 +3427,22 @@ Major audit identifying and correcting factual errors that could mislead users a
 **Before**: `--think`, `--think-hard`, `--ultrathink`, `--headless`, `--learn`, `--uc`, `--web` documented as official CLI flags
 **Reality**: These are SuperClaude framework extensions (prompt injection), NOT official Claude Code flags
 
-| Correction Type | Details |
+| Tipo de Corrección | Detalles |
 |-----------------|---------|
 | `--headless` | Replaced with `-p` (the actual flag for non-interactive mode) |
 | `--think` variants | Clarified as "prompt keywords", not CLI flags |
 | SuperClaude section | Added warning: "Non-official Extension" |
 | Cheatsheet | Think flags table reformatted as prompt keywords |
-| Decision tree | "Use --think" → "Use extended thinking prompts" |
+| Árbol de decisión | "Use --think" → "Use extended thinking prompts" |
 
 #### 6. `@` File Reference Behavior
 
 **Before**: "Claude loads file content automatically"
 **After**: "Signals Claude to read files on-demand via tools"
 
-### Added - Session Search Tool (`cs`)
+### Agregado - Session Search Tool (`cs`)
 
-**Problem solved**: After weeks of Claude Code usage, finding past conversations becomes painful:
+**Problema resuelto**: After weeks of Claude Code usage, finding past conversations becomes painful:
 - `claude --resume` is interactive (no search)
 - Sessions accumulate in `~/.claude/projects/`
 - No quick way to search "that session where I talked about auth"
@@ -3461,7 +3461,7 @@ cs -n 20              # More results
 
 **Performance comparison**:
 
-| Tool | List | Search | Deps | Resume cmd |
+| Herramienta | Listar | Buscar | Deps | Cmd de reanudación |
 |------|------|--------|------|------------|
 | `cs` (this script) | 15ms | 400ms | None | ✅ Shown |
 | claude-conversation-extractor | 230ms | 1.7s | Python | ❌ |
@@ -3469,7 +3469,7 @@ cs -n 20              # More results
 
 **Files created/modified**:
 
-| File | Description |
+| Archivo | Descripción |
 |------|-------------|
 | `examples/scripts/session-search.sh` | Script in repo (source) |
 | `examples/README.md` | Entry in Scripts table |
@@ -3478,7 +3478,7 @@ cs -n 20              # More results
 | `README.md:398-403` | Section "Utility Scripts" |
 | `machine-readable/reference.yaml` | `deep_dive.session_search` entry |
 
-**Installation** (local):
+**Instalación** (local):
 ```bash
 # Copy script
 cp examples/scripts/session-search.sh ~/.claude/scripts/cs
@@ -3489,11 +3489,11 @@ echo 'alias cs="~/.claude/scripts/cs"' >> ~/.zshrc
 source ~/.zshrc
 ```
 
-### Added - Security Documentation
+### Agregado - Documentación de Seguridad
 
-| File | Addition |
+| Archivo | Adición |
 |------|----------|
-| guide/security-hardening.md | Section 1.2 "Known Limitations of permissions.deny" |
+| guide/security-hardening.md | Section 1.2 "Known Limitaciones of permissions.deny" |
 
 **Content**:
 - Blocking matrix (Read/Edit/Write/Bash)
@@ -3501,7 +3501,7 @@ source ~/.zshrc
 - Recommended exhaustive config
 - Defense-in-depth strategy
 
-### Files Modified (15 total)
+### Archivos Modificados (15 en total)
 
 ```
 guide/ultimate-guide.md
@@ -3519,7 +3519,7 @@ quiz/questions/10-reference.yaml
 CHANGELOG.md
 ```
 
-### Root Cause Analysis
+### Análisis de Causa Raíz
 
 The factual errors originated from:
 1. **SuperClaude framework confusion**: User had `~/.claude/FLAGS.md` with custom flags that were documented as if official
@@ -3530,30 +3530,30 @@ The factual errors originated from:
 
 ## [3.6.0] - 2026-01-15
 
-### Added - Version Sync Infrastructure
+### Agregado - Infraestructura de Sincronización de Versiones
 
-Single source of truth for versioning across all documentation.
+Fuente única de verdad para el versionado en toda la documentación.
 
-#### New Files
+#### Archivos Nuevos
 - **VERSION** - Canonical version file (single source of truth)
 - **scripts/sync-version.sh** - Automated version synchronization script
   - `--check` mode for CI validation (exit 1 if mismatch)
   - Auto-fixes all 3.x.x versions across docs
   - macOS/Linux compatible
 
-#### Fixed
-- **Version inconsistencies resolved**:
+#### Corregido
+- **Inconsistencias de versión resueltas**:
   - guide/cheatsheet.md: 3.5.0 → 3.6.0
   - guide/ultimate-guide.md: 3.0.7, 3.5.0 → 3.6.0
   - machine-readable/reference.yaml: 3.5.0 → 3.6.0
 
 ---
 
-### Improved - README.md Navigation & Structure
+### Mejorado - Navegación y Estructura del README.md
 
-Documentation alignment and navigation improvements.
+Alineación de documentación y mejoras de navegación.
 
-#### README.md Updates
+#### Actualizaciones del README.md
 - **Repository Structure**: Added guide/workflows/, examples/modes/, examples/config/, examples/memory/
 - **Core Documentation**: Added 5 entries (methodologies.md, workflows/, data-privacy.md, security-hardening.md, observability.md)
 - **Slash Commands**: Added 4 commands (generate-tests, review-pr, git-worktree, validate-changes)
@@ -3569,37 +3569,37 @@ Documentation alignment and navigation improvements.
 
 ## [3.5.0] - 2026-01-14
 
-### Added - Development Methodologies & Workflows
+### Agregado - Metodologías de Desarrollo y Flujos de Trabajo
 
 Comprehensive documentation covering 15 structured development methodologies for AI-assisted development (2025-2026), with practical workflow guides.
 
-#### New Files
+#### Archivos Nuevos
 - **guide/methodologies.md** (NEW, ~400 lines) - Complete methodology reference:
   - 15 methodologies organized in 6-tier pyramid (Orchestration → Optimization)
   - BMAD, SDD, TDD, BDD, DDD, ATDD, CDD, FDD, Context Engineering, Eval-Driven, Multi-Agent, Iterative Loops, Prompt Engineering
-  - Decision tree for choosing the right approach
+  - Árbol de decisión for choosing the right approach
   - SDD tools reference (Spec Kit, OpenSpec, Specmatic)
   - Combination patterns by project type
   - Claude Fit ratings for each methodology
 
-- **guide/workflows/** (NEW directory, 4 files, ~700 lines total):
+- **guide/workflows/** (NEW directory, 4 files, ~700 líneas en total):
   - **tdd-with-claude.md** - Test-Driven Development workflow with Claude-specific prompting patterns
   - **spec-first.md** - Spec-First Development (SDD) adapted for CLAUDE.md
   - **plan-driven.md** - Effective use of /plan mode
   - **iterative-refinement.md** - Prompt → Observe → Reprompt loops
 
-#### Guide Updates
+#### Actualizaciones de la Guía
 - **guide/ultimate-guide.md** - Section 9.14 "Development Methodologies" (NEW, ~60 lines):
-  - Quick decision tree for workflow selection
+  - Quick árbol de decisión for workflow selection
   - 4 core workflows summary table
   - 15 methodologies reference table
   - SDD tools overview
   - Combination patterns by situation
 
-#### Navigation Updates
+#### Actualizaciones de Navegación
 - **guide/README.md** - Contents table updated with methodologies.md and workflows/
 
-### Sources
+### Fuentes
 - Anthropic Engineering Blog (claude-code-best-practices, context-engineering)
 - GitHub (Spec Kit official announcement)
 - Martin Fowler (SDD essays)
@@ -3607,20 +3607,20 @@ Comprehensive documentation covering 15 structured development methodologies for
 - Specmatic.io
 - Community production reports (2025-2026)
 
-### Stats
-- 5 new files created (~1,100 lines total)
-- 2 files modified (ultimate-guide.md, guide/README.md)
-- Focus on practical, actionable workflows over theory
+### Estadísticas
+- 5 new archivos creados (~1,100 líneas en total)
+- 2 archivos modificados (ultimate-guide.md, guide/README.md)
+- Enfoque en practical, actionable workflows over theory
 
 ---
 
 ## [3.4.0] - 2026-01-14
 
-### Added - Architecture & Internals Documentation
+### Agregado - Documentación de Arquitectura e Internos
 
 New comprehensive documentation explaining how Claude Code works internally, based on official Anthropic sources and verified community analysis.
 
-#### New Files
+#### Archivos Nuevos
 - **guide/architecture.md** (NEW, ~800 lines) - Complete technical deep-dive:
   - The Master Loop (`while(tool_call)` architecture)
   - The Tool Arsenal (8 core tools: Bash, Read, Edit, Write, Grep, Glob, Task, TodoWrite)
@@ -3631,12 +3631,12 @@ New comprehensive documentation explaining how Claude Code works internally, bas
   - The Edit Tool internals (exact match → fuzzy matching)
   - Session Persistence (--resume, --continue)
   - Philosophy: "Less Scaffolding, More Model"
-  - Claude Code vs Alternatives comparison table
+  - Claude Code vs Alternatives tabla comparativa
   - Sources with explicit confidence levels (Tier 1/2/3)
   - Appendix: What We Don't Know (transparency about gaps)
   - 5 ASCII diagrams (Master Loop, Context Budget, Sub-Agent, Permission Layers, MCP)
 
-#### Guide Updates
+#### Actualizaciones de la Guía
 - **guide/ultimate-guide.md** - Section 2.7 "Under the Hood" (NEW, ~100 lines):
   - Summary of architecture concepts with ASCII diagram
   - Links to full architecture.md for deep dives
@@ -3647,7 +3647,7 @@ New comprehensive documentation explaining how Claude Code works internally, bas
   - 5-row table with key architecture concepts
   - Link to architecture.md for deep dive
 
-#### Navigation Updates
+#### Actualizaciones de Navegación
 - **README.md** - Core Documentation table + Repository Structure updated
 - **guide/README.md** - Contents table updated with architecture.md
 - **machine-readable/reference.yaml** - New `architecture:` section + deep_dive refs
@@ -3656,21 +3656,21 @@ New comprehensive documentation explaining how Claude Code works internally, bas
 - **tools/onboarding-prompt.md** - Related Resources updated
 - **examples/README.md** - Footer reference added
 
-### Sources
+### Fuentes
 - Tier 1 (Official): anthropic.com/engineering/claude-code-best-practices, code.claude.com/docs
 - Tier 2 (Verified): PromptLayer analysis, community observations
 - Tier 3 (Inferred): Marked with confidence levels
 
-### Stats
-- 1 new file created (architecture.md, ~800 lines)
-- 10 files modified (navigation, versioning)
-- Focus on transparency about Claude Code internals with source citations
+### Estadísticas
+- 1 new archivo creado (architecture.md, ~800 lines)
+- 10 archivos modificados (navigation, versioning)
+- Enfoque en transparency about Claude Code internals with source citations
 
 ---
 
 ## [3.3.1] - 2026-01-14
 
-### Changed
+### Cambiado
 - **IDEAS.md** - Consolidated and curated research topics
   - High Priority: Unified "MCP Security Hardening" (merged 3 overlapping topics)
   - Medium Priority: Kept CI/CD Workflows Gallery + MCP Server Catalog
@@ -3678,20 +3678,20 @@ New comprehensive documentation explaining how Claude Code works internally, bas
   - Discarded: Added 6 topics already covered in guide (prompt engineering, context optimization, task decomposition, agent architecture, case studies, tool comparisons)
   - Technical writer agent validation of all ideas against reference.yaml
 
-### Stats
+### Estadísticas
 - IDEAS.md reduced from 12 research topics to 4 actionable items
 - Discarded section expanded from 3 to 16 entries with clear justifications
-- Focus on actionable research vs theoretical exploration
+- Enfoque en actionable research vs theoretical exploration
 
 ---
 
 ## [3.3.0] - 2026-01-14
 
-### Added - LLM Handbook Integration + Google Agent Whitepaper
+### Agregado - Integración del Manual LLM + Whitepaper de Agentes de Google
 
 This release combines learnings from the LLM Engineers Handbook (guardrails, observability, evaluation) and Google's Agent Whitepaper (context triage, security patterns, validation checklists).
 
-#### Advanced Guardrails
+#### Guardarraíles Avanzados
 - **examples/hooks/bash/prompt-injection-detector.sh** - PreToolUse hook detecting:
   - Role override attempts ("ignore previous instructions", "you are now")
   - Jailbreak patterns ("DAN mode", "developer mode")
@@ -3710,7 +3710,7 @@ This release combines learnings from the LLM Engineers Handbook (guardrails, obs
   - Catches secrets before they appear in responses or commits
   - Detects: OpenAI/Anthropic/AWS keys, GitHub tokens, database URLs
 
-#### Observability & Monitoring
+#### Observabilidad y Monitoreo
 - **examples/hooks/bash/session-logger.sh** - PostToolUse operation logging:
   - JSONL format to `~/.claude/logs/activity-YYYY-MM-DD.jsonl`
   - Token estimation, project tracking, session IDs
@@ -3720,9 +3720,9 @@ This release combines learnings from the LLM Engineers Handbook (guardrails, obs
   - Tool usage and project breakdowns
 - **guide/observability.md** - Full observability documentation (~180 lines):
   - Setup instructions, cost tracking, patterns
-  - Limitations clearly documented
+  - Limitaciones clearly documented
 
-#### LLM-as-a-Judge Evaluation
+#### Evaluación LLM-como-Juez
 - **examples/agents/output-evaluator.md** - Quality gate agent (Haiku):
   - Scores: Correctness, Completeness, Safety (0-10)
   - Verdicts: APPROVE, NEEDS_REVIEW, REJECT
@@ -3735,7 +3735,7 @@ This release combines learnings from the LLM Engineers Handbook (guardrails, obs
   - Cost: ~$0.01-0.05/commit (Haiku)
   - Bypass with `--no-verify` or `CLAUDE_SKIP_EVAL=1`
 
-#### Google Agent Whitepaper Integration
+#### Integración del Whitepaper de Agentes de Google
 - **guide/ultimate-guide.md Section 2.2.4** - Context Triage Guide (NEW):
   - What to keep vs evacuate when approaching context limits
   - Priority matrix: Critical (current task) → Important (recent decisions) → Evacuate (old context)
@@ -3754,17 +3754,17 @@ This release combines learnings from the LLM Engineers Handbook (guardrails, obs
   - Mitigation strategies and trust verification patterns
 - **guide/ultimate-guide.md Section 3.3.3** - Session vs Memory (NEW):
   - Clarifies session context (ephemeral) vs persistent memory (Serena write_memory)
-  - When to use each for long-running projects
+  - Cuándo usar each for long-running projects
   - Recovery patterns after context limits
 
-### Changed
+### Cambiado
 - **examples/hooks/README.md** - Added "Advanced Guardrails" section with all new hooks
 - **examples/README.md** - Updated index with all new files
 - **guide/README.md** - Added observability.md to contents
 
-### Stats
-- 10 new files created
-- 8 files modified
+### Estadísticas
+- 10 new archivos creados
+- 8 archivos modificados
 - 5 new guide sections added
 - Focus: Production LLM patterns + Security hardening + Context management
 
@@ -3772,7 +3772,7 @@ This release combines learnings from the LLM Engineers Handbook (guardrails, obs
 
 ## [3.2.0] - 2026-01-14
 
-### Added
+### Agregado
 - **guide/data-privacy.md** - Comprehensive data privacy documentation (NEW, ~200 lines)
   - TL;DR retention table: 5 years (default) | 30 days (opt-out) | 0 (Enterprise ZDR)
   - Data flow diagram showing what leaves your machine
@@ -3813,14 +3813,14 @@ This release combines learnings from the LLM Engineers Handbook (guardrails, obs
 - **guide/cheatsheet.md** - Golden Rule #7 added
   - "Know what's sent — prompts, files, MCP results → Anthropic"
 
-### Stats
-- 2 new files created (data-privacy.md, privacy-warning.sh)
-- 8 files modified (README, guide, cheatsheet, audit-scan, check-claude, onboarding, audit-prompt)
-- Focus on user awareness of data retention and actionable opt-out
+### Estadísticas
+- 2 new archivos creados (data-privacy.md, privacy-warning.sh)
+- 8 archivos modificados (README, guide, cheatsheet, audit-scan, check-claude, onboarding, audit-prompt)
+- Enfoque en user awareness of data retention and actionable opt-out
 
 ## [3.1.0] - 2026-01-13
 
-### Changed
+### Cambiado
 - **Major repository restructuring** - Reorganized 15 root files into 4 thematic directories
   - `guide/` - Core documentation (ultimate-guide.md, cheatsheet.md, adoption-approaches.md)
   - `tools/` - Interactive utilities (audit-prompt.md, onboarding-prompt.md, mobile-access.md)
@@ -3837,42 +3837,42 @@ This release combines learnings from the LLM Engineers Handbook (guardrails, obs
 - **150+ internal links updated** across all documentation files
 - **Deleted** empty `to-ignore/` directory
 
-### Added
+### Agregado
 - `guide/README.md` - Index for core documentation folder
 - `tools/README.md` - Index for interactive utilities folder
 - `machine-readable/README.md` - Index for LLM consumption folder
 - `exports/README.md` - Index for generated outputs folder
 
-### Stats
+### Estadísticas
 - 10 files moved to new locations
-- 4 new README.md files created
+- 4 new README.md archivos creados
 - 150+ links updated
 - Navigation significantly improved
 
 ## [3.0.7] - 2026-01-13
 
-### Added
+### Agregado
 - **mobile-access-setup.md** - Mobile access guide for Claude Code (NEW, WIP/UNTESTED)
   - Problem statement: Claude Code lacks native session relay/sync across devices
   - Solution: ttyd + Tailscale for ToS-safe mobile access
   - Complete setup script with tmux for persistent sessions
   - Security considerations and ToS compliance notes
   - Alternatives comparison (Happy Coder, Claude Code Web, tmux+SSH)
-  - Troubleshooting guide
+  - Solución de problemas guide
   - Marked as WIP/UNTESTED - community feedback welcome
 
 - **README.md** - Added mobile access guide to navigation table
   - New row: "Want mobile access to Claude Code" → Mobile Access Setup → WIP
 
-### Stats
-- 1 new file created (mobile-access-setup.md, ~300 lines)
-- 2 files modified (README.md, cheatsheet-en.md version bump)
-- Focus on ToS-safe remote access without third-party wrappers
+### Estadísticas
+- 1 new archivo creado (mobile-access-setup.md, ~300 lines)
+- 2 archivos modificados (README.md, cheatsheet-en.md incremento de versión)
+- Enfoque en ToS-safe remote access without third-party wrappers
 
 ## [3.0.6] - 2026-01-13
 
-### Changed
-- **Documentation honesty overhaul** - Removed marketing language and unverified claims
+### Cambiado
+- **Revisión de honestidad de la documentación** - Se eliminó lenguaje de marketing y afirmaciones no verificadas
   - **README.md** (~12 edits):
     - Added transparency disclaimer after badges
     - Changed "Transform...superpower" → factual description of content
@@ -3898,14 +3898,14 @@ This release combines learnings from the LLM Engineers Handbook (guardrails, obs
     - Added "What We Don't Know Yet" section
     - Changed prescriptive language to tentative observations
 
-### Stats
-- 3 files modified (README.md, english-ultimate-claude-code-guide.md, cheatsheet-en.md)
+### Estadísticas
+- 3 archivos modificados (README.md, english-ultimate-claude-code-guide.md, cheatsheet-en.md)
 - ~30 edits removing invented percentages, times, and marketing claims
-- Focus on honest, qualified observations over false authority
+- Enfoque en honest, qualified observations over false authority
 
 ## [3.0.5] - 2026-01-13
 
-### Added
+### Agregado
 - **adoption-approaches.md** - Comprehensive adoption philosophy guide (NEW, ~355 lines)
   - Addresses community feedback: "turnkey setup" vs "autonomous learning" approaches
   - **Decision Tree** for immediate routing based on context (time, team size, uniqueness)
@@ -3916,20 +3916,20 @@ This release combines learnings from the LLM Engineers Handbook (guardrails, obs
   - **Team Size Guidelines** with config structures for solo/4-10/10+ developers
   - **Scenario Decisions**: CTO evaluation, team disagreements, inherited configs, upgrade triggers
   - **Quick Reference**: daily commands table + cost-conscious model selection
-  - Aligns with `claude-code-reference.yaml` patterns (decision trees, line refs, context zones)
+  - Aligns with `claude-code-reference.yaml` patterns (árbol de decisións, line refs, context zones)
 
-### Changed
+### Cambiado
 - **README.md** - Added adoption guide to "Not Sure Where to Start?" navigation table
   - New row: "Choosing turnkey vs. autonomous approach" → Adoption Guide → 5 min
 
-### Stats
-- 1 new file created (adoption-approaches.md, ~355 lines)
-- 1 file modified (README.md, +1 line)
-- Focus on helping users choose the right adoption strategy for their context
+### Estadísticas
+- 1 new archivo creado (adoption-approaches.md, ~355 lines)
+- 1 archivo modificado (README.md, +1 line)
+- Enfoque en helping users choose the right adoption strategy for their context
 
 ## [3.0.4] - 2026-01-13
 
-### Added
+### Agregado
 - **examples/commands/diagnose.md** - Interactive troubleshooting assistant (NEW)
   - Bilingual support (FR/EN) with automatic language detection
   - 12 problem categories: permissions, MCP servers, config, performance, installation, agents/skills
@@ -3939,19 +3939,19 @@ This release combines learnings from the LLM Engineers Handbook (guardrails, obs
   - Common patterns documented: repeated permission prompts, MCP not found, context saturation
   - Usage: Copy to `~/.claude/commands/` then invoke with `/diagnose`
 
-### Changed
+### Cambiado
 - **README.md** - Added `/diagnose` to commands table and navigation
 - **examples/README.md** - Added `/diagnose` to commands index
-- **cheatsheet-en.md** - Version bump to 3.0.4
+- **cheatsheet-en.md** - Incremento de versión to 3.0.4
 
-### Stats
-- 1 new file created (diagnose.md, ~210 lines)
-- 3 files modified (README.md, examples/README.md, cheatsheet-en.md)
-- Focus on self-service troubleshooting for common Claude Code issues
+### Estadísticas
+- 1 new archivo creado (diagnose.md, ~210 lines)
+- 3 archivos modificados (README.md, examples/README.md, cheatsheet-en.md)
+- Enfoque en self-service troubleshooting for common Claude Code issues
 
 ## [3.0.3] - 2026-01-13
 
-### Enhanced
+### Mejorado
 - **audit-scan.sh v2.0** - Major improvements based on community feedback (2 test projects)
   - **P0.1: MCP Detection globale** - Now detects both project-specific AND global MCPs from `~/.claude.json`
     - Previously only checked `projects[path].mcpServers`, now also checks top-level `mcpServers`
@@ -3998,19 +3998,19 @@ This release combines learnings from the LLM Engineers Handbook (guardrails, obs
     - Warning for documented but unconfigured MCPs
     - Recommendations displayed with 💡 icon
 
-### Fixed
+### Corregido
 - **audit-scan.sh** - `ALL_DEPS` unbound variable error when running outside Node.js projects
   - Initialized `ALL_DEPS=""` before conditional blocks
 
-### Stats
-- 1 file modified (audit-scan.sh, ~200 lines added/modified)
+### Estadísticas
+- 1 archivo modificado (audit-scan.sh, ~200 líneas agregadas/modified)
 - Integration detection improved from ~25 to ~60 packages
 - MCP detection now covers all configuration locations
 - Based on feedback from Native Spaces (venue booking) and Méthode Aristote (EdTech) projects
 
 ## [3.0.2] - 2026-01-12
 
-### Added
+### Agregado
 - **personalized-onboarding-prompt.md** - Interactive onboarding prompt (~200 lines)
   - Multilingual support: User chooses preferred language first
   - 3 experience levels: Beginner (🟢), Intermediate (🟡), Power User (🔴)
@@ -4022,34 +4022,34 @@ This release combines learnings from the LLM Engineers Handbook (guardrails, obs
 - **README.md** - Added onboarding prompt to "Not Sure Where to Start?" table
   - New row: "Want a guided tour" → Personalized Onboarding → ~15 min
 
-### Stats
-- 1 new file created (personalized-onboarding-prompt.md, ~200 lines)
-- 1 file modified (README.md)
-- Focus on accessible, multilingual onboarding experience
+### Estadísticas
+- 1 new archivo creado (personalized-onboarding-prompt.md, ~200 lines)
+- 1 archivo modificado (README.md)
+- Enfoque en accessible, multilingual onboarding experience
 
 ## [3.0.1] - 2026-01-12
 
-### Added
+### Agregado
 - **Custom Statusline Setup** documentation
-  - New section in `english-ultimate-claude-code-guide.md` (lines 990-1027)
+  - Nueva sección in `english-ultimate-claude-code-guide.md` (lines 990-1027)
   - [ccstatusline](https://github.com/sirmalloc/ccstatusline) as recommended solution
   - Enhanced statusline displays: model, git branch, file changes (+/-), context metrics
   - Custom script option with JSON stdin format
   - `/statusline` command reference for auto-generation
   - Added to `cheatsheet-en.md` (lines 130-133)
 
-### Stats
-- 2 files modified (english-ultimate-claude-code-guide.md ~38 lines, cheatsheet-en.md ~4 lines)
-- Focus on developer experience and terminal customization
+### Estadísticas
+- 2 archivos modificados (english-ultimate-claude-code-guide.md ~38 lines, cheatsheet-en.md ~4 lines)
+- Enfoque en developer experience and terminal customization
 
 ## [3.0.0] - 2026-01-12
 
-### Added
+### Agregado
 - **quiz/** - Interactive CLI quiz to test Claude Code knowledge (MAJOR FEATURE)
   - 159 curated questions across 10 categories (matching guide sections)
   - 4 user profiles: Junior (15q), Senior (20q), Power User (25q), PM (10q)
   - Immediate feedback with explanations and documentation links
-  - Score tracking with category breakdown and weak area identification
+  - Puntuación tracking with category breakdown and weak area identification
   - Session persistence to `~/.claude-quiz/` for progress history
   - Replay options: retry wrong questions or start fresh quiz
   - Optional dynamic question generation via `claude -p`
@@ -4060,7 +4060,7 @@ This release combines learnings from the LLM Engineers Handbook (guardrails, obs
   - Collapsible example session showing quiz flow
   - Links to quiz documentation and contribution template
 
-### Files Created
+### Archivos Creados
 ```
 quiz/
 ├── package.json           # Node.js config
@@ -4071,7 +4071,7 @@ quiz/
 │   ├── prompts.js         # User prompts (inquirer)
 │   ├── questions.js       # YAML loading + filtering
 │   ├── quiz.js            # Quiz engine
-│   ├── score.js           # Score tracking
+│   ├── score.js           # Puntuación tracking
 │   ├── session.js         # Persistence
 │   └── dynamic.js         # claude -p generation
 ├── questions/             # 10 YAML files (159 questions)
@@ -4079,14 +4079,14 @@ quiz/
     └── question-template.yaml
 ```
 
-### Stats
+### Estadísticas
 - 20+ new files
 - 159 questions covering all guide sections
 - New learning tool for the community
 
 ## [2.9.9] - 2026-01-12
 
-### Enhanced
+### Mejorado
 - **audit-scan.sh** - SSoT refactor warning
   - New `needs_ssot_refactor` flag: true if CLAUDE.md >100 lines with 0 @references
   - Human output shows red warning suggesting SSoT pattern (split into @docs/)
@@ -4099,13 +4099,13 @@ quiz/
   - If CLAUDE.md exists: suggest 3-5 improvements instead of full template
   - Agents/commands suggestions must not duplicate existing ones
 
-### Stats
-- 2 files modified
+### Estadísticas
+- 2 archivos modificados
 - Audit now provides targeted, incremental recommendations
 
 ## [2.9.8] - 2026-01-12
 
-### Enhanced
+### Mejorado
 - **audit-scan.sh** - Enhanced stack detection with detailed breakdown
   - Now detects: runtime, framework, test runner, bundler, database/ORM
   - Generic integration detection from package.json (auth, payments, AI, monitoring, etc.)
@@ -4118,42 +4118,42 @@ quiz/
   - CLAUDE.md template increased from ~60 to ~100 lines
   - Added integration-aware suggestions in output description
 
-### Fixed
+### Corregido
 - **audit-scan.sh** - jq fallback now works for MCP detection in ~/.claude.json
 
-### Stats
-- 2 files modified (audit-scan.sh ~150 lines added, README.md prompt updated)
+### Estadísticas
+- 2 archivos modificados (audit-scan.sh ~150 líneas agregadas, README.md prompt updated)
 - Detects 25+ common integrations (Clerk, Stripe, OpenAI, Sentry, etc.)
 
 ## [2.9.7] - 2026-01-12
 
-### Enhanced
+### Mejorado
 - **README.md** - Deep Audit now context-aware
   - Full Audit command now reads project's README.md, CLAUDE.md, and .claude/CLAUDE.md
   - Claude analyzes business domain to provide tailored recommendations
   - Domain-specific suggestions (EdTech → session agents, E-commerce → inventory commands)
   - Privacy notice: all data stays local, nothing sent back to repo
 
-### Stats
-- 1 file modified (README.md)
+### Estadísticas
+- 1 archivo modificado (README.md)
 - Deep Audit now provides personalized, domain-aware recommendations
 
 ## [2.9.6] - 2026-01-12
 
-### Fixed
+### Corregido
 - **audit-scan.sh** - Count files recursively in subfolders
   - Commands in subfolders (e.g., `commands/tech/`, `commands/product/`) now counted
   - Split into `count_md_files()` for .md and `count_script_files()` for hooks (.sh/.js/.py/.ts)
   - Excludes README.md from counts
   - Bug found: Was reporting 0 commands when 10 existed in subfolders
 
-### Stats
-- 1 file modified (audit-scan.sh, ~15 lines)
+### Estadísticas
+- 1 archivo modificado (audit-scan.sh, ~15 lines)
 - Critical fix for accurate extension counting
 
 ## [2.9.5] - 2026-01-12
 
-### Added
+### Agregado
 - **README.md** - Deep Audit section with one-liner commands
   - New row in "Not Sure Where to Start?" table
   - `🔬 Deep Audit` section with two options:
@@ -4161,30 +4161,30 @@ quiz/
     - Full Audit (~30 sec): Downloads YAML reference + scan for comprehensive analysis
   - Outputs: Health score, prioritized findings, CLAUDE.md template, suggested extensions
 
-### Stats
-- 1 file modified (README.md, ~35 lines added)
-- Focus on one-command personalized audit experience
+### Estadísticas
+- 1 archivo modificado (README.md, ~35 líneas agregadas)
+- Enfoque en one-command personalized audit experience
 
 ## [2.9.4] - 2026-01-12
 
-### Added
+### Agregado
 - **examples/modes/** - New folder for behavioral modes
   - `MODE_Learning.md` - Complete Learning Mode ready to copy to `~/.claude/`
-  - `README.md` - Installation guide with SuperClaude framework reference
+  - `README.md` - Instalación guide with SuperClaude framework reference
 - **examples/README.md** - Updated with modes folder and templates
 
-### Stats
-- 2 new files created (MODE_Learning.md, modes/README.md)
-- 1 file modified (examples/README.md)
-- Focus on making SuperClaude Learning Mode plug-and-play
+### Estadísticas
+- 2 new archivos creados (MODE_Learning.md, modes/README.md)
+- 1 archivo modificado (examples/README.md)
+- Enfoque en making SuperClaude Learning Mode plug-and-play
 
 ## [2.9.3] - 2026-01-12
 
-### Added
+### Agregado
 - **README.md** - LLM Reference section with curl one-liner
   - New row in "Not Sure Where to Start?" table
   - `🤖 LLM Reference` section with instant curl command
-  - Use cases: ChatGPT/Claude/Gemini context, system prompts, `@` reference
+  - Caso de usos: ChatGPT/Claude/Gemini context, system prompts, `@` reference
   - Clarification that YAML points to line numbers in full guide for deep dives
 - **english-ultimate-claude-code-guide.md** - Learning Mode documentation (~136 lines)
   - SuperClaude Behavioral Modes overview table
@@ -4198,16 +4198,16 @@ quiz/
   - `decide` section: learning flag
   - `cli` section: --learn, --learn focus:X, --no-learn flags
 
-### Stats
-- 3 files modified (README.md, english-ultimate-claude-code-guide.md, claude-code-reference.yaml)
-- ~150 lines added across files
-- Focus on LLM context sharing and SuperClaude Learning Mode documentation
+### Estadísticas
+- 3 archivos modificados (README.md, english-ultimate-claude-code-guide.md, claude-code-reference.yaml)
+- ~150 líneas agregadas across files
+- Enfoque en LLM context sharing and SuperClaude Learning Mode documentation
 
 ## [2.9.2] - 2026-01-12
 
-### Added
+### Agregado
 - **claude-code-reference.yaml** - Machine-optimized LLM index (~2K tokens)
-  - **Decision tree** as first section (most used lookup)
+  - **Árbol de decisión** as first section (most used lookup)
   - **Prompting formula** (WHAT/WHERE/HOW/VERIFY pattern)
   - **38 deep_dive line references** to english-ultimate-claude-code-guide.md
   - 22 sections covering: commands, shortcuts, CLI flags, context management, memory files, MCP servers, think levels, cost optimization, anti-patterns, troubleshooting
@@ -4216,15 +4216,15 @@ quiz/
 - **README.md** - Added LLM Reference row in Core Documentation table
 - **llms.txt** - Added Machine-Optimized Reference section with YAML file description
 
-### Stats
-- 1 new file created (claude-code-reference.yaml, 282 lines)
-- 2 files modified (README.md, llms.txt)
-- Use case: Claude Code self-reference for fast user question answering
+### Estadísticas
+- 1 new archivo creado (claude-code-reference.yaml, 282 lines)
+- 2 archivos modificados (README.md, llms.txt)
+- Caso de uso: Claude Code self-reference for fast user question answering
 
 ## [2.9.1] - 2026-01-12
 
-### Fixed
-- **Cheatsheet completeness audit** (cheatsheet-en.md, ~15 lines modified)
+### Corregido
+- **Cheatsheet completeness audit** (cheatsheet-en.md, ~15 líneas modificadas)
   - **Missing commands added**:
     - `/execute` - Exit Plan Mode (counterpart to `/plan`)
     - `/model` - Switch model (sonnet/opus/opusplan)
@@ -4244,15 +4244,15 @@ quiz/
     - `/status` vs `/context` descriptions clarified (session state vs detailed token breakdown)
   - Cheatsheet version: 2.8 → 2.8.1
 
-### Stats
-- 1 file modified (cheatsheet-en.md)
-- Audit coverage improved from ~36% to ~85% of documented commands
+### Estadísticas
+- 1 archivo modificado (cheatsheet-en.md)
+- Cobertura de auditoría mejorada from ~36% to ~85% of documented commands
 - Format preserved: 377 lines, 1-page printable maintained
 
 ## [2.9.0] - 2026-01-12
 
-### Fixed
-- **MCP detection bug in audit-scan.sh** (~60 lines modified)
+### Corregido
+- **MCP detection bug in audit-scan.sh** (~60 líneas modificadas)
   - **Root cause**: Script searched for `~/.claude/mcp.json` which doesn't exist
   - **Actual location**: Claude Code stores MCP config in `~/.claude.json` under `projects.<path>.mcpServers`
   - **Solution**: Multi-source detection with priority:
@@ -4265,7 +4265,7 @@ quiz/
   - **Root cause**: `grep -c ... || echo "0"` could produce double output
   - **Solution**: Rewritten `count_pattern()` function to properly capture and return count
 
-### Changed
+### Cambiado
 - **audit-scan.sh** enhanced (~50 lines)
   - Added `MCP_SOURCE` variable to track where MCP config was found
   - Added `MCP_COUNT` variable for server count
@@ -4277,14 +4277,14 @@ quiz/
   - Glossary: Updated MCP definition to explain config locations
   - Version: 2.8 → 2.9
 
-### Stats
-- 2 files modified (audit-scan.sh, claude-setup-audit-prompt.md)
+### Estadísticas
+- 2 archivos modificados (audit-scan.sh, claude-setup-audit-prompt.md)
 - Bug impact: Scripts now correctly detect MCP servers (was showing "No MCP" even when configured)
 - Tested: Verified on Méthode Aristote project with 9 MCP servers
 
 ## [2.8.0] - 2026-01-11
 
-### Added
+### Agregado
 - **Verified CLI commands and flags from Medium article analysis** (~61 lines)
   - **Section 1.1 "Updating Claude Code"** (lines 210-241)
     - `claude update` command - Check and install available updates
@@ -4311,34 +4311,34 @@ quiz/
   - Added Prerequisites section (Node.js, API key, cost estimate)
   - Outcome-based Guide Navigation ("After this, you can...")
   - Consolidated PDFs/DeepWiki into collapsible `<details>` section
-  - Shortened Windows disclaimer (5 lines → 1 line)
+  - Shortened Aviso sobre Windows (5 lines → 1 line)
   - Added GitHub Actions section to Production-Ready Examples
 - **examples/README.md catalog completion**
   - Added `github-actions/` folder to Structure table (3 CI/CD workflows)
   - Added `workflows/` folder to Structure table (database branch setup)
   - Complete Templates Index with all 9 example categories
 
-### Changed
-- **Verification methodology improvements**
+### Cambiado
+- **Mejoras en la metodología de verificación**
   - All additions verified via `claude --help` output or direct user testing
   - Rejected 6+ unverified elements from Medium article (false positives and non-existent commands)
   - Avoided documenting 16 already-present elements (prevented redundancy)
-  - Maintained guide credibility by only adding 100% confirmed features
+  - Se mantuvo la credibilidad de la guía by only adding 100% confirmed features
 - **README.md restructured** for better first-time user experience
   - Clear decision support for new users ("Not Sure Where to Start?")
   - Audit tool more discoverable (moved from buried position)
   - Professional AI disclosure without being apologetic
 
-### Stats
-- Guide expanded from 8,787 to 8,848 lines (+61 lines, +0.7%)
-- 6 sections modified (Installation, Commands Table, CLI Flags, Troubleshooting, README, examples/README)
-- Focus on maintenance commands, structured output, rapid diagnostics, and navigation UX
+### Estadísticas
+- Guía expandida de 8,787 to 8,848 lines (+61 lines, +0.7%)
+- 6 sections modified (Instalación, Commands Table, CLI Flags, Solución de problemas, README, examples/README)
+- Enfoque en maintenance commands, structured output, rapid diagnostics, and navigation UX
 - Verification ratio: 7 confirmed additions / 22 rejected claims (~32% valid from source article)
 - README improvements: Decision Helper, Audit visibility, GitHub Actions showcase
 
 ## [2.7.0] - 2026-01-11
 
-### Added
+### Agregado
 - **Audit optimization with bash scanning** (~350 lines across 4 files)
   - **examples/scripts/audit-scan.sh** (NEW, ~230 lines)
     - Fast Claude Code setup scanner with dual output modes
@@ -4349,7 +4349,7 @@ quiz/
     - Quality pattern checks: security hooks (PreToolUse), SSoT references (@refs), MCP servers
     - Performance: ~80% faster than file-reading approach (~2s vs ~30s)
     - Token efficiency: ~90% reduction (~500 tokens vs ~5000 tokens)
-  - **claude-setup-audit-prompt.md Phase 1-2 rewrite** (~120 lines modified)
+  - **claude-setup-audit-prompt.md Phase 1-2 rewrite** (~120 líneas modificadas)
     - Phase 1.1 "Quick Configuration Scan" replaced file reads with bash commands
     - Phase 1.2 "Quality Pattern Checks" uses grep/wc/find for targeted validation
     - Phase 1.3 references external audit-scan.sh for comprehensive scanning
@@ -4367,22 +4367,22 @@ quiz/
     - Option 2: Claude-powered analysis referencing audit prompt
     - Clear usage instructions for both `--json` and default modes
 
-### Changed
-- **Version alignment** across documentation
+### Cambiado
+- **Alineación de versiones** across documentation
   - README.md: Version 2.6 → 2.7
   - english-ultimate-claude-code-guide.md: Already at 2.7
   - claude-setup-audit-prompt.md: Version 2.1 → 2.2
 
-### Stats
-- 1 new file created (audit-scan.sh, ~230 lines)
-- 4 files modified (claude-setup-audit-prompt.md, examples/README.md, README.md, CHANGELOG.md)
+### Estadísticas
+- 1 new archivo creado (audit-scan.sh, ~230 lines)
+- 4 archivos modificados (claude-setup-audit-prompt.md, examples/README.md, README.md, CHANGELOG.md)
 - Performance improvement: 80% faster scanning, 90% token reduction
-- Focus on efficiency, developer experience, and programmatic auditing
+- Enfoque en efficiency, developer experience, and programmatic auditing
 - Script supports both human-readable and machine-readable (JSON) output
 
 ## [2.6.0] - 2026-01-11
 
-### Added
+### Agregado
 - **Section 8.5: Plugin System** (~245 lines, comprehensive documentation)
   - **Plugin System fundamentals** (lines 4836-5073)
     - What are plugins: packaged agents, skills, commands, domain-specific tooling
@@ -4390,7 +4390,7 @@ quiz/
     - Marketplace management: add, list, update, remove marketplaces
     - Using plugins workflow from marketplace to session usage
     - Plugin session loading with `--plugin-dir` flag for testing
-  - **When to Use Plugins** decision matrix
+  - **When to Use Plugins** matriz de decisión
     - Team workflows: Share standardized agents/skills via private marketplace
     - Domain expertise: Pre-built security, accessibility, performance plugins
     - Repeating patterns: Package custom workflows for reuse
@@ -4399,7 +4399,7 @@ quiz/
     - Directory structure with manifest (plugin.json)
     - Example security-audit plugin manifest
     - Validation command: `claude plugin validate ./my-plugin`
-  - **Plugin vs. MCP Server** comparison table
+  - **Plugin vs. MCP Server** tabla comparativa
     - Plugin = "How Claude thinks" (workflows, specialized agents)
     - MCP Server = "What Claude can do" (tools, external systems)
     - Clear guidance on when to use which
@@ -4410,7 +4410,7 @@ quiz/
     - Team Code Standards Plugin (private marketplace)
     - Security Audit Suite (community plugin)
     - Accessibility Testing (a11y plugin with WCAG compliance)
-  - **Troubleshooting** guide
+  - **Solución de problemas** guide
     - Plugin not found after install
     - Plugin conflicts resolution
     - Plugin not loading in session
@@ -4423,29 +4423,29 @@ quiz/
 - **Plugin flag** in Section 10.3 CLI Flags Reference (line 7782)
   - `--plugin-dir`: Load plugins from directory (repeatable flag)
 
-### Changed
+### Cambiado
 - **Table of Contents updated** (line 147)
   - Added [8.5 Plugin System](#85-plugin-system) entry
 - **Section 8 Quick Jump navigation enhanced** (line 4530)
   - Added Plugin System link to quick navigation bar
 - **TL;DR Power Features table** (line 80)
   - Added "Plugins: Community-created extension packages" row
-- **Version alignment** across documentation
+- **Alineación de versiones** across documentation
   - english-ultimate-claude-code-guide.md: Version 2.5 → 2.6
   - README.md: Version 2.5 → 2.6
 
-### Stats
-- Guide expanded from 8,545 to 8,787 lines (+242 lines, +2.8%)
+### Estadísticas
+- Guía expandida de 8,545 to 8,787 lines (+242 lines, +2.8%)
 - Plugin System section: ~245 lines of comprehensive documentation
 - 1 keyboard shortcut clarified (Esc×2)
 - 2 command/flag additions (/plugin, --plugin-dir)
-- Focus on extensibility and community-driven functionality
-- Zero loss of existing functionality
+- Enfoque en extensibility and community-driven functionality
+- Sin pérdida de existing functionality
 
 ## [2.5.0] - 2026-01-11
 
-### Removed
-- **Content cleanup and optimization** (~1048 lines removed, -10.9%)
+### Eliminado
+- **Limpieza y optimización de contenido** (~1048 líneas eliminadas, -10.9%)
   - **DeepSeek Integration section** (~200 lines, lines 9123-9321)
     - Third-party provider documentation not specific to Claude Code
     - Replaced reference in configuration table with generic "Alternative auth token"
@@ -4463,7 +4463,7 @@ quiz/
     - Removed "Last Updated" column with fictional future dates (Apr 2025, Oct 2025, Jul 2025, Aug 2025)
     - Reduced from 5 to 3 essential awesome-lists
 
-### Changed
+### Cambiado
 - **Health Check Scripts externalized** to `examples/scripts/`
   - Replaced ~90 lines of inline PowerShell/Bash scripts with links
   - Created `examples/scripts/check-claude.sh` (macOS/Linux health check)
@@ -4484,23 +4484,23 @@ quiz/
   - Removed obsolete references to A.8 (Prompt Templates) and A.9 (Success Metrics)
   - Fixed document structure coherence
 
-### Fixed
+### Corregido
 - Version consistency across documentation (2.4 aligned)
 - Code block balance verification (673 markers, properly balanced)
 - Removed broken internal references to deleted sections
 
-### Stats
+### Estadísticas
 - Document reduced from 9,593 to 8,545 lines (-1,048 lines, -10.9%)
-- 4 new script files created in examples/scripts/ (~350 lines externalized)
+- 4 new script archivos creados in examples/scripts/ (~350 lines externalized)
 - Focus shifted to Claude Code-specific content only
 - Improved maintainability through script externalization
-- Zero loss of essential Claude Code functionality
+- Sin pérdida de essential Claude Code functionality
 
 ## [2.4.0] - 2026-01-10
 
-### Added
+### Agregado
 - **Database Branch Isolation with Git Worktrees** (~540 lines across 3 files)
-  - **examples/commands/git-worktree.md** enhanced (~90 lines added)
+  - **examples/commands/git-worktree.md** enhanced (~90 líneas agregadas)
     - Database provider auto-detection (Neon, PlanetScale, Local Postgres, Supabase)
     - Suggested commands for DB branch creation per provider
     - `.worktreeinclude` setup documentation for .env copying
@@ -4510,11 +4510,11 @@ quiz/
   - **examples/workflows/database-branch-setup.md** (NEW, ~350 lines)
     - Complete provider-specific setup guides (Neon, PlanetScale, Local Postgres)
     - TL;DR section for 90% use case (Neon quick start)
-    - Provider comparison table with branching capabilities
+    - Provider tabla comparativa with branching capabilities
     - 3 isolation patterns: Cloud branching, Local schema, Shared DB
-    - Decision tree for choosing DB isolation strategy
+    - Árbol de decisión for choosing DB isolation strategy
     - Real-world workflow examples with commands
-    - Troubleshooting section with common issues
+    - Solución de problemas section with common issues
     - Prerequisites and CLI installation per provider
   - **english-ultimate-claude-code-guide.md** Section 9.12 enhanced (~95 lines)
     - "Database Branch Isolation with Worktrees" new subsection
@@ -4524,37 +4524,37 @@ quiz/
     - Complete workflow example with Neon
     - Prerequisites for all major providers
     - Links to detailed workflow guide
-  - **Source attribution**: [Neon database branching](https://neon.tech/docs/guides/branching) and [PlanetScale branching workflows](https://planetscale.com/docs/concepts/branching)
+  - **Atribución de fuente**: [Neon database branching](https://neon.tech/docs/guides/branching) and [PlanetScale branching workflows](https://planetscale.com/docs/concepts/branching)
 
-### Changed
-- **Guide statistics updated**
-  - Guide expanded from 9,700+ to 9,592 lines (optimized structure, net -108 lines)
+### Cambiado
+- **Estadísticas de la guía actualizadas**
+  - Guía expandida de 9,700+ to 9,592 lines (optimized structure, net -108 lines)
   - Content reorganized for better progressive disclosure
   - Reduced redundancy through single source of truth pattern
-- **Documentation architecture improved**
+- **Arquitectura de documentación mejorada**
   - Command reference (git-worktree.md) kept concise and scannable
   - Detailed workflows separated into dedicated guide
   - Clear separation: Quick Reference → Complete Tutorial
 
-### Stats
-- 1 new file created (workflows/database-branch-setup.md, ~350 lines)
-- 3 files modified (git-worktree.md +90, guide +95, examples/README.md)
-- Focus on database isolation patterns for modern dev workflows
+### Estadísticas
+- 1 new archivo creado (workflows/database-branch-setup.md, ~350 lines)
+- 3 archivos modificados (git-worktree.md +90, guide +95, examples/README.md)
+- Enfoque en database isolation patterns for modern dev workflows
 - Maintenance-friendly: Single source of truth for provider commands
 
 ## [2.3.0] - 2026-01-10
 
-### Added
+### Agregado
 - **DeepTo Claude Code Guide integration** (~800 lines across 5 sections)
   - **Image Processing** (Section 2.3.2, lines 377-445)
     - Direct image input via paste/drag-drop in terminal
     - Screenshot analysis, UI debugging, error message analysis
-    - Best practices for image-based workflows
+    - Mejores prácticas for image-based workflows
     - Supported formats: PNG, JPG, GIF, WebP, screenshots
   - **Session Continuation and Resume** (Section 2.3.4, lines 447-560)
     - `claude --continue` / `-c` to resume last session
     - `claude --resume <id>` / `-r <id>` for specific sessions
-    - Use cases table: long-term projects, research, interrupted work, daily workflows
+    - Caso de usos table: long-term projects, research, interrupted work, daily workflows
     - Context preservation across terminal sessions
     - Integration with MCP Serena for persistent memory
   - **XML-Structured Prompts** (Section 2.6, lines 1582-2148)
@@ -4568,7 +4568,7 @@ quiz/
     - Detailed cost analytics and tracking
     - Model-specific breakdowns (Haiku/Sonnet/Opus)
     - Token usage analysis and optimization insights
-    - Installation and usage instructions
+    - Instalación and usage instructions
   - **Unix Piping Workflows** (Section 9.3.3, line 4490)
     - Feeding content to Claude via stdin pipes
     - Output format options (text, json, markdown)
@@ -4578,26 +4578,26 @@ quiz/
   - **DeepTo Guide reference** added to README.md Resources section
     - Listed alongside zebbern, Claudelog, and ykdojo guides
     - Brief description covering all integrated concepts
-  - **Source attribution** included in all new sections
+  - **Atribución de fuente** included in all new sections
     - Proper credit to https://cc.deeptoai.com/docs/en/best-practices/claude-code-comprehensive-guide
     - Following same attribution format used for other community guides
 
-### Changed
-- **Guide statistics updated**
+### Cambiado
+- **Estadísticas de la guía actualizadas**
   - Guide expanded to approximately 9,700+ lines (+800 lines from DeepTo integration)
   - Enhanced coverage of context management, structured prompting, and automation
 - **README.md Resources section enhanced**
   - Added DeepTo Claude Code Guide to Related Guides
 
-### Stats
-- 0 new files created (documentation enhancement only)
-- 3 files modified (README.md, english-ultimate-claude-code-guide.md, CHANGELOG.md)
-- Focus on advanced prompting techniques, cost optimization, and automation workflows
+### Estadísticas
+- 0 new archivos creados (documentation enhancement only)
+- 3 archivos modificados (README.md, english-ultimate-claude-code-guide.md, CHANGELOG.md)
+- Enfoque en advanced prompting techniques, cost optimization, and automation workflows
 - Integration of community best practices from DeepTo guide
 
 ## [2.2.0] - 2026-01-10
 
-### Added
+### Agregado
 - **ykdojo/claude-code-tips reference integration** (~300 lines, 6 tips)
   - Added to References section in README.md (2 locations: Key inspirations + Related Guides)
   - Added to Learning Sites table in guide (Section 10.3.3, lines 8277, 8500)
@@ -4633,27 +4633,27 @@ quiz/
     - Container experimentation with Docker
     - Half-clone technique for context trimming
 
-### Changed
-- **Guide statistics updated**
-  - Guide expanded from 8,505 to 8,929 lines (+424 lines, +5.0%)
-  - Word count increased from ~31,280 to 33,219 words (+1,939 words, +6.2%)
-  - Reading time updated: "~3 hours" → "~2h15min" (more precise estimate)
-- **Version alignment** across documentation
+### Cambiado
+- **Estadísticas de la guía actualizadas**
+  - Guía expandida de 8,505 to 8,929 lines (+424 lines, +5.0%)
+  - Conteo de palabras increased from ~31,280 to 33,219 words (+1,939 words, +6.2%)
+  - Tiempo de lectura updated: "~3 hours" → "~2h15min" (more precise estimate)
+- **Alineación de versiones** across documentation
   - english-ultimate-claude-code-guide.md: Version 2.1 → 2.2
   - README.md: Version 2.1 → 2.2
   - CHANGELOG.md: New release 2.2.0 documented
 
-### Stats
-- 0 new files created (documentation enhancement only)
-- 3 files modified (README.md, english-ultimate-claude-code-guide.md, CHANGELOG.md)
+### Estadísticas
+- 0 new archivos creados (documentation enhancement only)
+- 3 archivos modificados (README.md, english-ultimate-claude-code-guide.md, CHANGELOG.md)
 - Guide grew by 424 lines (5.0% growth from v2.1.0)
-- Focus on productivity techniques and terminal efficiency
+- Enfoque en productivity techniques and terminal efficiency
 - Integration of battle-tested workflows from Y.K. Dojo
 
 ## [2.1.0] - 2026-01-10
 
-### Added
-- **Production-ready slash commands** in examples/commands/ (~25 KB)
+### Agregado
+- **Listo para producción slash commands** in examples/commands/ (~25 KB)
   - **pr.md** (5.8 KB) - PR creation with scope analysis
     - Complexity scoring algorithm (code files × 2 + tests × 0.5 + directories × 3 + commits)
     - Scope coherence detection (related vs unrelated changes)
@@ -4672,7 +4672,7 @@ quiz/
     - Node.js analysis script for grouping issues by rule and severity
     - Executive summary with top violators and action plan
     - Severity mapping (BLOCKER/CRITICAL → 🔴, MAJOR → 🟡, MINOR/INFO → 🔵)
-- **Production-ready hooks** in examples/hooks/bash/ (~6.5 KB)
+- **Listo para producción hooks** in examples/hooks/bash/ (~6.5 KB)
   - **dangerous-actions-blocker.sh** (5.2 KB) - PreToolUse security hook
     - Blocks destructive commands (rm -rf /, fork bombs, dd if=, mkfs)
     - Blocks git force push to main/master branches
@@ -4693,12 +4693,12 @@ quiz/
     - Hook events reference (PreToolUse, PostToolUse, UserPromptSubmit, Notification, SessionStart, SessionEnd, Stop)
     - Configuration guide with settings.json examples and matcher patterns
     - Creating custom hooks template with environment variables
-    - Best practices (short timeout, fail gracefully, minimal logging)
+    - Mejores prácticas (short timeout, fail gracefully, minimal logging)
     - Advanced examples (git context enrichment, activity logger, migration detector)
-    - Troubleshooting section (permission issues, timeout errors, jq installation)
+    - Solución de problemas section (permission issues, timeout errors, jq installation)
 - **README.md improvements** for better discoverability
   - Moved "What's Inside" section to line 24 (immediately after intro, before "About This Guide")
-  - Added examples/ row to table: "Production-ready commands, hooks, agents | Browse as needed"
+  - Added examples/ row to table: "Listo para producción commands, hooks, agents | Browse as needed"
   - **DeepWiki interactive documentation explorer** section
     - Link to https://deepwiki.com/FlorianBruniaux/claude-code-ultimate-guide/1-overview
     - 4 bullet points explaining features (natural language queries, contextual navigation, semantic search, on-demand summaries)
@@ -4709,20 +4709,20 @@ quiz/
     - Link to examples/README.md for full catalog
 - **Guide documentation extensions** (english-ultimate-claude-code-guide.md)
   - **Section 1.3 "Quick Actions & Shortcuts"** expanded (~80 lines)
-    - New subsection "Shell Commands with `!`" with 9 concrete examples
+    - Nueva subsección "Shell Commands with `!`" with 9 concrete examples
       - Quick status checks (!git status, !npm run test, !docker ps)
       - View logs (!tail -f, !cat package.json)
       - Quick searches (!grep -r "TODO", !find . -name "*.test.ts")
-    - Comparison table: when to use `!` vs asking Claude
+    - Tabla comparativa: when to use `!` vs asking Claude
     - Example workflow showing both approaches
-    - New subsection "File References with `@`" with usage patterns
+    - Nueva subsección "File References with `@`" with usage patterns
       - Single file, multiple files, wildcards, relative paths
       - "Why use `@`" section: precision, speed, context, clarity
       - Comparative example showing with/without `@`
   - Section 10 TL;DR updated with "Copy ready-to-use templates → examples/ directory"
   - Appendix updated with note redirecting to examples/ for production-ready templates
 
-### Changed
+### Cambiado
 - **examples/README.md** updated with new entries
   - Commands table: Added /pr, /release-notes, /sonarqube rows
   - Hooks table: Added dangerous-actions-blocker.sh, notification.sh rows
@@ -4732,35 +4732,35 @@ quiz/
   - Removed duplicate "What's Inside" section (was at old location)
   - Removed duplicate DeepWiki reference from Resources section
   - Optimal information architecture: Title → Author → What's Inside → About
-- **Guide statistics updated**
-  - Guide expanded from 7,668 to 8,505 lines (+837 lines, +10.9%)
-  - Word count updated to approximately 31,280 words
-  - Reading time remains 3 hours (comprehensive read-through)
+- **Estadísticas de la guía actualizadas**
+  - Guía expandida de 7,668 to 8,505 lines (+837 lines, +10.9%)
+  - Conteo de palabras updated to approximately 31,280 words
+  - Tiempo de lectura remains 3 hours (comprehensive read-through)
 
-### Stats
-- 6 new files created (~43 KB total)
+### Estadísticas
+- 6 new archivos creados (~43 KB total)
   - 3 slash commands (pr.md, release-notes.md, sonarqube.md)
   - 2 bash hooks (dangerous-actions-blocker.sh, notification.sh)
   - 1 comprehensive documentation (hooks/README.md)
-- 3 files modified (README.md, english-ultimate-claude-code-guide.md, examples/README.md)
+- 3 archivos modificados (README.md, english-ultimate-claude-code-guide.md, examples/README.md)
 - Guide grew by 837 lines (10.9% growth from v2.0.0)
-- Focus on production-ready templates and improved documentation discoverability
+- Enfoque en production-ready templates and improved documentation discoverability
 - All commands and hooks fully generic (no project-specific references)
 
 ## [2.0.0] - 2026-01-10
 
-### Added
+### Agregado
 - **Section 9.12: Git Best Practices & Workflows** (~400 lines)
   - Commit message best practices with Conventional Commits format
   - Git amend workflow with safety rules and verification process
   - Branch management patterns and naming conventions
-  - Rewind vs Revert decision tree for different scenarios
+  - Rewind vs Revert árbol de decisión for different scenarios
   - **Git Worktrees comprehensive documentation**
     - Parallel branch development without context switching
     - Setup process and directory structure
     - Claude Code integration patterns
     - CLAUDE.md memory file strategies for worktrees
-    - Best practices and troubleshooting guide
+    - Mejores prácticas and troubleshooting guide
     - Cleanup procedures
 - **Section 9.13: Cost Optimization Strategies** (~350 lines)
   - Model selection matrix (Haiku/Sonnet/Opus use cases and costs)
@@ -4797,38 +4797,38 @@ quiz/
   - Positioned prominently after Official docs section
   - Added context: "Comprehensive reference & troubleshooting guide with cybersecurity focus"
 
-### Changed
-- **Updated statistics** throughout documentation
-  - Guide expanded from 7,481 to 7,668 lines (+187 lines, +2.5%)
-  - Word count: 27,471 words (27K+)
-  - Reading time estimate: 2.5 hours → 3 hours (more accurate for full guide)
+### Cambiado
+- **Estadísticas actualizadas** throughout documentation
+  - Guía expandida de 7,481 to 7,668 lines (+187 lines, +2.5%)
+  - Conteo de palabras: 27,471 words (27K+)
+  - Tiempo de lectura estimate: 2.5 hours → 3 hours (more accurate for full guide)
   - README: "4000+ lines" → "7500+ lines, 27K+ words"
   - PDF Kimi reading time: 2.5 hours → 3 hours
-- **Version alignment** across all files to 2.0
+- **Alineación de versiones** across all files to 2.0
   - english-ultimate-claude-code-guide.md: Version 1.0 → 2.0
   - README.md: Version 1.0 → 2.0
   - claude-setup-audit-prompt.md: Version 1.0 → 2.0
   - cheatsheet-en.md: Already 2.0
-- **Date updates** to January 2026
+- **Actualización de fechas** to January 2026
   - All "Last updated" fields across documentation
   - Status Overview Table dates (Jan 2025 → Jan 2026)
   - Pricing model reference date (January 2026)
   - Footer timestamps in all major files
 
-### Fixed
+### Corregido
 - Removed duplicate Claudelog reference from "Frameworks & Tools" section (was in both Key inspirations and Resources)
 - Improved organization of Resources section with clearer categorization
 
-### Stats
+### Estadísticas
 - Guide now 7,668 lines (from 6,250 lines in v1.2.0)
 - Added 187 lines of TL;DR/navigation content
 - ~23% growth from v1.2.0
-- Focus on user experience optimization and learning journey enhancement
-- Major version bump reflects structural documentation paradigm shift (learning-focused TL;DRs throughout)
+- Enfoque en user experience optimization and learning journey enhancement
+- Major incremento de versión reflects structural documentation paradigm shift (learning-focused TL;DRs throughout)
 
 ## [1.2.0] - 2025-01-10
 
-### Added
+### Agregado
 - **Section 1.6: Migration Patterns** (~230 lines)
   - Complete guide for transitioning from GitHub Copilot to Claude Code
   - Cursor to Claude Code migration strategies
@@ -4848,26 +4848,26 @@ quiz/
   - CI/CD integration for automated changelog
   - Interactive workflow for manual control
   - Three output formats (CHANGELOG.md, GitHub Release, User Announcement)
-  - Best practices and common issues
+  - Mejores prácticas and common issues
   - Complete examples with real commit history
-- **Section 10.4: Enhanced Troubleshooting** (~170 lines added)
+- **Section 10.4: Enhanced Solución de problemas** (~170 líneas agregadas)
   - MCP server connection issues (Serena, Context7, Sequential)
   - Permission pattern matching problems
   - Timeout handling strategies
   - Platform-specific installation issues (Windows, macOS, Linux)
 - **Appendix A.10: Emergency Hotfix Checklist** (~140 lines)
   - Step-by-step hotfix protocol (8 phases)
-  - Time-based decision matrix (<5 min to >30 min)
+  - Time-based matriz de decisión (<5 min to >30 min)
   - Claude Code hotfix-specific commands
   - Hotfix anti-patterns and best practices
   - Communication templates for incident updates
 - **Appendix A.11: Git Archaeology Pattern** (~250 lines)
   - 6 archaeology patterns (mysterious code, feature evolution, bug introduction)
   - Claude-optimized git commands for investigation
-  - Real-world examples (workarounds, breaking changes, dead code)
+  - Real-world examples (workarounds, cambio incompatibles, dead code)
   - Archaeology prompt template
   - Finding domain experts via git history
-- Enhanced Windows disclaimer in README (more visible, actionable)
+- Enhanced Aviso sobre Windows in README (more visible, actionable)
 - Updated `claude-setup-audit-prompt.md` with new checklist items
   - Cost Awareness evaluation criteria
   - Migration Patterns assessment
@@ -4875,39 +4875,39 @@ quiz/
   - Emergency procedures documentation
   - Git archaeology usage patterns
 
-### Changed
-- Improved Windows support visibility in README
+### Cambiado
+- Soporte mejorado de Windows visibility in README
   - Changed from small note to prominent callout box
   - Added specific areas of concern (PowerShell, paths, batch files)
   - Clear call-to-action for Windows contributors
   - Status indicator for platform support
 
-### Stats
-- Guide expanded from ~4955 lines to ~6250 lines (~26% growth)
+### Estadísticas
+- Guía expandida de ~4955 lines to ~6250 lines (~26% growth)
 - Added ~1300 lines of high-value, practical content
 - 6 major new sections addressing real-world developer needs
-- Focus on cost optimization, migration, and production scenarios
+- Enfoque en cost optimization, migration, and production scenarios
 
 ## [1.1.0] - 2025-01-10
 
-### Added
-- Comprehensive Windows compatibility support
+### Agregado
+- Soporte completo de compatibilidad con Windows
   - PowerShell hook templates
   - Windows-specific paths throughout documentation
   - PowerShell profile setup instructions
   - Batch file alternatives where applicable
-- Windows disclaimer in README (author on macOS, Windows untested)
+- Aviso sobre Windows in README (author on macOS, Windows untested)
 - DeepWiki exploration link for interactive repository discovery
 - `llms.txt` file for AI indexation
 
-### Changed
-- Installation instructions now prioritize npm (cross-platform)
+### Cambiado
+- Instalación instructions now prioritize npm (cross-platform)
 - Cheatsheet updated with dual-platform paths (macOS/Linux + Windows)
 - Audit prompt includes Windows paths
 
 ## [1.0.0] - 2025-01-09
 
-### Added
+### Agregado
 - Complete Claude Code guide (4700+ lines)
   - Section 1: Quick Start
   - Section 2: Core Concepts (Context Management, Plan Mode, Rewind)
@@ -4918,14 +4918,14 @@ quiz/
   - Section 7: Hooks (Event-driven automation)
   - Section 8: MCP Servers (Serena, Context7, Sequential, Playwright)
   - Section 9: Advanced Patterns (Trinity, CI/CD, Vibe Coding)
-  - Section 10: Reference (Commands, Troubleshooting, Checklists)
+  - Section 10: Reference (Commands, Solución de problemas, Checklists)
   - Appendix: Templates Collection
 - 1-page printable cheatsheet (`cheatsheet-en.md`)
 - Setup audit prompt (`claude-setup-audit-prompt.md`)
 - PDF versions for offline reading
 - NotebookLM audio deep dive
 
-### Documentation
+### Documentación
 - README with quick start guide
 - Table of contents with anchor links
 - Quick links by topic
@@ -4933,7 +4933,7 @@ quiz/
 
 ## [0.1.0] - 2025-01-08
 
-### Added
-- Initial repository structure
+### Agregado
+- Estructura inicial del repositorio
 - License (CC BY-SA 4.0)
 - .gitignore for common patterns

@@ -8,99 +8,99 @@ research: arXiv:2309.11495 (ACL 2024 Findings)
 
 # SE-CoVe: Chain-of-Verification
 
-Software Engineering adaptation of Meta's Chain-of-Verification methodology for Claude Code.
+Adaptación para Ingeniería de Software de la metodología Chain-of-Verification de Meta para Claude Code.
 
-## Research Foundation
+## Fundamento de Investigación
 
 **Paper**: "Chain-of-Verification Reduces Hallucination in Large Language Models"
-**Authors**: Dhuliawala et al. (Meta AI)
-**Published**: ACL 2024 Findings
-**Sources**: [arXiv:2309.11495](https://arxiv.org/abs/2309.11495) | [ACL Anthology](https://aclanthology.org/2024.findings-acl.212/)
+**Autores**: Dhuliawala et al. (Meta AI)
+**Publicado**: ACL 2024 Findings
+**Fuentes**: [arXiv:2309.11495](https://arxiv.org/abs/2309.11495) | [ACL Anthology](https://aclanthology.org/2024.findings-acl.212/)
 
-## How It Works
+## Cómo Funciona
 
-5-stage pipeline ensuring independent verification:
+Pipeline de 5 etapas que asegura verificación independiente:
 
-1. **Baseline**: Generate initial solution
-2. **Planner**: Create verification questions from solution claims
-3. **Executor**: Answer questions independently (never sees baseline)
-4. **Synthesizer**: Compare findings, identify discrepancies
-5. **Output**: Produce verified solution
+1. **Baseline**: Generar la solución inicial
+2. **Planner**: Crear preguntas de verificación a partir de las afirmaciones de la solución
+3. **Executor**: Responder las preguntas independientemente (nunca ve el baseline)
+4. **Synthesizer**: Comparar hallazgos, identificar discrepancias
+5. **Output**: Producir la solución verificada
 
-**Critical innovation**: Verifier operates without access to draft code, preventing confirmation bias.
+**Innovación crítica**: El verificador opera sin acceso al código borrador, previniendo el sesgo de confirmación.
 
-## Performance Metrics
+## Métricas de Rendimiento
 
-Results from Meta's research paper (Llama 65B model):
+Resultados del paper de investigación de Meta (modelo Llama 65B):
 
-| Task Type | Metric | Improvement | Computational Cost |
-|-----------|--------|-------------|-------------------|
-| Biography generation | FACTSCORE | +28% (55.9→71.4) | -26% output volume (16.6→12.3 facts) |
-| Closed-book QA | F1 Score | +23% (0.39→0.48) | ~2x token consumption |
-| List-based questions | Precision | +112% (0.17→0.36) | Fewer total answers |
+| Tipo de Tarea | Métrica | Mejora | Costo Computacional |
+|---------------|---------|--------|---------------------|
+| Generación de biografías | FACTSCORE | +28% (55.9→71.4) | -26% volumen de salida (16.6→12.3 hechos) |
+| QA a libro cerrado | F1 Score | +23% (0.39→0.48) | ~2x consumo de tokens |
+| Preguntas basadas en listas | Precisión | +112% (0.17→0.36) | Menos respuestas totales |
 
-**Source**: Dhuliawala et al., ACL 2024 Findings (Table 1, Section 4.3)
+**Fuente**: Dhuliawala et al., ACL 2024 Findings (Tabla 1, Sección 4.3)
 
-**Key insight**: Higher accuracy comes at cost of increased computation and reduced output volume.
+**Hallazgo clave**: Mayor precisión viene a costa de mayor computación y menor volumen de salida.
 
-## When to Use
+## Cuándo Usar
 
-### ✅ Recommended
+### ✅ Recomendado
 
-- **Critical code review**: Architectural decisions, security-sensitive code
-- **Complex debugging**: Multi-component failure analysis
-- **API/library integration**: When correctness > speed
-- **Acceptable 2x cost**: Token budget allows for quality premium
+- **Revisión de código crítico**: Decisiones arquitectónicas, código sensible a seguridad
+- **Depuración compleja**: Análisis de fallas en múltiples componentes
+- **Integración de API/bibliotecas**: Cuando la correctitud > velocidad
+- **Costo 2x aceptable**: El presupuesto de tokens permite la prima de calidad
 
-### ❌ Not Recommended
+### ❌ No Recomendado
 
-- **Trivial changes**: Simple fixes, formatting, typos
-- **Exploratory coding**: Rapid prototyping, experimentation
-- **Tight token budgets**: When cost is primary constraint
-- **Need comprehensive output**: When you need all facts, not just accurate subset
+- **Cambios triviales**: Correcciones simples, formato, errores tipográficos
+- **Codificación exploratoria**: Prototipado rápido, experimentación
+- **Presupuestos ajustados de tokens**: Cuando el costo es la restricción principal
+- **Necesidad de salida exhaustiva**: Cuando necesitas todos los hechos, no solo un subconjunto preciso
 
-## Installation
+## Instalación
 
 ```bash
-# Add plugin marketplace
+# Agregar plugin marketplace
 /plugin marketplace add vertti/se-cove-claude-plugin
 
-# Install plugin (in separate command)
+# Instalar plugin (en comando separado)
 /plugin install chain-of-verification
 ```
 
-**Note**: Commands must be pasted separately (Claude Code marketplace limitation).
+**Nota**: Los comandos deben pegarse por separado (limitación del marketplace de Claude Code).
 
-## Usage
+## Uso
 
 ```bash
-# Invoke verification
-/chain-of-verification:verify <your question>
+# Invocar verificación
+/chain-of-verification:verify <tu pregunta>
 
-# Autocomplete available
+# Autocompletado disponible
 /ver<Tab>
 ```
 
-## Limitations
+## Limitaciones
 
-From the research paper (Section 6):
+Del paper de investigación (Sección 6):
 
-1. **Not a silver bullet**: Reduces hallucinations but does not eliminate them
-2. **Computational cost**: ~2x token usage vs baseline generation (estimated from implementation)
-3. **Output volume trade-off**: Generates fewer but more accurate results
-4. **Model-specific**: Tested on Llama 65B; generalization to GPT-4/Claude/Sonnet unverified
-5. **Task dependency**: Performance varies significantly by task type (23-112%)
-6. **Factual hallucinations only**: Does not address incorrect reasoning steps or opinions
+1. **No es una solución mágica**: Reduce las alucinaciones pero no las elimina
+2. **Costo computacional**: ~2x de uso de tokens vs generación baseline (estimado de la implementación)
+3. **Compensación en volumen de salida**: Genera menos resultados pero más precisos
+4. **Específico del modelo**: Probado en Llama 65B; la generalización a GPT-4/Claude/Sonnet no está verificada
+5. **Dependencia de la tarea**: El rendimiento varía significativamente por tipo de tarea (23-112%)
+6. **Solo alucinaciones factuales**: No aborda pasos de razonamiento incorrectos u opiniones
 
-## Source Code
+## Código Fuente
 
 - **GitHub**: [vertti/se-cove-claude-plugin](https://github.com/vertti/se-cove-claude-plugin)
-- **Version**: 1.1.1 (2026-01-23)
-- **License**: MIT
-- **Author**: Janne Sinivirta
+- **Versión**: 1.1.1 (2026-01-23)
+- **Licencia**: MIT
+- **Autor**: Janne Sinivirta
 
-## Related
+## Relacionado
 
-- Main guide section: [Plugin System](../guide/ultimate-guide.md#85-plugin-system)
-- Methodology: [Multi-Agent Orchestration](../guide/methodologies.md#multi-agent-orchestration)
-- Verification Loops: [Autonomous Iteration](../guide/methodologies.md#verification-loops)
+- Sección de la guía principal: [Sistema de Plugins](../guide/ultimate-guide.md#85-plugin-system)
+- Metodología: [Orquestación Multi-Agente](../guide/methodologies.md#multi-agent-orchestration)
+- Bucles de verificación: [Iteración Autónoma](../guide/methodologies.md#verification-loops)

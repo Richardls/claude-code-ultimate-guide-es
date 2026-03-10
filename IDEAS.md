@@ -1,41 +1,41 @@
-# Ideas to Dig
+# Ideas por Investigar
 
-> Research topics for future guide improvements. Curated and validated.
+> Temas de investigación para futuras mejoras de la guía. Curados y validados.
 
-## Done
+## Completado
 
-### MCP Security Hardening ✅
-Unified security research covering MCP vulnerabilities, prompt injection, and secret detection.
+### Fortalecimiento de Seguridad MCP ✅
+Investigación unificada de seguridad que cubre vulnerabilidades MCP, inyección de prompts y detección de secretos.
 
-**Completed**: [Security Hardening Guide](./guide/security-hardening.md) covers:
-- CVE-2025-53109/53110, 54135, 54136 with mitigations
-- MCP vetting workflow with 5-minute audit checklist
-- MCP Safe List (community vetted)
-- Prompt injection evasion techniques (Unicode, ANSI, null bytes)
-- Secret detection tool comparison (Gitleaks, TruffleHog, GitGuardian)
-- Incident response procedures (secret exposed, MCP compromised)
-- 3 new hooks: `unicode-injection-scanner.sh`, `repo-integrity-scanner.sh`, `mcp-config-integrity.sh`
-
----
-
-## High Priority
-
-*(No items currently)*
+**Completado**: La [Guía de Fortalecimiento de Seguridad](./guide/security-hardening.md) cubre:
+- CVE-2025-53109/53110, 54135, 54136 con mitigaciones
+- Flujo de evaluación de MCP con checklist de auditoría de 5 minutos
+- Lista Segura de MCP (evaluada por la comunidad)
+- Técnicas de evasión de inyección de prompts (Unicode, ANSI, null bytes)
+- Comparación de herramientas de detección de secretos (Gitleaks, TruffleHog, GitGuardian)
+- Procedimientos de respuesta a incidentes (secreto expuesto, MCP comprometido)
+- 3 nuevos hooks: `unicode-injection-scanner.sh`, `repo-integrity-scanner.sh`, `mcp-config-integrity.sh`
 
 ---
 
-## Medium Priority
+## Prioridad Alta
 
-### CI/CD Workflows Gallery
-Concrete GitHub Actions examples for Claude Code integration.
+*(Sin elementos actualmente)*
 
-**Topics:**
-- Automated PR review workflows
-- Test generation pipelines
-- Cost optimization patterns for API calls in CI
-- Pre-commit hooks integration
+---
 
-**Perplexity Query:**
+## Prioridad Media
+
+### Galería de Workflows CI/CD
+Ejemplos concretos de GitHub Actions para la integración de Claude Code.
+
+**Temas:**
+- Flujos de revisión automatizada de PR
+- Pipelines de generación de tests
+- Patrones de optimización de costos para llamadas API en CI
+- Integración de hooks de pre-commit
+
+**Consulta en Perplexity:**
 ```
 GitHub Actions workflows for AI coding assistants 2024-2025:
 - Automated code review with Claude/GPT
@@ -43,16 +43,16 @@ GitHub Actions workflows for AI coding assistants 2024-2025:
 - Real examples from open source projects
 ```
 
-### MCP Server Catalog
-Exhaustive list of MCP servers with real-world use cases.
+### Catálogo de Servidores MCP
+Lista exhaustiva de servidores MCP con casos de uso reales.
 
-**Topics:**
-- Available servers by category (dev tools, databases, APIs)
-- Performance benchmarks vs native tools
-- Security trust levels per server
-- Custom server development patterns
+**Temas:**
+- Servidores disponibles por categoría (herramientas de desarrollo, bases de datos, APIs)
+- Benchmarks de rendimiento vs herramientas nativas
+- Niveles de confianza de seguridad por servidor
+- Patrones de desarrollo de servidores personalizados
 
-**Perplexity Query:**
+**Consulta en Perplexity:**
 ```
 MCP Model Context Protocol servers catalog 2024-2025:
 - Most useful servers for developers
@@ -62,18 +62,18 @@ MCP Model Context Protocol servers catalog 2024-2025:
 
 ---
 
-## Lower Priority
+## Prioridad Baja
 
-### CLAUDE.md Patterns Library
-Stack-specific templates for common project types.
+### Biblioteca de Patrones CLAUDE.md
+Templates específicos por stack para tipos de proyecto comunes.
 
-**Topics:**
-- React/Next.js optimized configurations
-- Python/FastAPI patterns
-- Go project conventions
-- Monorepo configurations
+**Temas:**
+- Configuraciones optimizadas para React/Next.js
+- Patrones para Python/FastAPI
+- Convenciones de proyectos Go
+- Configuraciones de monorepo
 
-**Perplexity Query:**
+**Consulta en Perplexity:**
 ```
 CLAUDE.md configuration examples by framework:
 - React, Next.js, Vue patterns
@@ -83,87 +83,87 @@ CLAUDE.md configuration examples by framework:
 
 ---
 
-## Watching (Waiting for Demand)
+## En Observación (Esperando Demanda)
 
-### Multi-LLM Consultation Patterns
-Using external LLMs (Gemini, GPT-4) as "second opinion" from Claude Code.
+### Patrones de Consulta Multi-LLM
+Usar LLMs externos (Gemini, GPT-4) como "segunda opinión" desde Claude Code.
 
-**Status:** No proven demand. Add if 3+ reader requests.
+**Estado:** Sin demanda comprobada. Agregar si hay 3+ solicitudes de lectores.
 
-**Research done (Jan 2026):**
-- Simple approach: Bash script calling Gemini API
-- Production approach: [Plano](https://github.com/katanemo/plano) (overkill for solo devs)
-- Community adoption: Near zero in Claude Code users
+**Investigación realizada (enero 2026):**
+- Enfoque simple: Script Bash llamando a la API de Gemini
+- Enfoque de producción: [Plano](https://github.com/katanemo/plano) (excesivo para desarrolladores individuales)
+- Adopción de la comunidad: Casi nula entre usuarios de Claude Code
 
-**If implementing:**
+**Si se implementa:**
 - `examples/scripts/gemini-second-opinion.sh`
 
-### Type-Driven API Design for AI Agent Efficiency
-Schema-first development impact on Claude Code token consumption.
+### Diseño de API Orientado a Tipos para Eficiencia de Agentes IA
+Impacto del desarrollo schema-first en el consumo de tokens de Claude Code.
 
-**Status:** Anecdotal only (no empirical data). Reevaluate if benchmarks emerge.
+**Estado:** Solo anecdótico (sin datos empíricos). Reevaluar si surgen benchmarks.
 
-**Resource evaluated (Feb 2026):**
-- [ShipTypes](https://shiptypes.com/) by Boris Tane (Cloudflare)
-- **Score:** 2/5 (Marginal) — Claims "types → fewer tokens" unverified
-- **Full evaluation:** `docs/resource-evaluations/shiptypes-evaluation.md`
+**Recurso evaluado (febrero 2026):**
+- [ShipTypes](https://shiptypes.com/) de Boris Tane (Cloudflare)
+- **Puntuación:** 2/5 (Marginal) — Las afirmaciones de "tipos → menos tokens" no están verificadas
+- **Evaluación completa:** `docs/resource-evaluations/shiptypes-evaluation.md`
 
-**What's missing:**
-- Benchmark comparing token consumption: typed APIs (tRPC/Zod) vs untyped (REST/docs)
-- A/B test showing AI agent iterations with/sans types
-- Case study with reproducible metrics
+**Lo que falta:**
+- Benchmark comparando consumo de tokens: APIs tipadas (tRPC/Zod) vs no tipadas (REST/docs)
+- Prueba A/B mostrando iteraciones de agentes IA con/sin tipos
+- Caso de estudio con métricas reproducibles
 
-**Reevaluation triggers:**
-- [ ] Academic paper/blog with empirical data (token consumption metrics)
-- [ ] Anthropic official recommendation on schema-first for Claude Code
-- [ ] 5+ community discussions/issues requesting this topic
+**Disparadores de reevaluación:**
+- [ ] Artículo académico/blog con datos empíricos (métricas de consumo de tokens)
+- [ ] Recomendación oficial de Anthropic sobre schema-first para Claude Code
+- [ ] 5+ discusiones/issues de la comunidad solicitando este tema
 
-**If validated (score upgrade to 4/5):**
-- Add subsection in `guide/methodologies.md` (after CDD, line 172)
-- Use micro-integration template: `docs/resource-evaluations/shiptypes-evaluation.md` (section "Integration Plan")
+**Si se valida (mejora de puntuación a 4/5):**
+- Agregar subsección en `guide/methodologies.md` (después de CDD, línea 172)
+- Usar template de micro-integración: `docs/resource-evaluations/shiptypes-evaluation.md` (sección "Integration Plan")
 
-**Check again:** August 2026
-- 3-line mention in "See Also" section
-- No full guide (maintenance burden, scope creep)
+**Revisar de nuevo:** Agosto 2026
+- Mención de 3 líneas en la sección "Ver También"
+- Sin guía completa (carga de mantenimiento, alcance excesivo)
 
-**Source:** [daily.dev article](https://app.daily.dev/posts/make-claude-code-opus-talk-to-gemini-pro-b7pyiq394)
+**Fuente:** [artículo de daily.dev](https://app.daily.dev/posts/make-claude-code-opus-talk-to-gemini-pro-b7pyiq394)
 
-### Vibe Coding Discourse
+### Discurso sobre Vibe Coding
 
-Evolution of the "developer as architect" narrative in AI-assisted development.
+Evolución de la narrativa "desarrollador como arquitecto" en el desarrollo asistido por IA.
 
-**Reference:** [Craig Adam - "Agile is Out, Architecture is Back"](https://medium.com/@craig_32726/agile-is-out-architecture-is-back-7586910ab810)
+**Referencia:** [Craig Adam - "Agile is Out, Architecture is Back"](https://medium.com/@craig_32726/agile-is-out-architecture-is-back-7586910ab810)
 
-**Status:** Watching. Term "vibe coding" now mainstream (Collins Word of the Year 2025).
-
----
-
-## Discarded Ideas
-
-| Idea | Reason Discarded |
-|------|------------------|
-| LLM Fine-tuning guide | Out of scope - users don't control model training |
-| Model architecture internals | Too theoretical, not actionable |
-| Token pricing optimization | Changes too frequently, use official docs |
-| A2A Protocol (Agent-to-Agent) | Claude Code is single-agent with sub-agents, not true multi-agent |
-| AgentOps Enterprise Dashboard | Infrastructure doesn't exist for CLI tool |
-| LLM-as-a-Judge evaluation | Overkill for CLI, adds latency without proportional value |
-| Decision Trajectory logging | No access to internal traces (black box) |
-| 4 Pillars formal framework | Too academic - guide already covers symptoms pragmatically |
-| Canary/Blue-Green deployments | Infrastructure patterns, not relevant for CLI |
-| Memory Poisoning defenses | Theoretical risk requiring prior system compromise |
-| Prompt Engineering for Code Gen | Already well covered (xml_prompting, prompt_formula) |
-| Context Window Optimization | Already well covered (context_management, context_triage) |
-| Task Decomposition Patterns | Covered via plan_mode, interaction_loop |
-| Agent Architecture Comparisons | Out of scope - not multi-agent theory |
-| Real-World Case Studies | Non-verifiable metrics, marketing-prone |
-| Comparison with Other Tools | Out of scope, rapid obsolescence |
+**Estado:** En observación. El término "vibe coding" ya es mainstream (Palabra del Año de Collins 2025).
 
 ---
 
-## Contributing
+## Ideas Descartadas
 
-Found something interesting? Add it with:
-1. Topic name and why it matters
-2. Specific research questions
-3. Perplexity query to start
+| Idea | Razón del Descarte |
+|------|---------------------|
+| Guía de fine-tuning de LLM | Fuera del alcance - los usuarios no controlan el entrenamiento del modelo |
+| Internos de arquitectura de modelos | Demasiado teórico, no accionable |
+| Optimización de precios de tokens | Cambia con demasiada frecuencia, usar docs oficiales |
+| Protocolo A2A (Agent-to-Agent) | Claude Code es single-agent con sub-agentes, no verdadero multi-agente |
+| Dashboard Enterprise AgentOps | La infraestructura no existe para herramientas CLI |
+| Evaluación LLM-as-a-Judge | Excesivo para CLI, agrega latencia sin valor proporcional |
+| Registro de Decision Trajectory | Sin acceso a trazas internas (caja negra) |
+| Framework formal de 4 Pilares | Demasiado académico - la guía ya cubre los síntomas de forma pragmática |
+| Despliegues Canary/Blue-Green | Patrones de infraestructura, no relevantes para CLI |
+| Defensas contra Memory Poisoning | Riesgo teórico que requiere compromiso previo del sistema |
+| Prompt Engineering para generación de código | Ya bien cubierto (xml_prompting, prompt_formula) |
+| Optimización de ventana de contexto | Ya bien cubierto (context_management, context_triage) |
+| Patrones de descomposición de tareas | Cubierto vía plan_mode, interaction_loop |
+| Comparaciones de arquitectura de agentes | Fuera del alcance - no es teoría multi-agente |
+| Casos de estudio reales | Métricas no verificables, propenso a marketing |
+| Comparación con otras herramientas | Fuera del alcance, obsolescencia rápida |
+
+---
+
+## Contribuir
+
+¿Encontraste algo interesante? Agrégalo con:
+1. Nombre del tema y por qué es importante
+2. Preguntas de investigación específicas
+3. Consulta de Perplexity para comenzar

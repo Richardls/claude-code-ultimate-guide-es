@@ -1,197 +1,197 @@
 ---
 name: learn-alternatives
-description: "Compare different approaches to solve the same problem"
+description: "Comparar diferentes enfoques para resolver el mismo problema"
 ---
 
-# Show Alternatives
+# Mostrar Alternativas
 
-Compare different approaches to solve the same problem.
+Compara diferentes enfoques para resolver el mismo problema.
 
-## Usage
+## Uso
 
 ```
-/learn:alternatives              # Compare approaches for current code
-/learn:alternatives auth         # Compare authentication methods
-/learn:alternatives state        # Compare state management options
-/learn:alternatives --detailed   # Include code examples for each
+/learn:alternatives              # Comparar enfoques para el código actual
+/learn:alternatives auth         # Comparar métodos de autenticación
+/learn:alternatives state        # Comparar opciones de gestión de estado
+/learn:alternatives --detailed   # Incluir ejemplos de código para cada uno
 ```
 
-## Instructions
+## Instrucciones
 
-1. Identify the **problem being solved** (from context or argument)
-2. Present **3-5 alternative approaches**
-3. For each approach, explain:
-   - What it is (one sentence)
-   - When to use it
-   - Trade-offs (pros/cons)
-4. Provide a **recommendation** based on context
-5. Optionally show code examples for top choices
+1. Identifica el **problema que se está resolviendo** (del contexto o argumento)
+2. Presenta **3-5 enfoques alternativos**
+3. Para cada enfoque, explica:
+   - Qué es (una oración)
+   - Cuándo usarlo
+   - Trade-offs (pros/contras)
+4. Proporciona una **recomendación** basada en el contexto
+5. Opcionalmente muestra ejemplos de código para las mejores opciones
 
-## Response Format
+## Formato de Respuesta
 
 ```markdown
-## Problem: [What we're trying to solve]
+## Problema: [Qué estamos tratando de resolver]
 
-### Approach 1: [Name]
+### Enfoque 1: [Nombre]
 
-**What**: [One-sentence description]
+**Qué es**: [Descripción en una oración]
 
-**When to use**:
-- [Scenario 1]
-- [Scenario 2]
+**Cuándo usarlo**:
+- [Escenario 1]
+- [Escenario 2]
 
-**Pros**: [List]
-**Cons**: [List]
+**Pros**: [Lista]
+**Contras**: [Lista]
 
 ---
 
-### Approach 2: [Name]
+### Enfoque 2: [Nombre]
 ...
 
 ---
 
-## Comparison Table
+## Tabla Comparativa
 
-| Criteria | Approach 1 | Approach 2 | Approach 3 |
-|----------|------------|------------|------------|
-| Complexity | Low | Medium | High |
-| Performance | ★★☆ | ★★★ | ★★☆ |
-| Bundle size | Small | Medium | Large |
-| Learning curve | Easy | Medium | Steep |
+| Criterio | Enfoque 1 | Enfoque 2 | Enfoque 3 |
+|----------|-----------|-----------|-----------|
+| Complejidad | Baja | Media | Alta |
+| Rendimiento | ★★☆ | ★★★ | ★★☆ |
+| Tamaño del bundle | Pequeño | Medio | Grande |
+| Curva de aprendizaje | Fácil | Media | Pronunciada |
 
-## Recommendation
+## Recomendación
 
-**For your case**: [Recommended approach] because [reason based on context]
+**Para tu caso**: [Enfoque recomendado] porque [razón basada en el contexto]
 
-**Consider instead if**: [Alternative scenarios]
+**Considera otra opción si**: [Escenarios alternativos]
 ```
 
-## Comparison Criteria
+## Criterios de Comparación
 
-Standard criteria to evaluate (adjust based on problem):
+Criterios estándar para evaluar (ajustar según el problema):
 
-| Criteria | Description |
+| Criterio | Descripción |
 |----------|-------------|
-| **Complexity** | How hard to implement and maintain |
-| **Performance** | Runtime speed, memory usage |
-| **Bundle size** | Impact on frontend bundle |
-| **Learning curve** | Time to understand and use correctly |
-| **Flexibility** | Ease of extending or modifying |
-| **Community** | Documentation, ecosystem, support |
-| **Testing** | How easy to test |
-| **Type safety** | TypeScript support quality |
+| **Complejidad** | Qué tan difícil de implementar y mantener |
+| **Rendimiento** | Velocidad en tiempo de ejecución, uso de memoria |
+| **Tamaño del bundle** | Impacto en el bundle del frontend |
+| **Curva de aprendizaje** | Tiempo para entender y usar correctamente |
+| **Flexibilidad** | Facilidad para extender o modificar |
+| **Comunidad** | Documentación, ecosistema, soporte |
+| **Testing** | Qué tan fácil de testear |
+| **Seguridad de tipos** | Calidad del soporte de TypeScript |
 
-## Depth Modes
+## Modos de Profundidad
 
-### Default
-- 3-4 alternatives
-- Brief description each
-- Comparison table
-- Recommendation
+### Por defecto
+- 3-4 alternativas
+- Descripción breve de cada una
+- Tabla comparativa
+- Recomendación
 
 ### `--detailed`
-- 4-5 alternatives
-- Code example for each
-- Detailed trade-offs
-- Migration considerations
-- Real-world case studies
+- 4-5 alternativas
+- Ejemplo de código para cada una
+- Trade-offs detallados
+- Consideraciones de migración
+- Casos de estudio del mundo real
 
 ### `--quick`
-- 2-3 alternatives
-- One-line each
-- Quick recommendation
+- 2-3 alternativas
+- Una línea cada una
+- Recomendación rápida
 
-## Example Session
+## Ejemplo de Sesión
 
 ```
-User: I'm using useState for form state. /learn:alternatives
+Usuario: Estoy usando useState para el estado del formulario. /learn:alternatives
 
-Claude: ## Problem: Managing Form State in React
+Claude: ## Problema: Gestionar Estado de Formularios en React
 
-### Approach 1: Multiple useState
+### Enfoque 1: Múltiples useState
 
-**What**: Separate useState for each field
+**Qué es**: useState separado para cada campo
 
-**When to use**:
-- Simple forms (< 5 fields)
-- No complex validation
-- No cross-field dependencies
+**Cuándo usarlo**:
+- Formularios simples (< 5 campos)
+- Sin validación compleja
+- Sin dependencias entre campos
 
-**Pros**: Simple, no dependencies, easy to understand
-**Cons**: Verbose with many fields, scattered state
-
----
-
-### Approach 2: Single useState with Object
-
-**What**: One useState holding all fields as object
-
-**When to use**:
-- Medium forms (5-10 fields)
-- Need to reset entire form
-- Want cleaner code
-
-**Pros**: Grouped state, easy reset, cleaner
-**Cons**: Need spread operator, can cause unnecessary re-renders
+**Pros**: Simple, sin dependencias, fácil de entender
+**Contras**: Verboso con muchos campos, estado disperso
 
 ---
 
-### Approach 3: useReducer
+### Enfoque 2: Un solo useState con Objeto
 
-**What**: Reducer pattern for complex state transitions
+**Qué es**: Un useState que contiene todos los campos como objeto
 
-**When to use**:
-- Complex validation logic
-- Multi-step forms
-- Undo/redo functionality
+**Cuándo usarlo**:
+- Formularios medianos (5-10 campos)
+- Necesidad de resetear todo el formulario
+- Quieres código más limpio
 
-**Pros**: Predictable updates, handles complex logic, testable
-**Cons**: More boilerplate, learning curve
-
----
-
-### Approach 4: Form Library (React Hook Form, Formik)
-
-**What**: Dedicated form state management library
-
-**When to use**:
-- Large forms (10+ fields)
-- Complex validation (async, cross-field)
-- Performance critical (many fields)
-
-**Pros**: Optimized re-renders, validation built-in, less code
-**Cons**: Dependency, learning curve, bundle size
+**Pros**: Estado agrupado, reset fácil, más limpio
+**Contras**: Necesitas spread operator, puede causar re-renders innecesarios
 
 ---
 
-## Comparison Table
+### Enfoque 3: useReducer
 
-| Criteria | useState | useReducer | React Hook Form |
+**Qué es**: Patrón reducer para transiciones de estado complejas
+
+**Cuándo usarlo**:
+- Lógica de validación compleja
+- Formularios multi-paso
+- Funcionalidad de deshacer/rehacer
+
+**Pros**: Actualizaciones predecibles, maneja lógica compleja, testeable
+**Contras**: Más boilerplate, curva de aprendizaje
+
+---
+
+### Enfoque 4: Librería de Formularios (React Hook Form, Formik)
+
+**Qué es**: Librería dedicada a la gestión de estado de formularios
+
+**Cuándo usarlo**:
+- Formularios grandes (10+ campos)
+- Validación compleja (async, entre campos)
+- Crítico en rendimiento (muchos campos)
+
+**Pros**: Re-renders optimizados, validación incluida, menos código
+**Contras**: Dependencia, curva de aprendizaje, tamaño del bundle
+
+---
+
+## Tabla Comparativa
+
+| Criterio | useState | useReducer | React Hook Form |
 |----------|----------|------------|-----------------|
-| Complexity | Low | Medium | Medium |
-| Performance | ★★☆ | ★★☆ | ★★★ |
-| Bundle size | 0kb | 0kb | ~8kb |
-| Validation | Manual | Manual | Built-in |
-| Best for | Simple | Complex logic | Large forms |
+| Complejidad | Baja | Media | Media |
+| Rendimiento | ★★☆ | ★★☆ | ★★★ |
+| Tamaño del bundle | 0kb | 0kb | ~8kb |
+| Validación | Manual | Manual | Incluida |
+| Mejor para | Simple | Lógica compleja | Formularios grandes |
 
-## Recommendation
+## Recomendación
 
-**For your case**: If this is a simple login/contact form, stick with **useState**. If you're building a multi-step checkout or admin form, consider **React Hook Form** for the validation and performance benefits.
+**Para tu caso**: Si es un formulario simple de login/contacto, quédate con **useState**. Si estás construyendo un checkout multi-paso o formulario de admin, considera **React Hook Form** por los beneficios de validación y rendimiento.
 
-**Consider useReducer if**: You need undo/redo, complex state machines, or want reducer-style testing.
+**Considera useReducer si**: Necesitas deshacer/rehacer, máquinas de estado complejas, o quieres testing estilo reducer.
 ```
 
-## Common Alternative Comparisons
+## Comparaciones de Alternativas Comunes
 
-| Topic | Typical Alternatives |
-|-------|---------------------|
-| **State** | useState, useReducer, Zustand, Redux, Jotai |
-| **Styling** | CSS Modules, Tailwind, styled-components, CSS-in-JS |
-| **Data fetching** | fetch, axios, React Query, SWR |
-| **Forms** | useState, React Hook Form, Formik |
+| Tema | Alternativas Típicas |
+|------|---------------------|
+| **Estado** | useState, useReducer, Zustand, Redux, Jotai |
+| **Estilos** | CSS Modules, Tailwind, styled-components, CSS-in-JS |
+| **Obtención de datos** | fetch, axios, React Query, SWR |
+| **Formularios** | useState, React Hook Form, Formik |
 | **Auth** | JWT, sessions, OAuth, magic links |
-| **API design** | REST, GraphQL, tRPC, gRPC |
+| **Diseño de API** | REST, GraphQL, tRPC, gRPC |
 | **Testing** | Jest, Vitest, Testing Library, Cypress |
-| **Databases** | PostgreSQL, MySQL, MongoDB, SQLite |
+| **Bases de datos** | PostgreSQL, MySQL, MongoDB, SQLite |
 
 $ARGUMENTS

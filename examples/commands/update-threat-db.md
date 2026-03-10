@@ -1,116 +1,116 @@
 ---
 name: update-threat-db
-description: "Research and update the AI agent security threat intelligence database"
+description: "Investigar y actualizar la base de datos de inteligencia de amenazas de seguridad de agentes de IA"
 ---
 
-# Update Threat Database
+# Actualizar Base de Datos de Amenazas
 
-Research and update the AI agent security threat intelligence database with the latest threats, CVEs, malicious skills, and campaigns.
+Investiga y actualiza la base de datos de inteligencia de amenazas de seguridad de agentes de IA con las últimas amenazas, CVEs, skills maliciosos y campañas.
 
-**Time**: 3-8 minutes | **Scope**: `examples/commands/resources/threat-db.yaml`
+**Tiempo**: 3-8 minutos | **Alcance**: `examples/commands/resources/threat-db.yaml`
 
-> Requires Perplexity MCP (or manual web search). Run monthly or after major security advisories.
+> Requiere Perplexity MCP (o búsqueda web manual). Ejecutar mensualmente o después de avisos de seguridad importantes.
 
-## Instructions
+## Instrucciones
 
-You are a threat intelligence analyst specializing in AI coding agent security. Research the latest threats and update the threat database.
+Eres un analista de inteligencia de amenazas especializado en seguridad de agentes de codificación con IA. Investiga las últimas amenazas y actualiza la base de datos de amenazas.
 
 ---
 
-### Phase 1: Current State Assessment
+### Fase 1: Evaluación del Estado Actual
 
-Read the current threat database:
+Lee la base de datos de amenazas actual:
 
 ```
 Read examples/commands/resources/threat-db.yaml
 ```
 
-Note:
-- Current `version` and `updated` date
-- Number of malicious authors, skills, CVEs, campaigns
-- Most recent entries to avoid duplicates
+Anota:
+- `version` actual y fecha de `updated`
+- Cantidad de autores maliciosos, skills, CVEs, campañas
+- Entradas más recientes para evitar duplicados
 
 ---
 
-### Phase 2: Research New Threats
+### Fase 2: Investigar Nuevas Amenazas
 
-Run **4 targeted Perplexity searches** (parallel when possible):
+Ejecuta **4 búsquedas dirigidas en Perplexity** (en paralelo cuando sea posible):
 
-**Search 1: New malicious skills & campaigns**
+**Búsqueda 1: Nuevos skills maliciosos y campañas**
 ```
 Query: "malicious AI agent skills ClawHub OpenClaw skills.sh 2026 new campaigns malware supply chain"
 Focus: New malicious skill names, authors, campaigns not already in threat-db.yaml
 ```
 
-**Search 2: New MCP server CVEs**
+**Búsqueda 2: Nuevos CVEs de servidores MCP**
 ```
 Query: "MCP server CVE vulnerability 2025 2026 model context protocol security advisory"
 Focus: New CVEs for MCP servers, SDK vulnerabilities, transport-level flaws
 ```
 
-**Search 3: New attack techniques**
+**Búsqueda 3: Nuevas técnicas de ataque**
 ```
 Query: "AI coding agent attack prompt injection Claude Code Cursor supply chain security research 2026"
 Focus: New attack vectors, techniques, research papers
 ```
 
-**Search 4: New defensive tools & blocklists**
+**Búsqueda 4: Nuevas herramientas defensivas y listas de bloqueo**
 ```
 Query: "MCP security scanner tool mcp-scan alternative AI agent skills security scanning 2026"
 Focus: New scanning tools, blocklists, defensive frameworks
 ```
 
-If Perplexity MCP is unavailable, use WebSearch for each query.
+Si Perplexity MCP no está disponible, usa WebSearch para cada consulta.
 
 ---
 
-### Phase 3: Analyze & Deduplicate
+### Fase 3: Analizar y Deduplicar
 
-For each finding from Phase 2:
+Para cada hallazgo de la Fase 2:
 
-1. **Check if already in threat-db.yaml** — skip duplicates
-2. **Verify source credibility** — prefer: CVE databases, security vendor blogs, peer-reviewed research
-3. **Categorize** — which section does it belong to?
-   - `malicious_authors` — new confirmed malicious publishers
-   - `malicious_skills` — new confirmed malicious skill/package names
-   - `malicious_skill_patterns` — new prefix patterns for wildcard matching
-   - `cve_database` — new CVEs with component, severity, fixed_in
-   - `minimum_safe_versions` — update if new patches available
-   - `iocs` — new C2 IPs, exfil URLs, malware hashes
-   - `campaigns` — new coordinated campaigns
-   - `attack_techniques` — new documented attack vectors
-   - `scanning_tools` — new tools or major updates
-   - `defensive_resources` — new frameworks, blocklists
+1. **Verificar si ya está en threat-db.yaml** — omitir duplicados
+2. **Verificar credibilidad de la fuente** — preferir: bases de datos de CVE, blogs de proveedores de seguridad, investigación revisada por pares
+3. **Categorizar** — ¿a qué sección pertenece?
+   - `malicious_authors` — nuevos publicadores maliciosos confirmados
+   - `malicious_skills` — nuevos nombres de skills/paquetes maliciosos confirmados
+   - `malicious_skill_patterns` — nuevos patrones de prefijo para coincidencia con comodines
+   - `cve_database` — nuevos CVEs con componente, severidad, fixed_in
+   - `minimum_safe_versions` — actualizar si hay nuevos parches disponibles
+   - `iocs` — nuevas IPs de C2, URLs de exfiltración, hashes de malware
+   - `campaigns` — nuevas campañas coordinadas
+   - `attack_techniques` — nuevos vectores de ataque documentados
+   - `scanning_tools` — nuevas herramientas o actualizaciones importantes
+   - `defensive_resources` — nuevos frameworks, listas de bloqueo
 
-4. **Assess risk level**:
-   - `critical` — confirmed malicious, active exploitation
-   - `high` — confirmed vulnerable, exploit available
-   - `medium` — theoretical risk, no known exploitation
-   - `low` — informational
+4. **Evaluar nivel de riesgo**:
+   - `critical` — malicioso confirmado, explotación activa
+   - `high` — vulnerable confirmado, exploit disponible
+   - `medium` — riesgo teórico, sin explotación conocida
+   - `low` — informativo
 
 ---
 
-### Phase 4: Update threat-db.yaml
+### Fase 4: Actualizar threat-db.yaml
 
-Apply changes following these rules:
+Aplica cambios siguiendo estas reglas:
 
-1. **Bump version** — increment minor (e.g. 2.0.0 → 2.1.0) for new entries, major for schema changes
-2. **Update `updated` date** — set to today
-3. **Add new sources** — add any new research sources to the `sources` list
-4. **Maintain YAML validity** — use single quotes for patterns containing backslashes
-5. **Preserve existing entries** — never remove entries unless confirmed false positive
-6. **Follow existing format** — match the structure of existing entries exactly
+1. **Incrementar versión** — incrementar menor (ej. 2.0.0 → 2.1.0) para nuevas entradas, mayor para cambios de esquema
+2. **Actualizar fecha de `updated`** — establecer a hoy
+3. **Agregar nuevas fuentes** — agregar cualquier nueva fuente de investigación a la lista de `sources`
+4. **Mantener validez YAML** — usar comillas simples para patrones que contienen barras invertidas
+5. **Preservar entradas existentes** — nunca eliminar entradas a menos que se confirme como falso positivo
+6. **Seguir formato existente** — coincidir exactamente con la estructura de las entradas existentes
 
-**Important**: After editing, validate YAML:
+**Importante**: Después de editar, valida el YAML:
 ```bash
 python3 -c "import yaml; yaml.safe_load(open('examples/commands/resources/threat-db.yaml')); print('YAML valid')"
 ```
 
 ---
 
-### Phase 5: Update Dependent Files (if needed)
+### Fase 5: Actualizar Archivos Dependientes (si es necesario)
 
-Check if new CVEs should also be added to the security hardening guide:
+Verifica si los nuevos CVEs también deben agregarse a la guía de hardening de seguridad:
 
 ```bash
 # Count current CVEs in threat-db vs security-hardening
@@ -118,52 +118,52 @@ grep -c "id:" examples/commands/resources/threat-db.yaml
 grep -c "CVE-" guide/security-hardening.md
 ```
 
-If major new CVEs found (severity critical/high):
-- Consider adding to `guide/security-hardening.md` CVE table
-- Update `minimum_safe_versions` if new patches released
+Si se encontraron nuevos CVEs importantes (severidad critical/high):
+- Considera agregar a la tabla de CVEs de `guide/security-hardening.md`
+- Actualiza `minimum_safe_versions` si se publicaron nuevos parches
 
 ---
 
-### Phase 6: Summary Report
+### Fase 6: Reporte Resumen
 
-## Output Format
+## Formato de Salida
 
 ```
-## Threat Database Update Report
+## Reporte de Actualización de Base de Datos de Amenazas
 
-**Date**: [timestamp]
-**Previous version**: [old version]
-**New version**: [new version]
+**Fecha**: [timestamp]
+**Versión anterior**: [versión anterior]
+**Nueva versión**: [nueva versión]
 
-### Changes Summary
+### Resumen de Cambios
 
-| Category | Added | Updated | Total |
-|----------|-------|---------|-------|
-| Malicious authors | +X | ~X | XX |
-| Malicious skills | +X | ~X | XX |
+| Categoría | Agregados | Actualizados | Total |
+|-----------|-----------|-------------|-------|
+| Autores maliciosos | +X | ~X | XX |
+| Skills maliciosos | +X | ~X | XX |
 | CVEs | +X | ~X | XX |
-| Campaigns | +X | ~X | XX |
+| Campañas | +X | ~X | XX |
 | IOCs | +X | ~X | XX |
-| Attack techniques | +X | ~X | XX |
-| Scanning tools | +X | ~X | XX |
+| Técnicas de ataque | +X | ~X | XX |
+| Herramientas de escaneo | +X | ~X | XX |
 
-### New Entries
+### Nuevas Entradas
 
-[List each new entry with source and risk level]
+[Lista de cada nueva entrada con fuente y nivel de riesgo]
 
-### Notable Findings
+### Hallazgos Notables
 
-[Highlight anything particularly important or urgent]
+[Resaltar cualquier cosa particularmente importante o urgente]
 
-### No Changes Needed
+### Sin Cambios Necesarios
 
-[If nothing new found, explain what was searched and confirmed up-to-date]
+[Si no se encontró nada nuevo, explicar qué se buscó y confirmar que está actualizado]
 
-### Next Steps
+### Próximos Pasos
 
-- [ ] Run `/security-check` to test against updated database
-- [ ] Update `guide/security-hardening.md` if new critical CVEs
-- [ ] Commit: `docs(security): update threat-db vX.Y.Z — [summary]`
+- [ ] Ejecutar `/security-check` para probar contra la base de datos actualizada
+- [ ] Actualizar `guide/security-hardening.md` si hay nuevos CVEs críticos
+- [ ] Commit: `docs(security): update threat-db vX.Y.Z — [resumen]`
 ```
 
 $ARGUMENTS

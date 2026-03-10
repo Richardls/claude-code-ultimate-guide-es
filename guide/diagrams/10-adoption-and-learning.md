@@ -1,41 +1,41 @@
 ---
-title: "Claude Code — Adoption & Learning Diagrams"
-description: "Onboarding paths, UVAL learning protocol, trust calibration matrix"
-tags: [adoption, learning, onboarding, teams, trust]
+title: "Claude Code — Diagramas de Adopción y Aprendizaje"
+description: "Caminos de incorporación, protocolo de aprendizaje UVAL, matriz de calibración de confianza"
+tags: [adopción, aprendizaje, incorporación, equipos, confianza]
 ---
 
-# Adoption & Learning
+# Adopción y Aprendizaje
 
-How individuals and teams successfully adopt Claude Code without losing skills or control.
+Cómo individuos y equipos adoptan exitosamente Claude Code sin perder habilidades ni control.
 
 ---
 
-### Onboarding Adaptive Learning Paths
+### Caminos Adaptativos de Incorporación
 
-Different backgrounds require different onboarding approaches. Forcing developers through a beginner path wastes time; dropping non-technical users into advanced features causes frustration.
+Diferentes perfiles requieren diferentes enfoques de incorporación. Forzar a los desarrolladores a un camino de principiante desperdicia tiempo; poner a usuarios no técnicos directamente en funcionalidades avanzadas causa frustración.
 
 ```mermaid
 flowchart TD
-    A([Start: New to Claude Code]) --> B{Your background?}
+    A([Inicio: Nuevo en Claude Code]) --> B{¿Tu perfil?}
 
-    B -->|Developer| C["🧑‍💻 Developer Path<br/>~2 days to productivity"]
-    C --> C1(Quick Start: first session)
-    C1 --> C2(Workflows: TDD, spec-first, plan-driven)
-    C2 --> C3(Advanced: agents, hooks, MCP servers)
-    C3 --> C4([Productive developer ✓])
+    B -->|Desarrollador| C["🧑‍💻 Camino de Desarrollador<br/>~2 días para ser productivo"]
+    C --> C1(Inicio rápido: primera sesión)
+    C1 --> C2(Flujos de trabajo: TDD, spec-first, plan-driven)
+    C2 --> C3(Avanzado: agents, hooks, servidores MCP)
+    C3 --> C4([Desarrollador productivo ✓])
 
-    B -->|Non-technical| D["👤 Non-Tech Path<br/>~1 week to basic usage"]
-    D --> D1(What is Claude Code?<br/>Key concepts only)
-    D1 --> D2(Basic usage: editing,<br/>explaining, simple tasks)
-    D2 --> D3(Limited scope: no<br/>production deployments)
-    D3 --> D4([Safe basic user ✓])
+    B -->|No técnico| D["👤 Camino No Técnico<br/>~1 semana para uso básico"]
+    D --> D1(¿Qué es Claude Code?<br/>Solo conceptos clave)
+    D1 --> D2(Uso básico: edición,<br/>explicación, tareas simples)
+    D2 --> D3(Alcance limitado: sin<br/>deploys a producción)
+    D3 --> D4([Usuario básico seguro ✓])
 
-    B -->|Team lead| E["👔 Team Lead Path<br/>~2 weeks to team adoption"]
-    E --> E1(ROI assessment<br/>value vs cost analysis)
-    E1 --> E2(CLAUDE.md strategy<br/>team conventions)
-    E2 --> E3(Pilot with 2-3 devs<br/>collect feedback)
-    E3 --> E4(Gradual rollout<br/>with guardrails)
-    E4 --> E5([Team adoption ✓])
+    B -->|Líder de equipo| E["👔 Camino de Líder de Equipo<br/>~2 semanas para adopción del equipo"]
+    E --> E1(Evaluación de ROI<br/>análisis de valor vs costo)
+    E1 --> E2(Estrategia de CLAUDE.md<br/>convenciones del equipo)
+    E2 --> E3(Piloto con 2-3 devs<br/>recopilar feedback)
+    E3 --> E4(Despliegue gradual<br/>con controles de seguridad)
+    E4 --> E5([Adopción del equipo ✓])
 
     style A fill:#F5E6D3,color:#333
     style B fill:#E87E2F,color:#fff
@@ -67,44 +67,44 @@ flowchart TD
 ```
 
 <details>
-<summary>ASCII version</summary>
+<summary>Versión ASCII</summary>
 
 ```
-Your background?
-├─ Developer (~2 days):
-│  Quick Start → Workflows (TDD/spec/plan) → Advanced (agents/hooks/MCP)
+¿Tu perfil?
+├─ Desarrollador (~2 días):
+│  Inicio rápido → Flujos de trabajo (TDD/spec/plan) → Avanzado (agents/hooks/MCP)
 │
-├─ Non-technical (~1 week):
-│  What is CC? → Basic usage → Limited scope (no prod deploys)
+├─ No técnico (~1 semana):
+│  ¿Qué es CC? → Uso básico → Alcance limitado (sin deploys a prod)
 │
-└─ Team lead (~2 weeks):
-   ROI assessment → CLAUDE.md strategy → Pilot 2-3 devs → Gradual rollout
+└─ Líder de equipo (~2 semanas):
+   Evaluación de ROI → Estrategia CLAUDE.md → Piloto 2-3 devs → Despliegue gradual
 ```
 
 </details>
 
-> **Source**: [Adoption Approaches](../adoption-approaches.md)
+> **Fuente**: [Enfoques de Adopción](../adoption-approaches.md)
 
 ---
 
-### UVAL Learning Protocol
+### Protocolo de Aprendizaje UVAL
 
-The UVAL protocol prevents the "copy-paste trap" — where you use Claude Code without understanding what it did. Each cycle builds real competency that survives tool unavailability.
+El protocolo UVAL previene la "trampa del copiar-pegar" — donde usas Claude Code sin entender lo que hizo. Cada ciclo construye competencia real que sobrevive a la falta de disponibilidad de la herramienta.
 
 ```mermaid
 flowchart LR
-    U([U — Use It<br/>Try the feature<br/>yourself first]) --> V
+    U([U — Úsalo<br/>Prueba la funcionalidad<br/>tú mismo primero]) --> V
 
-    V([V — Verify<br/>Understand what<br/>Claude did and why]) --> A
+    V([V — Verifica<br/>Entiende lo que<br/>hizo Claude y por qué]) --> A
 
-    A([A — Adapt<br/>Modify the approach,<br/>experiment with variants]) --> L
+    A([A — Adapta<br/>Modifica el enfoque,<br/>experimenta con variantes]) --> L
 
-    L([L — Learn<br/>Note the pattern<br/>for future use]) --> NEXT
+    L([L — Aprende<br/>Anota el patrón<br/>para uso futuro]) --> NEXT
 
-    NEXT{More tasks<br/>using this pattern?} -->|Yes| U
-    NEXT -->|No| DONE([Pattern internalized ✓])
+    NEXT{¿Más tareas<br/>usando este patrón?} -->|Sí| U
+    NEXT -->|No| DONE([Patrón internalizado ✓])
 
-    TRAP["❌ Copy-Paste Trap:<br/>Accept output →<br/>Deploy → Bug →<br/>'Claude broke it'"] -.->|avoid| V
+    TRAP["❌ Trampa del Copiar-Pegar:<br/>Aceptar resultado →<br/>Deploy → Bug →<br/>'Claude lo rompió'"] -.->|evitar| V
 
     style U fill:#6DB3F2,color:#fff
     style V fill:#E87E2F,color:#fff
@@ -124,50 +124,50 @@ flowchart LR
 ```
 
 <details>
-<summary>ASCII version</summary>
+<summary>Versión ASCII</summary>
 
 ```
-USE → VERIFY → ADAPT → LEARN → (repeat with next task)
+USAR → VERIFICAR → ADAPTAR → APRENDER → (repetir con siguiente tarea)
 
-U: Try the feature yourself first
-V: Understand what Claude did and why ← (anti: just copy-paste)
-A: Modify the approach, experiment
-L: Note pattern for future use
+U: Prueba la funcionalidad tú mismo primero
+V: Entiende lo que hizo Claude y por qué ← (anti: solo copiar-pegar)
+A: Modifica el enfoque, experimenta
+L: Anota el patrón para uso futuro
 
-Anti-pattern (AVOID): Accept output → Deploy → Bug → "Claude broke it"
+Anti-patrón (EVITAR): Aceptar resultado → Deploy → Bug → "Claude lo rompió"
 ```
 
 </details>
 
-> **Source**: [Learning with AI](../learning-with-ai.md) — Line ~127
+> **Fuente**: [Aprender con IA](../learning-with-ai.md) — Línea ~127
 
 ---
 
-### Trust Calibration Matrix
+### Matriz de Calibración de Confianza
 
-Knowing when to trust Claude's output and when to verify is the most important skill in AI-assisted development. Over-trust causes bugs; under-trust eliminates productivity gains.
+Saber cuándo confiar en el resultado de Claude y cuándo verificar es la habilidad más importante en el desarrollo asistido por IA. La sobre-confianza causa bugs; la sub-confianza elimina las ganancias de productividad.
 
 ```mermaid
 flowchart TD
-    A([Claude produces output]) --> B{Can I test<br/>this output?}
+    A([Claude produce resultado]) --> B{¿Puedo hacer tests<br/>de este resultado?}
 
-    B -->|Yes| C{Do the tests<br/>actually pass?}
-    C -->|Yes| D([Trust with test coverage ✓])
-    C -->|No| E([Fix before using])
+    B -->|Sí| C{¿Los tests<br/>realmente pasan?}
+    C -->|Sí| D([Confiar con cobertura de tests ✓])
+    C -->|No| E([Corregir antes de usar])
 
-    B -->|No| F{Do I understand<br/>what it did?}
-    F -->|No| G(Ask Claude to explain<br/>step by step)
+    B -->|No| F{¿Entiendo lo<br/>que hizo?}
+    F -->|No| G(Pedir a Claude que explique<br/>paso a paso)
     G --> F
 
-    F -->|Yes| H{Is this<br/>reversible?}
-    H -->|Yes, easily| I([Trust with git safety net ✓])
-    H -->|No: hard to undo| J(Extra review required<br/>check before applying)
-    J --> K{Is it<br/>security-critical?}
+    F -->|Sí| H{¿Es esto<br/>reversible?}
+    H -->|Sí, fácilmente| I([Confiar con red de seguridad de git ✓])
+    H -->|No: difícil de revertir| J(Se necesita revisión extra<br/>verificar antes de aplicar)
+    J --> K{¿Es crítico<br/>para la seguridad?}
 
-    K -->|Yes: auth, crypto, perms| L([Human expert review<br/>never trust blindly])
-    K -->|No| M{Familiar<br/>domain?}
-    M -->|Yes| I
-    M -->|No| N([Pair with domain expert<br/>or verify by testing])
+    K -->|Sí: auth, crypto, permisos| L([Revisión de experto humano<br/>nunca confiar a ciegas])
+    K -->|No| M{¿Dominio<br/>familiar?}
+    M -->|Sí| I
+    M -->|No| N([Trabajar con experto del dominio<br/>o verificar con tests])
 
     style A fill:#F5E6D3,color:#333
     style B fill:#E87E2F,color:#fff
@@ -200,27 +200,27 @@ flowchart TD
 ```
 
 <details>
-<summary>ASCII version</summary>
+<summary>Versión ASCII</summary>
 
 ```
-Can I test it?
-├─ Yes → Tests pass? → Yes → Trust with tests ✓
-│                  → No  → Fix before using
-└─ No  → Do I understand it?
-         ├─ No  → Ask Claude to explain → understand → continue
-         └─ Yes → Is it reversible?
-                  ├─ Yes     → Trust with git safety net ✓
-                  └─ No      → Security-critical?
-                               ├─ Yes → Human expert review (never skip)
-                               └─ No  → Familiar domain?
-                                        ├─ Yes → Trust with care ✓
-                                        └─ No  → Pair with expert
+¿Puedo hacer tests?
+├─ Sí → ¿Los tests pasan? → Sí → Confiar con tests ✓
+│                          → No  → Corregir antes de usar
+└─ No  → ¿Entiendo lo que hizo?
+         ├─ No  → Pedir a Claude que explique → entender → continuar
+         └─ Sí  → ¿Es reversible?
+                  ├─ Sí     → Confiar con red de seguridad de git ✓
+                  └─ No     → ¿Crítico para seguridad?
+                               ├─ Sí → Revisión de experto humano (nunca omitir)
+                               └─ No  → ¿Dominio familiar?
+                                        ├─ Sí → Confiar con cuidado ✓
+                                        └─ No  → Trabajar con experto
 ```
 
 </details>
 
-> **Source**: [Trust and Verification](../ultimate-guide.md#trust-verification) — Line ~1039
+> **Fuente**: [Confianza y Verificación](../ultimate-guide.md#trust-verification) — Línea ~1039
 
 ---
 
-*Back to [diagrams/README.md](./README.md) | Next: [Cost Optimization](./09-cost-and-optimization.md)*
+*Volver a [diagrams/README.md](./README.md) | Siguiente: [Costos y Optimización](./09-cost-and-optimization.md)*

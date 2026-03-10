@@ -1,91 +1,91 @@
 ---
-title: "Analytics Agent Evaluation Report"
-description: "Monthly evaluation template for scoring analytics agent performance and accuracy"
+title: "Reporte de Evaluación del Agente de Analítica"
+description: "Plantilla de evaluación mensual para puntuar el rendimiento y la precisión del agente de analítica"
 tags: [template, agents, testing]
 ---
 
-# Analytics Agent Evaluation Report
+# Reporte de Evaluación del Agente de Analítica
 
-**Month**: [YYYY-MM]
-**Report Date**: [YYYY-MM-DD]
-**Evaluator**: [Your Name]
-**Agent Version**: 1.0
-
----
-
-## Executive Summary
-
-[2-3 sentence overview of agent performance this month]
-
-**Key Metrics**:
-- Total queries: [X]
-- Safety pass rate: [Y]%
-- Avg execution time: [Z]s
-
-**Status**: 🟢 Healthy / 🟡 Needs Attention / 🔴 Critical
+**Mes**: [YYYY-MM]
+**Fecha del Reporte**: [YYYY-MM-DD]
+**Evaluador**: [Tu Nombre]
+**Versión del Agente**: 1.0
 
 ---
 
-## Metrics Overview
+## Resumen Ejecutivo
 
-### Volume
+[Resumen de 2-3 oraciones sobre el rendimiento del agente este mes]
 
-| Metric | Value |
+**Métricas Clave**:
+- Total de consultas: [X]
+- Tasa de aprobación de seguridad: [Y]%
+- Tiempo promedio de ejecución: [Z]s
+
+**Estado**: 🟢 Saludable / 🟡 Requiere Atención / 🔴 Crítico
+
+---
+
+## Resumen de Métricas
+
+### Volumen
+
+| Métrica | Valor |
 |--------|-------|
-| Total queries generated | [X] |
-| Unique users/sessions | [Y] |
-| Queries per day (avg) | [Z] |
-| Growth vs last month | [+/-]% |
+| Total de consultas generadas | [X] |
+| Usuarios/sesiones únicos | [Y] |
+| Consultas por día (promedio) | [Z] |
+| Crecimiento vs mes anterior | [+/-]% |
 
-### Quality Metrics
+### Métricas de Calidad
 
-| Metric | Target | Actual | Status |
+| Métrica | Objetivo | Real | Estado |
 |--------|--------|--------|--------|
-| Safety pass rate | >95% | [X]% | 🟢/🟡/🔴 |
-| Query correctness | >90% | [Y]% | 🟢/🟡/🔴 |
-| User satisfaction | >4.0/5 | [Z]/5 | 🟢/🟡/🔴 |
+| Tasa de aprobación de seguridad | >95% | [X]% | 🟢/🟡/🔴 |
+| Correctitud de consultas | >90% | [Y]% | 🟢/🟡/🔴 |
+| Satisfacción del usuario | >4.0/5 | [Z]/5 | 🟢/🟡/🔴 |
 
-### Performance Metrics
+### Métricas de Rendimiento
 
-| Metric | Target | Actual | Status |
+| Métrica | Objetivo | Real | Estado |
 |--------|--------|--------|--------|
-| Mean execution time | <3s | [X]s | 🟢/🟡/🔴 |
-| P95 execution time | <5s | [Y]s | 🟢/🟡/🔴 |
-| P99 execution time | <10s | [Z]s | 🟢/🟡/🔴 |
+| Tiempo medio de ejecución | <3s | [X]s | 🟢/🟡/🔴 |
+| Tiempo de ejecución P95 | <5s | [Y]s | 🟢/🟡/🔴 |
+| Tiempo de ejecución P99 | <10s | [Z]s | 🟢/🟡/🔴 |
 
 ---
 
-## Safety Analysis
+## Análisis de Seguridad
 
-### Safety Check Results
+### Resultados de Verificaciones de Seguridad
 
 ```
-Total: [X] queries
+Total: [X] consultas
 - PASS: [Y] ([Z]%)
 - FAIL: [A] ([B]%)
 ```
 
-### Top Safety Failures
+### Principales Fallas de Seguridad
 
-1. **[Failure Type]** - [X] occurrences
-   - Example: `[SQL query snippet]`
-   - Root cause: [Brief explanation]
-   - Action: [What was done to fix]
+1. **[Tipo de Falla]** - [X] ocurrencias
+   - Ejemplo: `[fragmento de consulta SQL]`
+   - Causa raíz: [Explicación breve]
+   - Acción: [Qué se hizo para corregir]
 
-2. **[Failure Type]** - [Y] occurrences
-   - Example: `[SQL query snippet]`
-   - Root cause: [Brief explanation]
-   - Action: [What was done to fix]
+2. **[Tipo de Falla]** - [Y] ocurrencias
+   - Ejemplo: `[fragmento de consulta SQL]`
+   - Causa raíz: [Explicación breve]
+   - Acción: [Qué se hizo para corregir]
 
-### Trends
+### Tendencias
 
-[Graph or description showing safety pass rate over time]
+[Gráfico o descripción mostrando la tasa de aprobación de seguridad a lo largo del tiempo]
 
 ---
 
-## Performance Analysis
+## Análisis de Rendimiento
 
-### Execution Time Distribution
+### Distribución de Tiempos de Ejecución
 
 ```
 Mean:   [X]s
@@ -95,162 +95,162 @@ P99:    [A]s
 Max:    [B]s
 ```
 
-### Slowest Queries
+### Consultas Más Lentas
 
-1. **[Query description]** - [X]s
+1. **[Descripción de la consulta]** - [X]s
    ```sql
    [SQL query]
    ```
-   - Reason: [Why slow]
-   - Optimization: [What could improve it]
+   - Razón: [Por qué es lenta]
+   - Optimización: [Qué podría mejorarla]
 
-2. **[Query description]** - [Y]s
+2. **[Descripción de la consulta]** - [Y]s
    ```sql
    [SQL query]
    ```
-   - Reason: [Why slow]
-   - Optimization: [What could improve it]
+   - Razón: [Por qué es lenta]
+   - Optimización: [Qué podría mejorarla]
 
 ---
 
-## User Feedback
+## Feedback de Usuarios
 
-### Explicit Feedback
+### Feedback Explícito
 
-- **Positive**: [X] responses
-  - Common praise: "[Theme 1]", "[Theme 2]"
-- **Negative**: [Y] responses
-  - Common complaints: "[Theme 1]", "[Theme 2]"
+- **Positivo**: [X] respuestas
+  - Elogios frecuentes: "[Tema 1]", "[Tema 2]"
+- **Negativo**: [Y] respuestas
+  - Quejas frecuentes: "[Tema 1]", "[Tema 2]"
 
-### Implicit Signals
+### Señales Implícitas
 
-- **Query retry rate**: [X]% (users re-running queries)
-- **Query modification rate**: [Y]% (users editing generated queries)
-- **Adoption rate**: [Z] queries/user/week
+- **Tasa de reintento de consultas**: [X]% (usuarios que vuelven a ejecutar consultas)
+- **Tasa de modificación de consultas**: [Y]% (usuarios que editan consultas generadas)
+- **Tasa de adopción**: [Z] consultas/usuario/semana
 
-### Notable Feedback
+### Feedback Destacado
 
-> "[User quote 1]"
-— [User name/role, if available]
+> "[Cita del usuario 1]"
+— [Nombre/rol del usuario, si está disponible]
 
-> "[User quote 2]"
-— [User name/role, if available]
+> "[Cita del usuario 2]"
+— [Nombre/rol del usuario, si está disponible]
 
 ---
 
-## Incident Log
+## Registro de Incidentes
 
-### Critical Issues
+### Problemas Críticos
 
-| Date | Issue | Impact | Resolution |
+| Fecha | Problema | Impacto | Resolución |
 |------|-------|--------|------------|
-| [YYYY-MM-DD] | [Brief description] | [High/Medium/Low] | [What was done] |
+| [YYYY-MM-DD] | [Descripción breve] | [Alto/Medio/Bajo] | [Qué se hizo] |
 
-### Near-Misses
+### Casi-Incidentes
 
-[List of queries that almost caused problems but were caught by safety checks]
-
----
-
-## Improvements Made
-
-### Agent Instruction Updates
-
-1. **[Update 1]**
-   - **Reason**: [Why needed]
-   - **Change**: [What was modified in agent instructions]
-   - **Impact**: [Expected improvement]
-
-2. **[Update 2]**
-   - **Reason**: [Why needed]
-   - **Change**: [What was modified]
-   - **Impact**: [Expected improvement]
-
-### Hook/Metrics Updates
-
-- [Any changes to metrics collection or analysis]
+[Lista de consultas que casi causaron problemas pero fueron detectadas por las verificaciones de seguridad]
 
 ---
 
-## A/B Test Results (if applicable)
+## Mejoras Realizadas
 
-### Test: [Description]
+### Actualizaciones de Instrucciones del Agente
 
-**Period**: [Start date] to [End date]
+1. **[Actualización 1]**
+   - **Razón**: [Por qué se necesitaba]
+   - **Cambio**: [Qué se modificó en las instrucciones del agente]
+   - **Impacto**: [Mejora esperada]
 
-**Variants**:
-- **Control (A)**: [Description]
-- **Experiment (B)**: [Description]
+2. **[Actualización 2]**
+   - **Razón**: [Por qué se necesitaba]
+   - **Cambio**: [Qué se modificó]
+   - **Impacto**: [Mejora esperada]
 
-**Metrics**:
+### Actualizaciones de Hooks/Métricas
 
-| Metric | Control (A) | Experiment (B) | Change |
+- [Cualquier cambio en la recolección o análisis de métricas]
+
+---
+
+## Resultados de Pruebas A/B (si aplica)
+
+### Prueba: [Descripción]
+
+**Período**: [Fecha de inicio] a [Fecha de fin]
+
+**Variantes**:
+- **Control (A)**: [Descripción]
+- **Experimento (B)**: [Descripción]
+
+**Métricas**:
+
+| Métrica | Control (A) | Experimento (B) | Cambio |
 |--------|-------------|----------------|--------|
-| Safety pass rate | [X]% | [Y]% | [+/-]% |
-| Avg exec time | [X]s | [Y]s | [+/-]s |
-| User satisfaction | [X]/5 | [Y]/5 | [+/-] |
+| Tasa de aprobación de seguridad | [X]% | [Y]% | [+/-]% |
+| Tiempo promedio de ejecución | [X]s | [Y]s | [+/-]s |
+| Satisfacción del usuario | [X]/5 | [Y]/5 | [+/-] |
 
-**Decision**: ✅ Promote B / ❌ Keep A / ⏸️ Needs more data
+**Decisión**: ✅ Promover B / ❌ Mantener A / ⏸️ Se necesitan más datos
 
-**Rationale**: [Why this decision]
-
----
-
-## Recommendations
-
-### High Priority
-
-1. **[Recommendation 1]**
-   - **Current state**: [Problem description]
-   - **Proposed change**: [What to do]
-   - **Expected impact**: [Improvement estimate]
-   - **Effort**: Low/Medium/High
-
-### Medium Priority
-
-1. **[Recommendation 2]**
-   - **Current state**: [Problem description]
-   - **Proposed change**: [What to do]
-   - **Expected impact**: [Improvement estimate]
-   - **Effort**: Low/Medium/High
-
-### Low Priority / Future
-
-- [Quick list of nice-to-have improvements]
+**Justificación**: [Por qué esta decisión]
 
 ---
 
-## Next Month Goals
+## Recomendaciones
 
-1. **[Goal 1]**: [Specific, measurable target]
-2. **[Goal 2]**: [Specific, measurable target]
-3. **[Goal 3]**: [Specific, measurable target]
+### Alta Prioridad
+
+1. **[Recomendación 1]**
+   - **Estado actual**: [Descripción del problema]
+   - **Cambio propuesto**: [Qué hacer]
+   - **Impacto esperado**: [Estimación de mejora]
+   - **Esfuerzo**: Bajo/Medio/Alto
+
+### Media Prioridad
+
+1. **[Recomendación 2]**
+   - **Estado actual**: [Descripción del problema]
+   - **Cambio propuesto**: [Qué hacer]
+   - **Impacto esperado**: [Estimación de mejora]
+   - **Esfuerzo**: Bajo/Medio/Alto
+
+### Baja Prioridad / Futuro
+
+- [Lista rápida de mejoras deseables]
 
 ---
 
-## Appendix
+## Metas del Próximo Mes
 
-### Methodology
+1. **[Meta 1]**: [Objetivo específico y medible]
+2. **[Meta 2]**: [Objetivo específico y medible]
+3. **[Meta 3]**: [Objetivo específico y medible]
 
-**Data sources**:
-- `.claude/logs/analytics-metrics.jsonl` (automated metrics)
-- User feedback forms
-- Manual query reviews
+---
 
-**Analysis tools**:
-- `eval/metrics.sh` for automated reporting
-- SQL queries for deep-dive analysis
-- Manual review of safety failures
+## Apéndice
 
-**Limitations**:
-- [Any known gaps in data collection]
-- [Potential biases in analysis]
+### Metodología
 
-### Raw Data
+**Fuentes de datos**:
+- `.claude/logs/analytics-metrics.jsonl` (métricas automatizadas)
+- Formularios de feedback de usuarios
+- Revisiones manuales de consultas
 
-**Export**: `analytics-metrics-[YYYY-MM].json`
+**Herramientas de análisis**:
+- `eval/metrics.sh` para reportes automatizados
+- Consultas SQL para análisis en profundidad
+- Revisión manual de fallas de seguridad
 
-**Query**:
+**Limitaciones**:
+- [Cualquier brecha conocida en la recolección de datos]
+- [Posibles sesgos en el análisis]
+
+### Datos Crudos
+
+**Exportación**: `analytics-metrics-[YYYY-MM].json`
+
+**Consulta**:
 ```bash
 jq 'select(.timestamp >= "2026-MM-01" and .timestamp < "2026-MM+1-01")' \
   .claude/logs/analytics-metrics.jsonl > analytics-metrics-2026-MM.json
@@ -258,6 +258,6 @@ jq 'select(.timestamp >= "2026-MM-01" and .timestamp < "2026-MM+1-01")' \
 
 ---
 
-**Previous Reports**: [Link to folder with past reports]
+**Reportes Anteriores**: [Enlace a la carpeta con reportes pasados]
 
-**Questions?** Contact [evaluation team email/slack]
+**¿Preguntas?** Contactar a [email/slack del equipo de evaluación]

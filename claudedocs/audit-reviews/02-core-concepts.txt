@@ -1,18 +1,18 @@
-PASS: Q02-001
-PASS: Q02-002
-PASS: Q02-003
-PASS: Q02-004
-PASS: Q02-005
-PASS: Q02-006
-ISSUE: Q02-007 - [warning] AMBIGUITY - Guide context shows generic section header, not specific content about context poisoning
-PASS: Q02-008
-PASS: Q02-009
-PASS: Q02-010
-PASS: Q02-011
-PASS: Q02-012
-PASS: Q02-013
-PASS: Q02-014
-ISSUE: Q02-015 - [warning] AMBIGUITY - Guide context points to Fresh Context Pattern section, not XML prompts usage
-PASS: Q02-016
-PASS: Q02-017
-ISSUE: Q02-018 - [warning] FACTUAL_ACCURACY - Explanation says "76% fewer tokens with better results" but this specific metric is not in guide context provided
+APROBADO: Q02-001
+APROBADO: Q02-002
+APROBADO: Q02-003
+APROBADO: Q02-004
+APROBADO: Q02-005
+APROBADO: Q02-006
+PROBLEMA: Q02-007 - [advertencia] AMBIGÜEDAD - El contexto de la guía muestra un encabezado de sección genérico, no contenido específico sobre envenenamiento de contexto
+APROBADO: Q02-008
+APROBADO: Q02-009
+APROBADO: Q02-010
+APROBADO: Q02-011
+APROBADO: Q02-012
+APROBADO: Q02-013
+APROBADO: Q02-014
+PROBLEMA: Q02-015 - [advertencia] AMBIGÜEDAD - El contexto de la guía apunta a la sección Fresh Context Pattern, no al uso de prompts XML
+APROBADO: Q02-016
+APROBADO: Q02-017
+PROBLEMA: Q02-018 - [advertencia] PRECISIÓN_FACTUAL - La explicación dice "76% menos tokens con mejores resultados" pero esta métrica específica no está en el contexto de la guía proporcionado

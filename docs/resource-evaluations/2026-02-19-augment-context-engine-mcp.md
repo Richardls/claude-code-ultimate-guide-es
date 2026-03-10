@@ -1,140 +1,140 @@
-# Evaluation: Augment Code - Context Engine MCP
+# Evaluación: Augment Code - Context Engine MCP
 
-**Date**: 2026-02-19
-**Evaluator**: Claude Sonnet 4.6
-**Source Type**: Product page (commercial tool)
+**Fecha**: 2026-02-19
+**Evaluador**: Claude Sonnet 4.6
+**Tipo de fuente**: Página de producto (herramienta comercial)
 **URL**: https://www.augmentcode.com/product/context-engine-mcp
-**Verdict**: RELEVANT (Score: 3/5)
+**Veredicto**: PERTINENTE (Puntuación: 3/5)
 
 ---
 
-## Content Summary
+## Resumen de contenido
 
-Augment Code launched its Context Engine as a standalone MCP server on February 6, 2026. It provides semantic code search for any MCP-compatible coding agent (Claude Code, Cursor, Zed, Kilo Code, Roo Code, GitHub Copilot).
+Augment Code lanzó su Context Engine como un MCP server independiente el 6 de febrero de 2026. Proporciona búsqueda semántica de código para cualquier agente de codificación compatible con MCP (Claude Code, Cursor, Zed, Kilo Code, Roo Code, GitHub Copilot).
 
-**Key points**:
+**Puntos clave**:
 
-1. **What it does**: Cloud-hosted semantic search MCP that indexes codebases (across repos, docs, wikis) and provides context to AI agents via MCP protocol. Indexes up to 400,000-500,000 files using semantic dependency graphs.
+1. **Qué hace**: MCP de búsqueda semántica alojado en la nube que indexa codebases (a través de repos, docs, wikis) y proporciona contexto a agentes de IA vía protocolo MCP. Indexa hasta 400,000-500,000 archivos usando grafos de dependencias semánticas.
 
-2. **Benchmark claims**: Tested on 300 Elasticsearch pull requests (900 attempts with 3 prompts each). Results:
-   - Claude Code + Opus 4.5: +80% quality improvement
-   - Cursor + Opus 4.5: +71% improvement (completeness +60%, correctness +5x)
-   - Cursor + Composer-1: +30% improvement
+2. **Claims de benchmark**: Probado en 300 pull requests de Elasticsearch (900 intentos con 3 prompts cada uno). Resultados:
+   - Claude Code + Opus 4.5: +80% de mejora en calidad
+   - Cursor + Opus 4.5: +71% de mejora (completitud +60%, corrección +5x)
+   - Cursor + Composer-1: +30% de mejora
 
-3. **Efficiency**: Requires fewer tool calls and conversation turns; reduces token usage vs baseline without context engine.
+3. **Eficiencia**: Requiere menos llamadas a herramientas y turnos de conversación; reduce el uso de tokens vs línea base sin context engine.
 
-4. **Architecture**: Cloud-hosted (not local), real-time indexing, multi-source connectors (GitHub, GitLab, Bitbucket).
+4. **Arquitectura**: Alojado en la nube (no local), indexación en tiempo real, conectores multi-fuente (GitHub, GitLab, Bitbucket).
 
-5. **Pricing**: Credit-based ($20/month Indie = 40,000 credits, $50/month Developer = 600 messages). 1,000 free requests during launch period (through Feb 2026, now expired).
-
----
-
-## Fact-Check Results
-
-| Claim | Source | Verdict |
-|-------|--------|---------|
-| **"+80% quality improvement" (Claude Code + Opus 4.5)** | Augment blog, confirmed by Perplexity search | ✅ CONFIRMED — but note: published by Augment themselves, no independent replication |
-| **"300 Elasticsearch PRs, 900 attempts"** | Augment blog | ✅ PLAUSIBLE — methodology is at least described, unlike many competitor claims |
-| **"2x faster task completion"** | Product page only | ⚠️ UNVERIFIED — not backed by the benchmark data cited; appears in marketing copy only |
-| **"Works with Claude Code, Cursor, Zed..."** | Product page, confirmed | ✅ CONFIRMED — standard MCP compatibility |
-| **"400,000-500,000 file indexing"** | Augment comparison page | ✅ CONFIRMED via Perplexity |
-| **Model cited: "Claude Opus 4.6"** | Product page | ⚠️ DISCREPANCY — Perplexity sources + Augment blog consistently say "Claude Opus 4.5". The product page appears to have been updated after the original benchmark. The underlying benchmark used Opus 4.5. |
-
-### Factual Corrections
-
-**Model version discrepancy**: The product page references "Claude Opus 4.6" but the original benchmark blog post (Feb 6, 2026) and all secondary sources reference "Claude Opus 4.5". The product page was likely updated to reflect the current model after the benchmark was run. This is a minor but notable inconsistency — the 80% figure comes from Opus 4.5 testing.
-
-**"2x faster" claim**: This specific number appears in marketing copy on the product page but is not directly backed by the Elasticsearch benchmark data. The benchmark measures quality dimensions (correctness, completeness, best practices, code reuse, documentation) — not task completion speed. Treat as unverified.
+5. **Precios**: Basado en créditos ($20/mes Indie = 40,000 créditos, $50/mes Developer = 600 mensajes). 1,000 solicitudes gratuitas durante el período de lanzamiento (hasta febrero 2026, ahora expirado).
 
 ---
 
-## Gap Analysis: What the Guide Already Covers
+## Resultados de verificación de hechos
 
-The guide has strong coverage of the semantic code search MCP space:
+| Claim | Fuente | Veredicto |
+|-------|--------|-----------|
+| **"+80% de mejora en calidad" (Claude Code + Opus 4.5)** | Blog de Augment, confirmado por búsqueda en Perplexity | ✅ CONFIRMADO — pero nota: publicado por el propio Augment, sin replicación independiente |
+| **"300 PRs de Elasticsearch, 900 intentos"** | Blog de Augment | ✅ PLAUSIBLE — la metodología al menos está descrita, a diferencia de muchos claims de competidores |
+| **"2x más rápido en completación de tareas"** | Solo página de producto | ⚠️ NO VERIFICADO — no respaldado por los datos de benchmark citados; aparece solo en texto de marketing |
+| **"Funciona con Claude Code, Cursor, Zed..."** | Página de producto, confirmado | ✅ CONFIRMADO — compatibilidad MCP estándar |
+| **"Indexación de 400,000-500,000 archivos"** | Página de comparación de Augment | ✅ CONFIRMADO vía Perplexity |
+| **Modelo citado: "Claude Opus 4.6"** | Página de producto | ⚠️ DISCREPANCIA — Las fuentes de Perplexity + blog de Augment dicen consistentemente "Claude Opus 4.5". La página de producto parece haber sido actualizada después del benchmark original. El benchmark subyacente usó Opus 4.5. |
 
-| Aspect | Guide Coverage | Augment Context Engine |
-|--------|---------------|----------------------|
-| **Semantic search MCP** | grepai (fully documented, Section: Code Search & Analysis) | Same use case, cloud-hosted |
-| **Local vs cloud tradeoff** | grepai = local/private documented explicitly | Augment = cloud-hosted, no local option |
-| **Call graph analysis** | grepai: callers/callees/graph tools | Not mentioned in Augment product |
-| **Setup & config** | Full install guide for grepai | Install via MCP config |
-| **Token efficiency** | grepai: ~4K tokens vs 15K brute force | Augment: "fewer tool calls" (unquantified) |
-| **Benchmark data** | None for grepai | 300 PRs, 3 dimensions, specific % gains |
-| **Multi-repo support** | Not in grepai | Yes — GitHub, GitLab, Bitbucket connectors |
-| **Pricing/cost** | grepai = free, local | Augment = $20+/month subscription |
-| **Privacy** | grepai = fully local ("no data leaves your machine") | Augment = cloud-hosted, data sent to Augment |
+### Correcciones factuales
 
-**Gap identified**: The guide's Code Search & Analysis section documents only grepai (1 server). The section introduction does not discuss the cloud vs local tradeoff for semantic search MCPs, nor does it acknowledge commercial/cloud alternatives like Augment. Users who want a managed, multi-repo solution with proven benchmark results have no guidance.
+**Discrepancia de versión del modelo**: La página de producto hace referencia a "Claude Opus 4.6" pero la publicación original del blog del benchmark (6 de febrero de 2026) y todas las fuentes secundarias hacen referencia a "Claude Opus 4.5". La página de producto probablemente fue actualizada para reflejar el modelo actual después de que se realizó el benchmark. Es una inconsistencia menor pero notable — la cifra del 80% proviene de pruebas con Opus 4.5.
 
-**Secondary gap**: Augment's benchmark is the most concrete published data comparing semantic context provision to AI coding agents. The guide cites no equivalent quality-improvement benchmarks for grepai.
+**Claim de "2x más rápido"**: Este número específico aparece en texto de marketing en la página de producto pero no está directamente respaldado por los datos del benchmark de Elasticsearch. El benchmark mide dimensiones de calidad (corrección, completitud, mejores prácticas, reutilización de código, documentación) — no velocidad de completación de tareas. Tratar como no verificado.
 
 ---
 
-## Scoring
+## Análisis de brechas: Lo que la guía ya cubre
 
-### Score: **3/5** (Relevant - useful complement)
+La guía tiene buena cobertura del espacio de MCP de búsqueda semántica de código:
 
-| Criterion | Score | Justification |
-|-----------|-------|---------------|
-| **Source Credibility** | 3/5 | Commercial product page. Benchmark methodology is described (300 PRs) but self-published. No independent replication. |
-| **Factual Accuracy** | 3/5 | Core benchmark claim confirmed via Perplexity. Minor model version discrepancy. "2x faster" claim unverified. |
-| **Timeliness** | 5/5 | GA launched Feb 6, 2026 — evaluated Feb 19, 2026. Current. |
-| **Practical Value** | 3/5 | Fills a real gap: cloud/managed semantic search MCP for users who don't want local Ollama setup |
-| **Novelty** | 3/5 | Same category as grepai (already in guide), but different deployment model + benchmark data is genuinely new |
-| **Completeness** | 3/5 | Benchmark methodology described, but quality metrics aren't reproduced publicly; pricing requires separate page |
+| Aspecto | Cobertura de la guía | Augment Context Engine |
+|---------|---------------------|----------------------|
+| **MCP de búsqueda semántica** | grepai (completamente documentado, Sección: Code Search & Analysis) | Mismo caso de uso, alojado en la nube |
+| **Trade-off local vs nube** | grepai = local/privado documentado explícitamente | Augment = alojado en la nube, sin opción local |
+| **Análisis de call graph** | grepai: herramientas callers/callees/graph | No mencionado en el producto de Augment |
+| **Setup y configuración** | Guía completa de instalación para grepai | Instalar vía config MCP |
+| **Eficiencia de tokens** | grepai: ~4K tokens vs 15K fuerza bruta | Augment: "menos llamadas a herramientas" (no cuantificado) |
+| **Datos de benchmark** | Ninguno para grepai | 300 PRs, 3 dimensiones, ganancias porcentuales específicas |
+| **Soporte multi-repo** | No en grepai | Sí — conectores GitHub, GitLab, Bitbucket |
+| **Precios/costo** | grepai = gratuito, local | Augment = suscripción de $20+/mes |
+| **Privacidad** | grepai = completamente local ("ningún dato sale de tu máquina") | Augment = alojado en la nube, datos enviados a Augment |
 
-**Weighted Average**: (3+3+5+3+3+3)/6 = **3.3/5** → rounded to **3/5**
+**Brecha identificada**: La sección Code Search & Analysis de la guía documenta solo grepai (1 servidor). La introducción de la sección no discute el trade-off nube vs local para MCPs de búsqueda semántica, ni reconoce alternativas comerciales/en la nube como Augment. Los usuarios que quieren una solución gestionada multi-repo con resultados de benchmark comprobados no tienen orientación.
 
----
-
-## Comparative Analysis: Augment vs Grepai vs Guide's Current Coverage
-
-| Dimension | Grepai (in guide) | Augment Context Engine | Winner for guide |
-|-----------|-------------------|----------------------|-----------------|
-| **Privacy** | Local only, zero cloud | Cloud-hosted | Grepai for privacy-conscious users |
-| **Setup friction** | High (Ollama + nomic-embed-text + grepai init) | Low (MCP config + account signup) | Augment for ease |
-| **Multi-repo** | Single project at a time | Cross-repo, cross-wiki | Augment for large orgs |
-| **Cost** | Free | $20+/month | Grepai |
-| **Call graph** | Full (callers/callees/graph) | Not documented | Grepai |
-| **Benchmark evidence** | None published | 80% quality improvement (self-published) | Augment |
-| **Independence** | Open source (MIT) | Proprietary, vendor lock-in | Grepai |
-
-**Key finding**: These are genuinely different tools serving different users. Grepai = privacy-first, free, local, with call graphs. Augment = managed, paid, cloud, multi-repo, with benchmark data. The guide currently presents grepai as the only option in this category — that's an incomplete picture.
+**Brecha secundaria**: El benchmark de Augment es el dato publicado más concreto comparando provisión de contexto semántico a agentes de codificación IA. La guía no cita benchmarks equivalentes de mejora de calidad para grepai.
 
 ---
 
-## Integration Recommendation
+## Puntuación
 
-Score 3/5 — integrate as a documented alternative.
+### Puntuación: **3/5** (Pertinente - complemento útil)
 
-**Recommended action**: Add Augment Context Engine MCP as a secondary entry in the `mcp-servers-ecosystem.md` Code Search & Analysis section, positioned explicitly as "the cloud/managed alternative to grepai."
+| Criterio | Puntuación | Justificación |
+|----------|-----------|---------------|
+| **Credibilidad de la fuente** | 3/5 | Página de producto comercial. Metodología de benchmark descrita (300 PRs) pero auto-publicada. Sin replicación independiente. |
+| **Precisión factual** | 3/5 | Claim central del benchmark confirmado vía Perplexity. Discrepancia menor de versión del modelo. Claim de "2x más rápido" no verificado. |
+| **Oportunidad** | 5/5 | GA lanzado el 6 de febrero de 2026 — evaluado el 19 de febrero de 2026. Actual. |
+| **Valor práctico** | 3/5 | Llena una brecha real: MCP de búsqueda semántica en la nube/gestionado para usuarios que no quieren setup local de Ollama |
+| **Novedad** | 3/5 | Misma categoría que grepai (ya en la guía), pero modelo de despliegue diferente + datos de benchmark genuinamente nuevos |
+| **Completitud** | 3/5 | Metodología de benchmark descrita, pero métricas de calidad no reproducidas públicamente; precios requieren página separada |
 
-**What to include**:
-1. Brief description of the tool and its differentiation (cloud, multi-repo, managed)
-2. Reference to the Elasticsearch benchmark (with caveat: self-published, Opus 4.5)
-3. Privacy warning: data sent to Augment cloud
-4. Pricing note: credit-based subscription required
-5. Link: https://www.augmentcode.com/product/context-engine-mcp
+**Promedio ponderado**: (3+3+5+3+3+3)/6 = **3.3/5** → redondeado a **3/5**
 
-**What to explicitly NOT do**:
-- Do not present the 80% or "2x faster" marketing numbers as facts without caveat
-- Do not displace grepai as the primary recommendation (grepai remains better for privacy, cost, and call graph analysis)
-- Do not expand this to a full section — it's an alternative mention, not a primary recommendation
+---
 
-**Suggested placement** in `mcp-servers-ecosystem.md` after the existing grepai section:
+## Análisis comparativo: Augment vs Grepai vs cobertura actual de la guía
+
+| Dimensión | Grepai (en la guía) | Augment Context Engine | Mejor para la guía |
+|-----------|---------------------|----------------------|-------------------|
+| **Privacidad** | Solo local, cero nube | Alojado en la nube | Grepai para usuarios conscientes de la privacidad |
+| **Fricción de setup** | Alta (Ollama + nomic-embed-text + grepai init) | Baja (config MCP + registro de cuenta) | Augment para facilidad |
+| **Multi-repo** | Un proyecto a la vez | Cross-repo, cross-wiki | Augment para organizaciones grandes |
+| **Costo** | Gratuito | $20+/mes | Grepai |
+| **Call graph** | Completo (callers/callees/graph) | No documentado | Grepai |
+| **Evidencia de benchmark** | Ninguna publicada | 80% mejora en calidad (auto-publicado) | Augment |
+| **Independencia** | Open source (MIT) | Propietario, vendor lock-in | Grepai |
+
+**Hallazgo clave**: Estas son herramientas genuinamente diferentes que sirven a usuarios diferentes. Grepai = privacidad primero, gratuito, local, con call graphs. Augment = gestionado, pago, nube, multi-repo, con datos de benchmark. La guía actualmente presenta grepai como la única opción en esta categoría — eso es una imagen incompleta.
+
+---
+
+## Recomendación de integración
+
+Puntuación 3/5 — integrar como alternativa documentada.
+
+**Acción recomendada**: Agregar Augment Context Engine MCP como entrada secundaria en la sección Code Search & Analysis de `mcp-servers-ecosystem.md`, posicionada explícitamente como "la alternativa en la nube/gestionada a grepai".
+
+**Qué incluir**:
+1. Descripción breve de la herramienta y su diferenciación (nube, multi-repo, gestionada)
+2. Referencia al benchmark de Elasticsearch (con salvedad: auto-publicado, Opus 4.5)
+3. Advertencia de privacidad: datos enviados a la nube de Augment
+4. Nota de precios: suscripción basada en créditos requerida
+5. Enlace: https://www.augmentcode.com/product/context-engine-mcp
+
+**Lo que explícitamente NO hacer**:
+- No presentar los números de marketing del 80% o "2x más rápido" como hechos sin salvedad
+- No desplazar a grepai como recomendación principal (grepai sigue siendo mejor para privacidad, costo y análisis de call graph)
+- No expandir esto a una sección completa — es una mención como alternativa, no una recomendación principal
+
+**Ubicación sugerida** en `mcp-servers-ecosystem.md` después de la sección existente de grepai:
 
 ```markdown
 #### Augment Context Engine MCP
 
-**Commercial alternative** for users who prefer a managed cloud service over local Ollama setup.
-Indexes across multiple repos, wikis, and documentation sources via GitHub/GitLab/Bitbucket connectors.
+**Alternativa comercial** para usuarios que prefieren un servicio gestionado en la nube en lugar de setup local con Ollama.
+Indexa a través de múltiples repos, wikis y fuentes de documentación vía conectores de GitHub/GitLab/Bitbucket.
 
 **Trade-offs vs grepai**:
-- Pro: No local setup, multi-repo support, managed indexing
-- Con: Cloud-hosted (data leaves your machine), paid subscription ($20+/month), no call graph analysis
+- Pro: Sin setup local, soporte multi-repo, indexación gestionada
+- Contra: Alojado en la nube (los datos salen de tu máquina), suscripción paga ($20+/mes), sin análisis de call graph
 
-**Benchmark**: Augment reports 80% quality improvement on a 300-PR Elasticsearch test dataset
-(self-published benchmark, Claude Opus 4.5, Feb 2026).
+**Benchmark**: Augment reporta 80% de mejora en calidad en un dataset de prueba de 300 PRs de Elasticsearch
+(benchmark auto-publicado, Claude Opus 4.5, febrero 2026).
 
 **Setup**: https://app.augmentcode.com/mcp/configuration
 **Docs**: https://www.augmentcode.com/product/context-engine-mcp
@@ -142,21 +142,21 @@ Indexes across multiple repos, wikis, and documentation sources via GitHub/GitLa
 
 ---
 
-## Final Decision
+## Decisión final
 
-- **Score**: **3/5** (Relevant - integrate as secondary alternative)
-- **Action**: APPROVED for minimal integration in `mcp-servers-ecosystem.md`
-- **Confidence**: High
-- **Priority**: Low — not urgent, but useful to prevent the impression that grepai is the only option
+- **Puntuación**: **3/5** (Pertinente - integrar como alternativa secundaria)
+- **Acción**: APROBADO para integración mínima en `mcp-servers-ecosystem.md`
+- **Confianza**: Alta
+- **Prioridad**: Baja — no urgente, pero útil para evitar la impresión de que grepai es la única opción
 
-### Why NOT a higher score?
+### ¿Por qué NO una puntuación más alta?
 
-- Not a new concept: same category as grepai, already well-covered
-- Self-published benchmarks without independent replication
-- Cloud-only = non-starter for any privacy-sensitive environment
-- The guide's primary audience (developers using Claude Code CLI) likely prefers local/free tools over managed subscriptions
+- No es un concepto nuevo: misma categoría que grepai, ya bien cubierto
+- Benchmarks auto-publicados sin replicación independiente
+- Solo nube = no es una opción para ningún entorno sensible a la privacidad
+- La audiencia principal de la guía (desarrolladores usando Claude Code CLI) probablemente prefiere herramientas locales/gratuitas sobre suscripciones gestionadas
 
 ---
 
-**Evaluation completed**: 2026-02-19
-**Result**: Score 3/5. Useful complement to document as a cloud alternative to grepai. Integrate with clear privacy/cost caveats, no displacement of primary grepai recommendation.
+**Evaluación completada**: 2026-02-19
+**Resultado**: Puntuación 3/5. Complemento útil para documentar como alternativa en la nube a grepai. Integrar con salvedades claras de privacidad/costo, sin desplazamiento de la recomendación principal de grepai.

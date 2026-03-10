@@ -1,69 +1,69 @@
 ---
 name: version
-description: Display current guide and Claude Code versions
+description: Mostrar versiones actuales de la guía y Claude Code
 ---
 
-# Version Information
+# Información de Versión
 
-Display current version information for the guide and tracked Claude Code version.
+Muestra la información de versión actual de la guía y la versión rastreada de Claude Code.
 
-## What to Display
+## Qué mostrar
 
 ```
 Claude Code Ultimate Guide
-├─ Guide Version:        X.Y.Z (from VERSION file)
-├─ Claude Code Tracked:  vA.B.C (from claude-code-releases.yaml)
-├─ Last CC Update:       YYYY-MM-DD
-├─ Templates:            N files
-├─ Quiz Questions:       N questions
-├─ Guide Lines:          ~N lines
-└─ Landing Synced:       ✅ Yes / ❌ No
+├─ Versión de la Guía:       X.Y.Z (del archivo VERSION)
+├─ Claude Code Rastreado:    vA.B.C (de claude-code-releases.yaml)
+├─ Última Actualización CC:  YYYY-MM-DD
+├─ Templates:                N archivos
+├─ Preguntas del Quiz:       N preguntas
+├─ Líneas de la Guía:        ~N líneas
+└─ Landing Sincronizado:     ✅ Sí / ❌ No
 
-Recent Guide Updates:
-- [Date]: Version X.Y.Z-1 → X.Y.Z (reason)
-- [Date]: Version X.Y.Z-2 → X.Y.Z-1 (reason)
-- [Date]: Version X.Y.Z-3 → X.Y.Z-2 (reason)
+Actualizaciones Recientes de la Guía:
+- [Fecha]: Versión X.Y.Z-1 → X.Y.Z (motivo)
+- [Fecha]: Versión X.Y.Z-2 → X.Y.Z-1 (motivo)
+- [Fecha]: Versión X.Y.Z-3 → X.Y.Z-2 (motivo)
 
-Recent Claude Code Releases:
-- vA.B.C (YYYY-MM-DD): [2-3 highlights]
-- vA.B.C-1 (YYYY-MM-DD): [2-3 highlights]
-- vA.B.C-2 (YYYY-MM-DD): [2-3 highlights]
+Releases Recientes de Claude Code:
+- vA.B.C (YYYY-MM-DD): [2-3 puntos destacados]
+- vA.B.C-1 (YYYY-MM-DD): [2-3 puntos destacados]
+- vA.B.C-2 (YYYY-MM-DD): [2-3 puntos destacados]
 ```
 
-## Files to Read
+## Archivos a leer
 
-1. `VERSION` - Guide version
-2. `machine-readable/claude-code-releases.yaml` - CC version + date
-3. `CHANGELOG.md` - Last 3 guide updates
-4. `machine-readable/claude-code-releases.yaml` - Last 3 CC releases
-5. Run `find examples/ -type f ! -name README.md ! -name index.html | wc -l` - Templates count
-6. Run `jq '. | length' questions.json` - Quiz count
-7. Run `wc -l guide/ultimate-guide.md | awk '{print $1}'` - Guide lines
-8. Run `./scripts/check-landing-sync.sh` - Sync status
+1. `VERSION` - Versión de la guía
+2. `machine-readable/claude-code-releases.yaml` - Versión + fecha de CC
+3. `CHANGELOG.md` - Últimas 3 actualizaciones de la guía
+4. `machine-readable/claude-code-releases.yaml` - Últimas 3 releases de CC
+5. Ejecutar `find examples/ -type f ! -name README.md ! -name index.html | wc -l` - Conteo de templates
+6. Ejecutar `jq '. | length' questions.json` - Conteo del quiz
+7. Ejecutar `wc -l guide/ultimate-guide.md | awk '{print $1}'` - Líneas de la guía
+8. Ejecutar `./scripts/check-landing-sync.sh` - Estado de sincronización
 
-## Output Format
+## Formato de salida
 
-Use clean, readable formatting with emojis for visual clarity:
+Usa un formato limpio y legible con emojis para claridad visual:
 
 ```
-📊 Claude Code Ultimate Guide - Version Info
+📊 Claude Code Ultimate Guide - Info de Versión
 
-📦 Guide Version: 3.9.11
+📦 Versión de la Guía: 3.9.11
 🔧 Claude Code: v2.1.14 (2026-01-21)
 
-📈 Content Stats:
-   • Templates:      65 files
-   • Quiz Questions: 227 questions
-   • Guide Lines:    ~11,560 lines
+📈 Estadísticas de Contenido:
+   • Templates:           65 archivos
+   • Preguntas del Quiz:  227 preguntas
+   • Líneas de la Guía:   ~11,560 líneas
 
-🔄 Landing Sync: ✅ Synchronized
+🔄 Sincronización del Landing: ✅ Sincronizado
 
-📝 Recent Guide Updates:
+📝 Actualizaciones Recientes de la Guía:
    • 2026-01-20 - v3.9.10 → v3.9.11: Production Safety Rules
    • 2026-01-19 - v3.9.9 → v3.9.10: DevOps & SRE Guide (FIRE)
-   • 2026-01-18 - v3.9.8 → v3.9.9: Documentation improvements
+   • 2026-01-18 - v3.9.8 → v3.9.9: Mejoras de documentación
 
-🚀 Recent Claude Code Releases:
+🚀 Releases Recientes de Claude Code:
    • v2.1.14 (2026-01-21)
      - History-based autocomplete in bash mode
      - Plugin search and SHA pinning
@@ -76,11 +76,11 @@ Use clean, readable formatting with emojis for visual clarity:
      - MCP connection optimization
 ```
 
-## Implementation
+## Implementación
 
-1. Read all required files
-2. Execute shell commands for counts
-3. Parse YAML for CC releases
-4. Parse CHANGELOG for guide updates
-5. Format output with proper alignment
-6. Display with clear visual hierarchy
+1. Leer todos los archivos requeridos
+2. Ejecutar comandos de shell para los conteos
+3. Parsear el YAML para las releases de CC
+4. Parsear el CHANGELOG para las actualizaciones de la guía
+5. Formatear la salida con alineación adecuada
+6. Mostrar con una jerarquía visual clara

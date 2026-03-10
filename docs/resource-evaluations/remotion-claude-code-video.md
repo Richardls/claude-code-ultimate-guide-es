@@ -1,305 +1,305 @@
-# Eval Resource: Remotion + Claude Code (Video Production)
+# Evaluación de recurso: Remotion + Claude Code (Producción de video)
 
-**Date d'évaluation**: 2026-01-23
-**Évaluateur**: Claude Sonnet 4.5
-**Challenger**: technical-writer agent
-**Score final**: 2/5
-**Décision**: ❌ **Ne pas intégrer**
+**Fecha de evaluación**: 2026-01-23
+**Evaluador**: Claude Sonnet 4.5
+**Challenger**: agente technical-writer
+**Puntuación final**: 2/5
+**Decisión**: ❌ **No integrar**
 
 ---
 
-## 📚 Sources analysées
+## Fuentes analizadas
 
 - **Medium**: [jpcaparas.medium.com/remotion-turned-claude-code-into-a-video-production-tool](https://jpcaparas.medium.com/remotion-turned-claude-code-into-a-video-production-tool-f83fd761b158)
-- **Reddit**: [r/ClaudeAI discussion](https://www.reddit.com/r/ClaudeAI/comments/1qkbbyv/remotion_turned_claude_code_into_a_video/)
-- **Auteur**: JP Caparas (writer & developer)
+- **Reddit**: [discusión en r/ClaudeAI](https://www.reddit.com/r/ClaudeAI/comments/1qkbbyv/remotion_turned_claude_code_into_a_video/)
+- **Autor**: JP Caparas (escritor y desarrollador)
 
 ---
 
-## 📄 Résumé du contenu
+## Resumen del contenido
 
-### Technologies mentionnées
+### Tecnologías mencionadas
 
-- **Remotion**: Framework React pour créer des vidéos programmatiquement (JSX → frames → FFmpeg → MP4)
-- **Agent Skills**: Remotion a publié des skills officiels disponibles via `npx skills add remotion-dev/skills`
-- **MCP Server**: Remotion propose un serveur MCP pour accès LLM direct à la documentation
-- **Documentation**: Les docs Remotion incluent une fonctionnalité "Copy as Markdown"
+- **Remotion**: Framework React para crear videos programáticamente (JSX → frames → FFmpeg → MP4)
+- **Agent Skills**: Remotion publicó skills oficiales disponibles vía `npx skills add remotion-dev/skills`
+- **MCP Server**: Remotion ofrece un servidor MCP para acceso directo de LLM a la documentación
+- **Documentación**: Los docs de Remotion incluyen una funcionalidad "Copy as Markdown"
 
-### Thesis de l'article
+### Tesis del artículo
 
-> "Le barrier dropped de 'apprendre After Effects' à 'décrire ce qu'on veut'"
+> "La barrera bajó de 'aprender After Effects' a 'describir lo que quieres'"
 
-L'auteur présente Remotion + Claude Code comme un "paradigm shift" pour la production vidéo.
+El autor presenta Remotion + Claude Code como un "paradigm shift" para la producción de video.
 
-### Exemples cités
+### Ejemplos citados
 
-L'article présente plusieurs exemples de vidéos créées avec ce workflow, incluant des profils Twitter: azatsol, talley, musharrafff, markknd.
-
----
-
-## 🎯 Score de pertinence: 2/5
-
-### Définition du score
-
-| Score | Signification |
-|-------|---------------|
-| 2 | **Marginal** - Info secondaire, use case spécifique |
-
-### Justification
-
-#### ✅ Points positifs
-
-1. Remotion est un cas d'usage légitime de Claude Code
-2. Les Agent Skills et MCP server sont des mécanismes documentés dans le guide
-3. La production vidéo programmatique est un domaine innovant
-
-#### ❌ Points négatifs
-
-1. **Déjà couvert**: skills.sh est documenté (lignes 5172-5249 du guide ultimate-guide.md)
-2. **Trop spécifique**: Remotion est UN framework parmi 200+ sur skills.sh marketplace
-3. **Pas une feature Claude Code**: C'est l'écosystème skills.sh, pas une feature native
-4. **Crédibilité affaiblie**: Les commentaires Reddit (notamment UsefulGarbage9776) signalent que certains exemples de l'article (azatsol, talley, musharrafff, markknd) sont en fait créés avec **After Effects manuellement**, pas avec Remotion/Claude Code
-5. **Marketing fluff**: Le "paradigm shift" est un argument marketing non étayé par des preuves concrètes
+El artículo presenta varios ejemplos de videos creados con este workflow, incluyendo perfiles de Twitter: azatsol, talley, musharrafff, markknd.
 
 ---
 
-## ⚖️ Comparatif: Ressource vs Guide actuel
+## Puntuación de relevancia: 2/5
 
-| Aspect | Cette ressource | Guide actuel (v3.9.9) |
-|--------|----------------|----------------------|
-| **skills.sh** | ✅ Exemple Remotion spécifique | ✅ Déjà documenté (lignes 5172-5249) |
-| **Installation** | ✅ `npx skills add remotion-dev/skills` | ✅ Syntaxe générique documentée |
-| **MCP servers** | ✅ Mentionne MCP Remotion | ✅ Section MCP complète (lignes 5984+) |
-| **Use case vidéo** | ➕ Nouveau use case | ❌ Non couvert |
-| **Framework spécifique** | ✅ Remotion en détail | ❌ Liste générique (volontairement) |
+### Definición de la puntuación
+
+| Puntuación | Significado |
+|------------|-------------|
+| 2 | **Marginal** - Info secundaria, caso de uso específico |
+
+### Justificación
+
+#### ✅ Puntos positivos
+
+1. Remotion es un caso de uso legítimo de Claude Code
+2. Los Agent Skills y el servidor MCP son mecanismos documentados en la guía
+3. La producción de video programática es un dominio innovador
+
+#### ❌ Puntos negativos
+
+1. **Ya cubierto**: skills.sh está documentado (líneas 5172-5249 de la guía ultimate-guide.md)
+2. **Demasiado específico**: Remotion es UN framework entre 200+ en el marketplace de skills.sh
+3. **No es una funcionalidad de Claude Code**: Es el ecosistema de skills.sh, no una funcionalidad nativa
+4. **Credibilidad debilitada**: Los comentarios en Reddit (especialmente UsefulGarbage9776) señalan que algunos ejemplos del artículo (azatsol, talley, musharrafff, markknd) son de hecho creados con **After Effects manualmente**, no con Remotion/Claude Code
+5. **Marketing fluff**: El "paradigm shift" es un argumento de marketing no respaldado por pruebas concretas
 
 ---
 
-## 📍 Recommandations
+## Comparación: Recurso vs Guía actual
 
-### Option A: Ne pas intégrer (✅ RECOMMANDÉ)
+| Aspecto | Este recurso | Guía actual (v3.9.9) |
+|---------|-------------|----------------------|
+| **skills.sh** | ✅ Ejemplo específico de Remotion | ✅ Ya documentado (líneas 5172-5249) |
+| **Instalación** | ✅ `npx skills add remotion-dev/skills` | ✅ Sintaxis genérica documentada |
+| **Servidores MCP** | ✅ Menciona MCP de Remotion | ✅ Sección MCP completa (líneas 5984+) |
+| **Caso de uso video** | ➕ Nuevo caso de uso | ❌ No cubierto |
+| **Framework específico** | ✅ Remotion en detalle | ❌ Lista genérica (intencionalmente) |
 
-**Raisons**:
+---
 
-1. **Scalabilité**: Remotion est un framework parmi des centaines. Ajouter chaque skill du marketplace créerait une liste interminable et non maintenable.
-2. **Pattern > Instances**: Le guide enseigne les patterns génériques (comment utiliser skills.sh), pas les frameworks spécifiques.
-3. **Risque de précédent**: Documenter Remotion en détail ouvre la porte à devoir documenter Supabase, Three.js, Next.js, etc.
-4. **Crédibilité compromise**: L'article a des problèmes de fact-checking (exemples After Effects présentés comme Remotion).
-5. **Découvrabilité autonome**: Un développeur intéressé par Remotion trouvera les skills via le marketplace skills.sh.
+## Recomendaciones
 
-### Option B: Mention minimale (❌ NON RECOMMANDÉ)
+### Opción A: No integrar (✅ RECOMENDADO)
 
-**Si souhaité quand même**:
+**Razones**:
 
-- **Où**: `guide/ultimate-guide.md` ligne ~5196 (tableau "Top Skills by Category")
-- **Comment**: Ajouter une ligne:
+1. **Escalabilidad**: Remotion es un framework entre cientos. Agregar cada skill del marketplace crearía una lista interminable y no mantenible.
+2. **Patrones > Instancias**: La guía enseña los patrones genéricos (cómo usar skills.sh), no los frameworks específicos.
+3. **Riesgo de precedente**: Documentar Remotion en detalle abre la puerta a tener que documentar Supabase, Three.js, Next.js, etc.
+4. **Credibilidad comprometida**: El artículo tiene problemas de verificación de hechos (ejemplos de After Effects presentados como Remotion).
+5. **Descubribilidad autónoma**: Un desarrollador interesado en Remotion encontrará los skills vía el marketplace de skills.sh.
+
+### Opción B: Mención mínima (❌ NO RECOMENDADO)
+
+**Si se desea de todas formas**:
+
+- **Dónde**: `guide/ultimate-guide.md` línea ~5196 (tabla "Top Skills by Category")
+- **Cómo**: Agregar una línea:
   ```markdown
   | **Media** | remotion-best-practices | N/A | remotion-dev |
   ```
-- **Priorité**: Basse
-- **Risque**: Crée un précédent pour tous les autres frameworks
+- **Prioridad**: Baja
+- **Riesgo**: Crea un precedente para todos los demás frameworks
 
 ---
 
-## 🔥 Challenge (technical-writer agent)
+## Desafío (agente technical-writer)
 
-### Score validé: 2/5 ✅ (voire 1/5)
+### Puntuación validada: 2/5 ✅ (incluso 1/5)
 
-L'agent technical-writer a validé le score de 2/5, voire suggéré 1/5 pour les raisons suivantes:
+El agente technical-writer validó la puntuación de 2/5, incluso sugirió 1/5 por las siguientes razones:
 
-#### Arguments du challenger
+#### Argumentos del challenger
 
-1. **Score correct voire généreux**: Les commentaires Reddit discréditent l'article. Si les exemples mis en avant sont faits en After Effects, l'article est **factuellement trompeur**.
+1. **Puntuación correcta e incluso generosa**: Los comentarios de Reddit desacreditan el artículo. Si los ejemplos destacados fueron hechos en After Effects, el artículo es **factualmente engañoso**.
 
-2. **"Paradigm shift" = marketing fluff**: "Décrire ce qu'on veut" au lieu d'apprendre After Effects? C'est le pitch de TOUT outil no-code depuis 2015. Rien de nouveau.
+2. **"Paradigm shift" = marketing fluff**: "Describir lo que quieres" en vez de aprender After Effects? Ese es el pitch de TODA herramienta no-code desde 2015. Nada nuevo.
 
-3. **Précédent dangereux**: Documenter UN framework ouvre la porte à tous les autres. Pourquoi Remotion et pas Supabase en détail? Three.js? Next.js? Cette pente glissante détruirait la maintenabilité du guide.
+3. **Precedente peligroso**: Documentar UN framework abre la puerta a todos los demás. ¿Por qué Remotion y no Supabase en detalle? ¿Three.js? ¿Next.js? Esta pendiente resbaladiza destruiría la mantenibilidad de la guía.
 
-4. **MCP Remotion = mauvaise piste**: La section MCP du guide documente des serveurs génériques à forte valeur ajoutée (Serena, grepai, Context7). Le MCP Remotion résout un problème de **NICHE**.
+4. **MCP de Remotion = mala pista**: La sección MCP de la guía documenta servidores genéricos de alto valor agregado (Serena, grepai, Context7). El MCP de Remotion resuelve un problema de **NICHO**.
 
-5. **Risque de non-intégration = ZÉRO**: Le guide documente **comment utiliser skills.sh**. Un dev Remotion trouvera la skill par lui-même via le marketplace.
+5. **Riesgo de no integración = CERO**: La guía documenta **cómo usar skills.sh**. Un dev de Remotion encontrará el skill por sí mismo vía el marketplace.
 
-#### Critique de l'évaluation initiale
+#### Crítica de la evaluación inicial
 
-> "Ta vraie erreur: Tu as passé du temps à envisager l'intégration alors que les red flags Reddit auraient dû disqualifier immédiatement la source. Un article Medium qui met en avant des exemples possiblement fabriqués = source non fiable = rejet automatique."
+> "Tu verdadero error: Pasaste tiempo considerando la integración cuando las red flags de Reddit deberían haber descalificado inmediatamente la fuente. Un artículo de Medium que destaca ejemplos posiblemente fabricados = fuente no confiable = rechazo automático."
 
-#### Recommandation du challenger
+#### Recomendación del challenger
 
-**Ne pas intégrer.** Réévaluer dans **6 mois** si:
-- Remotion atteint **5K+ installs** sur skills.sh marketplace
-- Des cas d'usage vérifiés **indépendamment** émergent
-- L'adoption prouve une valeur réelle au-delà du marketing
-
----
-
-## ✅ Fact-Check
-
-| Affirmation | Vérifiée | Source | Notes |
-|-------------|----------|--------|-------|
-| Remotion = React video framework | ✅ | Visible dans l'article (logo, description) | Légitime |
-| `npx skills add remotion-dev/skills` | ✅ | Visible dans l'article | Syntaxe correcte |
-| Remotion MCP server exists | ⚠️ | Mentionné mais non vérifié | Non confirmé indépendamment |
-| Docs have "Copy as Markdown" | ✅ | Visible dans screenshot | Légitime |
-| Exemples azatsol/talley = After Effects | ⚠️ | Commentaires Reddit (UsefulGarbage9776) | **Allégation sérieuse** |
-
-### ⚠️ Red Flags identifiés
-
-1. **Exemples trompeurs**: Les profils Twitter cités (azatsol, talley, musharrafff, markknd) créent leurs vidéos avec **After Effects manuellement**, pas avec Remotion/Claude Code.
-2. **Marketing overreach**: Le "paradigm shift" n'est pas étayé par des preuves mesurables.
-3. **Pas de métriques**: Aucune donnée sur l'adoption réelle de Remotion skills ou le nombre d'utilisateurs.
+**No integrar.** Reevaluar en **6 meses** si:
+- Remotion alcanza **5K+ instalaciones** en el marketplace de skills.sh
+- Emergen casos de uso verificados **independientemente**
+- La adopción demuestra un valor real más allá del marketing
 
 ---
 
-## 🎯 Décision finale
+## Verificación de hechos
 
-### Verdict
+| Afirmación | Verificada | Fuente | Notas |
+|------------|-----------|--------|-------|
+| Remotion = framework React para video | ✅ | Visible en el artículo (logo, descripción) | Legítimo |
+| `npx skills add remotion-dev/skills` | ✅ | Visible en el artículo | Sintaxis correcta |
+| Existe servidor MCP de Remotion | ⚠️ | Mencionado pero no verificado | No confirmado independientemente |
+| Los docs tienen "Copy as Markdown" | ✅ | Visible en screenshot | Legítimo |
+| Ejemplos azatsol/talley = After Effects | ⚠️ | Comentarios de Reddit (UsefulGarbage9776) | **Alegación seria** |
 
-| Critère | Valeur |
-|---------|--------|
-| **Score final** | 2/5 (confirmé par challenge) |
-| **Action** | ❌ **Ne pas intégrer** |
-| **Confiance** | **Haute** - fact-check + challenge convergent |
-| **Réévaluation** | Dans 6 mois si adoption prouvée (5K+ installs) |
+### ⚠️ Red Flags identificadas
 
-### Raisons du rejet (priorisées)
-
-1. ✅ **skills.sh déjà documenté** - Pattern générique suffisant
-2. ✅ **Framework spécifique parmi 200+** - Pas de traitement de faveur
-3. ⚠️ **Source discréditée** - Exemples After Effects présentés comme Remotion
-4. ⚠️ **Marketing fluff** - "Paradigm shift" sans substance prouvée
-5. 🚫 **Précédent dangereux** - Risque pour maintenance du guide
-
-### Impact sur le guide
-
-**Aucune modification requise**. Le guide actuel (v3.9.9):
-- ✅ Documente skills.sh (lignes 5172-5249)
-- ✅ Documente MCP servers (lignes 5984+)
-- ✅ Fournit le pattern d'installation générique
-- ✅ Permet aux utilisateurs de découvrir Remotion via marketplace
+1. **Ejemplos engañosos**: Los perfiles de Twitter citados (azatsol, talley, musharrafff, markknd) crean sus videos con **After Effects manualmente**, no con Remotion/Claude Code.
+2. **Marketing overreach**: El "paradigm shift" no está respaldado por pruebas medibles.
+3. **Sin métricas**: Sin datos sobre la adopción real de Remotion skills o el número de usuarios.
 
 ---
 
-## 📊 Métriques d'évaluation
+## Decisión final
 
-| Métrique | Valeur | Seuil d'intégration | Statut |
-|----------|--------|---------------------|--------|
-| **Pertinence** | 2/5 | ≥3/5 | ❌ Sous seuil |
-| **Nouveauté** | 1/5 | ≥3/5 | ❌ Sous seuil |
-| **Fiabilité source** | 2/5 | ≥4/5 | ❌ Sous seuil |
-| **Adoption prouvée** | 0% | ≥20% communauté | ❌ Non mesurable |
-| **Fact-check** | 60% | ≥90% | ❌ Sous seuil |
+### Veredicto
 
----
-
-## 📝 Notes pour futures évaluations
-
-### Leçons apprises
-
-1. **Red flags Reddit prioritaires**: Les commentaires communautaires discréditant un article doivent déclencher un rejet immédiat.
-2. **Marketing vs réalité**: Toujours fact-checker les "paradigm shifts" et "game changers".
-3. **Pattern over instances**: Le guide enseigne les patterns, pas les frameworks spécifiques.
-4. **Scalabilité first**: Tout ajout doit passer le test "et si on devait faire pareil pour 200 autres frameworks?".
-
-### Process amélioré
-
-Pour les prochaines évaluations:
-
-1. **Phase 1 - Red flags check** (5 min):
-   - Commentaires Reddit/HN négatifs? → Rejet immédiat
-   - Marketing language excessif? → Scepticisme élevé
-   - Aucune métrique? → Downgrade score
-
-2. **Phase 2 - Fact-check** (10 min):
-   - Vérifier toutes les affirmations factuelles
-   - Chercher des sources indépendantes
-   - Confirmer l'adoption réelle
-
-3. **Phase 3 - Challenge** (5 min):
-   - Lancer technical-writer en mode brutal
-   - Accepter la critique sans défensivité
-   - Converger vers la décision la plus robuste
-
----
-
-## 🔍 Fact-Check Follow-up (2026-01-23)
-
-### Recherche approfondie effectuée
-
-**Méthode**: WebSearch multi-sources (80+ résultats analysés)
-**Fichier détaillé**: [2026-01-23-remotion-perplexity-results.md](./2026-01-23-remotion-perplexity-results.md)
-
-### Nouvelles découvertes
-
-| Fait vérifié | Résultat initial | Après fact-check | Source |
-|--------------|------------------|------------------|--------|
-| **Agent Skills existent** | ⚠️ Allégué | ✅ **CONFIRMÉ** | [Remotion Docs](https://www.remotion.dev/docs/ai/skills), [GitHub](https://github.com/remotion-dev/skills) |
-| **MCP Server** | ⚠️ Non vérifié | ✅ **CONFIRMÉ** (+ nuance Skills vs MCP) | [Remotion MCP](https://www.remotion.dev/docs/ai/mcp) |
-| **Copy as Markdown** | ⚠️ Screenshot uniquement | ✅ **CONFIRMÉ** (3 mécanismes) | [AI Docs](https://www.remotion.dev/docs/ai/) |
-| **Adoption** | ❓ Non mesurable | ✅ **MESURÉE**: 27K stars, $5M-8M ARR products | [GitHub](https://github.com/remotion-dev/remotion), [Latka](https://getlatka.com/companies/icon.me) |
-| **Exemples After Effects** | ⚠️ Allégation Reddit | ❓ **NON RETROUVÉ** (comment deleted?) | Recherche Reddit infructueuse |
-| **Crédibilité auteur** | ❓ Inconnu | ✅ **HAUTE** (95%) - Dev Lead, no conflicts | [LinkedIn](https://www.linkedin.com/in/jpcaparas/) |
-
-### Impact sur le score
-
-#### Score initial (avant fact-check)
-
-| Métrique | Score |
+| Criterio | Valor |
 |----------|-------|
-| Pertinence | 2/5 |
-| Nouveauté | 1/5 |
-| Fiabilité source | 2/5 |
-| Adoption prouvée | 0% |
-| Fact-check | 60% |
+| **Puntuación final** | 2/5 (confirmada por el desafío) |
+| **Acción** | ❌ **No integrar** |
+| **Confianza** | **Alta** - verificación de hechos + desafío convergen |
+| **Reevaluación** | En 6 meses si la adopción es demostrada (5K+ instalaciones) |
 
-#### Score révisé (après fact-check)
+### Razones del rechazo (priorizadas)
 
-| Métrique | Score | Changement | Justification |
-|----------|-------|------------|---------------|
-| **Pertinence** | **3/5** | ⬆️ +1 | Use case validé pour React devs |
-| **Nouveauté** | **2/5** | ⬆️ +1 | Premier framework vidéo avec Agent Skills |
-| **Fiabilité source** | **4/5** | ⬆️ +2 | Auteur crédible, affirmations vérifiées |
-| **Adoption prouvée** | **25%** | ⬆️ +25% | 27K stars, $5M-8M ARR success stories |
-| **Fact-check** | **85%** | ⬆️ +25% | 80+ sources, multi-platform verification |
+1. ✅ **skills.sh ya documentado** - Patrón genérico suficiente
+2. ✅ **Framework específico entre 200+** - Sin trato preferencial
+3. ⚠️ **Fuente desacreditada** - Ejemplos de After Effects presentados como Remotion
+4. ⚠️ **Marketing fluff** - "Paradigm shift" sin sustancia demostrada
+5. **Precedente peligroso** - Riesgo para el mantenimiento de la guía
 
-#### Score final révisé: **3/5 (Moderate)**
+### Impacto en la guía
 
-**Définition**: Useful addition but not urgent.
+**Ninguna modificación requerida**. La guía actual (v3.9.9):
+- ✅ Documenta skills.sh (líneas 5172-5249)
+- ✅ Documenta servidores MCP (líneas 5984+)
+- ✅ Proporciona el patrón de instalación genérico
+- ✅ Permite a los usuarios descubrir Remotion vía el marketplace
 
-### Action finale
+---
 
-**Décision**: **Mention minimale acceptable** (upgrade de "Ne pas intégrer")
+## Métricas de evaluación
 
-**Où intégrer**: `guide/ultimate-guide.md` ligne ~5196 (tableau "Top Skills by Category")
+| Métrica | Valor | Umbral de integración | Estado |
+|---------|-------|----------------------|--------|
+| **Relevancia** | 2/5 | ≥3/5 | ❌ Por debajo del umbral |
+| **Novedad** | 1/5 | ≥3/5 | ❌ Por debajo del umbral |
+| **Confiabilidad de la fuente** | 2/5 | ≥4/5 | ❌ Por debajo del umbral |
+| **Adopción demostrada** | 0% | ≥20% comunidad | ❌ No medible |
+| **Verificación de hechos** | 60% | ≥90% | ❌ Por debajo del umbral |
 
-**Comment**:
+---
+
+## Notas para futuras evaluaciones
+
+### Lecciones aprendidas
+
+1. **Red flags de Reddit prioritarias**: Los comentarios comunitarios que desacreditan un artículo deben desencadenar un rechazo inmediato.
+2. **Marketing vs realidad**: Siempre verificar los "paradigm shifts" y "game changers".
+3. **Patrón sobre instancias**: La guía enseña patrones, no frameworks específicos.
+4. **Escalabilidad primero**: Toda adición debe pasar la prueba "¿y si tuviéramos que hacer lo mismo para otros 200 frameworks?".
+
+### Proceso mejorado
+
+Para las próximas evaluaciones:
+
+1. **Fase 1 - Verificación de red flags** (5 min):
+   - ¿Comentarios negativos en Reddit/HN? → Rechazo inmediato
+   - ¿Lenguaje de marketing excesivo? → Escepticismo elevado
+   - ¿Sin métricas? → Bajar puntuación
+
+2. **Fase 2 - Verificación de hechos** (10 min):
+   - Verificar todas las afirmaciones factuales
+   - Buscar fuentes independientes
+   - Confirmar la adopción real
+
+3. **Fase 3 - Desafío** (5 min):
+   - Lanzar technical-writer en modo brutal
+   - Aceptar la crítica sin defensividad
+   - Converger hacia la decisión más robusta
+
+---
+
+## Seguimiento de verificación de hechos (2026-01-23)
+
+### Investigación profunda realizada
+
+**Método**: WebSearch multi-fuentes (80+ resultados analizados)
+**Archivo detallado**: [2026-01-23-remotion-perplexity-results.md](./2026-01-23-remotion-perplexity-results.md)
+
+### Nuevos descubrimientos
+
+| Hecho verificado | Resultado inicial | Después de la verificación | Fuente |
+|------------------|-------------------|---------------------------|--------|
+| **Agent Skills existen** | ⚠️ Alegado | ✅ **CONFIRMADO** | [Remotion Docs](https://www.remotion.dev/docs/ai/skills), [GitHub](https://github.com/remotion-dev/skills) |
+| **MCP Server** | ⚠️ No verificado | ✅ **CONFIRMADO** (+ matiz Skills vs MCP) | [Remotion MCP](https://www.remotion.dev/docs/ai/mcp) |
+| **Copy as Markdown** | ⚠️ Solo screenshot | ✅ **CONFIRMADO** (3 mecanismos) | [AI Docs](https://www.remotion.dev/docs/ai/) |
+| **Adopción** | ❓ No medible | ✅ **MEDIDA**: 27K estrellas, $5M-8M ARR en productos | [GitHub](https://github.com/remotion-dev/remotion), [Latka](https://getlatka.com/companies/icon.me) |
+| **Ejemplos After Effects** | ⚠️ Alegación en Reddit | ❓ **NO ENCONTRADO** (¿comentario eliminado?) | Búsqueda en Reddit infructuosa |
+| **Credibilidad del autor** | ❓ Desconocido | ✅ **ALTA** (95%) - Dev Lead, sin conflictos | [LinkedIn](https://www.linkedin.com/in/jpcaparas/) |
+
+### Impacto en la puntuación
+
+#### Puntuación inicial (antes de la verificación)
+
+| Métrica | Puntuación |
+|---------|-----------|
+| Relevancia | 2/5 |
+| Novedad | 1/5 |
+| Confiabilidad de la fuente | 2/5 |
+| Adopción demostrada | 0% |
+| Verificación de hechos | 60% |
+
+#### Puntuación revisada (después de la verificación)
+
+| Métrica | Puntuación | Cambio | Justificación |
+|---------|-----------|--------|---------------|
+| **Relevancia** | **3/5** | ⬆️ +1 | Caso de uso validado para devs React |
+| **Novedad** | **2/5** | ⬆️ +1 | Primer framework de video con Agent Skills |
+| **Confiabilidad de la fuente** | **4/5** | ⬆️ +2 | Autor creíble, afirmaciones verificadas |
+| **Adopción demostrada** | **25%** | ⬆️ +25% | 27K estrellas, $5M-8M ARR casos de éxito |
+| **Verificación de hechos** | **85%** | ⬆️ +25% | 80+ fuentes, verificación multi-plataforma |
+
+#### Puntuación final revisada: **3/5 (Moderado)**
+
+**Definición**: Adición útil pero no urgente.
+
+### Acción final
+
+**Decisión**: **Mención mínima aceptable** (upgrade de "No integrar")
+
+**Dónde integrar**: `guide/ultimate-guide.md` línea ~5196 (tabla "Top Skills by Category")
+
+**Cómo**:
 ```markdown
 | **Media** | remotion-best-practices | Create videos programmatically with React | remotion-dev |
 ```
 
-**Priorité**: Basse
+**Prioridad**: Baja
 
-**Justification du changement**:
-1. ✅ Affirmations techniques **toutes vérifiées** (Skills, MCP, docs markdown)
-2. ✅ Adoption **mesurée et réelle** (27K stars, communauté active, success stories $5M-8M ARR)
-3. ✅ Auteur **crédible** (Dev Lead, background solide, no conflicts)
-4. ✅ Valeur **prouvée** pour audience cible (React developers)
-5. ⚠️ Toujours **niche** (pas industrie-wide), mais niche **légitime**
+**Justificación del cambio**:
+1. ✅ Afirmaciones técnicas **todas verificadas** (Skills, MCP, docs markdown)
+2. ✅ Adopción **medida y real** (27K estrellas, comunidad activa, casos de éxito $5M-8M ARR)
+3. ✅ Autor **creíble** (Dev Lead, background sólido, sin conflictos)
+4. ✅ Valor **demostrado** para audiencia objetivo (desarrolladores React)
+5. ⚠️ Sigue siendo **nicho** (no industria-wide), pero nicho **legítimo**
 
-**Limite maintenue**: Pas de deep dive, juste mention dans liste existante. Le guide documente déjà skills.sh (lignes 5172-5249), suffisant pour découvrabilité.
+**Límite mantenido**: Sin deep dive, solo mención en lista existente. La guía ya documenta skills.sh (líneas 5172-5249), suficiente para descubribilidad.
 
-### Leçons apprises (mise à jour)
+### Lecciones aprendidas (actualización)
 
-1. ~~Red flags Reddit → rejet immédiat~~ → **Fact-checker d'abord**, commentaires Reddit peuvent être deleted/inaccessibles
-2. ✅ **Marketing hype ≠ invalid tech** — Remotion + Claude Code = réel, même si présenté avec enthousiasme excessif
-3. ✅ **Success stories vérifiables = strong signal** — $5M-8M ARR products prouvent valeur réelle
-4. ✅ **Score provisoire ok** — L'évaluation initiale a déclenché le fact-check approprié
+1. ~~Red flags de Reddit → rechazo inmediato~~ → **Verificar hechos primero**, los comentarios de Reddit pueden estar eliminados/inaccesibles
+2. ✅ **Marketing hype ≠ tech inválida** — Remotion + Claude Code = real, aunque presentado con entusiasmo excesivo
+3. ✅ **Casos de éxito verificables = señal fuerte** — $5M-8M ARR en productos demuestran valor real
+4. ✅ **Puntuación provisional OK** — La evaluación inicial desencadenó la verificación de hechos apropiada
 
 ---
 
-**Évaluateur initial**: Claude Sonnet 4.5
-**Challenger**: technical-writer agent
-**Fact-checker**: Claude Sonnet 4.5 (WebSearch)
-**Date évaluation**: 2026-01-23
-**Date fact-check**: 2026-01-23
-**Durée totale**: ~1h15 (30min eval + 45min fact-check)
-**Confiance finale**: **85%** (downgrade de 95% après découverte limites data)
+**Evaluador inicial**: Claude Sonnet 4.5
+**Challenger**: agente technical-writer
+**Verificador de hechos**: Claude Sonnet 4.5 (WebSearch)
+**Fecha de evaluación**: 2026-01-23
+**Fecha de verificación de hechos**: 2026-01-23
+**Duración total**: ~1h15 (30min evaluación + 45min verificación de hechos)
+**Confianza final**: **85%** (downgrade de 95% tras descubrimiento de limitaciones de datos)

@@ -1,87 +1,87 @@
-# Évaluation: UML Diagrams for OOP Codebases
+# Evaluación: Diagramas UML para codebases OOP
 
-**Date**: 2026-01-25
-**Source**: LinkedIn Post - Dennis Piskovatskov
+**Fecha**: 2026-01-25
+**Fuente**: Post de LinkedIn - Dennis Piskovatskov
 **URL**: https://www.linkedin.com/posts/tigraff_uml-claude-wibecoding-activity-7420595633826258944-gGO5
-**Score**: 3/5 (Pertinent - Complément utile)
+**Puntuación**: 3/5 (Pertinente - Complemento útil)
 
-## Résumé
+## Resumen
 
-Pattern suggéré : utiliser des diagrammes d'architecture (UML/Mermaid) comme contexte additionnel pour les codebases OOP complexes, afin de compenser les limitations des LLMs dans le raisonnement sur la polymorphie et les dépendances.
+Patrón sugerido: usar diagramas de arquitectura (UML/Mermaid) como contexto adicional para codebases OOP complejas, con el fin de compensar las limitaciones de los LLMs en el razonamiento sobre polimorfismo y dependencias.
 
-## Validations
+## Validaciones
 
-### ✅ Problème OOP confirmé
+### ✅ Problema OOP confirmado
 
-**ACM 2024 Research**: [LLMs Still Can't Avoid Instanceof](https://dl.acm.org/doi/10.1145/3639474.3640052)
-- Confirme que les LLMs ont des difficultés avec le raisonnement polymorphique
-- Le chunking de fichiers perd les relations structurelles (hiérarchies de classes, implémentations d'interfaces, dépendances cross-module)
+**Investigación ACM 2024**: [LLMs Still Can't Avoid Instanceof](https://dl.acm.org/doi/10.1145/3639474.3640052)
+- Confirma que los LLMs tienen dificultades con el razonamiento polimórfico
+- El chunking de archivos pierde las relaciones estructurales (jerarquías de clases, implementaciones de interfaces, dependencias cross-module)
 
-### ✅ MCP Tools vérifiés
+### ✅ MCP Tools verificados
 
-**Archy MCP** (phxdev1, April 2025):
+**Archy MCP** (phxdev1, abril 2025):
 - URL: https://www.pulsemcp.com/servers/phxdev1-archy
-- Auto-génère Mermaid depuis GitHub repos ou descriptions textuelles
-- Supporte: flowcharts, class diagrams, sequence diagrams
+- Auto-genera Mermaid desde repos de GitHub o descripciones textuales
+- Soporta: flowcharts, diagramas de clases, diagramas de secuencia
 
 **Mermaid MCP** (hustcc):
-- 61.4K utilisateurs
-- Thèmes personnalisés, couleurs de fond, rendu temps réel
+- 61.4K usuarios
+- Temas personalizados, colores de fondo, renderizado en tiempo real
 
 **Blueprint MCP** (ArcadeAI):
-- Descriptions textuelles → diagrammes techniques
-- Gestion de jobs asynchrones
+- Descripciones textuales → diagramas técnicos
+- Gestión de jobs asíncronos
 
-### ⚠️ Source originale non vérifiable
+### ⚠️ Fuente original no verificable
 
-**WibeCoding**: Mentionné dans le post LinkedIn mais non trouvé publiquement
-**Contexte**: Pattern reporté sur un projet Java/Spring
-**Limitation**: Non validé à grande échelle
+**WibeCoding**: Mencionado en el post de LinkedIn pero no encontrado públicamente
+**Contexto**: Patrón reportado en un proyecto Java/Spring
+**Limitación**: No validado a gran escala
 
-## Intégration
+## Integración
 
-### Approches identifiées
+### Enfoques identificados
 
-| Approche | Maintenance | Coût Token | Meilleur pour |
-|----------|-------------|------------|---------------|
-| **Archy MCP** | Zéro (auto-gen) | À la demande | GitHub repos avec hiérarchies de classes |
-| **Inline Mermaid** | Manuel | 200-500 tokens | Vues architecturales personnalisées |
-| **PlantUML ref** | Manuel | Minimal | Intégration entreprise/IDE |
+| Enfoque | Mantenimiento | Costo de tokens | Mejor para |
+|---------|--------------|----------------|------------|
+| **Archy MCP** | Cero (auto-gen) | A demanda | Repos de GitHub con jerarquías de clases |
+| **Inline Mermaid** | Manual | 200-500 tokens | Vistas arquitectónicas personalizadas |
+| **PlantUML ref** | Manual | Mínimo | Integración empresarial/IDE |
 
-### Workflow recommandé
+### Workflow recomendado
 
-1. **Essayer Serena d'abord**: `get_symbols_overview` + `find_symbol` (zéro maintenance)
-2. **Si insuffisant**: Utiliser **Archy MCP** pour auto-générer des class diagrams
-3. **Dernier recours**: Mermaid manuel inline pour vues personnalisées
+1. **Probar Serena primero**: `get_symbols_overview` + `find_symbol` (cero mantenimiento)
+2. **Si es insuficiente**: Usar **Archy MCP** para auto-generar diagramas de clases
+3. **Último recurso**: Mermaid manual inline para vistas personalizadas
 
-### Cas d'usage
+### Casos de uso
 
-- Codebases OOP >20 modules avec héritage complexe
-- Projets Java/Spring avec polymorphisme profond
-- Quand l'overview de symboles Serena est insuffisant
+- Codebases OOP >20 módulos con herencia compleja
+- Proyectos Java/Spring con polimorfismo profundo
+- Cuando el overview de símbolos de Serena es insuficiente
 
-## Key Insight
+## Conclusión clave
 
-> "Context structure matters more than context size" — Les relations explicites améliorent le raisonnement LLM sur les architectures OOP.
+> "La estructura del contexto importa más que el tamaño del contexto" — Las relaciones explícitas mejoran el razonamiento de los LLMs sobre arquitecturas OOP.
 
-## Trade-offs
+## Compromisos
 
-**Avantages**:
-- ✅ MCP tools auto-génération (zéro maintenance avec Archy)
-- ✅ Validation académique du problème (ACM 2024)
-- ✅ Alternative Serena disponible (zéro maintenance également)
+**Ventajas**:
+- ✅ MCP tools con auto-generación (cero mantenimiento con Archy)
+- ✅ Validación académica del problema (ACM 2024)
+- ✅ Alternativa Serena disponible (cero mantenimiento también)
 
-**Limitations**:
-- ⚠️ Source originale (WibeCoding) non trouvée publiquement
-- ⚠️ Pattern non validé à grande échelle
-- ⚠️ Coût token pour inline Mermaid (200-500 tokens)
+**Limitaciones**:
+- ⚠️ Fuente original (WibeCoding) no encontrada públicamente
+- ⚠️ Patrón no validado a gran escala
+- ⚠️ Costo de tokens para Mermaid inline (200-500 tokens)
 
-## Conclusion
+## Conclusión
 
-**Décision**: Intégration avec nuances
-- Section ajoutée dans `guide/ai-ecosystem.md` (Context Packing Tools)
-- Warning clair sur validation limitée
-- Recommandation de workflow: Serena → Archy → Manual
-- Référencement des MCP tools vérifiés publiquement
+**Decisión**: Integración con matices
+- Sección agregada en `guide/ai-ecosystem.md` (Context Packing Tools)
+- Advertencia clara sobre validación limitada
+- Recomendación de workflow: Serena → Archy → Manual
+- Referencia a MCP tools verificados públicamente
 
-**Raison du score 3/5**: Pattern utile pour cas spécifiques (OOP complexe), mais pas une solution universelle. L'alternative Serena + grepai peut atteindre des résultats similaires avec zéro maintenance.
+**Razón de la puntuación 3/5**: Patrón útil para casos específicos (OOP complejo), pero no una solución universal. La alternativa Serena + grepai puede alcanzar resultados similares con cero mantenimiento.

@@ -1,80 +1,80 @@
 ---
-title: "Agent Teams Quick Start Guide"
-description: "Practical 5-minute setup guide with copy-paste patterns for agent teams"
+title: "Guía de Inicio Rápido de Agent Teams"
+description: "Guía práctica de configuración en 5 minutos con patrones listos para copiar y pegar para agent teams"
 tags: [workflow, agents, tutorial]
 ---
 
-# Agent Teams Quick Start Guide
+# Guía de Inicio Rápido de Agent Teams
 
-> **Practical guide for using agent teams in your projects**
-> **Reading time**: 8-10 min | **Full documentation**: [Agent Teams](./agent-teams.md) (30 min overview)
+> **Guía práctica para usar agent teams en tus proyectos**
+> **Tiempo de lectura**: 8-10 min | **Documentación completa**: [Agent Teams](./agent-teams.md) (resumen de 30 min)
 
-## What is This?
+## ¿Qué es Esto?
 
-You know agent teams exist. You've read the theory. But **when should you actually use them in your projects?**
+Ya sabes que los agent teams existen. Leíste la teoría. Pero **¿cuándo deberías realmente usarlos en tus proyectos?**
 
-This guide gives you:
-- ✅ **5-minute setup** (environment → first test)
-- ✅ **4 copy-paste patterns** for real projects (Guide + RTK)
-- ✅ **Decision matrix** (when YES, when NO)
-- ✅ **Metrics** to measure ROI
-- ✅ **Red flags** to avoid waste
+Esta guía te da:
+- ✅ **Configuración en 5 minutos** (entorno → primera prueba)
+- ✅ **4 patrones listos para copiar y pegar** para proyectos reales (Guide + RTK)
+- ✅ **Matriz de decisión** (cuándo SÍ, cuándo NO)
+- ✅ **Métricas** para medir el ROI
+- ✅ **Señales de alerta** para evitar desperdicios
 
-**Skip if**: You want theory → Read [Agent Teams full doc](./agent-teams.md) instead.
-
----
-
-## Table of Contents
-
-1. [5-Minute Setup](#1-5-minute-setup)
-2. [Patterns for Your Projects](#2-patterns-for-your-projects)
-   - 2.1 [Claude Code Guide - Pre-Release Review](#21-claude-code-guide---pre-release-review)
-   - 2.2 [Claude Code Guide - Landing Sync](#22-claude-code-guide---landing-sync)
-   - 2.3 [Claude Code Guide - Multi-File Doc Update](#23-claude-code-guide---multi-file-doc-update)
-   - 2.4 [RTK - Security PR Review](#24-rtk---security-pr-review)
-3. [Decision Matrix: When to Use](#3-decision-matrix-when-to-use)
-4. [Minimal Workflow Template](#4-minimal-workflow-template)
-5. [Success Metrics](#5-success-metrics)
-6. [Limitations & Red Flags](#6-limitations--red-flags)
+**Omite si**: Quieres teoría → Lee [Agent Teams documentación completa](./agent-teams.md) en su lugar.
 
 ---
 
-## 1. 5-Minute Setup
+## Tabla de Contenidos
 
-### Step 1: Prerequisites Check
+1. [Configuración en 5 Minutos](#1-configuración-en-5-minutos)
+2. [Patrones para Tus Proyectos](#2-patrones-para-tus-proyectos)
+   - 2.1 [Claude Code Guide - Revisión Pre-Release](#21-claude-code-guide---revisión-pre-release)
+   - 2.2 [Claude Code Guide - Sincronización del Landing](#22-claude-code-guide---sincronización-del-landing)
+   - 2.3 [Claude Code Guide - Actualización de Docs Multi-Archivo](#23-claude-code-guide---actualización-de-docs-multi-archivo)
+   - 2.4 [RTK - Revisión de PR de Seguridad](#24-rtk---revisión-de-pr-de-seguridad)
+3. [Matriz de Decisión: Cuándo Usar](#3-matriz-de-decisión-cuándo-usar)
+4. [Template Mínimo de Flujo de Trabajo](#4-template-mínimo-de-flujo-de-trabajo)
+5. [Métricas de Éxito](#5-métricas-de-éxito)
+6. [Limitaciones y Señales de Alerta](#6-limitaciones-y-señales-de-alerta)
+
+---
+
+## 1. Configuración en 5 Minutos
+
+### Paso 1: Verificación de Prerrequisitos
 
 ```bash
-# Check Claude Code version (v2.1.32+ required)
+# Verificar versión de Claude Code (se requiere v2.1.32+)
 claude --version
 
-# Check model availability
+# Verificar disponibilidad del modelo
 claude
 > /model opus
-# Should show: "Model changed to opus (claude-opus-4-6-20250624)"
+# Debería mostrar: "Model changed to opus (claude-opus-4-6-20250624)"
 ```
 
-**Minimum requirements**:
+**Requisitos mínimos**:
 - Claude Code v2.1.32+
-- Opus 4.6 model
-- Git repository (agent teams use git for coordination)
+- Modelo Opus 4.6
+- Repositorio Git (los agent teams usan git para coordinación)
 
-### Step 2: Enable Feature
+### Paso 2: Habilitar la Función
 
 ```bash
-# Set environment variable (add to ~/.bashrc or ~/.zshrc for persistence)
+# Establecer variable de entorno (agregar a ~/.bashrc o ~/.zshrc para persistencia)
 export CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1
 
-# Launch Claude Code
+# Lanzar Claude Code
 claude
 ```
 
-### Step 3: Verification
+### Paso 3: Verificación
 
 ```
 > Are agent teams enabled?
 ```
 
-**Expected response**:
+**Respuesta esperada**:
 ```
 Yes, agent teams are enabled in this session. I can create teams
 of agents to work in parallel on complex tasks using:
@@ -83,9 +83,9 @@ of agents to work in parallel on complex tasks using:
 - Autonomous team coordination
 ```
 
-**If disabled**: Check environment variable is set (`echo $CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS`).
+**Si está deshabilitado**: Verifica que la variable de entorno esté establecida (`echo $CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS`).
 
-### Step 4: First Test (2 agents)
+### Paso 4: Primera Prueba (2 agentes)
 
 ```
 > Create a simple test team to analyze this README:
@@ -93,38 +93,38 @@ of agents to work in parallel on complex tasks using:
 > - Agent 2: Check content quality (clarity, examples, completeness)
 ```
 
-**What happens**:
-1. Claude spawns 2 agents (you'll see "Creating team..." message)
-2. Agents work in parallel (you may see "Idle" messages - this is normal)
-3. Claude presents consolidated findings (convergence + unique insights)
+**Qué sucede**:
+1. Claude genera 2 agentes (verás el mensaje "Creating team...")
+2. Los agentes trabajan en paralelo (puedes ver mensajes "Idle" - esto es normal)
+3. Claude presenta hallazgos consolidados (convergencia + insights únicos)
 
-**Navigation**:
-- `Shift+Down`: Cycle through teammate outputs (in-process mode)
-- Main view: Consolidated synthesis
+**Navegación**:
+- `Shift+Down`: Recorre las salidas de los compañeros de equipo (modo en proceso)
+- Vista principal: Síntesis consolidada
 
-**Duration**: 1-2 min for simple 2-agent task.
+**Duración**: 1-2 min para una tarea simple de 2 agentes.
 
 ---
 
-## 2. Patterns for Your Projects
+## 2. Patrones para Tus Proyectos
 
-### 2.1 Claude Code Guide - Pre-Release Review
+### 2.1 Claude Code Guide - Revisión Pre-Release
 
-**Use case**: Systematic audit before version bump to catch consistency issues (broken links, desync counts, wrong versions)
+**Caso de uso**: Auditoría sistemática antes del bump de versión para detectar problemas de consistencia (enlaces rotos, conteos desincronizados, versiones incorrectas)
 
-**Trigger**: Before every `/release` command execution
+**Disparador**: Antes de cada ejecución del comando `/release`
 
-**Duration**: 3-5 min
+**Duración**: 3-5 min
 
-**Team composition**:
+**Composición del equipo**:
 ```
-Team: pre-release-audit (3 agents)
-├─ accuracy-auditor → Verify claims, stats, versions, external links
-├─ consistency-checker → Check template count, eval count, guide lines match across files
-└─ breaking-checker → Identify breaking changes vs last release
+Team: pre-release-audit (3 agentes)
+├─ accuracy-auditor → Verificar afirmaciones, estadísticas, versiones, enlaces externos
+├─ consistency-checker → Comprobar que el conteo de templates, conteo de evaluaciones, líneas de la guía coincidan entre archivos
+└─ breaking-checker → Identificar breaking changes vs la última release
 ```
 
-**Copy-paste prompt**:
+**Prompt listo para copiar y pegar**:
 ```
 > Create a pre-release audit team:
 > - Accuracy: Check all claims, stats, version numbers, external links in CHANGELOG.md, README.md, and guide/ultimate-guide.md
@@ -132,44 +132,44 @@ Team: pre-release-audit (3 agents)
 > - Breaking: Identify breaking changes vs v3.23.0 by analyzing CHANGELOG.md [Unreleased] section
 ```
 
-**ROI**: Catches bugs like:
-- LinkedIn URL corruption (caught in real audit today)
-- Desync between guide/landing (template counts)
-- Wrong version numbers in multiple files
-- Broken external links
+**ROI**: Detecta errores como:
+- Corrupción de URL de LinkedIn (detectado en una auditoría real)
+- Desincronización entre guía/landing (conteos de templates)
+- Números de versión incorrectos en múltiples archivos
+- Enlaces externos rotos
 
-**When to skip**: Simple typo fixes (no version/count/link changes).
+**Cuándo omitir**: Correcciones simples de errores tipográficos (sin cambios de versión/conteo/enlaces).
 
-**Real example** (test from 2026-02-08):
+**Ejemplo real** (prueba del 2026-02-08):
 ```
-Findings:
-- Accuracy: 1 critical (LinkedIn URL malformed), 3 warnings (external links to verify)
-- Consistency: 2 criticals (template count mismatch README vs landing, line numbers outdated in reference.yaml)
-- Breaking: 0 breaking changes detected vs v3.23.0 (clean release)
+Hallazgos:
+- Accuracy: 1 crítico (URL de LinkedIn malformada), 3 advertencias (enlaces externos por verificar)
+- Consistency: 2 críticos (conteo de templates no coincide entre README y landing, números de línea desactualizados en reference.yaml)
+- Breaking: 0 breaking changes detectados vs v3.23.0 (release limpia)
 
-Convergence: 2 agents flagged template count issue (high confidence)
-Time: 4 min 12 sec
-Verdict: ✅ High value, found 3 criticals that would've shipped
+Convergencia: 2 agentes señalaron el problema del conteo de templates (alta confianza)
+Tiempo: 4 min 12 seg
+Veredicto: ✅ Alto valor, encontró 3 críticos que se habrían publicado
 ```
 
 ---
 
-### 2.2 Claude Code Guide - Landing Sync
+### 2.2 Claude Code Guide - Sincronización del Landing
 
-**Use case**: Verify guide/landing synchronization (version, counts, content) without running manual script
+**Caso de uso**: Verificar la sincronización guía/landing (versión, conteos, contenido) sin ejecutar un script manual
 
-**Trigger**: After significant guide modifications (version bump, template additions, FAQ changes)
+**Disparador**: Después de modificaciones significativas en la guía (bump de versión, adición de templates, cambios en FAQ)
 
-**Duration**: 2-3 min
+**Duración**: 2-3 min
 
-**Team composition**:
+**Composición del equipo**:
 ```
-Team: landing-sync (2 agents)
-├─ guide-scanner → Extract version, template count, eval count, guide lines, FAQ content
-└─ landing-scanner → Compare with index.html, examples.html, check sync status
+Team: landing-sync (2 agentes)
+├─ guide-scanner → Extraer versión, conteo de templates, conteo de evaluaciones, líneas de la guía, contenido de FAQ
+└─ landing-scanner → Comparar con index.html, examples.html, verificar estado de sincronización
 ```
 
-**Copy-paste prompt**:
+**Prompt listo para copiar y pegar**:
 ```
 > Validate guide/landing synchronization:
 > - Guide scanner: Extract version from VERSION file, template count (find examples/ -type f | wc -l), eval count (find docs/resource-evaluations/ -name "*.md" | wc -l), guide lines (wc -l guide/ultimate-guide.md), FAQ entries from README.md
@@ -179,37 +179,37 @@ Team: landing-sync (2 agents)
 ```
 
 **ROI**:
-- Zero desync shipped to production
-- Avoids manual `./scripts/check-landing-sync.sh` execution
-- Faster than script (2 min vs 5 min to run script + fix)
+- Cero desincronizaciones publicadas a producción
+- Evita la ejecución manual de `./scripts/check-landing-sync.sh`
+- Más rápido que el script (2 min vs 5 min para ejecutar script + corregir)
 
-**When to skip**: Pure code changes (no docs/counts affected).
+**Cuándo omitir**: Cambios puramente de código (sin afectar docs/conteos).
 
-**Success criteria**:
+**Criterios de éxito**:
 ```
-✅ All synced: Version, template count, eval count match
-⚠️ Mismatch: Specific line numbers in index.html to fix
+✅ Todo sincronizado: Versión, conteo de templates, conteo de evaluaciones coinciden
+⚠️ Discrepancia: Números de línea específicos en index.html a corregir
 ```
 
 ---
 
-### 2.3 Claude Code Guide - Multi-File Doc Update
+### 2.3 Claude Code Guide - Actualización de Docs Multi-Archivo
 
-**Use case**: Add new feature documentation across multiple files (ultimate-guide.md, reference.yaml, README.md) with cross-reference consistency
+**Caso de uso**: Agregar documentación de una nueva característica en múltiples archivos (ultimate-guide.md, reference.yaml, README.md) con consistencia de referencias cruzadas
 
-**Trigger**: New feature section (>50 lines), breaking changes, architecture updates
+**Disparador**: Nueva sección de característica (>50 líneas), breaking changes, actualizaciones de arquitectura
 
-**Duration**: 5-8 min
+**Duración**: 5-8 min
 
-**Team composition**:
+**Composición del equipo**:
 ```
-Team: doc-update (3 agents)
-├─ content-writer → Write main section in ultimate-guide.md with examples
-├─ index-updater → Update TOC, reference.yaml entries, README navigation
-└─ consistency-checker → Verify cross-references, line numbers, anchors work
+Team: doc-update (3 agentes)
+├─ content-writer → Escribir la sección principal en ultimate-guide.md con ejemplos
+├─ index-updater → Actualizar TOC, entradas de reference.yaml, navegación del README
+└─ consistency-checker → Verificar referencias cruzadas, números de línea, que los anchors funcionen
 ```
 
-**Copy-paste prompt**:
+**Prompt listo para copiar y pegar**:
 ```
 > Update documentation for new "[FEATURE NAME]" feature:
 > - Content Scope: Write section [X.Y] in guide/ultimate-guide.md with:
@@ -232,41 +232,41 @@ Team: doc-update (3 agents)
 ```
 
 **ROI**:
-- Zero broken links (consistency-checker catches all)
-- 60% faster than sequential (write → index → verify)
-- Parallel work reduces waiting time
+- Cero enlaces rotos (el consistency-checker los detecta todos)
+- 60% más rápido que secuencial (escribir → indexar → verificar)
+- El trabajo en paralelo reduce el tiempo de espera
 
-**When to skip**: Single-file edits (<50 lines), no cross-references needed.
+**Cuándo omitir**: Ediciones de un solo archivo (<50 líneas), sin referencias cruzadas necesarias.
 
-**Real example** (Agent Teams section addition):
+**Ejemplo real** (adición de la sección Agent Teams):
 ```
-Task: Add "Agent Teams" as section 9.20 (300 lines)
-Files touched: 3 (ultimate-guide.md, reference.yaml, README.md)
+Tarea: Agregar "Agent Teams" como sección 9.20 (300 líneas)
+Archivos modificados: 3 (ultimate-guide.md, reference.yaml, README.md)
 
-Sequential estimate: 12-15 min (write → index → verify)
-Agent Teams: 7 min 30 sec (3 agents parallel)
-Savings: 40% time + zero manual cross-ref checks
+Estimación secuencial: 12-15 min (escribir → indexar → verificar)
+Agent Teams: 7 min 30 seg (3 agentes en paralelo)
+Ahorro: 40% de tiempo + cero verificaciones manuales de referencias cruzadas
 ```
 
 ---
 
-### 2.4 RTK - Security PR Review
+### 2.4 RTK - Revisión de PR de Seguridad
 
-**Use case**: Review external contributor PR for security issues (injection, token leaks), Rust idioms, and performance
+**Caso de uso**: Revisar PR de contribuidor externo buscando problemas de seguridad (inyección, fugas de tokens), modismos de Rust y rendimiento
 
-**Trigger**: PR opened by non-core contributor, PR touches sensitive code (auth, external commands, regex)
+**Disparador**: PR abierto por contribuidor que no es del equipo principal, PR que modifica código sensible (auth, comandos externos, regex)
 
-**Duration**: 5-8 min
+**Duración**: 5-8 min
 
-**Team composition**:
+**Composición del equipo**:
 ```
-Team: security-pr-review (3 agents)
-├─ rust-expert → Check ownership patterns, error handling (anyhow/thiserror), idiomatic code
-├─ security-auditor → Scan for injection risks, token leaks, input sanitization
-└─ perf-analyzer → Review allocations, async patterns, compiled regex
+Team: security-pr-review (3 agentes)
+├─ rust-expert → Verificar patrones de ownership, manejo de errores (anyhow/thiserror), código idiomático
+├─ security-auditor → Escanear riesgos de inyección, fugas de tokens, sanitización de entrada
+└─ perf-analyzer → Revisar asignaciones, patrones async, regex compilado
 ```
 
-**Copy-paste prompt**:
+**Prompt listo para copiar y pegar**:
 ```
 > Review PR #[NUMBER] with scope-focused analysis:
 > - Rust Scope: Check:
@@ -290,78 +290,78 @@ Team: security-pr-review (3 agents)
 ```
 
 **ROI**:
-- Blind spots detection: Security + Rust + Perf = areas solo reviewer would miss
-- Consistent review quality (not dependent on reviewer mood/focus)
-- Faster than sequential (3 agents parallel vs 3-pass review)
+- Detección de puntos ciegos: Security + Rust + Perf = áreas que un solo revisor omitiría
+- Calidad de revisión consistente (no depende del humor/enfoque del revisor)
+- Más rápido que secuencial (3 agentes en paralelo vs revisión de 3 pasadas)
 
-**When to skip**: Internal PRs from trusted contributors, trivial changes (docs, comments, tests only).
+**Cuándo omitir**: PRs internos de contribuidores de confianza, cambios triviales (solo docs, comentarios, tests).
 
-**Success criteria**:
+**Criterios de éxito**:
 ```
-✅ Convergence: 2+ agents flag same critical issue (high confidence)
-✅ Unique insights: Each agent finds domain-specific issues (Rust/Security/Perf)
-❌ False positives: <20% of findings are invalid
+✅ Convergencia: 2+ agentes señalan el mismo problema crítico (alta confianza)
+✅ Insights únicos: Cada agente encuentra problemas específicos de su dominio (Rust/Security/Perf)
+❌ Falsos positivos: <20% de los hallazgos son inválidos
 ```
 
-**Real example** (hypothetical external PR):
+**Ejemplo real** (PR externo hipotético):
 ```
-PR: Add new git filter command
-Agents findings:
-- Rust: 3 issues (unwrap in production code, missing .context(), non-idiomatic error handling)
-- Security: 2 criticals (shell injection via user input, token leak in error message)
-- Perf: 1 issue (regex compiled on every call, not lazy_static)
+PR: Agregar nuevo comando de filtro git
+Hallazgos de los agentes:
+- Rust: 3 problemas (unwrap en código de producción, falta .context(), manejo de errores no idiomático)
+- Security: 2 críticos (inyección de shell vía entrada de usuario, fuga de token en mensaje de error)
+- Perf: 1 problema (regex compilado en cada llamada, no usa lazy_static)
 
-Convergence: Security + Rust both flagged missing input sanitization (high confidence)
-Time: 6 min 40 sec
-Verdict: ✅ Critical security issues caught, PR requires revision
+Convergencia: Security + Rust ambos señalaron falta de sanitización de entrada (alta confianza)
+Tiempo: 6 min 40 seg
+Veredicto: ✅ Problemas críticos de seguridad detectados, PR requiere revisión
 ```
 
 ---
 
-## 3. Decision Matrix: When to Use
+## 3. Matriz de Decisión: Cuándo Usar
 
-| Situation | Agent Teams ? | Raison |
-|-----------|---------------|--------|
-| **Pre-release review (Guide)** | ✅ YES | Multi-layer audit (accuracy + consistency + breaking) requires parallel perspectives |
-| **Simple typo fix** | ❌ NO | Overkill, 1 agent = 10 sec, 3 agents = cost bloat |
-| **External PR (RTK)** | ✅ YES | Security + Rust + Perf = blind spots detection, high-stakes review |
-| **Multi-file doc update (Guide)** | ✅ YES | Content + Index + Consistency = zero broken links, parallel work |
-| **Landing sync check** | ⚠️ MAYBE | Use agent teams if desync suspected, else `./scripts/check-landing-sync.sh` faster |
-| **CHANGELOG update** | ❌ NO | Sequential task (linear writing), no parallelization benefit |
-| **Single file edit (RTK)** | ❌ NO | No coordination needed, sequential OK |
-| **Small README tweak (<50 lines)** | ❌ NO | No cross-references, no complexity, single agent faster |
-| **Architecture design** | ✅ YES | Multiple perspectives (frontend, backend, infra, security) reveal blind spots |
-| **Bug investigation** | ⚠️ MAYBE | Simple bugs → NO, complex multi-component failures → YES |
+| Situación | ¿Agent Teams? | Razón |
+|-----------|---------------|-------|
+| **Revisión pre-release (Guide)** | ✅ SÍ | Auditoría multi-capa (accuracy + consistency + breaking) requiere perspectivas paralelas |
+| **Corrección simple de typo** | ❌ NO | Excesivo, 1 agente = 10 seg, 3 agentes = desperdicio de costos |
+| **PR externo (RTK)** | ✅ SÍ | Security + Rust + Perf = detección de puntos ciegos, revisión de alto riesgo |
+| **Actualización de docs multi-archivo (Guide)** | ✅ SÍ | Content + Index + Consistency = cero enlaces rotos, trabajo paralelo |
+| **Verificación de sincronización del landing** | ⚠️ QUIZÁS | Usa agent teams si sospechas desincronización, sino `./scripts/check-landing-sync.sh` es más rápido |
+| **Actualización del CHANGELOG** | ❌ NO | Tarea secuencial (escritura lineal), sin beneficio de paralelización |
+| **Edición de archivo único (RTK)** | ❌ NO | No se necesita coordinación, secuencial está bien |
+| **Pequeño ajuste de README (<50 líneas)** | ❌ NO | Sin referencias cruzadas, sin complejidad, un solo agente es más rápido |
+| **Diseño de arquitectura** | ✅ SÍ | Múltiples perspectivas (frontend, backend, infra, seguridad) revelan puntos ciegos |
+| **Investigación de bugs** | ⚠️ QUIZÁS | Bugs simples → NO, fallas complejas multi-componente → SÍ |
 
-### Rule of Thumb
+### Regla General
 
-**Use Agent Teams when**:
-- ✅ You'd naturally think "I should check X, Y, and Z"
-- ✅ High stakes (production release, external contributor, security-sensitive)
-- ✅ Multi-scope analysis needed (Rust scope + Security scope + Performance scope)
-- ✅ Cross-file consistency matters (links, counts, versions sync)
-- ✅ Parallel work possible (independent tasks, no sequential dependency)
+**Usa Agent Teams cuando**:
+- ✅ Naturalmente piensas "debería verificar X, Y y Z"
+- ✅ Alto riesgo (release a producción, contribuidor externo, código sensible de seguridad)
+- ✅ Se necesita análisis multi-dominio (Rust scope + Security scope + Performance scope)
+- ✅ La consistencia entre archivos importa (enlaces, conteos, sincronización de versiones)
+- ✅ Es posible trabajo paralelo (tareas independientes, sin dependencia secuencial)
 
-**Don't use Agent Teams when**:
-- ❌ Simple task (<5 files, <100 lines, 1 domain)
-- ❌ Sequential workflow (step B depends on step A result)
-- ❌ Budget tight (3x tokens, reserve for high-value tasks)
-- ❌ Write-heavy (many edits to same files = merge conflicts)
+**No uses Agent Teams cuando**:
+- ❌ Tarea simple (<5 archivos, <100 líneas, 1 dominio)
+- ❌ Flujo de trabajo secuencial (el paso B depende del resultado del paso A)
+- ❌ Presupuesto ajustado (3x tokens, reserva para tareas de alto valor)
+- ❌ Escritura intensiva (muchas ediciones al mismo archivo = conflictos de merge)
 
 ---
 
-## 4. Minimal Workflow Template
+## 4. Template Mínimo de Flujo de Trabajo
 
-### Bash Template (reusable)
+### Template Bash (reutilizable)
 
 ```bash
-# 1. Setup (once per session)
+# 1. Configuración (una vez por sesión)
 export CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1
 
-# 2. Launch Claude
+# 2. Lanzar Claude
 claude
 
-# 3. Create team (prompt template)
+# 3. Crear equipo (template de prompt)
 > Create a team to [TASK]:
 > - Agent 1 ([SCOPE/CONTEXT]): [SPECIFIC MISSION]
 > - Agent 2 ([SCOPE/CONTEXT]): [SPECIFIC MISSION]
@@ -369,19 +369,19 @@ claude
 >
 > [FILES/DIRECTORIES TO ANALYZE]
 
-# 4. Observe (optional)
-# Shift+Down to cycle through teammate outputs (in-process mode)
+# 4. Observar (opcional)
+# Shift+Down para recorrer las salidas de los compañeros (modo en proceso)
 
-# 5. Synthesis
-# Claude presents consolidated findings automatically
+# 5. Síntesis
+# Claude presenta hallazgos consolidados automáticamente
 
-# 6. Act
-# Fix critical findings, skip minor ones
+# 6. Actuar
+# Corregir hallazgos críticos, omitir los menores
 ```
 
-### Example Prompts (copy-paste ready)
+### Prompts de Ejemplo (listos para copiar y pegar)
 
-#### Pre-Release Guide Audit
+#### Auditoría Pre-Release de la Guía
 
 ```
 > Create a pre-release audit team:
@@ -390,7 +390,7 @@ claude
 > - Breaking: Identify breaking changes vs v3.23.0 by analyzing CHANGELOG.md [Unreleased] section
 ```
 
-#### Security PR Review (RTK)
+#### Revisión de PR de Seguridad (RTK)
 
 ```
 > Review PR #42 with scope-focused analysis:
@@ -399,7 +399,7 @@ claude
 > - Performance Scope: Review allocations, async patterns, compiled regex (context: hot paths, loops)
 ```
 
-#### Multi-File Doc Update
+#### Actualización de Docs Multi-Archivo
 
 ```
 > Update documentation for new "Agent Teams Quick Start" feature:
@@ -408,7 +408,7 @@ claude
 > - Consistency Scope: Verify all cross-refs work, line numbers match, no broken links (context: all modified files)
 ```
 
-#### Landing Sync Validation
+#### Validación de Sincronización del Landing
 
 ```
 > Validate guide/landing synchronization:
@@ -418,175 +418,175 @@ claude
 
 ---
 
-## 5. Success Metrics
+## 5. Métricas de Éxito
 
-### How to Measure Agent Teams ROI
+### Cómo Medir el ROI de Agent Teams
 
-| Metric | Target | How to Measure |
-|--------|--------|----------------|
-| **Convergence rate** | >50% | Count findings flagged by 2+ agents / total findings. High convergence = high confidence. |
-| **Unique insights** | Each agent ≥1 | Each agent must find at least 1 unique issue in their domain. If agent finds 0 unique = wasted tokens. |
-| **False positive rate** | <20% | Count invalid findings / total findings. Too many false positives = poor prompts. |
-| **Time saving** | 60-70% | Compare agent teams time vs sequential (estimate 3x single-agent time for 3 tasks). |
-| **Bug catch rate** | >80% | Count critical bugs found by agents / total bugs found post-ship. High = effective prevention. |
+| Métrica | Objetivo | Cómo Medir |
+|---------|----------|------------|
+| **Tasa de convergencia** | >50% | Contar hallazgos señalados por 2+ agentes / total de hallazgos. Alta convergencia = alta confianza. |
+| **Insights únicos** | Cada agente ≥1 | Cada agente debe encontrar al menos 1 problema único en su dominio. Si un agente encuentra 0 únicos = tokens desperdiciados. |
+| **Tasa de falsos positivos** | <20% | Contar hallazgos inválidos / total de hallazgos. Demasiados falsos positivos = prompts deficientes. |
+| **Ahorro de tiempo** | 60-70% | Comparar tiempo de agent teams vs secuencial (estimar 3x el tiempo de un solo agente para 3 tareas). |
+| **Tasa de detección de bugs** | >80% | Contar bugs críticos encontrados por agentes / total de bugs encontrados post-publicación. Alto = prevención efectiva. |
 
-### Real Example: Pre-Release Review Test (2026-02-08)
+### Ejemplo Real: Prueba de Revisión Pre-Release (2026-02-08)
 
 ```
-Task: Pre-release audit for v3.23.1
-Agents: 3 (accuracy-auditor, consistency-checker, breaking-checker)
-Duration: 4 min 12 sec
+Tarea: Auditoría pre-release para v3.23.1
+Agentes: 3 (accuracy-auditor, consistency-checker, breaking-checker)
+Duración: 4 min 12 seg
 
-Findings (raw): 45 total
-├─ Accuracy: 12 (1 critical: LinkedIn URL malformed, 11 warnings)
-├─ Consistency: 18 (2 criticals: template count desync, line numbers outdated)
-└─ Breaking: 15 (0 breaking changes, 15 informational notes)
+Hallazgos (brutos): 45 en total
+├─ Accuracy: 12 (1 crítico: URL de LinkedIn malformada, 11 advertencias)
+├─ Consistency: 18 (2 críticos: desincronización de conteo de templates, números de línea desactualizados)
+└─ Breaking: 15 (0 breaking changes, 15 notas informativas)
 
-Findings (deduplicated): ~30 unique issues
+Hallazgos (deduplicados): ~30 problemas únicos
 
-Convergence analysis:
-├─ High confidence (2-3 agents): 4 issues
-│   ├─ Template count mismatch (consistency + accuracy)
-│   ├─ Line numbers outdated (consistency + accuracy)
-│   ├─ External link verification needed (accuracy + breaking)
-│   └─ Version sync across files (all 3 agents)
-└─ Unique insights:
-    ├─ Accuracy: LinkedIn URL corruption (only this agent caught it)
-    ├─ Consistency: TOC structure deviation (only this agent)
-    └─ Breaking: Changelog format improvement suggestion (only this agent)
+Análisis de convergencia:
+├─ Alta confianza (2-3 agentes): 4 problemas
+│   ├─ Discrepancia en conteo de templates (consistency + accuracy)
+│   ├─ Números de línea desactualizados (consistency + accuracy)
+│   ├─ Verificación de enlaces externos necesaria (accuracy + breaking)
+│   └─ Sincronización de versión entre archivos (los 3 agentes)
+└─ Insights únicos:
+    ├─ Accuracy: Corrupción de URL de LinkedIn (solo este agente lo detectó)
+    ├─ Consistency: Desviación en estructura del TOC (solo este agente)
+    └─ Breaking: Sugerencia de mejora del formato del Changelog (solo este agente)
 
-Metrics:
-├─ Convergence rate: 4/30 = 13% (lower than target, but 4 criticals flagged by multiple agents = high confidence on what matters)
-├─ Unique insights: 3/3 agents = 100% (each agent found unique issues in their domain)
-├─ False positive rate: 2/30 = 6.6% (below 20% target ✅)
-├─ Time saving: 4 min vs estimated 12 min sequential = 66% savings ✅
-├─ Bug catch rate: 3 critical bugs caught that would've shipped = prevented production issues ✅
+Métricas:
+├─ Tasa de convergencia: 4/30 = 13% (menor al objetivo, pero 4 críticos señalados por múltiples agentes = alta confianza en lo que importa)
+├─ Insights únicos: 3/3 agentes = 100% (cada agente encontró problemas únicos en su dominio)
+├─ Tasa de falsos positivos: 2/30 = 6.6% (debajo del objetivo de 20% ✅)
+├─ Ahorro de tiempo: 4 min vs estimado 12 min secuencial = 66% de ahorro ✅
+├─ Tasa de detección de bugs: 3 bugs críticos detectados que se habrían publicado = problemas de producción prevenidos ✅
 
-Verdict: ✅ High value for pre-release audits
+Veredicto: ✅ Alto valor para auditorías pre-release
 ```
 
-### How to Track Your Metrics
+### Cómo Rastrear Tus Métricas
 
-**After each agent teams task**:
+**Después de cada tarea de agent teams**:
 
-1. **Count findings**: Note raw findings per agent, then deduplicate
-2. **Mark convergence**: Which issues were flagged by 2+ agents?
-3. **Check unique insights**: Did each agent find at least 1 domain-specific issue?
-4. **Verify false positives**: How many findings were invalid/noise?
-5. **Time comparison**: Agent teams duration vs estimated sequential time
-6. **Post-ship validation**: Did agent teams catch bugs that would've shipped?
+1. **Contar hallazgos**: Anota los hallazgos brutos por agente, luego deduplica
+2. **Marcar convergencia**: ¿Qué problemas fueron señalados por 2+ agentes?
+3. **Verificar insights únicos**: ¿Cada agente encontró al menos 1 problema específico de su dominio?
+4. **Verificar falsos positivos**: ¿Cuántos hallazgos fueron inválidos/ruido?
+5. **Comparación de tiempo**: Duración de agent teams vs tiempo secuencial estimado
+6. **Validación post-publicación**: ¿Los agent teams detectaron bugs que se habrían publicado?
 
-**Keep a log** (Markdown table in project docs):
+**Mantén un registro** (tabla Markdown en los docs del proyecto):
 
 ```markdown
-| Date | Task | Agents | Duration | Findings | Convergence | Unique | False+ | Time Saved | Bugs Caught |
-|------|------|--------|----------|----------|-------------|--------|--------|------------|-------------|
-| 2026-02-08 | Pre-release v3.23.1 | 3 | 4m12s | 30 | 13% (4 critical) | 3/3 | 6.6% | 66% | 3 |
+| Fecha | Tarea | Agentes | Duración | Hallazgos | Convergencia | Únicos | Falsos+ | Tiempo Ahorrado | Bugs Detectados |
+|-------|-------|---------|----------|-----------|--------------|--------|---------|-----------------|-----------------|
+| 2026-02-08 | Pre-release v3.23.1 | 3 | 4m12s | 30 | 13% (4 críticos) | 3/3 | 6.6% | 66% | 3 |
 ```
 
-**Adjust prompts** if metrics fail:
-- Low convergence (<30%) → Scopes too narrow, overlap context boundaries more
-- No unique insights → Scopes too similar, diversify analysis angles
-- High false positives (>20%) → Prompts too vague, add concrete criteria
+**Ajusta los prompts** si las métricas fallan:
+- Baja convergencia (<30%) → Los scopes son muy estrechos, superpone más los límites de contexto
+- Sin insights únicos → Los scopes son muy similares, diversifica los ángulos de análisis
+- Altos falsos positivos (>20%) → Los prompts son muy vagos, agrega criterios concretos
 
 ---
 
-## 6. Limitations & Red Flags
+## 6. Limitaciones y Señales de Alerta
 
-### What Agent Teams DON'T Do
+### Lo que los Agent Teams NO Hacen
 
-| Limitation | What It Means | Mitigation |
+| Limitación | Qué Significa | Mitigación |
 |------------|---------------|-----------|
-| **3x tokens** | Each agent = separate model call = 3x cost | Reserve for high-stakes tasks (pre-release, security PRs, not typo fixes) |
-| **Idle spam** | Agents show "Idle" messages during coordination | Normal behavior, not a bug, ignore the spam |
-| **Experimental** | Research preview = stability not guaranteed | Expect bugs, don't rely on agent teams for production-critical workflows |
-| **Coordination overhead** | 3-5 agents max, not 10 (coordination complexity grows) | Stick to 2-4 agents, avoid "team of 10" prompts |
-| **Context isolation** | Agents don't see each other's discoveries (work independently) | Claude synthesizes findings, but agents can't build on each other's work mid-task |
+| **3x tokens** | Cada agente = llamada separada al modelo = 3x costo | Reservar para tareas de alto riesgo (pre-release, PRs de seguridad, no correcciones de typos) |
+| **Spam de Idle** | Los agentes muestran mensajes "Idle" durante la coordinación | Comportamiento normal, no es un bug, ignora el spam |
+| **Experimental** | Research preview = estabilidad no garantizada | Espera bugs, no dependas de agent teams para flujos de trabajo críticos de producción |
+| **Overhead de coordinación** | 3-5 agentes máximo, no 10 (la complejidad de coordinación crece) | Quédate con 2-4 agentes, evita prompts de "equipo de 10" |
+| **Aislamiento de contexto** | Los agentes no ven los descubrimientos de los demás (trabajan independientemente) | Claude sintetiza los hallazgos, pero los agentes no pueden construir sobre el trabajo del otro durante la tarea |
 
-### Red Flags: When NOT to Use
+### Señales de Alerta: Cuándo NO Usar
 
-❌ **Simple task** (<5 files, <100 lines, 1 domain)
-- Example: Fix typo in README.md
-- Why avoid: 3x tokens for 10-second task = waste
+❌ **Tarea simple** (<5 archivos, <100 líneas, 1 dominio)
+- Ejemplo: Corregir typo en README.md
+- Por qué evitar: 3x tokens para una tarea de 10 segundos = desperdicio
 
-❌ **Sequential workflow** (step B depends on step A result)
-- Example: Implement feature → Write tests → Deploy
-- Why avoid: Agents work in parallel, can't handle dependencies
+❌ **Flujo de trabajo secuencial** (el paso B depende del resultado del paso A)
+- Ejemplo: Implementar feature → Escribir tests → Desplegar
+- Por qué evitar: Los agentes trabajan en paralelo, no manejan dependencias
 
-❌ **Budget tight** (3x tokens, optimize cost)
-- Example: Personal project with limited API credits
-- Why avoid: Agent teams = luxury for high-stakes tasks, not daily workflow
+❌ **Presupuesto ajustado** (3x tokens, optimizar costos)
+- Ejemplo: Proyecto personal con créditos de API limitados
+- Por qué evitar: Agent teams = lujo para tareas de alto riesgo, no flujo de trabajo diario
 
-❌ **Write-heavy** (many edits to same files)
-- Example: Refactor entire codebase structure
-- Why avoid: Merge conflicts, coordination overhead, agents stepping on each other
+❌ **Escritura intensiva** (muchas ediciones al mismo archivo)
+- Ejemplo: Refactorizar toda la estructura del código
+- Por qué evitar: Conflictos de merge, overhead de coordinación, agentes pisándose entre sí
 
-❌ **Low-stakes review** (internal PR, trusted contributor, simple change)
-- Example: Team member fixes small bug
-- Why avoid: Overkill, single-agent review faster + cheaper
+❌ **Revisión de bajo riesgo** (PR interno, contribuidor de confianza, cambio simple)
+- Ejemplo: Miembro del equipo corrige un bug pequeño
+- Por qué evitar: Excesivo, revisión con un solo agente es más rápida + económica
 
-### When You SHOULD Use (despite costs)
+### Cuándo SÍ Deberías Usar (a pesar de los costos)
 
-✅ **High-stakes** (production release, security-sensitive, external contributor)
-✅ **Multi-domain** (Rust + Security + Performance = blind spots)
-✅ **Parallel-friendly** (independent tasks, no sequential dependencies)
-✅ **Consistency-critical** (cross-file sync, counts, versions)
-✅ **Learning opportunity** (understand blind spots, improve prompts)
+✅ **Alto riesgo** (release a producción, código sensible de seguridad, contribuidor externo)
+✅ **Multi-dominio** (Rust + Security + Performance = puntos ciegos)
+✅ **Compatible con paralelismo** (tareas independientes, sin dependencias secuenciales)
+✅ **Consistencia crítica** (sincronización entre archivos, conteos, versiones)
+✅ **Oportunidad de aprendizaje** (entender puntos ciegos, mejorar prompts)
 
 ---
 
-## Summary: Quick Reference
+## Resumen: Referencia Rápida
 
-### Setup (5 min once)
+### Configuración (5 min una vez)
 
 ```bash
 export CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1
 claude
-> Are agent teams enabled?  # Verify
+> Are agent teams enabled?  # Verificar
 ```
 
-### When to Use (decision rule)
+### Cuándo Usar (regla de decisión)
 
-**YES if**:
-- High stakes + Multi-domain + Parallel-friendly
+**SÍ si**:
+- Alto riesgo + Multi-dominio + Compatible con paralelismo
 
-**NO if**:
-- Simple task + Sequential + Budget tight
+**NO si**:
+- Tarea simple + Secuencial + Presupuesto ajustado
 
-### Patterns (4 ready-to-use)
+### Patrones (4 listos para usar)
 
-1. **Pre-Release Review** (Guide) → Accuracy + Consistency + Breaking
-2. **Landing Sync** (Guide) → Guide scanner + Landing scanner
-3. **Multi-File Doc Update** (Guide) → Content + Index + Consistency
-4. **Security PR Review** (RTK) → Rust + Security + Performance
+1. **Revisión Pre-Release** (Guide) → Accuracy + Consistency + Breaking
+2. **Sincronización del Landing** (Guide) → Guide scanner + Landing scanner
+3. **Actualización de Docs Multi-Archivo** (Guide) → Content + Index + Consistency
+4. **Revisión de PR de Seguridad** (RTK) → Rust + Security + Performance
 
-### Metrics (track ROI)
+### Métricas (rastrea el ROI)
 
-- Convergence: >50% (findings by 2+ agents)
-- Unique insights: Each agent ≥1
-- False positives: <20%
-- Time saving: 60-70%
-- Bug catch: >80%
+- Convergencia: >50% (hallazgos por 2+ agentes)
+- Insights únicos: Cada agente ≥1
+- Falsos positivos: <20%
+- Ahorro de tiempo: 60-70%
+- Detección de bugs: >80%
 
-### Red Flags (avoid waste)
+### Señales de Alerta (evita desperdicios)
 
-- ❌ Simple task (<5 files)
-- ❌ Sequential workflow
-- ❌ Budget tight
-- ❌ Write-heavy (merge conflicts)
+- ❌ Tarea simple (<5 archivos)
+- ❌ Flujo de trabajo secuencial
+- ❌ Presupuesto ajustado
+- ❌ Escritura intensiva (conflictos de merge)
 
 ---
 
-## Next Steps
+## Próximos Pasos
 
-1. **Try first test** (5 min setup + simple 2-agent task)
-2. **Pick 1 pattern** from your project (Guide or RTK)
-3. **Measure metrics** (convergence, unique insights, time saved)
-4. **Adjust prompts** based on results
-5. **Read full doc** for advanced patterns: [Agent Teams](./agent-teams.md)
+1. **Prueba la primera prueba** (5 min de configuración + tarea simple de 2 agentes)
+2. **Elige 1 patrón** de tu proyecto (Guide o RTK)
+3. **Mide las métricas** (convergencia, insights únicos, tiempo ahorrado)
+4. **Ajusta los prompts** basándote en los resultados
+5. **Lee la documentación completa** para patrones avanzados: [Agent Teams](./agent-teams.md)
 
-**Got questions?** Check [full documentation](./agent-teams.md) for:
-- Architecture deep-dive (how git coordination works)
-- Advanced use cases (15+ production scenarios)
-- Troubleshooting (common issues + solutions)
-- Best practices (team size, prompt design, conflict resolution)
+**¿Tienes preguntas?** Consulta la [documentación completa](./agent-teams.md) para:
+- Inmersión profunda en la arquitectura (cómo funciona la coordinación por git)
+- Casos de uso avanzados (15+ escenarios de producción)
+- Solución de problemas (problemas comunes + soluciones)
+- Mejores prácticas (tamaño del equipo, diseño de prompts, resolución de conflictos)

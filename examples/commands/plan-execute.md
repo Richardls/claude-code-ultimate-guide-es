@@ -1,63 +1,63 @@
 ---
 name: plan-execute
-description: "Execute a validated plan: worktree isolation, TDD scaffolding, level-based parallel agents, quality gate with smoke test, PR creation and merge. Handles everything through to merged PR."
+description: "Ejecutar un plan validado: aislamiento en worktree, scaffolding TDD, agentes paralelos por nivel, quality gate con smoke test, creación y merge de PR. Maneja todo hasta el PR mergeado."
 ---
 
-# Plan Execute — Execution to Merged PR
+# Plan Execute — Ejecución hasta PR Mergeado
 
-Execute the validated plan in an isolated worktree. Spawn per-task agents, verify quality, create and merge the PR. Handles everything through to cleanup.
+Ejecuta el plan validado en un worktree aislado. Genera agentes por tarea, verifica calidad, crea y mergea el PR. Maneja todo hasta la limpieza.
 
-Run `/clear` before this command.
-
----
-
-## Prerequisite
-
-A validated plan must exist at `docs/plans/plan-{name}.md` with all issues resolved (output of `/plan-validate`).
+Ejecuta `/clear` antes de este comando.
 
 ---
 
-## Step 1: Worktree Setup
+## Prerrequisito
 
-Create an isolated git worktree:
+Debe existir un plan validado en `docs/plans/plan-{name}.md` con todos los problemas resueltos (salida de `/plan-validate`).
+
+---
+
+## Paso 1: Configuración del Worktree
+
+Crear un git worktree aislado:
 
 ```bash
 git worktree add .worktrees/{plan-name} -b feature/{plan-name}
 ```
 
-All execution happens inside the worktree. Main branch remains clean throughout.
+Toda la ejecución ocurre dentro del worktree. La rama principal permanece limpia durante todo el proceso.
 
 ---
 
-## Step 2: TDD Scaffolding
+## Paso 2: Scaffolding TDD
 
-*Only for tasks marked as TDD in the plan.*
+*Solo para tareas marcadas como TDD en el plan.*
 
-For each TDD task, before any implementation:
-1. Write the failing test(s) that define the acceptance criteria
-2. Run tests to confirm they fail (red)
-3. Commit the failing tests
-4. Mark the test file in the task for the implementation agent to find
+Para cada tarea TDD, antes de cualquier implementación:
+1. Escribe los tests fallidos que definen los criterios de aceptación
+2. Ejecuta los tests para confirmar que fallan (rojo)
+3. Haz commit de los tests fallidos
+4. Marca el archivo de test en la tarea para que el agente de implementación lo encuentre
 
-Do not write implementation code in this step.
+No escribas código de implementación en este paso.
 
 ---
 
-## Step 3: Level-Based Parallel Execution
+## Paso 3: Ejecución Paralela por Niveles
 
-Parse the task list from the plan. Group tasks by layer (Layer 1 = foundation, Layer 2 = depends on Layer 1, etc.).
+Analiza la lista de tareas del plan. Agrupa las tareas por capa (Capa 1 = base, Capa 2 = depende de la Capa 1, etc.).
 
-**For each layer:**
-1. Identify all tasks in the layer
-2. Spawn one agent per task in parallel (Task tool, run_in_background: true)
-3. Each agent receives: its task description, files to modify, acceptance criteria, and relevant ADRs
-4. Monitor all agents via TaskOutput polling loop
-5. Each agent commits on task completion: `git commit -m "feat: {task-description}"`
-6. Wait for all tasks in the layer to complete before starting the next layer
+**Para cada capa:**
+1. Identifica todas las tareas en la capa
+2. Genera un agente por tarea en paralelo (Task tool, run_in_background: true)
+3. Cada agente recibe: la descripción de su tarea, archivos a modificar, criterios de aceptación y ADRs relevantes
+4. Monitorea todos los agentes mediante un bucle de polling con TaskOutput
+5. Cada agente hace commit al completar la tarea: `git commit -m "feat: {task-description}"`
+6. Espera a que todas las tareas de la capa se completen antes de iniciar la siguiente capa
 
-**Drift detection**: after each layer, diff the actual changes against the plan spec. If implementation deviates significantly from the plan (new files not in plan, plan files not touched), flag and ask how to proceed. Do not silently continue on drift.
+**Detección de desvíos**: después de cada capa, compara los cambios reales contra la especificación del plan. Si la implementación se desvía significativamente del plan (archivos nuevos no contemplados en el plan, archivos del plan no modificados), marca el problema y pregunta cómo proceder. No continúes silenciosamente ante un desvío.
 
-**Agent instructions for each task:**
+**Instrucciones del agente para cada tarea:**
 ```
 You are implementing one task from a validated plan.
 Task: {description}
@@ -75,43 +75,43 @@ Commit your changes when complete with message: "feat: {task-description}"
 
 ---
 
-## Step 4: Quality Gate
+## Paso 4: Quality Gate
 
-Run in parallel:
+Ejecutar en paralelo:
 - Linter
-- Type checker (if applicable)
-- Full test suite
+- Type checker (si aplica)
+- Suite completa de tests
 
-If all pass: proceed to smoke test.
+Si todos pasan: proceder al smoke test.
 
-If any fail: spawn a `quality-fixer` debug agent with the failure output. It gets up to **3 auto-fix attempts**. After each attempt, re-run the quality gate. If still failing after 3 attempts: stop, report the failure with the full error output, and wait for human intervention.
+Si alguno falla: generar un agente de depuración `quality-fixer` con la salida del error. Tiene hasta **3 intentos de auto-corrección**. Después de cada intento, volver a ejecutar el quality gate. Si sigue fallando después de 3 intentos: detenerse, reportar la falla con la salida completa del error y esperar intervención humana.
 
-**Integration smoke test** *(skip for pure frontend or docs-only plans)*:
+**Smoke test de integración** *(omitir para planes de solo frontend o solo documentación)*:
 
-Run the smoke commands defined in the plan's `## Integration Verification` section. Additionally:
-- If GraphQL: run an introspection probe to verify schema is accessible
-- If Docker services: scan container logs for ERROR-level entries
-- If new API routes: verify each returns expected status codes
+Ejecuta los comandos de smoke definidos en la sección `## Integration Verification` del plan. Adicionalmente:
+- Si es GraphQL: ejecutar una prueba de introspección para verificar que el esquema es accesible
+- Si hay servicios Docker: escanear logs de contenedores buscando entradas de nivel ERROR
+- Si hay nuevas rutas de API: verificar que cada una devuelve los códigos de estado esperados
 
-Smoke test failures are debugged by a `quality-fixer-smoke` agent with the same 3-attempt limit.
-
----
-
-## Step 5: Pre-PR Documentation
-
-*In the worktree, before creating the PR.*
-
-**PRD Reconciliation**: compare the implemented behavior against the original PRD. Note any deviations or additions discovered during implementation. Update the PRD with actuals. These updates ship in the same PR as the feature.
-
-**Plan Archival**: move `docs/plans/plan-{name}.md` to `docs/plans/completed/plan-{name}.md`. Update the status header.
-
-Commit documentation updates: `docs: reconcile PRD and archive plan for {feature-name}`.
+Las fallas del smoke test son depuradas por un agente `quality-fixer-smoke` con el mismo límite de 3 intentos.
 
 ---
 
-## Step 6: Push and PR
+## Paso 5: Documentación Pre-PR
 
-Push the worktree branch and create the PR:
+*En el worktree, antes de crear el PR.*
+
+**Reconciliación del PRD**: compara el comportamiento implementado contra el PRD original. Anota cualquier desviación o adición descubierta durante la implementación. Actualiza el PRD con los datos reales. Estas actualizaciones se envían en el mismo PR que la funcionalidad.
+
+**Archivado del Plan**: mueve `docs/plans/plan-{name}.md` a `docs/plans/completed/plan-{name}.md`. Actualiza el encabezado de estado.
+
+Commit de actualizaciones de documentación: `docs: reconcile PRD and archive plan for {feature-name}`.
+
+---
+
+## Paso 6: Push y PR
+
+Sube la rama del worktree y crea el PR:
 
 ```bash
 git push origin feature/{plan-name}
@@ -120,7 +120,7 @@ gh pr create \
   --body "$(cat .pr-body.md)"
 ```
 
-PR body template:
+Plantilla del cuerpo del PR:
 ```markdown
 ## Summary
 {plan summary paragraph}
@@ -138,29 +138,29 @@ PR body template:
 {output from integration verification}
 ```
 
-Merge using squash:
+Merge usando squash:
 ```bash
 gh pr merge --squash --delete-branch
 ```
 
 ---
 
-## Step 7: Post-Merge Metrics
+## Paso 7: Métricas Post-Merge
 
-Switch back to develop/main. Update `docs/plans/metrics/{name}.json` with execution data:
-- Task count and per-layer breakdown
-- TDD task count
-- Diff stats (files changed, lines added/removed)
-- Quality gate results (pass/fail, fix attempts)
-- Smoke test results
-- Drift score (0-1, how closely implementation matched plan)
-- PR data (number, merge commit, timestamp)
+Cambia a develop/main. Actualiza `docs/plans/metrics/{name}.json` con datos de ejecución:
+- Cantidad de tareas y desglose por capa
+- Cantidad de tareas TDD
+- Estadísticas del diff (archivos cambiados, líneas agregadas/eliminadas)
+- Resultados del quality gate (pasó/falló, intentos de corrección)
+- Resultados del smoke test
+- Puntaje de desvío (0-1, qué tan fielmente la implementación siguió el plan)
+- Datos del PR (número, commit de merge, timestamp)
 
-Commit metrics update.
+Haz commit de la actualización de métricas.
 
 ---
 
-## Step 8: Worktree Cleanup
+## Paso 8: Limpieza del Worktree
 
 ```bash
 git worktree remove .worktrees/{plan-name}
@@ -168,19 +168,19 @@ git worktree remove .worktrees/{plan-name}
 
 ---
 
-## Usage
+## Uso
 
 ```
 /plan-execute
 ```
 
-Picks up the most recent validated plan. Or specify:
+Toma el plan validado más reciente. O especifica:
 
 ```
 /plan-execute plan-user-authentication
 ```
 
-## Output
+## Salida
 
 ```
 Setting up worktree: .worktrees/user-authentication
@@ -225,12 +225,12 @@ Metrics committed. Worktree cleaned.
 ✅ Feature complete.
 ```
 
-## When to Use
+## Cuándo Usarlo
 
-After `/plan-validate` confirms all issues are resolved. Never skip validation — executing an unvalidated plan skips the independent review that catches ~18 issues on average.
+Después de que `/plan-validate` confirme que todos los problemas están resueltos. Nunca omitas la validación — ejecutar un plan no validado se salta la revisión independiente que detecta ~18 problemas en promedio.
 
-## See Also
+## Ver También
 
-- [Plan-Validate-Execute Pipeline](../../guide/workflows/plan-pipeline.md)
-- [Git Worktree Command](./git-worktree.md)
-- [TDD with Claude](../guide/workflows/tdd-with-claude.md)
+- [Pipeline Plan-Validate-Execute](../../guide/workflows/plan-pipeline.md)
+- [Comando Git Worktree](./git-worktree.md)
+- [TDD con Claude](../guide/workflows/tdd-with-claude.md)

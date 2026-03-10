@@ -1,107 +1,107 @@
-# Claude Code — For CTOs & Decision Makers
+# Claude Code — Para CTOs y Tomadores de Decisiones
 
-> Your engineering team is probably already using AI coding tools. The question isn't whether to adopt Claude Code — it's whether to do it in a controlled, secure, measurable way or let it happen organically (which means inconsistently).
-
----
-
-## The business case in 3 data points
-
-- **62-85%** of developers already use AI coding tools daily (Stack Overflow 2025)
-- **91%** of organizations have adopted at least one AI tool in their engineering workflow
-- Teams with structured Claude Code adoption report **30-50% reduction** in routine coding tasks (config, boilerplate, test generation, code review)
-
-The gap isn't adoption — it's structured adoption. Most teams are using 10% of what Claude Code can do.
+> Tu equipo de ingeniería probablemente ya está usando herramientas de codificación con IA. La pregunta no es si adoptar Claude Code — es si hacerlo de manera controlada, segura y medible o dejarlo suceder orgánicamente (lo que significa de forma inconsistente).
 
 ---
 
-## What decision makers need to know
+## El caso de negocio en 3 datos
 
-### Security & Compliance
+- **62-85%** de los desarrolladores ya usan herramientas de codificación con IA diariamente (Stack Overflow 2025)
+- **91%** de las organizaciones han adoptado al menos una herramienta de IA en su flujo de trabajo de ingeniería
+- Los equipos con adopción estructurada de Claude Code reportan **30-50% de reducción** en tareas de codificación rutinarias (configuración, boilerplate, generación de pruebas, revisión de código)
 
-Claude Code runs locally. It does **not** send your codebase to Anthropic — only the specific context you include in a prompt. What matters for compliance:
-
-- Data retention: configurable (0 to 30 days), or disabled
-- GDPR: clear opt-out path, no training on your data by default
-- Access control: granular permissions per project, per user, per tool
-- Audit trail: every action logged via hooks
-
-Full breakdown: WP06 — Privacy & GDPR Compliance *(whitepaper, coming soon)* (20 min)
-
-### Threat landscape
-
-This is the only public resource tracking AI coding tool vulnerabilities: **15 vulnerabilities and 655 malicious skills catalogued**. Key vectors relevant to enterprise:
-
-- Prompt injection via untrusted file content (e.g. malicious comments in dependencies)
-- Supply chain attacks via MCP servers (treat like npm packages)
-- Overpermissive configs in CI/CD pipelines
-
-Mitigation framework: WP03 — Security in Production *(whitepaper, coming soon)* (25 min)
-
-### Team adoption
-
-The ROI scales with structure. An individual developer gets 2-3× productivity on routine tasks. A team with shared configuration, hooks, and standardized workflows gets more, with consistent quality and security posture.
-
-Realistic adoption timeline: 4-6 weeks to full team competency with structured onboarding.
-
-WP05 — Deploying with a Team *(whitepaper, coming soon)* (25 min)
+La brecha no es la adopción — es la adopción estructurada. La mayoría de los equipos están usando el 10% de lo que Claude Code puede hacer.
 
 ---
 
-## Recommended reading path (60 min total)
+## Lo que los tomadores de decisiones necesitan saber
 
-> Whitepapers are currently in private access — public release coming soon.
+### Seguridad y Cumplimiento
 
-| Document | Time | What you'll get |
+Claude Code se ejecuta localmente. **No** envía tu código base a Anthropic — solo el contexto específico que incluyes en un prompt. Lo que importa para el cumplimiento:
+
+- Retención de datos: configurable (0 a 30 días), o deshabilitada
+- GDPR: ruta clara de exclusión, sin entrenamiento con tus datos por defecto
+- Control de acceso: permisos granulares por proyecto, por usuario, por herramienta
+- Rastro de auditoría: cada acción registrada vía hooks
+
+Desglose completo: WP06 — Privacidad y Cumplimiento GDPR *(whitepaper, próximamente)* (20 min)
+
+### Panorama de amenazas
+
+Este es el único recurso público que rastrea vulnerabilidades de herramientas de codificación con IA: **15 vulnerabilidades y 655 skills maliciosos catalogados**. Vectores clave relevantes para empresas:
+
+- Inyección de prompts vía contenido de archivos no confiables (ej. comentarios maliciosos en dependencias)
+- Ataques a la cadena de suministro vía servidores MCP (tratar como paquetes npm)
+- Configuraciones con permisos excesivos en pipelines de CI/CD
+
+Marco de mitigación: WP03 — Seguridad en Producción *(whitepaper, próximamente)* (25 min)
+
+### Adopción por equipos
+
+El ROI escala con la estructura. Un desarrollador individual obtiene 2-3× de productividad en tareas rutinarias. Un equipo con configuración compartida, hooks y flujos de trabajo estandarizados obtiene más, con calidad consistente y postura de seguridad.
+
+Línea de tiempo realista de adopción: 4-6 semanas hasta la competencia completa del equipo con onboarding estructurado.
+
+WP05 — Desplegando con un Equipo *(whitepaper, próximamente)* (25 min)
+
+---
+
+## Ruta de lectura recomendada (60 min en total)
+
+> Los whitepapers están actualmente en acceso privado — publicación pública próximamente.
+
+| Documento | Tiempo | Lo que obtendrás |
 |----------|------|----------------|
-| WP06 — Privacy & GDPR | 20 min | Data flows, retention policy, compliance checklist |
-| WP03 — Security | 25 min | Threat model, CVE database, mitigation framework |
-| WP05 — Team Deployment | 25 min | Adoption phases, ROI, governance |
+| WP06 — Privacidad y GDPR | 20 min | Flujos de datos, política de retención, checklist de cumplimiento |
+| WP03 — Seguridad | 25 min | Modelo de amenazas, base de datos CVE, marco de mitigación |
+| WP05 — Despliegue en Equipo | 25 min | Fases de adopción, ROI, gobernanza |
 
 ---
 
-## The adoption path that works
+## La ruta de adopción que funciona
 
-Most teams that succeed follow the same sequence:
+La mayoría de los equipos que tienen éxito siguen la misma secuencia:
 
-**1. Pilot (2-3 devs, 2 weeks)**
-Identify 2-3 motivated engineers. Let them configure and experiment. Measure time saved on specific tasks (code review, test generation, documentation).
+**1. Piloto (2-3 devs, 2 semanas)**
+Identifica 2-3 ingenieros motivados. Deja que configuren y experimenten. Mide el tiempo ahorrado en tareas específicas (revisión de código, generación de pruebas, documentación).
 
-**2. Config standardization (1 week)**
-Tech lead or external expert reviews their setup. Creates a shared `CLAUDE.md` for the team. Adds security hooks and CI/CD integration. Documents "what's allowed, what's not."
+**2. Estandarización de configuración (1 semana)**
+El tech lead o un experto externo revisa su configuración. Crea un `CLAUDE.md` compartido para el equipo. Agrega hooks de seguridad e integración CI/CD. Documenta "qué está permitido, qué no."
 
-**3. Team rollout (2-3 weeks)**
-1h onboarding session for the full team. Champions support peers. Shared config versioned in the repo.
+**3. Despliegue al equipo (2-3 semanas)**
+Sesión de onboarding de 1h para todo el equipo. Los campeones apoyan a sus compañeros. Configuración compartida versionada en el repo.
 
-**4. Governance**
-Monthly review of usage patterns, cost, and security posture. Adjust permissions as AI capabilities evolve.
-
----
-
-## Costs
-
-Claude Code subscription: $100/month per developer (Claude Max plan, includes full API access).
-
-At a loaded developer cost of €500-700/day, recovering 30 minutes per day per developer pays back the subscription in week 1.
-
-The real cost isn't the subscription — it's unstructured adoption creating security debt and inconsistent output quality.
+**4. Gobernanza**
+Revisión mensual de patrones de uso, costos y postura de seguridad. Ajusta permisos a medida que las capacidades de IA evolucionan.
 
 ---
 
-## External support
+## Costos
 
-If you want to accelerate adoption or get an independent assessment of your current setup:
+Suscripción a Claude Code: $100/mes por desarrollador (plan Claude Max, incluye acceso completo a la API).
 
-**Brown Bag Lunch (1h, free)** — executive + team intro, live demo, Q&A
-**Config audit (half-day)** — review your current setup against security and productivity standards
-**Team formation (1-3 days)** — hands-on training, your codebase, your workflows, measurable outcomes
+A un costo cargado de desarrollador de €500-700/día, recuperar 30 minutos por día por desarrollador paga la suscripción en la semana 1.
 
-→ [Contact Florian Bruniaux](https://florianbruniaux.github.io/claude-code-ultimate-guide-landing/) for availability and pricing
+El verdadero costo no es la suscripción — es la adopción no estructurada creando deuda de seguridad y calidad de output inconsistente.
 
 ---
 
-## Quick links
+## Soporte externo
 
-- Whitepapers — 10 focused deep-dives *(coming soon)*
-- [Security Hardening Guide](../guide/security-hardening.md)
+Si quieres acelerar la adopción u obtener una evaluación independiente de tu configuración actual:
 
-← [Back to main README](../README.md)
+**Brown Bag Lunch (1h, gratuito)** — introducción ejecutiva + equipo, demo en vivo, Q&A
+**Auditoría de configuración (medio día)** — revisión de tu configuración actual contra estándares de seguridad y productividad
+**Formación de equipo (1-3 días)** — capacitación práctica, tu código base, tus flujos de trabajo, resultados medibles
+
+> [Contactar a Florian Bruniaux](https://florianbruniaux.github.io/claude-code-ultimate-guide-landing/) para disponibilidad y precios
+
+---
+
+## Enlaces rápidos
+
+- Whitepapers — 10 inmersiones profundas enfocadas *(próximamente)*
+- [Guía de Hardening de Seguridad](../guide/security-hardening.md)
+
+← [Volver al README principal](../README.md)

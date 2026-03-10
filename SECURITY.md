@@ -1,68 +1,68 @@
-# Security Policy
+# Política de Seguridad
 
-## Scope
+## Alcance
 
-This repository contains **documentation and educational templates** for Claude Code. It does not include executable code that processes user input or runs in production environments.
+Este repositorio contiene **documentación y templates educativos** para Claude Code. No incluye código ejecutable que procese entrada de usuarios o se ejecute en entornos de producción.
 
-**Security concerns specific to this repository:**
-- Documentation accuracy for security practices
-- Template code quality and security patterns
-- Threat database integrity ([`machine-readable/threat-db.yaml`](./machine-readable/threat-db.yaml))
+**Preocupaciones de seguridad específicas de este repositorio:**
+- Precisión de la documentación sobre prácticas de seguridad
+- Calidad del código de los templates y patrones de seguridad
+- Integridad de la base de datos de amenazas ([`machine-readable/threat-db.yaml`](./machine-readable/threat-db.yaml))
 
-**Out of scope:**
-- Security vulnerabilities in Claude Code CLI itself → Report to [Anthropic](https://github.com/anthropics/claude-code/security)
-- Security issues in MCP servers → Report to respective server maintainers
+**Fuera del alcance:**
+- Vulnerabilidades de seguridad en el CLI de Claude Code en sí → Reportar a [Anthropic](https://github.com/anthropics/claude-code/security)
+- Problemas de seguridad en servidores MCP → Reportar a los respectivos mantenedores del servidor
 
-## Reporting a Security Issue
+## Reportar un Problema de Seguridad
 
-If you discover a security concern related to this guide (examples: malicious template, incorrect security advice, threat database inaccuracies), please:
+Si descubres un problema de seguridad relacionado con esta guía (ejemplos: template malicioso, consejo de seguridad incorrecto, inexactitudes en la base de datos de amenazas), por favor:
 
 1. **Email**: florian.bruniaux@methode-aristote.fr
-   - Subject: `[SECURITY] Claude Code Guide - Brief Description`
-   - Include: Affected file/section, description, impact assessment
+   - Asunto: `[SECURITY] Claude Code Guide - Descripción Breve`
+   - Incluir: Archivo/sección afectada, descripción, evaluación de impacto
 
-2. **GitHub Private Disclosure**: Use [Security Advisories](../../security/advisories/new) for sensitive issues
+2. **Divulgación Privada en GitHub**: Usa [Security Advisories](../../security/advisories/new) para problemas sensibles
 
-**Response SLA**: We aim to respond within 48 hours and issue fixes within 7 days for critical issues.
+**SLA de respuesta**: Nuestro objetivo es responder dentro de 48 horas y emitir correcciones dentro de 7 días para problemas críticos.
 
-## Security Resources
+## Recursos de Seguridad
 
-This guide maintains comprehensive security documentation:
+Esta guía mantiene documentación de seguridad integral:
 
-- **[Security Hardening Guide](./guide/security-hardening.md)** — MCP vetting, injection defense, audit workflows
-- **[Threat Database](./machine-readable/threat-db.yaml)** — 18 CVEs, 341 malicious skills
-- **[Security Hooks](./examples/hooks/)** — 30 production hooks (bash + PowerShell)
-- **[Security Commands](./examples/commands/)** — `/security-check`, `/security-audit`, `/update-threat-db`
+- **[Guía de Fortalecimiento de Seguridad](./guide/security-hardening.md)** — Evaluación de MCP, defensa contra inyección, flujos de auditoría
+- **[Base de Datos de Amenazas](./machine-readable/threat-db.yaml)** — 18 CVEs, 341 skills maliciosos
+- **[Hooks de Seguridad](./examples/hooks/)** — 30 hooks de producción (bash + PowerShell)
+- **[Comandos de Seguridad](./examples/commands/)** — `/security-check`, `/security-audit`, `/update-threat-db`
 
-## Security Maintenance
+## Mantenimiento de Seguridad
 
-**Threat Database Updates**: The threat intelligence database is updated based on:
-- CVE announcements and security advisories
-- Community reports of malicious skills/MCP servers
-- Anthropic security bulletins
-- Academic research (e.g., prompt injection papers)
+**Actualizaciones de la Base de Datos de Amenazas**: La base de datos de inteligencia de amenazas se actualiza en base a:
+- Anuncios de CVE y avisos de seguridad
+- Reportes de la comunidad sobre skills/servidores MCP maliciosos
+- Boletines de seguridad de Anthropic
+- Investigación académica (ej. artículos sobre inyección de prompts)
 
-**Audit Schedule**:
-- Weekly review of new MCP servers and skills
-- Monthly audit of security documentation accuracy
-- Quarterly full threat database refresh
+**Calendario de Auditorías**:
+- Revisión semanal de nuevos servidores MCP y skills
+- Auditoría mensual de precisión de la documentación de seguridad
+- Actualización trimestral completa de la base de datos de amenazas
 
-**Last Updated**: 2026-02-11 (v3.26.0)
+**Última actualización**: 2026-02-11 (v3.26.0)
 
-## Coordinated Disclosure
+## Divulgación Coordinada
 
-If you're a security researcher and find issues affecting multiple repositories in the Claude Code ecosystem:
+Si eres un investigador de seguridad y encuentras problemas que afectan múltiples repositorios en el ecosistema de Claude Code:
 
-1. Email us first (coordinated disclosure preferred)
-2. We'll coordinate with other maintainers if needed
-3. Public disclosure timing: 90 days or after fix, whichever comes first
+1. Envíanos un email primero (se prefiere la divulgación coordinada)
+2. Coordinaremos con otros mantenedores si es necesario
+3. Plazo de divulgación pública: 90 días o después de la corrección, lo que ocurra primero
 
-## Acknowledgments
+## Agradecimientos
 
-We thank security researchers who have contributed to improving this guide's security content through responsible disclosure.
+Agradecemos a los investigadores de seguridad que han contribuido a mejorar el contenido de seguridad de esta guía a través de la divulgación responsable.
 
 ---
 
-**Author**: [Florian BRUNIAUX](https://github.com/FlorianBruniaux) | Founding Engineer [@Méthode Aristote](https://methode-aristote.fr)
+**Autor**: [Florian BRUNIAUX](https://github.com/FlorianBruniaux) | Founding Engineer [@Méthode Aristote](https://methode-aristote.fr)
 
-**Guide License**: [CC BY-SA 4.0](./LICENSE)
+**Licencia de la Guía**: [CC BY-SA 4.0](./LICENSE)

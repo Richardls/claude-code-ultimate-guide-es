@@ -1,209 +1,209 @@
-# Resource Evaluation: Claude Code Remote Control
+# Evaluación de Recurso: Claude Code Remote Control
 
-**Date**: 2026-02-25
-**Evaluator**: Claude (claude-sonnet-4-6)
-**Status**: Completed
+**Fecha**: 2026-02-25
+**Evaluador**: Claude (claude-sonnet-4-6)
+**Estado**: Completado
 
 ---
 
-## Metadata
+## Metadatos
 
-| Field | Value |
+| Campo | Valor |
 |-------|-------|
 | **URL** | https://code.claude.com/docs/en/remote-control |
-| **Type** | Official Anthropic documentation + feature announcement |
-| **Date** | 2026-02-25 |
-| **Score** | 4/5 |
-| **Decision** | Integrate this week |
+| **Tipo** | Documentación oficial de Anthropic + anuncio de feature |
+| **Fecha** | 2026-02-25 |
+| **Puntuación** | 4/5 |
+| **Decisión** | Integrar esta semana |
 
 ---
 
-## 1. Content Summary
+## 1. Resumen del Contenido
 
-Remote Control allows continuing a local Claude Code session from a phone, tablet, or web browser (claude.ai/code or Claude mobile app on iOS/Android).
+Remote Control permite continuar una sesión local de Claude Code desde un teléfono, tablet o navegador web (claude.ai/code o la app móvil de Claude en iOS/Android).
 
-**Two activation modes:**
-- `claude remote-control` — new CLI subcommand
-- `/remote-control` or `/rc` — slash command from an active session
+**Dos modos de activación:**
+- `claude remote-control` — nuevo subcomando CLI
+- `/remote-control` o `/rc` — slash command desde una sesión activa
 
-**Key architecture:**
-- Execution is 100% local — the terminal does all the work
-- Mobile/web interface is a remote window onto the local session
-- HTTPS outbound only, zero inbound ports, short-lived scoped credentials
+**Arquitectura clave:**
+- La ejecución es 100% local — la terminal hace todo el trabajo
+- La interfaz móvil/web es una ventana remota hacia la sesión local
+- Solo HTTPS saliente, cero puertos entrantes, credenciales con alcance limitado y vida corta
 
-**Availability:** Research Preview on Pro and Max plans. NOT available on Team, Enterprise, or API keys.
+**Disponibilidad:** Research Preview en planes Pro y Max. NO disponible en Team, Enterprise, ni API keys.
 
-**Features:** QR code + session URL for fast connection, auto-enable via `/config`, `/mobile` command for app download links.
+**Funcionalidades:** Código QR + URL de sesión para conexión rápida, auto-habilitación vía `/config`, comando `/mobile` para enlaces de descarga de la app.
 
-**Limitations:** 1 remote session at a time, terminal must stay open, ~10min network timeout.
-
----
-
-## 2. Relevance Score
-
-**Score: 4/5 — Very Relevant (significant improvement)**
-
-| Score | Meaning |
-|-------|---------|
-| 5 | Essential — Major gap in the guide |
-| **4** | **Very relevant — Significant improvement** |
-| 3 | Relevant — Useful complement |
-| 2 | Marginal — Secondary info |
-| 1 | Out of scope — Not relevant |
-
-**Justification:**
-- Feature entirely new, zero coverage in ultimate-guide.md
-- Partially tracked in releases tracker (v2.1.51 and v2.1.53)
-- Introduces a new access paradigm (local execution + remote UI)
-- HOWEVER: research preview (not GA), limited Pro/Max scope, potentially unstable API
+**Limitaciones:** 1 sesión remota a la vez, la terminal debe permanecer abierta, ~10min de timeout por red.
 
 ---
 
-## 3. Gap Analysis
+## 2. Puntuación de Pertinencia
 
-| Aspect | Doc officielle Anthropic | Notre guide |
-|--------|--------------------------|-------------|
-| Remote Control feature | Complete detailed doc | Zero mention in ultimate-guide.md |
-| `claude remote-control` command | Documented with flags | Missing from cheatsheet |
-| `/rc` and `/remote-control` slash commands | Documented | Missing |
-| Security model | Detailed (HTTPS outbound, credentials) | Not covered |
-| Difference vs "Claude Code on the Web" | Clear comparison table | Not covered |
-| QR code + session URL | Detailed workflow | Not covered |
-| Config auto-enable | Via `/config` | Not covered |
-| Releases tracker | v2.1.51 and v2.1.53 | Already up to date |
-| `/mobile` command | Mentioned | Missing from guide |
+**Puntuación: 4/5 — Muy Pertinente (mejora significativa)**
 
----
+| Puntuación | Significado |
+|------------|-------------|
+| 5 | Esencial — Brecha importante en la guía |
+| **4** | **Muy pertinente — Mejora significativa** |
+| 3 | Pertinente — Complemento útil |
+| 2 | Marginal — Info secundaria |
+| 1 | Fuera de alcance — No pertinente |
 
-## 4. Integration Recommendations
-
-### Files to modify
-
-| File | Action | Priority |
-|------|--------|----------|
-| `guide/ultimate-guide.md` | New section 9.22 "Remote Control" | High |
-| `guide/cheatsheet.md` | Add `/remote-control`, `/rc`, `/mobile` to command table | High |
-| `machine-readable/reference.yaml` | Add `remote-control` entry with target line | High |
-| `guide/security-hardening.md` | Note on security implications of remote access | Medium |
-
-### Content to document
-
-1. **What is Remote Control** — definition, difference vs "Claude Code on the Web" and vs Teleportation
-2. **Setup** — requirements (Pro/Max, /login, workspace trust)
-3. **Two workflows** — `claude remote-control` (CLI) vs `/rc` (from session)
-4. **Connection** — QR code, URL, mobile app, session list
-5. **Config** — auto-enable via `/config`
-6. **Security** — outbound-only model, scoped credentials
-7. **Limitations** — 1 session, terminal open, 10min timeout, **slash commands don't work in remote UI**
-8. **Disclaimer** — Research Preview clearly noted
+**Justificación:**
+- Feature completamente nueva, cero cobertura en ultimate-guide.md
+- Parcialmente rastreada en el tracker de releases (v2.1.51 y v2.1.53)
+- Introduce un nuevo paradigma de acceso (ejecución local + UI remota)
+- SIN EMBARGO: research preview (no GA), alcance limitado Pro/Max, API potencialmente inestable
 
 ---
 
-## 5. Challenge (Technical Review)
+## 3. Análisis de Brechas
 
-**Score adjusted: 4/5** (down from 5)
+| Aspecto | Doc oficial Anthropic | Nuestra guía |
+|---------|----------------------|--------------|
+| Feature Remote Control | Documentación detallada completa | Cero mención en ultimate-guide.md |
+| Comando `claude remote-control` | Documentado con flags | Falta en el cheatsheet |
+| Slash commands `/rc` y `/remote-control` | Documentados | Faltantes |
+| Modelo de seguridad | Detallado (HTTPS saliente, credenciales) | No cubierto |
+| Diferencia vs "Claude Code on the Web" | Tabla comparativa clara | No cubierto |
+| Código QR + URL de sesión | Flujo de trabajo detallado | No cubierto |
+| Auto-habilitación de config | Vía `/config` | No cubierto |
+| Tracker de releases | v2.1.51 y v2.1.53 | Ya actualizado |
+| Comando `/mobile` | Mencionado | Falta en la guía |
 
-**Reasons for downgrade:**
-- Research preview, not GA → risk of documenting content that changes
-- Restricted Pro/Max scope → majority of pro users (Team/Enterprise) don't have access
-- Official Anthropic docs already accessible → guide isn't first source for early adopters
+---
 
-**Points missed in initial eval:**
-- Distinction between CLI workflow (`claude remote-control` with `--verbose`, `--sandbox` flags) vs slash command (`/rc` without flags)
-- Impact for enterprise environments with proxy/VPN/restrictive firewall
-- `/mobile` command to download Claude app (mentioned in doc, not in our guide)
-- Comparison with existing alternatives (SSH + mobile terminal, tmux, VS Code remote)
+## 4. Recomendaciones de Integración
 
-**Non-integration risks:**
-- Short term (1-2 weeks): low, early adopters read Anthropic docs
-- Medium term (1 month): moderate if feature goes GA
-- Long term: high if remote-control becomes standard interaction mode
+### Archivos a modificar
 
-**Main risk: over-documenting an unstable preview** → solution: document with clear "Research Preview" disclaimer
+| Archivo | Acción | Prioridad |
+|---------|--------|-----------|
+| `guide/ultimate-guide.md` | Nueva sección 9.22 "Remote Control" | Alta |
+| `guide/cheatsheet.md` | Agregar `/remote-control`, `/rc`, `/mobile` a la tabla de comandos | Alta |
+| `machine-readable/reference.yaml` | Agregar entrada `remote-control` con línea destino | Alta |
+| `guide/security-hardening.md` | Nota sobre implicaciones de seguridad del acceso remoto | Media |
+
+### Contenido a documentar
+
+1. **Qué es Remote Control** — definición, diferencia vs "Claude Code on the Web" y vs Teleportation
+2. **Configuración** — requisitos (Pro/Max, /login, workspace trust)
+3. **Dos flujos de trabajo** — `claude remote-control` (CLI) vs `/rc` (desde sesión)
+4. **Conexión** — código QR, URL, app móvil, lista de sesiones
+5. **Configuración** — auto-habilitación vía `/config`
+6. **Seguridad** — modelo solo-saliente, credenciales con alcance limitado
+7. **Limitaciones** — 1 sesión, terminal abierta, timeout 10min, **los slash commands no funcionan en la UI remota**
+8. **Aviso** — Research Preview claramente indicado
+
+---
+
+## 5. Challenge (Revisión Técnica)
+
+**Puntuación ajustada: 4/5** (rebajada desde 5)
+
+**Razones de la rebaja:**
+- Research preview, no GA → riesgo de documentar contenido que cambia
+- Alcance restringido Pro/Max → la mayoría de usuarios pro (Team/Enterprise) no tienen acceso
+- La documentación oficial de Anthropic ya es accesible → la guía no es la primera fuente para early adopters
+
+**Puntos omitidos en la evaluación inicial:**
+- Distinción entre flujo de trabajo CLI (`claude remote-control` con flags `--verbose`, `--sandbox`) vs slash command (`/rc` sin flags)
+- Impacto para entornos enterprise con proxy/VPN/firewall restrictivo
+- Comando `/mobile` para descargar la app de Claude (mencionado en la doc, no en nuestra guía)
+- Comparación con alternativas existentes (SSH + terminal móvil, tmux, VS Code remote)
+
+**Riesgos de no integración:**
+- Corto plazo (1-2 semanas): bajo, los early adopters leen la doc de Anthropic
+- Mediano plazo (1 mes): moderado si la feature pasa a GA
+- Largo plazo: alto si remote-control se convierte en modo de interacción estándar
+
+**Riesgo principal: sobre-documentar un preview inestable** → solución: documentar con aviso claro de "Research Preview"
 
 ---
 
 ## 6. Fact-Check
 
-| Claim | Verified | Source |
-|-------|----------|--------|
-| Available on Pro and Max | ✅ | Official doc + Perplexity (multiple sources) |
-| Research preview | ✅ | Official doc ("research preview") |
-| Not Team/Enterprise | ✅ | Official doc ("not available on Team or Enterprise") |
-| HTTPS outbound only | ✅ | Official doc ("never opens inbound ports") |
-| Timeout ~10 min | ✅ | Official doc ("more than roughly 10 minutes") |
-| v2.1.51 first mention | ✅ | claude-code-releases.yaml line 47 |
-| `/rc` alias for `/remote-control` | ✅ | Official doc |
-| QR code via spacebar | ✅ | Official doc ("press spacebar to show a QR code") |
-| Claude app iOS + Android | ✅ | Official doc (App Store + Play Store links) |
-| "$2.5B annualized revenue" (Perplexity) | ❌ Not verifiable | MLQ.ai article claim, not in official doc. Ignored. |
-| "29M daily VS Code installations" (Perplexity) | ❌ Not verifiable | Article claim, not in official doc. Ignored. |
+| Afirmación | Verificada | Fuente |
+|------------|-----------|--------|
+| Disponible en Pro y Max | ✅ | Doc oficial + Perplexity (múltiples fuentes) |
+| Research preview | ✅ | Doc oficial ("research preview") |
+| No en Team/Enterprise | ✅ | Doc oficial ("not available on Team or Enterprise") |
+| Solo HTTPS saliente | ✅ | Doc oficial ("never opens inbound ports") |
+| Timeout ~10 min | ✅ | Doc oficial ("more than roughly 10 minutes") |
+| v2.1.51 primera mención | ✅ | claude-code-releases.yaml línea 47 |
+| `/rc` alias de `/remote-control` | ✅ | Doc oficial |
+| Código QR vía barra espaciadora | ✅ | Doc oficial ("press spacebar to show a QR code") |
+| App de Claude iOS + Android | ✅ | Doc oficial (enlaces App Store + Play Store) |
+| "$2.5B annualized revenue" (Perplexity) | No verificable | Afirmación de artículo MLQ.ai, no en doc oficial. Ignorado. |
+| "29M daily VS Code installations" (Perplexity) | No verificable | Afirmación de artículo, no en doc oficial. Ignorado. |
 
 ---
 
-## 7. Community Articles Found
+## 7. Artículos de la Comunidad Encontrados
 
-| Source | Title | Date | Type |
-|--------|-------|------|------|
-| HelpNetSecurity | "Anthropic's Remote Control feature brings Claude Code to mobile" | 2026-02-25 | Press article |
-| TechRadar | "Anthropic reveals Remote Control, a mobile version of Claude Code" | 2026-02-25 | Press article |
-| MLQ.ai | "Anthropic Launches Remote Control Feature for Claude Code" | 2026-02-25 | Tech article |
-| AwesomeAgents.ai | "Claude Code Gets Remote Control" | 2026-02-24 | Tech article |
+| Fuente | Título | Fecha | Tipo |
+|--------|--------|-------|------|
+| HelpNetSecurity | "Anthropic's Remote Control feature brings Claude Code to mobile" | 2026-02-25 | Artículo de prensa |
+| TechRadar | "Anthropic reveals Remote Control, a mobile version of Claude Code" | 2026-02-25 | Artículo de prensa |
+| MLQ.ai | "Anthropic Launches Remote Control Feature for Claude Code" | 2026-02-25 | Artículo tech |
+| AwesomeAgents.ai | "Claude Code Gets Remote Control" | 2026-02-24 | Artículo tech |
 | YouTube | "RIP OpenClaw!? This New Claude Code Feature is CRAZY!" | 2026-02-25 | Video |
 | YouTube | "Claude Code Just Destroyed OpenClaw (new /remote-control)" | 2026-02-24 | Video |
-| Binance Square | "Claude Code Introduces Remote Control Feature for Max Users" | 2026-02-25 | News |
+| Binance Square | "Claude Code Introduces Remote Control Feature for Max Users" | 2026-02-25 | Noticias |
 
-**Observations:** Significant community buzz. Several articles compare to OpenClaw (open-source alternative that Remote Control may make obsolete). Significant press coverage for a preview feature.
-
----
-
-## 8. Community Feedback (FR Slack, 2026-02-25)
-
-Source: French-speaking developer Slack discussion (~15 messages, 7 participants)
-
-### Field Insights (Not in Official Docs)
-
-| Observation | Impact on guide |
-|-------------|-----------------|
-| Bash/AskUserQuestion permissions appear on the phone | Document: mobile serves as an approval terminal |
-| Slash commands (`/new`, `/compact`) DON'T WORK in remote — treated as plain text | **Major limitation missing from official docs** |
-| Skills ARE loaded on demand in remote | Positive: skills work |
-| Works on remote VM (Clever Cloud) in tmux | Advanced use case to document |
-| Multi-session workaround: multiple tmux tabs, each with own claude session | Pattern to document (bypasses single-session limit) |
-| Server setup: 6-8 Claude sessions in tmux, no interruption while traveling | Advanced architecture to document |
-| happy.engineering = main open-source alternative now "obsolete" | Mention in comparison |
-
-### Security Concerns (Senior Devs)
-
-| Concern | Analysis |
-|---------|----------|
-| "C'est une sacree RCE qu'ils introduisent là" (Frédéric C.) | True: session URL = live access key to local terminal. Real attack surface. |
-| "Mon CISO va bientôt me challenger" (Mat F.) | Enterprise implication: even on personal plan, if used on corporate machine |
-| Per-command permissions limit risk but "an attacker would say yes to everything" | Valid nuance: mobile approval guards against unintentional actions, not active attacker |
-| Suggestion: use on "hardened trusted workstation à la Chromebook" | Best practice to document |
-
-### Overall Sentiment
-
-- **Strong enthusiasm**: "KILLER FEATURE", "finally", "here it is"
-- **Immediate adoption**: several tested it within hours of announcement
-- **Alternatives made obsolete**: happy.engineering, SSH/VPS hacks, OpenClaw
-- **Perceived maturity**: "quite limited for now" (Hubert), single-session, no slash commands
-- **Adoption score**: 8/10 (enthusiasm) but 5/10 (current maturity)
+**Observaciones:** Interés significativo de la comunidad. Varios artículos comparan con OpenClaw (alternativa open-source que Remote Control podría volver obsoleta). Cobertura de prensa significativa para una feature en preview.
 
 ---
 
-## 9. Final Decision
+## 8. Feedback de la Comunidad (Slack FR, 2026-02-25)
 
-- **Final score**: 4/5
-- **Action**: Integrate this week with "Research Preview" disclaimer
-- **Confidence**: High (official doc verified, community feedback confirmed, multiple press sources)
+Fuente: Discusión en Slack de desarrolladores francófonos (~15 mensajes, 7 participantes)
 
-### Added Value vs Official Doc
+### Hallazgos de Campo (No en la Doc Oficial)
 
-Thanks to community feedback, the guide can provide **original content** not in Anthropic docs:
+| Observación | Impacto en la guía |
+|-------------|-------------------|
+| Los permisos Bash/AskUserQuestion aparecen en el teléfono | Documentar: el móvil sirve como terminal de aprobación |
+| Los slash commands (`/new`, `/compact`) NO FUNCIONAN en remoto — se tratan como texto plano | **Limitación importante que falta en la doc oficial** |
+| Los Skills SÍ se cargan bajo demanda en remoto | Positivo: los skills funcionan |
+| Funciona en VM remota (Clever Cloud) en tmux | Caso de uso avanzado a documentar |
+| Solución multi-sesión: múltiples pestañas tmux, cada una con su propia sesión claude | Patrón a documentar (evita el límite de sesión única) |
+| Configuración de servidor: 6-8 sesiones de Claude en tmux, sin interrupción al viajar | Arquitectura avanzada a documentar |
+| happy.engineering = principal alternativa open-source ahora "obsoleta" | Mencionar en comparación |
 
-1. **Slash commands limitation in remote** (`/new`, `/compact` treated as text) — undocumented
-2. **tmux multi-session pattern** to bypass single-session limit
-3. **Permanent server architecture**: tmux + remote VM + remote-control
-4. **Community security analysis**: RCE surface, CISO implications, best practices (hardened workstation)
-5. **Alternatives comparison**: happy.engineering, OpenClaw, SSH tunnels, VPS setups
+### Preocupaciones de Seguridad (Devs Senior)
+
+| Preocupación | Análisis |
+|-------------|----------|
+| "C'est une sacree RCE qu'ils introduisent là" (Frédéric C.) | Cierto: la URL de sesión = clave de acceso en vivo a la terminal local. Superficie de ataque real. |
+| "Mon CISO va bientôt me challenger" (Mat F.) | Implicación enterprise: incluso con plan personal, si se usa en máquina corporativa |
+| Los permisos por comando limitan el riesgo pero "un atacante diría sí a todo" | Matiz válido: la aprobación móvil protege contra acciones no intencionales, no contra un atacante activo |
+| Sugerencia: usar en "estación de trabajo reforzada y confiable tipo Chromebook" | Buena práctica a documentar |
+
+### Sentimiento General
+
+- **Fuerte entusiasmo**: "KILLER FEATURE", "por fin", "aquí está"
+- **Adopción inmediata**: varios lo probaron pocas horas después del anuncio
+- **Alternativas vueltas obsoletas**: happy.engineering, hacks SSH/VPS, OpenClaw
+- **Madurez percibida**: "bastante limitado por ahora" (Hubert), sesión única, sin slash commands
+- **Puntuación de adopción**: 8/10 (entusiasmo) pero 5/10 (madurez actual)
+
+---
+
+## 9. Decisión Final
+
+- **Puntuación final**: 4/5
+- **Acción**: Integrar esta semana con aviso de "Research Preview"
+- **Confianza**: Alta (doc oficial verificada, feedback de comunidad confirmado, múltiples fuentes de prensa)
+
+### Valor Agregado vs Doc Oficial
+
+Gracias al feedback de la comunidad, la guía puede ofrecer **contenido original** que no está en la doc de Anthropic:
+
+1. **Limitación de slash commands en remoto** (`/new`, `/compact` tratados como texto) — no documentado
+2. **Patrón multi-sesión con tmux** para evadir el límite de sesión única
+3. **Arquitectura de servidor permanente**: tmux + VM remota + remote-control
+4. **Análisis de seguridad de la comunidad**: superficie RCE, implicaciones CISO, buenas prácticas (estación reforzada)
+5. **Comparación de alternativas**: happy.engineering, OpenClaw, túneles SSH, configuraciones VPS

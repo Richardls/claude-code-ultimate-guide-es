@@ -1,33 +1,33 @@
 ---
-title: "Claude Code — Architecture Internals Diagrams"
-description: "Master loop, tool categories, system prompt assembly, sub-agent isolation"
-tags: [architecture, internals, master-loop, tools]
+title: "Claude Code — Diagramas de Arquitectura Interna"
+description: "Bucle maestro, categorías de herramientas, ensamblaje del system prompt, aislamiento de sub-agentes"
+tags: [arquitectura, internos, bucle-maestro, herramientas]
 ---
 
-# Architecture Internals
+# Arquitectura Interna
 
-What happens under the hood when Claude Code runs.
+Qué sucede internamente cuando Claude Code se ejecuta.
 
 ---
 
-### The Master Loop
+### El Bucle Maestro
 
-Claude Code's core execution is a single loop: parse → build prompt → call API → execute tools → loop until done. The agentic behavior emerges from this simple cycle.
+La ejecución central de Claude Code es un solo bucle: interpretar → construir prompt → llamar API → ejecutar herramientas → repetir hasta terminar. El comportamiento agéntico emerge de este ciclo simple.
 
 ```mermaid
 flowchart TD
-    A([User Input]) --> B(Build System Prompt<br/>+ context + tools)
-    B --> C{{Claude API Call}}
-    C --> D{Response<br/>contains tool calls?}
-    D -->|Yes| E(Parse tool calls)
-    E --> F(Execute each tool<br/>Glob, Grep, Bash...)
-    F --> G(Append tool results<br/>to conversation)
+    A([Entrada del Usuario]) --> B(Construir System Prompt<br/>+ contexto + herramientas)
+    B --> C{{Llamada a Claude API}}
+    C --> D{¿La respuesta<br/>contiene llamadas a herramientas?}
+    D -->|Sí| E(Interpretar llamadas a herramientas)
+    E --> F(Ejecutar cada herramienta<br/>Glob, Grep, Bash...)
+    F --> G(Agregar resultados de herramientas<br/>a la conversación)
     G --> C
-    D -->|No| H(Extract text response)
-    H --> I([Display to User])
-    I --> J{User sends<br/>next message?}
-    J -->|Yes| A
-    J -->|No| K([Session ends])
+    D -->|No| H(Extraer respuesta de texto)
+    H --> I([Mostrar al Usuario])
+    I --> J{¿El usuario envía<br/>siguiente mensaje?}
+    J -->|Sí| A
+    J -->|No| K([La sesión termina])
 
     style A fill:#F5E6D3,color:#333
     style C fill:#E87E2F,color:#fff
@@ -51,67 +51,67 @@ flowchart TD
 ```
 
 <details>
-<summary>ASCII version</summary>
+<summary>Versión ASCII</summary>
 
 ```
-User Input
+Entrada del Usuario
      │
-Build prompt (system + context + tools)
+Construir prompt (system + contexto + herramientas)
      │
  Claude API ◄────────────────────────┐
      │                               │
-Tool calls?                          │
- ├─ Yes → Execute tools → Append results ──┘
- └─ No  → Display response
+¿Llamadas a herramientas?            │
+ ├─ Sí → Ejecutar herramientas → Agregar resultados ──┘
+ └─ No → Mostrar respuesta
                │
-         User next msg? ──► Yes → loop
-               └─ No → Session ends
+         ¿Sig. mensaje del usuario? ──► Sí → bucle
+               └─ No → La sesión termina
 ```
 
 </details>
 
-> **Source**: [Architecture: Master Loop](../architecture.md#master-loop) — Line ~72
+> **Fuente**: [Arquitectura: Bucle Maestro](../architecture.md#master-loop) — Línea ~72
 
 ---
 
-### Tool Categories & Selection
+### Categorías de Herramientas y Selección
 
-Claude Code has 5 tool categories, each optimized for different operations. Understanding which tool Claude chooses (and why) helps you write instructions that guide better tool selection.
+Claude Code tiene 5 categorías de herramientas, cada una optimizada para diferentes operaciones. Entender qué herramienta elige Claude (y por qué) te ayuda a escribir instrucciones que guíen una mejor selección de herramientas.
 
 ```mermaid
 flowchart TD
-    ROOT["Claude Code Tools"] --> READ
+    ROOT["Herramientas de Claude Code"] --> READ
     ROOT --> WRITE
     ROOT --> EXECUTE
     ROOT --> WEB
     ROOT --> WORKFLOW
 
-    subgraph READ["📖 Read Tools"]
-        R1[Glob<br/>Find files by pattern]
-        R2[Grep<br/>Search file content]
-        R3[Read<br/>Read file content]
-        R4[LS<br/>List directory]
+    subgraph READ["📖 Herramientas de Lectura"]
+        R1[Glob<br/>Buscar archivos por patrón]
+        R2[Grep<br/>Buscar contenido en archivos]
+        R3[Read<br/>Leer contenido de archivos]
+        R4[LS<br/>Listar directorio]
     end
 
-    subgraph WRITE["✏️ Write Tools"]
-        W1[Write<br/>Create new file]
-        W2[Edit<br/>Modify existing file]
-        W3[MultiEdit<br/>Batch modifications]
+    subgraph WRITE["✏️ Herramientas de Escritura"]
+        W1[Write<br/>Crear nuevo archivo]
+        W2[Edit<br/>Modificar archivo existente]
+        W3[MultiEdit<br/>Modificaciones en lote]
     end
 
-    subgraph EXECUTE["⚙️ Execute Tools"]
-        E1[Bash<br/>Shell commands]
-        E2[Task<br/>Spawn sub-agent]
+    subgraph EXECUTE["⚙️ Herramientas de Ejecución"]
+        E1[Bash<br/>Comandos de shell]
+        E2[Task<br/>Crear sub-agente]
     end
 
-    subgraph WEB["🌐 Web Tools"]
-        WB1[WebSearch<br/>Search the web]
-        WB2[WebFetch<br/>Fetch URL content]
+    subgraph WEB["🌐 Herramientas Web"]
+        WB1[WebSearch<br/>Buscar en la web]
+        WB2[WebFetch<br/>Obtener contenido de URL]
     end
 
-    subgraph WORKFLOW["📋 Workflow Tools"]
-        WF1[TodoWrite<br/>Manage task list]
-        WF2[NotebookEdit<br/>Jupyter notebooks]
+    subgraph WORKFLOW["📋 Herramientas de Flujo de Trabajo"]
+        WF1[TodoWrite<br/>Gestionar lista de tareas]
+        WF2[NotebookEdit<br/>Notebooks de Jupyter]
     end
 
     style ROOT fill:#E87E2F,color:#fff
@@ -146,115 +146,115 @@ flowchart TD
 ```
 
 <details>
-<summary>ASCII version</summary>
+<summary>Versión ASCII</summary>
 
 ```
-READ:     Glob (find), Grep (search), Read (content), LS (list)
-WRITE:    Write (create), Edit (modify), MultiEdit (batch)
-EXECUTE:  Bash (shell), Task (sub-agent)  ← most powerful/risky
-WEB:      WebSearch, WebFetch
-WORKFLOW: TodoWrite, NotebookEdit
+LECTURA:      Glob (buscar), Grep (buscar contenido), Read (contenido), LS (listar)
+ESCRITURA:    Write (crear), Edit (modificar), MultiEdit (lote)
+EJECUCIÓN:    Bash (shell), Task (sub-agente)  ← más potentes/riesgosas
+WEB:          WebSearch, WebFetch
+FLUJO:        TodoWrite, NotebookEdit
 ```
 
 </details>
 
-> **Source**: [Architecture: Tools](../architecture.md#tools) — Line ~213
+> **Fuente**: [Arquitectura: Herramientas](../architecture.md#tools) — Línea ~213
 
 ---
 
-### System Prompt Assembly
+### Ensamblaje del System Prompt
 
-Before every API call, Claude Code assembles a system prompt from multiple sources in a specific order. This explains why your CLAUDE.md instructions actually work and where they appear.
+Antes de cada llamada a la API, Claude Code ensambla un system prompt desde múltiples fuentes en un orden específico. Esto explica por qué tus instrucciones en CLAUDE.md realmente funcionan y dónde aparecen.
 
 ```mermaid
 sequenceDiagram
     participant CC as Claude Code
-    participant G as Global CLAUDE.md
-    participant P as Project CLAUDE.md
-    participant T as Tool Registry
+    participant G as CLAUDE.md Global
+    participant P as CLAUDE.md del Proyecto
+    participant T as Registro de Herramientas
     participant A as Claude API
 
-    CC->>CC: 1. Load base instructions
-    CC->>G: 2. Read ~/.claude/CLAUDE.md
-    G->>CC: Global preferences, rules
-    CC->>P: 3. Read project CLAUDE.md(s)
-    P->>CC: Project conventions, context
-    CC->>T: 4. Get available tools list
-    T->>CC: Tool schemas (Glob, Grep, Bash...)
-    CC->>CC: 5. Add working directory + git info
-    CC->>CC: 6. Add MCP server capabilities
-    CC->>A: System prompt (assembled)<br/>+ User message
-    Note over A: One large call with<br/>all context embedded
+    CC->>CC: 1. Cargar instrucciones base
+    CC->>G: 2. Leer ~/.claude/CLAUDE.md
+    G->>CC: Preferencias globales, reglas
+    CC->>P: 3. Leer CLAUDE.md del proyecto
+    P->>CC: Convenciones del proyecto, contexto
+    CC->>T: 4. Obtener lista de herramientas disponibles
+    T->>CC: Esquemas de herramientas (Glob, Grep, Bash...)
+    CC->>CC: 5. Agregar directorio de trabajo + info de git
+    CC->>CC: 6. Agregar capacidades del servidor MCP
+    CC->>A: System prompt (ensamblado)<br/>+ Mensaje del usuario
+    Note over A: Una llamada grande con<br/>todo el contexto incorporado
 ```
 
 <details>
-<summary>ASCII version</summary>
+<summary>Versión ASCII</summary>
 
 ```
-System prompt assembly order:
-1. Base instructions (hardcoded)
+Orden de ensamblaje del system prompt:
+1. Instrucciones base (codificadas)
 2. ~/.claude/CLAUDE.md
-3. /project/CLAUDE.md + subdirs
-4. Tool definitions list
-5. Working directory + git status
-6. MCP server capabilities
+3. /proyecto/CLAUDE.md + subdirectorios
+4. Lista de definiciones de herramientas
+5. Directorio de trabajo + estado de git
+6. Capacidades del servidor MCP
 ──────────────────────────────────
-→ All combined → Claude API call
+→ Todo combinado → Llamada a Claude API
 ```
 
 </details>
 
-> **Source**: [Architecture: System Prompt](../architecture.md#system-prompt) — Line ~354
+> **Fuente**: [Arquitectura: System Prompt](../architecture.md#system-prompt) — Línea ~354
 
 ---
 
-### Sub-Agent Context Isolation
+### Aislamiento de Contexto de Sub-Agentes
 
-Sub-agents are completely isolated from the parent — they can't read the parent's conversation or modify parent state. This isolation is a feature (safety) and a constraint (intentional design).
+Los sub-agentes están completamente aislados del padre — no pueden leer la conversación del padre ni modificar su estado. Este aislamiento es una característica (seguridad) y una restricción (diseño intencional).
 
 ```mermaid
 sequenceDiagram
-    participant P as Parent Claude
-    participant T as Task Tool
-    participant S as Sub-Agent
-    participant EXT as External Services
+    participant P as Claude Padre
+    participant T as Herramienta Task
+    participant S as Sub-Agente
+    participant EXT as Servicios Externos
 
-    Note over P: Has full conversation history
-    P->>T: Task(prompt="do X", tools=[Read,Write,Bash])
-    Note over T: Creates new Claude instance
-    T->>S: spawn(prompt + tool grants ONLY)
-    Note over S: Does NOT receive:<br/>- Parent conversation<br/>- Parent tool results<br/>- Parent state
+    Note over P: Tiene historial de conversación completo
+    P->>T: Task(prompt="hacer X", tools=[Read,Write,Bash])
+    Note over T: Crea nueva instancia de Claude
+    T->>S: spawn(prompt + permisos de herramientas SOLAMENTE)
+    Note over S: NO recibe:<br/>- Conversación del padre<br/>- Resultados de herramientas del padre<br/>- Estado del padre
 
-    S->>EXT: read files, bash, web (as granted)
-    EXT->>S: Results
+    S->>EXT: leer archivos, bash, web (según lo otorgado)
+    EXT->>S: Resultados
 
-    Note over S: Independent reasoning<br/>with limited context
+    Note over S: Razonamiento independiente<br/>con contexto limitado
 
-    S->>T: return "task complete: details..."
-    Note over T: Only text passes back
-    T->>P: Result string
-    Note over P: Parent gets text only<br/>No shared state
+    S->>T: retorna "tarea completa: detalles..."
+    Note over T: Solo el texto pasa de vuelta
+    T->>P: Cadena de resultado
+    Note over P: El padre recibe solo texto<br/>Sin estado compartido
 ```
 
 <details>
-<summary>ASCII version</summary>
+<summary>Versión ASCII</summary>
 
 ```
-Parent (full context)
+Padre (contexto completo)
     │
     Task(prompt, tools=[...])
     │
     ▼
-Sub-Agent (ISOLATED)
-  Input: prompt + tool grants only
-  Can: use granted tools independently
-  Cannot: see parent conversation, modify parent state
-  Output: text result ONLY
+Sub-Agente (AISLADO)
+  Entrada: prompt + permisos de herramientas solamente
+  Puede: usar herramientas otorgadas de forma independiente
+  No puede: ver conversación del padre, modificar estado del padre
+  Salida: SOLO resultado en texto
     │
     ▼
-Parent receives: text string
+Padre recibe: cadena de texto
 ```
 
 </details>
 
-> **Source**: [Architecture: Sub-Agents](../architecture.md#sub-agents) — Line ~444
+> **Fuente**: [Arquitectura: Sub-Agentes](../architecture.md#sub-agents) — Línea ~444

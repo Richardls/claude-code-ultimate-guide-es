@@ -1,6 +1,6 @@
 ---
 name: talk-pipeline
-description: Orchestrator for the complete talk preparation pipeline (REX or Concept mode). Runs all 6 stages in sequence with human-in-the-loop checkpoints.
+description: Orquestador para el pipeline completo de preparación de charlas (modo REX o Concept). Ejecuta las 6 etapas en secuencia con puntos de control humanos.
 tags: [talk, pipeline, presentation, orchestrator]
 allowed-tools:
   - Write
@@ -9,54 +9,54 @@ allowed-tools:
   - Task
 ---
 
-# Talk Pipeline Orchestrator
+# Orquestador del Talk Pipeline
 
-Orchestrates the complete talk preparation pipeline — from raw material to revision sheets. Can run the full pipeline or a single isolated stage.
+Orquesta el pipeline completo de preparación de charlas -- desde material en bruto hasta fichas de revisión. Puede ejecutar el pipeline completo o una etapa individual aislada.
 
-## Modes
+## Modos
 
-- `--rex`: REX talk with git/code proof (changelog, commits, measured metrics)
-- `--concept`: Conceptual talk from article, ideas, notes (skips Stage 2)
+- `--rex`: Charla REX con pruebas de git/código (changelog, commits, métricas medidas)
+- `--concept`: Charla conceptual a partir de artículo, ideas, notas (omite la Etapa 2)
 
-## Usage
+## Uso
 
 ```
-/talk-pipeline                          # full pipeline, asks for context
-/talk-pipeline --stage=extract          # run a single isolated stage
-/talk-pipeline --rex                    # REX mode (git archaeology included)
-/talk-pipeline --concept                # Concept mode (skip research)
+/talk-pipeline                          # pipeline completo, solicita contexto
+/talk-pipeline --stage=extract          # ejecutar una etapa individual aislada
+/talk-pipeline --rex                    # modo REX (incluye arqueología git)
+/talk-pipeline --concept                # modo Concept (omite investigación)
 /talk-pipeline --rex --slug=my-talk --event="Conf 2026" --date=2026-06-15 --duration=30
 ```
 
-## Context Collection
+## Recopilación de contexto
 
-Ask with AskUserQuestion if not provided:
+Preguntar con AskUserQuestion si no se proporcionó:
 
 ```
-- slug         : kebab-case identifier (e.g., my-talk-topic)
-- event        : event name (e.g., Conf 2026, Tech Meetup)
-- date         : talk date (YYYY-MM-DD)
-- duration     : duration in minutes (e.g., 30)
-- audience     : audience profile (e.g., senior devs, tech leads, non-tech)
-- type         : --rex or --concept
-- source_path  : path to source material (article .mdx, transcript .md, notes)
-- repo_path    : (REX only) path to git repository for archaeology
+- slug         : identificador en kebab-case (ej., my-talk-topic)
+- event        : nombre del evento (ej., Conf 2026, Tech Meetup)
+- date         : fecha de la charla (YYYY-MM-DD)
+- duration     : duración en minutos (ej., 30)
+- audience     : perfil de la audiencia (ej., senior devs, tech leads, no-tech)
+- type         : --rex o --concept
+- source_path  : ruta al material fuente (artículo .mdx, transcripción .md, notas)
+- repo_path    : (solo REX) ruta al repositorio git para arqueología
 ```
 
-## Workflow
+## Flujo de trabajo
 
-1. **Collect context** — AskUserQuestion for required metadata
-2. **Route by mode** — `--rex` vs `--concept` (skip Stage 2 if concept)
-3. **Run Stage 1** — `/talk-stage1-extract` — always first
-4. **Run Stages 2-4 in parallel** (after Stage 1 confirmed)
-   - REX: extract → research + concepts + position (in parallel)
-   - Concept: extract → concepts + position (in parallel, skip research)
-5. **CHECKPOINT** — wait for angle + title choice (Stage 4 output)
-6. **Run Stage 5** — `/talk-stage5-script` with validated choice
-7. **Run Stage 6** — `/talk-stage6-revision`
-8. **Final summary** — list all generated files with their paths
+1. **Recopilar contexto** -- AskUserQuestion para los metadatos requeridos
+2. **Enrutar por modo** -- `--rex` vs `--concept` (omitir Etapa 2 si es concept)
+3. **Ejecutar Etapa 1** -- `/talk-stage1-extract` -- siempre primero
+4. **Ejecutar Etapas 2-4 en paralelo** (después de confirmar la Etapa 1)
+   - REX: extract -> research + concepts + position (en paralelo)
+   - Concept: extract -> concepts + position (en paralelo, omitir research)
+5. **CHECKPOINT** -- esperar la elección de ángulo + título (salida de la Etapa 4)
+6. **Ejecutar Etapa 5** -- `/talk-stage5-script` con la elección validada
+7. **Ejecutar Etapa 6** -- `/talk-stage6-revision`
+8. **Resumen final** -- listar todos los archivos generados con sus rutas
 
-## Dependency Graph
+## Gráfico de dependencias
 
 ```
          extract (Stage 1)
@@ -75,11 +75,11 @@ research    concepts   position
          revision (Stage 6)
 ```
 
-## Stage Routing (--stage=X)
+## Enrutamiento de etapas (--stage=X)
 
-If `--stage` is provided, run only the corresponding skill:
+Si se proporciona `--stage`, ejecutar solo el skill correspondiente:
 
-| Stage | Skill to invoke |
+| Etapa | Skill a invocar |
 |-------|----------------|
 | extract | /talk-stage1-extract |
 | research | /talk-stage2-research |
@@ -88,7 +88,7 @@ If `--stage` is provided, run only the corresponding skill:
 | script | /talk-stage5-script |
 | revision | /talk-stage6-revision |
 
-## Output Naming Convention
+## Convención de nombres de salida
 
 ```
 talks/{YYYY}-{slug}-summary.md           # extract
@@ -107,24 +107,24 @@ talks/{YYYY}-{slug}-kimi-prompt.md
 talks/{YYYY}-{slug}-revision-sheets.md   # revision
 ```
 
-## Final Summary Format
+## Formato del resumen final
 
-After Stage 6 completes, display:
+Después de completar la Etapa 6, mostrar:
 
 ```
-Pipeline complete. Files generated:
+Pipeline completo. Archivos generados:
 
 Stage 1 — Extract:
   ✓ talks/{YYYY}-{slug}-summary.md
 
-Stage 2 — Research (REX only):
+Stage 2 — Research (solo REX):
   ✓ talks/{YYYY}-{slug}-git-archaeology.md
   ✓ talks/{YYYY}-{slug}-changelog-analysis.md
   ✓ talks/{YYYY}-{slug}-timeline.md
 
 Stage 3 — Concepts:
   ✓ talks/{YYYY}-{slug}-concepts.md
-  ✓ talks/{YYYY}-{slug}-concepts-enriched.md (if repo available)
+  ✓ talks/{YYYY}-{slug}-concepts-enriched.md (si el repo está disponible)
 
 Stage 4 — Position:
   ✓ talks/{YYYY}-{slug}-angles.md
@@ -135,40 +135,40 @@ Stage 4 — Position:
 Stage 5 — Script:
   ✓ talks/{YYYY}-{slug}-pitch.md
   ✓ talks/{YYYY}-{slug}-slides.md
-  ✓ talks/{YYYY}-{slug}-kimi-prompt.md   ← copy-paste into kimi.com
+  ✓ talks/{YYYY}-{slug}-kimi-prompt.md   ← copiar y pegar en kimi.com
 
 Stage 6 — Revision:
   ✓ talks/{YYYY}-{slug}-revision-sheets.md
 
-Next step: open kimi-prompt.md, verify no {PLACEHOLDER} remains, paste into kimi.com.
+Siguiente paso: abre kimi-prompt.md, verifica que no quede ningún {PLACEHOLDER}, pega en kimi.com.
 ```
 
-## Anti-patterns
+## Anti-patrones
 
-- Do not run Stage 5 without an explicit angle + title choice from the user
-- Do not run Stage 2 (research) in `--concept` mode
-- Do not proceed to the next stage if an upstream stage failed
-- Do not invent metrics or dates not present in the source material
+- No ejecutar la Etapa 5 sin una elección explícita de ángulo + título del usuario
+- No ejecutar la Etapa 2 (research) en modo `--concept`
+- No proceder a la siguiente etapa si una etapa anterior falló
+- No inventar métricas o fechas que no estén presentes en el material fuente
 
-## Validation
+## Validación
 
-- [ ] All upstream files exist before launching a downstream stage
-- [ ] Stage 4 CHECKPOINT respected before script
-- [ ] Outputs named per convention `talks/{YYYY}-{slug}-{stage}.md`
-- [ ] No empty placeholders in generated files
+- [ ] Todos los archivos de etapas anteriores existen antes de lanzar una etapa posterior
+- [ ] CHECKPOINT de la Etapa 4 respetado antes del script
+- [ ] Salidas nombradas según la convención `talks/{YYYY}-{slug}-{stage}.md`
+- [ ] Sin placeholders vacíos en los archivos generados
 
-## Tips
+## Consejos
 
-- The orchestrator is the recommended entry point for first use
-- For repeat users who know the pipeline, running individual stage skills is faster
-- The `--stage=X` flag is useful for rerunning a single stage without redoing the full pipeline
+- El orquestador es el punto de entrada recomendado para el primer uso
+- Para usuarios recurrentes que conocen el pipeline, ejecutar skills de etapas individuales es más rápido
+- El flag `--stage=X` es útil para re-ejecutar una sola etapa sin rehacer el pipeline completo
 
-## Related
+## Relacionados
 
-- [Stage 1: Extract](../stage-1-extract/SKILL.md)
-- [Stage 2: Research](../stage-2-research/SKILL.md)
-- [Stage 3: Concepts](../stage-3-concepts/SKILL.md)
-- [Stage 4: Position](../stage-4-position/SKILL.md)
-- [Stage 5: Script](../stage-5-script/SKILL.md)
-- [Stage 6: Revision](../stage-6-revision/SKILL.md)
-- [Full workflow guide](../../../guide/workflows/talk-pipeline.md)
+- [Etapa 1: Extract](../stage-1-extract/SKILL.md)
+- [Etapa 2: Research](../stage-2-research/SKILL.md)
+- [Etapa 3: Concepts](../stage-3-concepts/SKILL.md)
+- [Etapa 4: Position](../stage-4-position/SKILL.md)
+- [Etapa 5: Script](../stage-5-script/SKILL.md)
+- [Etapa 6: Revision](../stage-6-revision/SKILL.md)
+- [Guía completa del flujo de trabajo](../../../guide/workflows/talk-pipeline.md)

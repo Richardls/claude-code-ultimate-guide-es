@@ -1,19 +1,19 @@
-PASS: Q03-001
-PASS: Q03-002
-PASS: Q03-003
-PASS: Q03-004
-PASS: Q03-005
-PASS: Q03-006
-PASS: Q03-007
-PASS: Q03-008
-PASS: Q03-009
-PASS: Q03-010
-ISSUE: Q03-011 - [critical] CORRECT_ANSWER - Guide states CLAUDE.md in .claude/ should be committed (project memory), not gitignored
-PASS: Q03-012
-PASS: Q03-013
-PASS: Q03-014
-PASS: Q03-015
-PASS: Q03-016
-PASS: Q03-017
-ISSUE: Q03-018 - [warning] FACTUAL_ACCURACY - Explanation mixes guide's 8 domains with Boris Cherny's 4 methods without clear distinction; potential confusion
-PASS: Q03-019
+APROBADO: Q03-001
+APROBADO: Q03-002
+APROBADO: Q03-003
+APROBADO: Q03-004
+APROBADO: Q03-005
+APROBADO: Q03-006
+APROBADO: Q03-007
+APROBADO: Q03-008
+APROBADO: Q03-009
+APROBADO: Q03-010
+PROBLEMA: Q03-011 - [crítico] RESPUESTA_CORRECTA - La guía indica que CLAUDE.md en .claude/ debería hacerse commit (memoria del proyecto), no agregarse a gitignore
+APROBADO: Q03-012
+APROBADO: Q03-013
+APROBADO: Q03-014
+APROBADO: Q03-015
+APROBADO: Q03-016
+APROBADO: Q03-017
+PROBLEMA: Q03-018 - [advertencia] PRECISIÓN_FACTUAL - La explicación mezcla los 8 dominios de la guía con los 4 métodos de Boris Cherny sin distinción clara; posible confusión
+APROBADO: Q03-019

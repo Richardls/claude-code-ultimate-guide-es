@@ -1,26 +1,26 @@
-# Example: /guide-recap week 2026-01-27
+# Ejemplo: /guide-recap week 2026-01-27
 
-Input: `/guide-recap week 2026-01-27`
+Entrada: `/guide-recap week 2026-01-27`
 
-Date range: 2026-01-27 (Monday) to 2026-02-02 (Sunday)
+Rango de fechas: 2026-01-27 (lunes) a 2026-02-02 (domingo)
 
-## Versions in Range
+## Versiones en el rango
 
-| Version | Date | Entries |
-|---------|------|---------|
-| 3.20.5 | 2026-01-31 | 2 entries |
-| 3.20.4 | 2026-01-31 | 3 entries |
-| 3.20.3 | 2026-01-31 | 5 entries |
-| 3.20.2 | 2026-01-31 | 4 entries |
-| 3.20.1 | 2026-01-30 | 2 entries |
-| 3.20.0 | 2026-01-30 | 5 entries |
+| Versión | Fecha | Entradas |
+|---------|-------|----------|
+| 3.20.5 | 2026-01-31 | 2 entradas |
+| 3.20.4 | 2026-01-31 | 3 entradas |
+| 3.20.3 | 2026-01-31 | 5 entradas |
+| 3.20.2 | 2026-01-31 | 4 entradas |
+| 3.20.1 | 2026-01-30 | 2 entradas |
+| 3.20.0 | 2026-01-30 | 5 entradas |
 
-**6 releases this week.**
+**6 releases esta semana.**
 
-## Scoring (Top Entries)
+## Puntuación (mejores entradas)
 
-| Entry | Version | Category | Score |
-|-------|---------|----------|-------|
+| Entrada | Versión | Categoría | Puntuación |
+|---------|---------|-----------|------------|
 | 9 Gaps from claudelog.com (9 new patterns) | 3.20.3 | NEW_CONTENT | 15 |
 | 30 New Quiz Questions (227 -> 257) | 3.20.4 | NEW_CONTENT | 14 |
 | 4 new ASCII diagrams (16 -> 20) | 3.20.5 | NEW_CONTENT | 14 |
@@ -28,9 +28,9 @@ Date range: 2026-01-27 (Monday) to 2026-02-02 (Sunday)
 | Docker sandbox isolation | 3.20.2 | NEW_CONTENT | 11 |
 | Contribution Metrics (Anthropic blog) | 3.20.2 | RESEARCH | 8 |
 
-Selected: top 4 (scores 15, 14, 14, 13).
+Seleccionados: los 4 mejores (puntuaciones 15, 14, 14, 13).
 
-## Output
+## Salida
 
 ### LinkedIn (FR)
 

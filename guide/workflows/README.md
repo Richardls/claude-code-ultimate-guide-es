@@ -1,195 +1,195 @@
 ---
-title: "Claude Code Workflows"
-description: "Step-by-step guides for common development patterns with Claude Code"
+title: "Flujos de Trabajo de Claude Code"
+description: "Guías paso a paso para patrones de desarrollo comunes con Claude Code"
 tags: [workflow, guide, reference]
 ---
 
-# Claude Code Workflows
+# Flujos de Trabajo de Claude Code
 
-Step-by-step guides for common development patterns with Claude Code.
-
----
-
-## 🔍 Search & Discovery
-
-### [Search Tools Mastery](./search-tools-mastery.md) ⭐ NEW
-
-**Master the art of code search by combining rg, grepai, Serena & ast-grep**
-
-Learn when to use each tool, how to combine them for maximum efficiency, and real-world workflows including:
-- Exploring unknown codebases
-- Large-scale refactoring
-- Security audits
-- Framework migrations
-- Performance optimization
-
-**Key Topics**:
-- Quick decision matrix
-- Complete feature comparison
-- 5 combined workflows
-- Performance benchmarks
-- Common pitfalls
-- Tool selection cheatsheet
+Guías paso a paso para patrones de desarrollo comunes con Claude Code.
 
 ---
 
-## 🎯 Development Workflows
+## 🔍 Búsqueda y Descubrimiento
 
-### [Plan-Driven Development](./plan-driven.md)
+### [Dominio de Herramientas de Búsqueda](./search-tools-mastery.md) ⭐ NUEVO
 
-Structure complex tasks with planning mode before execution.
+**Domina el arte de la búsqueda de código combinando rg, grepai, Serena y ast-grep**
 
-**When to use**: Multi-step features, architectural changes, uncertainty about approach
+Aprende cuándo usar cada herramienta, cómo combinarlas para máxima eficiencia, y flujos de trabajo del mundo real incluyendo:
+- Explorar codebases desconocidos
+- Refactorización a gran escala
+- Auditorías de seguridad
+- Migraciones de framework
+- Optimización de rendimiento
 
-### [TDD with Claude](./tdd-with-claude.md)
-
-Test-Driven Development workflow: write tests first, implement after.
-
-**When to use**: Critical functionality, regression prevention, API design
-
-### [Spec-First Development](./spec-first.md)
-
-Write specifications before code for better requirements clarity.
-
-**When to use**: Team collaboration, complex features, documentation-first projects
-
-### [Iterative Refinement](./iterative-refinement.md)
-
-Improve code through multiple refinement cycles.
-
-**When to use**: Quality improvements, performance optimization, code cleanup
-
-### [Skeleton Projects](./skeleton-projects.md) ⭐ NEW
-
-Use existing battle-tested repositories as scaffolding for new projects.
-
-**When to use**: Starting new projects, standardizing team patterns, rapid prototyping from proven foundations
-
-### [Team AI Instructions](./team-ai-instructions.md)
-
-Scale CLAUDE.md across a multi-developer, multi-tool team with profile-based module assembly.
-
-**When to use**: Team 5+ devs, multiple AI tools (Claude Code + Cursor/Windsurf), mixed OS
+**Temas Clave**:
+- Matriz de decisión rápida
+- Comparación completa de funcionalidades
+- 5 flujos de trabajo combinados
+- Benchmarks de rendimiento
+- Errores comunes
+- Hoja de referencia de selección de herramientas
 
 ---
 
-## 🎨 Design & Content
+## 🎯 Flujos de Trabajo de Desarrollo
 
-### [Design to Code](./design-to-code.md)
+### [Desarrollo Guiado por Plan](./plan-driven.md)
 
-Convert design mockups (Figma, wireframes) into working code.
+Estructura tareas complejas con el modo de planificación antes de la ejecución.
 
-**When to use**: Frontend development, UI implementation, design system work
+**Cuándo usar**: Funcionalidades de múltiples pasos, cambios arquitectónicos, incertidumbre sobre el enfoque
 
-### [PDF Generation](./pdf-generation.md)
+### [TDD con Claude](./tdd-with-claude.md)
 
-Generate professional PDFs using Quarto/Typst with Claude Code.
+Flujo de trabajo de Test-Driven Development: escribe tests primero, implementa después.
 
-**When to use**: Reports, documentation, whitepapers, technical documents
+**Cuándo usar**: Funcionalidad crítica, prevención de regresiones, diseño de API
 
-### [Talk Preparation Pipeline](./talk-pipeline.md) ⭐ NEW
+### [Desarrollo Spec-First](./spec-first.md)
 
-6-stage skill pipeline: raw material → structured talk → AI-generated slides via Kimi.
+Escribe especificaciones antes del código para mayor claridad en los requisitos.
 
-**When to use**: Conference talks, meetup presentations, internal tech talks — from article, transcript, or notes
+**Cuándo usar**: Colaboración en equipo, funcionalidades complejas, proyectos con documentación primero
 
-### [TTS Setup](./tts-setup.md)
+### [Refinamiento Iterativo](./iterative-refinement.md)
 
-Configure Text-to-Speech for Claude Code responses (Agent Vibes integration).
+Mejora el código a través de múltiples ciclos de refinamiento.
 
-**When to use**: Audio feedback, accessibility, hands-free coding
+**Cuándo usar**: Mejoras de calidad, optimización de rendimiento, limpieza de código
 
----
+### [Proyectos Esqueleto](./skeleton-projects.md) ⭐ NUEVO
 
-## 🔬 Code Exploration
+Usa repositorios existentes y probados como base para nuevos proyectos.
 
-### [Exploration Workflow](./exploration-workflow.md)
+**Cuándo usar**: Iniciar nuevos proyectos, estandarizar patrones del equipo, prototipado rápido desde bases probadas
 
-Systematically explore and understand unfamiliar codebases.
+### [Instrucciones de IA para Equipos](./team-ai-instructions.md)
 
-**When to use**: New projects, legacy code, documentation gaps
+Escala CLAUDE.md en un equipo multi-desarrollador y multi-herramienta con ensamblaje de módulos basado en perfiles.
 
-**Related**: See [Search Tools Mastery](./search-tools-mastery.md) for advanced multi-tool exploration strategies.
-
----
-
-## Multi-Agent & Advanced
-
-### [Agent Teams](./agent-teams.md)
-
-Orchestrate multiple specialized agents working in parallel on complex tasks.
-
-**When to use**: Tasks that benefit from parallelism, specialized expertise, or independent verification
-
-### [Agent Teams Quick Start](./agent-teams-quick-start.md)
-
-Fast-track guide to setting up your first agent team in under 30 minutes.
-
-**When to use**: New to multi-agent patterns, want to experiment before committing to full setup
-
-### [Dual-Instance Planning](./dual-instance-planning.md)
-
-Run Opus for planning and Sonnet for execution in two coordinated Claude Code instances.
-
-**When to use**: Complex features needing deep reasoning for architecture, cost-effective execution
-
-### [Event-Driven Agents](./event-driven-agents.md)
-
-Coordinate agents through hook events rather than direct orchestration.
-
-**When to use**: Reactive workflows, hook-triggered automation, loosely-coupled agent pipelines
-
-### [Plan Pipeline](./plan-pipeline.md)
-
-Full end-to-end plan pipeline: /plan-start, /plan-validate, /plan-execute as a coherent workflow.
-
-**When to use**: Any significant feature where planning rigor pays off before writing code
-
-### [Task Management](./task-management.md)
-
-Multi-session task tracking with TodoWrite, tasks API, and context persistence across sessions.
-
-**When to use**: Long-running tasks spanning multiple sessions, team coordination, complex backlogs
+**Cuándo usar**: Equipo de 5+ desarrolladores, múltiples herramientas de IA (Claude Code + Cursor/Windsurf), OS mixto
 
 ---
 
-## Quick Selection Guide
+## 🎨 Diseño y Contenido
 
-| Your Situation | Recommended Workflow |
-|----------------|---------------------|
-| **New to codebase** | [Exploration Workflow](./exploration-workflow.md) + [Search Tools Mastery](./search-tools-mastery.md) |
-| **Complex feature** | [Plan-Driven](./plan-driven.md) or [Spec-First](./spec-first.md) |
-| **Need reliability** | [TDD with Claude](./tdd-with-claude.md) |
-| **Large refactoring** | [Search Tools Mastery](./search-tools-mastery.md) |
-| **UI implementation** | [Design to Code](./design-to-code.md) |
-| **Code quality** | [Iterative Refinement](./iterative-refinement.md) |
-| **New project from template** | [Skeleton Projects](./skeleton-projects.md) |
-| **Team AI instructions** | [Team AI Instructions](./team-ai-instructions.md) |
-| **Documentation** | [PDF Generation](./pdf-generation.md) |
-| **Conference talk from raw material** | [Talk Preparation Pipeline](./talk-pipeline.md) |
-| **Audio feedback** | [TTS Setup](./tts-setup.md) |
-| **Multi-agent tasks** | [Agent Teams](./agent-teams.md) |
-| **First agent team** | [Agent Teams Quick Start](./agent-teams-quick-start.md) |
-| **Cost-optimized planning** | [Dual-Instance Planning](./dual-instance-planning.md) |
-| **Hook-driven automation** | [Event-Driven Agents](./event-driven-agents.md) |
-| **Full plan workflow** | [Plan Pipeline](./plan-pipeline.md) |
-| **Multi-session tracking** | [Task Management](./task-management.md) |
+### [De Diseño a Código](./design-to-code.md)
 
----
+Convierte mockups de diseño (Figma, wireframes) en código funcional.
 
-## Contributing
+**Cuándo usar**: Desarrollo frontend, implementación de UI, trabajo con sistemas de diseño
 
-New workflow ideas? Open an issue or PR in the main repository.
+### [Generación de PDF](./pdf-generation.md)
 
-**Workflow Template Structure**:
-1. Title & Purpose
-2. When to Use
-3. Prerequisites
-4. Step-by-Step Guide
-5. Real-World Examples
-6. Common Pitfalls
-7. Related Workflows
+Genera PDFs profesionales usando Quarto/Typst con Claude Code.
+
+**Cuándo usar**: Reportes, documentación, whitepapers, documentos técnicos
+
+### [Pipeline de Preparación de Charlas](./talk-pipeline.md) ⭐ NUEVO
+
+Pipeline de 6 etapas con skills: material crudo → charla estructurada → diapositivas generadas por IA vía Kimi.
+
+**Cuándo usar**: Charlas de conferencia, presentaciones de meetup, charlas técnicas internas — desde artículo, transcripción o notas
+
+### [Configuración de TTS](./tts-setup.md)
+
+Configura Text-to-Speech para las respuestas de Claude Code (integración con Agent Vibes).
+
+**Cuándo usar**: Retroalimentación por audio, accesibilidad, programación manos libres
 
 ---
 
-**Last updated**: March 2026
+## 🔬 Exploración de Código
+
+### [Flujo de Exploración](./exploration-workflow.md)
+
+Explora y comprende sistemáticamente codebases desconocidos.
+
+**Cuándo usar**: Proyectos nuevos, código legado, vacíos en documentación
+
+**Relacionado**: Consulta [Dominio de Herramientas de Búsqueda](./search-tools-mastery.md) para estrategias avanzadas de exploración multi-herramienta.
+
+---
+
+## Multi-Agente y Avanzado
+
+### [Equipos de Agentes](./agent-teams.md)
+
+Orquesta múltiples agentes especializados trabajando en paralelo en tareas complejas.
+
+**Cuándo usar**: Tareas que se benefician del paralelismo, experiencia especializada o verificación independiente
+
+### [Inicio Rápido de Equipos de Agentes](./agent-teams-quick-start.md)
+
+Guía rápida para configurar tu primer equipo de agentes en menos de 30 minutos.
+
+**Cuándo usar**: Nuevo en patrones multi-agente, quieres experimentar antes de comprometerte con la configuración completa
+
+### [Planificación de Doble Instancia](./dual-instance-planning.md)
+
+Ejecuta Opus para planificación y Sonnet para ejecución en dos instancias coordinadas de Claude Code.
+
+**Cuándo usar**: Funcionalidades complejas que necesitan razonamiento profundo para la arquitectura, ejecución costo-efectiva
+
+### [Agentes Dirigidos por Eventos](./event-driven-agents.md)
+
+Coordina agentes a través de eventos de hooks en lugar de orquestación directa.
+
+**Cuándo usar**: Flujos de trabajo reactivos, automatización disparada por hooks, pipelines de agentes con acoplamiento débil
+
+### [Pipeline de Plan](./plan-pipeline.md)
+
+Pipeline completo de plan de extremo a extremo: /plan-start, /plan-validate, /plan-execute como un flujo de trabajo coherente.
+
+**Cuándo usar**: Cualquier funcionalidad significativa donde el rigor de planificación vale la pena antes de escribir código
+
+### [Gestión de Tareas](./task-management.md)
+
+Seguimiento de tareas multi-sesión con TodoWrite, Tasks API y persistencia de contexto entre sesiones.
+
+**Cuándo usar**: Tareas de larga duración que abarcan múltiples sesiones, coordinación de equipo, backlogs complejos
+
+---
+
+## Guía de Selección Rápida
+
+| Tu Situación | Flujo de Trabajo Recomendado |
+|--------------|------------------------------|
+| **Nuevo en el codebase** | [Flujo de Exploración](./exploration-workflow.md) + [Dominio de Herramientas de Búsqueda](./search-tools-mastery.md) |
+| **Funcionalidad compleja** | [Guiado por Plan](./plan-driven.md) o [Spec-First](./spec-first.md) |
+| **Necesitas confiabilidad** | [TDD con Claude](./tdd-with-claude.md) |
+| **Refactorización grande** | [Dominio de Herramientas de Búsqueda](./search-tools-mastery.md) |
+| **Implementación de UI** | [De Diseño a Código](./design-to-code.md) |
+| **Calidad de código** | [Refinamiento Iterativo](./iterative-refinement.md) |
+| **Nuevo proyecto desde template** | [Proyectos Esqueleto](./skeleton-projects.md) |
+| **Instrucciones de IA para equipo** | [Instrucciones de IA para Equipos](./team-ai-instructions.md) |
+| **Documentación** | [Generación de PDF](./pdf-generation.md) |
+| **Charla de conferencia desde material crudo** | [Pipeline de Preparación de Charlas](./talk-pipeline.md) |
+| **Retroalimentación por audio** | [Configuración de TTS](./tts-setup.md) |
+| **Tareas multi-agente** | [Equipos de Agentes](./agent-teams.md) |
+| **Primer equipo de agentes** | [Inicio Rápido de Equipos de Agentes](./agent-teams-quick-start.md) |
+| **Planificación costo-optimizada** | [Planificación de Doble Instancia](./dual-instance-planning.md) |
+| **Automatización dirigida por hooks** | [Agentes Dirigidos por Eventos](./event-driven-agents.md) |
+| **Flujo de trabajo completo de plan** | [Pipeline de Plan](./plan-pipeline.md) |
+| **Seguimiento multi-sesión** | [Gestión de Tareas](./task-management.md) |
+
+---
+
+## Contribuir
+
+¿Tienes ideas para nuevos flujos de trabajo? Abre un issue o PR en el repositorio principal.
+
+**Estructura de Template para Flujos de Trabajo**:
+1. Título y Propósito
+2. Cuándo Usar
+3. Prerrequisitos
+4. Guía Paso a Paso
+5. Ejemplos del Mundo Real
+6. Errores Comunes
+7. Flujos de Trabajo Relacionados
+
+---
+
+**Última actualización**: Marzo 2026

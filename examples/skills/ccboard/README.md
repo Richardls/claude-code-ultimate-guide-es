@@ -1,185 +1,185 @@
-# ccboard - Claude Code Dashboard Plugin
+# ccboard - Plugin de Dashboard para Claude Code
 
-> Comprehensive TUI/Web dashboard for monitoring and managing Claude Code
+> Dashboard integral TUI/Web para monitorear y administrar Claude Code
 
 [![License](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue.svg)](../../LICENSE)
 [![Rust](https://img.shields.io/badge/rust-1.70%2B-orange.svg)](https://www.rust-lang.org)
 
-## Quick Start
+## Inicio Rápido
 
-### Installation
+### Instalación
 
 ```bash
-# Using Claude Code command
+# Usando comando de Claude Code
 /ccboard-install
 
-# Or manually via cargo
+# O manualmente vía cargo
 cargo install ccboard
 ```
 
-### Launch Dashboard
+### Iniciar Dashboard
 
 ```bash
-# Launch TUI
+# Iniciar TUI
 /dashboard
 
-# Or run directly
+# O ejecutar directamente
 ccboard
 ```
 
-## Commands
+## Comandos
 
-| Command | Description |
+| Comando | Descripción |
 |---------|-------------|
-| `/dashboard` | Launch interactive TUI dashboard |
-| `/mcp-status` | Monitor MCP servers (press `8`) |
-| `/costs` | View cost analytics (press `6`) |
-| `/sessions` | Browse conversation history (press `2`) |
-| `/ccboard-web` | Launch web interface |
-| `/ccboard-install` | Install or update ccboard |
+| `/dashboard` | Iniciar dashboard interactivo TUI |
+| `/mcp-status` | Monitorear servidores MCP (presiona `8`) |
+| `/costs` | Ver análisis de costos (presiona `6`) |
+| `/sessions` | Explorar historial de conversaciones (presiona `2`) |
+| `/ccboard-web` | Iniciar interfaz web |
+| `/ccboard-install` | Instalar o actualizar ccboard |
 
-## Features
+## Características
 
-- **8 Interactive Tabs**: Dashboard, Sessions, Config, Hooks, Agents, Costs, History, MCP
-- **Real-time Monitoring**: File watcher for live updates
-- **MCP Management**: Server status and configuration
-- **Cost Tracking**: Token usage and pricing analytics (e.g., $9,145 total)
-- **Session Explorer**: Browse 1.2K+ conversations across 33+ projects
-- **File Editing**: Press `e` to edit files in $EDITOR
-- **Dual Interface**: Terminal (TUI) and Web UI from single binary
+- **8 Pestañas Interactivas**: Dashboard, Sesiones, Configuración, Hooks, Agentes, Costos, Historial, MCP
+- **Monitoreo en Tiempo Real**: Observador de archivos para actualizaciones en vivo
+- **Gestión de MCP**: Estado de servidores y configuración
+- **Seguimiento de Costos**: Análisis de uso de tokens y precios (ej. $9,145 en total)
+- **Explorador de Sesiones**: Navega 1.2K+ conversaciones en 33+ proyectos
+- **Edición de Archivos**: Presiona `e` para editar archivos en $EDITOR
+- **Interfaz Dual**: Terminal (TUI) y Web UI desde un solo binario
 
-## Navigation
+## Navegación
 
-**Jump to Tab**:
+**Ir a Pestaña**:
 - `1` Dashboard
-- `2` Sessions
-- `3` Config
+- `2` Sesiones
+- `3` Configuración
 - `4` Hooks
-- `5` Agents
-- `6` Costs
-- `7` History
+- `5` Agentes
+- `6` Costos
+- `7` Historial
 - `8` MCP
 
-**Common Keys**:
-- `Tab` / `Shift+Tab` : Navigate tabs
-- `e` : Edit file in editor
-- `o` : Reveal file in finder
-- `q` : Quit
-- `F5` : Refresh
+**Teclas Comunes**:
+- `Tab` / `Shift+Tab` : Navegar pestañas
+- `e` : Editar archivo en el editor
+- `o` : Revelar archivo en el explorador
+- `q` : Salir
+- `F5` : Refrescar
 
-## MCP Server Monitoring
+## Monitoreo de Servidores MCP
 
-The MCP tab (press `8`) provides:
+La pestaña MCP (presiona `8`) proporciona:
 
-- **Live Status**: ● Running, ○ Stopped, ? Unknown
-- **Server Details**: Full command, args, environment variables
-- **Quick Actions**:
-  - `e` : Edit `claude_desktop_config.json`
-  - `o` : Reveal config in finder
-  - `r` : Refresh server status
+- **Estado en Vivo**: ● Ejecutándose, ○ Detenido, ? Desconocido
+- **Detalles del Servidor**: Comando completo, argumentos, variables de entorno
+- **Acciones Rápidas**:
+  - `e` : Editar `claude_desktop_config.json`
+  - `o` : Revelar configuración en el explorador
+  - `r` : Refrescar estado del servidor
 
-## Cost Analytics
+## Análisis de Costos
 
-Track your Claude Code spending:
+Rastrea tu gasto en Claude Code:
 
-- Total tokens: 17.32M
-- Total cost: $9,145.20
-- Breakdown by model: Opus 4.5 (76%), Sonnet 4.5 (14%)
-- Cache hit rate: 99.9%
+- Total de tokens: 17.32M
+- Costo total: $9,145.20
+- Desglose por modelo: Opus 4.5 (76%), Sonnet 4.5 (14%)
+- Tasa de acierto de caché: 99.9%
 
-## Session Explorer
+## Explorador de Sesiones
 
-Browse and search conversations:
+Navega y busca conversaciones:
 
-- 1.2K+ sessions across 33+ projects
-- Full-text search (press `/`)
-- Metadata: timestamps, tokens, models
-- Edit JSONL files directly
+- 1.2K+ sesiones en 33+ proyectos
+- Búsqueda de texto completo (presiona `/`)
+- Metadatos: marcas de tiempo, tokens, modelos
+- Edita archivos JSONL directamente
 
-## Web Interface
+## Interfaz Web
 
 ```bash
-# Launch web UI
+# Iniciar interfaz web
 /ccboard-web
 
-# Or with custom port
+# O con puerto personalizado
 ccboard web --port 8080
 
-# Run both TUI and Web
+# Ejecutar tanto TUI como Web
 ccboard both --port 3333
 ```
 
-## Requirements
+## Requisitos
 
-- **Rust 1.70+** and Cargo
-- **Claude Code** installed (reads from `~/.claude/`)
+- **Rust 1.70+** y Cargo
+- **Claude Code** instalado (lee desde `~/.claude/`)
 
-## Architecture
+## Arquitectura
 
-Single Rust binary (2.4MB) with:
-- **TUI**: Ratatui-based terminal interface
-- **Web**: Axum + Leptos web interface
-- **Core**: Shared data layer with file watcher
+Binario único de Rust (2.4MB) con:
+- **TUI**: Interfaz de terminal basada en Ratatui
+- **Web**: Interfaz web con Axum + Leptos
+- **Core**: Capa de datos compartida con observador de archivos
 
-## Data Sources
+## Fuentes de Datos
 
-ccboard reads from:
-- `~/.claude/stats-cache.json` - Statistics
-- `~/.claude/claude_desktop_config.json` - MCP config
-- `~/.claude/projects/*/` - Session JSONL files
-- `.claude/settings.json` - Configuration
+ccboard lee de:
+- `~/.claude/stats-cache.json` - Estadísticas
+- `~/.claude/claude_desktop_config.json` - Configuración de MCP
+- `~/.claude/projects/*/` - Archivos JSONL de sesiones
+- `.claude/settings.json` - Configuración
 
-**Read-only**: Non-invasive monitoring, safe to run with Claude Code.
+**Solo lectura**: Monitoreo no invasivo, seguro para ejecutar con Claude Code.
 
-## Performance
+## Rendimiento
 
-- Initial load: <2s for 1,000+ sessions
-- Memory: ~50MB typical usage
-- Lazy loading: Session content loaded on-demand
+- Carga inicial: <2s para 1,000+ sesiones
+- Memoria: ~50MB de uso típico
+- Carga diferida: Contenido de sesiones cargado bajo demanda
 
-## Limitations
+## Limitaciones
 
-Current version (0.1.0):
+Versión actual (0.1.0):
 
-- **Read-only**: No write operations
-- **MCP status**: Unix only (macOS/Linux)
-- **Web UI**: In development
+- **Solo lectura**: Sin operaciones de escritura
+- **Estado MCP**: Solo Unix (macOS/Linux)
+- **Interfaz Web**: En desarrollo
 
-## Troubleshooting
+## Solución de Problemas
 
-### ccboard not found
+### ccboard no encontrado
 ```bash
-which ccboard          # Check if installed
-/ccboard-install       # Install if needed
+which ccboard          # Verificar si está instalado
+/ccboard-install       # Instalar si es necesario
 ```
 
-### No data visible
+### No se ven datos
 ```bash
-ls ~/.claude/          # Verify Claude Code directory
-cat ~/.claude/stats-cache.json  # Check stats file
+ls ~/.claude/          # Verificar directorio de Claude Code
+cat ~/.claude/stats-cache.json  # Verificar archivo de estadísticas
 ```
 
-### MCP status "Unknown"
-- Requires Unix (macOS/Linux)
-- Windows shows "Unknown" by default
-- Verify server running: `ps aux | grep <server-name>`
+### Estado MCP "Desconocido"
+- Requiere Unix (macOS/Linux)
+- Windows muestra "Desconocido" por defecto
+- Verificar que el servidor está ejecutándose: `ps aux | grep <server-name>`
 
-## Documentation
+## Documentación
 
-- **Full Guide**: See [SKILL.md](SKILL.md) for complete documentation
-- **Commands**: See [commands/](commands/) directory
-- **Scripts**: See [scripts/](scripts/) directory
+- **Guía Completa**: Consulta [SKILL.md](SKILL.md) para documentación completa
+- **Comandos**: Consulta el directorio [commands/](commands/)
+- **Scripts**: Consulta el directorio [scripts/](scripts/)
 
-## Links
+## Enlaces
 
-- **Repository**: https://github.com/{OWNER}/ccboard
+- **Repositorio**: https://github.com/{OWNER}/ccboard
 - **Issues**: https://github.com/{OWNER}/ccboard/issues
 - **Claude Code**: https://claude.ai/code
 
-## License
+## Licencia
 
 MIT OR Apache-2.0
 
 ---
 
-**Made with ❤️ for the Claude Code community**
+**Hecho con ❤️ para la comunidad de Claude Code**

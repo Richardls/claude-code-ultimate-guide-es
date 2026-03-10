@@ -1,18 +1,18 @@
-# Example: /guide-recap v3.20.5
+# Ejemplo: /guide-recap v3.20.5
 
-Input: `/guide-recap v3.20.5`
+Entrada: `/guide-recap v3.20.5`
 
-## Scoring
+## Puntuación
 
-| Entry | Category | Score | Breakdown |
-|-------|----------|-------|-----------|
+| Entrada | Categoría | Puntuación | Desglose |
+|---------|-----------|------------|----------|
 | 4 new ASCII diagrams (16 -> 20) | NEW_CONTENT | 14 | (3*3)+(1*2)+(0*1)+(1*1)+(2)+(0*2) = 14 |
 | README: Added Visual Reference to table | MAINTENANCE | 1 | (0*3)+(0*2)+(0*1)+(0*1)+(1)+(0*2) = 1 |
 
-Selected highlights: #1 only (1 entry above threshold).
-Hook line: "4 new ASCII diagrams (16 -> 20)"
+Destacados seleccionados: solo #1 (1 entrada por encima del umbral).
+Línea gancho: "4 new ASCII diagrams (16 -> 20)"
 
-## Output
+## Salida
 
 ### LinkedIn (FR)
 

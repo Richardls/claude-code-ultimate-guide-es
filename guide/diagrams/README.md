@@ -1,98 +1,98 @@
 ---
-title: "Claude Code — Visual Diagrams"
-description: "41 Mermaid interactive diagrams covering all major Claude Code concepts"
-tags: [reference, architecture, diagrams, mermaid]
+title: "Claude Code — Diagramas Visuales"
+description: "41 diagramas interactivos Mermaid que cubren todos los conceptos principales de Claude Code"
+tags: [referencia, arquitectura, diagramas, mermaid]
 ---
 
-# Claude Code — Visual Diagrams
+# Claude Code — Diagramas Visuales
 
-41 interactive Mermaid diagrams organized in 10 thematic files. Each diagram includes a Mermaid version (rendered natively on GitHub) and an ASCII fallback.
+41 diagramas interactivos Mermaid organizados en 10 archivos temáticos. Cada diagrama incluye una versión Mermaid (renderizada nativamente en GitHub) y una versión alternativa en ASCII.
 
-> For ASCII-only diagrams and a printable visual reference → [visual-reference.md](../visual-reference.md)
-
----
-
-## Visual Palette
-
-All diagrams use the consistent Bold Guy palette:
-
-| Color | Hex | Usage |
-|-------|-----|-------|
-| Warm Beige | `#F5E6D3` | User actions, input nodes |
-| Orange Brûlé | `#E87E2F` | Key decisions, Claude actions |
-| Soft Green | `#7BC47F` | Success paths, recommendations |
-| Alert Red | `#E85D5D` | Danger, anti-patterns, risks |
-| Neutral Gray | `#B8B8B8` | Infrastructure, passive elements |
-| Light Blue | `#6DB3F2` | Information, documentation refs |
-
-## Mermaid Conventions
-
-| Shape | Syntax | Meaning |
-|-------|--------|---------|
-| Rounded rect | `(text)` | Process step, action |
-| Diamond | `{text}` | Decision point |
-| Stadium | `([text])` | Start / End terminal |
-| Hexagon | `{{text}}` | External system or API |
-| Subroutine | `[[text]]` | Internal Claude Code component |
-| Cylinder | `[(text)]` | Data store, persistent state |
+> Para diagramas solo en ASCII y una referencia visual imprimible → [visual-reference.md](../visual-reference.md)
 
 ---
 
-## Navigation
+## Paleta Visual
 
-| File | Diagrams | Topics |
-|------|----------|--------|
-| [01-foundations.md](./01-foundations.md) | 4 | 4-layer model, workflow pipeline, decision tree, permission modes |
-| [02-context-and-sessions.md](./02-context-and-sessions.md) | 4 | Context zones, memory hierarchy, session teleportation, fresh context |
-| [03-configuration-system.md](./03-configuration-system.md) | 4 | Config precedence, skills vs commands vs agents, agent lifecycle, hooks |
-| [04-architecture-internals.md](./04-architecture-internals.md) | 4 | Master loop, tool categories, system prompt assembly, sub-agent isolation |
-| [05-mcp-ecosystem.md](./05-mcp-ecosystem.md) | 4 | MCP ecosystem map, MCP architecture, rug pull attack, config hierarchy |
-| [06-development-workflows.md](./06-development-workflows.md) | 5 | TDD cycle, spec-first pipeline, plan-driven, iterative refinement, AI fluency paths |
-| [07-multi-agent-patterns.md](./07-multi-agent-patterns.md) | 5 | Agent topologies, worktrees, dual-instance, horizontal scaling, decision matrix |
-| [08-security-and-production.md](./08-security-and-production.md) | 4 | 3-layer defense, sandbox decision, verification paradox, CI/CD pipeline |
-| [09-cost-and-optimization.md](./09-cost-and-optimization.md) | 4 | Model selection, cost optimization, subscription tiers, token reduction |
-| [10-adoption-and-learning.md](./10-adoption-and-learning.md) | 3 | Onboarding paths, UVAL protocol, trust calibration |
+Todos los diagramas usan la paleta consistente Bold Guy:
+
+| Color | Hex | Uso |
+|-------|-----|-----|
+| Beige Cálido | `#F5E6D3` | Acciones del usuario, nodos de entrada |
+| Naranja Brûlé | `#E87E2F` | Decisiones clave, acciones de Claude |
+| Verde Suave | `#7BC47F` | Caminos de éxito, recomendaciones |
+| Rojo de Alerta | `#E85D5D` | Peligro, anti-patrones, riesgos |
+| Gris Neutro | `#B8B8B8` | Infraestructura, elementos pasivos |
+| Azul Claro | `#6DB3F2` | Información, referencias a documentación |
+
+## Convenciones de Mermaid
+
+| Forma | Sintaxis | Significado |
+|-------|----------|-------------|
+| Rectángulo redondeado | `(text)` | Paso de proceso, acción |
+| Diamante | `{text}` | Punto de decisión |
+| Estadio | `([text])` | Terminal de inicio / fin |
+| Hexágono | `{{text}}` | Sistema externo o API |
+| Subrutina | `[[text]]` | Componente interno de Claude Code |
+| Cilindro | `[(text)]` | Almacén de datos, estado persistente |
+
+---
+
+## Navegación
+
+| Archivo | Diagramas | Temas |
+|---------|-----------|-------|
+| [01-foundations.md](./01-foundations.md) | 4 | Modelo de 4 capas, pipeline de flujo de trabajo, árbol de decisión, modos de permisos |
+| [02-context-and-sessions.md](./02-context-and-sessions.md) | 4 | Zonas de contexto, jerarquía de memoria, teletransportación de sesión, contexto fresco |
+| [03-configuration-system.md](./03-configuration-system.md) | 4 | Precedencia de configuración, skills vs commands vs agents, ciclo de vida de agentes, hooks |
+| [04-architecture-internals.md](./04-architecture-internals.md) | 4 | Bucle maestro, categorías de herramientas, ensamblaje del system prompt, aislamiento de sub-agentes |
+| [05-mcp-ecosystem.md](./05-mcp-ecosystem.md) | 4 | Mapa del ecosistema MCP, arquitectura MCP, ataque rug pull, jerarquía de configuración |
+| [06-development-workflows.md](./06-development-workflows.md) | 5 | Ciclo TDD, pipeline spec-first, flujo con plan, refinamiento iterativo, caminos de fluidez con IA |
+| [07-multi-agent-patterns.md](./07-multi-agent-patterns.md) | 5 | Topologías de agentes, worktrees, instancia dual, escalado horizontal, matriz de decisión |
+| [08-security-and-production.md](./08-security-and-production.md) | 4 | Defensa en 3 capas, decisión de sandbox, paradoja de verificación, pipeline CI/CD |
+| [09-cost-and-optimization.md](./09-cost-and-optimization.md) | 4 | Selección de modelo, optimización de costos, niveles de suscripción, reducción de tokens |
+| [10-adoption-and-learning.md](./10-adoption-and-learning.md) | 3 | Caminos de incorporación, protocolo UVAL, calibración de confianza |
 | **Total** | **41** | |
 
 ---
 
-## Navigate by Use Case
+## Navegar por Caso de Uso
 
-### "I'm new to Claude Code — where do I start?"
-1. [Quick Decision Tree](./01-foundations.md#quick-decision-tree) — Should I use Claude Code?
-2. [9-Step Workflow Pipeline](./01-foundations.md#9-step-workflow-pipeline) — How does it work?
-3. [Permission Modes](./01-foundations.md#permission-modes-comparison) — What are the safety modes?
-4. [Onboarding Paths](./10-adoption-and-learning.md#onboarding-adaptive-learning-paths) — Which path fits me?
+### "Soy nuevo en Claude Code — ¿por dónde empiezo?"
+1. [Árbol de Decisión Rápido](./01-foundations.md#quick-decision-tree) — ¿Debería usar Claude Code?
+2. [Pipeline de Flujo de Trabajo en 9 Pasos](./01-foundations.md#9-step-workflow-pipeline) — ¿Cómo funciona?
+3. [Modos de Permisos](./01-foundations.md#permission-modes-comparison) — ¿Cuáles son los modos de seguridad?
+4. [Caminos de Incorporación](./10-adoption-and-learning.md#onboarding-adaptive-learning-paths) — ¿Qué camino me conviene?
 
-### "I want to understand the architecture"
-1. [The Master Loop](./04-architecture-internals.md#the-master-loop) — Core execution engine
-2. [System Prompt Assembly](./04-architecture-internals.md#system-prompt-assembly) — How context is built
-3. [4-Layer Context System](./01-foundations.md#chatbot-to-context-system-4-layer-model) — The transformation model
-4. [Tool Categories](./04-architecture-internals.md#tool-categories) — What tools are available
+### "Quiero entender la arquitectura"
+1. [El Bucle Maestro](./04-architecture-internals.md#the-master-loop) — Motor de ejecución central
+2. [Ensamblaje del System Prompt](./04-architecture-internals.md#system-prompt-assembly) — Cómo se construye el contexto
+3. [Sistema de Contexto de 4 Capas](./01-foundations.md#chatbot-to-context-system-4-layer-model) — El modelo de transformación
+4. [Categorías de Herramientas](./04-architecture-internals.md#tool-categories) — Qué herramientas están disponibles
 
-### "I'm worried about security"
-1. [MCP Rug Pull Attack](./05-mcp-ecosystem.md#mcp-rug-pull-attack-chain) — The main threat vector
-2. [3-Layer Defense](./08-security-and-production.md#security-3-layer-defense) — How to protect yourself
-3. [Sandbox Decision Tree](./08-security-and-production.md#sandbox-decision-tree) — When to sandbox
-4. [Verification Paradox](./08-security-and-production.md#the-verification-paradox) — Don't trust Claude to verify itself
+### "Me preocupa la seguridad"
+1. [Ataque MCP Rug Pull](./05-mcp-ecosystem.md#mcp-rug-pull-attack-chain) — El principal vector de amenaza
+2. [Defensa en 3 Capas](./08-security-and-production.md#security-3-layer-defense) — Cómo protegerte
+3. [Árbol de Decisión de Sandbox](./08-security-and-production.md#sandbox-decision-tree) — Cuándo usar sandbox
+4. [Paradoja de Verificación](./08-security-and-production.md#the-verification-paradox) — No confíes en que Claude se verifique a sí mismo
 
-### "I want to reduce my token costs"
-1. [Model Selection Decision Flow](./09-cost-and-optimization.md#model-selection-decision-flow) — Pick the right model
-2. [Cost Optimization Tree](./09-cost-and-optimization.md#cost-optimization-decision-tree) — Systematic cost reduction
-3. [Token Reduction Pipeline](./09-cost-and-optimization.md#token-reduction-strategies-pipeline) — RTK + session hygiene
-4. [Context Management Zones](./02-context-and-sessions.md#context-management-zones) — Manage context size
+### "Quiero reducir mis costos de tokens"
+1. [Flujo de Decisión de Selección de Modelo](./09-cost-and-optimization.md#model-selection-decision-flow) — Elige el modelo correcto
+2. [Árbol de Optimización de Costos](./09-cost-and-optimization.md#cost-optimization-decision-tree) — Reducción sistemática de costos
+3. [Pipeline de Reducción de Tokens](./09-cost-and-optimization.md#token-reduction-strategies-pipeline) — RTK + higiene de sesión
+4. [Zonas de Gestión de Contexto](./02-context-and-sessions.md#context-management-zones) — Gestionar el tamaño del contexto
 
-### "I want to use multiple agents"
-1. [Agent Teams Topology](./07-multi-agent-patterns.md#agent-teams-topology-3-patterns) — 3 orchestration patterns
-2. [Multi-Instance Decision Matrix](./07-multi-agent-patterns.md#multi-instance-decision-matrix) — Which pattern to use?
-3. [Git Worktree Multi-Instance](./07-multi-agent-patterns.md#git-worktree-multi-instance-pattern) — Parallel isolation
-4. [Sub-Agent Context Isolation](./04-architecture-internals.md#sub-agent-context-isolation) — How agents are isolated
+### "Quiero usar múltiples agentes"
+1. [Topología de Equipos de Agentes](./07-multi-agent-patterns.md#agent-teams-topology-3-patterns) — 3 patrones de orquestación
+2. [Matriz de Decisión Multi-Instancia](./07-multi-agent-patterns.md#multi-instance-decision-matrix) — ¿Qué patrón usar?
+3. [Git Worktree Multi-Instancia](./07-multi-agent-patterns.md#git-worktree-multi-instance-pattern) — Aislamiento en paralelo
+4. [Aislamiento de Contexto de Sub-Agentes](./04-architecture-internals.md#sub-agent-context-isolation) — Cómo se aíslan los agentes
 
-### "I want to set up MCP servers"
-1. [MCP Ecosystem Map](./05-mcp-ecosystem.md#mcp-server-ecosystem-map) — What servers exist
-2. [MCP Architecture](./05-mcp-ecosystem.md#mcp-architecture-client-server) — How it works
-3. [MCP Config Hierarchy](./05-mcp-ecosystem.md#mcp-config-hierarchy) — Where configs live
+### "Quiero configurar servidores MCP"
+1. [Mapa del Ecosistema MCP](./05-mcp-ecosystem.md#mcp-server-ecosystem-map) — Qué servidores existen
+2. [Arquitectura MCP](./05-mcp-ecosystem.md#mcp-architecture-client-server) — Cómo funciona
+3. [Jerarquía de Configuración MCP](./05-mcp-ecosystem.md#mcp-config-hierarchy) — Dónde viven las configuraciones
 
 ---
 
-*Back to [guide/README.md](../README.md) | ASCII diagrams → [visual-reference.md](../visual-reference.md)*
+*Volver a [guide/README.md](../README.md) | Diagramas ASCII → [visual-reference.md](../visual-reference.md)*

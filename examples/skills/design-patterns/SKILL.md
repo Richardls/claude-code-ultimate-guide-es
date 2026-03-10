@@ -1,105 +1,105 @@
 ---
 name: design-patterns
-description: Analyze codebase for GoF design patterns - detection, suggestions, evaluation with stack-aware adaptations
+description: Analiza el código base en busca de patrones de diseño GoF - detección, sugerencias, evaluación con adaptaciones según el stack
 allowed-tools: Read, Grep, Glob, mcp__grepai__grepai_search
 context: fork
 agent: specialist
 ---
 
-# Design Patterns Analyzer Skill
+# Skill de Análisis de Patrones de Diseño
 
-**Purpose**: Detect, suggest, and evaluate Gang of Four (GoF) design patterns in TypeScript/JavaScript codebases with stack-aware adaptations.
+**Propósito**: Detectar, sugerir y evaluar patrones de diseño Gang of Four (GoF) en código bases TypeScript/JavaScript con adaptaciones según el stack.
 
-## Core Capabilities
+## Capacidades Principales
 
-1. **Stack Detection**: Identify primary framework/library (React, Angular, NestJS, Vue, Express, RxJS, Redux, ORMs)
-2. **Pattern Detection**: Find existing implementations of 23 GoF patterns
-3. **Smart Suggestions**: Recommend patterns to fix code smells, using stack-native idioms when available
-4. **Quality Evaluation**: Assess pattern implementation quality against best practices
+1. **Detección de Stack**: Identificar el framework/librería principal (React, Angular, NestJS, Vue, Express, RxJS, Redux, ORMs)
+2. **Detección de Patrones**: Encontrar implementaciones existentes de los 23 patrones GoF
+3. **Sugerencias Inteligentes**: Recomendar patrones para corregir code smells, usando idioms nativos del stack cuando estén disponibles
+4. **Evaluación de Calidad**: Evaluar la calidad de implementación de patrones contra mejores prácticas
 
-## Operating Modes
+## Modos de Operación
 
-### Mode 1: Detection
+### Modo 1: Detección
 
-**Trigger**: User requests pattern detection or analysis
-**Output**: JSON report of patterns found with confidence scores and stack context
+**Disparador**: El usuario solicita detección o análisis de patrones
+**Salida**: Reporte JSON de patrones encontrados con puntajes de confianza y contexto de stack
 
-**Workflow**:
+**Flujo de trabajo**:
 ```
-1. Stack Detection (package.json, tsconfig.json, framework files)
-2. Pattern Search (Glob for candidates → Grep for signatures → Read for validation)
-3. Classification (native to stack vs custom implementations)
-4. Confidence Scoring (0.0-1.0 based on detection rules)
-5. JSON Report Generation
+1. Detección de Stack (package.json, tsconfig.json, archivos de framework)
+2. Búsqueda de Patrones (Glob para candidatos → Grep para firmas → Read para validación)
+3. Clasificación (nativo del stack vs implementaciones personalizadas)
+4. Puntaje de Confianza (0.0-1.0 basado en reglas de detección)
+5. Generación de Reporte JSON
 ```
 
-**Example invocation**:
+**Ejemplo de invocación**:
 ```
 /design-patterns detect src/
 /design-patterns analyze --format=json
 ```
 
-### Mode 2: Suggestion
+### Modo 2: Sugerencia
 
-**Trigger**: User requests pattern suggestions or refactoring advice
-**Output**: Markdown report with prioritized suggestions and stack-adapted examples
+**Disparador**: El usuario solicita sugerencias de patrones o consejos de refactorización
+**Salida**: Reporte Markdown con sugerencias priorizadas y ejemplos adaptados al stack
 
-**Workflow**:
+**Flujo de trabajo**:
 ```
-1. Code Smell Detection (switch statements, long parameter lists, global state, etc.)
-2. Pattern Matching (map smell → applicable patterns)
-3. Stack Adaptation (prefer native framework patterns over custom implementations)
-4. Priority Ranking (impact × feasibility)
-5. Markdown Report with Code Examples
+1. Detección de Code Smells (sentencias switch, listas largas de parámetros, estado global, etc.)
+2. Mapeo de Patrones (mapear smell → patrones aplicables)
+3. Adaptación al Stack (preferir patrones nativos del framework sobre implementaciones personalizadas)
+4. Ranking de Prioridad (impacto × factibilidad)
+5. Reporte Markdown con Ejemplos de Código
 ```
 
-**Example invocation**:
+**Ejemplo de invocación**:
 ```
 /design-patterns suggest src/payment/
 /design-patterns refactor --focus=creational
 ```
 
-### Mode 3: Evaluation
+### Modo 3: Evaluación
 
-**Trigger**: User requests pattern quality assessment
-**Output**: JSON report with scores per evaluation criterion
+**Disparador**: El usuario solicita evaluación de calidad de patrones
+**Salida**: Reporte JSON con puntajes por criterio de evaluación
 
-**Workflow**:
+**Flujo de trabajo**:
 ```
-1. Pattern Identification (which pattern is implemented)
-2. Criteria Assessment (correctness, testability, SOLID compliance, documentation)
-3. Issue Detection (common mistakes, anti-patterns)
-4. Scoring (0-10 per criterion)
-5. JSON Report with Recommendations
+1. Identificación del Patrón (qué patrón está implementado)
+2. Evaluación de Criterios (corrección, testeabilidad, cumplimiento SOLID, documentación)
+3. Detección de Problemas (errores comunes, anti-patrones)
+4. Puntuación (0-10 por criterio)
+5. Reporte JSON con Recomendaciones
 ```
 
-**Example invocation**:
+**Ejemplo de invocación**:
 ```
 /design-patterns evaluate src/services/singleton.ts
 /design-patterns quality --pattern=observer
 ```
 
-## Methodology
+## Metodología
 
-### Phase 1: Stack Detection
+### Fase 1: Detección de Stack
 
-**Sources** (in priority order):
-1. `package.json` → Check dependencies and devDependencies
-2. Framework-specific files → `angular.json`, `next.config.*`, `nest-cli.json`, `vite.config.*`
-3. `tsconfig.json` → Check compilerOptions, paths, lib
-4. File extensions → `*.jsx`, `*.tsx`, `*.vue` presence
+**Fuentes** (en orden de prioridad):
+1. `package.json` → Verificar dependencies y devDependencies
+2. Archivos específicos del framework → `angular.json`, `next.config.*`, `nest-cli.json`, `vite.config.*`
+3. `tsconfig.json` → Verificar compilerOptions, paths, lib
+4. Extensiones de archivo → Presencia de `*.jsx`, `*.tsx`, `*.vue`
 
-**Detection Rules** (from `signatures/stack-patterns.yaml`):
-- React: `react` in deps + `*.jsx/*.tsx` files
+**Reglas de Detección** (de `signatures/stack-patterns.yaml`):
+- React: `react` en deps + archivos `*.jsx/*.tsx`
 - Angular: `@angular/core` + `angular.json`
 - NestJS: `@nestjs/core` + `nest-cli.json`
-- Vue: `vue` v3+ + `*.vue` files
-- Express: `express` in deps + `app.use` patterns
-- RxJS: `rxjs` in deps + Observable usage
-- Redux/Zustand: `redux`/`zustand` in deps + store patterns
-- Prisma/TypeORM: `prisma`/`typeorm` in deps + schema files
+- Vue: `vue` v3+ + archivos `*.vue`
+- Express: `express` en deps + patrones `app.use`
+- RxJS: `rxjs` en deps + uso de Observable
+- Redux/Zustand: `redux`/`zustand` en deps + patrones de store
+- Prisma/TypeORM: `prisma`/`typeorm` en deps + archivos de schema
 
-**Output**:
+**Salida**:
 ```json
 {
   "stack_detected": {
@@ -112,58 +112,58 @@ agent: specialist
 }
 ```
 
-### Phase 2: Pattern Detection
+### Fase 2: Detección de Patrones
 
-**Search Strategy**:
-1. **Glob Phase**: Find candidate files by naming convention
+**Estrategia de Búsqueda**:
+1. **Fase Glob**: Encontrar archivos candidatos por convención de nombres
    - `*Singleton*.ts`, `*Factory*.ts`, `*Strategy*.ts`, `*Observer*.ts`, etc.
    - `*Manager*.ts`, `*Builder*.ts`, `*Adapter*.ts`, `*Proxy*.ts`, etc.
 
-2. **Grep Phase**: Search for pattern signatures (from `signatures/detection-rules.yaml`)
-   - Primary signals: `private constructor`, `static getInstance()`, `subscribe()`, `createXxx()`, etc.
-   - Secondary signals: Interface naming, delegation patterns, method signatures
+2. **Fase Grep**: Buscar firmas de patrones (de `signatures/detection-rules.yaml`)
+   - Señales primarias: `private constructor`, `static getInstance()`, `subscribe()`, `createXxx()`, etc.
+   - Señales secundarias: Nomenclatura de interfaces, patrones de delegación, firmas de métodos
 
-3. **Read Phase**: Validate pattern structure
-   - Parse class/interface definitions
-   - Verify relationships (inheritance, composition, delegation)
-   - Check for complete pattern implementation vs partial usage
+3. **Fase Read**: Validar estructura del patrón
+   - Analizar definiciones de clases/interfaces
+   - Verificar relaciones (herencia, composición, delegación)
+   - Comprobar implementación completa del patrón vs uso parcial
 
-**Confidence Scoring**:
-- 0.9-1.0: All primary + secondary signals present, structure matches exactly
-- 0.7-0.89: All primary signals + some secondary, minor deviations
-- 0.5-0.69: Primary signals present, missing secondary validation
-- 0.3-0.49: Naming convention matches, weak structural evidence
-- 0.0-0.29: Insufficient evidence, likely false positive
+**Puntaje de Confianza**:
+- 0.9-1.0: Todas las señales primarias + secundarias presentes, la estructura coincide exactamente
+- 0.7-0.89: Todas las señales primarias + algunas secundarias, desviaciones menores
+- 0.5-0.69: Señales primarias presentes, falta validación secundaria
+- 0.3-0.49: La convención de nombres coincide, evidencia estructural débil
+- 0.0-0.29: Evidencia insuficiente, probablemente falso positivo
 
-**Classification**:
-- `native`: Pattern implemented using stack-native features (React Context, Angular Services, NestJS Guards, etc.)
-- `custom`: Manual TypeScript implementation
-- `library`: Third-party library providing pattern (RxJS Subject, Redux Store, etc.)
+**Clasificación**:
+- `native`: Patrón implementado usando características nativas del stack (React Context, Angular Services, NestJS Guards, etc.)
+- `custom`: Implementación manual en TypeScript
+- `library`: Librería de terceros que provee el patrón (RxJS Subject, Redux Store, etc.)
 
-### Phase 3: Code Smell Detection
+### Fase 3: Detección de Code Smells
 
-**Target Smells** (from `signatures/code-smells.yaml`):
-1. **Switch on Type** → Strategy/Factory pattern
-2. **Long Parameter List (>4)** → Builder pattern
-3. **Global State Access** → Singleton (or preferably DI)
-4. **Duplicated Conditionals on State** → State pattern
-5. **Scattered Notification Logic** → Observer pattern
-6. **Complex Object Creation** → Factory/Abstract Factory
-7. **Tight Coupling to Concrete Classes** → Adapter/Bridge
-8. **Repetitive Interface Conversions** → Adapter pattern
-9. **Deep Nesting for Feature Addition** → Decorator pattern
-10. **Large Class with Many Responsibilities** → Facade pattern
+**Smells Objetivo** (de `signatures/code-smells.yaml`):
+1. **Switch on Type** → Patrón Strategy/Factory
+2. **Lista Larga de Parámetros (>4)** → Patrón Builder
+3. **Acceso a Estado Global** → Singleton (o preferiblemente DI)
+4. **Condicionales Duplicados sobre Estado** → Patrón State
+5. **Lógica de Notificación Dispersa** → Patrón Observer
+6. **Creación Compleja de Objetos** → Factory/Abstract Factory
+7. **Acoplamiento Fuerte a Clases Concretas** → Adapter/Bridge
+8. **Conversiones de Interfaz Repetitivas** → Patrón Adapter
+9. **Anidamiento Profundo para Agregar Funcionalidad** → Patrón Decorator
+10. **Clase Grande con Muchas Responsabilidades** → Patrón Facade
 
-**Detection Heuristics**:
-- Grep for `switch (.*type)`, `switch (.*kind)`, `switch (.*mode)`
-- Count function parameters: `function \w+\([^)]{60,}\)` (approximation for >4 params)
-- Search for global access: `window\.`, `global\.`, `process\.env\.\w+` (not in config files)
-- Find state conditionals: `if.*state.*===.*&&.*if.*state.*===`
-- Find notification patterns: `forEach.*notify`, `map.*\.emit\(`
+**Heurísticas de Detección**:
+- Grep para `switch (.*type)`, `switch (.*kind)`, `switch (.*mode)`
+- Contar parámetros de función: `function \w+\([^)]{60,}\)` (aproximación para >4 params)
+- Buscar acceso global: `window\.`, `global\.`, `process\.env\.\w+` (no en archivos de configuración)
+- Encontrar condicionales de estado: `if.*state.*===.*&&.*if.*state.*===`
+- Encontrar patrones de notificación: `forEach.*notify`, `map.*\.emit\(`
 
-### Phase 4: Stack-Aware Suggestions
+### Fase 4: Sugerencias Adaptadas al Stack
 
-**Adaptation Logic** (from `signatures/stack-patterns.yaml`):
+**Lógica de Adaptación** (de `signatures/stack-patterns.yaml`):
 
 ```
 IF pattern_detected == "custom" AND stack_has_native_equivalent:
@@ -180,43 +180,43 @@ ELSE IF pattern_implemented_incorrectly:
   PROVIDE: Refactoring steps to fix anti-patterns
 ```
 
-**Example Adaptations**:
+**Ejemplos de Adaptación**:
 
-| Pattern | Stack | Native Alternative | Recommendation |
-|---------|-------|-------------------|----------------|
-| Singleton | React | Context API + Provider | Use `createContext()` instead of `getInstance()` |
-| Observer | Angular | RxJS Subject/BehaviorSubject | Use built-in Observables, not custom implementation |
-| Decorator | NestJS | @Injectable() decorators + Interceptors | Use framework interceptors |
-| Strategy | Vue 3 | Composition API composables | Use `ref()` + composables instead of classes |
-| Chain of Responsibility | Express | Middleware (`app.use()`) | Use Express middleware chain |
-| Command | Redux | Action creators + reducers | Use Redux actions, not custom command objects |
+| Patrón | Stack | Alternativa Nativa | Recomendación |
+|--------|-------|-------------------|----------------|
+| Singleton | React | Context API + Provider | Usa `createContext()` en lugar de `getInstance()` |
+| Observer | Angular | RxJS Subject/BehaviorSubject | Usa Observables integrados, no implementación personalizada |
+| Decorator | NestJS | Decoradores @Injectable() + Interceptors | Usa interceptors del framework |
+| Strategy | Vue 3 | Composables de Composition API | Usa `ref()` + composables en lugar de clases |
+| Chain of Responsibility | Express | Middleware (`app.use()`) | Usa la cadena de middleware de Express |
+| Command | Redux | Action creators + reducers | Usa acciones de Redux, no objetos command personalizados |
 
-### Phase 5: Quality Evaluation
+### Fase 5: Evaluación de Calidad
 
-**Criteria** (from `checklists/pattern-evaluation.md`):
-1. **Correctness (0-10)**: Does it match the canonical pattern structure?
-2. **Testability (0-10)**: Can dependencies be mocked/stubbed easily?
-3. **Single Responsibility (0-10)**: Does it do one thing only?
-4. **Open/Closed Principle (0-10)**: Extensible without modification?
-5. **Documentation (0-10)**: Clear intent, descriptive naming?
+**Criterios** (de `checklists/pattern-evaluation.md`):
+1. **Corrección (0-10)**: ¿Coincide con la estructura canónica del patrón?
+2. **Testeabilidad (0-10)**: ¿Se pueden mockear/stubear las dependencias fácilmente?
+3. **Responsabilidad Única (0-10)**: ¿Hace una sola cosa?
+4. **Principio Abierto/Cerrado (0-10)**: ¿Es extensible sin modificación?
+5. **Documentación (0-10)**: ¿Intención clara, nombres descriptivos?
 
-**Scoring Guidelines**:
-- 9-10: Exemplary, reference-quality implementation
-- 7-8: Good, minor improvements possible
-- 5-6: Acceptable, notable issues to address
-- 3-4: Problematic, significant refactoring needed
-- 0-2: Incorrect or severely flawed
+**Guías de Puntuación**:
+- 9-10: Ejemplar, implementación de referencia
+- 7-8: Bueno, mejoras menores posibles
+- 5-6: Aceptable, problemas notables a resolver
+- 3-4: Problemático, refactorización significativa necesaria
+- 0-2: Incorrecto o severamente defectuoso
 
-**Issue Detection**:
-- Hard-coded dependencies (Singleton with new inside getInstance)
-- God classes (too many responsibilities)
-- Leaky abstractions (exposing internal structure)
-- Missing error handling
-- Poor naming (Strategy1, Strategy2 instead of descriptive names)
+**Detección de Problemas**:
+- Dependencias hardcodeadas (Singleton con new dentro de getInstance)
+- Clases dios (demasiadas responsabilidades)
+- Abstracciones con fugas (exponiendo estructura interna)
+- Falta de manejo de errores
+- Nombres pobres (Strategy1, Strategy2 en lugar de nombres descriptivos)
 
-## Output Formats
+## Formatos de Salida
 
-### Detection Mode (JSON)
+### Modo Detección (JSON)
 
 ```json
 {
@@ -241,7 +241,7 @@ ELSE IF pattern_implemented_incorrectly:
         "confidence": 0.85,
         "type": "custom",
         "signals": ["private constructor", "static getInstance", "private static instance"],
-        "note": "Consider using React Context instead for better testability"
+        "note": "Considera usar React Context en su lugar para mejor testeabilidad"
       }
     ],
     "observer": [
@@ -251,7 +251,7 @@ ELSE IF pattern_implemented_incorrectly:
         "confidence": 0.92,
         "type": "native",
         "implementation": "React useState + useEffect",
-        "note": "Correctly using React's built-in observer pattern"
+        "note": "Uso correcto del patrón Observer integrado de React"
       }
     ],
     "factory": [
@@ -280,64 +280,64 @@ ELSE IF pattern_implemented_incorrectly:
     }
   },
   "recommendations": [
-    "Consider replacing custom Singleton (api-client.ts) with React Context for better DI",
-    "Review Factory pattern (notification-factory.ts) - could be simplified with strategy pattern"
+    "Considera reemplazar el Singleton personalizado (api-client.ts) con React Context para mejor DI",
+    "Revisa el patrón Factory (notification-factory.ts) - podría simplificarse con el patrón Strategy"
   ]
 }
 ```
 
-### Suggestion Mode (Markdown)
+### Modo Sugerencia (Markdown)
 
 ```markdown
-# Design Pattern Suggestions
+# Sugerencias de Patrones de Diseño
 
-**Scope**: `src/payment/`
+**Alcance**: `src/payment/`
 **Stack**: React 18 + TypeScript + Stripe
-**Date**: 2026-01-21
+**Fecha**: 2026-01-21
 
 ---
 
-## High Priority
+## Alta Prioridad
 
-### 1. Strategy Pattern → `src/payment/processor.ts:45-89`
+### 1. Patrón Strategy → `src/payment/processor.ts:45-89`
 
-**Code Smell**: Switch statement on payment type (4 cases, 78 lines)
+**Code Smell**: Sentencia switch sobre tipo de pago (4 casos, 78 líneas)
 
-**Current Implementation** (lines 52-87):
+**Implementación Actual** (líneas 52-87):
 ```typescript
 switch (paymentType) {
   case 'credit':
-    // 20 lines of credit card logic
+    // 20 líneas de lógica de tarjeta de crédito
     break;
   case 'paypal':
-    // 15 lines of PayPal logic
+    // 15 líneas de lógica de PayPal
     break;
   case 'crypto':
-    // 18 lines of crypto logic
+    // 18 líneas de lógica de crypto
     break;
   case 'bank':
-    // 12 lines of bank transfer logic
+    // 12 líneas de lógica de transferencia bancaria
     break;
 }
 ```
 
-**Recommended (React-adapted Strategy)**:
+**Recomendado (Strategy adaptado a React)**:
 ```typescript
-// Define strategy interface
+// Definir interfaz de strategy
 interface PaymentStrategy {
   process: (amount: number) => Promise<PaymentResult>;
 }
 
-// Custom hooks as strategies
+// Hooks personalizados como strategies
 const useCreditPayment = (): PaymentStrategy => ({
-  process: async (amount) => { /* credit logic */ }
+  process: async (amount) => { /* lógica de crédito */ }
 });
 
 const usePaypalPayment = (): PaymentStrategy => ({
-  process: async (amount) => { /* PayPal logic */ }
+  process: async (amount) => { /* lógica de PayPal */ }
 });
 
-// Strategy selection hook
+// Hook de selección de strategy
 const usePaymentStrategy = (type: PaymentType): PaymentStrategy => {
   const strategies = {
     credit: useCreditPayment(),
@@ -348,7 +348,7 @@ const usePaymentStrategy = (type: PaymentType): PaymentStrategy => {
   return strategies[type];
 };
 
-// Usage in component
+// Uso en componente
 const PaymentForm = ({ type }: Props) => {
   const strategy = usePaymentStrategy(type);
   const handlePay = () => strategy.process(amount);
@@ -356,32 +356,32 @@ const PaymentForm = ({ type }: Props) => {
 };
 ```
 
-**Impact**:
-- **Complexity**: Reduces cyclomatic complexity from 12 to 2
-- **Extensibility**: New payment methods = new hook, no modification to existing code
-- **Testability**: Each strategy hook can be tested in isolation
-- **Effort**: ~2 hours (extract logic into hooks, add tests)
+**Impacto**:
+- **Complejidad**: Reduce la complejidad ciclomática de 12 a 2
+- **Extensibilidad**: Nuevos métodos de pago = nuevo hook, sin modificar código existente
+- **Testeabilidad**: Cada hook de strategy puede probarse de forma aislada
+- **Esfuerzo**: ~2 horas (extraer lógica en hooks, agregar tests)
 
 ---
 
-## Medium Priority
+## Prioridad Media
 
-### 2. Observer Pattern → `src/cart/CartManager.ts:23-156`
+### 2. Patrón Observer → `src/cart/CartManager.ts:23-156`
 
-**Code Smell**: Manual notification logic scattered across 8 methods
+**Code Smell**: Lógica de notificación manual dispersa en 8 métodos
 
-**Current**: Manual loops calling update functions
-**Recommended**: Use Zustand store (already in dependencies)
+**Actual**: Bucles manuales llamando funciones de actualización
+**Recomendado**: Usar Zustand store (ya está en dependencias)
 
 ```typescript
-// Instead of custom observer:
+// En lugar de observer personalizado:
 import create from 'zustand';
 
 interface CartStore {
   items: CartItem[];
   addItem: (item: CartItem) => void;
   removeItem: (id: string) => void;
-  // Zustand automatically notifies subscribers
+  // Zustand notifica automáticamente a los suscriptores
 }
 
 export const useCartStore = create<CartStore>((set) => ({
@@ -390,31 +390,31 @@ export const useCartStore = create<CartStore>((set) => ({
   removeItem: (id) => set((state) => ({ items: state.items.filter(i => i.id !== id) })),
 }));
 
-// Components auto-subscribe:
+// Los componentes se suscriben automáticamente:
 const CartDisplay = () => {
   const items = useCartStore((state) => state.items);
-  // Re-renders automatically on cart changes
+  // Se re-renderiza automáticamente con cambios del carrito
 };
 ```
 
-**Impact**:
-- **LOC**: Reduces from 156 to ~25 lines
-- **Stack-native**: Uses existing Zustand dependency
-- **Testability**: Zustand stores are easily tested
-- **Effort**: ~1.5 hours
+**Impacto**:
+- **LOC**: Reduce de 156 a ~25 líneas
+- **Nativo del stack**: Usa la dependencia existente de Zustand
+- **Testeabilidad**: Los stores de Zustand se prueban fácilmente
+- **Esfuerzo**: ~1.5 horas
 
 ---
 
-## Summary
+## Resumen
 
-- **Total suggestions**: 4
-- **High priority**: 2 (Strategy, Observer)
-- **Medium priority**: 2 (Builder, Facade)
-- **Estimated total effort**: ~6 hours
-- **Primary benefits**: Reduced complexity, improved testability, stack-native idioms
+- **Total de sugerencias**: 4
+- **Alta prioridad**: 2 (Strategy, Observer)
+- **Prioridad media**: 2 (Builder, Facade)
+- **Esfuerzo total estimado**: ~6 horas
+- **Beneficios principales**: Complejidad reducida, testeabilidad mejorada, idioms nativos del stack
 ```
 
-### Evaluation Mode (JSON)
+### Modo Evaluación (JSON)
 
 ```json
 {
@@ -432,134 +432,134 @@ const CartDisplay = () => {
   "details": {
     "correctness": {
       "score": 8,
-      "rationale": "Implements singleton structure correctly with private constructor and static getInstance",
-      "issues": ["Missing thread-safety consideration (not critical in JS single-threaded context)"]
+      "rationale": "Implementa la estructura Singleton correctamente con constructor privado y static getInstance",
+      "issues": ["Falta consideración de thread-safety (no crítico en el contexto single-threaded de JS)"]
     },
     "testability": {
       "score": 4,
-      "rationale": "Hard to mock or reset instance in tests",
+      "rationale": "Difícil de mockear o resetear la instancia en tests",
       "issues": [
-        "No reset method for test isolation",
-        "Static instance makes dependency injection impossible",
-        "Tests must run in specific order or share state"
+        "No hay método reset para aislamiento de tests",
+        "La instancia estática hace imposible la inyección de dependencias",
+        "Los tests deben ejecutarse en orden específico o compartir estado"
       ],
       "suggestions": [
-        "Add resetInstance() method for tests (with appropriate guards)",
-        "Consider using dependency injection instead"
+        "Agregar método resetInstance() para tests (con guardas apropiadas)",
+        "Considerar usar inyección de dependencias en su lugar"
       ]
     },
     "single_responsibility": {
       "score": 9,
-      "rationale": "Focuses solely on configuration management",
+      "rationale": "Se enfoca únicamente en la gestión de configuración",
       "issues": []
     },
     "open_closed": {
       "score": 7,
-      "rationale": "Configuration can be extended but requires modification for new sources",
-      "suggestions": ["Consider strategy pattern for configuration sources"]
+      "rationale": "La configuración puede extenderse pero requiere modificación para nuevas fuentes",
+      "suggestions": ["Considerar el patrón Strategy para fuentes de configuración"]
     },
     "documentation": {
       "score": 6,
-      "rationale": "Has JSDoc but missing rationale for singleton choice",
-      "suggestions": ["Document why singleton is chosen over DI", "Add usage examples"]
+      "rationale": "Tiene JSDoc pero falta la justificación de la elección de Singleton",
+      "suggestions": ["Documentar por qué se eligió Singleton sobre DI", "Agregar ejemplos de uso"]
     }
   },
   "recommendations": [
     {
       "priority": "high",
-      "suggestion": "Add test-friendly reset mechanism or refactor to use DI",
-      "rationale": "Current implementation makes testing difficult"
+      "suggestion": "Agregar mecanismo de reset amigable con tests o refactorizar para usar DI",
+      "rationale": "La implementación actual dificulta las pruebas"
     },
     {
       "priority": "medium",
-      "suggestion": "Document singleton rationale in JSDoc",
-      "rationale": "Team members should understand why global state is necessary here"
+      "suggestion": "Documentar la justificación del Singleton en JSDoc",
+      "rationale": "Los miembros del equipo deben entender por qué el estado global es necesario aquí"
     }
   ]
 }
 ```
 
-## Constraints & Guidelines
+## Restricciones y Directrices
 
-### Read-Only Analysis
-- **No modifications**: This skill only analyzes and suggests, never modifies code
-- **No file creation**: Does not generate refactored code files
-- **User decision**: All suggestions require explicit user approval before implementation
+### Análisis de Solo Lectura
+- **Sin modificaciones**: Este skill solo analiza y sugiere, nunca modifica código
+- **Sin creación de archivos**: No genera archivos de código refactorizado
+- **Decisión del usuario**: Todas las sugerencias requieren aprobación explícita del usuario antes de implementarse
 
-### Language Focus
-- **Primary**: TypeScript (`.ts`, `.tsx`)
-- **Secondary**: JavaScript (`.js`, `.jsx`)
-- **Exclusions**: Other languages (Python, Java, C#) not supported
+### Enfoque de Lenguaje
+- **Primario**: TypeScript (`.ts`, `.tsx`)
+- **Secundario**: JavaScript (`.js`, `.jsx`)
+- **Exclusiones**: Otros lenguajes (Python, Java, C#) no soportados
 
-### Pattern Coverage
+### Cobertura de Patrones
 - **Creational (5)**: Singleton, Factory Method, Abstract Factory, Builder, Prototype
 - **Structural (7)**: Adapter, Bridge, Composite, Decorator, Facade, Flyweight, Proxy
 - **Behavioral (11)**: Chain of Responsibility, Command, Iterator, Mediator, Memento, Observer, State, Strategy, Template Method, Visitor, Interpreter
 
-### Performance Considerations
-- **Large codebases (>500 files)**: Use `--scope` to limit scan to specific directories
-- **Parallel search**: Grep searches run independently for each pattern
-- **Caching**: Stack detection results cached per session to avoid redundant package.json reads
+### Consideraciones de Rendimiento
+- **Código bases grandes (>500 archivos)**: Usa `--scope` para limitar el escaneo a directorios específicos
+- **Búsqueda paralela**: Las búsquedas Grep se ejecutan independientemente para cada patrón
+- **Caché**: Los resultados de detección de stack se cachean por sesión para evitar lecturas redundantes de package.json
 
-## Usage Examples
+## Ejemplos de Uso
 
-### Basic Detection
+### Detección Básica
 ```bash
-# Detect all patterns in src/
+# Detectar todos los patrones en src/
 /design-patterns detect src/
 
-# Detect only creational patterns
+# Detectar solo patrones creational
 /design-patterns detect src/ --category=creational
 
-# Focus on specific pattern
+# Enfocarse en un patrón específico
 /design-patterns detect src/ --pattern=singleton
 ```
 
-### Targeted Suggestions
+### Sugerencias Dirigidas
 ```bash
-# Get suggestions for payment module
+# Obtener sugerencias para el módulo de pagos
 /design-patterns suggest src/payment/
 
-# Focus on specific smell
+# Enfocarse en un smell específico
 /design-patterns suggest src/ --smell=switch-on-type
 
-# High priority only
+# Solo alta prioridad
 /design-patterns suggest src/ --priority=high
 ```
 
-### Quality Evaluation
+### Evaluación de Calidad
 ```bash
-# Evaluate specific file
+# Evaluar archivo específico
 /design-patterns evaluate src/services/api-client.ts
 
-# Evaluate all singletons
+# Evaluar todos los singletons
 /design-patterns evaluate src/ --pattern=singleton
 
-# Full quality report
+# Reporte completo de calidad
 /design-patterns evaluate src/ --detailed
 ```
 
-## Integration with Other Skills
+## Integración con Otros Skills
 
-This skill can be inherited by:
-- `refactoring-specialist.md` → Provides pattern knowledge for refactoring
-- `code-reviewer.md` → Adds pattern detection to review process
-- `architecture-advisor.md` → Informs architectural decisions with pattern usage
+Este skill puede ser heredado por:
+- `refactoring-specialist.md` → Provee conocimiento de patrones para refactorización
+- `code-reviewer.md` → Agrega detección de patrones al proceso de revisión
+- `architecture-advisor.md` → Informa decisiones arquitectónicas con el uso de patrones
 
-## Reference Files
+## Archivos de Referencia
 
-- `reference/patterns-index.yaml` → Machine-readable index of 23 patterns with metadata
-- `reference/creational.md` → Creational patterns documentation
-- `reference/structural.md` → Structural patterns documentation
-- `reference/behavioral.md` → Behavioral patterns documentation
-- `signatures/detection-rules.yaml` → Regex patterns and heuristics for detection
-- `signatures/code-smells.yaml` → Mapping from code smells to applicable patterns
-- `signatures/stack-patterns.yaml` → Stack detection rules and native pattern equivalents
-- `checklists/pattern-evaluation.md` → Quality evaluation criteria and scoring guidelines
+- `reference/patterns-index.yaml` → Índice legible por máquina de 23 patrones con metadatos
+- `reference/creational.md` → Documentación de patrones Creational
+- `reference/structural.md` → Documentación de patrones Structural
+- `reference/behavioral.md` → Documentación de patrones Behavioral
+- `signatures/detection-rules.yaml` → Patrones regex y heurísticas para detección
+- `signatures/code-smells.yaml` → Mapeo de code smells a patrones aplicables
+- `signatures/stack-patterns.yaml` → Reglas de detección de stack y equivalentes nativos de patrones
+- `checklists/pattern-evaluation.md` → Criterios de evaluación de calidad y guías de puntuación
 
-## Version
+## Versión
 
-**Skill Version**: 1.0.0
-**Pattern Coverage**: 23 GoF patterns
-**Supported Stacks**: 8 (React, Angular, NestJS, Vue, Express, RxJS, Redux/Zustand, ORMs)
-**Last Updated**: 2026-01-21
+**Versión del Skill**: 1.0.0
+**Cobertura de Patrones**: 23 patrones GoF
+**Stacks Soportados**: 8 (React, Angular, NestJS, Vue, Express, RxJS, Redux/Zustand, ORMs)
+**Última Actualización**: 2026-01-21

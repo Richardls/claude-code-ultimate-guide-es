@@ -1,37 +1,37 @@
-# Watch List
+# Lista de seguimiento
 
-Resources monitored but not yet integrated into the guide. Event-driven re-evaluation (not time-based).
+Recursos monitoreados pero aún no integrados en la guía. Re-evaluación dirigida por eventos (no basada en tiempo).
 
-## Lifecycle
+## Ciclo de vida
 
 ```
-New resource → /eval-resource
-  Score >= 3 but not ready → Active Watch
-  Score < 3               → Dropped (or not listed)
+Nuevo recurso → /eval-resource
+  Puntuación >= 3 pero no listo → Seguimiento activo
+  Puntuación < 3               → Descartado (o no listado)
 
-Trigger reached → re-evaluation → Integrate (Graduated) / Drop (Dropped)
+Disparador alcanzado → re-evaluación → Integrar (Graduado) / Descartar (Descartado)
 ```
 
-## Active Watch
+## Seguimiento activo
 
-| Resource | Type | Added | Why Watching | Re-eval Trigger |
-|----------|------|-------|--------------|-----------------|
-| [save-webpage-to-obsidian](https://github.com/benoitvx/claude-skill-save-webpage-to-obsidian) | Skill | 2026-02-25 | Skill Claude Code qui archive des articles web dans un vault Obsidian (dual extraction: Chrome MCP + WebFetch). Pattern dual-strategy intéressant mais config hardcodée, sécurité non adressée, pas de métriques adoption. Score 2/5. | >200 stars GitHub |
-| [fp.dev](https://fp.dev/) | Tool | 2026-02-22 | Agent-native issue tracking pour Claude Code. Un vrai différentiateur (issues .md git-committables) mais adoption insuffisante, Apple Silicon only, redondant avec Tasks API. Score 2/5. | GitHub stars visibles + release cadence + write-up praticien en prod |
-| [ICM](https://github.com/rtk-ai/icm) | MCP | 2026-02-12 | Pre-v1 (1 star, 11 commits) | First release + >20 stars |
-| [System Prompts](https://github.com/x1xhlol/system-prompts-and-models-of-ai-tools) | Tool | 2026-01-26 | Redundant with official sources. Re-evaluated 2026-02-13 (Opus 4.6 update): still 2/5. | Anthropic confirms CLI prompts not published |
-| [o16g — Outcome Engineering](https://o16g.com/) | Manifesto | 2026-02-13 | Emerging framework by Cory Ondrejka (CTO Onebrief, co-creator Second Life, ex-VP Google/Meta). 16 principles for shifting from "code writing" to "outcome engineering". Honeycomb endorsement. No Claude Code-specific content yet. Memetic potential (naming follows i18n/k8s pattern). | Term adopted in >3 independent AI engineering resources OR author publishes tool-specific implementation |
+| Recurso | Tipo | Agregado | Por qué monitorear | Disparador de re-evaluación |
+|---------|------|----------|--------------------|-----------------------------|
+| [save-webpage-to-obsidian](https://github.com/benoitvx/claude-skill-save-webpage-to-obsidian) | Skill | 2026-02-25 | Skill de Claude Code que archiva artículos web en un vault de Obsidian (extracción dual: Chrome MCP + WebFetch). Patrón dual-strategy interesante pero config hardcodeada, seguridad no abordada, sin métricas de adopción. Puntuación 2/5. | >200 stars en GitHub |
+| [fp.dev](https://fp.dev/) | Tool | 2026-02-22 | Issue tracking agent-native para Claude Code. Un verdadero diferenciador (issues .md git-committables) pero adopción insuficiente, solo Apple Silicon, redundante con Tasks API. Puntuación 2/5. | Stars de GitHub visibles + cadencia de releases + write-up de practicante en producción |
+| [ICM](https://github.com/rtk-ai/icm) | MCP | 2026-02-12 | Pre-v1 (1 star, 11 commits) | Primera release + >20 stars |
+| [System Prompts](https://github.com/x1xhlol/system-prompts-and-models-of-ai-tools) | Tool | 2026-01-26 | Redundante con fuentes oficiales. Re-evaluado 2026-02-13 (actualización Opus 4.6): sigue en 2/5. | Anthropic confirma que los prompts del CLI no se publican |
+| [o16g — Outcome Engineering](https://o16g.com/) | Manifesto | 2026-02-13 | Framework emergente de Cory Ondrejka (CTO Onebrief, co-creador Second Life, ex-VP Google/Meta). 16 principios para pasar de "escribir código" a "ingeniería de resultados". Respaldo de Honeycomb. Sin contenido específico de Claude Code aún. Potencial memético (nomenclatura sigue patrón i18n/k8s). | Término adoptado en >3 recursos independientes de ingeniería IA O el autor publica implementación específica de herramientas |
 
-## Graduated
+## Graduados
 
-Resources that moved from watch to integrated in the guide.
+Recursos que pasaron de seguimiento a integrados en la guía.
 
-| Resource | Graduated | Evaluation |
-|----------|-----------|------------|
+| Recurso | Graduado | Evaluación |
+|---------|----------|------------|
 
-## Dropped
+## Descartados
 
-Resources removed from watch after re-evaluation.
+Recursos removidos del seguimiento después de re-evaluación.
 
-| Resource | Dropped | Reason |
-|----------|---------|--------|
+| Recurso | Descartado | Razón |
+|---------|-----------|-------|

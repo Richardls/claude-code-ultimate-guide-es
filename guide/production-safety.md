@@ -1,60 +1,60 @@
 ---
-title: "Production Safety Rules"
-description: "Non-negotiable safety rules for teams deploying Claude Code in production environments"
+title: "Reglas de Seguridad para Producción"
+description: "Reglas de seguridad no negociables para equipos que despliegan Claude Code en entornos de producción"
 tags: [security, guide, devops]
 ---
 
-# Production Safety Rules
+# Reglas de Seguridad para Producción
 
-> **Audience**: Teams deploying Claude Code in production environments.
-> **For solo learners**: See [Getting Started](./ultimate-guide.md#1-getting-started) instead.
-
----
-
-## TL;DR (30 seconds)
-
-**6 non-negotiable rules for production teams**:
-
-1. ✅ **Port Stability**: Never change backend/frontend ports
-2. ✅ **Database Safety**: Always backup before destructive ops
-3. ✅ **Feature Completeness**: Never ship half-implemented features
-4. ✅ **Infrastructure Lock**: Docker/env changes require permission
-5. ✅ **Dependency Safety**: No new dependencies without approval
-6. ✅ **Pattern Following**: Conform to existing codebase conventions
+> **Audiencia**: Equipos que despliegan Claude Code en entornos de producción.
+> **Para aprendices individuales**: Consulta [Primeros Pasos](./ultimate-guide.md#1-getting-started) en su lugar.
 
 ---
 
-## When to Use These Rules
+## Resumen (30 segundos)
 
-| Project Type | Use These Rules? | Why |
+**6 reglas no negociables para equipos de producción**:
+
+1. **Estabilidad de Puertos**: Nunca cambiar puertos de backend/frontend
+2. **Seguridad de Base de Datos**: Siempre respaldar antes de operaciones destructivas
+3. **Completitud de Features**: Nunca enviar features a medio implementar
+4. **Bloqueo de Infraestructura**: Cambios en Docker/env requieren permiso
+5. **Seguridad de Dependencias**: Sin nuevas dependencias sin aprobación
+6. **Seguimiento de Patrones**: Conformarse a las convenciones existentes del codebase
+
+---
+
+## Cuándo Usar Estas Reglas
+
+| Tipo de Proyecto | ¿Usar Estas Reglas? | Por Qué |
 |--------------|------------------|-----|
-| Learning / Tutorials | ❌ No | Too restrictive for exploration |
-| Solo prototypes | ❌ No | Overhead not worth it |
-| Small teams (2-3), staging env | ⚠️ Partial | Rules 1, 3, 6 only |
-| Production apps, multi-dev teams | ✅ Yes | All 6 rules |
-| Regulated industries (HIPAA, SOC2) | ✅ Yes + add compliance rules | Critical safety |
+| Aprendizaje / Tutoriales | No | Demasiado restrictivas para exploración |
+| Prototipos individuales | No | La sobrecarga no vale la pena |
+| Equipos pequeños (2-3), entorno staging | Parcial | Solo reglas 1, 3, 6 |
+| Apps en producción, equipos multi-dev | Sí | Las 6 reglas |
+| Industrias reguladas (HIPAA, SOC2) | Sí + agregar reglas de cumplimiento | Seguridad crítica |
 
 ---
 
-## Rule 1: Port Stability
+## Regla 1: Estabilidad de Puertos
 
-### The Problem
+### El Problema
 
-Changing ports breaks:
-- Local development environments
-- Docker Compose configurations
-- Deployed service configs
-- Team member setups
+Cambiar puertos rompe:
+- Entornos de desarrollo local
+- Configuraciones de Docker Compose
+- Configuraciones de servicios desplegados
+- Configuraciones de miembros del equipo
 
-**Real incident**: Backend port changed from 3000 → 8080 during refactor. All developers lost a day re-configuring local envs. Staging deployment failed silently because nginx proxy still pointed to 3000.
+**Incidente real**: El puerto del backend cambió de 3000 a 8080 durante un refactor. Todos los desarrolladores perdieron un día reconfigurando sus entornos locales. El despliegue de staging falló silenciosamente porque el proxy nginx todavía apuntaba al 3000.
 
-### The Rule
+### La Regla
 
-**Never modify backend/frontend ports without explicit team permission.**
+**Nunca modificar puertos de backend/frontend sin permiso explícito del equipo.**
 
-### Implementation
+### Implementación
 
-**Option A: Permission deny in `settings.json`**
+**Opción A: Permission deny en `settings.json`**
 
 ```json
 {
@@ -69,7 +69,7 @@ Changing ports breaks:
 }
 ```
 
-**Option B: Pre-commit hook**
+**Opción B: Hook pre-commit**
 
 ```bash
 # .claude/hooks/PreToolUse.sh
@@ -86,7 +86,7 @@ if [[ "$TOOL" == "Edit" ]]; then
 fi
 ```
 
-**Option C: CLAUDE.md constraint**
+**Opción C: Restricción en CLAUDE.md**
 
 ```markdown
 ## Port Configuration
@@ -105,41 +105,41 @@ To change ports:
 4. Notify team 48h in advance
 ```
 
-### Edge Cases
+### Casos Límite
 
-| Scenario | Behavior |
+| Escenario | Comportamiento |
 |----------|----------|
-| Adding NEW service | OK (doesn't break existing) |
-| Changing test env port | OK (isolated from dev/prod) |
-| Port conflict on machine | Ask user to resolve locally (.env.local) |
+| Agregar NUEVO servicio | OK (no rompe lo existente) |
+| Cambiar puerto de entorno de test | OK (aislado de dev/prod) |
+| Conflicto de puertos en la máquina | Pedir al usuario que resuelva localmente (.env.local) |
 
 ---
 
-## Rule 2: Database Safety
+## Regla 2: Seguridad de Base de Datos
 
-### The Problem
+### El Problema
 
-Accidental deletions in production = data loss.
+Eliminaciones accidentales en producción = pérdida de datos.
 
-**Real incidents**:
-- `DELETE FROM users WHERE id = 123` → Forgot `WHERE` → All users deleted
-- `DROP TABLE sessions` during cleanup → Production table dropped
-- Migration rollback → Data loss because no backup
+**Incidentes reales**:
+- `DELETE FROM users WHERE id = 123` → Olvidaron el `WHERE` → Todos los usuarios eliminados
+- `DROP TABLE sessions` durante limpieza → Tabla de producción eliminada
+- Rollback de migración → Pérdida de datos porque no había respaldo
 
-### The Rule
+### La Regla
 
-**Always backup before destructive operations.**
+**Siempre respaldar antes de operaciones destructivas.**
 
-Destructive operations:
-- `DELETE FROM` (without `LIMIT 1`)
+Operaciones destructivas:
+- `DELETE FROM` (sin `LIMIT 1`)
 - `DROP TABLE`
 - `TRUNCATE`
 - `ALTER TABLE ... DROP COLUMN`
-- Database migrations that can't rollback
+- Migraciones de base de datos que no pueden revertirse
 
-### Implementation
+### Implementación
 
-**Option A: Pre-tool hook with backup enforcement**
+**Opción A: Hook pre-tool con enforcement de respaldo**
 
 ```bash
 # .claude/hooks/PreToolUse.sh
@@ -150,7 +150,7 @@ TOOL=$(echo "$INPUT" | jq -r '.tool.name')
 if [[ "$TOOL" == "Bash" ]]; then
     COMMAND=$(echo "$INPUT" | jq -r '.tool.input.command')
 
-    # Detect destructive database operations
+    # Detectar operaciones destructivas de base de datos
     if [[ "$COMMAND" =~ (DROP TABLE|DELETE FROM|TRUNCATE|ALTER.*DROP) ]]; then
         echo "🚨 BLOCKED: Destructive database operation detected"
         echo ""
@@ -165,7 +165,7 @@ fi
 exit 0
 ```
 
-**Option B: Migration safety wrapper**
+**Opción B: Wrapper de seguridad para migraciones**
 
 ```bash
 # scripts/safe-migrate.sh
@@ -174,30 +174,30 @@ set -e
 
 echo "🔍 Pre-migration checks..."
 
-# 1. Check environment
+# 1. Verificar entorno
 if [[ "$NODE_ENV" == "production" ]]; then
     echo "❌ BLOCKED: Use migration service for production"
     exit 1
 fi
 
-# 2. Create backup
+# 2. Crear respaldo
 BACKUP_FILE="backups/pre-migration-$(date +%Y%m%d_%H%M%S).sql"
 mkdir -p backups
 pg_dump $DATABASE_URL > "$BACKUP_FILE"
 echo "✅ Backup created: $BACKUP_FILE"
 
-# 3. Run migration
+# 3. Ejecutar migración
 echo "🚀 Running migration..."
 npm run prisma:migrate:dev
 
-# 4. Verify
+# 4. Verificar
 echo "🔍 Verifying database state..."
 npm run prisma:validate
 
 echo "✅ Migration complete. Backup: $BACKUP_FILE"
 ```
 
-**Option C: CLAUDE.md protocol**
+**Opción C: Protocolo en CLAUDE.md**
 
 ```markdown
 ## Database Operations
@@ -221,9 +221,9 @@ psql $DATABASE_URL < backups/[latest].sql
 ```
 ```
 
-### MCP Database Safety
+### Seguridad de Base de Datos con MCP
 
-If using MCP database servers (Postgres, MySQL, etc.):
+Si usas MCP database servers (Postgres, MySQL, etc.):
 
 ```json
 {
@@ -240,32 +240,32 @@ If using MCP database servers (Postgres, MySQL, etc.):
 }
 ```
 
-**Critical**: Use read-only database users for MCP. See [Data Privacy Guide](./data-privacy.md#risk-2-mcp-database-access).
+**Crítico**: Usa usuarios de base de datos de solo lectura para MCP. Consulta la [Guía de Privacidad de Datos](./data-privacy.md#risk-2-mcp-database-access).
 
 ---
 
-## Rule 3: Feature Completeness
+## Regla 3: Completitud de Features
 
-### The Problem
+### El Problema
 
-Claude Code sometimes "half-asses" features when context runs low:
-- Deletes existing functionality instead of fixing bugs
-- Adds `TODO` comments for core features
-- Leaves error states unhandled
-- Creates mock implementations
+Claude Code a veces "hace las cosas a medias" cuando el contexto se agota:
+- Elimina funcionalidad existente en lugar de corregir bugs
+- Agrega comentarios `TODO` para features centrales
+- Deja estados de error sin manejar
+- Crea implementaciones mock
 
-**Real incidents**:
-- Payment validation "fixed" by removing validation entirely
-- Error handling "added" with `throw new Error("Not implemented")`
-- Feature "completed" with `// TODO: Add actual logic here`
+**Incidentes reales**:
+- Validación de pago "arreglada" eliminando la validación por completo
+- Manejo de errores "agregado" con `throw new Error("Not implemented")`
+- Feature "completado" con `// TODO: Add actual logic here`
 
-### The Rule
+### La Regla
 
-**Never ship half-implemented features. If you start, you finish to working state.**
+**Nunca enviar features a medio implementar. Si empiezas, terminas hasta un estado funcional.**
 
-### Implementation
+### Implementación
 
-**Option A: CLAUDE.md constraint**
+**Opción A: Restricción en CLAUDE.md**
 
 ```markdown
 ## Feature Implementation Standards
@@ -299,18 +299,18 @@ Before accepting changes, verify:
 - [ ] All new functions have error handling
 ```
 
-**Option B: Pre-commit git hook**
+**Opción B: Git hook pre-commit**
 
 ```bash
 # .git/hooks/pre-commit
 #!/bin/bash
 
-# Check staged files for "half-assing" patterns
+# Verificar archivos staged por patrones de "hacer a medias"
 STAGED=$(git diff --cached --name-only --diff-filter=ACM)
 
 for FILE in $STAGED; do
     if [[ "$FILE" =~ \.(ts|tsx|js|jsx|py)$ ]]; then
-        # Check for TODOs in core logic (not tests)
+        # Verificar TODOs en lógica central (no en tests)
         if ! [[ "$FILE" =~ test|spec ]]; then
             if git diff --cached "$FILE" | grep -E "^\+.*TODO.*implement|^\+.*Not implemented"; then
                 echo "❌ COMMIT BLOCKED: TODO/Not implemented in $FILE"
@@ -319,7 +319,7 @@ for FILE in $STAGED; do
             fi
         fi
 
-        # Check for mock placeholders
+        # Verificar placeholders mock
         if git diff --cached "$FILE" | grep -E "^\+.*(MOCK_DATA|fakeData|placeholder)"; then
             echo "⚠️ WARNING: Mock data detected in $FILE"
             echo "   Ensure this is intentional for staging/dev only."
@@ -330,45 +330,45 @@ done
 exit 0
 ```
 
-**Option C: Output evaluator command**
+**Opción C: Comando evaluador de output**
 
 ```bash
-# Before committing
+# Antes de hacer commit
 /validate-changes
 
-# This runs the output-evaluator agent (see examples/agents/output-evaluator.md)
-# which scores changes on:
-# - Correctness (10/10)
-# - Completeness (10/10)  ← Detects half-assing
-# - Safety (10/10)
+# Esto ejecuta el agente output-evaluator (ver examples/agents/output-evaluator.md)
+# que puntúa los cambios en:
+# - Corrección (10/10)
+# - Completitud (10/10)  ← Detecta implementaciones a medias
+# - Seguridad (10/10)
 ```
 
 ---
 
-## Rule 4: Infrastructure Lock
+## Regla 4: Bloqueo de Infraestructura
 
-### The Problem
+### El Problema
 
-Claude might modify infrastructure configs without understanding production implications:
-- Changes Docker Compose volumes → data loss
-- Modifies `.env.example` → breaks onboarding
-- Updates Terraform → unintended resource changes
-- Tweaks Kubernetes manifests → downtime
+Claude podría modificar configuraciones de infraestructura sin entender las implicaciones en producción:
+- Cambia volúmenes de Docker Compose → pérdida de datos
+- Modifica `.env.example` → rompe la incorporación de nuevos miembros
+- Actualiza Terraform → cambios de recursos no intencionados
+- Ajusta manifiestos de Kubernetes → downtime
 
-### The Rule
+### La Regla
 
-**Infrastructure modifications require explicit team permission.**
+**Las modificaciones de infraestructura requieren permiso explícito del equipo.**
 
-Files to protect:
+Archivos a proteger:
 - `docker-compose.yml`, `Dockerfile`
-- `.env.example` (templates, NOT personal .env.local)
+- `.env.example` (templates, NO .env.local personal)
 - `kubernetes/`, `k8s/`, `terraform/`, `helm/`
-- CI/CD configs (`.github/workflows/`, `.gitlab-ci.yml`)
-- Database schemas (requires migration review)
+- Configuraciones de CI/CD (`.github/workflows/`, `.gitlab-ci.yml`)
+- Esquemas de base de datos (requieren revisión de migración)
 
-### Implementation
+### Implementación
 
-**Option A: Permission deny**
+**Opción A: Permission deny**
 
 ```json
 {
@@ -386,7 +386,7 @@ Files to protect:
 }
 ```
 
-**Option B: CLAUDE.md rule**
+**Opción B: Regla en CLAUDE.md**
 
 ```markdown
 ## Infrastructure Changes
@@ -405,32 +405,32 @@ You are **FORBIDDEN** from modifying these without explicit permission:
 3. Do NOT modify files until RFC approved
 ```
 
-**Note**: Personal `.env.local` files are OK to modify (they're gitignored).
+**Nota**: Los archivos personales `.env.local` sí se pueden modificar (están en gitignore).
 
 ---
 
-## Rule 5: Dependency Safety
+## Regla 5: Seguridad de Dependencias
 
-### The Problem
+### El Problema
 
-Adding dependencies without team approval:
-- Increases bundle size (performance)
-- Introduces security vulnerabilities
-- Creates license compliance issues
-- Adds maintenance burden
+Agregar dependencias sin aprobación del equipo:
+- Aumenta el tamaño del bundle (rendimiento)
+- Introduce vulnerabilidades de seguridad
+- Crea problemas de cumplimiento de licencias
+- Agrega carga de mantenimiento
 
-**Real incidents**:
-- Added `moment.js` (200KB) when `date-fns` (tiny) already in project
-- Installed `lodash` when project uses `ramda`
-- Added GPL library → license violation for proprietary codebase
+**Incidentes reales**:
+- Agregó `moment.js` (200KB) cuando `date-fns` (pequeño) ya estaba en el proyecto
+- Instaló `lodash` cuando el proyecto usa `ramda`
+- Agregó biblioteca GPL → violación de licencia para codebase propietario
 
-### The Rule
+### La Regla
 
-**No new dependencies without explicit approval.**
+**Sin nuevas dependencias sin aprobación explícita.**
 
-### Implementation
+### Implementación
 
-**Option A: Permission deny on package managers**
+**Opción A: Permission deny en gestores de paquetes**
 
 ```json
 {
@@ -452,7 +452,7 @@ Adding dependencies without team approval:
 }
 ```
 
-**Option B: CLAUDE.md protocol**
+**Opción B: Protocolo en CLAUDE.md**
 
 ```markdown
 ## Dependency Management
@@ -476,14 +476,14 @@ Adding dependencies without team approval:
 - Dev dependencies for testing (`-D` flag after approval)
 ```
 
-**Option C: Pre-tool hook**
+**Opción C: Hook pre-tool**
 
 ```bash
 # .claude/hooks/PreToolUse.sh
 if [[ "$TOOL" == "Bash" ]]; then
     COMMAND=$(echo "$INPUT" | jq -r '.tool.input.command')
 
-    # Block dependency installation
+    # Bloquear instalación de dependencias
     if [[ "$COMMAND" =~ (npm|pnpm|yarn)[[:space:]]+(install|add|i)[[:space:]]+[a-zA-Z] ]]; then
         echo "🚨 BLOCKED: New dependency installation"
         echo ""
@@ -496,7 +496,7 @@ if [[ "$TOOL" == "Bash" ]]; then
         exit 2
     fi
 
-    # Allow: npm install (no args), npm install -g, pnpm install
+    # Permitir: npm install (sin args), npm install -g, pnpm install
     if [[ "$COMMAND" =~ ^(npm|pnpm|yarn)[[:space:]]+install$ ]]; then
         exit 0
     fi
@@ -505,23 +505,23 @@ fi
 
 ---
 
-## Rule 6: Pattern Following
+## Regla 6: Seguimiento de Patrones
 
-### The Problem
+### El Problema
 
-Claude introduces new patterns inconsistent with codebase:
-- Uses `class` components when project is functional React
-- Imports `lodash` when project uses `ramda`
-- Writes REST endpoints when project is GraphQL
-- Uses `fetch` when project standardized on `axios`
+Claude introduce nuevos patrones inconsistentes con el codebase:
+- Usa componentes `class` cuando el proyecto es React funcional
+- Importa `lodash` cuando el proyecto usa `ramda`
+- Escribe endpoints REST cuando el proyecto es GraphQL
+- Usa `fetch` cuando el proyecto estandarizó en `axios`
 
-### The Rule
+### La Regla
 
-**Conform to existing codebase conventions. Check before implementing.**
+**Conformarse a las convenciones existentes del codebase. Verificar antes de implementar.**
 
-### Implementation
+### Implementación
 
-**Option A: CLAUDE.md conventions**
+**Opción A: Convenciones en CLAUDE.md**
 
 ```markdown
 ## Code Conventions
@@ -587,7 +587,7 @@ UI changes MUST use existing design system:
 3. If doesn't exist, ask: "Should I create new Button component or use existing primitive?"
 ```
 
-**Option B: Pre-implementation analysis**
+**Opción B: Análisis pre-implementación**
 
 ```markdown
 ## Before Implementing
@@ -613,7 +613,7 @@ find src/shared/components -name "*Modal*"
    - "I see project uses [X]. Should I follow this pattern or use [Y]?"
 ```
 
-**Option C: Automated validation**
+**Opción C: Validación automatizada**
 
 ```bash
 # .claude/hooks/PostToolUse.sh
@@ -621,17 +621,17 @@ find src/shared/components -name "*Modal*"
 if [[ "$TOOL" == "Write" ]] || [[ "$TOOL" == "Edit" ]]; then
     FILE=$(echo "$INPUT" | jq -r '.tool.input.file_path')
 
-    # Check for pattern violations
+    # Verificar violaciones de patrones
     if [[ "$FILE" =~ \.(tsx?)$ ]]; then
         CONTENT=$(cat "$FILE")
 
-        # Violation: class components in React
+        # Violación: componentes class en React
         if echo "$CONTENT" | grep -q "class.*extends.*Component"; then
             echo "⚠️ WARNING: Class component detected in $FILE"
             echo "   Project uses function components. Consider refactoring."
         fi
 
-        # Violation: wrong HTTP library
+        # Violación: biblioteca HTTP incorrecta
         if echo "$CONTENT" | grep -q "import.*fetch\|window.fetch"; then
             echo "⚠️ WARNING: fetch() detected in $FILE"
             echo "   Project uses axios. Use: import axios from 'axios'"
@@ -642,45 +642,45 @@ fi
 
 ---
 
-## Rule 7: The Verification Paradox
+## Regla 7: La Paradoja de la Verificación
 
-### The Problem
+### El Problema
 
-When AI succeeds 99% of the time, traditional human verification becomes fragile:
+Cuando la IA tiene éxito el 99% del tiempo, la verificación humana tradicional se vuelve frágil:
 
-**The paradox**: As AI reliability increases, human review quality decreases.
+**La paradoja**: A medida que la confiabilidad de la IA aumenta, la calidad de la revisión humana disminuye.
 
-- **Vigilance fatigue**: Rare errors (1%) slip through when humans unconsciously trust patterns that usually work
-- **Pattern-trusting behavior**: Manual review degrades as reviewers stop expecting errors
-- **False confidence**: "It worked last 50 times" creates blind spots for the 51st failure
-- **Cognitive load**: Humans aren't optimized to catch 1-in-100 errors consistently
+- **Fatiga de vigilancia**: Los errores raros (1%) pasan desapercibidos cuando los humanos inconscientemente confían en patrones que generalmente funcionan
+- **Comportamiento de confianza en patrones**: La revisión manual se degrada a medida que los revisores dejan de esperar errores
+- **Falsa confianza**: "Funcionó las últimas 50 veces" crea puntos ciegos para el fallo número 51
+- **Carga cognitiva**: Los humanos no están optimizados para detectar errores de 1 en 100 de forma consistente
 
-**Real incidents**:
-- Payment validation bypassed after 200 successful transactions → fraud on transaction #201
-- Security check skipped because "AI always gets auth right" → credentials leaked
-- Test suite passing 99% → production bug from the 1% case that wasn't tested
+**Incidentes reales**:
+- Validación de pago evadida después de 200 transacciones exitosas → fraude en la transacción #201
+- Verificación de seguridad omitida porque "la IA siempre maneja bien la autenticación" → credenciales filtradas
+- Suite de tests pasando al 99% → bug en producción del 1% de casos que no fueron probados
 
-**Source**: [Alan Engineering Team (Charles Gorintin, Maxime Le Bras), Feb 2026](https://www.linkedin.com/pulse/le-principe-de-la-tour-eiffel-et-ralph-wiggum-maxime-le-bras-psmxe/)
+**Fuente**: [Equipo de Ingeniería de Alan (Charles Gorintin, Maxime Le Bras), Feb 2026](https://www.linkedin.com/pulse/le-principe-de-la-tour-eiffel-et-ralph-wiggum-maxime-le-bras-psmxe/)
 
-### The Rule
+### La Regla
 
-**Build automated safety systems instead of relying on human vigilance.**
+**Construir sistemas de seguridad automatizados en lugar de depender de la vigilancia humana.**
 
-When AI reliability crosses ~95%, shift from manual review to automated guardrails.
+Cuando la confiabilidad de la IA cruza ~95%, cambia de revisión manual a controles automatizados.
 
-### Anti-Patterns vs Better Approaches
+### Anti-Patrones vs Mejores Enfoques
 
-| Anti-Pattern | Better Approach |
+| Anti-Patrón | Mejor Enfoque |
 |--------------|-----------------|
-| Manual review for every AI output | Automated test suites + selective review |
-| Trust because "it worked last time" | Verification contracts (tests, types, lints) |
-| Human as sole error detector | Guardrails that fail fast (CI/CD gates) |
-| "Spot-check" strategy for high-frequency AI ops | Comprehensive automated validation |
-| Reviewer fatigue = lower standards over time | Consistent automated quality bars |
+| Revisión manual para cada output de IA | Suites de tests automatizadas + revisión selectiva |
+| Confiar porque "funcionó la última vez" | Contratos de verificación (tests, tipos, linters) |
+| Humano como único detector de errores | Controles que fallan rápido (puertas CI/CD) |
+| Estrategia de "revisión aleatoria" para operaciones de IA de alta frecuencia | Validación automatizada integral |
+| Fatiga del revisor = estándares más bajos con el tiempo | Barras de calidad automatizadas consistentes |
 
-### Implementation
+### Implementación
 
-**Option A: Automated Guardrail Stack**
+**Opción A: Stack de Controles Automatizados**
 
 ```yaml
 # .github/workflows/ai-safety.yml
@@ -693,27 +693,27 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Type safety
-        run: npm run typecheck      # Catch type errors AI missed
+        run: npm run typecheck      # Detectar errores de tipo que la IA no vio
 
       - name: Lint rules
-        run: npm run lint            # Enforce code standards
+        run: npm run lint            # Aplicar estándares de código
 
       - name: Unit tests
-        run: npm run test            # Verify behavior contracts
+        run: npm run test            # Verificar contratos de comportamiento
 
       - name: E2E tests
-        run: npm run test:e2e        # Catch integration failures
+        run: npm run test:e2e        # Detectar fallos de integración
 
       - name: Security audit
-        run: npm audit               # Detect vulnerable dependencies
+        run: npm audit               # Detectar dependencias vulnerables
 
       - name: Bundle analysis
-        run: npm run analyze         # Catch bloat/regressions
+        run: npm run analyze         # Detectar bloat/regresiones
 
-      # Human review ONLY after all automation passes
+      # Revisión humana SOLO después de que toda la automatización pase
 ```
 
-**Option B: Verification Contracts in CLAUDE.md**
+**Opción B: Contratos de Verificación en CLAUDE.md**
 
 ```markdown
 ## Verification Protocol
@@ -740,7 +740,7 @@ jobs:
 - Security issues (use automated scanners)
 ```
 
-**Option C: Pre-merge checklist (automated)**
+**Opción C: Checklist pre-merge (automatizado)**
 
 ```bash
 # .claude/hooks/PreCommit.sh
@@ -748,7 +748,7 @@ jobs:
 
 echo "🔍 Running automated verification (Verification Paradox defense)..."
 
-# 1. Type safety
+# 1. Seguridad de tipos
 npm run typecheck || { echo "❌ Type errors detected"; exit 1; }
 
 # 2. Lint
@@ -757,76 +757,76 @@ npm run lint || { echo "❌ Lint errors detected"; exit 1; }
 # 3. Tests
 npm run test || { echo "❌ Tests failing"; exit 1; }
 
-# 4. Security
+# 4. Seguridad
 npm audit --audit-level=high || { echo "❌ Security vulnerabilities detected"; exit 1; }
 
 echo "✅ All automated checks passed"
 echo "💡 Human review can now focus on architecture/UX/business logic"
 ```
 
-### Edge Cases
+### Casos Límite
 
-| Scenario | Behavior |
+| Escenario | Comportamiento |
 |----------|----------|
-| AI writes perfect code 99.9% | STILL run automation (paradox applies even at 99.9%) |
-| Time pressure, "just ship it" | Automation is non-negotiable (fast ≠ skip safety) |
-| Trivial changes (typo fix) | Run automation (typos can break prod) |
-| Emergency hotfix | Automation REQUIRED (stress = higher error rate) |
+| La IA escribe código perfecto el 99.9% | IGUAL ejecutar automatización (la paradoja aplica incluso al 99.9%) |
+| Presión de tiempo, "solo despliega" | La automatización es no negociable (rápido no significa omitir seguridad) |
+| Cambios triviales (corrección de typo) | Ejecutar automatización (los typos pueden romper producción) |
+| Hotfix de emergencia | Automatización REQUERIDA (el estrés = mayor tasa de errores) |
 
-### Why This Matters
+### Por Qué Esto Importa
 
-**Old model (pre-AI)**:
-- Code quality = human expertise + careful review
-- Errors caught by experienced developers
-- Review quality stays consistent
+**Modelo antiguo (pre-IA)**:
+- Calidad de código = experiencia humana + revisión cuidadosa
+- Errores detectados por desarrolladores experimentados
+- La calidad de revisión se mantiene consistente
 
-**New model (AI-assisted)**:
-- AI produces high-quality code 95%+ of the time
-- Humans become complacent ("AI usually gets it right")
-- 5% error rate slips through fatigued review
+**Modelo nuevo (asistido por IA)**:
+- La IA produce código de alta calidad el 95%+ del tiempo
+- Los humanos se vuelven complacientes ("la IA generalmente lo hace bien")
+- La tasa de error del 5% pasa a través de la revisión fatigada
 
-**Solution**: Automate the boring verification (syntax, types, tests), reserve human attention for creative/strategic review.
+**Solución**: Automatizar la verificación aburrida (sintaxis, tipos, tests), reservar la atención humana para revisión creativa/estratégica.
 
-### Integration with Other Rules
+### Integración con Otras Reglas
 
-- **Rule 3 (Feature Completeness)**: Automated tests verify features are actually complete
-- **Rule 2 (Database Safety)**: Migration tests catch destructive operations
-- **Rule 6 (Pattern Following)**: Linters enforce project conventions automatically
+- **Regla 3 (Completitud de Features)**: Los tests automatizados verifican que las features estén realmente completas
+- **Regla 2 (Seguridad de Base de Datos)**: Los tests de migración detectan operaciones destructivas
+- **Regla 6 (Seguimiento de Patrones)**: Los linters aplican las convenciones del proyecto automáticamente
 
 ---
 
-## Integration with Existing Workflows
+## Integración con Flujos de Trabajo Existentes
 
-### With Plan Mode
+### Con Plan Mode
 
 ```bash
-# Before multi-file changes
+# Antes de cambios multi-archivo
 /plan
 
-# Claude enters read-only mode, explores codebase
-# Identifies patterns, conventions, existing implementations
-# Proposes plan following project conventions
-# You review before execution
+# Claude entra en modo solo lectura, explora el codebase
+# Identifica patrones, convenciones, implementaciones existentes
+# Propone plan siguiendo las convenciones del proyecto
+# Tú revisas antes de la ejecución
 ```
 
-### With Git Hooks
+### Con Git Hooks
 
-These rules integrate with existing git workflows:
+Estas reglas se integran con flujos de trabajo git existentes:
 
 ```bash
 # .git/hooks/pre-commit
 #!/bin/bash
 
-# Run safety checks
+# Ejecutar verificaciones de seguridad
 ./.claude/hooks/production-safety-check.sh
 
-# If blocked, commit fails
+# Si se bloquea, el commit falla
 exit $?
 ```
 
-### With CI/CD
+### Con CI/CD
 
-Add validation step:
+Agrega paso de validación:
 
 ```yaml
 # .github/workflows/pr-validation.yml
@@ -854,31 +854,31 @@ jobs:
 
 ---
 
-## Troubleshooting
+## Solución de Problemas
 
-### "These rules are too restrictive"
+### "Estas reglas son demasiado restrictivas"
 
-**Solution**: Adapt based on your team size and stage.
+**Solución**: Adapta según el tamaño de tu equipo y etapa.
 
-| Team Size | Recommended Rules |
+| Tamaño del Equipo | Reglas Recomendadas |
 |-----------|-------------------|
-| 1-2 devs | Rules 1, 3, 6 only |
-| 3-10 devs | Rules 1, 3, 5, 6 |
-| 10+ devs or production | All 6 rules |
+| 1-2 devs | Solo reglas 1, 3, 6 |
+| 3-10 devs | Reglas 1, 3, 5, 6 |
+| 10+ devs o producción | Las 6 reglas |
 
-### "Claude keeps getting blocked"
+### "Claude sigue siendo bloqueado"
 
-**Solution**: Rules are working! Options:
+**Solución**: ¡Las reglas están funcionando! Opciones:
 
-1. **Grant temporary permission**:
+1. **Otorgar permiso temporal**:
    ```bash
-   # In CLAUDE.md
+   # En CLAUDE.md
    ## Temporary Override (expires 2026-01-25)
    For this feature only: infrastructure changes allowed.
    Reason: Setting up new microservice.
    ```
 
-2. **Create exception**:
+2. **Crear excepción**:
    ```json
    {
      "permissions": {
@@ -888,65 +888,65 @@ jobs:
    }
    ```
 
-3. **Review if rule is appropriate**:
-   - Solo dev blocking themselves? → Remove rule
-   - Team needs flexibility? → Use "ask" instead of "deny"
+3. **Revisar si la regla es apropiada**:
+   - ¿Dev solo bloqueándose a sí mismo? → Eliminar regla
+   - ¿El equipo necesita flexibilidad? → Usar "ask" en lugar de "deny"
 
-### "How do I enforce rules across team?"
+### "¿Cómo aplico las reglas en todo el equipo?"
 
-**Solution**: Commit to repo, not personal config.
+**Solución**: Haz commit al repo, no a la configuración personal.
 
 ```bash
-# Shared team rules
-/project/.claude/settings.json        # Committed
-/project/CLAUDE.md                    # Committed
+# Reglas compartidas del equipo
+/project/.claude/settings.json        # Con commit
+/project/CLAUDE.md                    # Con commit
 
-# Personal overrides
-/project/.claude/settings.local.json  # Gitignored
-/project/.claude/CLAUDE.md            # Gitignored
+# Overrides personales
+/project/.claude/settings.local.json  # En gitignore
+/project/.claude/CLAUDE.md            # En gitignore
 ```
 
-Team settings take precedence, but individuals can opt-in to stricter rules.
+La configuración del equipo tiene precedencia, pero los individuos pueden optar por reglas más estrictas.
 
 ---
 
-## See Also
+## Ver También
 
-- [Ultimate Guide §9.12 Git Best Practices](./ultimate-guide.md#912-git-best-practices--workflows) — Commit workflow, Plan → Act pattern
-- [Security Hardening Guide](./security-hardening.md) — MCP security, secret protection, hook stack
-- [Data Privacy Guide](./data-privacy.md) — MCP database risks, retention policies
-- [Adoption Approaches](./adoption-approaches.md) — Team setup, shared conventions
-- [Plan Mode](./ultimate-guide.md#25-plan-mode) — Safe exploration before execution
-- [Permissions System](./ultimate-guide.md#33-settings--permissions) — Allow/deny rules, hooks
+- [Ultimate Guide §9.12 Mejores Prácticas de Git](./ultimate-guide.md#912-git-best-practices--workflows) — Flujo de trabajo de commits, patrón Plan → Act
+- [Guía de Security Hardening](./security-hardening.md) — Seguridad MCP, protección de secrets, stack de hooks
+- [Guía de Privacidad de Datos](./data-privacy.md) — Riesgos de base de datos MCP, políticas de retención
+- [Enfoques de Adopción](./adoption-approaches.md) — Configuración del equipo, convenciones compartidas
+- [Plan Mode](./ultimate-guide.md#25-plan-mode) — Exploración segura antes de la ejecución
+- [Sistema de Permisos](./ultimate-guide.md#33-settings--permissions) — Reglas allow/deny, hooks
 
 ---
 
-## Quick Reference
+## Referencia Rápida
 
-### Rule Severity
+### Severidad de Reglas
 
-| Rule | Severity | Breaking this causes |
+| Regla | Severidad | Romper esto causa |
 |------|----------|----------------------|
-| 1. Port Stability | 🔴 Critical | Team downtime, deployment failures |
-| 2. Database Safety | 🔴 Critical | Data loss, customer impact |
-| 3. Feature Completeness | 🟡 High | Production bugs, tech debt |
-| 4. Infrastructure Lock | 🟠 High | Downtime, security issues |
-| 5. Dependency Safety | 🟡 Medium | Bundle bloat, license issues |
-| 6. Pattern Following | 🟢 Low | Code inconsistency, maintenance burden |
+| 1. Estabilidad de Puertos | Crítica | Downtime del equipo, fallos de despliegue |
+| 2. Seguridad de Base de Datos | Crítica | Pérdida de datos, impacto al cliente |
+| 3. Completitud de Features | Alta | Bugs en producción, deuda técnica |
+| 4. Bloqueo de Infraestructura | Alta | Downtime, problemas de seguridad |
+| 5. Seguridad de Dependencias | Media | Bloat del bundle, problemas de licencia |
+| 6. Seguimiento de Patrones | Baja | Inconsistencia de código, carga de mantenimiento |
 
-### Enforcement Methods
+### Métodos de Aplicación
 
-| Method | Strictness | Setup Time | Best For |
+| Método | Rigurosidad | Tiempo de Setup | Mejor Para |
 |--------|------------|------------|----------|
-| **Permission deny** | 100% (blocks) | 2 min | Critical rules (1, 2, 4) |
-| **Pre-tool hooks** | 100% (blocks) | 10 min | Custom logic, team-specific |
-| **CLAUDE.md rules** | ~70% (Claude respects) | 5 min | Conventions, guidelines |
-| **Post-tool warnings** | ~30% (warns only) | 5 min | Best practices, suggestions |
-| **Git hooks** | 100% (blocks commits) | 15 min | Final safety net before push |
+| **Permission deny** | 100% (bloquea) | 2 min | Reglas críticas (1, 2, 4) |
+| **Hooks pre-tool** | 100% (bloquea) | 10 min | Lógica personalizada, específica del equipo |
+| **Reglas en CLAUDE.md** | ~70% (Claude las respeta) | 5 min | Convenciones, lineamientos |
+| **Advertencias post-tool** | ~30% (solo advierte) | 5 min | Mejores prácticas, sugerencias |
+| **Git hooks** | 100% (bloquea commits) | 15 min | Red de seguridad final antes del push |
 
-### Common Patterns
+### Patrones Comunes
 
-**Allow staging changes, block production**:
+**Permitir cambios en staging, bloquear producción**:
 ```json
 {
   "permissions": {
@@ -956,7 +956,7 @@ Team settings take precedence, but individuals can opt-in to stricter rules.
 }
 ```
 
-**Require confirmation for sensitive ops**:
+**Requerir confirmación para operaciones sensibles**:
 ```json
 {
   "permissions": {
@@ -965,7 +965,7 @@ Team settings take precedence, but individuals can opt-in to stricter rules.
 }
 ```
 
-**Temporary override with expiry**:
+**Override temporal con expiración**:
 ```markdown
 ## Temporary Override (expires 2026-02-01)
 Infrastructure changes allowed for migration project.
@@ -974,6 +974,6 @@ After expiry: revert to standard rules.
 
 ---
 
-**Version**: 1.0.0
-**Last Updated**: 2026-01-21
-**Changelog**: Initial version based on community-validated production patterns
+**Versión**: 1.0.0
+**Última Actualización**: 2026-01-21
+**Changelog**: Versión inicial basada en patrones de producción validados por la comunidad

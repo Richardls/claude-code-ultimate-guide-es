@@ -1,14 +1,14 @@
-PASS: Q09-001
-PASS: Q09-002
-ISSUE: Q09-003 - [critical] CORRECT_ANSWER - Guide shows no CLI flag for headless mode, only mentions "Headless Mode" as section title with no content
-PASS: Q09-004
-ISSUE: Q09-005 - [warning] AMBIGUITY - "Rev the Engine" describes multiple rounds of PLANNING (think → plan → think harder → refine), not write-critique-improve cycles as stated in explanation
-ISSUE: Q09-006 - [warning] FACTUAL_ACCURACY - Guide context excerpt shows generic "## Output Format" header (line 4849) unrelated to CLI flags; actual flag exists but wrong context provided
-PASS: Q09-007
-PASS: Q09-008
-PASS: Q09-009
-PASS: Q09-010
-PASS: Q09-011
-PASS: Q09-012
-PASS: Q09-013
-PASS: Q09-014
+APROBADO: Q09-001
+APROBADO: Q09-002
+PROBLEMA: Q09-003 - [crítico] RESPUESTA_CORRECTA - La guía no muestra ningún flag CLI para el modo headless, solo menciona "Headless Mode" como título de sección sin contenido
+APROBADO: Q09-004
+PROBLEMA: Q09-005 - [advertencia] AMBIGÜEDAD - "Rev the Engine" describe múltiples rondas de PLANIFICACIÓN (pensar -> planificar -> pensar más profundo -> refinar), no ciclos de escribir-criticar-mejorar como indica la explicación
+PROBLEMA: Q09-006 - [advertencia] PRECISIÓN_FACTUAL - El extracto del contexto de la guía muestra un encabezado genérico "## Output Format" (línea 4849) no relacionado con flags CLI; el flag real existe pero se proporcionó el contexto equivocado
+APROBADO: Q09-007
+APROBADO: Q09-008
+APROBADO: Q09-009
+APROBADO: Q09-010
+APROBADO: Q09-011
+APROBADO: Q09-012
+APROBADO: Q09-013
+APROBADO: Q09-014

@@ -1,161 +1,161 @@
-# agent-browser (Vercel Labs) - Resource Evaluation
+# agent-browser (Vercel Labs) - Evaluación de Recurso
 
-**Evaluated**: 2026-03-04
-**Source**: https://github.com/vercel-labs/agent-browser
-**Type**: CLI Tool (Headless Browser Automation for AI Agents)
-**License**: MIT
-**Stars**: 12,100+ (as of 2026-03-04)
-**Status**: Active development — v0.15.0 (February 2026), rapid release cycle
-
----
-
-## Executive Summary
-
-**Final Score**: **5/5 (CRITICAL)**
-
-agent-browser is a headless browser CLI built specifically for AI agents. Launched by Vercel Labs in January 2026, it uses Playwright under the hood but abstracts all complexity for LLM-native workflows. Key differentiator: 82.5% fewer tokens consumed vs Playwright MCP for identical test scenarios, thanks to compact element references (`@e1`, `@e2`) and minimal actionable output. Written in Rust for sub-millisecond startup. Directly relevant to the guide's testing and agentic sections — fills a documented gap at line 10510 where Playwright MCP is the only browser automation tool listed.
+**Evaluado**: 2026-03-04
+**Fuente**: https://github.com/vercel-labs/agent-browser
+**Tipo**: Herramienta CLI (Automatización de Navegador Headless para Agentes de IA)
+**Licencia**: MIT
+**Stars**: 12,100+ (al 2026-03-04)
+**Estado**: Desarrollo activo — v0.15.0 (febrero 2026), ciclo de release rápido
 
 ---
 
-## Resource Overview
+## Resumen Ejecutivo
 
-### Key Features
+**Puntuación Final**: **5/5 (CRITICAL)**
 
-| Feature | Details |
-|---------|---------|
-| **Implementation** | Rust (primary, sub-ms startup) + Node.js fallback |
-| **Protocol** | Chrome DevTools Protocol (CDP) via Playwright |
-| **Browsers** | Chromium, Firefox, WebKit |
-| **Token reduction** | -82.5% vs Playwright MCP (documented benchmark, Pulumi blog 2026-03-03) |
-| **Element refs** | Stable `@e1`, `@e2` format (vs XPath/CSS selectors) |
-| **Security (v0.15.0)** | Auth vaults, domain allowlists, action policies, output length limits |
-| **Multi-session** | Isolated browser instances with separate cookies/storage/auth |
-| **Session persistence** | Save/restore state with AES-256-GCM encryption (`--session-name`) |
-| **Browser streaming** | WebSocket live preview for "pair browsing" (human + agent) |
-| **AI integrations** | Native support for Claude, Gemini, Cursor, GitHub Copilot |
-
-### Core Capabilities
-
-- Navigation, click, type, scroll, screenshot, PDF generation
-- Accessibility tree snapshots (optimized for LLM processing)
-- Visual pixel diffs against baselines
-- Accessibility tree diffs with customizable depth and selectors
-- Network interception and mocking
-- Cookie and storage management
-- Device emulation, geolocation simulation
-- Keyboard/mouse control, dialog handling
-- JavaScript evaluation, console capture
-- Performance tracing and profiling
-
-### Release Velocity
-
-v0.10.0 → v0.15.0 between mid-February and late February 2026. New in recent releases: advanced profiling, config files, enhanced device emulation, auth vaults, domain allowlists.
+agent-browser es un CLI de navegador headless construido específicamente para agentes de IA. Lanzado por Vercel Labs en enero de 2026, usa Playwright internamente pero abstrae toda la complejidad para flujos de trabajo nativos de LLM. Diferenciador clave: 82.5% menos tokens consumidos vs Playwright MCP para escenarios de prueba idénticos, gracias a referencias de elementos compactas (`@e1`, `@e2`) y salida mínima accionable. Escrito en Rust para arranque en sub-milisegundos. Directamente relevante para las secciones de testing y agentic de la guía — llena una brecha documentada en la línea 10510 donde Playwright MCP es la única herramienta de automatización de navegador listada.
 
 ---
 
-## Evaluation
+## Descripción del Recurso
 
-### Score: 5/5 (CRITICAL)
+### Funcionalidades Clave
 
-**Justification**:
+| Funcionalidad | Detalles |
+|---------------|---------|
+| **Implementación** | Rust (principal, arranque sub-ms) + fallback Node.js |
+| **Protocolo** | Chrome DevTools Protocol (CDP) vía Playwright |
+| **Navegadores** | Chromium, Firefox, WebKit |
+| **Reducción de tokens** | -82.5% vs Playwright MCP (benchmark documentado, blog de Pulumi 2026-03-03) |
+| **Refs de elementos** | Formato estable `@e1`, `@e2` (vs selectores XPath/CSS) |
+| **Seguridad (v0.15.0)** | Auth vaults, allowlists de dominio, políticas de acción, límites de longitud de salida |
+| **Multi-sesión** | Instancias de navegador aisladas con cookies/almacenamiento/auth separados |
+| **Persistencia de sesión** | Guardar/restaurar estado con cifrado AES-256-GCM (`--session-name`) |
+| **Streaming de navegador** | Vista previa en vivo por WebSocket para "pair browsing" (humano + agente) |
+| **Integraciones IA** | Soporte nativo para Claude, Gemini, Cursor, GitHub Copilot |
 
-1. **Direct gap**: Guide documents Playwright MCP at line 10510 with 4 tools and 3 use cases only. agent-browser is the purpose-built successor for agentic workflows.
+### Capacidades Principales
 
-2. **Token efficiency is the primary driver**: The guide's core mission includes token optimization. -82.5% vs Playwright MCP on identical scenarios is a concrete, documented metric (not marketing).
+- Navegación, clic, escritura, scroll, captura de pantalla, generación de PDF
+- Snapshots del árbol de accesibilidad (optimizados para procesamiento LLM)
+- Diffs de píxeles visuales contra líneas base
+- Diffs del árbol de accesibilidad con profundidad y selectores personalizables
+- Intercepción y mocking de red
+- Gestión de cookies y almacenamiento
+- Emulación de dispositivos, simulación de geolocalización
+- Control de teclado/mouse, manejo de diálogos
+- Evaluación de JavaScript, captura de consola
+- Tracing y profiling de rendimiento
 
-3. **Ralph Wiggum Loop pattern**: The Pulumi blog (2026-03-03) documents the self-verifying agent pattern that maps perfectly to the guide's agentic workflows sections. Build → Deploy → Verify → Iterate, all autonomous.
+### Velocidad de Release
 
-4. **12,100+ stars in < 3 months**: Adoption signal at the level of the fastest-growing dev tools of 2025-2026.
-
-5. **RPA displacement**: Community consensus (Slack discussions, "10 Best Agentic Browsers" Bright Data 2026-02-04) positions agent-browser as the tool killing traditional RPA for web workflows.
-
-### Caveats
-
-- **Not a Playwright replacement for traditional E2E suites**: Still designed for agentic workflows, not drop-in for Playwright test runners (jest-playwright, etc.)
-- **Anti-bot wall unchanged**: IP reputation, session behavior, scroll patterns, user agents — none of this changes. Browserbase-type services still needed for external site scraping.
-- **Early stage**: Security features (v0.15.0) are new. Production hardening ongoing.
+v0.10.0 → v0.15.0 entre mediados y finales de febrero de 2026. Nuevo en releases recientes: profiling avanzado, archivos de configuración, emulación de dispositivos mejorada, auth vaults, allowlists de dominio.
 
 ---
 
-## Comparison: agent-browser vs Playwright MCP
+## Evaluación
 
-| Dimension | Playwright MCP | agent-browser |
+### Puntuación: 5/5 (CRITICAL)
+
+**Justificación**:
+
+1. **Brecha directa**: La guía documenta Playwright MCP en la línea 10510 con solo 4 herramientas y 3 casos de uso. agent-browser es el sucesor diseñado específicamente para flujos de trabajo agénticos.
+
+2. **La eficiencia de tokens es el motor principal**: La misión central de la guía incluye optimización de tokens. -82.5% vs Playwright MCP en escenarios idénticos es una métrica concreta y documentada (no marketing).
+
+3. **Patrón Ralph Wiggum Loop**: El blog de Pulumi (2026-03-03) documenta el patrón de agente auto-verificador que se mapea perfectamente a las secciones de flujos de trabajo agénticos de la guía. Build → Deploy → Verify → Iterate, todo autónomo.
+
+4. **12,100+ stars en < 3 meses**: Señal de adopción al nivel de las herramientas de desarrollo de más rápido crecimiento de 2025-2026.
+
+5. **Desplazamiento de RPA**: Consenso de la comunidad (discusiones en Slack, "10 Best Agentic Browsers" Bright Data 2026-02-04) posiciona a agent-browser como la herramienta que está eliminando el RPA tradicional para flujos de trabajo web.
+
+### Advertencias
+
+- **No es un reemplazo de Playwright para suites E2E tradicionales**: Aún diseñado para flujos de trabajo agénticos, no es un drop-in para runners de pruebas Playwright (jest-playwright, etc.)
+- **La barrera anti-bot no cambia**: Reputación de IP, comportamiento de sesión, patrones de scroll, user agents — nada de esto cambia. Los servicios tipo Browserbase siguen siendo necesarios para scraping de sitios externos.
+- **Etapa temprana**: Las funcionalidades de seguridad (v0.15.0) son nuevas. El endurecimiento para producción está en curso.
+
+---
+
+## Comparación: agent-browser vs Playwright MCP
+
+| Dimensión | Playwright MCP | agent-browser |
 |-----------|---------------|---------------|
-| Primary audience | Developers (tests) | AI agents |
-| Output verbosity | High (full DOM) | Minimal (actionable only) |
-| Token usage | Baseline | **-82.5%** |
-| Element references | XPath/CSS | `@e1`, `@e2` (stable) |
-| Implementation | Node.js | **Rust** (sub-ms startup) |
-| Session persistence | No | Yes (AES-256-GCM) |
-| Multi-session | No | Yes |
-| Security controls | None | Auth vaults, allowlists |
-| Browser streaming | No | Yes (experimental) |
-| Self-verifying agents | Awkward | **Native pattern** |
+| Audiencia principal | Desarrolladores (tests) | Agentes de IA |
+| Verbosidad de salida | Alta (DOM completo) | Mínima (solo lo accionable) |
+| Uso de tokens | Línea base | **-82.5%** |
+| Referencias de elementos | XPath/CSS | `@e1`, `@e2` (estables) |
+| Implementación | Node.js | **Rust** (arranque sub-ms) |
+| Persistencia de sesión | No | Sí (AES-256-GCM) |
+| Multi-sesión | No | Sí |
+| Controles de seguridad | Ninguno | Auth vaults, allowlists |
+| Streaming de navegador | No | Sí (experimental) |
+| Agentes auto-verificadores | Difícil | **Patrón nativo** |
 
 ---
 
-## The Ralph Wiggum Loop
+## El Ralph Wiggum Loop
 
-The core pattern agent-browser enables for agentic workflows:
+El patrón central que agent-browser habilita para flujos de trabajo agénticos:
 
 ```
-Build → Deploy → [agent-browser verifies] → Fix → Repeat
+Build → Deploy → [agent-browser verifica] → Fix → Repetir
 ```
 
-1. Agent writes code (feature, component, fix)
-2. Deploys (Vercel, Pulumi, or any target)
-3. Launches agent-browser autonomously
-4. Navigates to deployed URL, tests scenarios
-5. If failure: agent reads snapshot, fixes code, re-deploys
-6. No human in loop until verification passes
+1. El agente escribe código (feature, componente, fix)
+2. Despliega (Vercel, Pulumi, o cualquier destino)
+3. Lanza agent-browser de forma autónoma
+4. Navega a la URL desplegada, prueba escenarios
+5. Si falla: el agente lee el snapshot, corrige el código, re-despliega
+6. Sin humano en el loop hasta que la verificación pase
 
-Documented in production at Pulumi (2026-03-03) across 6 test scenarios: homepage load, URL shortening, dashboard view, analytics navigation, analytics overview, date filter.
-
----
-
-## Use Cases for Claude Code Guide
-
-1. **E2E testing in agentic coding loops** (primary: replaces manual Playwright scripts)
-2. **Self-verifying deployments** (Ralph Wiggum Loop)
-3. **Observability feedback loops** (screenshot + accessibility diffs on each deploy)
-4. **Form automation** for AI agents needing to interact with web UIs
-5. **Visual regression testing** with pixel diffs against baselines
+Documentado en producción en Pulumi (2026-03-03) en 6 escenarios de prueba: carga de homepage, acortamiento de URL, vista de dashboard, navegación de analytics, resumen de analytics, filtro de fechas.
 
 ---
 
-## Gap Analysis
+## Casos de Uso para la Guía de Claude Code
 
-### Current Guide Coverage (Before Integration)
-
-| Section | Coverage |
-|---------|---------|
-| Playwright MCP (line 10510) | 4 tools, 3 use cases, no comparison |
-| agent-browser mention | Line 6602 (agentskills `allowed-tools` example only) |
-| Self-verifying agents pattern | ❌ Not documented |
-| Token comparison browser tools | ❌ Not documented |
-| Ralph Wiggum Loop | ❌ Not documented |
-
-### Post-Integration Target
-
-- New subsection: "agent-browser (Vercel Labs)" after Playwright MCP (line ~10527)
-- Comparison table: agent-browser vs Playwright MCP
-- Ralph Wiggum Loop workflow example
-- When to use which (decision guide)
-- Update reference.yaml with line pointers
+1. **Testing E2E en loops de codificación agéntica** (principal: reemplaza scripts manuales de Playwright)
+2. **Despliegues auto-verificadores** (Ralph Wiggum Loop)
+3. **Loops de feedback de observabilidad** (captura de pantalla + diffs de accesibilidad en cada despliegue)
+4. **Automatización de formularios** para agentes de IA que necesitan interactuar con UIs web
+5. **Testing de regresión visual** con diffs de píxeles contra líneas base
 
 ---
 
-## Integration Details
+## Análisis de Brechas
 
-### Placement
+### Cobertura Actual de la Guía (Antes de Integración)
 
-**Section**: MCP Servers Ecosystem → Browser Automation
-**After**: `### Playwright (Browser Automation)` (line 10510)
-**Words added**: ~350 words
-**Tables**: 2 (features, comparison)
-**Code snippets**: 1 (installation)
+| Sección | Cobertura |
+|---------|-----------|
+| Playwright MCP (línea 10510) | 4 herramientas, 3 casos de uso, sin comparación |
+| Mención de agent-browser | Línea 6602 (solo ejemplo de agentskills `allowed-tools`) |
+| Patrón de agentes auto-verificadores | No documentado |
+| Comparación de tokens entre herramientas de navegador | No documentada |
+| Ralph Wiggum Loop | No documentado |
 
-### reference.yaml keys to add
+### Objetivo Post-Integración
+
+- Nueva subsección: "agent-browser (Vercel Labs)" después de Playwright MCP (línea ~10527)
+- Tabla comparativa: agent-browser vs Playwright MCP
+- Ejemplo de flujo de trabajo Ralph Wiggum Loop
+- Cuándo usar cuál (guía de decisión)
+- Actualizar reference.yaml con punteros de línea
+
+---
+
+## Detalles de Integración
+
+### Ubicación
+
+**Sección**: MCP Servers Ecosystem → Browser Automation
+**Después de**: `### Playwright (Browser Automation)` (línea 10510)
+**Palabras agregadas**: ~350 palabras
+**Tablas**: 2 (funcionalidades, comparación)
+**Fragmentos de código**: 1 (instalación)
+
+### Claves a agregar en reference.yaml
 
 ```yaml
 agent_browser: "guide/ultimate-guide.md:XXXX"
@@ -167,18 +167,18 @@ agent_browser_score: "5/5 CRITICAL - 2026-03-04"
 
 ---
 
-## Sources
+## Fuentes
 
-| Source | Type | Date |
-|--------|------|------|
-| [vercel-labs/agent-browser](https://github.com/vercel-labs/agent-browser) | Official repo | 2026-01-13 launch |
-| [Pulumi: Self-Verifying AI Agents](https://www.pulumi.com/blog/self-verifying-ai-agents-vercels-agent-browser-in-the-ralph-wiggum-loop/) | Production case study | 2026-03-03 |
-| [Releasebot: agent-browser releases](https://releasebot.io/updates/vercel-labs/agent-browser) | Release notes | 2026-02-22 to 03-03 |
-| [Bright Data: 10 Best Agentic Browsers](https://brightdata.com/blog/ai/best-agent-browsers) | Market analysis | 2026-02-04 |
-| [Towards AI: Vercel Solved Browser Automation](https://pub.towardsai.net/vercel-just-solved-browser-automation-for-ai-agents-b3414ebdb4d7) | Analysis | 2026-01-22 |
-| [aibase.com: Vercel Launches Agent Browser](https://news.aibase.com/news/24556) | News | 2026-01-13 |
-| Community Slack discussions | Primary source | 2026-03-04 |
+| Fuente | Tipo | Fecha |
+|--------|------|-------|
+| [vercel-labs/agent-browser](https://github.com/vercel-labs/agent-browser) | Repo oficial | 2026-01-13 lanzamiento |
+| [Pulumi: Self-Verifying AI Agents](https://www.pulumi.com/blog/self-verifying-ai-agents-vercels-agent-browser-in-the-ralph-wiggum-loop/) | Caso de estudio en producción | 2026-03-03 |
+| [Releasebot: agent-browser releases](https://releasebot.io/updates/vercel-labs/agent-browser) | Notas de release | 2026-02-22 al 03-03 |
+| [Bright Data: 10 Best Agentic Browsers](https://brightdata.com/blog/ai/best-agent-browsers) | Análisis de mercado | 2026-02-04 |
+| [Towards AI: Vercel Solved Browser Automation](https://pub.towardsai.net/vercel-just-solved-browser-automation-for-ai-agents-b3414ebdb4d7) | Análisis | 2026-01-22 |
+| [aibase.com: Vercel Launches Agent Browser](https://news.aibase.com/news/24556) | Noticias | 2026-01-13 |
+| Discusiones en Slack de la comunidad | Fuente primaria | 2026-03-04 |
 
 ---
 
-**End of Evaluation**
+**Fin de la Evaluación**

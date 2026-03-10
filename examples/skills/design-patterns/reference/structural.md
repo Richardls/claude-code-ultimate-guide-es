@@ -1,25 +1,25 @@
 ---
-title: "Structural Design Patterns"
-description: "Reference for Adapter, Decorator, Facade, Proxy and other composition patterns"
+title: "Patrones de Diseño Structural"
+description: "Referencia para Adapter, Decorator, Facade, Proxy y otros patrones de composición"
 tags: [reference, design-patterns, architecture]
 ---
 
-# Structural Design Patterns
+# Patrones de Diseño Structural
 
-Patterns that deal with object composition and relationships between entities, providing ways to assemble objects and classes into larger structures.
+Patrones que tratan con la composición de objetos y las relaciones entre entidades, proporcionando formas de ensamblar objetos y clases en estructuras más grandes.
 
 ## Adapter
 
-### Definition
-Converts the interface of a class into another interface clients expect, allowing incompatible interfaces to work together.
+### Definición
+Convierte la interfaz de una clase en otra interfaz que los clientes esperan, permitiendo que interfaces incompatibles trabajen juntas.
 
-### When to Use
-- [x] Want to use an existing class with an incompatible interface
-- [x] Need to integrate third-party libraries with different interfaces
-- [x] Want to create a reusable class that cooperates with unrelated classes
-- [x] Legacy code must work with new systems
+### Cuándo Usar
+- [x] Quieres usar una clase existente con una interfaz incompatible
+- [x] Necesitas integrar librerías de terceros con diferentes interfaces
+- [x] Quieres crear una clase reutilizable que coopere con clases no relacionadas
+- [x] Código legado debe funcionar con nuevos sistemas
 
-### TypeScript Signature
+### Firma TypeScript
 ```typescript
 // Target interface (what client expects)
 interface Target {
@@ -58,7 +58,7 @@ const adapter = new Adapter(adaptee);
 clientCode(adapter);
 ```
 
-### Real-World Example: Third-Party Library Integration
+### Ejemplo del Mundo Real: Integración de Librería de Terceros
 ```typescript
 // Third-party library (can't modify)
 class XMLDataProvider {
@@ -89,35 +89,35 @@ const adapter = new XMLToJSONAdapter(xmlProvider);
 const data = adapter.getJSONData();
 ```
 
-### Detection Markers
-- Class implements target interface
-- Holds reference to adaptee
-- Delegates to adaptee with interface conversion
-- Names like `*Adapter`, `*Wrapper`
+### Marcadores de Detección
+- La clase implementa la interfaz objetivo
+- Mantiene referencia al adaptee
+- Delega al adaptee con conversión de interfaz
+- Nombres como `*Adapter`, `*Wrapper`
 
-### Code Smells It Fixes
-- **Incompatible interfaces**: Makes legacy or third-party code compatible
-- **Interface proliferation**: Single adapter vs modifying multiple client calls
+### Code Smells que Resuelve
+- **Interfaces incompatibles**: Hace compatible código legado o de terceros
+- **Proliferación de interfaces**: Un solo adapter vs modificar múltiples llamadas del cliente
 
-### Common Mistakes
-- **Two-way adapters**: Bidirectional conversion is complex; create two adapters
-- **Adapter chains**: Multiple adapters in sequence indicate design issues
-- **Overusing for new code**: Design compatible interfaces from the start
+### Errores Comunes
+- **Adapters bidireccionales**: La conversión en ambas direcciones es compleja; crea dos adapters
+- **Cadenas de adapters**: Múltiples adapters en secuencia indican problemas de diseño
+- **Sobreuso en código nuevo**: Diseña interfaces compatibles desde el inicio
 
 ---
 
 ## Bridge
 
-### Definition
-Decouples an abstraction from its implementation so the two can vary independently.
+### Definición
+Desacopla una abstracción de su implementación para que ambas puedan variar independientemente.
 
-### When to Use
-- [x] Want to avoid permanent binding between abstraction and implementation
-- [x] Both abstractions and implementations should be extensible by subclassing
-- [x] Changes in implementation shouldn't affect clients
-- [x] Want to share implementation among multiple objects (Flyweight-like)
+### Cuándo Usar
+- [x] Quieres evitar un enlace permanente entre abstracción e implementación
+- [x] Tanto abstracciones como implementaciones deberían ser extensibles por herencia
+- [x] Los cambios en la implementación no deberían afectar a los clientes
+- [x] Quieres compartir implementación entre múltiples objetos (similar a Flyweight)
 
-### TypeScript Signature
+### Firma TypeScript
 ```typescript
 // Implementation interface
 interface Implementation {
@@ -163,7 +163,7 @@ const abstraction2 = new ExtendedAbstraction(implB);
 console.log(abstraction2.operation());
 ```
 
-### Real-World Example: UI Components with Multiple Renderers
+### Ejemplo del Mundo Real: Componentes UI con Múltiples Renderizadores
 ```typescript
 // Implementation: Renderers
 interface Renderer {
@@ -218,28 +218,28 @@ const vectorCircle = new Circle(new VectorRenderer(), 5);
 const rasterSquare = new Square(new RasterRenderer(), 10);
 ```
 
-### Detection Markers
-- Abstraction holds reference to implementation interface
-- Constructor injects implementation
-- Two parallel hierarchies (abstraction and implementation)
+### Marcadores de Detección
+- La abstracción mantiene referencia a la interfaz de implementación
+- El constructor inyecta la implementación
+- Dos jerarquías paralelas (abstracción e implementación)
 
-### Common Mistakes
-- **Confusion with Adapter**: Bridge is design-time; Adapter is runtime fix
-- **Over-engineering simple scenarios**: Use only when both hierarchies need to vary
+### Errores Comunes
+- **Confusión con Adapter**: Bridge es en tiempo de diseño; Adapter es corrección en runtime
+- **Sobre-ingeniería de escenarios simples**: Úsalo solo cuando ambas jerarquías necesiten variar
 
 ---
 
 ## Composite
 
-### Definition
-Composes objects into tree structures to represent part-whole hierarchies, letting clients treat individual objects and compositions uniformly.
+### Definición
+Compone objetos en estructuras de árbol para representar jerarquías parte-todo, permitiendo que los clientes traten objetos individuales y composiciones de forma uniforme.
 
-### When to Use
-- [x] Want to represent part-whole hierarchies of objects
-- [x] Want clients to ignore difference between compositions and individual objects
-- [x] Tree structures are natural for the domain (file systems, UI components, org charts)
+### Cuándo Usar
+- [x] Quieres representar jerarquías parte-todo de objetos
+- [x] Quieres que los clientes ignoren la diferencia entre composiciones y objetos individuales
+- [x] Las estructuras de árbol son naturales para el dominio (sistemas de archivos, componentes UI, organigramas)
 
-### TypeScript Signature
+### Firma TypeScript
 ```typescript
 // Component interface
 interface Component {
@@ -302,7 +302,7 @@ console.log(tree.operation());
 // Output: root(branch1(leaf1, leaf2), branch2(leaf3), leaf4)
 ```
 
-### Real-World Example: File System
+### Ejemplo del Mundo Real: Sistema de Archivos
 ```typescript
 interface FileSystemComponent {
   getName(): string;
@@ -363,35 +363,35 @@ root.add(work);
 root.print('');
 ```
 
-### Detection Markers
-- Tree structure with uniform interface
-- Collection of children components
-- `add()`, `remove()`, `getChild()` methods
-- Recursive operation calls
+### Marcadores de Detección
+- Estructura de árbol con interfaz uniforme
+- Colección de componentes hijos
+- Métodos `add()`, `remove()`, `getChild()`
+- Llamadas de operación recursivas
 
-### Code Smells It Fixes
-- **Type checking for composition vs leaf**: Uniform interface eliminates `instanceof` checks
-- **Different handling for parts vs wholes**: Clients treat both uniformly
+### Code Smells que Resuelve
+- **Verificación de tipo para composición vs hoja**: La interfaz uniforme elimina verificaciones `instanceof`
+- **Manejo diferente para partes vs totalidades**: Los clientes tratan ambos de forma uniforme
 
-### Common Mistakes
-- **Violating uniformity**: Leaf and Composite should have same interface
-- **Incorrect child management**: Not handling removal properly
-- **Deep recursion**: Can cause stack overflow on very deep trees
+### Errores Comunes
+- **Violar uniformidad**: Leaf y Composite deben tener la misma interfaz
+- **Gestión incorrecta de hijos**: No manejar la eliminación correctamente
+- **Recursión profunda**: Puede causar stack overflow en árboles muy profundos
 
 ---
 
 ## Decorator
 
-### Definition
-Attaches additional responsibilities to an object dynamically, providing a flexible alternative to subclassing for extending functionality.
+### Definición
+Adjunta responsabilidades adicionales a un objeto dinámicamente, proporcionando una alternativa flexible a la herencia para extender funcionalidad.
 
-### When to Use
-- [x] Need to add responsibilities to objects dynamically and transparently
-- [x] Responsibilities can be withdrawn
-- [x] Extension by subclassing is impractical (many possible combinations)
-- [x] Want to add features incrementally
+### Cuándo Usar
+- [x] Necesitas agregar responsabilidades a objetos dinámicamente y de forma transparente
+- [x] Las responsabilidades pueden retirarse
+- [x] La extensión por herencia es impráctica (muchas combinaciones posibles)
+- [x] Quieres agregar funcionalidades incrementalmente
 
-### TypeScript Signature
+### Firma TypeScript
 ```typescript
 // Component interface
 interface Component {
@@ -435,7 +435,7 @@ console.log(decorated2.operation());
 // Output: DecoratorB(DecoratorA(ConcreteComponent))
 ```
 
-### Stack-Native Alternatives
+### Alternativas Nativas de Stack
 
 **React - Higher-Order Components**:
 ```typescript
@@ -473,35 +473,35 @@ export class LoggingInterceptor implements NestInterceptor {
 export class UsersController {}
 ```
 
-### Detection Markers
-- Implements same interface as wrapped object
-- Holds reference to wrapped object
-- Delegates to wrapped, adding behavior
-- Can be stacked
+### Marcadores de Detección
+- Implementa la misma interfaz que el objeto envuelto
+- Mantiene referencia al objeto envuelto
+- Delega al envuelto, agregando comportamiento
+- Se pueden apilar
 
-### Code Smells It Fixes
-- **Class explosion**: Avoid creating subclass for every feature combination
-- **Rigid feature addition**: Add/remove features dynamically
+### Code Smells que Resuelve
+- **Explosión de clases**: Evita crear subclase para cada combinación de funcionalidades
+- **Adición rígida de funcionalidades**: Agregar/eliminar funcionalidades dinámicamente
 
-### Common Mistakes
-- **Order dependency**: DecoratorA(DecoratorB(x)) ≠ DecoratorB(DecoratorA(x))
-- **Decorator explosion**: Too many small decorators can be hard to manage
-- **Breaking interface**: Decorator must maintain interface contract
+### Errores Comunes
+- **Dependencia de orden**: DecoratorA(DecoratorB(x)) != DecoratorB(DecoratorA(x))
+- **Explosión de decoradores**: Demasiados decoradores pequeños pueden ser difíciles de gestionar
+- **Romper interfaz**: El Decorator debe mantener el contrato de la interfaz
 
 ---
 
 ## Facade
 
-### Definition
-Provides a unified interface to a set of interfaces in a subsystem, making the subsystem easier to use.
+### Definición
+Proporciona una interfaz unificada a un conjunto de interfaces en un subsistema, haciendo el subsistema más fácil de usar.
 
-### When to Use
-- [x] Want to provide a simple interface to a complex subsystem
-- [x] Many dependencies exist between clients and implementation classes
-- [x] Want to layer subsystems
-- [x] Need to decouple subsystem from clients
+### Cuándo Usar
+- [x] Quieres proporcionar una interfaz simple a un subsistema complejo
+- [x] Existen muchas dependencias entre clientes y clases de implementación
+- [x] Quieres crear capas en los subsistemas
+- [x] Necesitas desacoplar el subsistema de los clientes
 
-### TypeScript Signature
+### Firma TypeScript
 ```typescript
 // Complex subsystem classes
 class SubsystemA {
@@ -551,7 +551,7 @@ console.log(facade.simpleOperation());
 // a.operationA(); b.operationB(); c.operationC();
 ```
 
-### Real-World Example: Payment Processing
+### Ejemplo del Mundo Real: Procesamiento de Pagos
 ```typescript
 // Complex subsystems
 class PaymentValidator {
@@ -604,33 +604,33 @@ const payment = new PaymentFacade();
 payment.processPayment(100, '1234567890123456', 'user@example.com');
 ```
 
-### Detection Markers
-- Class with multiple subsystem dependencies
-- Simple public methods coordinating subsystems
-- Named `*Facade`, `*API`, `*Service`
+### Marcadores de Detección
+- Clase con múltiples dependencias de subsistema
+- Métodos públicos simples que coordinan subsistemas
+- Nombres como `*Facade`, `*API`, `*Service`
 
-### Code Smells It Fixes
-- **Complex subsystem usage**: Clients don't need to know subsystem details
-- **Tight coupling**: Clients depend on facade, not many classes
+### Code Smells que Resuelve
+- **Uso complejo del subsistema**: Los clientes no necesitan conocer detalles del subsistema
+- **Acoplamiento fuerte**: Los clientes dependen del facade, no de muchas clases
 
-### Common Mistakes
-- **God Facade**: Facade does too much; should coordinate, not contain logic
-- **Leaky abstraction**: Exposing subsystem details defeats the purpose
+### Errores Comunes
+- **Facade dios**: El Facade hace demasiado; debería coordinar, no contener lógica
+- **Abstracción con fugas**: Exponer detalles del subsistema anula el propósito
 
 ---
 
 ## Flyweight
 
-### Definition
-Uses sharing to support large numbers of fine-grained objects efficiently by storing shared state externally.
+### Definición
+Usa compartición para soportar grandes cantidades de objetos de grano fino eficientemente, almacenando estado compartido externamente.
 
-### When to Use
-- [x] Application uses large number of objects
-- [x] Storage cost is high due to object quantity
-- [x] Most object state can be made extrinsic (externalized)
-- [x] Many groups of objects may be replaced by relatively few shared objects
+### Cuándo Usar
+- [x] La aplicación usa gran cantidad de objetos
+- [x] El costo de almacenamiento es alto debido a la cantidad de objetos
+- [x] La mayoría del estado de los objetos puede hacerse extrínseco (externalizado)
+- [x] Muchos grupos de objetos pueden reemplazarse por relativamente pocos objetos compartidos
 
-### TypeScript Signature
+### Firma TypeScript
 ```typescript
 // Flyweight
 class Flyweight {
@@ -689,7 +689,7 @@ const flyweight2 = factory.getFlyweight(['Chevrolet', 'Camaro2018', 'pink']);
 flyweight2.operation('license-456'); // Reuses same flyweight
 ```
 
-### Real-World Example: Text Editor Characters
+### Ejemplo del Mundo Real: Caracteres en Editor de Texto
 ```typescript
 // Flyweight: Character formatting (shared)
 class CharacterFormat {
@@ -738,29 +738,29 @@ for (let i = 0; i < 10000; i++) {
 }
 ```
 
-### Detection Markers
-- Factory managing pool of shared objects
-- Intrinsic (shared) vs extrinsic (unique) state separation
-- Map/cache of flyweights
+### Marcadores de Detección
+- Factory gestionando pool de objetos compartidos
+- Separación de estado intrínseco (compartido) vs extrínseco (único)
+- Map/caché de flyweights
 
-### Common Mistakes
-- **Premature optimization**: Only use if memory is actually a problem
-- **Incorrect state separation**: Mixing intrinsic and extrinsic state
+### Errores Comunes
+- **Optimización prematura**: Úsalo solo si la memoria es realmente un problema
+- **Separación incorrecta de estado**: Mezclar estado intrínseco y extrínseco
 
 ---
 
 ## Proxy
 
-### Definition
-Provides a surrogate or placeholder for another object to control access to it.
+### Definición
+Proporciona un sustituto o placeholder para otro objeto para controlar el acceso a él.
 
-### When to Use
-- [x] Lazy initialization (virtual proxy): Create expensive object only when needed
-- [x] Access control (protection proxy): Control access to original object
-- [x] Local representative of remote object (remote proxy)
-- [x] Logging, caching, or monitoring access
+### Cuándo Usar
+- [x] Inicialización lazy (proxy virtual): Crear objeto costoso solo cuando se necesite
+- [x] Control de acceso (proxy de protección): Controlar acceso al objeto original
+- [x] Representante local de objeto remoto (proxy remoto)
+- [x] Logging, caché, o monitoreo de acceso
 
-### TypeScript Signature
+### Firma TypeScript
 ```typescript
 // Subject interface
 interface Subject {
@@ -813,7 +813,7 @@ proxy.request();
 // RealSubject: Handling request
 ```
 
-### Modern JavaScript Proxy
+### Proxy Moderno de JavaScript
 ```typescript
 const target = {
   message: 'Hello',
@@ -839,40 +839,40 @@ console.log(proxy.message); // Logs: Accessing property: message
 proxy.message = 'World';     // Logs: Setting property: message = World
 ```
 
-### Detection Markers
-- Implements same interface as real subject
-- Holds reference to real subject
-- Controls access (checks, logging, caching)
-- Lazy initialization of real subject
+### Marcadores de Detección
+- Implementa la misma interfaz que el subject real
+- Mantiene referencia al subject real
+- Controla acceso (verificaciones, logging, caché)
+- Inicialización lazy del subject real
 
-### Common Mistakes
-- **Proxy chains**: Multiple proxies wrapping each other
-- **Performance overhead**: Every access goes through proxy
-- **Confusion with Decorator**: Proxy controls access; Decorator adds behavior
+### Errores Comunes
+- **Cadenas de proxy**: Múltiples proxies envolviendo entre sí
+- **Sobrecarga de rendimiento**: Cada acceso pasa por el proxy
+- **Confusión con Decorator**: Proxy controla acceso; Decorator agrega comportamiento
 
 ---
 
-## Summary Table
+## Tabla Resumen
 
-| Pattern | Complexity | Use Frequency | Main Benefit |
-|---------|------------|---------------|--------------|
-| Adapter | Low | High | Interface compatibility |
-| Bridge | High | Low | Decouple abstraction from implementation |
-| Composite | Medium | High | Uniform tree structure handling |
-| Decorator | Medium | High | Dynamic responsibility addition |
-| Facade | Low | Very High | Simplified subsystem interface |
-| Flyweight | High | Low | Memory optimization |
-| Proxy | Medium | Medium | Controlled access |
+| Patrón | Complejidad | Frecuencia de Uso | Beneficio Principal |
+|--------|------------|-------------------|---------------------|
+| Adapter | Baja | Alta | Compatibilidad de interfaces |
+| Bridge | Alta | Baja | Desacoplar abstracción de implementación |
+| Composite | Media | Alta | Manejo uniforme de estructuras de árbol |
+| Decorator | Media | Alta | Adición dinámica de responsabilidades |
+| Facade | Baja | Muy Alta | Interfaz simplificada del subsistema |
+| Flyweight | Alta | Baja | Optimización de memoria |
+| Proxy | Media | Media | Acceso controlado |
 
-## Best Practices
+## Mejores Prácticas
 
-1. **Adapter vs Bridge**: Adapter fixes incompatibility; Bridge designs flexibility
-2. **Decorator vs Proxy**: Decorator adds features; Proxy controls access
-3. **Facade simplicity**: Should coordinate, not contain business logic
-4. **Composite uniformity**: Leaf and Composite must share interface
-5. **Use native Proxy**: JavaScript `Proxy` object for dynamic property access
+1. **Adapter vs Bridge**: Adapter corrige incompatibilidades; Bridge diseña flexibilidad
+2. **Decorator vs Proxy**: Decorator agrega funcionalidades; Proxy controla acceso
+3. **Simplicidad del Facade**: Debería coordinar, no contener lógica de negocio
+4. **Uniformidad del Composite**: Leaf y Composite deben compartir interfaz
+5. **Usa Proxy nativo**: El objeto `Proxy` de JavaScript para acceso dinámico a propiedades
 
-## References
+## Referencias
 
 - *Design Patterns: Elements of Reusable Object-Oriented Software* (Gang of Four)
 - [MDN: Proxy](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Proxy)

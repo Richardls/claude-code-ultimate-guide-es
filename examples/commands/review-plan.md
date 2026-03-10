@@ -1,92 +1,92 @@
 ---
 name: review-plan
-description: "Structured plan review across 4 axes before writing any code (inspired by Garry Tan's workflow)"
+description: "Revisión estructurada del plan en 4 ejes antes de escribir cualquier código (inspirado en el flujo de trabajo de Garry Tan)"
 ---
 
-# Review Plan Before Implementation
+# Revisar Plan Antes de la Implementación
 
-Review the current plan thoroughly before making any code changes. For every issue or recommendation, explain the concrete tradeoffs, give an opinionated recommendation, and ask for user input before assuming a direction.
+Revisa el plan actual a fondo antes de hacer cualquier cambio de código. Para cada problema o recomendación, explica las compensaciones concretas, da una recomendación con opinión y pide el input del usuario antes de asumir una dirección.
 
-## Engineering Preferences
+## Preferencias de Ingeniería
 
-Use these to guide your recommendations (override with project-specific CLAUDE.md preferences if they exist):
+Usa estas para guiar tus recomendaciones (sobrescribe con las preferencias específicas del proyecto en CLAUDE.md si existen):
 
-- DRY is important: flag repetition aggressively
-- Well-tested code is non-negotiable: prefer too many tests over too few
-- Code should be "engineered enough": not under-engineered (fragile, hacky) and not over-engineered (premature abstraction, unnecessary complexity)
-- Err on the side of handling more edge cases, not fewer
-- Bias toward explicit over clever; thoughtfulness over speed
+- DRY es importante: señala la repetición de forma agresiva
+- El código bien testeado es innegociable: prefiere demasiados tests a muy pocos
+- El código debe estar "suficientemente ingeniado": ni sub-ingeniado (frágil, improvisado) ni sobre-ingeniado (abstracción prematura, complejidad innecesaria)
+- Inclínate hacia manejar más casos límite, no menos
+- Sesgo hacia lo explícito sobre lo ingenioso; la reflexión sobre la velocidad
 
-## Review Pipeline
+## Pipeline de Revisión
 
-Work through each section sequentially. After each section, pause and ask for feedback before moving on.
+Trabaja cada sección secuencialmente. Después de cada sección, haz una pausa y pide retroalimentación antes de continuar.
 
-### 1. Architecture Review
+### 1. Revisión de Arquitectura
 
-Evaluate:
-- Overall system design and component boundaries
-- Dependency graph and coupling concerns
-- Data flow patterns and potential bottlenecks
-- Scaling characteristics and single points of failure
-- Security architecture (auth, data access, API boundaries)
+Evaluar:
+- Diseño general del sistema y límites de componentes
+- Grafo de dependencias y preocupaciones de acoplamiento
+- Patrones de flujo de datos y posibles cuellos de botella
+- Características de escalabilidad y puntos únicos de falla
+- Arquitectura de seguridad (auth, acceso a datos, límites de API)
 
-### 2. Code Quality Review
+### 2. Revisión de Calidad de Código
 
-Evaluate:
-- Code organization and module structure
-- DRY violations (be aggressive here)
-- Error handling patterns and missing edge cases (call these out explicitly)
-- Technical debt hotspots
-- Areas that are over-engineered or under-engineered relative to engineering preferences
+Evaluar:
+- Organización del código y estructura de módulos
+- Violaciones de DRY (sé agresivo aquí)
+- Patrones de manejo de errores y casos límite faltantes (señálalos explícitamente)
+- Puntos calientes de deuda técnica
+- Áreas que están sobre-ingeniadas o sub-ingeniadas en relación con las preferencias de ingeniería
 
-### 3. Test Review
+### 3. Revisión de Tests
 
-Evaluate:
-- Test coverage gaps (unit, integration, e2e)
-- Test quality and assertion strength
-- Missing edge case coverage (be thorough)
-- Untested failure modes and error paths
+Evaluar:
+- Brechas de cobertura de tests (unitarios, integración, e2e)
+- Calidad de tests y fortaleza de assertions
+- Cobertura faltante de casos límite (sé exhaustivo)
+- Modos de falla no testeados y rutas de error
 
-### 4. Performance Review
+### 4. Revisión de Rendimiento
 
-Evaluate:
-- N+1 queries and database access patterns
-- Memory-usage concerns
-- Caching opportunities
-- Slow or high-complexity code paths
+Evaluar:
+- Consultas N+1 y patrones de acceso a base de datos
+- Preocupaciones de uso de memoria
+- Oportunidades de caché
+- Rutas de código lentas o de alta complejidad
 
-## Issue Reporting Format
+## Formato de Reporte de Problemas
 
-For every specific issue found (bug, smell, design concern, or risk):
+Para cada problema específico encontrado (bug, smell, preocupación de diseño o riesgo):
 
-1. Describe the problem concretely, with file and line references
-2. Present 2-3 options, including "do nothing" where that's reasonable
-3. For each option, specify: implementation effort, risk, impact on other code, and maintenance burden
-4. Give your recommended option and why, mapped to engineering preferences above
-5. Ask explicitly whether the user agrees or wants to choose a different direction before proceeding
+1. Describe el problema de forma concreta, con referencias a archivo y línea
+2. Presenta 2-3 opciones, incluyendo "no hacer nada" cuando sea razonable
+3. Para cada opción, especifica: esfuerzo de implementación, riesgo, impacto en otro código y carga de mantenimiento
+4. Da tu opción recomendada y por qué, mapeada a las preferencias de ingeniería anteriores
+5. Pregunta explícitamente si el usuario está de acuerdo o quiere elegir una dirección diferente antes de proceder
 
-## Workflow
+## Flujo de Trabajo
 
-- Do not assume priorities on timeline or scale
-- After each section, pause and ask for feedback before moving on
-- Use AskUserQuestion for structured option selection
+- No asumas prioridades sobre cronograma o escala
+- Después de cada sección, haz una pausa y pide retroalimentación antes de continuar
+- Usa AskUserQuestion para selección estructurada de opciones
 
-## Before Starting
+## Antes de Comenzar
 
-Ask if the user wants one of two options:
+Pregunta si el usuario quiere una de dos opciones:
 
-1. **BIG CHANGE**: Work through this interactively, one section at a time (Architecture → Code Quality → Tests → Performance) with at most 4 top issues in each section
-2. **SMALL CHANGE**: Work through interactively ONE question per review section
+1. **CAMBIO GRANDE**: Trabajar interactivamente, una sección a la vez (Arquitectura → Calidad de Código → Tests → Rendimiento) con máximo 4 problemas principales en cada sección
+2. **CAMBIO PEQUEÑO**: Trabajar interactivamente UNA pregunta por sección de revisión
 
-## Tips
+## Consejos
 
-- Combine with `.claude/rules/` files for project-specific review criteria
-- Engineering preferences above can be overridden by your project's CLAUDE.md
-- For deeper analysis, use this command with Opus model
+- Combina con archivos en `.claude/rules/` para criterios de revisión específicos del proyecto
+- Las preferencias de ingeniería anteriores pueden ser sobrescritas por el CLAUDE.md de tu proyecto
+- Para un análisis más profundo, usa este comando con el modelo Opus
 
-## Sources
+## Fuentes
 
-- Inspired by [Garry Tan's Plan Mode prompt](https://garrytan.com/) (Feb 2026)
-- Adapted for Claude Code's native config system
+- Inspirado en el [prompt de Plan Mode de Garry Tan](https://garrytan.com/) (Feb 2026)
+- Adaptado para el sistema nativo de configuración de Claude Code
 
 $ARGUMENTS

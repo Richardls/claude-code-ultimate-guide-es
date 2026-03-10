@@ -1,33 +1,33 @@
 ---
-description: "Architecture review criteria for plan and code reviews"
+description: "Criterios de revisión de arquitectura para revisiones de planes y código"
 ---
 
-# Architecture Review Criteria
+# Criterios de Revisión de Arquitectura
 
-When reviewing architecture (plans or code), evaluate these dimensions:
+Al revisar la arquitectura (planes o código), evalúa estas dimensiones:
 
-## System Design
-- Are component boundaries clear and well-defined?
-- Does each component have a single, well-understood responsibility?
-- Are interfaces between components minimal and well-documented?
+## Diseño del Sistema
+- ¿Los límites de los componentes son claros y están bien definidos?
+- ¿Cada componente tiene una única responsabilidad bien entendida?
+- ¿Las interfaces entre componentes son mínimas y están bien documentadas?
 
-## Dependencies
-- Is the dependency graph acyclic and manageable?
-- Are there circular dependencies that need breaking?
-- Are external dependencies justified and up-to-date?
+## Dependencias
+- ¿El grafo de dependencias es acíclico y manejable?
+- ¿Hay dependencias circulares que necesiten romperse?
+- ¿Las dependencias externas están justificadas y actualizadas?
 
-## Data Flow
-- Is data ownership clear (which component is source of truth)?
-- Are there potential bottlenecks in the data pipeline?
-- Is data transformation happening at the right layer?
+## Flujo de Datos
+- ¿La propiedad de los datos es clara (qué componente es la fuente de verdad)?
+- ¿Hay cuellos de botella potenciales en el pipeline de datos?
+- ¿La transformación de datos ocurre en la capa correcta?
 
-## Scaling
-- What are the single points of failure?
-- Where will the system break under 10x load?
-- Are stateless and stateful components properly separated?
+## Escalabilidad
+- ¿Cuáles son los puntos únicos de falla?
+- ¿Dónde se romperá el sistema bajo 10x de carga?
+- ¿Los componentes stateless y stateful están correctamente separados?
 
-## Security
-- Are authentication and authorization properly layered?
-- Is data access controlled at the right boundaries?
-- Are API boundaries validated (input sanitization, rate limiting)?
-- Are secrets properly managed (no hardcoded values)?
+## Seguridad
+- ¿La autenticación y autorización están correctamente organizadas en capas?
+- ¿El acceso a los datos está controlado en los límites correctos?
+- ¿Los límites de la API están validados (sanitización de entrada, rate limiting)?
+- ¿Los secrets están correctamente gestionados (sin valores hardcodeados)?

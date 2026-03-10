@@ -1,77 +1,77 @@
-# Tone Guidelines
+# Directrices de tono
 
-Rules for social content generated from CHANGELOG entries. Central principle: **engagement through value, not hype**.
+Reglas para el contenido social generado a partir de entradas del CHANGELOG. Principio central: **engagement a través de valor, no de exageración**.
 
-## DO / DON'T Checklist
+## Lista de verificación SÍ / NO
 
-### DO
+### SÍ
 
-- Use concrete numbers from the CHANGELOG (`227 -> 257`, `+522 lines`, `4 new diagrams`)
-- State what the user can do now (`Test your knowledge`, `New visual guide for...`)
-- Ask genuine questions (`Visual learner?`, `How do you review PRs?`)
-- Credit named sources (`Based on Pat Cullen's workflow`, `From Addy Osmani's research`)
-- Use precise action verbs (`added`, `integrated`, `documented`, `evaluated`)
-- Reference specific patterns by name (`Permutation Frameworks`, `Split-Role Agents`)
+- Usa números concretos del CHANGELOG (`227 -> 257`, `+522 lines`, `4 new diagrams`)
+- Indica lo que el usuario puede hacer ahora (`Test your knowledge`, `New visual guide for...`)
+- Haz preguntas genuinas (`Visual learner?`, `How do you review PRs?`)
+- Acredita fuentes nombradas (`Based on Pat Cullen's workflow`, `From Addy Osmani's research`)
+- Usa verbos de acción precisos (`added`, `integrated`, `documented`, `evaluated`)
+- Referencia patrones específicos por nombre (`Permutation Frameworks`, `Split-Role Agents`)
 
-### DON'T
+### NO
 
-- Use hype words: `game-changer`, `revolutionary`, `incredible`, `amazing`, `must-have`
-- Use FOMO: `You're missing out`, `Don't fall behind`, `Everyone is using this`
-- Use fake urgency: `Act now`, `Limited time`, `Before it's too late`
-- Use clickbait hooks: `This ONE trick`, `You won't believe`, `Hidden feature`
-- Invent metrics: `10x faster`, `saves hours`, `boosts productivity by 300%`
-- Use more than 3-4 emojis per LinkedIn post, 2 per tweet
-- Over-promise: `The only guide you'll ever need`, `Complete mastery`
+- Usar palabras exageradas: `game-changer`, `revolutionary`, `incredible`, `amazing`, `must-have`
+- Usar FOMO: `You're missing out`, `Don't fall behind`, `Everyone is using this`
+- Usar urgencia falsa: `Act now`, `Limited time`, `Before it's too late`
+- Usar ganchos de clickbait: `This ONE trick`, `You won't believe`, `Hidden feature`
+- Inventar métricas: `10x faster`, `saves hours`, `boosts productivity by 300%`
+- Usar más de 3-4 emojis por publicación de LinkedIn, 2 por tweet
+- Prometer de más: `The only guide you'll ever need`, `Complete mastery`
 
-## Language Rules
+## Reglas de idioma
 
-### French (FR)
+### Francés (FR)
 
-| Format | Register | Example |
-|--------|----------|---------|
+| Formato | Registro | Ejemplo |
+|---------|----------|---------|
 | LinkedIn | Vouvoiement | `Vous utilisez Claude Code au quotidien ?` |
 | Newsletter | Vouvoiement | `Vous trouverez dans cette version...` |
 | Twitter/X | Tutoiement | `Tu connais les Permutation Frameworks ?` |
 | Slack | Tutoiement | `Nouvelle version dispo, check ca` |
 
-### English (EN)
+### Inglés (EN)
 
-- Direct address (`you`) in all formats
-- American English spelling (`optimize`, `analyze`, not `optimise`, `analyse`)
-- No British idioms or spellings
+- Dirección directa (`you`) en todos los formatos
+- Ortografía en inglés americano (`optimize`, `analyze`, no `optimise`, `analyse`)
+- Sin modismos ni ortografía británica
 
-## Emoji Budget
+## Presupuesto de emojis
 
-| Format | Max Emojis | Placement |
-|--------|-----------|-----------|
-| LinkedIn | 3-4 | Hook line (0-1), bullets (1 each, max 3), CTA (0-1) |
-| Twitter | 2 | Hook (1), key point (1) |
-| Newsletter | 2-3 | Section headers only |
-| Slack | 4-6 | Status markers, emphasis |
+| Formato | Máx emojis | Ubicación |
+|---------|-----------|-----------|
+| LinkedIn | 3-4 | Línea gancho (0-1), viñetas (1 cada una, máx 3), CTA (0-1) |
+| Twitter | 2 | Gancho (1), punto clave (1) |
+| Newsletter | 2-3 | Solo en encabezados de sección |
+| Slack | 4-6 | Marcadores de estado, énfasis |
 
-Allowed emojis: `+`, `->`, technical symbols preferred over decorative ones.
-Avoid: fire, rocket, explosion, 100, mind-blown (marketing cliches).
+Emojis permitidos: `+`, `->`, símbolos técnicos preferidos sobre los decorativos.
+Evitar: fuego, cohete, explosión, 100, mente volada (clichés de marketing).
 
-## CTA Rules
+## Reglas de CTA
 
-| Format | CTA Style | Link Target |
-|--------|-----------|-------------|
-| LinkedIn | Soft question or value statement | Landing site URL |
-| Twitter | Short action or link | GitHub repo |
-| Newsletter | Explicit link with context | Landing site URL |
-| Slack | Direct link | GitHub repo |
+| Formato | Estilo de CTA | Destino del enlace |
+|---------|---------------|-------------------|
+| LinkedIn | Pregunta suave o declaración de valor | URL del sitio landing |
+| Twitter | Acción corta o enlace | Repo en GitHub |
+| Newsletter | Enlace explícito con contexto | URL del sitio landing |
+| Slack | Enlace directo | Repo en GitHub |
 
-No `Click here`, `Check this out`, `Link in bio` patterns.
+Sin patrones de `Click here`, `Check this out`, `Link in bio`.
 
-## Quality Checklist (Pre-Output)
+## Lista de verificación de calidad (pre-salida)
 
-Before outputting any social content, verify:
+Antes de generar cualquier contenido social, verificar:
 
-1. [ ] Every number comes from the actual CHANGELOG entry
-2. [ ] No hype words (grep against DON'T list)
-3. [ ] Emoji count within budget
-4. [ ] FR register matches format (vous/tu)
-5. [ ] EN uses American spelling
-6. [ ] CTA links to correct target
-7. [ ] Named sources credited when used
-8. [ ] No invented metrics or percentages
+1. [ ] Cada número proviene de la entrada real del CHANGELOG
+2. [ ] Sin palabras exageradas (buscar contra la lista NO)
+3. [ ] Conteo de emojis dentro del presupuesto
+4. [ ] El registro FR coincide con el formato (vous/tu)
+5. [ ] EN usa ortografía americana
+6. [ ] CTA enlaza al destino correcto
+7. [ ] Fuentes nombradas acreditadas cuando se usan
+8. [ ] Sin métricas ni porcentajes inventados

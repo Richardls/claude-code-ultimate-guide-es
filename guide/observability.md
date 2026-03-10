@@ -1,68 +1,68 @@
 ---
-title: "Session Observability & Monitoring"
-description: "Track Claude Code usage, estimate costs, and identify patterns across development sessions"
+title: "Observabilidad y Monitoreo de Sesiones"
+description: "Rastrea el uso de Claude Code, estima costos e identifica patrones en las sesiones de desarrollo"
 tags: [observability, guide, performance]
 ---
 
-# Session Observability & Monitoring
+# Observabilidad y Monitoreo de Sesiones
 
-> Track Claude Code usage, estimate costs, and identify patterns across your development sessions.
+> Rastrea el uso de Claude Code, estima costos e identifica patrones en tus sesiones de desarrollo.
 
-## Table of Contents
+## Tabla de Contenidos
 
-1. [Why Monitor Sessions](#why-monitor-sessions)
-2. [Session Search & Resume](#session-search--resume)
-3. [Setting Up Session Logging](#setting-up-session-logging)
-4. [Analyzing Session Data](#analyzing-session-data)
-5. [Cost Tracking](#cost-tracking)
-6. [Activity Monitoring](#activity-monitoring)
-7. [External Monitoring Tools](#external-monitoring-tools)
-8. [Proxying Claude Code](#proxying-claude-code)
-9. [Patterns & Best Practices](#patterns--best-practices)
-10. [Limitations](#limitations)
-
----
-
-## Why Monitor Sessions
-
-Claude Code usage can accumulate quickly, especially in active development. Monitoring helps you:
-
-- **Understand costs**: Estimate API spend before invoices arrive
-- **Identify patterns**: See which tools you use most, which files get edited repeatedly
-- **Optimize workflow**: Find inefficiencies (e.g., repeatedly reading the same large file)
-- **Track projects**: Compare usage across different codebases
-- **Team visibility**: Aggregate usage for team budgeting (when combining logs)
+1. [Por Qué Monitorear Sesiones](#why-monitor-sessions)
+2. [Búsqueda y Reanudación de Sesiones](#session-search--resume)
+3. [Configuración del Registro de Sesiones](#setting-up-session-logging)
+4. [Análisis de Datos de Sesión](#analyzing-session-data)
+5. [Seguimiento de Costos](#cost-tracking)
+6. [Monitoreo de Actividad](#activity-monitoring)
+7. [Herramientas de Monitoreo Externas](#external-monitoring-tools)
+8. [Proxy de Claude Code](#proxying-claude-code)
+9. [Patrones y Mejores Prácticas](#patterns--best-practices)
+10. [Limitaciones](#limitations)
 
 ---
 
-## Session Search & Resume
+## Por Qué Monitorear Sesiones
 
-After weeks of using Claude Code, finding past conversations becomes challenging. This section covers native options and community tools.
+El uso de Claude Code puede acumularse rápidamente, especialmente en desarrollo activo. El monitoreo te ayuda a:
 
-### Native Commands
+- **Entender costos**: Estimar el gasto de API antes de que lleguen las facturas
+- **Identificar patrones**: Ver qué herramientas usas más, qué archivos se editan repetidamente
+- **Optimizar el flujo de trabajo**: Encontrar ineficiencias (ej., leer repetidamente el mismo archivo grande)
+- **Rastrear proyectos**: Comparar uso entre diferentes codebases
+- **Visibilidad del equipo**: Agregar uso para presupuesto del equipo (al combinar logs)
 
-| Command | Use Case |
+---
+
+## Búsqueda y Reanudación de Sesiones
+
+Después de semanas usando Claude Code, encontrar conversaciones pasadas se vuelve un desafío. Esta sección cubre las opciones nativas y herramientas de la comunidad.
+
+### Comandos Nativos
+
+| Comando | Caso de Uso |
 |---------|----------|
-| `claude -c` / `claude --continue` | Resume most recent session |
-| `claude -r <id>` / `claude --resume <id>` | Resume specific session by ID |
-| `claude --resume` | Interactive session picker |
+| `claude -c` / `claude --continue` | Reanudar la sesión más reciente |
+| `claude -r <id>` / `claude --resume <id>` | Reanudar sesión específica por ID |
+| `claude --resume` | Selector interactivo de sesiones |
 
-Sessions are stored locally at `~/.claude/projects/<project>/` as JSONL files.
+Las sesiones se almacenan localmente en `~/.claude/projects/<project>/` como archivos JSONL.
 
-### Community Tools Comparison
+### Comparación de Herramientas de la Comunidad
 
-| Tool | Install | List Speed | Search Speed | Dependencies | Resume Command |
+| Herramienta | Instalación | Velocidad de Listado | Velocidad de Búsqueda | Dependencias | Comando de Reanudación |
 |------|---------|------------|--------------|--------------|----------------|
-| **session-search.sh** (this repo) | Copy script | **10ms** | **400ms** | None (bash) | ✅ Displayed |
-| claude-conversation-extractor | `pip install` | 230ms | 1.7s | Python | ❌ |
-| claude-code-transcripts | `uvx` | N/A | N/A | Python | ❌ |
-| ran CLI | `npm -g` | N/A | Fast | Node.js | ❌ (commands only) |
+| **session-search.sh** (este repo) | Copiar script | **10ms** | **400ms** | Ninguna (bash) | Mostrado |
+| claude-conversation-extractor | `pip install` | 230ms | 1.7s | Python | No |
+| claude-code-transcripts | `uvx` | N/A | N/A | Python | No |
+| ran CLI | `npm -g` | N/A | Rápido | Node.js | No (solo comandos) |
 
-### Recommended: session-search.sh
+### Recomendado: session-search.sh
 
-Zero-dependency bash script optimized for speed with ready-to-use resume commands.
+Script bash sin dependencias optimizado para velocidad con comandos de reanudación listos para usar.
 
-**Install:**
+**Instalación:**
 ```bash
 cp examples/scripts/session-search.sh ~/.claude/scripts/cs
 chmod +x ~/.claude/scripts/cs
@@ -70,17 +70,17 @@ echo "alias cs='~/.claude/scripts/cs'" >> ~/.zshrc
 source ~/.zshrc
 ```
 
-**Usage:**
+**Uso:**
 ```bash
-cs                          # List 10 most recent sessions (~15ms)
-cs "authentication"         # Single keyword search (~400ms)
-cs "Prisma migration"       # Multi-word AND search (both must match)
-cs -n 20                    # Show 20 results
-cs -p myproject "bug"       # Filter by project name
-cs --since 7d               # Sessions from last 7 days
-cs --since today            # Today's sessions only
-cs --json "api" | jq .      # JSON output for scripting
-cs --rebuild                # Force index rebuild
+cs                          # Listar las 10 sesiones más recientes (~15ms)
+cs "authentication"         # Búsqueda por palabra clave (~400ms)
+cs "Prisma migration"       # Búsqueda AND de múltiples palabras (ambas deben coincidir)
+cs -n 20                    # Mostrar 20 resultados
+cs -p myproject "bug"       # Filtrar por nombre de proyecto
+cs --since 7d               # Sesiones de los últimos 7 días
+cs --since today            # Solo sesiones de hoy
+cs --json "api" | jq .      # Output JSON para scripting
+cs --rebuild                # Forzar reconstrucción del índice
 ```
 
 **Output:**
@@ -92,218 +92,218 @@ cs --rebuild                # Force index rebuild
   claude --resume 1340c42e-eac5-4181-8407-cc76e1a76219
 ```
 
-Copy-paste the `claude --resume` command to continue any session.
+Copia y pega el comando `claude --resume` para continuar cualquier sesión.
 
-### How It Works
+### Cómo Funciona
 
-1. **Index mode** (no filters): Uses cached TSV index. Auto-refreshes when sessions change. ~15ms lookup.
-2. **Search mode** (with keyword/filters): Full-text search with 3s timeout. Multi-word queries use AND logic.
-3. **Filters**: `--project` (substring match), `--since` (supports `today`, `yesterday`, `7d`, `YYYY-MM-DD`)
-4. **Output**: Human-readable by default, `--json` for scripting. Excludes agent/subagent sessions.
+1. **Modo índice** (sin filtros): Usa índice TSV en caché. Se actualiza automáticamente cuando cambian las sesiones. Búsqueda en ~15ms.
+2. **Modo búsqueda** (con palabra clave/filtros): Búsqueda de texto completo con timeout de 3s. Las consultas de múltiples palabras usan lógica AND.
+3. **Filtros**: `--project` (coincidencia por subcadena), `--since` (soporta `today`, `yesterday`, `7d`, `YYYY-MM-DD`)
+4. **Output**: Legible por humanos por defecto, `--json` para scripting. Excluye sesiones de agentes/subagentes.
 
-### Alternative: Python Tools
+### Alternativa: Herramientas Python
 
-If you prefer richer features (HTML export, multiple formats):
+Si prefieres características más ricas (exportación HTML, múltiples formatos):
 
 ```bash
-# Install
+# Instalar
 pip install claude-conversation-extractor
 
-# Interactive UI
+# UI interactiva
 claude-start
 
-# Direct search
+# Búsqueda directa
 claude-search "keyword"
 
-# Export to markdown
+# Exportar a markdown
 claude-extract --format markdown
 ```
 
-See [session-search.sh](../examples/scripts/session-search.sh) for the complete script.
+Consulta [session-search.sh](../examples/scripts/session-search.sh) para el script completo.
 
 ---
 
-### Session Resume Limitations & Cross-Folder Migration
+### Limitaciones de Reanudación de Sesiones y Migración Entre Carpetas
 
-**TL;DR**: Native `--resume` is limited to the current working directory by design. For cross-folder migration, use manual filesystem operations (recommended) or community automation tools (untested).
+**Resumen**: La reanudación nativa con `--resume` está limitada al directorio de trabajo actual por diseño. Para migración entre carpetas, usa operaciones manuales del sistema de archivos (recomendado) o herramientas de automatización de la comunidad (no probadas).
 
-#### Why Resume is Directory-Scoped
+#### Por Qué la Reanudación Está Limitada al Directorio
 
-Claude Code stores sessions at `~/.claude/projects/<encoded-path>/` where `<encoded-path>` is derived from your project's absolute path. For example:
-- Project at `/home/user/myapp` → Sessions in `~/.claude/projects/-home-user-myapp-/`
-- Project moved to `/home/user/projects/myapp` → Claude looks for `~/.claude/projects/-home-user-projects-myapp-/` (different directory)
+Claude Code almacena las sesiones en `~/.claude/projects/<encoded-path>/` donde `<encoded-path>` se deriva de la ruta absoluta de tu proyecto. Por ejemplo:
+- Proyecto en `/home/user/myapp` → Sesiones en `~/.claude/projects/-home-user-myapp-/`
+- Proyecto movido a `/home/user/projects/myapp` → Claude busca en `~/.claude/projects/-home-user-projects-myapp-/` (directorio diferente)
 
-**Design rationale**: Sessions store absolute file paths, project-specific context (MCP server configs, `.claudeignore` rules, environment variables). Cross-folder resume would require path rewriting and context validation, which isn't implemented yet.
+**Razón del diseño**: Las sesiones almacenan rutas absolutas de archivos, contexto específico del proyecto (configuraciones de MCP servers, reglas de `.claudeignore`, variables de entorno). La reanudación entre carpetas requeriría reescritura de rutas y validación de contexto, lo cual aún no está implementado.
 
-**Related**: GitHub issue [#1516](https://github.com/anthropics/claude-code/issues/1516) tracks community requests for native cross-folder support.
+**Relacionado**: El issue de GitHub [#1516](https://github.com/anthropics/claude-code/issues/1516) rastrea las solicitudes de la comunidad para soporte nativo entre carpetas.
 
-#### Manual Migration (Recommended)
+#### Migración Manual (Recomendada)
 
-**When moving a project folder:**
+**Al mover una carpeta de proyecto:**
 
 ```bash
-# Before moving project
+# Antes de mover el proyecto
 cd ~/.claude/projects/
-ls -la  # Note the current encoded path
+ls -la  # Anota la ruta codificada actual
 
-# Move your project
+# Mueve tu proyecto
 mv /old/location/myapp /new/location/myapp
 
-# Rename session directory to match new path
+# Renombra el directorio de sesiones para que coincida con la nueva ruta
 cd ~/.claude/projects/
 mv -- -old-location-myapp- -new-location-myapp-
 
-# Verify
+# Verificar
 cd /new/location/myapp
-claude --continue  # Should resume successfully
+claude --continue  # Debería reanudarse exitosamente
 ```
 
-**When forking sessions to a new project:**
+**Al bifurcar sesiones a un nuevo proyecto:**
 
 ```bash
-# Copy session files (preserves original)
+# Copiar archivos de sesión (preserva el original)
 cd ~/.claude/projects/
 cp -n ./-source-project-/*.jsonl ./-target-project-/
 
-# Copy subagents directory if exists
+# Copiar directorio de subagentes si existe
 if [ -d ./-source-project-/subagents ]; then
   cp -r ./-source-project-/subagents ./-target-project-/
 fi
 
-# Resume in target project
+# Reanudar en el proyecto destino
 cd /path/to/target/project
 claude --continue
 ```
 
-#### ⚠️ Migration Risks & Caveats
+#### Riesgos y Advertencias de Migración
 
-**Before migrating sessions, verify compatibility:**
+**Antes de migrar sesiones, verifica la compatibilidad:**
 
-| Risk | Impact | Mitigation |
+| Riesgo | Impacto | Mitigación |
 |------|--------|------------|
-| **Hardcoded secrets** | Credentials exposed in new context | Audit `.jsonl` files before migration, redact if needed |
-| **Absolute paths** | File references break if paths differ | Verify paths exist in target, or accept broken references |
-| **MCP server configs** | Source MCP servers missing in target | Install matching MCP servers before resuming |
-| **`.claudeignore` rules** | Different ignore patterns | Review differences, merge if needed |
-| **Environment variables** | `process.env` context mismatch | Check `.env` files compatibility |
+| **Secrets codificados** | Credenciales expuestas en nuevo contexto | Audita archivos `.jsonl` antes de migrar, redacta si es necesario |
+| **Rutas absolutas** | Las referencias a archivos se rompen si las rutas difieren | Verifica que las rutas existen en el destino, o acepta referencias rotas |
+| **Configuraciones de MCP servers** | MCP servers del origen ausentes en el destino | Instala MCP servers coincidentes antes de reanudar |
+| **Reglas de `.claudeignore`** | Diferentes patrones de ignore | Revisa diferencias, combina si es necesario |
+| **Variables de entorno** | Desajuste de contexto de `process.env` | Verifica compatibilidad de archivos `.env` |
 
-**When NOT to migrate sessions:**
+**Cuándo NO migrar sesiones:**
 
-- Conflicting dependencies (e.g., different Node.js versions, package managers)
-- Database state differences (migrations applied in source, not in target)
-- Authentication context (API tokens, OAuth sessions specific to source project)
-- Security boundaries (migrating from private to public repo)
+- Dependencias en conflicto (ej., diferentes versiones de Node.js, gestores de paquetes)
+- Diferencias de estado de base de datos (migraciones aplicadas en origen, no en destino)
+- Contexto de autenticación (tokens de API, sesiones OAuth específicas del proyecto origen)
+- Límites de seguridad (migrar de repo privado a público)
 
-#### Community Automation Tool
+#### Herramienta de Automatización de la Comunidad
 
-**claude-migrate-session** by Jim Weller (inspired by Alexis Laporte) automates the manual process above:
+**claude-migrate-session** de Jim Weller (inspirado por Alexis Laporte) automatiza el proceso manual anterior:
 
-- **Repository**: [jimweller/dotfiles](https://github.com/jimweller/dotfiles/tree/main/dotfiles/claude-code/skills/claude-migrate-session)
-- **Features**: Global search with filtering, preserves `.jsonl` + subagents, uses ripgrep for performance
-- **Status**: Personal dotfiles (0 stars/forks as of Feb 2026), limited adoption
-- **Command**: `/claude-migrate-session <source> <target>`
+- **Repositorio**: [jimweller/dotfiles](https://github.com/jimweller/dotfiles/tree/main/dotfiles/claude-code/skills/claude-migrate-session)
+- **Características**: Búsqueda global con filtrado, preserva `.jsonl` + subagentes, usa ripgrep para rendimiento
+- **Estado**: Dotfiles personales (0 estrellas/forks a feb 2026), adopción limitada
+- **Comando**: `/claude-migrate-session <source> <target>`
 
-**⚠️ Caveat**: This tool has minimal community testing. The manual approach is safer and gives you explicit control over what gets migrated. Test thoroughly before using in production workflows.
+**Advertencia**: Esta herramienta tiene pruebas mínimas de la comunidad. El enfoque manual es más seguro y te da control explícito sobre lo que se migra. Prueba exhaustivamente antes de usar en flujos de trabajo de producción.
 
-**Use cases for migration:**
-- Forking prototype work into production codebase
-- Moving debugging session to isolated test repository
-- Continuing architecture discussion in a new project
+**Casos de uso para migración:**
+- Bifurcar trabajo de prototipo a codebase de producción
+- Mover sesión de debugging a repositorio de pruebas aislado
+- Continuar discusión de arquitectura en un nuevo proyecto
 
-#### Alternative: Entire CLI Session Portability
+#### Alternativa: Portabilidad de Sesiones con Entire CLI
 
-**Native limitation**: Claude Code's `--resume` is tied to absolute file paths, breaking on folder moves.
+**Limitación nativa**: El `--resume` de Claude Code está ligado a rutas absolutas de archivos, rompiéndose al mover carpetas.
 
-**Entire CLI solution**: Checkpoints are **path-agnostic**, enabling true session portability across project locations.
+**Solución Entire CLI**: Los checkpoints son **agnósticos a rutas**, permitiendo verdadera portabilidad de sesiones entre ubicaciones de proyecto.
 
-**How it works:**
+**Cómo funciona:**
 
 ```bash
-# In source project
+# En el proyecto origen
 cd /old/location/myapp
 entire capture --agent="claude-code"
-[... work in Claude Code ...]
+[... trabajo en Claude Code ...]
 entire checkpoint --name="migration-complete"
 
-# Move project to new location
+# Mover proyecto a nueva ubicación
 mv /old/location/myapp /new/location/myapp
 
-# Resume in target (works because Entire stores relative paths)
+# Reanudar en destino (funciona porque Entire almacena rutas relativas)
 cd /new/location/myapp
 entire resume --checkpoint="migration-complete"
-claude --continue  # Resumes with full context
+claude --continue  # Reanuda con contexto completo
 ```
 
-**Why Entire checkpoints are portable:**
+**Por qué los checkpoints de Entire son portables:**
 
-| Aspect | Native `--resume` | Entire CLI |
+| Aspecto | `--resume` Nativo | Entire CLI |
 |--------|-------------------|-----------|
-| **Path storage** | Absolute paths in JSONL | Relative paths in checkpoints |
-| **Cross-folder** | Breaks (different project encoding) | Works (path-agnostic) |
-| **Context preservation** | Prompt history only | Prompts + reasoning + file states |
-| **Agent handoffs** | No | Yes (between Claude/Gemini) |
+| **Almacenamiento de rutas** | Rutas absolutas en JSONL | Rutas relativas en checkpoints |
+| **Entre carpetas** | Se rompe (codificación de proyecto diferente) | Funciona (agnóstico a rutas) |
+| **Preservación de contexto** | Solo historial de prompts | Prompts + razonamiento + estados de archivos |
+| **Transferencias entre agentes** | No | Sí (entre Claude/Gemini) |
 
-**When to use Entire over manual migration:**
+**Cuándo usar Entire en lugar de migración manual:**
 
-- ✅ Frequent project moves/forks
-- ✅ Multi-agent workflows (Claude → Gemini handoffs)
-- ✅ Session replay for debugging (rewind to exact state)
-- ✅ Governance (approval gates on resume)
+- Movimientos/bifurcaciones frecuentes de proyecto
+- Flujos de trabajo multi-agente (transferencias Claude a Gemini)
+- Reproducción de sesiones para debugging (rebobinar al estado exacto)
+- Gobernanza (puertas de aprobación al reanudar)
 
-**Trade-off**: Adds tool dependency + storage overhead (~5-10% project size).
+**Compromiso**: Agrega dependencia de herramienta + overhead de almacenamiento (~5-10% del tamaño del proyecto).
 
-> **Full docs**: [AI Traceability Guide](./ai-traceability.md#51-entire-cli)
-
----
-
-### Multi-Agent Orchestration Monitoring
-
-For monitoring multiple concurrent Claude Code instances via external orchestrators (Gas Town, multiclaude), see:
-
-- **agent-chat** (https://github.com/justinabrahms/agent-chat): Real-time Slack-like UI for agent communications
-- **Architecture guide**: `guide/ai-ecosystem.md` Section 8.1 - Multi-Agent Orchestration Systems
-
-**Architecture pattern** (for custom implementations):
-1. Hook logs Task agent spawns: `.claude/hooks/multi-agent-logger.sh`
-2. Store in SQLite: `~/.claude/logs/agents.db` (parent_id, child_id, timestamp, task)
-3. Stream via SSE: Simple Go/Node HTTP server
-4. Dashboard: React/HTML consuming SSE stream
-
-**Native Claude Code monitoring** (this guide):
-- Session search: `session-search.sh` (see [Session Search & Resume](#session-search--resume))
-- Activity logs: `session-logger.sh` hook (see [Setting Up Session Logging](#setting-up-session-logging))
-- Stats analysis: `session-stats.sh` (see [Analyzing Session Data](#analyzing-session-data))
-
-**When to use external orchestrator monitoring**:
-- Running Gas Town or multiclaude with 5+ concurrent agents
-- Need real-time visibility into agent coordination
-- Debugging orchestration failures (agent conflicts, merge issues)
-
-**When native monitoring suffices**:
-- Single Claude Code session or `--delegate` with <3 subagents
-- Post-hoc analysis (logs, stats) is enough
-- Budget/complexity constraints
+> **Documentación completa**: [Guía de Trazabilidad de IA](./ai-traceability.md#51-entire-cli)
 
 ---
 
-## Setting Up Session Logging
+### Monitoreo de Orquestación Multi-Agente
 
-### 1. Install the Logger Hook
+Para monitorear múltiples instancias concurrentes de Claude Code a través de orquestadores externos (Gas Town, multiclaude), consulta:
 
-Copy the session logger to your hooks directory:
+- **agent-chat** (https://github.com/justinabrahms/agent-chat): UI en tiempo real tipo Slack para comunicaciones entre agentes
+- **Guía de arquitectura**: `guide/ai-ecosystem.md` Sección 8.1 - Sistemas de Orquestación Multi-Agente
+
+**Patrón de arquitectura** (para implementaciones personalizadas):
+1. Registrar en hook los spawns de agentes Task: `.claude/hooks/multi-agent-logger.sh`
+2. Almacenar en SQLite: `~/.claude/logs/agents.db` (parent_id, child_id, timestamp, task)
+3. Transmitir vía SSE: Servidor HTTP simple en Go/Node
+4. Dashboard: React/HTML consumiendo stream SSE
+
+**Monitoreo nativo de Claude Code** (esta guía):
+- Búsqueda de sesiones: `session-search.sh` (ver [Búsqueda y Reanudación de Sesiones](#session-search--resume))
+- Logs de actividad: hook `session-logger.sh` (ver [Configuración del Registro de Sesiones](#setting-up-session-logging))
+- Análisis de estadísticas: `session-stats.sh` (ver [Análisis de Datos de Sesión](#analyzing-session-data))
+
+**Cuándo usar monitoreo de orquestador externo**:
+- Ejecutando Gas Town o multiclaude con 5+ agentes concurrentes
+- Necesitas visibilidad en tiempo real de la coordinación entre agentes
+- Debugging de fallos de orquestación (conflictos de agentes, problemas de merge)
+
+**Cuándo el monitoreo nativo es suficiente**:
+- Sesión única de Claude Code o `--delegate` con <3 subagentes
+- Análisis post-hoc (logs, estadísticas) es suficiente
+- Restricciones de presupuesto/complejidad
+
+---
+
+## Configuración del Registro de Sesiones
+
+### 1. Instalar el Hook de Logger
+
+Copia el logger de sesiones a tu directorio de hooks:
 
 ```bash
-# Create hooks directory if needed
+# Crear directorio de hooks si es necesario
 mkdir -p ~/.claude/hooks
 
-# Copy the logger (from this repo's examples)
+# Copiar el logger (desde los ejemplos de este repo)
 cp examples/hooks/bash/session-logger.sh ~/.claude/hooks/
 chmod +x ~/.claude/hooks/session-logger.sh
 ```
 
-### 2. Register in Settings
+### 2. Registrar en Settings
 
-Add to `~/.claude/settings.json`:
+Agrega a `~/.claude/settings.json`:
 
 ```json
 {
@@ -318,54 +318,54 @@ Add to `~/.claude/settings.json`:
 }
 ```
 
-### 3. Verify Installation
+### 3. Verificar la Instalación
 
-Run a few Claude Code commands, then check logs:
+Ejecuta algunos comandos de Claude Code, luego revisa los logs:
 
 ```bash
 ls ~/.claude/logs/
-# Should see: activity-2026-01-14.jsonl
+# Deberías ver: activity-2026-01-14.jsonl
 
-# View recent entries
+# Ver entradas recientes
 tail -5 ~/.claude/logs/activity-$(date +%Y-%m-%d).jsonl | jq .
 ```
 
-### Configuration Options
+### Opciones de Configuración
 
-| Environment Variable | Default | Description |
+| Variable de Entorno | Predeterminado | Descripción |
 |---------------------|---------|-------------|
-| `CLAUDE_LOG_DIR` | `~/.claude/logs` | Where to store logs |
-| `CLAUDE_LOG_TOKENS` | `true` | Enable token estimation |
-| `CLAUDE_SESSION_ID` | auto-generated | Custom session identifier |
+| `CLAUDE_LOG_DIR` | `~/.claude/logs` | Dónde almacenar logs |
+| `CLAUDE_LOG_TOKENS` | `true` | Habilitar estimación de tokens |
+| `CLAUDE_SESSION_ID` | auto-generado | Identificador de sesión personalizado |
 
 ---
 
-## Analyzing Session Data
+## Análisis de Datos de Sesión
 
-### Using session-stats.sh
+### Usando session-stats.sh
 
 ```bash
-# Copy the script
+# Copiar el script
 cp examples/scripts/session-stats.sh ~/.local/bin/
 chmod +x ~/.local/bin/session-stats.sh
 
-# Today's summary
+# Resumen de hoy
 session-stats.sh
 
-# Last 7 days
+# Últimos 7 días
 session-stats.sh --range week
 
-# Specific date
+# Fecha específica
 session-stats.sh --date 2026-01-14
 
-# Filter by project
+# Filtrar por proyecto
 session-stats.sh --project my-app
 
-# Machine-readable output
+# Output legible por máquina
 session-stats.sh --json
 ```
 
-### Sample Output
+### Ejemplo de Output
 
 ```
 ═══════════════════════════════════════════════════════════
@@ -398,49 +398,49 @@ Projects
   other-project: 38
 ```
 
-### Reading for Quality, Not Just Quantity
+### Leer por Calidad, No Solo Cantidad
 
-Token counts tell you how much you used Claude Code. JSONL logs can also tell you **how well your configuration is working** — if you know what to look for.
+Los conteos de tokens te dicen cuánto usaste Claude Code. Los logs JSONL también pueden decirte **qué tan bien está funcionando tu configuración** -- si sabes qué buscar.
 
-Beyond cost metrics, three patterns reliably signal that a skill, rule, or CLAUDE.md section needs updating:
+Más allá de las métricas de costo, tres patrones señalan de forma confiable que un skill, regla o sección de CLAUDE.md necesita actualización:
 
-**Repeated reads of the same file**
+**Lecturas repetidas del mismo archivo**
 
-If Claude reads the same file 3+ times in one session, the content it needs probably isn't where it expects to find it. Consider moving the relevant context into a skill or CLAUDE.md section.
+Si Claude lee el mismo archivo 3+ veces en una sesión, el contenido que necesita probablemente no está donde espera encontrarlo. Considera mover el contexto relevante a un skill o sección de CLAUDE.md.
 
 ```bash
-# Files read more than 3x in recent sessions
+# Archivos leídos más de 3 veces en sesiones recientes
 jq -r 'select(.tool == "Read") | .file' ~/.claude/logs/activity-*.jsonl \
   | sort | uniq -c | sort -rn | awk '$1 > 3'
 ```
 
-**Tool failures on the same command**
+**Fallos de herramientas en el mismo comando**
 
-A Bash command that fails repeatedly across sessions usually means a skill has an outdated path, renamed binary, or command that no longer works with your current stack.
+Un comando Bash que falla repetidamente entre sesiones generalmente significa que un skill tiene una ruta desactualizada, un binario renombrado o un comando que ya no funciona con tu stack actual.
 
 ```bash
-# Failing commands
+# Comandos que fallan
 jq -r 'select(.tool == "Bash" and (.exit_code // 0) != 0) | .command' \
   ~/.claude/logs/activity-*.jsonl | sort | uniq -c | sort -rn | head -10
 ```
 
-**High edit frequency on the same file**
+**Alta frecuencia de edición en el mismo archivo**
 
-Files edited heavily across sessions often indicate missing context — the file's purpose isn't clear to the agent, or conventions around it aren't documented.
+Los archivos editados intensivamente entre sesiones frecuentemente indican contexto faltante -- el propósito del archivo no está claro para el agente, o las convenciones a su alrededor no están documentadas.
 
 ```bash
-# Most-edited files (proxy for context gaps)
+# Archivos más editados (proxy para brechas de contexto)
 jq -r 'select(.tool == "Edit") | .file' ~/.claude/logs/activity-*.jsonl \
   | sort | uniq -c | sort -rn | head -10
 ```
 
-For each pattern you surface, ask: is there a skill, rule, or CLAUDE.md section that should cover this? See [§9.23 Configuration Lifecycle & The Update Loop](./ultimate-guide.md#923-configuration-lifecycle--the-update-loop) for the full workflow.
+Para cada patrón que identifiques, pregúntate: ¿hay un skill, regla o sección de CLAUDE.md que debería cubrir esto? Consulta [§9.23 Ciclo de Vida de Configuración y El Bucle de Actualización](./ultimate-guide.md#923-configuration-lifecycle--the-update-loop) para el flujo de trabajo completo.
 
 ---
 
-### Log Format
+### Formato de Log
 
-Each log entry is a JSON object:
+Cada entrada de log es un objeto JSON:
 
 ```json
 {
@@ -459,218 +459,218 @@ Each log entry is a JSON object:
 
 ---
 
-## Cost Tracking
+## Seguimiento de Costos
 
-### Token Estimation Method
+### Método de Estimación de Tokens
 
-The logger estimates tokens using a simple heuristic: **~4 characters per token**. This is approximate and tends to slightly overestimate.
+El logger estima tokens usando una heurística simple: **~4 caracteres por token**. Esto es aproximado y tiende a sobreestimar ligeramente.
 
-### Cost Rates
+### Tarifas de Costo
 
-Default rates are for Claude Sonnet. Adjust via environment variables:
+Las tarifas predeterminadas son para Claude Sonnet. Ajusta mediante variables de entorno:
 
 ```bash
-# Sonnet rates (default)
+# Tarifas de Sonnet (predeterminado)
 export CLAUDE_RATE_INPUT=0.003   # $3/1M tokens
 export CLAUDE_RATE_OUTPUT=0.015  # $15/1M tokens
 
-# Opus rates (if using Opus)
+# Tarifas de Opus (si usas Opus)
 export CLAUDE_RATE_INPUT=0.015   # $15/1M tokens
 export CLAUDE_RATE_OUTPUT=0.075  # $75/1M tokens
 
-# Haiku rates
+# Tarifas de Haiku
 export CLAUDE_RATE_INPUT=0.00025 # $0.25/1M tokens
 export CLAUDE_RATE_OUTPUT=0.00125 # $1.25/1M tokens
 ```
 
-### Budget Alerts (Manual Pattern)
+### Alertas de Presupuesto (Patrón Manual)
 
-Add to your shell profile for daily budget warnings:
+Agrega a tu perfil de shell para advertencias de presupuesto diario:
 
 ```bash
-# ~/.zshrc or ~/.bashrc
+# ~/.zshrc o ~/.bashrc
 claude_budget_check() {
   local cost=$(session-stats.sh --json 2>/dev/null | jq -r '.summary.estimated_cost.total // 0')
-  local threshold=5.00  # $5 daily budget
+  local threshold=5.00  # Presupuesto diario de $5
 
   if (( $(echo "$cost > $threshold" | bc -l) )); then
     echo "⚠️  Claude Code daily spend: \$$cost (threshold: \$$threshold)"
   fi
 }
 
-# Run on shell start
+# Ejecutar al iniciar el shell
 claude_budget_check
 ```
 
 ---
 
-## Activity Monitoring
+## Monitoreo de Actividad
 
-Cost tracking tells you *how much* you spend. Activity monitoring tells you *what Claude Code actually did*: which files it read, which commands it ran, which URLs it fetched. This is the audit layer.
+El seguimiento de costos te dice *cuánto* gastas. El monitoreo de actividad te dice *qué hizo realmente Claude Code*: qué archivos leyó, qué comandos ejecutó, qué URLs consultó. Esta es la capa de auditoría.
 
-### Session JSONL: The Ground Truth
+### JSONL de Sesión: La Fuente de Verdad
 
-Every tool call Claude Code makes is recorded in the session JSONL files at `~/.claude/projects/<project>/`. Each entry with `type: "assistant"` contains a `content` array where `type: "tool_use"` blocks document every action.
+Cada llamada a herramienta que Claude Code realiza se registra en los archivos JSONL de sesión en `~/.claude/projects/<project>/`. Cada entrada con `type: "assistant"` contiene un array `content` donde los bloques `type: "tool_use"` documentan cada acción.
 
 ```bash
-# Find your session files
+# Encontrar tus archivos de sesión
 ls ~/.claude/projects/-$(pwd | tr '/' '-')-/
 
-# Inspect tool calls in a session
+# Inspeccionar llamadas a herramientas en una sesión
 cat ~/.claude/projects/-your-project-/SESSION_ID.jsonl | \
   jq 'select(.type == "assistant") | .message.content[]? | select(.type == "tool_use") | {tool: .name, input: .input}'
 ```
 
-### What Tool Calls Reveal
+### Lo Que Revelan las Llamadas a Herramientas
 
-| Tool | What It Exposes |
+| Herramienta | Lo Que Expone |
 |------|----------------|
-| `Read` | Files accessed (path, line range) |
-| `Write` / `Edit` | Files modified (path, content delta) |
-| `Bash` | Commands executed (full command string) |
-| `WebFetch` | URLs fetched (may include data sent in POST) |
-| `Task` | Subagent spawns (prompt passed to sub-model) |
-| `Glob` / `Grep` | Search patterns and scope |
+| `Read` | Archivos accedidos (ruta, rango de líneas) |
+| `Write` / `Edit` | Archivos modificados (ruta, delta de contenido) |
+| `Bash` | Comandos ejecutados (cadena completa del comando) |
+| `WebFetch` | URLs consultadas (puede incluir datos enviados en POST) |
+| `Task` | Spawns de subagentes (prompt pasado al sub-modelo) |
+| `Glob` / `Grep` | Patrones de búsqueda y alcance |
 
-### Practical Audit Queries
+### Consultas Prácticas de Auditoría
 
 ```bash
-# All files read in a session
+# Todos los archivos leídos en una sesión
 SESSION=~/.claude/projects/-your-project-/SESSION_ID.jsonl
 jq 'select(.type == "assistant") | .message.content[]? | select(.type == "tool_use" and .name == "Read") | .input.file_path' "$SESSION"
 
-# All bash commands executed
+# Todos los comandos bash ejecutados
 jq 'select(.type == "assistant") | .message.content[]? | select(.type == "tool_use" and .name == "Bash") | .input.command' "$SESSION"
 
-# All URLs fetched
+# Todas las URLs consultadas
 jq 'select(.type == "assistant") | .message.content[]? | select(.type == "tool_use" and .name == "WebFetch") | .input.url' "$SESSION"
 
-# Count tool usage by type
+# Contar uso de herramientas por tipo
 jq -r 'select(.type == "assistant") | .message.content[]? | select(.type == "tool_use") | .name' "$SESSION" | sort | uniq -c | sort -rn
 ```
 
-### Sensitive Patterns to Watch
+### Patrones Sensibles a Vigilar
 
-These tool call patterns are worth flagging in automated audits:
+Estos patrones de llamadas a herramientas vale la pena marcar en auditorías automatizadas:
 
-| Pattern | Risk | Detection |
+| Patrón | Riesgo | Detección |
 |---------|------|-----------|
-| `Read` on `.env`, `*.pem`, `id_rsa` | Credential access | `jq '... | select(.input.file_path | test("\\.(env|pem|key)$"))'` |
-| `Bash` with `rm -rf`, `git push --force` | Destructive action | `jq '... | select(.input.command | test("rm -rf\|force-push"))'` |
-| `WebFetch` on external URLs | Data exfiltration risk | `jq '... | select(.name == "WebFetch") | .input.url'` |
-| `Write` on files outside project root | Scope creep | Check paths against working directory |
+| `Read` en `.env`, `*.pem`, `id_rsa` | Acceso a credenciales | `jq '... | select(.input.file_path | test("\\.(env|pem|key)$"))'` |
+| `Bash` con `rm -rf`, `git push --force` | Acción destructiva | `jq '... | select(.input.command | test("rm -rf\|force-push"))'` |
+| `WebFetch` en URLs externas | Riesgo de exfiltración de datos | `jq '... | select(.name == "WebFetch") | .input.url'` |
+| `Write` en archivos fuera de la raíz del proyecto | Desborde de alcance | Verificar rutas contra el directorio de trabajo |
 
-> **Security context**: Claude Code operates read-write on your filesystem with your user permissions. The JSONL audit trail is your record of what happened. For teams, consider syncing these logs to immutable storage.
+> **Contexto de seguridad**: Claude Code opera con lectura-escritura en tu sistema de archivos con tus permisos de usuario. El registro de auditoría JSONL es tu registro de lo que sucedió. Para equipos, considera sincronizar estos logs a almacenamiento inmutable.
 
 ---
 
-## External Monitoring Tools
+## Herramientas de Monitoreo Externas
 
-Beyond the hook-based approach above, the community has built purpose-specific tools. This is a factual snapshot as of early 2026.
+Más allá del enfoque basado en hooks anterior, la comunidad ha construido herramientas de propósito específico. Esta es una captura factual a principios de 2026.
 
-| Tool | Type | What It Does | Install |
+| Herramienta | Tipo | Lo Que Hace | Instalación |
 |------|------|-------------|---------|
-| **ccusage** | CLI / TUI | Cost tracking from JSONL — the de-facto reference for pricing data. ~10K GitHub stars. | `npm i -g ccusage` |
-| **claude-code-otel** | OpenTelemetry exporter | Emits spans to any OTEL collector. Integrates with Prometheus + Grafana dashboards. Enterprise-focused. | `npm i -g claude-code-otel` |
-| **Akto** | SaaS / self-hosted | API security guardrails + audit trail. Intercepts at the API level, flags policy violations. | [akto.io](https://akto.io) |
-| **MLflow Tracing** | CLI + SDK | Exact token counts, tool spans, LLM-as-judge evaluation. CLI mode: zero Python required. Best for ML/MLOps teams. | `pip install mlflow` → [see section below](#mlflow-tracing) |
-| **ccboard** | TUI + Web | Unified dashboard for sessions, costs, stats. Activity/audit tab in development. | `cargo install ccboard` |
+| **ccusage** | CLI / TUI | Seguimiento de costos desde JSONL -- la referencia de facto para datos de precios. ~10K estrellas en GitHub. | `npm i -g ccusage` |
+| **claude-code-otel** | Exportador OpenTelemetry | Emite spans a cualquier collector OTEL. Se integra con dashboards de Prometheus + Grafana. Enfocado en enterprise. | `npm i -g claude-code-otel` |
+| **Akto** | SaaS / self-hosted | Controles de seguridad de API + registro de auditoría. Intercepta a nivel de API, marca violaciones de políticas. | [akto.io](https://akto.io) |
+| **MLflow Tracing** | CLI + SDK | Conteos exactos de tokens, spans de herramientas, evaluación LLM-as-judge. Modo CLI: cero Python requerido. Ideal para equipos ML/MLOps. | `pip install mlflow` → [ver sección abajo](#mlflow-tracing) |
+| **ccboard** | TUI + Web | Dashboard unificado para sesiones, costos, estadísticas. Pestaña de actividad/auditoría en desarrollo. | `cargo install ccboard` |
 
-### Decision Guide
+### Guía de Decisión
 
 ```
-Want cost numbers fast?          → ccusage (CLI, 0 config)
-Need enterprise audit trail?     → claude-code-otel + Grafana or Akto
-Already using MLflow for ML?     → MLflow tracing integration (see below)
-Need agent regression detection? → MLflow tracing + LLM-as-judge
-Want a persistent TUI/Web UI?    → ccboard
+¿Quieres números de costo rápido?    → ccusage (CLI, 0 configuración)
+¿Necesitas registro de auditoría enterprise?  → claude-code-otel + Grafana o Akto
+¿Ya usas MLflow para ML?             → Integración MLflow tracing (ver abajo)
+¿Necesitas detección de regresión de agentes? → MLflow tracing + LLM-as-judge
+¿Quieres una UI TUI/Web persistente? → ccboard
 ```
 
 ### ccusage
 
 ```bash
 npm i -g ccusage
-ccusage          # Today's usage
-ccusage --days 7 # Last 7 days
+ccusage          # Uso de hoy
+ccusage --days 7 # Últimos 7 días
 ```
 
-Reads directly from `~/.claude/projects/**/*.jsonl`. No API keys, no data sent externally. Source: [github.com/ryoppippi/ccusage](https://github.com/ryoppippi/ccusage).
+Lee directamente desde `~/.claude/projects/**/*.jsonl`. Sin API keys, sin datos enviados externamente. Fuente: [github.com/ryoppippi/ccusage](https://github.com/ryoppippi/ccusage).
 
 ### claude-code-otel
 
-Exports Claude Code activity as OpenTelemetry spans:
+Exporta la actividad de Claude Code como spans de OpenTelemetry:
 
 ```bash
 npm i -g claude-code-otel
 claude-code-otel --collector http://localhost:4318
 ```
 
-Spans include tool name, duration, token counts. Plug into any OTEL-compatible backend (Jaeger, Tempo, Datadog). Source: [github.com/badger-99/claude-code-otel](https://github.com/badger-99/claude-code-otel).
+Los spans incluyen nombre de herramienta, duración, conteos de tokens. Conecta con cualquier backend compatible con OTEL (Jaeger, Tempo, Datadog). Fuente: [github.com/badger-99/claude-code-otel](https://github.com/badger-99/claude-code-otel).
 
 ### ccboard
 
 ```bash
 cargo install ccboard
-ccboard              # Launch TUI
-ccboard --web        # Launch Web UI (localhost:3000)
+ccboard              # Lanzar TUI
+ccboard --web        # Lanzar Web UI (localhost:3000)
 ```
 
-Source: [github.com/FlorianBruniaux/ccboard](https://github.com/FlorianBruniaux/ccboard). An Activity tab covering file access, bash commands, and network calls is planned (see `docs/resource-evaluations/ccboard-activity-module-plan.md`).
+Fuente: [github.com/FlorianBruniaux/ccboard](https://github.com/FlorianBruniaux/ccboard). Una pestaña de Actividad que cubre acceso a archivos, comandos bash y llamadas de red está planificada (ver `docs/resource-evaluations/ccboard-activity-module-plan.md`).
 
 ### MLflow Tracing
 
-**When to use**: Teams already in the MLflow/MLOps ecosystem, or anyone needing exact token counts + LLM-based quality evaluation. Not the right fit for solo devs wanting quick cost numbers (use ccusage instead).
+**Cuándo usarlo**: Equipos que ya están en el ecosistema MLflow/MLOps, o cualquiera que necesite conteos exactos de tokens + evaluación de calidad basada en LLM. No es la mejor opción para desarrolladores individuales que quieren números de costo rápidos (usa ccusage en su lugar).
 
-**What makes it different from the other tools**: MLflow intercepts at the API level, not post-hoc from JSONL. It captures **exact** token counts (vs the ~15-25% variance of hook-based estimation) and enables **LLM-as-judge** regression detection — not just "what happened" but "was it good?".
+**Qué lo diferencia de las otras herramientas**: MLflow intercepta a nivel de API, no post-hoc desde JSONL. Captura conteos **exactos** de tokens (vs la varianza de ~15-25% de la estimación basada en hooks) y permite detección de regresión **LLM-as-judge** -- no solo "qué pasó" sino "¿fue bueno?".
 
-#### Setup: CLI mode (no Python required)
+#### Configuración: Modo CLI (no requiere Python)
 
-Works with interactive `claude` sessions. Hooks into `.claude/settings.json`:
+Funciona con sesiones interactivas de `claude`. Se conecta a `.claude/settings.json`:
 
 ```bash
 pip install "mlflow[genai]>=3.4"
 
-# Enable tracing in current project directory
+# Habilitar tracing en el directorio del proyecto actual
 mlflow autolog claude
 
-# With custom backend (recommended for persistence)
+# Con backend personalizado (recomendado para persistencia)
 mlflow autolog claude -u sqlite:///mlflow.db
 
-# With named experiment
+# Con experimento nombrado
 mlflow autolog claude -n "my-project"
 
-# Check status / disable
+# Verificar estado / deshabilitar
 mlflow autolog claude --status
 mlflow autolog claude --disable
 ```
 
-Launch the UI to inspect traces:
+Lanza la UI para inspeccionar traces:
 
 ```bash
 mlflow server  # → http://localhost:5000
 ```
 
-**What gets captured automatically**: user prompts, assistant responses, tool calls (name + inputs + outputs), token counts (exact), latency per call, session metadata.
+**Lo que se captura automáticamente**: prompts del usuario, respuestas del asistente, llamadas a herramientas (nombre + inputs + outputs), conteos de tokens (exactos), latencia por llamada, metadatos de sesión.
 
-#### Setup: SDK mode (Python agents)
+#### Configuración: Modo SDK (agentes Python)
 
 ```python
 import mlflow
-mlflow.anthropic.autolog()         # one line, before anything else
+mlflow.anthropic.autolog()         # una línea, antes de cualquier otra cosa
 mlflow.set_experiment("my-agent")
 
-# Use ClaudeSDKClient normally — all interactions are traced
-# ⚠️ Only ClaudeSDKClient is supported. Direct API calls are not traced.
+# Usa ClaudeSDKClient normalmente — todas las interacciones se rastrean
+# ⚠️ Solo ClaudeSDKClient está soportado. Las llamadas directas a la API no se rastrean.
 from anthropic import claude_agent_sdk
 async with ClaudeSDKClient(options=AGENT_OPTIONS) as client:
     await client.query(query)
 ```
 
-Requires: `mlflow>=3.5` + `claude-agent-sdk>=0.1.0`.
+Requiere: `mlflow>=3.5` + `claude-agent-sdk>=0.1.0`.
 
-#### MCP server: bidirectional integration
+#### MCP server: integración bidireccional
 
-Claude Code can query its own traces directly. Add to `.claude/settings.json`:
+Claude Code puede consultar sus propios traces directamente. Agrega a `.claude/settings.json`:
 
 ```json
 {
@@ -684,11 +684,11 @@ Claude Code can query its own traces directly. Add to `.claude/settings.json`:
 }
 ```
 
-Once configured, you can ask Claude Code: *"Find all sessions where the backend-architect agent used more than 20 tool calls"* — it queries MLflow directly without copy-pasting IDs.
+Una vez configurado, puedes preguntarle a Claude Code: *"Find all sessions where the backend-architect agent used more than 20 tool calls"* -- consulta MLflow directamente sin copiar y pegar IDs.
 
-#### LLM-as-judge: agent regression detection
+#### LLM-as-judge: detección de regresión de agentes
 
-The key capability absent from all other tools in this section. After modifying an agent's instructions, measure whether quality improved or degraded:
+La capacidad clave ausente en todas las demás herramientas de esta sección. Después de modificar las instrucciones de un agente, mide si la calidad mejoró o se degradó:
 
 ```python
 from mlflow.genai.scorers import scorer, ConversationCompleteness, RelevanceToQuery
@@ -707,7 +707,7 @@ def permission_blocks(trace) -> int:
         if span.outputs and "requires approval" in str(span.outputs).lower()
     )
 
-# Run evaluation against recorded traces
+# Ejecutar evaluación contra traces registrados
 traces = mlflow.search_traces(experiment_ids=["<id>"], max_results=50)
 results = mlflow.genai.evaluate(
     data=traces,
@@ -720,94 +720,94 @@ results = mlflow.genai.evaluate(
 )
 ```
 
-**Built-in scorers**: `ConversationCompleteness`, `RelevanceToQuery`, `UserFrustration`, `SafetyScorer`.
+**Scorers incorporados**: `ConversationCompleteness`, `RelevanceToQuery`, `UserFrustration`, `SafetyScorer`.
 
-**Custom scorers**: full access to the trace object (all spans, inputs, outputs, token counts).
+**Scorers personalizados**: acceso completo al objeto trace (todos los spans, inputs, outputs, conteos de tokens).
 
-#### Limitations
+#### Limitaciones
 
-| Limitation | Detail |
+| Limitación | Detalle |
 |------------|--------|
-| **CLI mode audience** | Best for interactive sessions; SDK mode required for programmatic agents |
-| **SDK restriction** | Only `ClaudeSDKClient` — direct API calls bypass tracing |
-| **PII risk** | Traces capture full conversation content. Redact before storing if working with sensitive data |
-| **Production backend** | SQLite = dev only. Use PostgreSQL/MySQL for production |
-| **OpenTelemetry** | MLflow 3.6+ exports to any OTEL-compatible backend (Datadog, Grafana, etc.) |
+| **Audiencia del modo CLI** | Mejor para sesiones interactivas; el modo SDK es necesario para agentes programáticos |
+| **Restricción del SDK** | Solo `ClaudeSDKClient` -- las llamadas directas a la API evitan el tracing |
+| **Riesgo de PII** | Los traces capturan el contenido completo de la conversación. Redacta antes de almacenar si trabajas con datos sensibles |
+| **Backend de producción** | SQLite = solo desarrollo. Usa PostgreSQL/MySQL para producción |
+| **OpenTelemetry** | MLflow 3.6+ exporta a cualquier backend compatible con OTEL (Datadog, Grafana, etc.) |
 
 ---
 
-## Proxying Claude Code
+## Proxy de Claude Code
 
-A common question: "Can I run Proxyman/Charles to see what Claude Code sends to Anthropic?"
+Una pregunta común: "¿Puedo usar Proxyman/Charles para ver qué envía Claude Code a Anthropic?"
 
-**Short answer**: Not directly. Here's why, and what works instead.
+**Respuesta corta**: No directamente. Aquí está el por qué, y qué funciona en su lugar.
 
-### Why System Proxies Don't Work
+### Por Qué los Proxies del Sistema No Funcionan
 
-Claude Code is a Node.js process. By default, Node.js ignores system-level proxy settings (`HTTP_PROXY`, `HTTPS_PROXY`) — it uses its own TLS stack and doesn't read macOS/Windows proxy configurations.
+Claude Code es un proceso Node.js. Por defecto, Node.js ignora la configuración de proxy a nivel del sistema (`HTTP_PROXY`, `HTTPS_PROXY`) -- usa su propio stack TLS y no lee las configuraciones de proxy de macOS/Windows.
 
-Additionally, even if traffic flows through your proxy, the TLS certificate mismatch causes Claude Code to fail (`CERT_UNTRUSTED`).
+Además, incluso si el tráfico fluye a través de tu proxy, la discrepancia del certificado TLS causa que Claude Code falle (`CERT_UNTRUSTED`).
 
-### Option 1: Trust a MITM Certificate (Proxyman / Charles)
+### Opción 1: Confiar en un Certificado MITM (Proxyman / Charles)
 
-Force Node.js to trust your proxy's CA certificate:
+Fuerza a Node.js a confiar en el certificado CA de tu proxy:
 
 ```bash
-# Export Proxyman's CA cert (File → Export → Root Certificate)
-# Then point Node.js at it:
+# Exportar certificado CA de Proxyman (File → Export → Root Certificate)
+# Luego apuntar Node.js a él:
 export NODE_EXTRA_CA_CERTS="/path/to/proxyman-ca.pem"
 
-# Start Claude Code — traffic will now route through Proxyman
+# Iniciar Claude Code — el tráfico ahora se enrutará a través de Proxyman
 claude
 ```
 
-Same approach works for Charles: `Help → SSL Proxying → Export Charles Root Certificate`.
+El mismo enfoque funciona para Charles: `Help → SSL Proxying → Export Charles Root Certificate`.
 
-**Caveats**:
-- Some Claude Code versions use certificate pinning for `api.anthropic.com` — this may still fail
-- This approach requires a running Proxyman/Charles instance listening on the configured port
+**Advertencias**:
+- Algunas versiones de Claude Code usan certificate pinning para `api.anthropic.com` -- esto puede seguir fallando
+- Este enfoque requiere una instancia de Proxyman/Charles ejecutándose y escuchando en el puerto configurado
 
-### Option 2: Redirect API Traffic with ANTHROPIC_API_URL
+### Opción 2: Redirigir Tráfico de API con ANTHROPIC_API_URL
 
-Point Claude Code at a local interceptor instead of `api.anthropic.com`:
+Apunta Claude Code a un interceptor local en lugar de `api.anthropic.com`:
 
 ```bash
 export ANTHROPIC_API_URL="http://localhost:8080"
 claude
 ```
 
-Run any HTTP proxy/logger on port 8080 that forwards to `https://api.anthropic.com`. This bypasses TLS entirely for the Claude Code → proxy hop.
+Ejecuta cualquier proxy/logger HTTP en el puerto 8080 que reenvíe a `https://api.anthropic.com`. Esto evita TLS completamente para el salto Claude Code a proxy.
 
-**Use cases**: Logging request payloads, injecting headers, rate-limiting locally, replaying requests.
+**Casos de uso**: Registrar payloads de solicitudes, inyectar headers, rate-limiting local, reproducir solicitudes.
 
-### Option 3: mitmproxy (Recommended)
+### Opción 3: mitmproxy (Recomendado)
 
-[mitmproxy](https://mitmproxy.org) is the cleanest open-source solution. It provides a scriptable HTTPS proxy with a web UI and terminal interface.
+[mitmproxy](https://mitmproxy.org) es la solución open-source más limpia. Proporciona un proxy HTTPS scriptable con UI web e interfaz de terminal.
 
 ```bash
-# Install
+# Instalar
 brew install mitmproxy  # macOS
-# or: pip install mitmproxy
+# o: pip install mitmproxy
 
-# Start transparent proxy on port 8080
+# Iniciar proxy transparente en puerto 8080
 mitmproxy --listen-port 8080
 
-# In a new terminal, point Claude Code at it
+# En una nueva terminal, apuntar Claude Code a él
 export NODE_EXTRA_CA_CERTS="$(python3 -c 'import mitmproxy.certs; print(mitmproxy.certs.Cert.default_ca_path())')"
 export HTTPS_PROXY="http://localhost:8080"
 claude
 ```
 
-The mitmproxy web UI (`mitmweb`) at `http://localhost:8081` shows full request/response bodies — including the JSON payloads Claude Code sends to Anthropic.
+La UI web de mitmproxy (`mitmweb`) en `http://localhost:8081` muestra los cuerpos completos de solicitud/respuesta -- incluyendo los payloads JSON que Claude Code envía a Anthropic.
 
-**What you'll see**: System prompt, user messages, tool definitions, tool results, model parameters.
+**Lo que verás**: System prompt, mensajes del usuario, definiciones de herramientas, resultados de herramientas, parámetros del modelo.
 
-### Option 4: Minimal Python Logging Proxy
+### Opción 4: Proxy de Logging Mínimo en Python
 
-For a zero-dependency approach:
+Para un enfoque sin dependencias:
 
 ```python
-# proxy.py — simple HTTPS logging proxy
+# proxy.py — proxy HTTPS de logging simple
 from http.server import HTTPServer, BaseHTTPRequestHandler
 import urllib.request, json, sys
 
@@ -817,8 +817,8 @@ class LoggingProxy(BaseHTTPRequestHandler):
     def do_POST(self):
         length = int(self.headers["Content-Length"])
         body = self.rfile.read(length)
-        print(json.dumps(json.loads(body), indent=2))  # Log request
-        # Forward to Anthropic...
+        print(json.dumps(json.loads(body), indent=2))  # Registrar solicitud
+        # Reenviar a Anthropic...
 
 HTTPServer(("localhost", 8080), LoggingProxy).serve_forever()
 ```
@@ -829,98 +829,98 @@ export ANTHROPIC_API_URL="http://localhost:8080"
 claude
 ```
 
-> **Privacy note**: Proxied traffic includes everything in the conversation context — file contents Claude has read, your code, any secrets it encountered. Handle proxy logs accordingly.
+> **Nota de privacidad**: El tráfico proxy incluye todo en el contexto de la conversación -- contenido de archivos que Claude ha leído, tu código, cualquier secret que haya encontrado. Maneja los logs del proxy de acuerdo a esto.
 
 ---
 
-## Patterns & Best Practices
+## Patrones y Mejores Prácticas
 
-### 1. Weekly Review
+### 1. Revisión Semanal
 
-Set a calendar reminder to review weekly stats:
+Configura un recordatorio en el calendario para revisar estadísticas semanales:
 
 ```bash
 session-stats.sh --range week
 ```
 
-Look for:
-- Unusually high token usage days
-- Repeated operations on same files (inefficiency signal)
-- Project distribution (where time is spent)
+Busca:
+- Días con uso de tokens inusualmente alto
+- Operaciones repetidas en los mismos archivos (señal de ineficiencia)
+- Distribución por proyecto (dónde se invierte el tiempo)
 
-### 2. Per-Project Tracking
+### 2. Seguimiento por Proyecto
 
-Use `CLAUDE_SESSION_ID` to tag sessions by project:
+Usa `CLAUDE_SESSION_ID` para etiquetar sesiones por proyecto:
 
 ```bash
 export CLAUDE_SESSION_ID="project-myapp-$(date +%s)"
 claude
 ```
 
-### 3. Team Aggregation
+### 3. Agregación del Equipo
 
-For team-wide tracking, sync logs to shared storage:
+Para seguimiento a nivel de equipo, sincroniza logs a almacenamiento compartido:
 
 ```bash
-# Example: sync to S3 daily
+# Ejemplo: sincronizar a S3 diariamente
 aws s3 sync ~/.claude/logs/ s3://company-claude-logs/$(whoami)/
 ```
 
-Then aggregate with:
+Luego agrega con:
 
 ```bash
-# Download all team logs
+# Descargar todos los logs del equipo
 aws s3 sync s3://company-claude-logs/ /tmp/team-logs/
 
-# Combine and analyze
+# Combinar y analizar
 cat /tmp/team-logs/*/activity-$(date +%Y-%m-%d).jsonl | \
   jq -s 'group_by(.project) | map({project: .[0].project, total_tokens: [.[].tokens.total] | add})'
 ```
 
-### 4. Log Rotation
+### 4. Rotación de Logs
 
-Logs accumulate over time. Add cleanup to cron:
+Los logs se acumulan con el tiempo. Agrega limpieza al cron:
 
 ```bash
-# Clean logs older than 30 days
+# Limpiar logs de más de 30 días
 find ~/.claude/logs -name "*.jsonl" -mtime +30 -delete
 ```
 
 ---
 
-## Limitations
+## Limitaciones
 
-### What This Monitoring CANNOT Do
+### Lo Que Este Monitoreo NO PUEDE Hacer
 
-| Limitation | Reason |
+| Limitación | Razón |
 |------------|--------|
-| **Exact token counts** | Claude Code CLI doesn't expose API token metrics |
-| **TTFT (Time to First Token)** | Hook runs after tool completes, not during streaming |
-| **Real-time streaming metrics** | No hook event during response generation |
-| **Actual API costs** | Token estimates are heuristic, not from billing |
-| **Model selection** | Log doesn't capture which model was used per request |
-| **Context window usage** | No visibility into current context percentage |
+| **Conteos exactos de tokens** | El CLI de Claude Code no expone métricas de tokens de la API |
+| **TTFT (Time to First Token)** | El hook se ejecuta después de que la herramienta completa, no durante el streaming |
+| **Métricas de streaming en tiempo real** | No hay evento de hook durante la generación de respuesta |
+| **Costos reales de API** | Las estimaciones de tokens son heurísticas, no de facturación |
+| **Selección de modelo** | El log no captura qué modelo se usó por solicitud |
+| **Uso de ventana de contexto** | Sin visibilidad del porcentaje actual de contexto |
 
-### Accuracy Notes
+### Notas de Precisión
 
-- **Token estimates**: ~15-25% variance from actual billing
-- **Cost estimates**: Use as directional guidance, not accounting
-- **Session boundaries**: Sessions are approximated by ID, not exact API sessions
+- **Estimaciones de tokens**: ~15-25% de varianza respecto a la facturación real
+- **Estimaciones de costos**: Úsalas como guía direccional, no como contabilidad
+- **Límites de sesión**: Las sesiones se aproximan por ID, no son sesiones de API exactas
 
-### What You CAN Trust
+### En Lo Que PUEDES Confiar
 
-- **Tool usage counts**: Exact count of each tool invocation
-- **File access patterns**: Which files were touched
-- **Relative comparisons**: Day-to-day/project-to-project trends
-- **Operation timing**: When tools were used (timestamp)
+- **Conteos de uso de herramientas**: Conteo exacto de cada invocación de herramienta
+- **Patrones de acceso a archivos**: Qué archivos fueron tocados
+- **Comparaciones relativas**: Tendencias día a día/proyecto a proyecto
+- **Temporalización de operaciones**: Cuándo se usaron las herramientas (timestamp)
 
 ---
 
-## Related Resources
+## Recursos Relacionados
 
-- [Session Search Script](../examples/scripts/session-search.sh) - Fast session search & resume
-- [Session Logger Hook](../examples/hooks/bash/session-logger.sh)
-- [Stats Analysis Script](../examples/scripts/session-stats.sh)
-- [Third-Party Tools](./third-party-tools.md) - Community GUIs, TUIs, and dashboards (ccusage, ccburn, claude-code-viewer)
-- [Data Privacy Guide](./data-privacy.md) - What data leaves your machine
-- [Cost Optimization](./ultimate-guide.md#cost-optimization) - Tips to reduce spend
+- [Script de Búsqueda de Sesiones](../examples/scripts/session-search.sh) - Búsqueda rápida de sesiones y reanudación
+- [Hook de Logger de Sesiones](../examples/hooks/bash/session-logger.sh)
+- [Script de Análisis de Estadísticas](../examples/scripts/session-stats.sh)
+- [Herramientas de Terceros](./third-party-tools.md) - GUIs, TUIs y dashboards de la comunidad (ccusage, ccburn, claude-code-viewer)
+- [Guía de Privacidad de Datos](./data-privacy.md) - Qué datos salen de tu máquina
+- [Optimización de Costos](./ultimate-guide.md#cost-optimization) - Tips para reducir gastos

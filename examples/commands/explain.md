@@ -1,39 +1,39 @@
 ---
 name: explain
-description: "Explain code, concepts, or system behavior with adjustable depth levels"
+description: "Explicar código, conceptos o comportamiento del sistema con niveles de profundidad ajustables"
 ---
 
-# Code Explainer
+# Explicador de Código
 
-Explain code, concepts, or system behavior with adjustable depth levels.
+Explica código, conceptos o comportamiento del sistema con niveles de profundidad ajustables.
 
-## Purpose
+## Propósito
 
-Get clear explanations of:
-- How specific code works
-- Why certain patterns are used
-- What a system/module does
-- Architectural decisions and trade-offs
+Obtén explicaciones claras de:
+- Cómo funciona un código específico
+- Por qué se usan ciertos patrones
+- Qué hace un sistema/módulo
+- Decisiones arquitectónicas y trade-offs
 
-## Instructions
+## Instrucciones
 
-### Step 1: Determine Scope
+### Paso 1: Determinar el Alcance
 
-Identify what needs explanation:
-- **File**: Entire file structure and purpose
-- **Function/Method**: Specific implementation details
-- **Concept**: Architectural pattern or design decision
-- **Flow**: How data/control moves through the system
+Identifica qué necesita explicación:
+- **Archivo**: Estructura y propósito del archivo completo
+- **Función/Método**: Detalles específicos de implementación
+- **Concepto**: Patrón arquitectónico o decisión de diseño
+- **Flujo**: Cómo se mueven los datos/control a través del sistema
 
-### Step 2: Assess Complexity
+### Paso 2: Evaluar la Complejidad
 
 ```
-Simple (1-2 min read)     → Quick summary, key points only
-Standard (3-5 min read)   → Purpose, how it works, key decisions
-Deep (10+ min read)       → Full breakdown, alternatives, trade-offs
+Simple (lectura de 1-2 min)     → Resumen rápido, solo puntos clave
+Standard (lectura de 3-5 min)   → Propósito, cómo funciona, decisiones clave
+Deep (lectura de 10+ min)       → Desglose completo, alternativas, trade-offs
 ```
 
-### Step 3: Gather Context
+### Paso 3: Recopilar Contexto
 
 ```bash
 # For file explanations
@@ -47,125 +47,125 @@ ls -la "$DIR"
 cat "$DIR/index.ts" 2>/dev/null || cat "$DIR/__init__.py" 2>/dev/null
 ```
 
-### Step 4: Structure the Explanation
+### Paso 4: Estructurar la Explicación
 
-## Output Format
+## Formato de Salida
 
 ---
 
-### 📖 Explanation: [Target]
+### 📖 Explicación: [Objetivo]
 
-**Scope**: [file/function/concept/flow]
-**Depth**: [simple/standard/deep]
+**Alcance**: [archivo/función/concepto/flujo]
+**Profundidad**: [simple/standard/deep]
 
-### What It Does
+### Qué Hace
 
-[1-3 sentences describing the purpose]
+[1-3 oraciones describiendo el propósito]
 
-### How It Works
+### Cómo Funciona
 
-[Step-by-step breakdown appropriate to depth level]
+[Desglose paso a paso apropiado al nivel de profundidad]
 
-### Key Decisions
+### Decisiones Clave
 
-| Decision | Why | Alternative |
-|----------|-----|-------------|
-| [choice made] | [reasoning] | [what else could work] |
+| Decisión | Por qué | Alternativa |
+|----------|---------|-------------|
+| [elección hecha] | [razonamiento] | [qué más podría funcionar] |
 
-### Example Usage
+### Ejemplo de Uso
 
 ```typescript
 // How to use this correctly
 ```
 
-### Related Code
+### Código Relacionado
 
-- `path/to/related.ts` - [relationship]
-- `path/to/dependency.ts` - [relationship]
+- `path/to/related.ts` - [relación]
+- `path/to/dependency.ts` - [relación]
 
-### 💡 Learning Notes (if --learn flag)
+### 💡 Notas de Aprendizaje (si se usa el flag --learn)
 
-[Additional context for understanding the broader pattern]
+[Contexto adicional para entender el patrón más amplio]
 
 ---
 
-## Depth Levels
+## Niveles de Profundidad
 
 ### Simple (`/explain --simple`)
 
 ```markdown
-**validateUser()** checks if the user object has required fields
-(email, password) and returns a boolean. Uses regex for email format.
+**validateUser()** verifica si el objeto de usuario tiene los campos requeridos
+(email, password) y retorna un booleano. Usa regex para el formato de email.
 ```
 
-### Standard (`/explain` - default)
+### Standard (`/explain` - por defecto)
 
 ```markdown
 **validateUser(user: User): ValidationResult**
 
-**Purpose**: Validates user input before database operations.
+**Propósito**: Valida la entrada del usuario antes de operaciones en la base de datos.
 
-**Flow**:
-1. Check required fields exist (email, password)
-2. Validate email format with regex
-3. Check password meets requirements (8+ chars, special char)
-4. Return { valid: boolean, errors: string[] }
+**Flujo**:
+1. Verifica que existan los campos requeridos (email, password)
+2. Valida el formato de email con regex
+3. Verifica que la contraseña cumpla los requisitos (8+ caracteres, carácter especial)
+4. Retorna { valid: boolean, errors: string[] }
 
-**Used by**: signup(), updateProfile()
+**Usado por**: signup(), updateProfile()
 ```
 
 ### Deep (`/explain --deep`)
 
 ```markdown
-[All of standard, plus:]
+[Todo lo de standard, más:]
 
-**Design Decisions**:
-- Returns ValidationResult instead of throwing to allow batch validation
-- Regex chosen over library for zero dependencies
-- Password rules configurable via config.ts
+**Decisiones de Diseño**:
+- Retorna ValidationResult en lugar de lanzar excepciones para permitir validación por lotes
+- Se eligió regex sobre una librería para cero dependencias
+- Las reglas de contraseña son configurables vía config.ts
 
 **Trade-offs**:
-- Pro: Fast, no dependencies
-- Con: Regex email validation isn't RFC-compliant
+- Pro: Rápido, sin dependencias
+- Contra: La validación de email por regex no cumple con RFC
 
-**Alternatives Considered**:
-- Zod schema: More powerful but adds 50KB
-- Class-validator: Better for decorators but OOP-heavy
+**Alternativas Consideradas**:
+- Schema Zod: Más potente pero agrega 50KB
+- Class-validator: Mejor para decoradores pero muy orientado a OOP
 ```
 
-## Usage Examples
+## Ejemplos de Uso
 
-**Explain a file:**
+**Explicar un archivo:**
 ```
 /explain src/auth/middleware.ts
 ```
 
-**Explain a function:**
+**Explicar una función:**
 ```
 /explain the handleWebhook function in payments.ts
 ```
 
-**Explain a concept:**
+**Explicar un concepto:**
 ```
 /explain how our event sourcing works
 ```
 
-**Explain with specific depth:**
+**Explicar con profundidad específica:**
 ```
 /explain --deep the authentication flow
 /explain --simple what useCallback does
 ```
 
-**Explain for learning:**
+**Explicar para aprender:**
 ```
 /explain --learn the repository pattern used here
 ```
 
-## Tips
+## Consejos
 
-1. **Be specific**: "Explain line 45-60" > "Explain this file"
-2. **State your level**: "I'm new to TypeScript" helps calibrate
-3. **Ask follow-ups**: "Why not use X instead?" deepens understanding
-4. **Request analogies**: "Explain like I'm familiar with Python but not TS"
+1. **Sé específico**: "Explica las líneas 45-60" > "Explica este archivo"
+2. **Indica tu nivel**: "Soy nuevo en TypeScript" ayuda a calibrar
+3. **Haz preguntas de seguimiento**: "¿Por qué no usar X en su lugar?" profundiza la comprensión
+4. **Pide analogías**: "Explícalo como si conociera Python pero no TS"
 
 $ARGUMENTS

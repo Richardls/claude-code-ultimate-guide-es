@@ -1,19 +1,19 @@
-# Evaluation: Prompt Repetition Paper (arXiv:2512.14982)
+# Evaluación: Prompt Repetition Paper (arXiv:2512.14982)
 
-**Date**: 2026-01-25
+**Fecha**: 2026-01-25
 **Paper**: "Prompt Repetition Improves Non-Reasoning LLMs"
-**Authors**: Yaniv Leviathan, Matan Kalman, Yossi Matias (Google Research)
-**Published**: 17 Dec 2025
+**Autores**: Yaniv Leviathan, Matan Kalman, Yossi Matias (Google Research)
+**Publicado**: 17 Dic 2025
 **arXiv**: https://arxiv.org/abs/2512.14982
 
 ---
 
-## 1. Findings Summary
+## 1. Resumen de hallazgos
 
-### Core Claim
-Repeating the input prompt 2x improves accuracy for LLMs **without reasoning mode**, without increasing output length or latency.
+### Afirmación principal
+Repetir el prompt de entrada 2x mejora la precisión para LLMs **sin modo de razonamiento**, sin aumentar la longitud de salida ni la latencia.
 
-### Tested Models (directly from paper)
+### Modelos probados (directamente del paper)
 - Gemini 2.0 Flash / Flash Lite
 - GPT-4o / GPT-4o-mini
 - **Claude 3 Haiku**
@@ -23,69 +23,69 @@ Repeating the input prompt 2x improves accuracy for LLMs **without reasoning mod
 ### Benchmarks
 ARC (Challenge), OpenBookQA, GSM8K, MMLU-Pro, MATH, NameIndex, MiddleMatch
 
-### Key Results
-| Metric | Value |
-|--------|-------|
-| Wins (no reasoning) | 47/70 benchmark-model combinations |
-| Losses | 0 |
-| With CoT/reasoning | 5 wins, 1 loss, 22 neutral |
+### Resultados clave
+| Métrica | Valor |
+|---------|-------|
+| Victorias (sin razonamiento) | 47/70 combinaciones benchmark-modelo |
+| Derrotas | 0 |
+| Con CoT/razonamiento | 5 victorias, 1 derrota, 22 neutrales |
 
-### Claude-Specific Notes (from paper)
-- Tested on Claude 3 Haiku and Claude 3.7 Sonnet
-- **Latency increase** observed for Claude models on very long requests (repeat x3 or custom benchmarks)
-- Likely due to prefill stage taking longer
-
----
-
-## 2. Relevance to Claude Code
-
-### Model Situation (Jan 2026)
-
-| Model | Thinking Mode | Prompt Repetition Applicable? |
-|-------|---------------|-------------------------------|
-| Opus 4.5 | ON by default (max budget) | NO - thinking already maximizes reasoning |
-| Sonnet 4 | Not available | YES - could benefit |
-| Haiku 3.5 | Not available | YES - could benefit |
-
-### The Problem
-
-Claude Code uses:
-- **Sonnet as default** (85% of usage per guide stats)
-- **Haiku for simple tasks** (cost optimization)
-- **Opus for complex tasks** (already has thinking mode)
-
-The paper's technique is specifically for **non-reasoning** scenarios. This makes it potentially relevant for Sonnet/Haiku in Claude Code.
-
-### The Catch
-
-1. **Input token cost doubles**: Repeating prompt = 2x input tokens
-2. **Claude Code context is already under pressure**: Guide emphasizes context management (100K practical limit)
-3. **Gain magnitude unclear**: Paper shows wins/losses but not absolute improvement %
-4. **Claude-specific latency issue**: Paper notes increased latency for Claude on long prompts
+### Notas específicas de Claude (del paper)
+- Probado en Claude 3 Haiku y Claude 3.7 Sonnet
+- Se observó **aumento de latencia** en modelos Claude para solicitudes muy largas (repetición x3 o benchmarks personalizados)
+- Probablemente debido a que la etapa de prefill tarda más
 
 ---
 
-## 3. Community Reception
+## 2. Relevancia para Claude Code
 
-### Academic Impact (as of 2026-01-25)
-- **Citations**: 0 (paper is 5 weeks old)
-- **Semantic Scholar**: Listed, no citations
-- **Replications**: None found
+### Situación de modelos (Ene 2026)
 
-### Community Discussion
-- **Hacker News**: 5+ submissions, max 3 points, 0 comments
-- **Reddit r/MachineLearning**: No relevant posts
-- **Reddit r/LocalLLaMA**: No relevant posts
-- **Twitter/X**: No significant discussion found
+| Modelo | Modo Thinking | ¿Aplica repetición de prompt? |
+|--------|---------------|-------------------------------|
+| Opus 4.5 | ACTIVADO por defecto (presupuesto máximo) | NO - thinking ya maximiza el razonamiento |
+| Sonnet 4 | No disponible | SÍ - podría beneficiarse |
+| Haiku 3.5 | No disponible | SÍ - podría beneficiarse |
 
-### Assessment
-Extremely low community engagement. No independent validation. No practical adoption reports.
+### El problema
+
+Claude Code usa:
+- **Sonnet como modelo por defecto** (85% del uso según estadísticas de la guía)
+- **Haiku para tareas simples** (optimización de costos)
+- **Opus para tareas complejas** (ya tiene modo thinking)
+
+La técnica del paper es específicamente para escenarios **sin razonamiento**. Esto la hace potencialmente relevante para Sonnet/Haiku en Claude Code.
+
+### La trampa
+
+1. **El costo de tokens de entrada se duplica**: Repetir el prompt = 2x tokens de entrada
+2. **El contexto de Claude Code ya está bajo presión**: La guía enfatiza la gestión de contexto (límite práctico de 100K)
+3. **Magnitud de la ganancia poco clara**: El paper muestra victorias/derrotas pero no el % de mejora absoluta
+4. **Problema de latencia específico de Claude**: El paper señala aumento de latencia para Claude en prompts largos
 
 ---
 
-## 4. Practical Considerations for Claude Code
+## 3. Recepción de la comunidad
 
-### Hypothetical Hook Implementation
+### Impacto académico (al 2026-01-25)
+- **Citas**: 0 (el paper tiene 5 semanas)
+- **Semantic Scholar**: Listado, sin citas
+- **Replicaciones**: Ninguna encontrada
+
+### Discusión en la comunidad
+- **Hacker News**: 5+ envíos, máximo 3 puntos, 0 comentarios
+- **Reddit r/MachineLearning**: Sin publicaciones relevantes
+- **Reddit r/LocalLLaMA**: Sin publicaciones relevantes
+- **Twitter/X**: Sin discusión significativa encontrada
+
+### Evaluación
+Engagement comunitario extremadamente bajo. Sin validación independiente. Sin reportes de adopción práctica.
+
+---
+
+## 4. Consideraciones prácticas para Claude Code
+
+### Implementación hipotética con Hook
 
 ```bash
 # pre-prompt-hook.sh (EXPERIMENTAL)
@@ -102,72 +102,72 @@ else
 fi
 ```
 
-### Problems with This Approach
+### Problemas con este enfoque
 
-1. **No API access to modify prompts in Claude Code** - hooks can't intercept user input
-2. **Would need SDK-level changes** - not a user-configurable feature
-3. **Cost doubling** - doubles input tokens, may offset any accuracy gains
-4. **Context bloat** - directly contradicts the guide's context hygiene principles
-
----
-
-## 5. Evaluation Matrix
-
-| Criterion | Score | Notes |
-|-----------|-------|-------|
-| **Validity** | 3/5 | Google Research paper, but no replications yet |
-| **Applicability to Claude Code** | 2/5 | Relevant only to Sonnet/Haiku, not implementable by users |
-| **Community Adoption** | 1/5 | Zero adoption, zero discussion |
-| **Practical Implementation** | 1/5 | Can't intercept prompts in Claude Code |
-| **Cost/Benefit** | 2/5 | 2x input tokens for uncertain gain |
-| **Documentation Value** | 2/5 | Too niche, too experimental |
+1. **Sin acceso API para modificar prompts en Claude Code** - los hooks no pueden interceptar la entrada del usuario
+2. **Requeriría cambios a nivel de SDK** - no es una funcionalidad configurable por el usuario
+3. **Duplicación del costo** - duplica los tokens de entrada, puede anular cualquier ganancia de precisión
+4. **Inflación de contexto** - contradice directamente los principios de higiene de contexto de la guía
 
 ---
 
-## 6. Recommendation
+## 5. Matriz de evaluación
 
-### Score: 2/5 - DO NOT INTEGRATE
-
-### Rationale
-
-1. **Wrong target**: The technique targets non-reasoning LLMs, but Claude Code's complex tasks already use Opus (with thinking). Simple tasks on Sonnet/Haiku don't need accuracy optimization - they need speed.
-
-2. **Not user-implementable**: Users can't intercept their own prompts in Claude Code. This would require SDK changes, not documentation.
-
-3. **Zero validation**: No replications, no community adoption, no real-world usage reports after 5 weeks.
-
-4. **Cost-prohibitive**: Doubling input tokens contradicts Claude Code's emphasis on context efficiency and cost management.
-
-5. **Niche application**: Even if valid, it only helps on specific benchmark-style tasks (multiple choice, math) - not the open-ended coding tasks Claude Code handles.
-
-### What Could Change This
-
-- Independent replications with Claude Sonnet 4
-- Real-world adoption reports from Claude Code users
-- Anthropic acknowledgment or integration
-- Evidence that accuracy gains outweigh 2x input cost
-
-### Alternative Recommendation
-
-If users want better accuracy on Sonnet:
-- Use **OpusPlan** (Opus for planning, Sonnet for execution) - already documented
-- Switch to Opus for critical decisions - already documented
-- Use structured prompting (XML tags) - already documented
-
-These are proven techniques in the guide that don't double costs.
+| Criterio | Puntuación | Notas |
+|----------|------------|-------|
+| **Validez** | 3/5 | Paper de Google Research, pero sin replicaciones aún |
+| **Aplicabilidad a Claude Code** | 2/5 | Relevante solo para Sonnet/Haiku, no implementable por usuarios |
+| **Adopción comunitaria** | 1/5 | Cero adopción, cero discusión |
+| **Implementación práctica** | 1/5 | No se pueden interceptar prompts en Claude Code |
+| **Costo/Beneficio** | 2/5 | 2x tokens de entrada para ganancia incierta |
+| **Valor documental** | 2/5 | Demasiado nicho, demasiado experimental |
 
 ---
 
-## 7. Files to NOT Update
+## 6. Recomendación
 
-- `guide/ultimate-guide.md` - No integration
-- `examples/hooks/` - No experimental hook
-- `machine-readable/reference.yaml` - No reference
+### Puntuación: 2/5 - NO INTEGRAR
+
+### Justificación
+
+1. **Objetivo equivocado**: La técnica apunta a LLMs sin razonamiento, pero las tareas complejas de Claude Code ya usan Opus (con thinking). Las tareas simples en Sonnet/Haiku no necesitan optimización de precisión - necesitan velocidad.
+
+2. **No implementable por el usuario**: Los usuarios no pueden interceptar sus propios prompts en Claude Code. Esto requeriría cambios de SDK, no documentación.
+
+3. **Cero validación**: Sin replicaciones, sin adopción comunitaria, sin reportes de uso real-world después de 5 semanas.
+
+4. **Costo prohibitivo**: Duplicar los tokens de entrada contradice el énfasis de Claude Code en eficiencia de contexto y gestión de costos.
+
+5. **Aplicación de nicho**: Incluso si es válido, solo ayuda en tareas específicas tipo benchmark (opción múltiple, matemáticas) - no en las tareas de codificación abiertas que maneja Claude Code.
+
+### Qué podría cambiar esto
+
+- Replicaciones independientes con Claude Sonnet 4
+- Reportes de adopción real de usuarios de Claude Code
+- Reconocimiento o integración por parte de Anthropic
+- Evidencia de que las ganancias de precisión superan el costo de 2x en entrada
+
+### Recomendación alternativa
+
+Si los usuarios quieren mejor precisión en Sonnet:
+- Usar **OpusPlan** (Opus para planificación, Sonnet para ejecución) - ya documentado
+- Cambiar a Opus para decisiones críticas - ya documentado
+- Usar prompting estructurado (etiquetas XML) - ya documentado
+
+Estas son técnicas probadas en la guía que no duplican costos.
 
 ---
 
-## 8. Archive Decision
+## 7. Archivos a NO actualizar
 
-**Action**: Keep this evaluation in `claudedocs/resource-evaluations/` for future reference.
+- `guide/ultimate-guide.md` - Sin integración
+- `examples/hooks/` - Sin hook experimental
+- `machine-readable/reference.yaml` - Sin referencia
 
-If the paper gains traction (citations, replications, Anthropic mention), re-evaluate in Q2 2026.
+---
+
+## 8. Decisión de archivo
+
+**Acción**: Mantener esta evaluación en `claudedocs/resource-evaluations/` para referencia futura.
+
+Si el paper gana tracción (citas, replicaciones, mención de Anthropic), reevaluar en Q2 2026.

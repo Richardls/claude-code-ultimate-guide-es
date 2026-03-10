@@ -1,86 +1,86 @@
 ---
 name: talk-stage3-concepts
-description: Stage 3 — Build a numbered, scored concept catalogue. Every concept gets HIGH / MEDIUM / LOW talk-potential rating.
+description: Etapa 3 — Construir un catálogo numerado y puntuado de conceptos. Cada concepto recibe una calificación de potencial para charla HIGH / MEDIUM / LOW.
 tags: [talk, pipeline, presentation, stage-3]
 allowed-tools:
   - Write
   - Read
 ---
 
-# Talk Stage 3: Concepts
+# Etapa 3 de la charla: Concepts
 
-Builds an exhaustive catalogue of all identifiable concepts in the source material. Each concept is numbered, categorized, and scored for its talk potential.
+Construye un catálogo exhaustivo de todos los conceptos identificables en el material fuente. Cada concepto está numerado, categorizado y puntuado por su potencial para la charla.
 
-## When to Use This Skill
+## Cuándo usar este skill
 
-- After Stage 1 (and Stage 2 if REX mode)
-- Before Stage 4 (Position needs the concept catalogue)
-- When you want a structured inventory of what's available before choosing an angle
+- Después de la Etapa 1 (y la Etapa 2 si es modo REX)
+- Antes de la Etapa 4 (Position necesita el catálogo de conceptos)
+- Cuando quieres un inventario estructurado de lo disponible antes de elegir un ángulo
 
-## What This Skill Does
+## Qué hace este skill
 
-1. **Reads the summary** — loads `{slug}-summary.md`
-2. **Reads the timeline** (if available) — enriches scoring with verified dates
-3. **Extracts concepts** — full scan of the source material
-4. **Categorizes** — assigns each concept to a domain category
-5. **Scores** — HIGH / MEDIUM / LOW for talk potential
-6. **Optional repo enrichment** — if repo_path is provided, analyzes AI config concepts
-7. **Writes output files**
+1. **Lee el resumen** -- carga `{slug}-summary.md`
+2. **Lee la línea de tiempo** (si está disponible) -- enriquece la puntuación con fechas verificadas
+3. **Extrae conceptos** -- escaneo completo del material fuente
+4. **Categoriza** -- asigna cada concepto a una categoría de dominio
+5. **Puntúa** -- HIGH / MEDIUM / LOW para potencial de charla
+6. **Enriquecimiento opcional por repo** -- si se proporciona repo_path, analiza conceptos de configuración de IA
+7. **Escribe archivos de salida**
 
-## Input
+## Entrada
 
-- `talks/{YYYY}-{slug}-summary.md` (required)
-- `talks/{YYYY}-{slug}-timeline.md` (optional — enriches REX concepts)
-- `repo_path` (optional — for config/infrastructure concept extraction)
+- `talks/{YYYY}-{slug}-summary.md` (requerido)
+- `talks/{YYYY}-{slug}-timeline.md` (opcional -- enriquece conceptos REX)
+- `repo_path` (opcional -- para extracción de conceptos de config/infraestructura)
 
-## Output
+## Salida
 
-- `talks/{YYYY}-{slug}-concepts.md` (main catalogue)
-- `talks/{YYYY}-{slug}-concepts-enriched.md` (if repo_path provided)
+- `talks/{YYYY}-{slug}-concepts.md` (catálogo principal)
+- `talks/{YYYY}-{slug}-concepts-enriched.md` (si se proporcionó repo_path)
 
-## Scoring Criteria
+## Criterios de puntuación
 
-### HIGH — Strong potential
-- Demonstrable live or with a screenshot
-- Counter-intuitive or surprising (triggers a reaction)
-- Associated with verifiable numbers
-- Concrete and actionable (explainable in 30 seconds)
-- Differentiator vs other talks on the same topic
+### HIGH -- Potencial fuerte
+- Demostrable en vivo o con una captura de pantalla
+- Contra-intuitivo o sorprendente (provoca una reacción)
+- Asociado con números verificables
+- Concreto y accionable (explicable en 30 segundos)
+- Diferenciador vs otras charlas sobre el mismo tema
 
-### MEDIUM — Moderate potential
-- Useful but expected (not surprising)
-- Missing concrete proof or numbers
-- Too specific to one particular context
-- Needs too much explanation for a 30-min talk
+### MEDIUM -- Potencial moderado
+- Útil pero esperado (no sorprendente)
+- Faltan pruebas concretas o números
+- Demasiado específico a un contexto particular
+- Necesita demasiada explicación para una charla de 30 minutos
 
-### LOW — Weak potential
-- Too abstract or philosophical without concrete grounding
-- Already heavily covered by other speakers
-- Requires specific technical background
-- Hard to illustrate in a slide
+### LOW -- Potencial débil
+- Demasiado abstracto o filosófico sin fundamento concreto
+- Ya ampliamente cubierto por otros ponentes
+- Requiere conocimientos técnicos específicos
+- Difícil de ilustrar en una diapositiva
 
-**Scoring discipline**: Max 30% HIGH. If everything is HIGH, nothing is.
+**Disciplina de puntuación**: Máximo 30% HIGH. Si todo es HIGH, nada lo es.
 
-## Standard Categories
+## Categorías estándar
 
-| Category | Description |
-|----------|-------------|
-| **Architecture** | Technical decisions, stack, structural patterns |
-| **Tooling** | Tools, workflows, automations |
-| **Philosophy** | Principles, mindsets, approaches |
-| **Workflow** | Work processes, habits |
-| **Knowledge Transfer** | Onboarding, team, knowledge sharing |
-| **Problems** | Obstacles encountered, trade-offs |
-| **Open Source** | Contributions, sharing, community |
-| **AI Config** | AI configuration, profiles, knowledge feeding |
-| **AI Infrastructure** | Agents, skills, hooks, commands |
-| **AI Quality** | Review, tests, anti-patterns |
-| **AI Security** | Security hooks, guardrails |
-| **Optimization** | Performance, cost/token reduction |
+| Categoría | Descripción |
+|-----------|-------------|
+| **Architecture** | Decisiones técnicas, stack, patrones estructurales |
+| **Tooling** | Herramientas, workflows, automatizaciones |
+| **Philosophy** | Principios, mentalidades, enfoques |
+| **Workflow** | Procesos de trabajo, hábitos |
+| **Knowledge Transfer** | Onboarding, equipo, compartir conocimiento |
+| **Problems** | Obstáculos encontrados, trade-offs |
+| **Open Source** | Contribuciones, compartir, comunidad |
+| **AI Config** | Configuración de IA, perfiles, alimentación de conocimiento |
+| **AI Infrastructure** | Agentes, skills, hooks, comandos |
+| **AI Quality** | Revisión, pruebas, anti-patrones |
+| **AI Security** | Hooks de seguridad, guardrails |
+| **Optimization** | Rendimiento, reducción de costo/tokens |
 
-Adapt or create categories if the talk has domain-specific areas.
+Adapta o crea categorías si la charla tiene áreas específicas del dominio.
 
-## Output Format
+## Formato de salida
 
 ### concepts.md
 
@@ -88,7 +88,7 @@ Adapt or create categories if the talk has domain-specific areas.
 # Key Concepts — {provisional title}
 
 **Date**: {date}
-**Source**: {source path} × Summary × Timeline (if available)
+**Source**: {source path} × Summary × Timeline (si está disponible)
 
 ---
 
@@ -96,7 +96,7 @@ Adapt or create categories if the talk has domain-specific areas.
 
 | # | Concept | Category | Short description | Talk potential |
 |---|---------|----------|------------------|----------------|
-| 1 | **{Concept name}** | {Category} | {1-2 concrete sentences} | HIGH / MEDIUM / LOW |
+| 1 | **{Concept name}** | {Category} | {1-2 oraciones concretas} | HIGH / MEDIUM / LOW |
 ...
 
 ---
@@ -113,49 +113,49 @@ Adapt or create categories if the talk has domain-specific areas.
 
 ## Recommendations for positioning
 
-{3-5 sentences on concept clusters that could form the talk's acts.
-Which HIGH concepts reinforce each other? What narrative arc is emerging?}
+{3-5 oraciones sobre agrupaciones de conceptos que podrían formar los actos de la charla.
+¿Qué conceptos HIGH se refuerzan mutuamente? ¿Qué arco narrativo está emergiendo?}
 ```
 
-### concepts-enriched.md (if repo available)
+### concepts-enriched.md (si el repo está disponible)
 
-Same structure but focused on what the repo analysis reveals:
-- Specialized agents (count, size, roles)
-- Invocable skills (catalogue, domains covered)
-- System hooks (events, logic)
-- Modular config (profiles, modules, pipeline)
-- Project-specific code patterns
+Misma estructura pero enfocada en lo que revela el análisis del repo:
+- Agentes especializados (cantidad, tamaño, roles)
+- Skills invocables (catálogo, dominios cubiertos)
+- Hooks del sistema (eventos, lógica)
+- Config modular (perfiles, módulos, pipeline)
+- Patrones de código específicos del proyecto
 
-For each enriched concept, include:
-- **Exact source**: file and approximate line
-- **Demo-able**: yes/no (can it be shown in a slide or live?)
+Para cada concepto enriquecido, incluir:
+- **Fuente exacta**: archivo y línea aproximada
+- **Demostrable**: sí/no (¿se puede mostrar en una diapositiva o en vivo?)
 
-## Anti-patterns
+## Anti-patrones
 
-- Creating overly granular concepts (one feature = one concept max)
-- Scoring HIGH by default — be selective
-- Omitting LOW concepts (they're useful in positioning as "angles to avoid")
-- Duplicating very similar concepts (merge them instead)
-- Analyzing repo code if the repo isn't accessible
+- Crear conceptos demasiado granulares (una funcionalidad = un concepto máximo)
+- Puntuar HIGH por defecto -- sé selectivo
+- Omitir conceptos LOW (son útiles en el posicionamiento como "ángulos a evitar")
+- Duplicar conceptos muy similares (fusionarlos en su lugar)
+- Analizar código del repo si el repo no es accesible
 
-## Validation Checklist
+## Lista de verificación de validación
 
-- [ ] Minimum 15 concepts identified (20+ for REX with repo)
-- [ ] Each concept has a 1-2 sentence concrete description
-- [ ] Scores are calibrated (not all HIGH, not all LOW)
-- [ ] Categories cover the summary's themes
-- [ ] Positioning recommendations present
-- [ ] Files saved to correct paths
+- [ ] Mínimo 15 conceptos identificados (20+ para REX con repo)
+- [ ] Cada concepto tiene una descripción concreta de 1-2 oraciones
+- [ ] Las puntuaciones están calibradas (no todo HIGH, no todo LOW)
+- [ ] Las categorías cubren los temas del resumen
+- [ ] Recomendaciones de posicionamiento presentes
+- [ ] Archivos guardados en las rutas correctas
 
-## Tips
+## Consejos
 
-- The concept catalogue is what Stage 4 (Position) draws from — the richer it is, the better the angle choices
-- LOW concepts are valuable: they define the boundaries of what NOT to put in the talk
-- If two concepts feel very similar, merge them — a smaller, sharper list beats a long diluted one
+- El catálogo de conceptos es lo que la Etapa 4 (Position) utiliza -- mientras más rico sea, mejores serán las opciones de ángulo
+- Los conceptos LOW son valiosos: definen los límites de lo que NO poner en la charla
+- Si dos conceptos se sienten muy similares, fusiónalos -- una lista más pequeña y precisa es mejor que una larga y diluida
 
-## Related
+## Relacionados
 
-- [Stage 1: Extract](../stage-1-extract/SKILL.md) — prerequisite
-- [Stage 2: Research](../stage-2-research/SKILL.md) — provides timeline (REX)
-- [Stage 4: Position](../stage-4-position/SKILL.md) — reads this catalogue
-- [Orchestrator](../orchestrator/SKILL.md)
+- [Etapa 1: Extract](../stage-1-extract/SKILL.md) -- prerrequisito
+- [Etapa 2: Research](../stage-2-research/SKILL.md) -- proporciona la línea de tiempo (REX)
+- [Etapa 4: Position](../stage-4-position/SKILL.md) -- lee este catálogo
+- [Orquestador](../orchestrator/SKILL.md)

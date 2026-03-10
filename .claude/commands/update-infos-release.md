@@ -1,83 +1,83 @@
 ---
 name: update-infos-release
-description: Update Claude Code releases tracking (guide + landing + version bump)
+description: Actualizar seguimiento de releases de Claude Code (guía + landing + bump de versión)
 argument-hint: "[bump-type]"
 ---
 
-# Release Management Workflow
+# Flujo de Trabajo de Gestión de Releases
 
-Automate Claude Code releases tracking and guide version management.
+Automatiza el seguimiento de releases de Claude Code y la gestión de versiones de la guía.
 
-## Usage
+## Uso
 
 ```
-/update-infos-release          # Update CC releases only (no guide version bump)
-/update-infos-release patch    # Update CC + bump guide patch (3.9.11 → 3.9.12)
-/update-infos-release minor    # Update CC + bump guide minor (3.9.11 → 3.10.0)
-/update-infos-release major    # Update CC + bump guide major (3.9.11 → 4.0.0)
+/update-infos-release          # Actualizar solo releases de CC (sin bump de versión de la guía)
+/update-infos-release patch    # Actualizar CC + bump patch de la guía (3.9.11 → 3.9.12)
+/update-infos-release minor    # Actualizar CC + bump minor de la guía (3.9.11 → 3.10.0)
+/update-infos-release major    # Actualizar CC + bump major de la guía (3.9.11 → 4.0.0)
 ```
 
-## Workflow Steps
+## Pasos del flujo de trabajo
 
-### 1. Check for New Claude Code Releases
+### 1. Verificar nuevas releases de Claude Code
 
 ```bash
 ./scripts/update-cc-releases.sh
 ```
 
-If new versions detected, continue. Otherwise, stop.
+Si se detectan nuevas versiones, continuar. De lo contrario, detenerse.
 
-### 2. Update Claude Code Releases Tracking
+### 2. Actualizar seguimiento de releases de Claude Code
 
-**Files to update:**
+**Archivos a actualizar:**
 - `machine-readable/claude-code-releases.yaml`
 - `guide/claude-code-releases.md`
-- `claude-code-ultimate-guide-landing/index.html` (badge + section)
+- `claude-code-ultimate-guide-landing/index.html` (badge + sección)
 
-**Process:**
-1. Read latest release notes from the command output
-2. Extract version, date, and highlights (2-4 key features max)
-3. Update YAML with condensed highlights
-4. Update Markdown with expanded details
-5. Update landing badge version
-6. If major features, update landing #releases section (keep top 5)
+**Proceso:**
+1. Leer las notas de la última release desde la salida del comando
+2. Extraer versión, fecha y puntos destacados (2-4 features clave máximo)
+3. Actualizar el YAML con puntos destacados condensados
+4. Actualizar el Markdown con detalles expandidos
+5. Actualizar el badge de versión del landing
+6. Si hay features importantes, actualizar la sección #releases del landing (mantener las 5 principales)
 
-**Condensation rules for YAML:**
-- ⭐ Major features get star emoji
-- Breaking changes → `breaking:` array
-- Bug fixes → single line
-- 2-4 highlights max (focus on user-facing changes)
-- Skip internal/SDK changes unless breaking
+**Reglas de condensación para YAML:**
+- ⭐ Las features importantes llevan emoji de estrella
+- Breaking changes → array `breaking:`
+- Bug fixes → línea única
+- 2-4 puntos destacados máximo (enfocarse en cambios visibles para el usuario)
+- Omitir cambios internos/SDK a menos que sean breaking
 
-### 3. Guide Version Bump (if requested)
+### 3. Bump de versión de la guía (si se solicita)
 
-**If bump-type specified:**
+**Si se especifica bump-type:**
 
 ```bash
-# Read current version
+# Leer versión actual
 cat VERSION
 
-# Bump version
+# Hacer bump de versión
 # patch: 3.9.11 → 3.9.12
 # minor: 3.9.11 → 3.10.0
 # major: 3.9.11 → 4.0.0
 
-# Update VERSION file
+# Actualizar archivo VERSION
 echo "X.Y.Z" > VERSION
 
-# Sync version across docs
+# Sincronizar versión en los docs
 ./scripts/sync-version.sh
 ```
 
-**Files synced by script:**
+**Archivos sincronizados por el script:**
 - `README.md`
 - `guide/cheatsheet.md`
 - `guide/ultimate-guide.md`
 - `machine-readable/reference.yaml`
 
-### 4. Update CHANGELOG.md
+### 4. Actualizar CHANGELOG.md
 
-**Add entry:**
+**Agregar entrada:**
 
 ```markdown
 ## [X.Y.Z] - YYYY-MM-DD
@@ -89,20 +89,20 @@ echo "X.Y.Z" > VERSION
   - [Feature 2]
   - [Feature 3]
 
-[If guide version bump:]
+[Si hay bump de versión de la guía:]
 ### Version Bump
 
 - Bumped guide version: [old] → [new]
 - Reason: [major features added / significant updates / breaking changes in CC]
 ```
 
-### 5. Verify Synchronization
+### 5. Verificar sincronización
 
 ```bash
 ./scripts/check-landing-sync.sh
 ```
 
-**Expected output:**
+**Salida esperada:**
 ```
 ✅ Version guide:    X.Y.Z
 ✅ Templates:        N
@@ -111,13 +111,13 @@ echo "X.Y.Z" > VERSION
 ✅ Claude Code:      vA.B.C
 ```
 
-If mismatches, fix before committing.
+Si hay discrepancias, corregir antes de hacer commit.
 
-### 6. Commit and Push
+### 6. Commit y push
 
-**Two repositories to update:**
+**Dos repositorios a actualizar:**
 
-#### Guide Repository
+#### Repositorio de la Guía
 
 ```bash
 cd /Users/florianbruniaux/Sites/perso/claude-code-ultimate-guide
@@ -132,7 +132,7 @@ git add \
   machine-readable/reference.yaml \
   machine-readable/claude-code-releases.yaml
 
-# If version bump:
+# Si hay bump de versión:
 git commit -m "release: vX.Y.Z
 
 - Update Claude Code releases tracking (vOLD → vNEW)
@@ -141,7 +141,7 @@ git commit -m "release: vX.Y.Z
 
 Co-Authored-By: Claude Sonnet 4.5 <noreply@anthropic.com>"
 
-# If CC releases only:
+# Si solo hay releases de CC:
 git commit -m "docs: update Claude Code releases to vA.B.C
 
 - Update latest tracked version: vOLD → vNEW
@@ -154,7 +154,7 @@ Co-Authored-By: Claude Sonnet 4.5 <noreply@anthropic.com>"
 git push
 ```
 
-#### Landing Repository
+#### Repositorio del Landing
 
 ```bash
 cd /Users/florianbruniaux/Sites/perso/claude-code-ultimate-guide-landing
@@ -164,7 +164,7 @@ git add index.html
 git commit -m "chore: sync with guide vX.Y.Z
 
 - Update Claude Code version badge: vOLD → vNEW
-[If releases section updated:]
+[Si se actualizó la sección de releases:]
 - Update releases timeline with vNEW features
 - Maintain top 5 notable releases
 - Maintain landing/guide synchronization
@@ -174,126 +174,126 @@ Co-Authored-By: Claude Sonnet 4.5 <noreply@anthropic.com>"
 git push
 ```
 
-### 7. Summary Output
+### 7. Resumen de salida
 
-Display to user:
+Mostrar al usuario:
 
 ```
-✅ Release Update Complete
+✅ Actualización de Release Completa
 
-Guide Repository:
-- Version: [old] → [new]
+Repositorio de la Guía:
+- Versión: [old] → [new]
 - Claude Code: vA.B.C
 - Commit: [hash]
-- Files: [count] updated
+- Archivos: [count] actualizados
 
-Landing Repository:
-- Claude Code badge: vA.B.C
+Repositorio del Landing:
+- Badge de Claude Code: vA.B.C
 - Commit: [hash]
-- Files: [count] updated
+- Archivos: [count] actualizados
 
-Synchronization: ✅ All synced
+Sincronización: ✅ Todo sincronizado
 
-Next Steps:
-1. Verify GitHub Pages deployment: https://florianbruniaux.github.io/claude-code-ultimate-guide-landing/
-2. Check version badge displays correctly
-3. [If major release] Update social media / announcements
+Pasos siguientes:
+1. Verificar el despliegue en GitHub Pages: https://florianbruniaux.github.io/claude-code-ultimate-guide-landing/
+2. Comprobar que el badge de versión se muestra correctamente
+3. [Si es release mayor] Actualizar redes sociales / anuncios
 ```
 
-## Error Handling
+## Manejo de errores
 
-**If no new Claude Code versions:**
+**Si no hay nuevas versiones de Claude Code:**
 ```
-ℹ️ No new Claude Code releases detected.
-Current tracked: vX.Y.Z
-Latest available: vX.Y.Z
+ℹ️ No se detectaron nuevas releases de Claude Code.
+Versión rastreada actual: vX.Y.Z
+Última disponible: vX.Y.Z
 
-Aborting. Nothing to update.
-```
-
-**If sync check fails:**
-```
-❌ Synchronization check failed:
-[List mismatches]
-
-Please fix manually before committing.
-Run: ./scripts/check-landing-sync.sh
+Abortando. No hay nada que actualizar.
 ```
 
-**If git operations fail:**
+**Si la verificación de sincronización falla:**
 ```
-❌ Git operation failed: [error]
+❌ La verificación de sincronización falló:
+[Lista de discrepancias]
 
-Manual intervention required.
-Check: git status
+Por favor corrige manualmente antes de hacer commit.
+Ejecuta: ./scripts/check-landing-sync.sh
 ```
 
-## Examples
+**Si las operaciones de git fallan:**
+```
+❌ Operación de git falló: [error]
 
-### Example 1: Update CC releases only
+Se requiere intervención manual.
+Verifica: git status
+```
+
+## Ejemplos
+
+### Ejemplo 1: Actualizar solo releases de CC
 
 ```
-User: /update-infos-release
+Usuario: /update-infos-release
 
-Output:
-✅ New Claude Code release detected: v2.1.15
-   Date: 2026-01-22
-   Highlights:
-   - New feature X
-   - Fix for Y
-   - Improvement Z
+Salida:
+✅ Nueva release de Claude Code detectada: v2.1.15
+   Fecha: 2026-01-22
+   Puntos destacados:
+   - Nueva feature X
+   - Corrección de Y
+   - Mejora Z
 
-Updating tracking files...
-✅ YAML updated
-✅ Markdown updated
-✅ Landing badge updated
+Actualizando archivos de seguimiento...
+✅ YAML actualizado
+✅ Markdown actualizado
+✅ Badge del landing actualizado
 
-Verifying sync... ✅ All synced
+Verificando sincronización... ✅ Todo sincronizado
 
-Committing changes...
-✅ Guide: commit abc1234
+Haciendo commit de los cambios...
+✅ Guía: commit abc1234
 ✅ Landing: commit def5678
 
-✅ Release Update Complete
+✅ Actualización de Release Completa
 ```
 
-### Example 2: Update CC + minor bump
+### Ejemplo 2: Actualizar CC + bump minor
 
 ```
-User: /update-infos-release minor
+Usuario: /update-infos-release minor
 
-Output:
-✅ New Claude Code release detected: v2.2.0
-   Major release with significant features
+Salida:
+✅ Nueva release de Claude Code detectada: v2.2.0
+   Release mayor con features significativas
 
-Current guide version: 3.9.11
-Bumping to: 3.10.0 (minor)
+Versión actual de la guía: 3.9.11
+Bumping a: 3.10.0 (minor)
 
-Updating files...
-✅ Claude Code tracking updated
-✅ Guide version bumped
-✅ CHANGELOG updated
-✅ All docs synced
+Actualizando archivos...
+✅ Seguimiento de Claude Code actualizado
+✅ Versión de la guía bumped
+✅ CHANGELOG actualizado
+✅ Todos los docs sincronizados
 
-Verifying sync... ✅ All synced
+Verificando sincronización... ✅ Todo sincronizado
 
-Committing changes...
-✅ Guide: commit abc1234 (8 files)
-✅ Landing: commit def5678 (1 file)
+Haciendo commit de los cambios...
+✅ Guía: commit abc1234 (8 archivos)
+✅ Landing: commit def5678 (1 archivo)
 
-✅ Release Update Complete (v3.10.0)
+✅ Actualización de Release Completa (v3.10.0)
 ```
 
-## Implementation Notes
+## Notas de implementación
 
-- **Atomicity**: If any step fails, rollback git changes (`git reset --hard`)
-- **Idempotency**: Can be run multiple times safely
-- **Validation**: Always verify sync before committing
-- **User confirmation**: Ask before version bump if ambiguous
-- **Smart defaults**: No bump = CC update only
+- **Atomicidad**: Si cualquier paso falla, revertir cambios de git (`git reset --hard`)
+- **Idempotencia**: Se puede ejecutar múltiples veces de forma segura
+- **Validación**: Siempre verificar la sincronización antes de hacer commit
+- **Confirmación del usuario**: Preguntar antes del bump de versión si es ambiguo
+- **Valores predeterminados inteligentes**: Sin bump = solo actualización de CC
 
-## Related Commands
+## Comandos relacionados
 
-- `/version` - Check current versions (guide + CC)
-- `/changelog` - View recent CHANGELOG entries
-- `/sync` - Run sync check without updates
+- `/version` - Verificar versiones actuales (guía + CC)
+- `/changelog` - Ver entradas recientes del CHANGELOG
+- `/sync` - Ejecutar verificación de sincronización sin actualizaciones

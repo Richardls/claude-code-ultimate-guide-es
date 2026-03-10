@@ -1,326 +1,327 @@
 ---
 name: pr-triage
 description: >
-  4-phase PR backlog management: audit open PRs, deep review selected ones, post validated
-  review comments, and optionally create local worktrees for hands-on review. Args: "all"
-  to review all, PR numbers to focus (e.g. "42 57"), "en"/"fr" for language, no arg = audit only.
+  Gestión de backlog de PRs en 4 fases: auditar PRs abiertos, revisión profunda de los seleccionados, publicar
+  comentarios de revisión validados, y opcionalmente crear worktrees locales para revisión práctica. Argumentos: "all"
+  para revisar todo, números de PR para enfocarse (ej. "42 57"), "en"/"fr"/"es" para idioma, sin argumento = solo auditoría.
 tags: [github, pr, triage, review, maintainer, multi-agent, worktree]
 ---
 
-# PR Triage
+# Triage de PRs
 
-4-phase workflow for maintainers: automated audit of all open PRs, opt-in deep review via parallel agents, validated comment posting, and optional worktree setup for local review.
+Flujo de trabajo en 4 fases para mantenedores: auditoría automatizada de todos los PRs abiertos, revisión profunda opcional vía agentes paralelos, publicación de comentarios validados, y configuración opcional de worktrees para revisión local.
 
-## When to Use This Skill
+## Cuándo Usar Este Skill
 
-| Skill | Usage | Output |
-|-------|-------|--------|
-| `/pr-triage` | Sort, review, and comment on a PR backlog | Triage table + reviews + posted comments |
-| `/review-pr` | Review a single PR in depth | Inline PR review |
+| Skill | Uso | Salida |
+|-------|-----|--------|
+| `/pr-triage` | Ordenar, revisar y comentar un backlog de PRs | Tabla de triage + revisiones + comentarios publicados |
+| `/review-pr` | Revisar un solo PR en profundidad | Revisión inline del PR |
 
-**Triggers**:
-- Manually: `/pr-triage` or `/pr-triage all` or `/pr-triage 42 57`
-- Proactively: when >5 PRs open without review, or stale PR >14 days detected
-
----
-
-## Language
-
-- Check the argument passed to the skill
-- If `en` or `english` → tables and summary in English
-- If `fr`, `french`, or no argument → French (default)
-- Note: GitHub comments (Phase 3) are ALWAYS in English (international audience)
+**Disparadores**:
+- Manualmente: `/pr-triage` o `/pr-triage all` o `/pr-triage 42 57`
+- Proactivamente: cuando hay >5 PRs abiertos sin revisión, o se detecta PR inactivo >14 días
 
 ---
 
-## Configuration
+## Idioma
 
-Thresholds used throughout the workflow. Edit to match your project:
-
-| Parameter | Default | Description |
-|-----------|---------|-------------|
-| `staleness_days` | 14 | Days without activity before flagging as stale |
-| `overlap_threshold` | 50% | Shared files % to flag as overlapping |
-| `cluster_min_prs` | 3 | Author PR count to trigger cluster suggestion |
-| `xl_cutoff_additions` | 1000 | Additions above which a PR is classified XL |
-| `xl_cutoff_files` | 10 | Changed files above which a PR is "too large" |
+- Verifica el argumento pasado al skill
+- Si es `en` o `english` → tablas y resumen en inglés
+- Si es `fr` o `french` → tablas y resumen en francés
+- Si es `es`, `spanish`, o sin argumento → español (por defecto)
+- Nota: Los comentarios de GitHub (Fase 3) SIEMPRE son en inglés (audiencia internacional)
 
 ---
 
-## Preconditions
+## Configuración
+
+Umbrales usados a lo largo del flujo de trabajo. Edita para adaptarlos a tu proyecto:
+
+| Parámetro | Por Defecto | Descripción |
+|-----------|-------------|-------------|
+| `staleness_days` | 14 | Días sin actividad antes de marcar como inactivo |
+| `overlap_threshold` | 50% | % de archivos compartidos para marcar como superpuestos |
+| `cluster_min_prs` | 3 | Cantidad de PRs de un autor para activar sugerencia de cluster |
+| `xl_cutoff_additions` | 1000 | Adiciones por encima de las cuales un PR se clasifica como XL |
+| `xl_cutoff_files` | 10 | Archivos modificados por encima de los cuales un PR es "demasiado grande" |
+
+---
+
+## Precondiciones
 
 ```bash
 git rev-parse --is-inside-work-tree
 gh auth status
 ```
 
-If either fails, stop and explain what is missing.
+Si alguno falla, detente y explica qué falta.
 
 ---
 
-## Phase 1 — Audit (always executed)
+## Fase 1 — Auditoría (siempre se ejecuta)
 
-### Data Gathering (parallel commands)
+### Recopilación de Datos (comandos en paralelo)
 
 ```bash
-# Repo identity
+# Identidad del repo
 gh repo view --json nameWithOwner -q .nameWithOwner
 
-# Open PRs with full metadata (body for cross-reference issues)
+# PRs abiertos con metadatos completos (body para referencias cruzadas de issues)
 gh pr list --state open --limit 50 \
   --json number,title,author,createdAt,updatedAt,additions,deletions,changedFiles,isDraft,mergeable,reviewDecision,statusCheckRollup,body
 
-# Collaborators (to distinguish internal from external PRs)
+# Colaboradores (para distinguir PRs internos de externos)
 gh api "repos/{owner}/{repo}/collaborators" --jq '.[].login'
 ```
 
-**Collaborators fallback**: if `gh api .../collaborators` returns 403/404:
+**Fallback de colaboradores**: si `gh api .../collaborators` retorna 403/404:
 ```bash
-# Extract authors from last 10 merged PRs
+# Extraer autores de los últimos 10 PRs mergeados
 gh pr list --state merged --limit 10 --json author --jq '.[].author.login' | sort -u
 ```
-If still ambiguous, ask via `AskUserQuestion`.
+Si aún es ambiguo, preguntar vía `AskUserQuestion`.
 
-For each PR, fetch existing reviews AND changed files:
+Para cada PR, obtener revisiones existentes Y archivos modificados:
 
 ```bash
 gh api "repos/{owner}/{repo}/pulls/{num}/reviews" \
   --jq '[.[] | .user.login + ":" + .state] | join(", ")'
 
-# Changed files (required for overlap detection)
+# Archivos modificados (requerido para detección de superposición)
 gh pr view {num} --json files --jq '[.files[].path] | join(",")'
 ```
 
-**Rate-limiting note**: fetching files requires N API calls (1 per PR). For repos with 20+ PRs, prioritize candidates for overlap detection (same functional domain, same author).
+**Nota sobre rate-limiting**: obtener archivos requiere N llamadas API (1 por PR). Para repos con 20+ PRs, priorizar candidatos para detección de superposición (mismo dominio funcional, mismo autor).
 
-**Note**: `author` is an object `{login: "..."}` — always extract `.author.login`.
+**Nota**: `author` es un objeto `{login: "..."}` — siempre extraer `.author.login`.
 
-### Analysis
+### Análisis
 
-**Size classification**:
-| Label | Additions |
-|-------|-----------|
+**Clasificación de tamaño**:
+| Etiqueta | Adiciones |
+|----------|-----------|
 | XS | < 50 |
 | S | 50–200 |
 | M | 200–500 |
 | L | 500–1000 |
 | XL | > 1000 |
 
-Size format: `+{additions}/-{deletions}, {files} files ({label})`
+Formato de tamaño: `+{additions}/-{deletions}, {files} archivos ({label})`
 
-**Detections**:
-- **Overlaps**: compare file lists across PRs — if >50% files in common → cross-reference
-- **Clusters**: author with 3+ open PRs → suggest review order (smallest first)
-- **Staleness**: no activity for >14 days → flag "stale"
-- **CI status**: via `statusCheckRollup` → `clean` / `unstable` / `dirty`
-- **Reviews**: approved / changes_requested / none
+**Detecciones**:
+- **Superposiciones**: comparar listas de archivos entre PRs — si >50% archivos en común → referencia cruzada
+- **Clusters**: autor con 3+ PRs abiertos → sugerir orden de revisión (más pequeño primero)
+- **Inactividad**: sin actividad por >14 días → marcar como "inactivo"
+- **Estado de CI**: vía `statusCheckRollup` → `clean` / `unstable` / `dirty`
+- **Revisiones**: approved / changes_requested / none
 
-**PR ↔ Issue linking**:
-- Scan each PR `body` for `fixes #N`, `closes #N`, `resolves #N` (case-insensitive)
-- If found, display in the table: `Fixes #42` in the Action/Status column
+**Vinculación PR ↔ Issue**:
+- Escanear el `body` de cada PR en busca de `fixes #N`, `closes #N`, `resolves #N` (sin importar mayúsculas/minúsculas)
+- Si se encuentra, mostrar en la tabla: `Fixes #42` en la columna de Acción/Estado
 
-**Categorization**:
+**Categorización**:
 
-_Internal PRs_: author in collaborators list
+_PRs internos_: autor en la lista de colaboradores
 
-_External — Ready_: additions ≤ 1000 AND files ≤ 10 AND `mergeable` ≠ `CONFLICTING` AND CI clean/unstable
+_Externos — Listos_: adiciones <= 1000 Y archivos <= 10 Y `mergeable` != `CONFLICTING` Y CI clean/unstable
 
-_External — Problematic_: any of:
-- additions > 1000 OR files > 10
-- OR `mergeable` == `CONFLICTING` (merge conflict)
-- OR CI dirty (statusCheckRollup contains failures)
-- OR overlap with another open PR (>50% shared files)
+_Externos — Problemáticos_: cualquiera de:
+- adiciones > 1000 O archivos > 10
+- O `mergeable` == `CONFLICTING` (conflicto de merge)
+- O CI dirty (statusCheckRollup contiene fallos)
+- O superposición con otro PR abierto (>50% archivos compartidos)
 
-### Output — Triage Table
-
-```
-## Open PRs ({count})
-
-### Internal PRs
-| PR | Title | Size | CI | Status |
-| -- | ----- | ---- | -- | ------ |
-
-### External — Ready for Review
-| PR | Author | Title | Size | CI | Reviews | Action |
-| -- | ------ | ----- | ---- | -- | ------- | ------ |
-
-### External — Problematic
-| PR | Author | Title | Size | Problem | Recommended Action |
-| -- | ------ | ----- | ---- | ------- | ------------------ |
-
-### Summary
-- Quick wins: {XS/S PRs ready to merge}
-- Risks: {overlaps, XL sizes, CI dirty}
-- Clusters: {authors with 3+ PRs}
-- Stale: {PRs with no activity >14d}
-- Overlaps: {PRs touching the same files}
-```
-
-0 PRs → display `No open PRs.` and stop.
-
-### Navigation Post-Phase 1
-
-After displaying the triage table, ask via `AskUserQuestion`:
+### Salida — Tabla de Triage
 
 ```
-question: "What would you like to do next?"
-header: "Next Step"
+## PRs Abiertos ({count})
+
+### PRs Internos
+| PR | Título | Tamaño | CI | Estado |
+| -- | ------ | ------ | -- | ------ |
+
+### Externos — Listos para Revisión
+| PR | Autor | Título | Tamaño | CI | Revisiones | Acción |
+| -- | ----- | ------ | ------ | -- | ---------- | ------ |
+
+### Externos — Problemáticos
+| PR | Autor | Título | Tamaño | Problema | Acción Recomendada |
+| -- | ----- | ------ | ------ | -------- | ------------------ |
+
+### Resumen
+- Quick wins: {PRs XS/S listos para merge}
+- Riesgos: {superposiciones, tamaños XL, CI dirty}
+- Clusters: {autores con 3+ PRs}
+- Inactivos: {PRs sin actividad >14d}
+- Superposiciones: {PRs que tocan los mismos archivos}
+```
+
+0 PRs → mostrar `Sin PRs abiertos.` y detenerse.
+
+### Navegación Post-Fase 1
+
+Después de mostrar la tabla de triage, preguntar vía `AskUserQuestion`:
+
+```
+question: "¿Qué te gustaría hacer a continuación?"
+header: "Siguiente Paso"
 options:
-  - label: "Phase 2 — Deep review"
-    description: "Analyze selected PRs with code-reviewer agents and generate comment drafts"
-  - label: "Phase 4 — Create worktrees"
-    description: "Set up local worktrees for hands-on review (skips comment generation)"
-  - label: "Done"
-    description: "End the workflow here"
+  - label: "Fase 2 — Revisión profunda"
+    description: "Analizar PRs seleccionados con agentes code-reviewer y generar borradores de comentarios"
+  - label: "Fase 4 — Crear worktrees"
+    description: "Configurar worktrees locales para revisión práctica (omite generación de comentarios)"
+  - label: "Listo"
+    description: "Terminar el flujo de trabajo aquí"
 ```
 
-Note: Phase 3 (posting comments) is NOT offered here — it requires the drafts generated in Phase 2. If the user picks "Phase 4", Phase 2 → Phase 3 remains accessible afterward.
+Nota: La Fase 3 (publicar comentarios) NO se ofrece aquí — requiere los borradores generados en la Fase 2. Si el usuario elige "Fase 4", la Fase 2 → Fase 3 sigue siendo accesible después.
 
-### Automatic Copy
+### Copia Automática
 
-After displaying the triage table, copy to clipboard using platform-appropriate command:
+Después de mostrar la tabla de triage, copiar al portapapeles usando el comando apropiado de la plataforma:
 
 ```bash
-# Detect platform and copy
+# Detectar plataforma y copiar
 UNAME=$(uname -s)
 if [ "$UNAME" = "Darwin" ]; then
   pbcopy <<'EOF'
-{full triage table}
+{tabla de triage completa}
 EOF
 elif command -v xclip &>/dev/null; then
-  echo "{full triage table}" | xclip -selection clipboard
+  echo "{tabla de triage completa}" | xclip -selection clipboard
 elif command -v wl-copy &>/dev/null; then
-  echo "{full triage table}" | wl-copy
+  echo "{tabla de triage completa}" | wl-copy
 elif command -v clip.exe &>/dev/null; then
-  echo "{full triage table}" | clip.exe
+  echo "{tabla de triage completa}" | clip.exe
 fi
 ```
 
-Confirm: `Triage table copied to clipboard.` (EN) / `Tableau copié dans le presse-papier.` (FR)
+Confirmar: `Triage table copied to clipboard.` (EN) / `Tabla de triage copiada al portapapeles.` (ES)
 
 ---
 
-## Phase 2 — Deep Review (opt-in)
+## Fase 2 — Revisión Profunda (opcional)
 
-### PR Selection
+### Selección de PRs
 
-**If argument passed**:
-- `"all"` → all external PRs
-- Numbers (`"42 57"`) → only those PRs
-- No argument → propose via `AskUserQuestion`
+**Si se pasa argumento**:
+- `"all"` → todos los PRs externos
+- Números (`"42 57"`) → solo esos PRs
+- Sin argumento → proponer vía `AskUserQuestion`
 
-**If no argument**, display:
+**Si no hay argumento**, mostrar:
 
 ```
-question: "Which PRs do you want to review in depth?"
-header: "Deep Review"
+question: "¿Qué PRs quieres revisar en profundidad?"
+header: "Revisión Profunda"
 multiSelect: true
 options:
-  - label: "All external"
-    description: "Review {N} external PRs with parallel code-reviewer agents"
-  - label: "Problematic only"
-    description: "Focus on {M} risky PRs (CI dirty, too large, overlaps)"
-  - label: "Ready only"
-    description: "Review {K} PRs ready to merge"
-  - label: "Skip"
-    description: "Stop here — audit only"
+  - label: "Todos los externos"
+    description: "Revisar {N} PRs externos con agentes code-reviewer paralelos"
+  - label: "Solo problemáticos"
+    description: "Enfocarse en {M} PRs de riesgo (CI dirty, demasiado grandes, superposiciones)"
+  - label: "Solo listos"
+    description: "Revisar {K} PRs listos para merge"
+  - label: "Omitir"
+    description: "Detenerse aquí — solo auditoría"
 ```
 
-**Draft PR behavior**:
-- Draft PRs are EXCLUDED from "All external" and "Ready only"
-- Draft PRs are INCLUDED in "Problematic only" (they need attention)
-- To review a draft: type its number explicitly (e.g. `42`)
+**Comportamiento con PRs draft**:
+- Los PRs draft se EXCLUYEN de "Todos los externos" y "Solo listos"
+- Los PRs draft se INCLUYEN en "Solo problemáticos" (necesitan atención)
+- Para revisar un draft: escribe su número explícitamente (ej. `42`)
 
-If "Skip" → end workflow.
+Si "Omitir" → finalizar flujo de trabajo.
 
-### Executing Reviews
+### Ejecutar Revisiones
 
-For each selected PR, launch a `code-reviewer` agent via **Task tool in parallel**:
+Para cada PR seleccionado, lanzar un agente `code-reviewer` vía **Task tool en paralelo**:
 
 ```
 subagent_type: code-reviewer
 model: sonnet
 prompt: |
-  Review PR #{num}: "{title}" by @{author}
+  Revisar PR #{num}: "{title}" por @{author}
 
-  **Metadata**: +{additions}/-{deletions}, {changedFiles} files ({size_label})
-  **CI**: {ci_status} | **Reviews**: {existing_reviews} | **Draft**: {isDraft}
+  **Metadatos**: +{additions}/-{deletions}, {changedFiles} archivos ({size_label})
+  **CI**: {ci_status} | **Revisiones**: {existing_reviews} | **Draft**: {isDraft}
 
-  **PR Body**:
+  **Body del PR**:
   {body}
 
   **Diff**:
   {gh pr diff {num} output}
 
-  Apply your security and architecture expertise. Use the project-specific checklist
-  from the SKILL.md Configuration section if available.
+  Aplica tu experiencia en seguridad y arquitectura. Usa la checklist específica del proyecto
+  de la sección Configuración de SKILL.md si está disponible.
 
-  Return structured review:
-  ### Critical Issues
-  ### Important Issues
-  ### Suggestions
-  ### What's Good
+  Retorna revisión estructurada:
+  ### Problemas Críticos
+  ### Problemas Importantes
+  ### Sugerencias
+  ### Lo que está Bien
 
-  Be specific: quote file:line, explain the issue, suggest the fix.
+  Sé específico: cita archivo:línea, explica el problema, sugiere la corrección.
 ```
 
-**Fallback if parallel agents unavailable**: run reviews sequentially, one PR at a time. Notify user: `Running sequential review (parallel agents not available).`
+**Fallback si los agentes paralelos no están disponibles**: ejecutar revisiones secuencialmente, un PR a la vez. Notificar al usuario: `Ejecutando revisión secuencial (agentes paralelos no disponibles).`
 
-Fetch diff via:
+Obtener diff vía:
 ```bash
 gh pr diff {num}
 gh pr view {num} --json body,title,author -q '{body: .body, title: .title, author: .author.login}'
 ```
 
-Aggregate all reports. Display a summary after all reviews complete.
+Agregar todos los reportes. Mostrar un resumen después de completar todas las revisiones.
 
 ---
 
-## Phase 3 — Comments (mandatory validation)
+## Fase 3 — Comentarios (validación obligatoria)
 
-### Draft Generation
+### Generación de Borradores
 
-For each reviewed PR, generate a GitHub comment using the template `templates/review-comment.md`.
+Para cada PR revisado, generar un comentario de GitHub usando la plantilla `templates/review-comment.md`.
 
-**Rules**:
-- Language: **English** (international audience)
-- Tone: professional, constructive, factual
-- Always include at least 1 positive point
-- Quote code lines when relevant (format `file:42`)
+**Reglas**:
+- Idioma: **Inglés** (audiencia internacional)
+- Tono: profesional, constructivo, factual
+- Siempre incluir al menos 1 punto positivo
+- Citar líneas de código cuando sea relevante (formato `file:42`)
 
-### Display and Validation
+### Mostrar y Validar
 
-**Display ALL drafted comments** in format:
+**Mostrar TODOS los comentarios redactados** en formato:
 
 ```
 ---
-### Draft — PR #{num}: {title}
+### Borrador — PR #{num}: {title}
 
-{full comment}
+{comentario completo}
 
 ---
 ```
 
-Then request validation via `AskUserQuestion`:
+Luego solicitar validación vía `AskUserQuestion`:
 
 ```
-question: "These comments are ready. Which ones do you want to post?"
-header: "Post Comments"
+question: "Estos comentarios están listos. ¿Cuáles quieres publicar?"
+header: "Publicar Comentarios"
 multiSelect: true
 options:
-  - label: "All ({N} comments)"
-    description: "Post on all reviewed PRs"
+  - label: "Todos ({N} comentarios)"
+    description: "Publicar en todos los PRs revisados"
   - label: "PR #{x} — {title_truncated}"
-    description: "Post only on this PR"
-  - label: "None"
-    description: "Cancel — post nothing"
+    description: "Publicar solo en este PR"
+  - label: "Ninguno"
+    description: "Cancelar — no publicar nada"
 ```
 
-(Generate one option per PR + "All" + "None")
+(Generar una opción por PR + "Todos" + "Ninguno")
 
-### Posting
+### Publicación
 
-For each validated comment:
+Para cada comentario validado:
 
 ```bash
 gh pr comment {num} --body-file - <<'REVIEW_EOF'
@@ -328,59 +329,59 @@ gh pr comment {num} --body-file - <<'REVIEW_EOF'
 REVIEW_EOF
 ```
 
-Confirm each post: `Comment posted on PR #{num}: {title}`
+Confirmar cada publicación: `Comentario publicado en PR #{num}: {title}`
 
-If "None" → `No comments posted. Workflow complete.`
+Si "Ninguno" → `No se publicaron comentarios. Flujo de trabajo completo.`
 
 ---
 
-## Project-Specific Checklist
+## Checklist Específica del Proyecto
 
-Add your stack's checklist to the agent prompt in Phase 2. Examples by stack:
+Agrega la checklist de tu stack al prompt del agente en la Fase 2. Ejemplos por stack:
 
 **Node.js / TypeScript**:
-- No `any` type without explicit justification
-- `async/await` error handling (try/catch or `.catch()`)
-- No unhandled promise rejections
-- Input validation at API boundaries
+- Sin tipo `any` sin justificación explícita
+- Manejo de errores con `async/await` (try/catch o `.catch()`)
+- Sin rechazos de promesas sin manejar
+- Validación de entrada en fronteras de API
 
 **Python**:
-- Type hints on all public functions
-- Exception specificity (no bare `except:`)
-- Resource cleanup (`with` statements, context managers)
-- No mutable default arguments
+- Type hints en todas las funciones públicas
+- Especificidad de excepciones (sin `except:` vacío)
+- Limpieza de recursos (sentencias `with`, context managers)
+- Sin argumentos por defecto mutables
 
 **Rust**:
-- `Result<T, E>` with `.context()` for error chain (no `.unwrap()` in production code)
-- No `clone()` on hot paths without justification
-- `lazy_static!` or `once_cell` for static regex
-- Lifetime annotations where ownership is non-obvious
+- `Result<T, E>` con `.context()` para cadena de errores (sin `.unwrap()` en código de producción)
+- Sin `clone()` en rutas calientes sin justificación
+- `lazy_static!` o `once_cell` para regex estáticas
+- Anotaciones de lifetime donde la propiedad no es obvia
 
 **Go**:
-- Explicit error handling (no `_` discard without comment)
-- `defer` for resource cleanup
-- Context propagation in concurrent code
-- No goroutine leaks
+- Manejo explícito de errores (sin descarte `_` sin comentario)
+- `defer` para limpieza de recursos
+- Propagación de Context en código concurrente
+- Sin fugas de goroutines
 
-**Generic** (stack-agnostic):
-- No secrets or hardcoded credentials
-- New public functions have tests
-- Breaking changes documented in PR body
-- Dependencies added have clear justification
-
----
+**Genérica** (independiente del stack):
+- Sin secretos ni credenciales hardcodeadas
+- Las nuevas funciones públicas tienen tests
+- Los breaking changes están documentados en el body del PR
+- Las dependencias agregadas tienen justificación clara
 
 ---
 
-## Phase 4 — Worktree Setup (opt-in)
+---
 
-Creates local git worktrees for each selected PR so you can run, test, or review code without switching branches.
+## Fase 4 — Configuración de Worktrees (opcional)
 
-**Never triggered automatically** — only via Phase 1 navigation or explicit user request.
+Crea worktrees git locales para cada PR seleccionado para que puedas ejecutar, probar o revisar código sin cambiar de rama.
 
-### Step 4.1 — Cache check + PR list
+**Nunca se activa automáticamente** — solo vía navegación de la Fase 1 o solicitud explícita del usuario.
 
-**Cache check**: before using data from Phase 1, verify it is less than 30 minutes old:
+### Paso 4.1 — Verificación de caché + lista de PRs
+
+**Verificación de caché**: antes de usar datos de la Fase 1, verificar que tengan menos de 30 minutos:
 
 ```bash
 CACHE_FILE="/tmp/pr-triage-prs.json"
@@ -390,9 +391,9 @@ if [ "$CACHE_AGE" -gt 1800 ]; then
 fi
 ```
 
-If `STALE_CACHE` → re-run the Phase 1 data gathering before continuing.
+Si `STALE_CACHE` → re-ejecutar la recopilación de datos de la Fase 1 antes de continuar.
 
-**Filter**: exclude Draft PRs and bot PRs (Dependabot, renovate, etc.):
+**Filtrar**: excluir PRs Draft y PRs de bots (Dependabot, renovate, etc.):
 
 ```bash
 python3 -c "
@@ -407,46 +408,46 @@ import sys; json.dump(filtered, sys.stdout, indent=2)
 " > /tmp/pr-triage-phase4.json
 ```
 
-If 0 PRs after filtering → display `No reviewable PRs available for worktree (all are drafts or bots).` + end Phase 4.
+Si quedan 0 PRs después del filtrado → mostrar `No hay PRs revisables disponibles para worktree (todos son drafts o bots).` + finalizar Fase 4.
 
-**Display grouped by author** (use display name if available, fallback to login):
+**Mostrar agrupados por autor** (usar nombre de display si está disponible, fallback a login):
 
 ```
-## PRs available for worktree (non-draft)
+## PRs disponibles para worktree (no-draft)
 
 ### Alice Martin (@alice)
   [1] #123 — feat(auth): add OAuth2 support
-      Branch: feat/oauth2  |  Size: M  |  CI: clean
+      Branch: feat/oauth2  |  Tamaño: M  |  CI: clean
 
 ### Bob Chen (@bob)
   [2] #456 — fix(api): handle empty response
-      Branch: fix/empty-response  |  Size: S  |  CI: dirty ⚠️
+      Branch: fix/empty-response  |  Tamaño: S  |  CI: dirty ⚠️
 ```
 
-### Step 4.2 — Selection
+### Paso 4.2 — Selección
 
-Ask via `AskUserQuestion` (multiSelect):
+Preguntar vía `AskUserQuestion` (multiSelect):
 
 ```
-question: "Which PRs do you want to create a worktree for?"
-header: "Worktree Setup"
+question: "¿Para qué PRs quieres crear un worktree?"
+header: "Configuración de Worktrees"
 multiSelect: true
 options:
-  - label: "All"
-    description: "Create worktrees for all {N} listed PRs"
+  - label: "Todos"
+    description: "Crear worktrees para los {N} PRs listados"
   - label: "[1] #{num} — {title} ({author})"
-    description: "Branch: {branch} | Size: {size} | CI: {ci}"
-  - label: "None"
-    description: "Cancel — return to menu"
+    description: "Branch: {branch} | Tamaño: {size} | CI: {ci}"
+  - label: "Ninguno"
+    description: "Cancelar — volver al menú"
 ```
 
-If "None" → end Phase 4.
+Si "Ninguno" → finalizar Fase 4.
 
-### Step 4.3 — Sequential creation
+### Paso 4.3 — Creación secuencial
 
-**Execution model**: Claude runs **one bash command per PR**, reads its output, updates its internal state (created / existing / failed), then moves to the next. Never a bash loop wrapping all PRs.
+**Modelo de ejecución**: Claude ejecuta **un comando bash por PR**, lee su salida, actualiza su estado interno (creado / existente / fallido), luego pasa al siguiente. Nunca un bucle bash envolviendo todos los PRs.
 
-For each selected PR, Claude sets variables explicitly then runs:
+Para cada PR seleccionado, Claude establece variables explícitamente y luego ejecuta:
 
 ```bash
 PR_NUM="123"
@@ -455,19 +456,19 @@ WORKTREE_NAME="${BRANCH_NAME//\//-}"
 REPO_ROOT="$(cd "$(git rev-parse --git-common-dir)/.." && pwd)"
 WORKTREE_DIR="$REPO_ROOT/.worktrees/$WORKTREE_NAME"
 
-# Already exists?
+# ¿Ya existe?
 if [ -d "$WORKTREE_DIR" ]; then
   echo "STATUS:EXISTING:$PR_NUM:$WORKTREE_DIR"
   exit 0
 fi
 
-# .gitignore check (fail-fast)
+# Verificación de .gitignore (fail-fast)
 if ! grep -qE "^\.worktrees/?$" "$REPO_ROOT/.gitignore" 2>/dev/null; then
   echo "STATUS:GITIGNORE_MISSING:$PR_NUM"
   exit 1
 fi
 
-# Fetch remote branch
+# Fetch de rama remota
 if ! git fetch origin "$BRANCH_NAME" 2>/tmp/wt-fetch-$PR_NUM.log; then
   echo "STATUS:FETCH_FAILED:$PR_NUM"
   exit 1
@@ -475,7 +476,7 @@ fi
 
 mkdir -p "$REPO_ROOT/.worktrees"
 
-# Create worktree (branch local exists or not)
+# Crear worktree (rama local existe o no)
 if ! git branch --list "$BRANCH_NAME" | grep -q "$BRANCH_NAME"; then
   git worktree add -b "$BRANCH_NAME" "$WORKTREE_DIR" "origin/$BRANCH_NAME" \
     2>/tmp/wt-err-$PR_NUM.log
@@ -493,10 +494,10 @@ if [ $? -ne 0 ]; then
   exit 1
 fi
 
-# Optional: symlink node_modules (Node.js projects — avoids reinstall)
+# Opcional: symlink de node_modules (proyectos Node.js — evita reinstalar)
 [ -d "$REPO_ROOT/node_modules" ] && ln -sf "$REPO_ROOT/node_modules" "$WORKTREE_DIR/node_modules"
 
-# Copy project-specific files listed in .worktreeinclude (if present)
+# Copiar archivos específicos del proyecto listados en .worktreeinclude (si existe)
 if [ -f "$REPO_ROOT/.worktreeinclude" ]; then
   while IFS= read -r entry || [ -n "$entry" ]; do
     [[ "$entry" =~ ^#.*$ || -z "$entry" ]] && continue
@@ -511,39 +512,39 @@ fi
 echo "STATUS:CREATED:$PR_NUM:$WORKTREE_DIR"
 ```
 
-**Status handling** (Claude maintains internal state between PRs):
+**Manejo de estados** (Claude mantiene estado interno entre PRs):
 
-| Status | Claude action |
-|--------|--------------|
-| `STATUS:CREATED:NUM:PATH` | Add to "created" list |
-| `STATUS:EXISTING:NUM:PATH` | Add to "existing" list → offer pull in Step 4.4 |
-| `STATUS:FETCH_FAILED:NUM` | Warn + continue to next PR |
-| `STATUS:GITIGNORE_MISSING:NUM` | Fail-fast: show fix instructions + stop Phase 4 |
-| `STATUS:ALREADY_CHECKED_OUT:NUM` | Warn: "Branch already checked out in another worktree. Run `git worktree list` to locate it." |
-| `STATUS:CREATE_FAILED:NUM` | Warn + continue to next PR |
+| Estado | Acción de Claude |
+|--------|-----------------|
+| `STATUS:CREATED:NUM:PATH` | Agregar a lista "creados" |
+| `STATUS:EXISTING:NUM:PATH` | Agregar a lista "existentes" → ofrecer pull en Paso 4.4 |
+| `STATUS:FETCH_FAILED:NUM` | Advertir + continuar al siguiente PR |
+| `STATUS:GITIGNORE_MISSING:NUM` | Fail-fast: mostrar instrucciones de corrección + detener Fase 4 |
+| `STATUS:ALREADY_CHECKED_OUT:NUM` | Advertir: "La rama ya está checked out en otro worktree. Ejecuta `git worktree list` para localizarla." |
+| `STATUS:CREATE_FAILED:NUM` | Advertir + continuar al siguiente PR |
 
-**GITIGNORE_MISSING fix instructions**:
+**Instrucciones de corrección para GITIGNORE_MISSING**:
 ```
-.worktrees/ is not in .gitignore. Add it to avoid accidentally committing worktree files:
+.worktrees/ no está en .gitignore. Agrégalo para evitar hacer commit accidental de archivos de worktree:
   echo ".worktrees/" >> .gitignore
-Then re-run Phase 4.
+Luego re-ejecuta la Fase 4.
 ```
 
-### Step 4.4 — Update existing worktrees
+### Paso 4.4 — Actualizar worktrees existentes
 
-If any `STATUS:EXISTING` collected, offer a single prompt:
+Si se recopilaron `STATUS:EXISTING`, ofrecer un solo prompt:
 
 ```
-Existing worktrees detected:
+Worktrees existentes detectados:
   PR #123 — .worktrees/feat-oauth2
   PR #789 — .worktrees/fix-session-leak
 
-- [Pull all] git pull --ff-only in all existing worktrees
-- [#123] Pull PR #123 only
-- [Skip] Leave as-is
+- [Pull todos] git pull --ff-only en todos los worktrees existentes
+- [#123] Pull solo PR #123
+- [Omitir] Dejar como están
 ```
 
-For each selected pull, Claude runs (one command per worktree):
+Para cada pull seleccionado, Claude ejecuta (un comando por worktree):
 
 ```bash
 PR_NUM="123"
@@ -554,35 +555,35 @@ cd "$WORKTREE_DIR" && git pull origin "$BRANCH_NAME" --ff-only 2>/tmp/wt-pull-$P
 echo "PULL_STATUS:$?:$PR_NUM"
 ```
 
-If `PULL_STATUS` ≠ 0:
+Si `PULL_STATUS` != 0:
 ```
-⚠️ PR #123 — --ff-only failed (branches have diverged)
-   Manual fix: cd .worktrees/feat-oauth2 && git pull --rebase
+⚠️ PR #123 — --ff-only falló (las ramas han divergido)
+   Corrección manual: cd .worktrees/feat-oauth2 && git pull --rebase
 ```
 
-### Step 4.5 — Summary
+### Paso 4.5 — Resumen
 
 ```
-## Worktrees ready
+## Worktrees listos
 
-| PR | Author | Branch | Path | Status |
-|----|--------|--------|------|--------|
-| #123 | Alice | feat/oauth2 | .worktrees/feat-oauth2 | Created |
-| #456 | Bob | fix/empty-response | .worktrees/fix-empty-response | Created |
-| #789 | Alice | fix/session-leak | .worktrees/fix-session-leak | Updated (pull) |
-| #321 | Carol | feat/chat | .worktrees/feat-chat | Fetch failed ⚠️ |
+| PR | Autor | Branch | Ruta | Estado |
+|----|-------|--------|------|--------|
+| #123 | Alice | feat/oauth2 | .worktrees/feat-oauth2 | Creado |
+| #456 | Bob | fix/empty-response | .worktrees/fix-empty-response | Creado |
+| #789 | Alice | fix/session-leak | .worktrees/fix-session-leak | Actualizado (pull) |
+| #321 | Carol | feat/chat | .worktrees/feat-chat | Fetch falló ⚠️ |
 
-Note: if a PR modifies package.json, install dependencies manually:
-  cd .worktrees/<branch-name> && npm install   # or pnpm/yarn/bun
+Nota: si un PR modifica package.json, instala dependencias manualmente:
+  cd .worktrees/<branch-name> && npm install   # o pnpm/yarn/bun
 
-Next steps:
+Próximos pasos:
   cd .worktrees/<branch-name>
   claude
 ```
 
-### `.worktreeinclude` convention
+### Convención `.worktreeinclude`
 
-Create a `.worktreeinclude` file at the repo root to list files Phase 4 copies into each new worktree. Useful for local config files not tracked in git:
+Crea un archivo `.worktreeinclude` en la raíz del repo para listar archivos que la Fase 4 copia en cada nuevo worktree. Útil para archivos de configuración local no rastreados en git:
 
 ```
 # .worktreeinclude
@@ -593,46 +594,46 @@ config/local.json
 
 ---
 
-## Edge Cases
+## Casos Límite
 
-| Situation | Behavior |
-|-----------|----------|
-| 0 open PRs | Display `No open PRs.` + stop |
-| Draft PR | Show in table, skip for review unless explicitly selected |
-| Unknown CI | Display `?` in CI column |
-| Review agent timeout | Show partial error, continue with others |
-| `gh pr diff` empty | Skip this PR, notify user |
-| Very large PR (>5000 additions) | Warn: "Partial review, diff truncated" |
-| Collaborators API 403/404 | Fallback to last 10 merged PR authors |
-| Parallel agents unavailable | Run sequential reviews, notify user |
-| Phase 4: `.gitignore` missing `.worktrees/` | Fail-fast, show fix instructions, stop Phase 4 |
-| Phase 4: branch already checked out | Warn with `git worktree list` hint, skip this PR |
-| Phase 4: stale cache (>30min) | Re-fetch PR list before creating worktrees |
-| Phase 4: PR modifies `package.json` | Warn in summary to run install manually |
-| Phase 4: 0 non-draft PRs | Display message + end Phase 4 |
-
----
-
-## Notes
-
-- Always derive owner/repo via `gh repo view`, never hardcode
-- Use `gh` CLI (not `curl` GitHub API) except for collaborators list
-- `statusCheckRollup` can be null → treat as `?`
-- `mergeable` can be `MERGEABLE`, `CONFLICTING`, or `UNKNOWN` → treat `UNKNOWN` as `?`
-- Never post without explicit user validation in chat
-- Drafted comments must be visible BEFORE any `gh pr comment`
+| Situación | Comportamiento |
+|-----------|---------------|
+| 0 PRs abiertos | Mostrar `Sin PRs abiertos.` + detenerse |
+| PR Draft | Mostrar en la tabla, omitir para revisión a menos que se seleccione explícitamente |
+| CI desconocido | Mostrar `?` en columna de CI |
+| Timeout del agente de revisión | Mostrar error parcial, continuar con los demás |
+| `gh pr diff` vacío | Omitir este PR, notificar al usuario |
+| PR muy grande (>5000 adiciones) | Advertir: "Revisión parcial, diff truncado" |
+| API de colaboradores 403/404 | Fallback a autores de últimos 10 PRs mergeados |
+| Agentes paralelos no disponibles | Ejecutar revisiones secuenciales, notificar al usuario |
+| Fase 4: `.gitignore` sin `.worktrees/` | Fail-fast, mostrar instrucciones de corrección, detener Fase 4 |
+| Fase 4: rama ya checked out | Advertir con pista `git worktree list`, omitir este PR |
+| Fase 4: caché expirado (>30min) | Re-obtener lista de PRs antes de crear worktrees |
+| Fase 4: PR modifica `package.json` | Advertir en resumen que ejecute install manualmente |
+| Fase 4: 0 PRs no-draft | Mostrar mensaje + finalizar Fase 4 |
 
 ---
 
-## Related: /review-pr
+## Notas
+
+- Siempre derivar owner/repo vía `gh repo view`, nunca hardcodear
+- Usar `gh` CLI (no `curl` GitHub API) excepto para lista de colaboradores
+- `statusCheckRollup` puede ser null → tratar como `?`
+- `mergeable` puede ser `MERGEABLE`, `CONFLICTING`, o `UNKNOWN` → tratar `UNKNOWN` como `?`
+- Nunca publicar sin validación explícita del usuario en el chat
+- Los comentarios redactados deben ser visibles ANTES de cualquier `gh pr comment`
+
+---
+
+## Relacionado: /review-pr
 
 | | `/pr-triage` | `/review-pr` |
 |--|-------------|--------------|
-| **Scope** | Full PR backlog | Single PR |
-| **Use when** | Catching up after accumulation, periodic triage | Reviewing a specific incoming PR |
-| **Phases** | 4 (audit + deep review + comments + worktrees) | 1 (review only) |
-| **Agents** | Parallel sub-agents per PR | Single session |
-| **Output** | Triage table + review reports + GitHub comments + local worktrees | Inline review |
-| **Validation** | AskUserQuestion before posting | Manual decision |
+| **Alcance** | Backlog completo de PRs | PR individual |
+| **Usar cuando** | Ponerse al día tras acumulación, triage periódico | Revisar un PR específico que llega |
+| **Fases** | 4 (auditoría + revisión profunda + comentarios + worktrees) | 1 (solo revisión) |
+| **Agentes** | Sub-agentes paralelos por PR | Sesión individual |
+| **Salida** | Tabla de triage + reportes de revisión + comentarios de GitHub + worktrees locales | Revisión inline |
+| **Validación** | AskUserQuestion antes de publicar | Decisión manual |
 
-**Decision rule**: use `/pr-triage` for backlog triage (5+ PRs), `/review-pr` for focused review of a single PR. Use Phase 4 when you want to run the code locally rather than just reading the diff.
+**Regla de decisión**: usa `/pr-triage` para triage de backlog (5+ PRs), `/review-pr` para revisión enfocada de un solo PR. Usa la Fase 4 cuando quieras ejecutar el código localmente en lugar de solo leer el diff.

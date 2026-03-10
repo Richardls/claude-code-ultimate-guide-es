@@ -1,33 +1,33 @@
 ---
-title: "Native Sandboxing in Claude Code"
-description: "Understanding and configuring native process-level sandboxing in Claude Code"
+title: "Sandboxing Nativo en Claude Code"
+description: "Comprensión y configuración del sandboxing nativo a nivel de proceso en Claude Code"
 tags: [security, sandbox, guide]
 ---
 
-# Native Sandboxing in Claude Code
+# Sandboxing Nativo en Claude Code
 
-> **Confidence**: Tier 1 — Official Anthropic documentation
-> **Reading time**: ~15 minutes
-> **Scope**: Understanding and configuring native process-level sandboxing in Claude Code
-> **Last updated**: 2026-02-02
+> **Confianza**: Nivel 1 — Documentación oficial de Anthropic
+> **Tiempo de lectura**: ~15 minutos
+> **Alcance**: Comprensión y configuración del sandboxing nativo a nivel de proceso en Claude Code
+> **Última actualización**: 2026-02-02
 
 ---
 
 ## TL;DR
 
-Claude Code includes built-in **native sandboxing** (v2.1.0+) using OS-level primitives to isolate bash commands:
+Claude Code incluye **sandboxing nativo** integrado (v2.1.0+) que usa primitivas a nivel de SO para aislar comandos bash:
 
-| Aspect | Details |
-|--------|---------|
-| **macOS** | Seatbelt (built-in, works out of the box) |
-| **Linux/WSL2** | bubblewrap + socat (must install) |
-| **Filesystem** | Read all (configurable), write workspace only |
-| **Network** | SOCKS5 proxy, domain allowlist/denylist |
-| **Modes** | Auto-allow (bash auto-approved) vs Regular permissions |
-| **Escape hatch** | `dangerouslyDisableSandbox` for incompatible tools |
-| **Platform support** | ✅ macOS, Linux, WSL2 • ❌ WSL1 • ⏳ Windows (planned) |
+| Aspecto | Detalles |
+|---------|---------|
+| **macOS** | Seatbelt (integrado, funciona de fábrica) |
+| **Linux/WSL2** | bubblewrap + socat (debe instalarse) |
+| **Filesystem** | Leer todo (configurable), escribir solo en workspace |
+| **Red** | Proxy SOCKS5, allowlist/denylist de dominios |
+| **Modos** | Auto-allow (bash auto-aprobado) vs Permisos regulares |
+| **Escape hatch** | `dangerouslyDisableSandbox` para herramientas incompatibles |
+| **Soporte de plataforma** | ✅ macOS, Linux, WSL2 • ❌ WSL1 • ⏳ Windows (planeado) |
 
-**Quick start**:
+**Inicio rápido**:
 
 ```bash
 # Enable sandboxing
@@ -38,7 +38,7 @@ sudo apt-get install bubblewrap socat  # Ubuntu/Debian
 sudo dnf install bubblewrap socat      # Fedora
 ```
 
-**When to use Native vs Docker Sandboxes**:
+**Cuándo usar nativo vs Docker Sandboxes**:
 
 ```mermaid
 flowchart TD
@@ -50,78 +50,83 @@ flowchart TD
 
 ---
 
-## 1. Why Native Sandboxing?
+## 1. ¿Por qué sandboxing nativo?
 
-### The Autonomy-Safety Tension
+### La tensión autonomía-seguridad
 
-Claude Code's permission system creates a fundamental tension:
+El sistema de permisos de Claude Code crea una tensión fundamental:
 
-- **`--dangerously-skip-permissions`** removes all guardrails → fast, autonomous, but dangerous on bare host
-- **Interactive permissions** → safe, but slow and impractical for large refactors
+- **`--dangerously-skip-permissions`** elimina todas las barreras → rápido, autónomo, pero peligroso en host sin protección
+- **Permisos interactivos** → seguro, pero lento e impráctico para refactorizaciones grandes
 
-**Native sandboxing resolves this**: Let Claude run freely inside OS-enforced boundaries. The sandbox becomes the security perimeter, not the permission system.
+**El sandboxing nativo resuelve esto**: Deja que Claude se ejecute libremente dentro de límites impuestos por el SO. El sandbox se convierte en el perímetro de seguridad, no el sistema de permisos.
 
-### Benefits
+### Beneficios
 
-1. **Reduced approval fatigue** - Safe commands auto-approved within sandbox
-2. **Autonomous workflows** - Large refactors, CI pipelines without constant prompts
-3. **Prompt injection protection** - Malicious prompts can't escape sandbox boundaries
-4. **Dependency safety** - Compromised npm packages contained within workspace
-5. **Transparent operation** - Sandbox violations trigger immediate notifications
+1. **Reducción de fatiga de aprobación** - Comandos seguros auto-aprobados dentro del sandbox
+2. **Flujos autónomos** - Refactorizaciones grandes, pipelines de CI sin prompts constantes
+3. **Protección contra inyección de prompts** - Los prompts maliciosos no pueden escapar los límites del sandbox
+4. **Seguridad de dependencias** - Paquetes npm comprometidos contenidos dentro del workspace
+5. **Operación transparente** - Las violaciones del sandbox activan notificaciones inmediatas
 
 ---
 
-## 2. OS Primitives
+## 2. Primitivas del SO
 
-Native sandboxing uses operating system security mechanisms to enforce isolation:
+El sandboxing nativo usa mecanismos de seguridad del sistema operativo para imponer el aislamiento:
 
 ### macOS: Seatbelt
 
-**Built-in, works out of the box** - no installation required.
+**Integrado, funciona de fábrica** - no requiere instalación.
 
-- **Mechanism**: macOS Sandbox framework (TrustedBSD Mandatory Access Control)
-- **Enforcement**: Kernel-level system call filtering
-- **Scope**: Per-process restrictions on filesystem, network, IPC
-- **Performance**: Minimal overhead (~1-2% CPU for typical workloads)
+- **Mecanismo**: Framework Sandbox de macOS (TrustedBSD Mandatory Access Control)
+- **Aplicación**: Filtrado de llamadas al sistema a nivel de kernel
+- **Alcance**: Restricciones por proceso en filesystem, red, IPC
+- **Rendimiento**: Overhead mínimo (~1-2% CPU para cargas de trabajo típicas)
 
-**How it works**:
+**Cómo funciona**:
 
 ```
 ┌─────────────────────────────────────────────────────┐
-│              macOS Seatbelt Architecture            │
+│           Arquitectura Seatbelt de macOS            │
 ├─────────────────────────────────────────────────────┤
 │                                                     │
-│  Claude Code process                                │
+│  Proceso de Claude Code                             │
 │       │                                             │
-│       ├─ spawn bash command                         │
-│       │                                             │
-│       ▼                                             │
-│  Seatbelt policy applied                            │
-│       │                                             │
-│       ├─ Filesystem rules: read all, write CWD      │
-│       ├─ Network rules: proxy all connections       │
-│       ├─ IPC rules: limited process communication   │
+│       ├─ genera comando bash                        │
 │       │                                             │
 │       ▼                                             │
-│  Kernel enforces restrictions                       │
+│  Política Seatbelt aplicada                         │
 │       │                                             │
-│       ├─ Allowed: operations within boundaries      │
-│       ├─ Blocked: operations outside boundaries     │
-│       └─ Notification: user receives alert          │
+│       ├─ Reglas de filesystem: leer todo,            │
+│       │  escribir CWD                               │
+│       ├─ Reglas de red: proxear todas las           │
+│       │  conexiones                                 │
+│       ├─ Reglas IPC: comunicación entre procesos    │
+│       │  limitada                                   │
+│       │                                             │
+│       ▼                                             │
+│  El kernel aplica las restricciones                 │
+│       │                                             │
+│       ├─ Permitido: operaciones dentro de los       │
+│       │  límites                                    │
+│       ├─ Bloqueado: operaciones fuera de los        │
+│       │  límites                                    │
+│       └─ Notificación: el usuario recibe alerta     │
 │                                                     │
 └─────────────────────────────────────────────────────┘
 ```
 
 ### Linux/WSL2: bubblewrap
 
-**Requires installation** - must install `bubblewrap` and `socat` packages.
+**Requiere instalación** - debe instalarse `bubblewrap` y `socat`.
 
-- **Mechanism**: Linux namespaces + seccomp-bpf system call filtering
-- **Enforcement**: Kernel namespace isolation (mount, network, PID, IPC)
-- **Scope**: Creates isolated container-like environment for each command
-- **Performance**: Minimal overhead (~2-3% CPU, <10ms startup per command)
+- **Mecanismo**: Linux namespaces + filtrado de llamadas al sistema seccomp-bpf
+- **Aplicación**: Aislamiento por namespace del kernel (mount, network, PID, IPC)
+- **Alcance**: Crea un entorno aislado similar a un contenedor para cada comando
+- **Rendimiento**: Overhead mínimo (~2-3% CPU, <10ms de inicio por comando)
 
-**Prerequisites**:
+**Prerequisitos**:
 
 ```bash
 # Ubuntu/Debian
@@ -134,65 +139,67 @@ sudo dnf install bubblewrap socat
 sudo pacman -S bubblewrap socat
 ```
 
-**How it works**:
+**Cómo funciona**:
 
 ```
 ┌─────────────────────────────────────────────────────┐
-│           Linux bubblewrap Architecture             │
+│        Arquitectura bubblewrap de Linux              │
 ├─────────────────────────────────────────────────────┤
 │                                                     │
-│  Claude Code process (host namespace)               │
+│  Proceso de Claude Code (namespace del host)        │
 │       │                                             │
-│       ├─ spawn bash command                         │
-│       │                                             │
-│       ▼                                             │
-│  bubblewrap creates isolated namespace              │
-│       │                                             │
-│       ├─ Mount namespace: custom filesystem view    │
-│       ├─ Network namespace: proxy via socat         │
-│       ├─ PID namespace: isolated process tree       │
-│       ├─ IPC namespace: no shared memory access     │
+│       ├─ genera comando bash                        │
 │       │                                             │
 │       ▼                                             │
-│  Command executes in isolated environment           │
+│  bubblewrap crea namespace aislado                  │
 │       │                                             │
-│       ├─ Filesystem: sees only allowed paths        │
-│       ├─ Network: all connections proxied           │
-│       ├─ Processes: cannot see host processes       │
+│       ├─ Mount namespace: vista de filesystem       │
+│       │  personalizada                              │
+│       ├─ Network namespace: proxy vía socat         │
+│       ├─ PID namespace: árbol de procesos aislado   │
+│       ├─ IPC namespace: sin acceso a memoria        │
+│       │  compartida                                 │
 │       │                                             │
 │       ▼                                             │
-│  Result returned to Claude Code                     │
+│  Comando se ejecuta en entorno aislado              │
+│       │                                             │
+│       ├─ Filesystem: solo ve rutas permitidas       │
+│       ├─ Red: todas las conexiones proxeadas        │
+│       ├─ Procesos: no puede ver procesos del host   │
+│       │                                             │
+│       ▼                                             │
+│  Resultado devuelto a Claude Code                   │
 │                                                     │
 └─────────────────────────────────────────────────────┘
 ```
 
 ### WSL2 vs WSL1
 
-- **WSL2**: ✅ Supported (uses bubblewrap, same as Linux)
-- **WSL1**: ❌ **Not supported** - bubblewrap requires kernel features (namespaces, cgroups) unavailable in WSL1's translation layer
+- **WSL2**: ✅ Soportado (usa bubblewrap, igual que Linux)
+- **WSL1**: ❌ **No soportado** - bubblewrap requiere features del kernel (namespaces, cgroups) no disponibles en la capa de traducción de WSL1
 
-**Migration required**: If you're on WSL1, [upgrade to WSL2](https://learn.microsoft.com/en-us/windows/wsl/install) to use native sandboxing.
+**Se requiere migración**: Si estás en WSL1, [actualiza a WSL2](https://learn.microsoft.com/en-us/windows/wsl/install) para usar sandboxing nativo.
 
 ---
 
-## 3. Filesystem Isolation
+## 3. Aislamiento de filesystem
 
-### Default Behavior
+### Comportamiento por defecto
 
-- **Read access**: Entire computer (except explicitly denied directories)
-- **Write access**: Current working directory (CWD) and subdirectories only
-- **Blocked**: Modifications outside CWD without explicit permission
+- **Acceso de lectura**: Toda la computadora (excepto directorios explícitamente denegados)
+- **Acceso de escritura**: Solo directorio de trabajo actual (CWD) y subdirectorios
+- **Bloqueado**: Modificaciones fuera del CWD sin permiso explícito
 
-### Why "Read All, Write CWD"?
+### ¿Por qué "leer todo, escribir CWD"?
 
-This asymmetric policy balances usability and security:
+Esta política asimétrica equilibra usabilidad y seguridad:
 
-- **Read all**: Claude needs to search/analyze entire codebase, read system configs, inspect dependencies
-- **Write CWD**: Most development work happens within project directory; restricting writes prevents accidental/malicious system modifications
+- **Leer todo**: Claude necesita buscar/analizar todo el codebase, leer configuraciones del sistema, inspeccionar dependencias
+- **Escribir CWD**: La mayoría del trabajo de desarrollo ocurre dentro del directorio del proyecto; restringir escrituras previene modificaciones accidentales/maliciosas al sistema
 
-### Configuring Filesystem Restrictions
+### Configuración de restricciones de filesystem
 
-Filesystem restrictions are configured through **permission rules** (Read/Edit deny rules), not sandbox settings:
+Las restricciones de filesystem se configuran a través de **reglas de permisos** (reglas deny de Read/Edit), no configuraciones de sandbox:
 
 ```json
 {
@@ -209,52 +216,52 @@ Filesystem restrictions are configured through **permission rules** (Read/Edit d
 }
 ```
 
-Write access is inherently restricted to CWD by the sandbox. To block reads to sensitive directories, use permission deny rules as shown above.
+El acceso de escritura está inherentemente restringido al CWD por el sandbox. Para bloquear lecturas a directorios sensibles, usa reglas deny de permisos como se muestra arriba.
 
-**⚠️ Security Warning**: Overly broad write permissions enable privilege escalation:
+**⚠️ Advertencia de seguridad**: Permisos de escritura demasiado amplios permiten escalada de privilegios:
 
-- ❌ **Never allow writes to**: `$PATH` directories (`/usr/local/bin`), shell configs (`~/.bashrc`, `~/.zshrc`), system dirs (`/etc`)
-- ✅ **Safe to allow**: Project directories, temporary directories (`/tmp`), build output directories
+- ❌ **Nunca permitas escrituras a**: Directorios `$PATH` (`/usr/local/bin`), configs de shell (`~/.bashrc`, `~/.zshrc`), dirs del sistema (`/etc`)
+- ✅ **Seguro permitir**: Directorios del proyecto, directorios temporales (`/tmp`), directorios de salida de build
 
 ---
 
-## 4. Network Isolation
+## 4. Aislamiento de red
 
-### Proxy Architecture
+### Arquitectura de proxy
 
-All network connections from sandboxed commands are routed through a SOCKS5 proxy running **outside** the sandbox. The proxy restricts which domains processes can connect to, but **does not inspect the content of traffic** passing through it (privacy note: no deep packet inspection).
+Todas las conexiones de red desde comandos en sandbox se enrutan a través de un proxy SOCKS5 ejecutándose **fuera** del sandbox. El proxy restringe a qué dominios pueden conectarse los procesos, pero **no inspecciona el contenido del tráfico** que pasa a través de él (nota de privacidad: sin inspección profunda de paquetes).
 
 ```
 ┌──────────────────────────────────────────────────────────┐
-│                    Network Flow                          │
+│                    Flujo de Red                           │
 ├──────────────────────────────────────────────────────────┤
 │                                                          │
-│  Sandboxed bash command                                  │
+│  Comando bash en sandbox                                 │
 │       │                                                  │
-│       ├─ Attempts connection to api.anthropic.com:443   │
-│       │                                                  │
-│       ▼                                                  │
-│  SOCKS5 proxy (outside sandbox)                          │
-│       │                                                  │
-│       ├─ Check domain allowlist/denylist                 │
-│       │                                                  │
-│       ├─ Allowed? → Forward connection                   │
-│       ├─ Blocked? → Reject + notify user                 │
+│       ├─ Intenta conexión a api.anthropic.com:443       │
 │       │                                                  │
 │       ▼                                                  │
-│  External network (if allowed)                           │
+│  Proxy SOCKS5 (fuera del sandbox)                        │
+│       │                                                  │
+│       ├─ Verifica allowlist/denylist de dominios         │
+│       │                                                  │
+│       ├─ ¿Permitido? → Reenviar conexión                │
+│       ├─ ¿Bloqueado? → Rechazar + notificar al usuario  │
+│       │                                                  │
+│       ▼                                                  │
+│  Red externa (si permitido)                              │
 │                                                          │
 └──────────────────────────────────────────────────────────┘
 ```
 
-### Domain Filtering
+### Filtrado de dominios
 
-**Two modes**:
+**Dos modos**:
 
-1. **Allowlist (default)**: Permit most traffic, block specific destinations
-2. **Denylist**: Block all traffic, allow only specified destinations
+1. **Allowlist (por defecto)**: Permite la mayoría del tráfico, bloquea destinos específicos
+2. **Denylist**: Bloquea todo el tráfico, permite solo destinos especificados
 
-**Configuration**:
+**Configuración**:
 
 ```json
 {
@@ -273,17 +280,17 @@ All network connections from sandboxed commands are routed through a SOCKS5 prox
 }
 ```
 
-**Pattern matching**:
+**Coincidencia de patrones**:
 
-- **Exact**: `example.com` (matches exactly)
-- **Port-specific**: `example.com:443` (HTTPS only)
-- **Wildcards**: `*.example.com` (matches `sub.example.com`, **not** `example.com` itself)
+- **Exacta**: `example.com` (coincide exactamente)
+- **Por puerto específico**: `example.com:443` (solo HTTPS)
+- **Wildcards**: `*.example.com` (coincide con `sub.example.com`, **no** con `example.com` en sí)
 
-**⚠️ Default blocked ranges**: Private CIDRs (`10.0.0.0/8`, `127.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`, `169.254.0.0/16`)
+**⚠️ Rangos bloqueados por defecto**: CIDRs privados (`10.0.0.0/8`, `127.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`, `169.254.0.0/16`)
 
-### Custom Proxy
+### Proxy personalizado
 
-For advanced use cases (HTTPS inspection, enterprise proxies):
+Para casos de uso avanzados (inspección HTTPS, proxies empresariales):
 
 ```json
 {
@@ -298,33 +305,33 @@ For advanced use cases (HTTPS inspection, enterprise proxies):
 
 ---
 
-## 5. Sandbox Modes
+## 5. Modos del Sandbox
 
-### Auto-Allow Mode
+### Modo Auto-Allow
 
-**Behavior**:
+**Comportamiento**:
 
-- Bash commands **automatically approved** if they run inside sandbox
-- Commands incompatible with sandbox (e.g., need non-allowed domain) → fall back to regular permission flow
-- Explicit ask/deny rules **always respected**
+- Los comandos bash se **aprueban automáticamente** si se ejecutan dentro del sandbox
+- Los comandos incompatibles con el sandbox (ej., necesitan dominio no permitido) → caen al flujo de permisos regulares
+- Las reglas explícitas de ask/deny **siempre se respetan**
 
-**⚠️ Important**: Auto-allow mode is **independent** of permission mode (default/auto-accept/plan). Even in "default" mode, sandboxed bash commands run without prompts.
+**⚠️ Importante**: El modo auto-allow es **independiente** del modo de permisos (default/auto-accept/plan). Incluso en modo "default", los comandos bash en sandbox se ejecutan sin prompts.
 
-**Built-in blocklist**: Even in auto-allow mode, commands like `curl` and `wget` are blocked by default to prevent arbitrary web content fetching.
+**Lista de bloqueo integrada**: Incluso en modo auto-allow, comandos como `curl` y `wget` se bloquean por defecto para prevenir la obtención arbitraria de contenido web.
 
-**When to use**: Daily development, autonomous refactors, CI/CD pipelines
+**Cuándo usar**: Desarrollo diario, refactorizaciones autónomas, pipelines de CI/CD
 
-### Regular Permissions Mode
+### Modo de permisos regulares
 
-**Behavior**:
+**Comportamiento**:
 
-- All bash commands require explicit approval, even if sandboxed
-- Sandbox still enforces filesystem/network restrictions
-- More control, but slower workflows
+- Todos los comandos bash requieren aprobación explícita, incluso si están en sandbox
+- El sandbox sigue aplicando restricciones de filesystem/red
+- Más control, pero flujos más lentos
 
-**When to use**: High-security environments, untrusted codebases, learning Claude Code behavior
+**Cuándo usar**: Entornos de alta seguridad, codebases no confiables, aprendizaje del comportamiento de Claude Code
 
-### Switching Modes
+### Cambio de modos
 
 ```bash
 # Interactive menu
@@ -342,27 +349,27 @@ For advanced use cases (HTTPS inspection, enterprise proxies):
 
 ## 6. Escape Hatch
 
-### `dangerouslyDisableSandbox` Parameter
+### Parámetro `dangerouslyDisableSandbox`
 
-Some tools are **incompatible** with sandboxing (e.g., `docker`, `watchman`). Claude Code includes an escape hatch:
+Algunas herramientas son **incompatibles** con el sandboxing (ej., `docker`, `watchman`). Claude Code incluye un escape hatch:
 
-**How it works**:
+**Cómo funciona**:
 
-1. Command fails due to sandbox restrictions
-2. Claude analyzes failure
-3. Claude retries with `dangerouslyDisableSandbox` parameter
-4. User receives permission prompt (normal Claude Code flow)
-5. If approved, command runs **outside sandbox**
+1. El comando falla debido a restricciones del sandbox
+2. Claude analiza el fallo
+3. Claude reintenta con el parámetro `dangerouslyDisableSandbox`
+4. El usuario recibe un prompt de permiso (flujo normal de Claude Code)
+5. Si se aprueba, el comando se ejecuta **fuera del sandbox**
 
-**Example incompatible tools**:
+**Ejemplos de herramientas incompatibles**:
 
-- `docker` (needs access to `/var/run/docker.sock`)
-- `watchman` (needs filesystem watch APIs)
-- `jest` with watchman (use `jest --no-watchman` instead)
+- `docker` (necesita acceso a `/var/run/docker.sock`)
+- `watchman` (necesita APIs de observación de filesystem)
+- `jest` con watchman (usa `jest --no-watchman` en su lugar)
 
-### Disabling the Escape Hatch
+### Deshabilitar el escape hatch
 
-For maximum security, disable the escape hatch entirely:
+Para máxima seguridad, deshabilita el escape hatch por completo:
 
 ```json
 {
@@ -372,16 +379,16 @@ For maximum security, disable the escape hatch entirely:
 }
 ```
 
-When disabled:
+Cuando está deshabilitado:
 
-- `dangerouslyDisableSandbox` parameter **completely ignored**
-- All commands must run sandboxed OR be explicitly listed in `excludedCommands`
+- El parámetro `dangerouslyDisableSandbox` se **ignora completamente**
+- Todos los comandos deben ejecutarse en sandbox O estar explícitamente listados en `excludedCommands`
 
-**Recommended for**: Production CI/CD, untrusted environments, high-security contexts
+**Recomendado para**: CI/CD en producción, entornos no confiables, contextos de alta seguridad
 
 ### `excludedCommands`
 
-For tools that **never** work in sandbox, exclude them permanently:
+Para herramientas que **nunca** funcionan en sandbox, exclúyelas permanentemente:
 
 ```json
 {
@@ -391,98 +398,98 @@ For tools that **never** work in sandbox, exclude them permanently:
 }
 ```
 
-Excluded commands always run outside sandbox (with normal permission prompts).
+Los comandos excluidos siempre se ejecutan fuera del sandbox (con prompts de permisos normales).
 
 ---
 
-## 7. Security Limitations
+## 7. Limitaciones de seguridad
 
 ### Domain Fronting
 
-**Risk**: CDNs (Cloudflare, Akamai) allow hosting user content on trusted domains.
+**Riesgo**: Los CDNs (Cloudflare, Akamai) permiten alojar contenido de usuario en dominios confiables.
 
-**Attack scenario**:
+**Escenario de ataque**:
 
-1. Attacker whitelists `cloudflare.com`
-2. Attacker uploads malicious payload to Cloudflare Workers (subdomain of `cloudflare.com`)
-3. Compromised agent downloads payload via whitelisted domain
-4. Data exfiltration succeeds
+1. El atacante incluye `cloudflare.com` en la allowlist
+2. El atacante sube un payload malicioso a Cloudflare Workers (subdominio de `cloudflare.com`)
+3. El agente comprometido descarga el payload vía dominio permitido
+4. La exfiltración de datos tiene éxito
 
-**Mitigation**:
+**Mitigación**:
 
-- ❌ **Avoid broad CDN domains**: `*.cloudflare.com`, `*.akamai.net`, `*.fastly.net`
-- ✅ **Whitelist specific subdomains**: `my-app.pages.dev`, `my-workers.workers.dev`
-- ✅ **Use denylist mode** for untrusted environments
+- ❌ **Evita dominios CDN amplios**: `*.cloudflare.com`, `*.akamai.net`, `*.fastly.net`
+- ✅ **Permite subdominios específicos**: `my-app.pages.dev`, `my-workers.workers.dev`
+- ✅ **Usa modo denylist** para entornos no confiables
 
-**Impossibility of perfect blocking**: Domain fronting is [hard to prevent](https://en.wikipedia.org/wiki/Domain_fronting) without HTTPS inspection.
+**Imposibilidad de bloqueo perfecto**: Domain fronting es [difícil de prevenir](https://en.wikipedia.org/wiki/Domain_fronting) sin inspección HTTPS.
 
-### Unix Sockets Privilege Escalation
+### Escalada de privilegios por Unix Sockets
 
-**Risk**: `allowUnixSockets` configuration can grant access to powerful system services.
+**Riesgo**: La configuración `allowUnixSockets` puede otorgar acceso a servicios poderosos del sistema.
 
-**Attack scenario**:
+**Escenario de ataque**:
 
-1. User allows `/tmp/*.sock` (thinking it's safe)
-2. Compromised agent connects to `/tmp/supervisor.sock` (process manager)
-3. Agent spawns privileged process outside sandbox
-4. Full system compromise
+1. El usuario permite `/tmp/*.sock` (pensando que es seguro)
+2. El agente comprometido se conecta a `/tmp/supervisor.sock` (gestor de procesos)
+3. El agente genera un proceso privilegiado fuera del sandbox
+4. Compromiso completo del sistema
 
-**Common vulnerable sockets**:
+**Sockets vulnerables comunes**:
 
-- `/var/run/docker.sock` (Docker daemon - full host access)
-- `/run/containerd/containerd.sock` (containerd - container control)
-- `/tmp/supervisor.sock` (supervisord - process management)
-- `~/.config/systemd/user/bus` (systemd user bus - service control)
+- `/var/run/docker.sock` (Docker daemon - acceso completo al host)
+- `/run/containerd/containerd.sock` (containerd - control de contenedores)
+- `/tmp/supervisor.sock` (supervisord - gestión de procesos)
+- `~/.config/systemd/user/bus` (bus de usuario systemd - control de servicios)
 
-**Mitigation**:
+**Mitigación**:
 
-- ❌ **Never allow broad patterns**: `/tmp/*.sock`, `/var/run/*.sock`
-- ✅ **Whitelist specific sockets** after auditing: `/run/postgresql/.s.PGSQL.5432` (PostgreSQL)
-- ✅ **Default**: Unix sockets **blocked** unless explicitly allowed
+- ❌ **Nunca permitas patrones amplios**: `/tmp/*.sock`, `/var/run/*.sock`
+- ✅ **Permite sockets específicos** después de auditar: `/run/postgresql/.s.PGSQL.5432` (PostgreSQL)
+- ✅ **Por defecto**: Los Unix sockets están **bloqueados** a menos que se permitan explícitamente
 
-### Filesystem Permission Escalation
+### Escalada de privilegios por filesystem
 
-**Risk**: Overly broad write permissions enable privilege escalation.
+**Riesgo**: Permisos de escritura demasiado amplios permiten escalada de privilegios.
 
-**Attack scenario**:
+**Escenario de ataque**:
 
-1. User allows writes to `/usr/local/bin`
-2. Compromised agent creates `/usr/local/bin/sudo` (malicious binary)
-3. Next time user runs `sudo`, malicious binary executes
-4. System compromise
+1. El usuario permite escrituras a `/usr/local/bin`
+2. El agente comprometido crea `/usr/local/bin/sudo` (binario malicioso)
+3. La próxima vez que el usuario ejecuta `sudo`, el binario malicioso se ejecuta
+4. Compromiso del sistema
 
-**Vulnerable directories**:
+**Directorios vulnerables**:
 
-- `$PATH` directories (`/usr/local/bin`, `~/bin`)
-- Shell config files (`~/.bashrc`, `~/.zshrc`, `~/.profile`)
-- System directories (`/etc`, `/opt`, `/Library`)
-- Cron directories (`/etc/cron.d`, `/var/spool/cron`)
+- Directorios `$PATH` (`/usr/local/bin`, `~/bin`)
+- Archivos de configuración de shell (`~/.bashrc`, `~/.zshrc`, `~/.profile`)
+- Directorios del sistema (`/etc`, `/opt`, `/Library`)
+- Directorios de cron (`/etc/cron.d`, `/var/spool/cron`)
 
-**Mitigation**:
+**Mitigación**:
 
-- ✅ **Restrict writes to project directories only** (sandbox default)
-- ✅ **Use permission deny rules to block sensitive reads**
-- ✅ **Monitor sandbox violation logs**
+- ✅ **Restringe escrituras solo a directorios del proyecto** (por defecto del sandbox)
+- ✅ **Usa reglas deny de permisos para bloquear lecturas sensibles**
+- ✅ **Monitorea logs de violaciones del sandbox**
 
-### Linux: Nested Sandbox Weakness
+### Linux: Debilidad del sandbox anidado
 
-**Risk**: `enableWeakerNestedSandbox` mode weakens isolation.
+**Riesgo**: El modo `enableWeakerNestedSandbox` debilita el aislamiento.
 
-**When it's used**: Running Claude Code inside Docker containers without privileged namespaces.
+**Cuándo se usa**: Ejecutar Claude Code dentro de contenedores Docker sin namespaces privilegiados.
 
-**Security impact**: Reduces sandbox strength to compatibility mode (fewer namespace isolations).
+**Impacto en seguridad**: Reduce la fortaleza del sandbox a modo de compatibilidad (menos aislamientos de namespace).
 
-**Mitigation**:
+**Mitigación**:
 
-- ✅ **Only use if additional isolation enforced** (Docker Sandboxes, cloud sandboxes)
-- ✅ **Never use on bare host with untrusted code**
-- ✅ **Prefer running Claude Code outside Docker** when possible
+- ✅ **Úsalo solo si hay aislamiento adicional aplicado** (Docker Sandboxes, sandboxes en la nube)
+- ✅ **Nunca lo uses en host sin protección con código no confiable**
+- ✅ **Prefiere ejecutar Claude Code fuera de Docker** cuando sea posible
 
 ---
 
-## 8. Open-Source Runtime
+## 8. Runtime open-source
 
-The sandbox runtime is available as an **open-source npm package**:
+El runtime del sandbox está disponible como un **paquete npm open-source**:
 
 ```bash
 # Use sandbox runtime directly
@@ -492,31 +499,31 @@ npx @anthropic-ai/sandbox-runtime <command-to-sandbox>
 npx @anthropic-ai/sandbox-runtime node mcp-server.js
 ```
 
-**Benefits**:
+**Beneficios**:
 
-- **Community audits**: Security researchers can inspect implementation
-- **Custom use cases**: Sandbox any AI agent, not just Claude Code
-- **Contributions**: Community can improve sandbox strength
+- **Auditorías de la comunidad**: Los investigadores de seguridad pueden inspeccionar la implementación
+- **Casos de uso personalizados**: Sandbox cualquier agente de IA, no solo Claude Code
+- **Contribuciones**: La comunidad puede mejorar la fortaleza del sandbox
 
-**Repository**: [github.com/anthropic-experimental/sandbox-runtime](https://github.com/anthropic-experimental/sandbox-runtime)
+**Repositorio**: [github.com/anthropic-experimental/sandbox-runtime](https://github.com/anthropic-experimental/sandbox-runtime)
 
-**License**: Open source (check repository for specific license)
-
----
-
-## 9. Platform Support
-
-| Platform | Support | Notes |
-|----------|---------|-------|
-| **macOS** | ✅ Full | Seatbelt built-in, works out of the box |
-| **Linux** | ✅ Full | Requires `bubblewrap` + `socat` installation |
-| **WSL2** | ✅ Full | Same as Linux (uses bubblewrap) |
-| **WSL1** | ❌ Not supported | bubblewrap needs kernel features unavailable in WSL1 |
-| **Windows (native)** | ⏳ Planned | Not yet available, [upgrade to WSL2](https://learn.microsoft.com/en-us/windows/wsl/install) in the meantime |
+**Licencia**: Open source (revisa el repositorio para la licencia específica)
 
 ---
 
-## 10. Decision Tree: Native vs Docker Sandboxes
+## 9. Soporte de plataforma
+
+| Plataforma | Soporte | Notas |
+|------------|---------|-------|
+| **macOS** | ✅ Completo | Seatbelt integrado, funciona de fábrica |
+| **Linux** | ✅ Completo | Requiere instalación de `bubblewrap` + `socat` |
+| **WSL2** | ✅ Completo | Igual que Linux (usa bubblewrap) |
+| **WSL1** | ❌ No soportado | bubblewrap necesita features del kernel no disponibles en WSL1 |
+| **Windows (nativo)** | ⏳ Planeado | Aún no disponible, [actualiza a WSL2](https://learn.microsoft.com/en-us/windows/wsl/install) mientras tanto |
+
+---
+
+## 10. Árbol de decisión: Nativo vs Docker Sandboxes
 
 ```mermaid
 flowchart TD
@@ -544,28 +551,28 @@ flowchart TD
     E --> E4[Docs: guide/sandbox-isolation.md]
 ```
 
-### Comparison Matrix
+### Matriz comparativa
 
-| Aspect | Native Sandbox | Docker Sandboxes |
-|--------|---------------|------------------|
-| **Isolation level** | Process (Seatbelt/bubblewrap) | microVM (hypervisor) |
-| **Kernel isolation** | ❌ Shared kernel | ✅ Full kernel per sandbox |
-| **Overhead** | Minimal (~1-3% CPU) | Moderate (~5-10% CPU, +200MB RAM) |
-| **Setup** | 0 dependencies (macOS), 2 packages (Linux) | Docker Desktop 4.58+ |
-| **Use case** | Daily dev, trusted code, lightweight | Untrusted code, max security, isolated Docker |
-| **Platform support** | macOS, Linux, WSL2 | macOS, Windows (via WSL2) |
+| Aspecto | Sandbox nativo | Docker Sandboxes |
+|---------|---------------|------------------|
+| **Nivel de aislamiento** | Proceso (Seatbelt/bubblewrap) | microVM (hypervisor) |
+| **Aislamiento de kernel** | ❌ Kernel compartido | ✅ Kernel completo por sandbox |
+| **Overhead** | Mínimo (~1-3% CPU) | Moderado (~5-10% CPU, +200MB RAM) |
+| **Configuración** | 0 dependencias (macOS), 2 paquetes (Linux) | Docker Desktop 4.58+ |
+| **Caso de uso** | Dev diario, código confiable, ligero | Código no confiable, máx seguridad, Docker aislado |
+| **Soporte de plataforma** | macOS, Linux, WSL2 | macOS, Windows (vía WSL2) |
 
-**Rule of thumb**:
+**Regla general**:
 
-- **Daily development, trusted team** → Native Sandbox (lightweight, sufficient security)
-- **Running untrusted code, AI-generated scripts** → Docker Sandboxes (max isolation)
-- **Multi-agent orchestration** → Cloud Sandboxes (parallel, scalable)
+- **Desarrollo diario, equipo confiable** → Sandbox nativo (ligero, seguridad suficiente)
+- **Ejecutar código no confiable, scripts generados por IA** → Docker Sandboxes (máximo aislamiento)
+- **Orquestación multi-agente** → Sandboxes en la nube (paralelo, escalable)
 
 ---
 
-## 11. Configuration Examples
+## 11. Ejemplos de configuración
 
-### Strict Security (Denylist Mode)
+### Seguridad estricta (modo Denylist)
 
 ```json
 // settings.json — sandbox settings
@@ -595,7 +602,7 @@ flowchart TD
 }
 ```
 
-### Balanced (Allowlist Mode + Escape Hatch)
+### Equilibrado (modo Allowlist + Escape Hatch)
 
 ```json
 {
@@ -619,7 +626,7 @@ flowchart TD
 }
 ```
 
-### Development (Permissive)
+### Desarrollo (permisivo)
 
 ```json
 {
@@ -636,32 +643,32 @@ flowchart TD
 
 ---
 
-## 12. Best Practices
+## 12. Mejores prácticas
 
-1. **Start restrictive, expand as needed** - Begin with denylist mode, whitelist domains/paths incrementally
-2. **Monitor sandbox violations** - Review logs to understand Claude's access patterns
-3. **Audit permission deny rules** - Use Read/Edit deny rules to block access to sensitive directories (`~/.ssh`, `~/.aws`, `~/.kube`)
-4. **Avoid broad CDN domains** - Whitelist specific subdomains (`my-app.pages.dev`) instead of `*.cloudflare.com`
-5. **Disable escape hatch in production** - Set `allowUnsandboxedCommands: false` for CI/CD, untrusted environments
-6. **Combine with IAM policies** - Use sandboxing **alongside** [permission settings](https://code.claude.com/docs/en/iam) for defense-in-depth
-7. **Test configurations** - Verify sandbox doesn't block legitimate workflows before deploying to team
-8. **Document allowed domains** - Comment why each domain is whitelisted (`github.com # For git operations`)
+1. **Comienza restrictivo, expande según necesites** - Empieza con modo denylist, agrega dominios/rutas incrementalmente a la allowlist
+2. **Monitorea las violaciones del sandbox** - Revisa los logs para entender los patrones de acceso de Claude
+3. **Audita las reglas deny de permisos** - Usa reglas deny de Read/Edit para bloquear acceso a directorios sensibles (`~/.ssh`, `~/.aws`, `~/.kube`)
+4. **Evita dominios CDN amplios** - Permite subdominios específicos (`my-app.pages.dev`) en lugar de `*.cloudflare.com`
+5. **Deshabilita el escape hatch en producción** - Establece `allowUnsandboxedCommands: false` para CI/CD, entornos no confiables
+6. **Combina con políticas IAM** - Usa sandboxing **junto con** [configuración de permisos](https://code.claude.com/docs/en/iam) para defensa en profundidad
+7. **Prueba las configuraciones** - Verifica que el sandbox no bloquee flujos legítimos antes de desplegar al equipo
+8. **Documenta los dominios permitidos** - Comenta por qué cada dominio está permitido (`github.com # Para operaciones git`)
 
 ---
 
-## 13. Troubleshooting
+## 13. Resolución de problemas
 
-### Sandbox not active
+### Sandbox no activo
 
-**Symptom**: `/sandbox` shows "Sandboxing not available"
+**Síntoma**: `/sandbox` muestra "Sandboxing not available"
 
-**Causes**:
+**Causas**:
 
-- **Linux/WSL2**: `bubblewrap` or `socat` not installed
-- **WSL1**: Not supported (upgrade to WSL2 required)
-- **Windows native**: Not yet supported (use WSL2)
+- **Linux/WSL2**: `bubblewrap` o `socat` no instalados
+- **WSL1**: No soportado (se requiere actualización a WSL2)
+- **Windows nativo**: Aún no soportado (usa WSL2)
 
-**Solution**:
+**Solución**:
 
 ```bash
 # Linux/WSL2
@@ -671,16 +678,16 @@ sudo apt-get install bubblewrap socat
 which bubblewrap socat
 ```
 
-### Commands failing with "Network error"
+### Comandos fallando con "Network error"
 
-**Symptom**: `npm install` fails with connection timeout
+**Síntoma**: `npm install` falla con timeout de conexión
 
-**Cause**: Domain not whitelisted
+**Causa**: Dominio no incluido en la allowlist
 
-**Solution**:
+**Solución**:
 
-1. Check sandbox logs (Claude shows notification with denied domain)
-2. Add domain to `allowedDomains`:
+1. Revisa los logs del sandbox (Claude muestra notificación con el dominio denegado)
+2. Agrega el dominio a `allowedDomains`:
 
 ```json
 {
@@ -695,13 +702,13 @@ which bubblewrap socat
 }
 ```
 
-### Docker commands always require permission
+### Comandos Docker siempre piden permiso
 
-**Symptom**: `docker ps` triggers permission prompt every time
+**Síntoma**: `docker ps` activa el prompt de permiso cada vez
 
-**Cause**: Docker incompatible with sandbox, falls back to regular flow
+**Causa**: Docker es incompatible con el sandbox, cae al flujo regular
 
-**Solution**: Add to `excludedCommands`:
+**Solución**: Agrega a `excludedCommands`:
 
 ```json
 {
@@ -711,25 +718,25 @@ which bubblewrap socat
 }
 ```
 
-### jest failing with watchman error
+### jest fallando con error de watchman
 
-**Symptom**: `jest` fails with "watchman not available"
+**Síntoma**: `jest` falla con "watchman not available"
 
-**Cause**: watchman incompatible with sandbox
+**Causa**: watchman es incompatible con el sandbox
 
-**Solution**: Use `jest --no-watchman`
-
----
-
-## 14. See Also
-
-- [Sandbox Isolation (Docker, Cloud)](./sandbox-isolation.md) - microVM-based sandboxing for maximum isolation
-- [Architecture: Permission Model](./architecture.md#5-permission--security-model) - How permissions and sandboxing interact
-- [Official Docs: Sandboxing](https://code.claude.com/docs/en/sandboxing) - Anthropic's official reference
-- [Official Docs: Security](https://code.claude.com/docs/en/security) - Comprehensive security features
-- [Official Docs: IAM](https://code.claude.com/docs/en/iam) - Permission configuration
-- [Open-Source Runtime](https://github.com/anthropic-experimental/sandbox-runtime) - Inspect/contribute to sandbox implementation
+**Solución**: Usa `jest --no-watchman`
 
 ---
 
-**Questions or issues?** Report them at [github.com/anthropics/claude-code/issues](https://github.com/anthropics/claude-code/issues)
+## 14. Ver también
+
+- [Aislamiento Sandbox (Docker, Nube)](./sandbox-isolation.md) - Sandboxing basado en microVM para máximo aislamiento
+- [Arquitectura: Modelo de Permisos](./architecture.md#5-permission--security-model) - Cómo interactúan permisos y sandboxing
+- [Docs oficiales: Sandboxing](https://code.claude.com/docs/en/sandboxing) - Referencia oficial de Anthropic
+- [Docs oficiales: Seguridad](https://code.claude.com/docs/en/security) - Features de seguridad completas
+- [Docs oficiales: IAM](https://code.claude.com/docs/en/iam) - Configuración de permisos
+- [Runtime Open-Source](https://github.com/anthropic-experimental/sandbox-runtime) - Inspecciona/contribuye a la implementación del sandbox
+
+---
+
+**¿Preguntas o problemas?** Repórtalos en [github.com/anthropics/claude-code/issues](https://github.com/anthropics/claude-code/issues)

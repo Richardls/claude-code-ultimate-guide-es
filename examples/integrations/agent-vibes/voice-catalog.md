@@ -1,118 +1,118 @@
 ---
-title: "Agent Vibes - Complete Voice Catalog"
-description: "Reference catalog of available TTS voices with quality ratings and language support"
+title: "Agent Vibes - Catálogo Completo de Voces"
+description: "Catálogo de referencia de voces TTS disponibles con calificaciones de calidad y soporte de idiomas"
 tags: [reference, tts, integration]
 ---
 
-# Agent Vibes - Complete Voice Catalog
+# Agent Vibes - Catálogo Completo de Voces
 
-**Total Voices**: 15 installed + 50+ available
-**Languages**: French (4 models, 128 speakers), English (12 models)
+**Total de Voces**: 15 instaladas + 50+ disponibles
+**Idiomas**: Francés (4 modelos, 128 hablantes), Inglés (12 modelos)
 
 ---
 
-## French Voices (Voix Françaises)
+## Voces en Francés (Voix Fran&ccedil;aises)
 
-### Overview
+### Resumen
 
-| Voice ID | Gender | Quality | Speakers | Size | Recommended |
-|----------|--------|---------|----------|------|-------------|
-| **fr_FR-tom-medium** | Male | Medium | 1 | 60MB | ⭐️⭐️⭐️⭐️⭐️ Best FR male |
-| fr_FR-siwis-medium | Female | Medium | 1 | 60MB | ⭐️⭐️⭐️⭐️ Clear, natural |
-| fr_FR-upmc-medium | Neutral | Medium | 1 | 73MB | ⭐️⭐️⭐️ Multi-purpose |
-| **fr_FR-mls-medium** | Mixed | Medium | **124** | 73MB | ⭐️⭐️⭐️⭐️⭐️ Maximum variety |
+| ID de Voz | Género | Calidad | Hablantes | Tamaño | Recomendado |
+|-----------|--------|---------|-----------|--------|-------------|
+| **fr_FR-tom-medium** | Masculino | Media | 1 | 60MB | ⭐️⭐️⭐️⭐️⭐️ Mejor FR masculino |
+| fr_FR-siwis-medium | Femenino | Media | 1 | 60MB | ⭐️⭐️⭐️⭐️ Clara, natural |
+| fr_FR-upmc-medium | Neutro | Media | 1 | 73MB | ⭐️⭐️⭐️ Multipropósito |
+| **fr_FR-mls-medium** | Mixto | Media | **124** | 73MB | ⭐️⭐️⭐️⭐️⭐️ Máxima variedad |
 
 ---
 
 ### fr_FR-tom-medium ⭐️⭐️⭐️⭐️⭐️
 
-**Gender**: Male
-**Quality**: Medium
-**Character**: Professional, clear pronunciation, neutral accent
-**Best For**: Technical documentation, code reviews, professional context
-**Latency**: ~200ms
+**Género**: Masculino
+**Calidad**: Media
+**Carácter**: Profesional, pronunciación clara, acento neutro
+**Mejor Para**: Documentación técnica, revisiones de código, contexto profesional
+**Latencia**: ~200ms
 
-**Usage**:
+**Uso**:
 ```bash
-# In Claude Code
+# En Claude Code
 /agent-vibes:switch fr_FR-tom-medium
 
-# Manual test
+# Prueba manual
 echo "Bonjour, je m'appelle Tom. Je suis une voix synthétique française." | \
   piper -m ~/.claude/piper-voices/fr_FR-tom-medium.onnx \
   --output-file /tmp/tom.wav && afplay /tmp/tom.wav
 ```
 
-**Audio Sample**: Listen at https://rhasspy.github.io/piper-samples/ (search "fr_FR tom")
+**Muestra de Audio**: Escucha en https://rhasspy.github.io/piper-samples/ (buscar "fr_FR tom")
 
 ---
 
 ### fr_FR-siwis-medium ⭐️⭐️⭐️⭐️
 
-**Gender**: Female
-**Quality**: Medium
-**Character**: Warm, natural, slightly Swiss accent
-**Best For**: Tutorials, educational content, friendly interactions
-**Latency**: ~200ms
+**Género**: Femenino
+**Calidad**: Media
+**Carácter**: Cálida, natural, ligero acento suizo
+**Mejor Para**: Tutoriales, contenido educativo, interacciones amigables
+**Latencia**: ~200ms
 
-**Usage**:
+**Uso**:
 ```bash
-# In Claude Code
+# En Claude Code
 /agent-vibes:switch fr_FR-siwis-medium
 
-# Manual test
+# Prueba manual
 echo "Bonjour, je suis Siwis. J'ai une voix claire et agréable." | \
   piper -m ~/.claude/piper-voices/fr_FR-siwis-medium.onnx \
   --output-file /tmp/siwis.wav && afplay /tmp/siwis.wav
 ```
 
-**Audio Sample**: https://rhasspy.github.io/piper-samples/ (search "fr_FR siwis")
+**Muestra de Audio**: https://rhasspy.github.io/piper-samples/ (buscar "fr_FR siwis")
 
 ---
 
 ### fr_FR-upmc-medium ⭐️⭐️⭐️
 
-**Gender**: Neutral (slightly female-leaning)
-**Quality**: Medium
-**Character**: Technical, precise, academic tone
-**Best For**: Scientific content, data analysis, formal presentations
-**Latency**: ~220ms (larger model)
+**Género**: Neutro (ligeramente femenino)
+**Calidad**: Media
+**Carácter**: Técnico, preciso, tono académico
+**Mejor Para**: Contenido científico, análisis de datos, presentaciones formales
+**Latencia**: ~220ms (modelo más grande)
 
-**Usage**:
+**Uso**:
 ```bash
-# In Claude Code
+# En Claude Code
 /agent-vibes:switch fr_FR-upmc-medium
 
-# Manual test
+# Prueba manual
 echo "Analyse des données en cours. Résultats disponibles dans quelques instants." | \
   piper -m ~/.claude/piper-voices/fr_FR-upmc-medium.onnx \
   --output-file /tmp/upmc.wav && afplay /tmp/upmc.wav
 ```
 
-**Audio Sample**: https://rhasspy.github.io/piper-samples/ (search "fr_FR upmc")
+**Muestra de Audio**: https://rhasspy.github.io/piper-samples/ (buscar "fr_FR upmc")
 
 ---
 
-### fr_FR-mls-medium ⭐️⭐️⭐️⭐️⭐️ (Multi-Speaker)
+### fr_FR-mls-medium ⭐️⭐️⭐️⭐️⭐️ (Multi-Hablante)
 
-**Gender**: Mixed (49 female, 75 male)
-**Quality**: Medium
-**Speakers**: **124 different voices**
-**Character**: Massive variety (young, old, accents, tones)
-**Best For**: Dialogue simulations, variety, character voices
-**Latency**: ~200ms + speaker selection
+**Género**: Mixto (49 femeninos, 75 masculinos)
+**Calidad**: Media
+**Hablantes**: **124 voces diferentes**
+**Carácter**: Enorme variedad (jóvenes, mayores, acentos, tonos)
+**Mejor Para**: Simulaciones de diálogo, variedad, voces de personajes
+**Latencia**: ~200ms + selección de hablante
 
-**Usage**:
+**Uso**:
 ```bash
-# In Claude Code (uses default speaker)
+# En Claude Code (usa hablante por defecto)
 /agent-vibes:switch fr_FR-mls-medium
 
-# Manual test with specific speaker (0-123)
+# Prueba manual con hablante específico (0-123)
 echo "Je suis le speaker numéro 42" | \
   piper -m ~/.claude/piper-voices/fr_FR-mls-medium.onnx -s 42 \
   --output-file /tmp/mls-42.wav && afplay /tmp/mls-42.wav
 
-# Test multiple speakers
+# Probar múltiples hablantes
 for speaker in {0..5}; do
   echo "Bonjour, speaker $speaker" | \
     piper -m ~/.claude/piper-voices/fr_FR-mls-medium.onnx -s $speaker \
@@ -122,54 +122,54 @@ for speaker in {0..5}; do
 done
 ```
 
-**Speaker Selection**:
-- `0-48`: Female voices (49 total)
-- `49-123`: Male voices (75 total)
+**Selección de Hablantes**:
+- `0-48`: Voces femeninas (49 en total)
+- `49-123`: Voces masculinas (75 en total)
 
-**Recommended Speakers**:
-| Speaker ID | Gender | Character |
-|------------|--------|-----------|
-| 7 | Female | Young, energetic |
-| 15 | Female | Mature, professional |
-| 23 | Female | Warm, friendly |
-| 55 | Male | Deep, authoritative |
-| 72 | Male | Clear, technical |
-| 99 | Male | Young, casual |
+**Hablantes Recomendados**:
+| ID de Hablante | Género | Carácter |
+|----------------|--------|----------|
+| 7 | Femenino | Joven, enérgica |
+| 15 | Femenino | Madura, profesional |
+| 23 | Femenino | Cálida, amigable |
+| 55 | Masculino | Grave, con autoridad |
+| 72 | Masculino | Clara, técnica |
+| 99 | Masculino | Joven, casual |
 
-**Audio Samples**: https://rhasspy.github.io/piper-samples/ (search "fr_FR mls")
+**Muestras de Audio**: https://rhasspy.github.io/piper-samples/ (buscar "fr_FR mls")
 
 ---
 
-## English Voices (Voix Anglaises)
+## Voces en Inglés (Voix Anglaises)
 
-### Overview
+### Resumen
 
-| Voice ID | Gender | Quality | Character | Recommended |
-|----------|--------|---------|-----------|-------------|
-| **en_US-ryan-high** | Male | High | Professional | ⭐️⭐️⭐️⭐️⭐️ Best EN |
-| en_US-amy-medium | Female | Medium | Warm, natural | ⭐️⭐️⭐️⭐️ |
-| en_US-lessac-medium | Male | Medium | Authoritative | ⭐️⭐️⭐️⭐️ |
-| en_US-libritts-high | Mixed | High | Very natural | ⭐️⭐️⭐️⭐️⭐️ |
-| en_US-hfc_female-medium | Female | Medium | Technical | ⭐️⭐️⭐️ |
-| en_US-bryce-medium | Male | Medium | Young, dynamic | ⭐️⭐️⭐️ |
-| en_US-danny-low | Male | Low | Fast, efficient | ⭐️⭐️ |
-| en_US-kathleen-low | Female | Low | Fast, efficient | ⭐️⭐️ |
-| en_US-kusal-medium | Male | Medium | Indian accent | ⭐️⭐️⭐️ |
-| en_US-kristin-medium | Female | Medium | Clear, neutral | ⭐️⭐️⭐️⭐️ |
-| en_US-libritts_r-high | Mixed | High | Very natural | ⭐️⭐️⭐️⭐️⭐️ |
-| 16Speakers | Multi | Medium | 16 different | ⭐️⭐️⭐️⭐️ |
+| ID de Voz | Género | Calidad | Carácter | Recomendado |
+|-----------|--------|---------|----------|-------------|
+| **en_US-ryan-high** | Masculino | Alta | Profesional | ⭐️⭐️⭐️⭐️⭐️ Mejor EN |
+| en_US-amy-medium | Femenino | Media | Cálida, natural | ⭐️⭐️⭐️⭐️ |
+| en_US-lessac-medium | Masculino | Media | Con autoridad | ⭐️⭐️⭐️⭐️ |
+| en_US-libritts-high | Mixto | Alta | Muy natural | ⭐️⭐️⭐️⭐️⭐️ |
+| en_US-hfc_female-medium | Femenino | Media | Técnica | ⭐️⭐️⭐️ |
+| en_US-bryce-medium | Masculino | Media | Joven, dinámico | ⭐️⭐️⭐️ |
+| en_US-danny-low | Masculino | Baja | Rápida, eficiente | ⭐️⭐️ |
+| en_US-kathleen-low | Femenino | Baja | Rápida, eficiente | ⭐️⭐️ |
+| en_US-kusal-medium | Masculino | Media | Acento indio | ⭐️⭐️⭐️ |
+| en_US-kristin-medium | Femenino | Media | Clara, neutra | ⭐️⭐️⭐️⭐️ |
+| en_US-libritts_r-high | Mixto | Alta | Muy natural | ⭐️⭐️⭐️⭐️⭐️ |
+| 16Speakers | Multi | Media | 16 diferentes | ⭐️⭐️⭐️⭐️ |
 
 ---
 
 ### en_US-ryan-high ⭐️⭐️⭐️⭐️⭐️
 
-**Gender**: Male
-**Quality**: High (best English voice)
-**Character**: Professional news anchor, clear pronunciation
-**Best For**: Professional presentations, documentation, code reviews
-**Latency**: ~400ms (high quality model)
+**Género**: Masculino
+**Calidad**: Alta (mejor voz en inglés)
+**Carácter**: Presentador de noticias profesional, pronunciación clara
+**Mejor Para**: Presentaciones profesionales, documentación, revisiones de código
+**Latencia**: ~400ms (modelo de alta calidad)
 
-**Usage**:
+**Uso**:
 ```bash
 /agent-vibes:switch en_US-ryan-high
 ```
@@ -178,13 +178,13 @@ done
 
 ### en_US-amy-medium ⭐️⭐️⭐️⭐️
 
-**Gender**: Female
-**Quality**: Medium
-**Character**: Warm, friendly, conversational
-**Best For**: Tutorials, casual interactions, educational content
-**Latency**: ~200ms
+**Género**: Femenino
+**Calidad**: Media
+**Carácter**: Cálida, amigable, conversacional
+**Mejor Para**: Tutoriales, interacciones casuales, contenido educativo
+**Latencia**: ~200ms
 
-**Usage**:
+**Uso**:
 ```bash
 /agent-vibes:switch en_US-amy-medium
 ```
@@ -193,34 +193,34 @@ done
 
 ### en_US-libritts-high ⭐️⭐️⭐️⭐️⭐️
 
-**Gender**: Mixed (multi-speaker)
-**Quality**: High
-**Character**: Very natural, expressive
-**Best For**: High-quality audio narration
-**Latency**: ~400ms
+**Género**: Mixto (multi-hablante)
+**Calidad**: Alta
+**Carácter**: Muy natural, expresiva
+**Mejor Para**: Narración de audio de alta calidad
+**Latencia**: ~400ms
 
-**Usage**:
+**Uso**:
 ```bash
 /agent-vibes:switch en_US-libritts-high
 ```
 
 ---
 
-### 16Speakers ⭐️⭐️⭐️⭐️ (Multi-Speaker English)
+### 16Speakers ⭐️⭐️⭐️⭐️ (Multi-Hablante Inglés)
 
-**Gender**: Mixed (8 female, 8 male)
-**Quality**: Medium
-**Speakers**: 16 different English voices
-**Character**: Variety of ages, accents, tones
-**Best For**: Dialogue, variety, character narration
-**Latency**: ~200ms + speaker selection
+**Género**: Mixto (8 femeninos, 8 masculinos)
+**Calidad**: Media
+**Hablantes**: 16 voces diferentes en inglés
+**Carácter**: Variedad de edades, acentos, tonos
+**Mejor Para**: Diálogos, variedad, narración de personajes
+**Latencia**: ~200ms + selección de hablante
 
-**Usage**:
+**Uso**:
 ```bash
-# Default speaker
+# Hablante por defecto
 /agent-vibes:switch 16Speakers
 
-# Specific speaker (0-15)
+# Hablante específico (0-15)
 echo "I am speaker number 5" | \
   piper -m ~/.claude/piper-voices/16Speakers.onnx -s 5 \
   --output-file /tmp/16sp-5.wav && afplay /tmp/16sp-5.wav
@@ -228,25 +228,25 @@ echo "I am speaker number 5" | \
 
 ---
 
-## Low-Quality Voices (Faster, Lower Quality)
+## Voces de Baja Calidad (Más Rápidas, Menor Calidad)
 
-### When to Use Low-Quality
+### Cuándo Usar Baja Calidad
 
-- Battery optimization (50% faster generation)
-- Latency-sensitive applications (<150ms requirement)
-- Quick prototyping or testing
-- Background notifications (quality less important)
+- Optimización de batería (generación 50% más rápida)
+- Aplicaciones sensibles a la latencia (requisito <150ms)
+- Prototipado rápido o pruebas
+- Notificaciones de fondo (la calidad importa menos)
 
-### Available Low-Quality Models
+### Modelos de Baja Calidad Disponibles
 
-| Voice ID | Gender | Latency | Quality |
-|----------|--------|---------|---------|
-| en_US-danny-low | Male | ~100ms | ⭐️⭐️ |
-| en_US-kathleen-low | Female | ~100ms | ⭐️⭐️ |
-| fr_FR-gilles-low | Male | ~100ms | ⭐️⭐️ |
-| fr_FR-siwis-low | Female | ~100ms | ⭐️⭐️ |
+| ID de Voz | Género | Latencia | Calidad |
+|-----------|--------|----------|---------|
+| en_US-danny-low | Masculino | ~100ms | ⭐️⭐️ |
+| en_US-kathleen-low | Femenino | ~100ms | ⭐️⭐️ |
+| fr_FR-gilles-low | Masculino | ~100ms | ⭐️⭐️ |
+| fr_FR-siwis-low | Femenino | ~100ms | ⭐️⭐️ |
 
-**Download Low-Quality Voice**:
+**Descargar Voz de Baja Calidad**:
 ```bash
 cd ~/.claude/piper-voices
 curl -L -o fr_FR-gilles-low.onnx \
@@ -257,25 +257,25 @@ curl -L -o fr_FR-gilles-low.onnx.json \
 
 ---
 
-## High-Quality Voices (Slower, Better Quality)
+## Voces de Alta Calidad (Más Lentas, Mejor Calidad)
 
-### When to Use High-Quality
+### Cuándo Usar Alta Calidad
 
-- Professional presentations
-- Content creation (videos, podcasts)
-- Demos or public showcases
-- When latency is not critical
+- Presentaciones profesionales
+- Creación de contenido (videos, podcasts)
+- Demos o exhibiciones públicas
+- Cuando la latencia no es crítica
 
-### Available High-Quality Models
+### Modelos de Alta Calidad Disponibles
 
-| Voice ID | Gender | Latency | Quality |
-|----------|--------|---------|---------|
-| en_US-ryan-high | Male | ~400ms | ⭐️⭐️⭐️⭐️⭐️ |
-| en_US-libritts-high | Mixed | ~400ms | ⭐️⭐️⭐️⭐️⭐️ |
-| en_US-libritts_r-high | Mixed | ~400ms | ⭐️⭐️⭐️⭐️⭐️ |
-| fr_FR-siwis-high | Female | ~400ms | ⭐️⭐️⭐️⭐️⭐️ |
+| ID de Voz | Género | Latencia | Calidad |
+|-----------|--------|----------|---------|
+| en_US-ryan-high | Masculino | ~400ms | ⭐️⭐️⭐️⭐️⭐️ |
+| en_US-libritts-high | Mixto | ~400ms | ⭐️⭐️⭐️⭐️⭐️ |
+| en_US-libritts_r-high | Mixto | ~400ms | ⭐️⭐️⭐️⭐️⭐️ |
+| fr_FR-siwis-high | Femenino | ~400ms | ⭐️⭐️⭐️⭐️⭐️ |
 
-**Download High-Quality Voice**:
+**Descargar Voz de Alta Calidad**:
 ```bash
 cd ~/.claude/piper-voices
 curl -L -o fr_FR-siwis-high.onnx \
@@ -286,33 +286,33 @@ curl -L -o fr_FR-siwis-high.onnx.json \
 
 ---
 
-## Additional Languages
+## Idiomas Adicionales
 
-Piper TTS supports **50+ languages**. Download additional voices from Hugging Face.
+Piper TTS soporta **más de 50 idiomas**. Descarga voces adicionales desde Hugging Face.
 
-### Popular Languages Available
+### Idiomas Populares Disponibles
 
-| Language | Voices Available | Repository |
-|----------|------------------|------------|
-| Spanish (es_ES) | 10+ voices | [Link](https://huggingface.co/rhasspy/piper-voices/tree/main/es/es_ES) |
-| German (de_DE) | 8+ voices | [Link](https://huggingface.co/rhasspy/piper-voices/tree/main/de/de_DE) |
-| Italian (it_IT) | 6+ voices | [Link](https://huggingface.co/rhasspy/piper-voices/tree/main/it/it_IT) |
-| Portuguese (pt_BR) | 5+ voices | [Link](https://huggingface.co/rhasspy/piper-voices/tree/main/pt/pt_BR) |
-| Russian (ru_RU) | 4+ voices | [Link](https://huggingface.co/rhasspy/piper-voices/tree/main/ru/ru_RU) |
-| Chinese (zh_CN) | 3+ voices | [Link](https://huggingface.co/rhasspy/piper-voices/tree/main/zh/zh_CN) |
+| Idioma | Voces Disponibles | Repositorio |
+|--------|-------------------|-------------|
+| Español (es_ES) | 10+ voces | [Enlace](https://huggingface.co/rhasspy/piper-voices/tree/main/es/es_ES) |
+| Alemán (de_DE) | 8+ voces | [Enlace](https://huggingface.co/rhasspy/piper-voices/tree/main/de/de_DE) |
+| Italiano (it_IT) | 6+ voces | [Enlace](https://huggingface.co/rhasspy/piper-voices/tree/main/it/it_IT) |
+| Portugués (pt_BR) | 5+ voces | [Enlace](https://huggingface.co/rhasspy/piper-voices/tree/main/pt/pt_BR) |
+| Ruso (ru_RU) | 4+ voces | [Enlace](https://huggingface.co/rhasspy/piper-voices/tree/main/ru/ru_RU) |
+| Chino (zh_CN) | 3+ voces | [Enlace](https://huggingface.co/rhasspy/piper-voices/tree/main/zh/zh_CN) |
 
-### Download Spanish Voice Example
+### Ejemplo de Descarga de Voz en Español
 
 ```bash
 cd ~/.claude/piper-voices
 
-# Spanish male voice (Davefx - high quality)
+# Voz masculina en español (Davefx - alta calidad)
 curl -L -o es_ES-davefx-medium.onnx \
   "https://huggingface.co/rhasspy/piper-voices/resolve/main/es/es_ES/davefx/medium/es_ES-davefx-medium.onnx"
 curl -L -o es_ES-davefx-medium.onnx.json \
   "https://huggingface.co/rhasspy/piper-voices/resolve/main/es/es_ES/davefx/medium/es_ES-davefx-medium.onnx.json"
 
-# Test
+# Probar
 echo "Hola, soy Claude y hablo español" | \
   piper -m es_ES-davefx-medium.onnx \
   --output-file /tmp/es.wav && afplay /tmp/es.wav
@@ -320,44 +320,44 @@ echo "Hola, soy Claude y hablo español" | \
 
 ---
 
-## Voice Selection Recommendations
+## Recomendaciones de Selección de Voz
 
-### By Use Case
+### Por Caso de Uso
 
-| Use Case | Recommended Voice | Reason |
-|----------|-------------------|--------|
-| **Technical Documentation** | fr_FR-tom-medium | Clear, professional, technical tone |
-| **Code Reviews** | en_US-ryan-high | Authoritative, clear pronunciation |
-| **Tutorials** | fr_FR-siwis-medium | Warm, friendly, educational |
-| **Background Notifications** | fr_FR-gilles-low | Fast, efficient, low latency |
-| **Professional Presentations** | en_US-ryan-high | Best quality, professional |
-| **Variety/Dialogue** | fr_FR-mls-medium | 124 different voices |
-| **Battery Optimization** | Any "-low" voice | 50% faster generation |
+| Caso de Uso | Voz Recomendada | Razón |
+|-------------|-----------------|-------|
+| **Documentación Técnica** | fr_FR-tom-medium | Clara, profesional, tono técnico |
+| **Revisiones de Código** | en_US-ryan-high | Con autoridad, pronunciación clara |
+| **Tutoriales** | fr_FR-siwis-medium | Cálida, amigable, educativa |
+| **Notificaciones de Fondo** | fr_FR-gilles-low | Rápida, eficiente, baja latencia |
+| **Presentaciones Profesionales** | en_US-ryan-high | Mejor calidad, profesional |
+| **Variedad/Diálogos** | fr_FR-mls-medium | 124 voces diferentes |
+| **Optimización de Batería** | Cualquier voz "-low" | Generación 50% más rápida |
 
-### By Language
+### Por Idioma
 
-| Primary Language | Best Voice | Alternative |
-|------------------|------------|-------------|
-| **French** | fr_FR-tom-medium | fr_FR-mls-medium (variety) |
-| **English** | en_US-ryan-high | en_US-libritts-high |
-| **Spanish** | es_ES-davefx-medium | es_ES-carlfm-medium |
-| **German** | de_DE-thorsten-high | de_DE-kerstin-low |
+| Idioma Principal | Mejor Voz | Alternativa |
+|------------------|-----------|-------------|
+| **Francés** | fr_FR-tom-medium | fr_FR-mls-medium (variedad) |
+| **Inglés** | en_US-ryan-high | en_US-libritts-high |
+| **Español** | es_ES-davefx-medium | es_ES-carlfm-medium |
+| **Alemán** | de_DE-thorsten-high | de_DE-kerstin-low |
 
 ---
 
-## Voice Comparison Tool
+## Herramienta de Comparación de Voces
 
-Compare voices side-by-side:
+Compara voces lado a lado:
 
 ```bash
-# Create comparison script
+# Crear script de comparación
 cat > /tmp/compare-voices.sh << 'EOF'
 #!/bin/bash
 TEXT="$1"
 VOICES=("fr_FR-tom-medium" "fr_FR-siwis-medium" "fr_FR-upmc-medium")
 
 for voice in "${VOICES[@]}"; do
-  echo "Testing $voice..."
+  echo "Probando $voice..."
   echo "$TEXT" | piper -m ~/.claude/piper-voices/${voice}.onnx \
     --output-file /tmp/${voice}.wav
   afplay /tmp/${voice}.wav
@@ -367,20 +367,20 @@ EOF
 
 chmod +x /tmp/compare-voices.sh
 
-# Compare voices
+# Comparar voces
 /tmp/compare-voices.sh "Bonjour, ceci est un test de comparaison"
 ```
 
 ---
 
-## Resources
+## Recursos
 
-- **Piper Voice Repository**: https://huggingface.co/rhasspy/piper-voices
-- **Audio Samples**: https://rhasspy.github.io/piper-samples/
-- **Voice Training**: https://github.com/rhasspy/piper/blob/master/TRAINING.md
-- **Custom Voices**: https://community.rhasspy.org/c/piper/
+- **Repositorio de Voces Piper**: https://huggingface.co/rhasspy/piper-voices
+- **Muestras de Audio**: https://rhasspy.github.io/piper-samples/
+- **Entrenamiento de Voces**: https://github.com/rhasspy/piper/blob/master/TRAINING.md
+- **Voces Personalizadas**: https://community.rhasspy.org/c/piper/
 
 ---
 
-*Voice catalog maintained by [Claude Code Ultimate Guide](https://github.com/FlorianBruniaux/claude-code-ultimate-guide)*
-*Last updated: 2026-01-22 | Piper TTS v1.3.0*
+*Catálogo de voces mantenido por [Claude Code Ultimate Guide](https://github.com/FlorianBruniaux/claude-code-ultimate-guide)*
+*Última actualización: 2026-01-22 | Piper TTS v1.3.0*

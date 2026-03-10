@@ -1,26 +1,26 @@
 ---
-title: "Creational Design Patterns"
-description: "Reference for Singleton, Factory, Builder, Prototype and other object creation patterns"
+title: "Patrones de Diseño Creational"
+description: "Referencia para Singleton, Factory, Builder, Prototype y otros patrones de creación de objetos"
 tags: [reference, design-patterns, architecture]
 ---
 
-# Creational Design Patterns
+# Patrones de Diseño Creational
 
-Patterns that deal with object creation mechanisms, trying to create objects in a manner suitable to the situation.
+Patrones que tratan con mecanismos de creación de objetos, intentando crear objetos de manera adecuada a la situación.
 
 ## Singleton
 
-### Definition
-Ensures a class has only one instance and provides a global point of access to it.
+### Definición
+Asegura que una clase tenga solo una instancia y proporciona un punto de acceso global a ella.
 
-### When to Use
-- [x] Exactly one instance of a class is needed (configuration, logging, database connection)
-- [x] Controlled access to a single object is required
-- [x] The instance should be extensible by subclassing
+### Cuándo Usar
+- [x] Se necesita exactamente una instancia de una clase (configuración, logging, conexión a base de datos)
+- [x] Se requiere acceso controlado a un único objeto
+- [x] La instancia debería ser extensible mediante herencia
 
-**Warning**: Often overused. Consider dependency injection or context-based alternatives first.
+**Advertencia**: Frecuentemente sobreutilizado. Considera primero la inyección de dependencias o alternativas basadas en context.
 
-### TypeScript Signature
+### Firma TypeScript
 ```typescript
 class Singleton {
   private static instance: Singleton;
@@ -44,11 +44,11 @@ class Singleton {
 const instance = Singleton.getInstance();
 ```
 
-### Stack-Native Alternatives
+### Alternativas Nativas de Stack
 
 **React**:
 ```typescript
-// Instead of Singleton, use Context
+// En lugar de Singleton, usa Context
 const ConfigContext = createContext<Config>(defaultConfig);
 
 export const ConfigProvider = ({ children }: Props) => {
@@ -59,55 +59,55 @@ export const ConfigProvider = ({ children }: Props) => {
 
 **Angular**:
 ```typescript
-// Injectable service (singleton by default)
+// Servicio inyectable (singleton por defecto)
 @Injectable({ providedIn: 'root' })
 export class ConfigService {
-  // Automatically singleton via DI
+  // Automáticamente singleton vía DI
 }
 ```
 
 **NestJS**:
 ```typescript
-@Injectable() // Default scope is SINGLETON
+@Injectable() // Scope por defecto es SINGLETON
 export class AppService {}
 ```
 
-### Detection Markers
+### Marcadores de Detección
 - `private constructor`
-- `static getInstance()` method
-- `private static instance` field
-- Lazy initialization check: `if (!instance)`
+- Método `static getInstance()`
+- Campo `private static instance`
+- Verificación de inicialización lazy: `if (!instance)`
 
-### Code Smells It Fixes
-- **Global state access**: Provides controlled access instead of scattered global variables
-- **Multiple instances of shared resource**: Ensures single database connection, config object, etc.
+### Code Smells que Resuelve
+- **Acceso a estado global**: Proporciona acceso controlado en lugar de variables globales dispersas
+- **Múltiples instancias de recurso compartido**: Asegura una única conexión a BD, objeto de config, etc.
 
-### Common Mistakes
-- **Hard to test**: Static methods and global state make unit testing difficult
-  - *Solution*: Use dependency injection instead, or provide `resetInstance()` for tests
-- **Thread-safety issues**: (Less relevant in JavaScript's single-threaded model, but important for Node.js workers)
-- **Hidden dependencies**: Classes using `getInstance()` have hidden coupling
-- **Violates Single Responsibility**: Often manages both instance creation and business logic
+### Errores Comunes
+- **Difícil de testear**: Los métodos estáticos y estado global dificultan las pruebas unitarias
+  - *Solución*: Usa inyección de dependencias en su lugar, o proporciona `resetInstance()` para tests
+- **Problemas de thread-safety**: (Menos relevante en el modelo single-threaded de JavaScript, pero importante para workers de Node.js)
+- **Dependencias ocultas**: Las clases que usan `getInstance()` tienen acoplamiento oculto
+- **Viola Responsabilidad Única**: Frecuentemente gestiona tanto la creación de instancia como la lógica de negocio
 
-### Evaluation Criteria
-- **Testability**: 3/10 (hard to mock, global state)
-- **Thread-safety**: 7/10 (less critical in JS)
-- **Extensibility**: 5/10 (subclassing is complex)
+### Criterios de Evaluación
+- **Testeabilidad**: 3/10 (difícil de mockear, estado global)
+- **Thread-safety**: 7/10 (menos crítico en JS)
+- **Extensibilidad**: 5/10 (la herencia es compleja)
 
 ---
 
 ## Factory Method
 
-### Definition
-Defines an interface for creating an object, but lets subclasses decide which class to instantiate.
+### Definición
+Define una interfaz para crear un objeto, pero deja que las subclases decidan qué clase instanciar.
 
-### When to Use
-- [x] Class cannot anticipate the type of objects it needs to create
-- [x] Class wants its subclasses to specify the objects it creates
-- [x] Centralize object creation logic to avoid duplication
-- [x] Need to decouple object creation from usage
+### Cuándo Usar
+- [x] Una clase no puede anticipar el tipo de objetos que necesita crear
+- [x] Una clase quiere que sus subclases especifiquen los objetos que crea
+- [x] Centralizar la lógica de creación de objetos para evitar duplicación
+- [x] Se necesita desacoplar la creación del objeto de su uso
 
-### TypeScript Signature
+### Firma TypeScript
 ```typescript
 // Product interface
 interface Product {
@@ -157,9 +157,9 @@ const creator: Creator = new CreatorA();
 console.log(creator.someOperation());
 ```
 
-### Modern TypeScript Alternative
+### Alternativa Moderna en TypeScript
 ```typescript
-// Simpler approach without inheritance
+// Enfoque más simple sin herencia
 type ProductType = 'A' | 'B';
 
 function createProduct(type: ProductType): Product {
@@ -170,41 +170,41 @@ function createProduct(type: ProductType): Product {
 }
 ```
 
-### Detection Markers
-- Method named `create*()` returning interface/abstract class
-- `abstract createProduct()` in base class
-- Subclasses override factory method
-- `switch` or `if-else` on type/kind parameter
+### Marcadores de Detección
+- Método llamado `create*()` que retorna interfaz/clase abstracta
+- `abstract createProduct()` en clase base
+- Las subclases sobreescriben el factory method
+- `switch` o `if-else` sobre parámetro type/kind
 
-### Code Smells It Fixes
-- **Tight coupling to concrete classes**: Client code depends on interface, not implementation
-- **Duplication of instantiation logic**: Centralized in factory method
-- **Switch statements scattered**: Consolidated in one place
+### Code Smells que Resuelve
+- **Acoplamiento fuerte a clases concretas**: El código cliente depende de la interfaz, no de la implementación
+- **Duplicación de lógica de instanciación**: Centralizada en el factory method
+- **Sentencias switch dispersas**: Consolidadas en un solo lugar
 
-### Common Mistakes
-- **Simple Factory confusion**: Factory Method uses inheritance; Simple Factory uses composition
-- **Too many parameters**: Should create objects with default configuration
-- **Forgetting to make factory method abstract**: Defeats the purpose of subclass specialization
+### Errores Comunes
+- **Confusión con Simple Factory**: Factory Method usa herencia; Simple Factory usa composición
+- **Demasiados parámetros**: Debería crear objetos con configuración por defecto
+- **Olvidar hacer el factory method abstracto**: Anula el propósito de la especialización de subclases
 
-### Evaluation Criteria
-- **Testability**: 8/10 (easy to mock products)
-- **Flexibility**: 9/10 (new products don't modify existing code)
-- **Complexity**: 6/10 (adds inheritance hierarchy)
+### Criterios de Evaluación
+- **Testeabilidad**: 8/10 (fácil de mockear productos)
+- **Flexibilidad**: 9/10 (nuevos productos no modifican código existente)
+- **Complejidad**: 6/10 (agrega jerarquía de herencia)
 
 ---
 
 ## Abstract Factory
 
-### Definition
-Provides an interface for creating families of related or dependent objects without specifying their concrete classes.
+### Definición
+Proporciona una interfaz para crear familias de objetos relacionados o dependientes sin especificar sus clases concretas.
 
-### When to Use
-- [x] System should be independent of how its products are created
-- [x] System should be configured with one of multiple families of products
-- [x] Family of related product objects must be used together
-- [x] You want to provide a library of products and reveal only interfaces
+### Cuándo Usar
+- [x] El sistema debería ser independiente de cómo se crean sus productos
+- [x] El sistema debería configurarse con una de múltiples familias de productos
+- [x] La familia de objetos de producto relacionados debe usarse junta
+- [x] Quieres proporcionar una librería de productos y revelar solo interfaces
 
-### TypeScript Signature
+### Firma TypeScript
 ```typescript
 // Abstract products
 interface AbstractProductA {
@@ -290,40 +290,40 @@ clientCode(new ConcreteFactory1());
 clientCode(new ConcreteFactory2());
 ```
 
-### Detection Markers
-- Multiple `create*()` methods in factory interface
-- Families of related products (e.g., Button + Checkbox for Windows/Mac)
-- Factory implementations return different product families
-- Interface with 2+ factory methods
+### Marcadores de Detección
+- Múltiples métodos `create*()` en la interfaz factory
+- Familias de productos relacionados (ej., Button + Checkbox para Windows/Mac)
+- Las implementaciones factory retornan diferentes familias de productos
+- Interfaz con 2+ factory methods
 
-### Code Smells It Fixes
-- **Inconsistent product families**: Ensures compatible products are created together (Windows Button + Windows Checkbox, not mixed)
-- **Scattered creation logic**: Centralizes creation of related objects
+### Code Smells que Resuelve
+- **Familias de productos inconsistentes**: Asegura que se creen productos compatibles juntos (Windows Button + Windows Checkbox, no mezclados)
+- **Lógica de creación dispersa**: Centraliza la creación de objetos relacionados
 
-### Common Mistakes
-- **Over-engineering**: Often too complex for simple scenarios; Factory Method may suffice
-- **Rigid product families**: Adding new product types requires changing all factories
-- **Confusion with Factory Method**: Abstract Factory creates families; Factory Method creates one product type
+### Errores Comunes
+- **Sobre-ingeniería**: Frecuentemente demasiado complejo para escenarios simples; Factory Method puede ser suficiente
+- **Familias de productos rígidas**: Agregar nuevos tipos de productos requiere cambiar todas las factories
+- **Confusión con Factory Method**: Abstract Factory crea familias; Factory Method crea un tipo de producto
 
-### Evaluation Criteria
-- **Testability**: 8/10 (factories are easily mocked)
-- **Consistency**: 10/10 (guarantees compatible products)
-- **Complexity**: 4/10 (high complexity, many classes)
+### Criterios de Evaluación
+- **Testeabilidad**: 8/10 (las factories se mockean fácilmente)
+- **Consistencia**: 10/10 (garantiza productos compatibles)
+- **Complejidad**: 4/10 (alta complejidad, muchas clases)
 
 ---
 
 ## Builder
 
-### Definition
-Separates the construction of a complex object from its representation, allowing step-by-step construction.
+### Definición
+Separa la construcción de un objeto complejo de su representación, permitiendo la construcción paso a paso.
 
-### When to Use
-- [x] Object has many optional parameters (>4)
-- [x] Construction process should allow different representations
-- [x] Need to construct complex objects step-by-step
-- [x] Want to avoid "telescoping constructor" anti-pattern
+### Cuándo Usar
+- [x] El objeto tiene muchos parámetros opcionales (>4)
+- [x] El proceso de construcción debería permitir diferentes representaciones
+- [x] Se necesita construir objetos complejos paso a paso
+- [x] Se quiere evitar el anti-patrón de "constructor telescópico"
 
-### TypeScript Signature
+### Firma TypeScript
 ```typescript
 // Product
 class House {
@@ -394,9 +394,9 @@ const house = new HouseBuilder()
   .build();
 ```
 
-### Modern TypeScript Alternative (Type-Safe Builder)
+### Alternativa Moderna en TypeScript (Builder Type-Safe)
 ```typescript
-// Progressive type safety: each step unlocks the next
+// Seguridad de tipos progresiva: cada paso desbloquea el siguiente
 type HouseBuilderState<
   TWalls extends boolean = false,
   TRoof extends boolean = false
@@ -407,50 +407,50 @@ type HouseBuilderState<
 };
 ```
 
-### Detection Markers
-- Method chaining (returns `this` or builder type)
-- `build()` method returning final product
-- `with*()` or `set*()` methods
-- Optional fields being set incrementally
+### Marcadores de Detección
+- Encadenamiento de métodos (retorna `this` o tipo builder)
+- Método `build()` que retorna el producto final
+- Métodos `with*()` o `set*()`
+- Campos opcionales establecidos incrementalmente
 
-### Code Smells It Fixes
-- **Telescoping constructor**: Constructor with many parameters
+### Code Smells que Resuelve
+- **Constructor telescópico**: Constructor con muchos parámetros
   ```typescript
-  // Bad
+  // Malo
   new House(walls, doors, windows, roof, garage, pool, garden, basement, ...);
 
-  // Good with Builder
+  // Bueno con Builder
   new HouseBuilder().setWalls('brick').setRoof('tile').build();
   ```
-- **Unclear parameter order**: Named methods make intent clear
-- **Optional parameters complexity**: Builder handles optional features elegantly
+- **Orden de parámetros poco claro**: Los métodos con nombre hacen la intención clara
+- **Complejidad de parámetros opcionales**: Builder maneja funcionalidades opcionales elegantemente
 
-### Common Mistakes
-- **Mutable builder**: Reusing builder can lead to unexpected state
-  - *Solution*: Reset internal state after `build()`
-- **Incomplete builder**: Not validating required fields in `build()`
-  - *Solution*: Use TypeScript types to enforce required steps
-- **Too simple for the pattern**: If <4 parameters, constructor or object literal may be simpler
+### Errores Comunes
+- **Builder mutable**: Reutilizar el builder puede llevar a estado inesperado
+  - *Solución*: Resetear estado interno después de `build()`
+- **Builder incompleto**: No validar campos requeridos en `build()`
+  - *Solución*: Usar tipos TypeScript para forzar pasos requeridos
+- **Demasiado simple para el patrón**: Si hay <4 parámetros, un constructor u object literal puede ser más simple
 
-### Evaluation Criteria
-- **Testability**: 9/10 (easy to create test fixtures)
-- **Readability**: 10/10 (fluent interface is self-documenting)
-- **Complexity**: 7/10 (adds builder class)
+### Criterios de Evaluación
+- **Testeabilidad**: 9/10 (fácil de crear fixtures de test)
+- **Legibilidad**: 10/10 (interfaz fluida es auto-documentada)
+- **Complejidad**: 7/10 (agrega clase builder)
 
 ---
 
 ## Prototype
 
-### Definition
-Creates new objects by copying an existing object (prototype) rather than creating from scratch.
+### Definición
+Crea nuevos objetos copiando un objeto existente (prototipo) en lugar de crear desde cero.
 
-### When to Use
-- [x] Object creation is expensive (complex initialization, database queries)
-- [x] Need to avoid subclassing just to change initialization
-- [x] System should be independent of how products are created
-- [x] Classes to instantiate are specified at runtime
+### Cuándo Usar
+- [x] La creación de objetos es costosa (inicialización compleja, consultas a BD)
+- [x] Se necesita evitar la herencia solo para cambiar la inicialización
+- [x] El sistema debería ser independiente de cómo se crean los productos
+- [x] Las clases a instanciar se especifican en tiempo de ejecución
 
-### TypeScript Signature
+### Firma TypeScript
 ```typescript
 // Prototype interface
 interface Prototype {
@@ -495,7 +495,7 @@ deepCopy.field = 99;
 console.log(original.field); // 42 (unchanged)
 ```
 
-### Modern JavaScript Alternatives
+### Alternativas Modernas de JavaScript
 ```typescript
 // Spread operator (shallow)
 const copy1 = { ...original };
@@ -503,66 +503,66 @@ const copy1 = { ...original };
 // Object.assign (shallow)
 const copy2 = Object.assign({}, original);
 
-// structuredClone (deep, modern browsers/Node 17+)
+// structuredClone (deep, navegadores modernos/Node 17+)
 const copy3 = structuredClone(original);
 
-// JSON (deep, but limited: no functions, undefined, etc.)
+// JSON (deep, pero limitado: sin funciones, undefined, etc.)
 const copy4 = JSON.parse(JSON.stringify(original));
 ```
 
-### Detection Markers
-- `clone()` method
+### Marcadores de Detección
+- Método `clone()`
 - `Object.create()`
 - `structuredClone()`
-- `JSON.parse(JSON.stringify())` pattern
-- Spread operator `{ ...obj }`
+- Patrón `JSON.parse(JSON.stringify())`
+- Operador spread `{ ...obj }`
 
-### Code Smells It Fixes
-- **Expensive initialization**: Clone instead of re-initializing
-- **Complex object graphs**: Cloning preserves relationships
-- **Runtime type specification**: Clone prototype instead of hardcoding types
+### Code Smells que Resuelve
+- **Inicialización costosa**: Clonar en lugar de re-inicializar
+- **Grafos de objetos complejos**: La clonación preserva las relaciones
+- **Especificación de tipo en runtime**: Clonar prototipo en lugar de hardcodear tipos
 
-### Common Mistakes
-- **Shallow vs Deep clone confusion**: Shallow clone shares nested objects
+### Errores Comunes
+- **Confusión shallow vs deep clone**: El shallow clone comparte objetos anidados
   ```typescript
-  // Dangerous if nested objects are modified
+  // Peligroso si los objetos anidados se modifican
   const shallow = { ...original };
   ```
-- **Circular references**: `JSON.stringify` fails on circular references
-  - *Solution*: Use `structuredClone()` or custom clone logic
-- **Cloning methods/functions**: Some approaches lose methods
+- **Referencias circulares**: `JSON.stringify` falla con referencias circulares
+  - *Solución*: Usa `structuredClone()` o lógica de clonación personalizada
+- **Clonar métodos/funciones**: Algunos enfoques pierden los métodos
   ```typescript
-  JSON.parse(JSON.stringify(obj)); // Loses all methods!
+  JSON.parse(JSON.stringify(obj)); // ¡Pierde todos los métodos!
   ```
-- **Not cloning private state**: Ensure all necessary state is copied
+- **No clonar estado privado**: Asegurar que todo el estado necesario se copie
 
-### Evaluation Criteria
-- **Performance**: 9/10 (faster than re-initialization)
-- **Simplicity**: 7/10 (shallow vs deep cloning is tricky)
-- **Reliability**: 6/10 (easy to get wrong with nested objects)
+### Criterios de Evaluación
+- **Rendimiento**: 9/10 (más rápido que re-inicialización)
+- **Simplicidad**: 7/10 (clonación shallow vs deep es complicada)
+- **Confiabilidad**: 6/10 (fácil de equivocarse con objetos anidados)
 
 ---
 
-## Summary Table
+## Tabla Resumen
 
-| Pattern | Complexity | Use Frequency | Main Benefit |
-|---------|------------|---------------|--------------|
-| Singleton | Low | High | Global access control |
-| Factory Method | Medium | High | Decouples creation from usage |
-| Abstract Factory | High | Medium | Consistent product families |
-| Builder | Medium | High | Fluent construction of complex objects |
-| Prototype | Low | Low | Efficient cloning |
+| Patrón | Complejidad | Frecuencia de Uso | Beneficio Principal |
+|--------|------------|-------------------|---------------------|
+| Singleton | Baja | Alta | Control de acceso global |
+| Factory Method | Media | Alta | Desacopla creación del uso |
+| Abstract Factory | Alta | Media | Familias de productos consistentes |
+| Builder | Media | Alta | Construcción fluida de objetos complejos |
+| Prototype | Baja | Baja | Clonación eficiente |
 
-## Best Practices
+## Mejores Prácticas
 
-1. **Prefer composition over inheritance**: Factory and Builder often better than Singleton
-2. **Use stack-native alternatives**: React Context > Singleton, DI > getInstance()
-3. **TypeScript leverage**: Use generics and type constraints for type-safe builders
-4. **Test-friendly design**: Avoid Singleton; use dependency injection
-5. **Simplicity first**: Don't use Abstract Factory when Factory Method suffices
+1. **Preferir composición sobre herencia**: Factory y Builder frecuentemente son mejores que Singleton
+2. **Usar alternativas nativas del stack**: React Context > Singleton, DI > getInstance()
+3. **Aprovechar TypeScript**: Usar genéricos y restricciones de tipo para builders type-safe
+4. **Diseño amigable con tests**: Evitar Singleton; usar inyección de dependencias
+5. **Simplicidad primero**: No uses Abstract Factory cuando Factory Method sea suficiente
 
-## References
+## Referencias
 
 - *Design Patterns: Elements of Reusable Object-Oriented Software* (Gang of Four)
-- *Effective TypeScript* by Dan Vanderkam
+- *Effective TypeScript* de Dan Vanderkam
 - [Refactoring Guru: Creational Patterns](https://refactoring.guru/design-patterns/creational-patterns)

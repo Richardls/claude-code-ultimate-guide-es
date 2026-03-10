@@ -1,355 +1,355 @@
 ---
-title: "Database Branch Setup with Worktrees"
-description: "Guide for isolated feature development using database branches with Neon or PlanetScale"
+title: "Configuración de Ramas de Base de Datos con Worktrees"
+description: "Guía para desarrollo aislado de features usando ramas de base de datos con Neon o PlanetScale"
 tags: [workflow, git, devops]
 ---
 
-# Database Branch Setup with Worktrees
+# Configuración de Ramas de Base de Datos con Worktrees
 
-Complete guide for isolated feature development with database branches.
+Guía completa para desarrollo aislado de features con ramas de base de datos.
 
-**Source**: Inspired by [Neon database branching](https://neon.tech/docs/guides/branching) and [PlanetScale branching workflows](https://planetscale.com/docs/concepts/branching).
+**Fuente**: Inspirado en [Neon database branching](https://neon.tech/docs/guides/branching) y [PlanetScale branching workflows](https://planetscale.com/docs/concepts/branching).
 
 ---
 
-## TL;DR (90% Use Case)
+## TL;DR (Caso de uso del 90%)
 
-**Using Neon:**
+**Usando Neon:**
 ```bash
 /git-worktree feature/auth
 cd .worktrees/feature-auth
 neonctl branches create --name feature-auth --parent main
-# Copy DATABASE_URL from output to .env
+# Copia DATABASE_URL de la salida a .env
 pnpm prisma migrate dev
 ```
 
-Done. Skip to [workflow examples](#workflow-examples).
+Listo. Salta a [ejemplos de flujo de trabajo](#ejemplos-de-flujo-de-trabajo).
 
 ---
 
-## Provider Setup
+## Configuración del Proveedor
 
-### Neon (Recommended)
+### Neon (Recomendado)
 
-**Install CLI:**
+**Instalar CLI:**
 ```bash
 npm install -g neonctl
 neonctl auth
 ```
 
-**Create branch:**
+**Crear rama:**
 ```bash
 neonctl branches create --name <branch-name> --parent main
 ```
 
-**Get connection string:**
+**Obtener cadena de conexión:**
 ```bash
 neonctl connection-string --branch <branch-name>
 ```
 
-**Update .env in worktree:**
+**Actualizar .env en el worktree:**
 ```bash
 echo "DATABASE_URL=<connection-string>" > .worktrees/<branch>/.env
 ```
 
-**Delete when done:**
+**Eliminar al terminar:**
 ```bash
 neonctl branches delete <branch-name>
 ```
 
-**Strengths:**
-- Instant branch creation (~1s)
-- True copy-on-write (efficient storage)
-- Branch resets without data loss
-- Excellent CLI
+**Fortalezas:**
+- Creación instantánea de ramas (~1s)
+- Verdadero copy-on-write (almacenamiento eficiente)
+- Reinicio de ramas sin pérdida de datos
+- Excelente CLI
 
-**Limitations:**
-- Connection pooling configuration needed
+**Limitaciones:**
+- Se necesita configuración de connection pooling
 
 ---
 
 ### PlanetScale
 
-**Install CLI:**
+**Instalar CLI:**
 ```bash
 brew install pscale
 pscale auth login
 ```
 
-**Create branch:**
+**Crear rama:**
 ```bash
 pscale branch create <database-name> <branch-name>
 ```
 
-**Connect (spawns local proxy):**
+**Conectar (genera un proxy local):**
 ```bash
 pscale connect <database-name> <branch-name> --port 3309
 ```
 
-**Update .env to use localhost:3309:**
+**Actualizar .env para usar localhost:3309:**
 ```bash
 echo "DATABASE_URL=mysql://root@127.0.0.1:3309/<database-name>" > .worktrees/<branch>/.env
 ```
 
-**Delete when done:**
+**Eliminar al terminar:**
 ```bash
 pscale branch delete <database-name> <branch-name>
 ```
 
-**Strengths:**
-- Git-like workflow for schema
-- Built-in schema diff
-- Safe deploy requests
+**Fortalezas:**
+- Flujo de trabajo tipo Git para schemas
+- Diff de schema integrado
+- Deploy requests seguros
 
-**Limitations:**
-- Different connection string per branch
-- Requires `pscale connect` for local dev
+**Limitaciones:**
+- Cadena de conexión diferente por rama
+- Requiere `pscale connect` para desarrollo local
 
 ---
 
-### Local Postgres (Schema-based)
+### Local Postgres (Basado en Schema)
 
-For projects without cloud DB:
+Para proyectos sin base de datos en la nube:
 
-**Create schema:**
+**Crear schema:**
 ```bash
 psql $DATABASE_URL -c "CREATE SCHEMA <schema-name>;"
 ```
 
-**Update .env to use schema:**
+**Actualizar .env para usar el schema:**
 ```bash
 DATABASE_URL="postgresql://user:pass@localhost:5432/db?schema=<schema-name>"
 ```
 
-**Run migrations in schema:**
+**Ejecutar migraciones en el schema:**
 ```bash
 npx prisma migrate deploy
 ```
 
-**Cleanup:**
+**Limpieza:**
 ```bash
 psql $DATABASE_URL -c "DROP SCHEMA <schema-name> CASCADE;"
 ```
 
-**Strengths:**
-- Free
-- Full control
+**Fortalezas:**
+- Gratis
+- Control total
 
-**Limitations:**
-- Manual setup
-- No automatic copy-on-write
+**Limitaciones:**
+- Configuración manual
+- Sin copy-on-write automático
 
 ---
 
-## When to Use Database Branches
+## Cuándo Usar Ramas de Base de Datos
 
-### Decision Tree
+### Árbol de Decisión
 
 ```
-Does feature touch database schema?
-├─ No → Use shared database, skip branch creation
-└─ Yes → Create database branch
-    ├─ Using Neon/PlanetScale? → Use native branching
-    ├─ Using local Postgres? → Create dedicated schema
-    └─ Other provider? → Consider Docker or shared DB with caution
+¿La feature toca el schema de la base de datos?
+├─ No → Usa la base de datos compartida, omite la creación de rama
+└─ Sí → Crea una rama de base de datos
+    ├─ ¿Usas Neon/PlanetScale? → Usa branching nativo
+    ├─ ¿Usas Postgres local? → Crea un schema dedicado
+    └─ ¿Otro proveedor? → Considera Docker o BD compartida con precaución
 ```
 
-### Scenario Table
+### Tabla de Escenarios
 
-| Scenario | Use DB Branch? | Rationale |
+| Escenario | ¿Usar rama de BD? | Justificación |
 |----------|---------------|-----------|
-| Adding database migrations | ✅ Yes | Isolate schema changes |
-| Refactoring data model | ✅ Yes | Safe to experiment |
-| Performance testing | ✅ Yes | Dedicated resources |
-| Bug fix (no schema change) | ❌ No | Shared DB is fine |
-| Feature with schema changes | ✅ Yes | Avoid conflicts |
-| Hotfix (urgent) | ❌ No | Speed over isolation |
+| Agregar migraciones de base de datos | Si | Aislar cambios de schema |
+| Refactorizar modelo de datos | Si | Seguro para experimentar |
+| Pruebas de rendimiento | Si | Recursos dedicados |
+| Bug fix (sin cambio de schema) | No | La BD compartida es suficiente |
+| Feature con cambios de schema | Si | Evitar conflictos |
+| Hotfix (urgente) | No | Velocidad sobre aislamiento |
 
 ---
 
-## Workflow Examples
+## Ejemplos de Flujo de Trabajo
 
-### Example 1: Schema Migration Feature
+### Ejemplo 1: Feature de Migración de Schema
 
 ```bash
-# 1. Create worktree + DB branch
+# 1. Crear worktree + rama de BD
 /git-worktree feature/add-user-roles
 cd .worktrees/feature-add-user-roles
 
-# 2. Create Neon branch
+# 2. Crear rama en Neon
 neonctl branches create --name feature-add-user-roles --parent main
 
-# 3. Update .env with new DATABASE_URL
-# (Copy from neonctl output)
+# 3. Actualizar .env con el nuevo DATABASE_URL
+# (Copiar de la salida de neonctl)
 
-# 4. Create migration in steps
+# 4. Crear migración en pasos
 npx prisma migrate dev --name step1_add_role_column
 npx prisma migrate dev --name step2_migrate_existing_users
 npx prisma migrate dev --name step3_add_constraints
 
-# 5. Test entire migration sequence
+# 5. Probar toda la secuencia de migración
 pnpm prisma migrate reset --skip-seed
 pnpm prisma migrate deploy
 pnpm test
 
-# 6. If successful, merge PR
-# 7. Apply to main DB after deploy
+# 6. Si es exitoso, merge del PR
+# 7. Aplicar a la BD principal después del deploy
 ```
 
 ---
 
-### Example 2: Data Model Experimentation
+### Ejemplo 2: Experimentación con Modelo de Datos
 
 ```bash
-# Try different schemas without commitment
+# Probar diferentes schemas sin compromiso
 /git-worktree experiment/normalize-addresses
 cd .worktrees/experiment-normalize-addresses
 
-# Create DB branch
+# Crear rama de BD
 neonctl branches create --name experiment-normalize-addresses --parent main
 
-# Completely remodel data
-# Test with real-ish data
-# Compare performance
+# Remodelar datos completamente
+# Probar con datos realistas
+# Comparar rendimiento
 
-# If better → merge
-# If worse → delete branch (no cleanup needed)
+# Si es mejor → merge
+# Si es peor → eliminar rama (no se necesita limpieza)
 ```
 
 ---
 
-### Example 3: Parallel Feature Development
+### Ejemplo 3: Desarrollo Paralelo de Features
 
 ```bash
 # Terminal 1
 /git-worktree feature/payments
 cd .worktrees/feature-payments
 neonctl branches create --name feature-payments --parent main
-# DATABASE_URL → feature-payments branch
+# DATABASE_URL → rama feature-payments
 
 # Terminal 2
 /git-worktree feature/subscriptions
 cd .worktrees/feature-subscriptions
 neonctl branches create --name feature-subscriptions --parent main
-# DATABASE_URL → feature-subscriptions branch
+# DATABASE_URL → rama feature-subscriptions
 
-# Both can modify schema independently
-# No conflicts until merge
+# Ambos pueden modificar el schema independientemente
+# Sin conflictos hasta el merge
 ```
 
 ---
 
 ## Checklist
 
-### Before starting work in worktree with DB changes:
-- [ ] `.worktreeinclude` contains `.env`
-- [ ] Database branch created (if provider supports it)
-- [ ] `.env` in worktree updated with new `DATABASE_URL`
-- [ ] Connection tested (`npx prisma db execute --stdin <<< "SELECT 1;"`)
-- [ ] Migrations applied (`npx prisma migrate dev`)
+### Antes de empezar a trabajar en un worktree con cambios de BD:
+- [ ] `.worktreeinclude` contiene `.env`
+- [ ] Rama de base de datos creada (si el proveedor lo soporta)
+- [ ] `.env` en el worktree actualizado con el nuevo `DATABASE_URL`
+- [ ] Conexión probada (`npx prisma db execute --stdin <<< "SELECT 1;"`)
+- [ ] Migraciones aplicadas (`npx prisma migrate dev`)
 
-### After PR merge:
-- [ ] Git worktree removed
-- [ ] Database branch deleted
-- [ ] No orphaned connections
+### Después del merge del PR:
+- [ ] Git worktree eliminado
+- [ ] Rama de base de datos eliminada
+- [ ] Sin conexiones huérfanas
 
 ---
 
-## Troubleshooting
+## Solución de Problemas
 
-### Issue: "Database not found" in worktree
-**Fix:** Check `.env` was copied, verify `.worktreeinclude` setup
+### Problema: "Database not found" en el worktree
+**Solución:** Verifica que se copió `.env`, confirma la configuración de `.worktreeinclude`
 
-### Issue: Migrations affect main database
-**Fix:** Verify `DATABASE_URL` points to branch, not main
+### Problema: Las migraciones afectan la base de datos principal
+**Solución:** Verifica que `DATABASE_URL` apunte a la rama, no a main
 
-### Issue: Can't create Neon branch - "not authenticated"
-**Fix:** Run `neonctl auth` to log in
+### Problema: No se puede crear rama en Neon - "not authenticated"
+**Solución:** Ejecuta `neonctl auth` para iniciar sesión
 
-### Issue: PlanetScale branch exists but can't connect
-**Fix:** Use `pscale connect` proxy, don't connect directly
+### Problema: La rama de PlanetScale existe pero no se puede conectar
+**Solución:** Usa el proxy `pscale connect`, no te conectes directamente
 
-### Issue: "Branch already exists"
+### Problema: "Branch already exists"
 ```bash
-# List existing branches
+# Listar ramas existentes
 neonctl branches list
 
-# Delete if stale
+# Eliminar si está obsoleta
 neonctl branches delete <branch-name> --force
 ```
 
-### Issue: Migration failed
+### Problema: La migración falló
 ```bash
-# Reset DB branch to clean state
+# Reiniciar rama de BD a estado limpio
 neonctl branches reset <branch-name> --parent main
 
-# Re-apply migrations
+# Re-aplicar migraciones
 npx prisma migrate deploy
 ```
 
 ---
 
-## Security Notes
+## Notas de Seguridad
 
-⚠️ **Remember:**
-- Database branches are NOT in `.gitignore` by default
-- Add `.env` to `.worktreeinclude` so credentials are copied
-- Never commit `DATABASE_URL` with real credentials
-- Use different credentials per environment
+**Recuerda:**
+- Las ramas de base de datos NO están en `.gitignore` por defecto
+- Agrega `.env` a `.worktreeinclude` para que las credenciales se copien
+- Nunca hagas commit de `DATABASE_URL` con credenciales reales
+- Usa credenciales diferentes por entorno
 
-✅ **Best Practice:**
+**Mejor práctica:**
 ```bash
 # .worktreeinclude
 .env
 .env.local
 .env.development
 
-# Each worktree gets copy of credentials
-# But each points to different DB branch
+# Cada worktree recibe una copia de las credenciales
+# Pero cada uno apunta a una rama de BD diferente
 ```
 
 ---
 
-## Advanced Patterns
+## Patrones Avanzados
 
-### Pattern: Progressive Schema Migration
+### Patrón: Migración Progresiva de Schema
 
 ```bash
-# 1. Create worktree + DB branch
+# 1. Crear worktree + rama de BD
 /git-worktree migration/split-user-table
 cd .worktrees/migration-split-user-table
 
-# 2. Create migration in steps
+# 2. Crear migración en pasos
 npx prisma migrate dev --name step1_add_new_columns
 npx prisma migrate dev --name step2_migrate_data
 npx prisma migrate dev --name step3_drop_old_columns
 
-# 3. Test entire migration sequence
+# 3. Probar toda la secuencia de migración
 pnpm prisma migrate reset --skip-seed
 pnpm prisma migrate deploy
 
-# 4. If successful, merge PR
-# 5. Apply to main DB after deploy
+# 4. Si es exitoso, merge del PR
+# 5. Aplicar a la BD principal después del deploy
 ```
 
-### Pattern: Performance Benchmarking
+### Patrón: Benchmarking de Rendimiento
 
 ```bash
-# Create worktree with isolated DB
+# Crear worktree con BD aislada
 /git-worktree perf/optimize-queries
 cd .worktrees/perf-optimize-queries
 
-# DB branch lets you:
-# - Add indexes without affecting dev
-# - Run load tests safely
-# - Compare before/after metrics
+# La rama de BD te permite:
+# - Agregar índices sin afectar desarrollo
+# - Ejecutar pruebas de carga de forma segura
+# - Comparar métricas antes/después
 
-# Merge proven optimizations only
+# Hacer merge solo de las optimizaciones comprobadas
 ```
 
 ---
 
-**Related guides:**
+**Guías relacionadas:**
 - [Git Worktree Command Reference](../commands/git-worktree.md)
 - [Neon Branching Docs](https://neon.tech/docs/guides/branching)
 - [PlanetScale Branching](https://planetscale.com/docs/concepts/branching)

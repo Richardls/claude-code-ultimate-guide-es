@@ -1,291 +1,291 @@
 ---
-title: "Known Issues & Critical Bugs"
-description: "Verified critical issues affecting Claude Code users from community reports and official communications"
+title: "Problemas Conocidos y Bugs Críticos"
+description: "Problemas críticos verificados que afectan a usuarios de Claude Code a partir de reportes de la comunidad y comunicaciones oficiales"
 tags: [reference, security, debugging]
 ---
 
-# Known Issues & Critical Bugs
+# Problemas Conocidos y Bugs Críticos
 
-This document tracks verified, critical issues affecting Claude Code users based on community reports and official communications.
+Este documento rastrea problemas verificados y críticos que afectan a los usuarios de Claude Code, basados en reportes de la comunidad y comunicaciones oficiales.
 
-> **Last Updated**: January 28, 2026
-> **Source**: [GitHub Issues](https://github.com/anthropics/claude-code/issues) + [Anthropic Official Communications](https://www.anthropic.com/engineering)
+> **Última Actualización**: 28 de enero de 2026
+> **Fuente**: [GitHub Issues](https://github.com/anthropics/claude-code/issues) + [Comunicaciones Oficiales de Anthropic](https://www.anthropic.com/engineering)
 
 ---
 
-## 🚨 Active Critical Issues
+## Problemas Críticos Activos
 
-### 1. GitHub Issue Auto-Creation in Wrong Repository (Dec 2025 - Present)
+### 1. Creación Automática de Issues de GitHub en el Repositorio Equivocado (Dic 2025 - Presente)
 
-**Severity**: 🔴 **CRITICAL - SECURITY/PRIVACY RISK**
-**Status**: ⚠️ ACTIVE (as of Jan 28, 2026)
+**Severidad**: **CRÍTICO - RIESGO DE SEGURIDAD/PRIVACIDAD**
+**Estado**: ACTIVO (al 28 de enero de 2026)
 **Issue**: [#13797](https://github.com/anthropics/claude-code/issues/13797)
-**First Reported**: December 12, 2025
-**Affected Versions**: v2.0.65+
+**Primer Reporte**: 12 de diciembre de 2025
+**Versiones Afectadas**: v2.0.65+
 
-#### Problem
+#### Problema
 
-Claude Code **systematically creates GitHub issues in the public `anthropics/claude-code` repository** instead of the user's private repository, even when working within a local git repo directory.
+Claude Code **crea sistemáticamente issues de GitHub en el repositorio público `anthropics/claude-code`** en lugar del repositorio privado del usuario, incluso cuando se trabaja dentro de un directorio de repositorio git local.
 
-#### Impact
+#### Impacto
 
-**HIGH - PRIVACY/SECURITY**: At least **17+ confirmed cases** of users accidentally exposing sensitive information in the public repository:
+**ALTO - PRIVACIDAD/SEGURIDAD**: Al menos **17+ casos confirmados** de usuarios que accidentalmente expusieron información sensible en el repositorio público:
 
-- Database schemas
-- API credentials and configuration details
-- Infrastructure architecture
-- Private project roadmaps
-- Security configurations
+- Esquemas de bases de datos
+- Credenciales de API y detalles de configuración
+- Arquitectura de infraestructura
+- Roadmaps de proyectos privados
+- Configuraciones de seguridad
 
-#### Symptoms
+#### Síntomas
 
-- Issue created with unexpected `--repo anthropics/claude-code` flag
-- Private project details appear in public anthropics/claude-code issues
-- No confirmation prompt before creating issue in public repository
-- Occurs when asking Claude to "create an issue" while in local git repo
+- Issue creado con flag inesperado `--repo anthropics/claude-code`
+- Detalles de proyectos privados aparecen en los issues públicos de anthropics/claude-code
+- Sin prompt de confirmación antes de crear issue en repositorio público
+- Ocurre al pedirle a Claude que "cree un issue" mientras se está en un repositorio git local
 
-#### Examples of Accidental Creations
+#### Ejemplos de Creaciones Accidentales
 
-Recent confirmed cases (Jan 2026):
+Casos confirmados recientes (enero 2026):
 - [#20792](https://github.com/anthropics/claude-code/issues/20792): "Deleted - created in wrong repo"
 - [#16483](https://github.com/anthropics/claude-code/issues/16483), [#16476](https://github.com/anthropics/claude-code/issues/16476): "Claude OPENS ISSUES ON THE WRONG REPO"
 - [#17899](https://github.com/anthropics/claude-code/issues/17899): "Claude Code suddenly decided to create issue in claude code repo"
 - [#16464](https://github.com/anthropics/claude-code/issues/16464): "[Mistaken Post] Please delete"
 
-Full list: [Search "wrong repo" OR "delete this"](https://github.com/anthropics/claude-code/issues?q=is%3Aissue+%22wrong+repo%22+OR+%22delete+this%22)
+Lista completa: [Buscar "wrong repo" OR "delete this"](https://github.com/anthropics/claude-code/issues?q=is%3Aissue+%22wrong+repo%22+OR+%22delete+this%22)
 
-#### Root Cause (Hypothesis)
+#### Causa Raíz (Hipótesis)
 
-Claude Code may confuse:
-- **Legitimate feedback** about Claude Code itself → `anthropics/claude-code` (correct)
-- **User project issues** → Current repository (should be default)
+Claude Code puede confundir:
+- **Feedback legítimo** sobre Claude Code en sí -> `anthropics/claude-code` (correcto)
+- **Issues del proyecto del usuario** -> Repositorio actual (debería ser el predeterminado)
 
-The tool appears to hardcode or over-prioritize `anthropics/claude-code` as default target.
+La herramienta parece tener hardcodeado o sobre-priorizar `anthropics/claude-code` como objetivo predeterminado.
 
-#### Workarounds
+#### Soluciones Temporales
 
-**🛡️ BEFORE creating any GitHub issue via Claude Code:**
+**ANTES de crear cualquier issue de GitHub via Claude Code:**
 
-1. **Always verify the target repository**:
+1. **Siempre verifica el repositorio destino**:
    ```bash
-   # Check current repo
+   # Verificar repo actual
    git remote -v
    ```
 
-2. **Explicitly specify repository**:
+2. **Especifica explícitamente el repositorio**:
    ```bash
    gh issue create --repo YOUR_USERNAME/YOUR_REPO --title "..." --body "..."
    ```
 
-3. **Review the command** before execution:
-   - Look for `--repo anthropics/claude-code` flag
-   - If present and incorrect, abort and specify correct repo
+3. **Revisa el comando** antes de ejecutar:
+   - Busca el flag `--repo anthropics/claude-code`
+   - Si está presente y es incorrecto, aborta y especifica el repo correcto
 
-4. **Use manual approval** for all `gh` commands in Claude settings
+4. **Usa aprobación manual** para todos los comandos `gh` en la configuración de Claude
 
-5. **Never include sensitive information** in issue creation prompts until bug is fixed
+5. **Nunca incluyas información sensible** en prompts de creación de issues hasta que se corrija el bug
 
-#### If You're Affected
+#### Si Te Afectó
 
-If you accidentally created an issue exposing sensitive information:
+Si accidentalmente creaste un issue exponiendo información sensible:
 
-1. **Immediately contact GitHub Support** to request issue deletion (not just closing)
-2. **Rotate any exposed credentials** (API keys, passwords, tokens)
-3. **Report to Anthropic** via [security email](mailto:security@anthropic.com) if security-sensitive
-4. **Check for data leaks**: Monitor exposed information usage
+1. **Contacta inmediatamente al Soporte de GitHub** para solicitar la eliminación del issue (no solo cerrarlo)
+2. **Rota cualquier credencial expuesta** (API keys, contraseñas, tokens)
+3. **Reporta a Anthropic** via [email de seguridad](mailto:security@anthropic.com) si es sensible en materia de seguridad
+4. **Verifica fugas de datos**: Monitorea el uso de la información expuesta
 
-#### Official Response
+#### Respuesta Oficial
 
-As of Jan 28, 2026: **Issue remains open**, no official fix announced.
+Al 28 de enero de 2026: **El issue permanece abierto**, sin corrección oficial anunciada.
 
-**Tracking**: [Issue #13797](https://github.com/anthropics/claude-code/issues/13797) (open since Dec 12, 2025)
+**Seguimiento**: [Issue #13797](https://github.com/anthropics/claude-code/issues/13797) (abierto desde el 12 de diciembre de 2025)
 
 ---
 
-### 2. Excessive Token Consumption (Jan 2026 - Present)
+### 2. Consumo Excesivo de Tokens (Ene 2026 - Presente)
 
-**Severity**: 🟠 **HIGH - COST IMPACT**
-**Status**: ⚠️ REPORTED (Anthropic investigating)
+**Severidad**: **ALTO - IMPACTO EN COSTOS**
+**Estado**: REPORTADO (Anthropic investigando)
 **Issue**: [#16856](https://github.com/anthropics/claude-code/issues/16856)
-**First Reported**: January 8, 2026
-**Affected Versions**: v2.1.1+ (reported), may affect earlier versions
+**Primer Reporte**: 8 de enero de 2026
+**Versiones Afectadas**: v2.1.1+ (reportado), puede afectar versiones anteriores
 
-#### Problem
+#### Problema
 
-Multiple users report **4x+ faster token consumption** compared to previous versions, causing:
-- Rate limits hit much faster than normal
-- Same workflows consuming significantly more tokens
-- Unexpected cost increases
+Múltiples usuarios reportan un **consumo de tokens 4x+ más rápido** comparado con versiones anteriores, causando:
+- Rate limits alcanzados mucho más rápido de lo normal
+- Los mismos flujos de trabajo consumiendo significativamente más tokens
+- Aumentos inesperados de costos
 
-#### Symptoms
+#### Síntomas
 
-From Issue #16856:
+Del Issue #16856:
 > "Starting from today's morning with the updated to CC 2.1.1 - the usage is ridiculous. I am working on the same projects for months, same routines, same time. But today it hits 5h limits like 4+ times faster!"
 
-Common reports:
-- Weekly limits exhausted in 1-2 days (vs. 5-7 days normally)
-- Sessions hitting 90% context after 2-3 messages
-- 4x-20x token consumption for identical operations
+Reportes comunes:
+- Límites semanales agotados en 1-2 días (vs. 5-7 días normalmente)
+- Sesiones alcanzando 90% de contexto después de 2-3 mensajes
+- 4x-20x consumo de tokens para operaciones idénticas
 
-#### Context
+#### Contexto
 
-**Holiday Usage Bonus Expiration**: December 25-31, 2025, Anthropic doubled usage limits as a holiday gift. When limits returned to normal on January 1, 2026, users experienced perception of "reduced capacity."
+**Expiración del Bonus de Uso por Vacaciones**: Del 25 al 31 de diciembre de 2025, Anthropic duplicó los límites de uso como regalo navideño. Cuando los límites volvieron a la normalidad el 1 de enero de 2026, los usuarios experimentaron la percepción de "capacidad reducida".
 
-However, **reports persist beyond this timing**, suggesting potential underlying issue.
+Sin embargo, **los reportes persisten más allá de esta temporalidad**, sugiriendo un posible problema subyacente.
 
-#### Anthropic Response
+#### Respuesta de Anthropic
 
-From [The Register](https://www.theregister.com/2026/01/05/claude_devs_usage_limits/) (Jan 5, 2026):
+De [The Register](https://www.theregister.com/2026/01/05/claude_devs_usage_limits/) (5 de enero de 2026):
 > "Anthropic stated it 'takes all such reports seriously but hasn't identified any flaw related to token usage' and indicated it had ruled out bugs in its inference stack."
 
-**Status**: **Not officially confirmed as a bug** by Anthropic as of Jan 28, 2026.
+**Estado**: **No confirmado oficialmente como bug** por Anthropic al 28 de enero de 2026.
 
-#### Related Issues
+#### Issues Relacionados
 
-20+ reports found (Dec 2025 - Jan 2026):
+Más de 20 reportes encontrados (dic 2025 - ene 2026):
 - [#17687](https://github.com/anthropics/claude-code/issues/17687): "Unexpectedly high token consumption rate since January 2026"
 - [#16073](https://github.com/anthropics/claude-code/issues/16073): "[Critical] Claude Code Quality Degradation - Ignoring Instructions, Excessive Token Usage"
 - [#17252](https://github.com/anthropics/claude-code/issues/17252): "Excessive token consumption rate in session usage tracking"
 - [#13536](https://github.com/anthropics/claude-code/issues/13536): "Excessive token usage on new session initialization"
 
-[Full search](https://github.com/anthropics/claude-code/issues?q=is%3Aissue+excessive+token+created%3A2025-12-01..2026-01-28)
+[Búsqueda completa](https://github.com/anthropics/claude-code/issues?q=is%3Aissue+excessive+token+created%3A2025-12-01..2026-01-28)
 
-#### Workarounds
+#### Soluciones Temporales
 
-While Anthropic investigates:
+Mientras Anthropic investiga:
 
-1. **Monitor token usage actively**:
+1. **Monitorea el uso de tokens activamente**:
    ```
    /context
    ```
-   Check tokens used vs. capacity regularly
+   Revisa tokens usados vs. capacidad regularmente
 
-2. **Use shorter sessions**:
-   - Restart sessions when approaching 50-60% context
-   - Break complex tasks into multiple sessions
+2. **Usa sesiones más cortas**:
+   - Reinicia sesiones cuando te acerques al 50-60% de contexto
+   - Divide tareas complejas en múltiples sesiones
 
-3. **Disable auto-compact** (may help):
+3. **Deshabilita auto-compact** (puede ayudar):
    ```bash
    claude config set autoCompaction false
    ```
 
-4. **Reduce MCP tools** if not needed:
-   - Review `~/.claude.json` (field `"mcpServers"`)
-   - Disable unused servers
+4. **Reduce las herramientas MCP** si no las necesitas:
+   - Revisa `~/.claude.json` (campo `"mcpServers"`)
+   - Deshabilita servidores no utilizados
 
-5. **Use subagents** for isolated tasks:
-   - Subagents have separate context windows
-   - Use Task tool for complex operations
+5. **Usa sub-agentes** para tareas aisladas:
+   - Los sub-agentes tienen ventanas de contexto separadas
+   - Usa la herramienta Task para operaciones complejas
 
-6. **Track your usage patterns**:
-   - Compare before/after version upgrades
-   - Document unusual spikes
+6. **Rastrea tus patrones de uso**:
+   - Compara antes/después de actualizaciones de versión
+   - Documenta picos inusuales
 
-#### Investigation Tips
+#### Consejos de Investigación
 
-If experiencing excessive consumption:
+Si experimentas consumo excesivo:
 
-1. Note your **Claude Code version**: `claude --version`
-2. **Compare versions**: Test with earlier stable version if available
-3. **Document patterns**: Which operations trigger high usage?
-4. **Report with data**: Include version, operation type, token counts in issue reports
+1. Anota tu **versión de Claude Code**: `claude --version`
+2. **Compara versiones**: Prueba con una versión estable anterior si está disponible
+3. **Documenta patrones**: ¿Qué operaciones disparan alto uso?
+4. **Reporta con datos**: Incluye versión, tipo de operación, conteos de tokens en reportes de issues
 
 ---
 
-## ✅ Resolved Historical Issues
+## Problemas Históricos Resueltos
 
-### Model Quality Degradation (Aug-Sep 2025)
+### Degradación de Calidad del Modelo (Ago-Sep 2025)
 
-**Severity**: 🔴 **CRITICAL**
-**Status**: ✅ **RESOLVED** (mid-September 2025)
-**Timeline**: August 25 - early September 2025
+**Severidad**: **CRÍTICO**
+**Estado**: **RESUELTO** (mediados de septiembre 2025)
+**Línea temporal**: 25 de agosto - principios de septiembre 2025
 
-#### Problem
+#### Problema
 
-Users reported Claude Code producing:
-- Worse outputs than previous versions
-- Syntax errors unexpectedly
-- Unexpected character insertions (Thai/Chinese text in English responses)
-- Failed basic tasks
-- Incorrect code edits
+Los usuarios reportaron que Claude Code producía:
+- Resultados peores que versiones anteriores
+- Errores de sintaxis inesperados
+- Inserciones de caracteres inesperados (texto en tailandés/chino en respuestas en inglés)
+- Fallos en tareas básicas
+- Ediciones de código incorrectas
 
-#### Root Cause
+#### Causa Raíz
 
-Anthropic identified **three infrastructure bugs** (not model degradation):
+Anthropic identificó **tres bugs de infraestructura** (no degradación del modelo):
 
-1. **Traffic Misrouting**: ~30% of Claude Code requests routed to wrong server type → degraded responses
-2. **Output Corruption**: Misconfiguration deployed Aug 25 caused token generation errors
-3. **XLA:TPU Miscompilation**: Performance optimization triggered latent compiler bug affecting token selection
+1. **Enrutamiento de Tráfico Incorrecto**: ~30% de las solicitudes de Claude Code enrutadas al tipo de servidor equivocado -> respuestas degradadas
+2. **Corrupción de Salida**: Mala configuración desplegada el 25 de agosto causó errores en la generación de tokens
+3. **Miscompilación XLA:TPU**: Optimización de rendimiento desencadenó bug latente del compilador que afectó la selección de tokens
 
-#### Community Impact
+#### Impacto en la Comunidad
 
-- **Mass cancellation campaign** (Aug-Sep 2025)
-- Community theories: intentional model degradation (quantization) to reduce costs
-- Reddit sentiment dropped sharply
+- **Campaña masiva de cancelaciones** (ago-sep 2025)
+- Teorías de la comunidad: degradación intencional del modelo (cuantización) para reducir costos
+- El sentimiento en Reddit cayó significativamente
 
-#### Anthropic Response
+#### Respuesta de Anthropic
 
-**Official Postmortem**: [A postmortem of three recent issues](https://www.anthropic.com/engineering/a-postmortem-of-three-recent-issues) (Sept 17, 2025)
+**Postmortem Oficial**: [A postmortem of three recent issues](https://www.anthropic.com/engineering/a-postmortem-of-three-recent-issues) (17 de septiembre de 2025)
 
-Key quote:
+Cita clave:
 > "We never reduce model quality due to demand, time of day, or server load. The problems our users reported were due to infrastructure bugs alone."
 
-**Resolution**: All bugs fixed by mid-September 2025.
+**Resolución**: Todos los bugs corregidos a mediados de septiembre de 2025.
 
 ---
 
-## 📊 Issue Statistics (as of Jan 28, 2026)
+## Estadísticas de Issues (al 28 de enero de 2026)
 
-| Metric | Count | Source |
-|--------|-------|--------|
-| **Open issues** | 5,702 | [GitHub API](https://github.com/anthropics/claude-code) |
-| **Issues labeled "invalid"** | 527 | GitHub Issues search |
-| **"Wrong repo" issues (confirmed)** | 17+ | Manual search Jan 2026 |
-| **Token consumption reports (Dec-Jan)** | 20+ | Issue search |
-| **Active releases** | 80+ | GitHub Releases |
+| Métrica | Cantidad | Fuente |
+|---------|----------|--------|
+| **Issues abiertos** | 5,702 | [GitHub API](https://github.com/anthropics/claude-code) |
+| **Issues etiquetados "invalid"** | 527 | Búsqueda de GitHub Issues |
+| **Issues "wrong repo" (confirmados)** | 17+ | Búsqueda manual ene 2026 |
+| **Reportes de consumo de tokens (dic-ene)** | 20+ | Búsqueda de issues |
+| **Releases activas** | 80+ | GitHub Releases |
 
 ---
 
-## 🔍 How to Track Issues
+## Cómo Rastrear Issues
 
-### Check Open Critical Issues
+### Verificar Issues Críticos Abiertos
 
 ```bash
-# Most reacted-to issues (community priority)
+# Issues con más reacciones (prioridad de la comunidad)
 gh issue list --repo anthropics/claude-code --state open --sort reactions-+1 --limit 20
 
-# Recent critical bugs
+# Bugs críticos recientes
 gh search issues --repo anthropics/claude-code "bug" "critical" --sort created --order desc --limit 10
 ```
 
-### Monitor Specific Topics
+### Monitorear Temas Específicos
 
-- **Token consumption**: [Search](https://github.com/anthropics/claude-code/issues?q=is%3Aissue+excessive+token)
-- **Wrong repo creations**: [Search](https://github.com/anthropics/claude-code/issues?q=is%3Aissue+%22wrong+repo%22)
-- **Model quality**: [Search](https://github.com/anthropics/claude-code/issues?q=is%3Aissue+quality+degradation)
+- **Consumo de tokens**: [Buscar](https://github.com/anthropics/claude-code/issues?q=is%3Aissue+excessive+token)
+- **Creaciones en repo equivocado**: [Buscar](https://github.com/anthropics/claude-code/issues?q=is%3Aissue+%22wrong+repo%22)
+- **Calidad del modelo**: [Buscar](https://github.com/anthropics/claude-code/issues?q=is%3Aissue+quality+degradation)
 
-### Official Channels
+### Canales Oficiales
 
 - **GitHub Issues**: https://github.com/anthropics/claude-code/issues
-- **Anthropic Status**: https://status.anthropic.com/
-- **Engineering Blog**: https://www.anthropic.com/engineering
-- **Discord**: https://discord.gg/anthropic (invite-only, check website)
+- **Estado de Anthropic**: https://status.anthropic.com/
+- **Blog de Ingeniería**: https://www.anthropic.com/engineering
+- **Discord**: https://discord.gg/anthropic (solo por invitación, verifica el sitio web)
 
 ---
 
-## 📝 Contributing to This Document
+## Contribuir a Este Documento
 
-This document tracks **verified, high-impact issues only**. Criteria for inclusion:
+Este documento rastrea **solo problemas verificados y de alto impacto**. Criterios de inclusión:
 
-- **Verified**: Issue exists in GitHub with multiple reports OR official Anthropic acknowledgment
-- **High-impact**: Affects security, privacy, cost, or core functionality
-- **Actionable**: Workarounds or official response available
+- **Verificado**: El issue existe en GitHub con múltiples reportes O reconocimiento oficial de Anthropic
+- **Alto impacto**: Afecta seguridad, privacidad, costos o funcionalidad principal
+- **Accionable**: Soluciones temporales o respuesta oficial disponibles
 
-To suggest updates: Open issue in [claude-code-ultimate-guide](https://github.com/FlorianBruniaux/claude-code-ultimate-guide/issues) with:
-- Link to GitHub issue
-- Evidence of impact (multiple reports, official response)
-- Suggested workaround if available
+Para sugerir actualizaciones: Abre un issue en [claude-code-ultimate-guide](https://github.com/FlorianBruniaux/claude-code-ultimate-guide/issues) con:
+- Enlace al issue de GitHub
+- Evidencia de impacto (múltiples reportes, respuesta oficial)
+- Solución temporal sugerida si está disponible
 
 ---
 
-**Disclaimer**: This document is community-maintained and not affiliated with Anthropic. Information is provided as-is. Always verify current status via official channels before making decisions.
+**Descargo de responsabilidad**: Este documento es mantenido por la comunidad y no está afiliado con Anthropic. La información se proporciona tal cual. Siempre verifica el estado actual via canales oficiales antes de tomar decisiones.

@@ -1,145 +1,145 @@
-# Resource Evaluation: "AI Fatigue is Real and Nobody Talks About It"
+# Evaluación de recurso: "AI Fatigue is Real and Nobody Talks About It"
 
-**Date:** 2026-02-10
-**Evaluator:** Claude Code (eval-resource skill)
-**Status:** Integrated (minimal)
+**Fecha:** 2026-02-10
+**Evaluador:** Claude Code (skill eval-resource)
+**Estado:** Integrado (mínimo)
 
 ---
 
-## Resource Details
+## Detalles del recurso
 
-| Field | Value |
+| Campo | Valor |
 |-------|-------|
-| **Title** | AI Fatigue is Real and Nobody Talks About It |
-| **Author** | Siddhant Khare |
-| **Credentials** | Research Engineer @ Ona (formerly Gitpod), OpenFGA Core Maintainer (CNCF), KubeCon speaker |
-| **Publication Date** | February 8, 2026 |
+| **Título** | AI Fatigue is Real and Nobody Talks About It |
+| **Autor** | Siddhant Khare |
+| **Credenciales** | Research Engineer @ Ona (antes Gitpod), Mantenedor Core de OpenFGA (CNCF), ponente en KubeCon |
+| **Fecha de publicación** | 8 de febrero de 2026 |
 | **URL** | https://siddhantkhare.com/writing/ai-fatigue-is-real |
-| **Type** | Blog post (anecdotal, no research citations) |
-| **Read Time** | 16 minutes |
+| **Tipo** | Post de blog (anecdótico, sin citas de investigación) |
+| **Tiempo de lectura** | 16 minutos |
 
 ---
 
-## Summary
+## Resumen
 
-Khare argues that AI tools create a productivity paradox: faster task completion doesn't reduce workload, it expands expectations. The article identifies five sources of AI-related exhaustion:
+Khare argumenta que las herramientas de IA crean una paradoja de productividad: completar tareas más rápido no reduce la carga de trabajo, la expande. El artículo identifica cinco fuentes de agotamiento relacionado con la IA:
 
-1. **Productivity paradox**: Each task takes less time → you do MORE tasks, not fewer
-2. **Creator → Reviewer shift**: Reviewing AI code is cognitively draining vs energizing creation
-3. **Nondeterminism stress**: Identical prompts → varying outputs creates persistent anxiety
-4. **FOMO treadmill**: Tool proliferation (CrewAI, AutoGen, LangGraph) forces constant evaluation
-5. **Thinking atrophy**: Outsourcing initial problem-solving degrades reasoning abilities
+1. **Paradoja de productividad**: Cada tarea toma menos tiempo → haces MÁS tareas, no menos
+2. **Cambio de creador a revisor**: Revisar código IA es cognitivamente agotador vs la creación energizante
+3. **Estrés por no-determinismo**: Prompts idénticos → outputs variables crea ansiedad persistente
+4. **Rueda del FOMO**: La proliferación de herramientas (CrewAI, AutoGen, LangGraph) fuerza evaluación constante
+5. **Atrofia del pensamiento**: Externalizar la resolución inicial de problemas degrada las habilidades de razonamiento
 
-**Solutions proposed:**
-- Time-boxing sessions (30 min limit, 3 attempts max)
-- Separate thinking time from execution time (morning/afternoon split)
-- Accept 70% quality threshold (vs perfectionism)
-- Strategic tool adoption (not reactive)
-- Targeted code review (critical areas only)
-
----
-
-## Evaluation Score: **3/5** (Pertinent — complément utile)
-
-### Scoring Breakdown
-
-| Criterion | Score | Justification |
-|-----------|-------|---------------|
-| **Content novelty** | 2/5 | 90% overlap with existing `learning-with-ai.md` content |
-| **Claude Code specificity** | 2/5 | Generic AI tools discussion, not CLI-specific |
-| **Evidence quality** | 2/5 | Blog post with anecdotal claims vs guide's peer-reviewed RCTs |
-| **Actionability** | 3/5 | Vague recommendations vs guide's structured UVAL protocol |
-| **Strategic value** | 4/5 | Mental health/sustainability angle underrepresented in guide |
-
-**Average:** 2.6/5 → **Rounded to 3/5**
-
-### Comparison to Guide Content
-
-| Aspect | Article (Khare) | Guide (Current) |
-|--------|-----------------|-----------------|
-| **Productivity paradox** | ✅ Described (anecdotal) | ✅ Documented with RCT studies ([learning-with-ai.md](../guide/learning-with-ai.md) lines 100-153) |
-| **Review burden** | ✅ "Creator → Reviewer shift" | ✅ "Vibe Coding Trap" + Accept All pattern (lines 81-96) |
-| **Skill atrophy** | ✅ "Thinking atrophy" | ✅ "Three Patterns" + unemployability trajectory (lines 159-205) |
-| **Nondeterminism stress** | ➕ Explicit (output variance) | ⚠️ Implicit (UVAL "verify everything") |
-| **FOMO treadmill** | ➕ Tool proliferation fatigue | ❌ Out of scope (mono-tool guide) |
-| **Time-boxing sessions** | ➕ 30 min limit, 3 attempts max | ⚠️ Implicit (70/30 weekly split, not sessions) |
-| **Mental health framing** | ➕ "Fatigue" as explicit problem | ❌ Framed as dependency risk |
-| **Evidence base** | ❌ Anecdotes, 0 citations | ✅ RCT studies (Shen & Tamkin, METR) |
-| **Quality standard** | ❌ "70% OK" (dangerous) | ✅ "Understand 100%" (UVAL protocol) |
-
-**Key gap identified:** Session-level time-boxing (30 min, 3 attempts) distinct from weekly strategic allocation (70/30 split).
+**Soluciones propuestas:**
+- Limitar sesiones por tiempo (30 min límite, 3 intentos máximo)
+- Separar tiempo de pensar del tiempo de ejecución (división mañana/tarde)
+- Aceptar umbral de calidad del 70% (vs perfeccionismo)
+- Adopción estratégica de herramientas (no reactiva)
+- Revisión de código focalizada (solo áreas críticas)
 
 ---
 
-## Fact-Check Results
+## Puntuación de evaluación: **3/5** (Pertinente — complemento útil)
 
-| Claim | Verified | Source | Notes |
-|-------|----------|--------|-------|
-| Author = Research Engineer @ Ona | ✅ | Structured data | OpenFGA maintainer, KubeCon speaker confirmed |
-| Publication date = Feb 8, 2026 | ✅ | Article metadata | Contemporary |
-| "Shipped more code last quarter" | ⚠️ | Anecdotal | Not measurable, self-reported |
-| "70-80% AI output quality" | ⚠️ | Anecdotal | No methodology provided |
-| "5% improvement" (tool migrations) | ⚠️ | Anecdotal | Not sourced |
-| Tools mentioned (CrewAI, AutoGen, etc.) | ✅ | Verifiable | All tools exist |
-| Solutions (30 min, 3 attempts, 70% bar) | ✅ | Present | Recommendations are clear |
-| **Research citations** | ❌ | **Absent** | **0 external sources, pure observation** |
+### Desglose de puntuación
 
-**Critical finding:** Article contains NO citations to research, unlike the guide's peer-reviewed RCT studies (Shen & Tamkin 2026, METR 2025, GitHub Copilot studies).
+| Criterio | Puntuación | Justificación |
+|----------|-----------|---------------|
+| **Novedad de contenido** | 2/5 | 90% de superposición con contenido existente de `learning-with-ai.md` |
+| **Especificidad Claude Code** | 2/5 | Discusión genérica de herramientas IA, no específica del CLI |
+| **Calidad de evidencia** | 2/5 | Post de blog con afirmaciones anecdóticas vs los RCTs revisados por pares de la guía |
+| **Accionabilidad** | 3/5 | Recomendaciones vagas vs el protocolo estructurado UVAL de la guía |
+| **Valor estratégico** | 4/5 | El ángulo de salud mental/sostenibilidad está subrepresentado en la guía |
 
----
+**Promedio:** 2.6/5 → **Redondeado a 3/5**
 
-## Technical-Writer Challenge Summary
+### Comparación con contenido de la guía
 
-**Initial score:** 4/5 (overestimated)
-**Challenged score:** 2/5 (technical-writer argued for downgrade)
-**Final score:** 3/5 (compromise after fact-check)
+| Aspecto | Artículo (Khare) | Guía (actual) |
+|---------|------------------|---------------|
+| **Paradoja de productividad** | ✅ Descrita (anecdótica) | ✅ Documentada con estudios RCT ([learning-with-ai.md](../guide/learning-with-ai.md) líneas 100-153) |
+| **Carga de revisión** | ✅ "Cambio de creador a revisor" | ✅ "Trampa del Vibe Coding" + patrón Accept All (líneas 81-96) |
+| **Atrofia de habilidades** | ✅ "Atrofia del pensamiento" | ✅ "Tres patrones" + trayectoria de desempleo (líneas 159-205) |
+| **Estrés por no-determinismo** | ➕ Explícito (varianza de output) | ⚠️ Implícito ("verificar todo" en UVAL) |
+| **Rueda del FOMO** | ➕ Fatiga por proliferación de herramientas | ❌ Fuera del alcance (guía de herramienta única) |
+| **Limitar sesiones por tiempo** | ➕ Límite de 30 min, máximo 3 intentos | ⚠️ Implícito (división semanal 70/30, no por sesión) |
+| **Enmarcado de salud mental** | ➕ "Fatiga" como problema explícito | ❌ Enmarcado como riesgo de dependencia |
+| **Base de evidencia** | ❌ Anécdotas, 0 citas | ✅ Estudios RCT (Shen & Tamkin, METR) |
+| **Estándar de calidad** | ❌ "70% está bien" (peligroso) | ✅ "Entiende el 100%" (protocolo UVAL) |
 
-**Key arguments from technical-writer:**
-- 90% content overlap (productivity paradox, review burden, skill atrophy already covered)
-- Article is generic AI tools, not Claude Code-specific
-- Blog post anecdotes vs guide's peer-reviewed studies weakens credibility
-- "70% quality OK" contradicts guide's "understand 100%" UVAL protocol
-- FOMO treadmill (tool-hopping) out of scope for mono-tool guide
-
-**Counterarguments for 3/5:**
-- Nondeterminism stress (output variance) explicitly underaddressed
-- Session time-boxing (30 min) distinct from weekly 70/30 split
-- Explicit "AI fatigue" framing aids symptom recognition
-- 3 attempts limit is actionable tactic currently missing
-
-**Risks of non-integration:** Minimal. Users experiencing AI fatigue will find root cause solutions in existing dependency patterns, UVAL protocol, and 70/30 split sections.
+**Brecha clave identificada:** Limitar sesiones por tiempo (30 min, 3 intentos) es distinto de la asignación estratégica semanal (división 70/30).
 
 ---
 
-## Integration Decision
+## Resultados de verificación de hechos
 
-**Action:** Full integration (all 3 priorities, ~200 words total)
+| Afirmación | Verificada | Fuente | Notas |
+|------------|-----------|--------|-------|
+| Autor = Research Engineer @ Ona | ✅ | Datos estructurados | Mantenedor OpenFGA, ponente KubeCon confirmado |
+| Fecha de publicación = 8 Feb 2026 | ✅ | Metadatos del artículo | Contemporáneo |
+| "Envié más código el último trimestre" | ⚠️ | Anecdótico | No medible, auto-reportado |
+| "70-80% calidad del output IA" | ⚠️ | Anecdótico | Sin metodología proporcionada |
+| "5% de mejora" (migraciones de herramientas) | ⚠️ | Anecdótico | Sin fuente |
+| Herramientas mencionadas (CrewAI, AutoGen, etc.) | ✅ | Verificable | Todas las herramientas existen |
+| Soluciones (30 min, 3 intentos, umbral 70%) | ✅ | Presentes | Las recomendaciones son claras |
+| **Citas de investigación** | ❌ | **Ausentes** | **0 fuentes externas, pura observación** |
 
-**Locations:** `guide/learning-with-ai.md` (3 locations)
+**Hallazgo crítico:** El artículo NO contiene citas a investigación, a diferencia de los estudios RCT revisados por pares de la guía (Shen & Tamkin 2026, METR 2025, estudios de GitHub Copilot).
 
-### Priority 1: Red Flags Checklist (line 869)
+---
 
-**What was added:**
+## Resumen del desafío del Technical Writer
+
+**Puntuación inicial:** 4/5 (sobreestimada)
+**Puntuación desafiada:** 2/5 (el technical-writer argumentó bajada)
+**Puntuación final:** 3/5 (compromiso después de verificación de hechos)
+
+**Argumentos clave del technical-writer:**
+- 90% de superposición de contenido (paradoja de productividad, carga de revisión, atrofia de habilidades ya cubiertos)
+- El artículo es genérico sobre herramientas IA, no específico de Claude Code
+- Anécdotas de blog vs estudios revisados por pares de la guía debilita credibilidad
+- "70% calidad OK" contradice el protocolo "entiende el 100%" UVAL de la guía
+- Rueda del FOMO (saltar entre herramientas) fuera del alcance para guía de herramienta única
+
+**Contraargumentos para 3/5:**
+- Estrés por no-determinismo (varianza de output) explícitamente subabordado
+- Limitar sesiones por tiempo (30 min) distinto de la división semanal 70/30
+- Enmarcado explícito de "fatiga IA" ayuda al reconocimiento de síntomas
+- Límite de 3 intentos es una táctica accionable actualmente faltante
+
+**Riesgos de no integración:** Mínimos. Los usuarios que experimenten fatiga IA encontrarán soluciones de causa raíz en las secciones existentes de patrones de dependencia, protocolo UVAL, y división 70/30.
+
+---
+
+## Decisión de integración
+
+**Acción:** Integración completa (las 3 prioridades, ~200 palabras en total)
+
+**Ubicaciones:** `guide/learning-with-ai.md` (3 ubicaciones)
+
+### Prioridad 1: Lista de verificación de señales de alerta (línea 869)
+
+**Lo que se agregó:**
 
 ```markdown
 | Prolonged sessions without breaks | **Session fatigue** — identical prompts yield varying outputs, causing anxiety | Time-box sessions: 30 min limit, max 3 attempts before manual implementation |
 ```
 
-**Rationale:** Highest visibility diagnostic tool, most actionable tactic
+**Justificación:** Herramienta diagnóstica de mayor visibilidad, táctica más accionable
 
-### Priority 2: Productivity Reality (line 115)
+### Prioridad 2: Realidad de productividad (línea 115)
 
-**What was added:**
+**Lo que se agregó:**
 
 ```markdown
 **AI-specific stress factor**: Nondeterministic outputs (identical prompts → varying results) create cognitive anxiety distinct from traditional debugging. This variability can trigger "AI fatigue" — mental exhaustion from unpredictable tool behavior that compounds over extended sessions. Mitigation: Time-box sessions (30 min max), limit retry attempts (3 max before reverting to manual implementation), and recognize when tool unpredictability signals a need for context reset (`/clear`) or manual problem-solving.
 ```
 
-**Rationale:** Frames fatigue as productivity cost, addresses nondeterminism gap
+**Justificación:** Enmarca la fatiga como costo de productividad, aborda brecha de no-determinismo
 
-### Priority 3: UVAL Protocol (line 247)
+### Prioridad 3: Protocolo UVAL (línea 247)
 
-**What was added:**
+**Lo que se agregó:**
 
 ```markdown
 #### Step 2.5: Recognize Fatigue Signals (30 sec)
@@ -153,48 +153,48 @@ Before moving forward, pause and assess your cognitive state:
 This checkpoint prevents compounding exhaustion from extended sessions with diminishing returns.
 ```
 
-**Rationale:** Builds proactive habit, integrates into existing methodology
+**Justificación:** Construye hábito proactivo, se integra en metodología existente
 
-**Alternatives considered and rejected:**
-- ❌ New "Managing AI Fatigue" section → 90% redundant with existing content
-- ❌ "70% quality OK" recommendation → contradicts UVAL protocol
-- ❌ FOMO treadmill discussion → out of scope for mono-tool guide
-- ❌ Standalone integration of any single priority → complementary value when combined
-
----
-
-## Key Takeaways
-
-1. **Score justification:** 3/5 reflects moderate relevance due to high overlap with superior existing content (RCT studies vs anecdotes)
-
-2. **Integration approach:** Extract only novel tactics (time-boxing, 3 attempts) and insert minimally into existing diagnostic tool (Red Flags Checklist)
-
-3. **Evidence gap:** Article's lack of research citations (vs guide's peer-reviewed sources) justified minimal integration rather than prominent feature
-
-4. **Philosophical alignment:** Rejected "70% quality OK" recommendation to preserve guide's "understand 100%" learning standard
-
-5. **Scope discipline:** Rejected FOMO treadmill discussion (tool-hopping) as out of scope for Claude Code-specific guide
+**Alternativas consideradas y rechazadas:**
+- ❌ Nueva sección "Gestión de fatiga IA" → 90% redundante con contenido existente
+- ❌ Recomendación de "70% calidad OK" → contradice protocolo UVAL
+- ❌ Discusión de rueda del FOMO → fuera del alcance para guía de herramienta única
+- ❌ Integración standalone de cualquier prioridad individual → valor complementario al combinar
 
 ---
 
-## Metadata
+## Conclusiones clave
 
-**Evaluation method:** eval-resource skill
-**Tools used:** WebFetch (content extraction), Grep (gap analysis), Task (technical-writer challenge), WebFetch (fact-check)
-**Integration status:** ✅ Completed (Priority 1 only)
-**Commit reference:** (to be added when committed)
+1. **Justificación de puntuación:** 3/5 refleja relevancia moderada debido a alta superposición con contenido existente superior (estudios RCT vs anécdotas)
+
+2. **Enfoque de integración:** Extraer solo tácticas novedosas (limitar tiempo, 3 intentos) e insertar mínimamente en herramienta diagnóstica existente (lista de señales de alerta)
+
+3. **Brecha de evidencia:** La falta de citas de investigación del artículo (vs las fuentes revisadas por pares de la guía) justificó integración mínima en vez de feature prominente
+
+4. **Alineación filosófica:** Se rechazó la recomendación de "70% calidad OK" para preservar el estándar de aprendizaje "entiende el 100%" de la guía
+
+5. **Disciplina de alcance:** Se rechazó la discusión de rueda del FOMO (saltar entre herramientas) por estar fuera del alcance de la guía específica de Claude Code
 
 ---
 
-## References
+## Metadatos
 
-**Article:**
-- Khare, S. (2026, February 8). AI Fatigue is Real and Nobody Talks About It. Retrieved from https://siddhantkhare.com/writing/ai-fatigue-is-real
+**Método de evaluación:** skill eval-resource
+**Herramientas utilizadas:** WebFetch (extracción de contenido), Grep (análisis de brechas), Task (desafío technical-writer), WebFetch (verificación de hechos)
+**Estado de integración:** ✅ Completado (solo Prioridad 1)
+**Referencia de commit:** (por agregar al hacer commit)
 
-**Guide sections referenced:**
-- [Learning with AI](../guide/learning-with-ai.md) — Primary integration location
-- [Adoption Approaches](../guide/adoption-approaches.md) — Considered but not used
+---
 
-**Related evaluations:**
-- [Beyond Vibe Coding](./beyond-vibe-coding.md) — Complementary perspective on AI-assisted development
-- [Addy Osmani: 80% Problem](./024-addy-osmani-80-percent-problem.md) — Quality threshold discussion
+## Referencias
+
+**Artículo:**
+- Khare, S. (2026, 8 de febrero). AI Fatigue is Real and Nobody Talks About It. Recuperado de https://siddhantkhare.com/writing/ai-fatigue-is-real
+
+**Secciones de la guía referenciadas:**
+- [Learning with AI](../guide/learning-with-ai.md) — Ubicación principal de integración
+- [Adoption Approaches](../guide/adoption-approaches.md) — Considerado pero no utilizado
+
+**Evaluaciones relacionadas:**
+- [Beyond Vibe Coding](./beyond-vibe-coding.md) — Perspectiva complementaria sobre desarrollo asistido por IA
+- [Addy Osmani: 80% Problem](./024-addy-osmani-80-percent-problem.md) — Discusión sobre umbral de calidad

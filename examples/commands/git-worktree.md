@@ -1,39 +1,39 @@
 ---
 name: git-worktree
-description: "Create isolated git worktrees for feature development without switching branches"
+description: "Crear git worktrees aislados para desarrollo de features sin cambiar de branch"
 ---
 
-# Git Worktree Setup
+# Configuración de Git Worktree
 
-Create isolated git worktrees for feature development without switching branches.
+Crea git worktrees aislados para desarrollo de features sin cambiar de branch.
 
-**Core principle:** Smart directory selection + symlink optimization + background verification = fast, reliable isolation.
+**Principio fundamental:** Selección inteligente de directorio + optimización de symlinks + verificación en segundo plano = aislamiento rápido y confiable.
 
-**Requires:** Git 2.5.0+ (July 2015)
+**Requiere:** Git 2.5.0+ (Julio 2015)
 
-**Companion commands:** [`/git-worktree-status`](./git-worktree-status.md) | [`/git-worktree-remove`](./git-worktree-remove.md) | [`/git-worktree-clean`](./git-worktree-clean.md)
+**Comandos complementarios:** [`/git-worktree-status`](./git-worktree-status.md) | [`/git-worktree-remove`](./git-worktree-remove.md) | [`/git-worktree-clean`](./git-worktree-clean.md)
 
-## Process
+## Proceso
 
-1. **Validate Branch Name**: Check naming convention and conflicts
-2. **Check Existing Directories**: `.worktrees/` or `worktrees/`
-3. **Verify .gitignore**: Ensure worktree dir is ignored
-4. **Create Worktree**: `git worktree add`
-5. **Symlink Dependencies**: Reuse `node_modules/` from main worktree
-6. **Detect Database Provider**: Check for DB branching capability
-7. **Install Dependencies**: Auto-detect package manager (if not symlinking)
-8. **Run Background Verification**: Type check + tests in background
-9. **Report Location**: Confirm ready with status
+1. **Validar Nombre del Branch**: Verificar convención de nombres y conflictos
+2. **Verificar Directorios Existentes**: `.worktrees/` o `worktrees/`
+3. **Verificar .gitignore**: Asegurar que el directorio de worktree esté ignorado
+4. **Crear Worktree**: `git worktree add`
+5. **Symlink de Dependencias**: Reutilizar `node_modules/` del worktree principal
+6. **Detectar Proveedor de Base de Datos**: Verificar capacidad de branching de BD
+7. **Instalar Dependencias**: Auto-detectar package manager (si no se usa symlink)
+8. **Ejecutar Verificación en Segundo Plano**: Type check + tests en background
+9. **Reportar Ubicación**: Confirmar listo con estado
 
 ## Flags
 
-| Flag | Effect |
+| Flag | Efecto |
 |------|--------|
-| `--fast` | Skip dependency install and baseline tests |
-| `--isolated` | Fresh `node_modules` install (no symlink) |
-| `--skip-install` | Skip dependency install, keep baseline tests |
+| `--fast` | Omitir instalación de dependencias y tests de línea base |
+| `--isolated` | Instalación fresca de `node_modules` (sin symlink) |
+| `--skip-install` | Omitir instalación de dependencias, mantener tests de línea base |
 
-## Branch Name Validation
+## Validación de Nombre de Branch
 
 ```bash
 # Auto-prefix based on naming convention
@@ -51,9 +51,9 @@ echo "$BRANCH_NAME" | grep -qE '^[a-zA-Z0-9/_-]+$' || exit 1
 git show-ref --verify --quiet "refs/heads/$BRANCH_NAME" && echo "Branch already exists" && exit 1
 ```
 
-## Directory Selection
+## Selección de Directorio
 
-### Priority Order
+### Orden de Prioridad
 
 ```bash
 # 1. Check existing directories
@@ -66,25 +66,25 @@ grep -i "worktree.*director" CLAUDE.md 2>/dev/null
 # 3. Ask user if neither exists
 ```
 
-**If both exist:** `.worktrees/` wins.
+**Si ambos existen:** `.worktrees/` gana.
 
-## Safety Verification
+## Verificación de Seguridad
 
-**For project-local directories:**
+**Para directorios locales del proyecto:**
 
 ```bash
 # Check if directory in .gitignore
 grep -q "^\.worktrees/$" .gitignore || grep -q "^worktrees/$" .gitignore
 ```
 
-**If NOT in .gitignore:**
-1. Add line to .gitignore
-2. Commit the change
-3. Proceed with worktree creation
+**Si NO está en .gitignore:**
+1. Agregar línea a .gitignore
+2. Commitear el cambio
+3. Proceder con la creación del worktree
 
-**Why critical:** Prevents accidentally committing worktree contents.
+**Por qué es crítico:** Previene commitear accidentalmente el contenido del worktree.
 
-## Creation Steps
+## Pasos de Creación
 
 ```bash
 # 1. Detect project name
@@ -97,9 +97,9 @@ git worktree add .worktrees/$BRANCH_NAME -b $BRANCH_NAME
 cd .worktrees/$BRANCH_NAME
 ```
 
-## Dependency Optimization (Node.js)
+## Optimización de Dependencias (Node.js)
 
-**Default behavior:** Symlink `node_modules` from main worktree to avoid duplicate installs (~30s saved).
+**Comportamiento por defecto:** Symlink de `node_modules` desde el worktree principal para evitar instalaciones duplicadas (~30s ahorrados).
 
 ```bash
 # Symlink node_modules (default, unless --isolated)
@@ -114,12 +114,12 @@ if [ "$ISOLATED" = true ]; then
 fi
 ```
 
-**When to use `--isolated`:**
-- Schema changes requiring different package versions
-- Testing dependency upgrades
-- Debugging `node_modules` issues
+**Cuándo usar `--isolated`:**
+- Cambios de schema que requieren diferentes versiones de paquetes
+- Probar actualizaciones de dependencias
+- Depurar problemas de `node_modules`
 
-## Auto-Detect Setup (Multi-Stack)
+## Auto-Detección de Setup (Multi-Stack)
 
 ```bash
 # Node.js (if not symlinked)
@@ -138,9 +138,9 @@ if [ -f pyproject.toml ]; then poetry install; fi
 if [ -f go.mod ]; then go mod download; fi
 ```
 
-## Background Verification
+## Verificación en Segundo Plano
 
-**Instead of blocking on full test suite, run verification in background:**
+**En lugar de bloquear con la suite de tests completa, ejecuta la verificación en segundo plano:**
 
 ```bash
 # Create log directory
@@ -159,9 +159,9 @@ if [ -f package.json ]; then
 fi
 ```
 
-**With `--fast`:** Skip all verification.
+**Con `--fast`:** Omitir toda verificación.
 
-## Final Report
+## Reporte Final
 
 ```
 Worktree ready at <full-path>
@@ -173,20 +173,20 @@ Check status: /git-worktree-status
 Ready to implement <feature-name>
 ```
 
-## Database Branch Suggestion
+## Sugerencia de Branch de Base de Datos
 
-**After worktree creation, detect database provider and suggest isolation.**
+**Después de crear el worktree, detectar el proveedor de base de datos y sugerir aislamiento.**
 
-### Quick Command Reference
+### Referencia Rápida de Comandos
 
-| Provider | Suggested Command |
-|----------|-------------------|
+| Proveedor | Comando Sugerido |
+|-----------|-----------------|
 | **Neon** | `neonctl branches create --name <branch> --parent main` |
 | **PlanetScale** | `pscale branch create <db> <branch>` |
 | **Local Postgres** | `psql -c "CREATE SCHEMA <schema>;"` |
-| **Other** | Manual setup or shared DB |
+| **Otro** | Setup manual o BD compartida |
 
-**Example output:**
+**Ejemplo de salida:**
 
 ```
 Worktree created at .worktrees/feat/auth
@@ -196,9 +196,9 @@ DB Isolation: neonctl branches create --name feat-auth --parent main
    Full guide: ../workflows/database-branch-setup.md
 ```
 
-### .worktreeinclude Setup
+### Setup de .worktreeinclude
 
-**Critical for environment variables:**
+**Crítico para variables de entorno:**
 
 ```bash
 # .worktreeinclude (at project root)
@@ -208,56 +208,56 @@ DB Isolation: neonctl branches create --name feat-auth --parent main
 **/.claude/settings.local.json
 ```
 
-**Why:** Without this, `.env` files won't be copied to worktrees.
+**Por qué:** Sin esto, los archivos `.env` no se copiarán a los worktrees.
 
-### When to Create Database Branch
+### Cuándo Crear un Branch de Base de Datos
 
-| Scenario | Create Branch? |
-|----------|---------------|
-| Schema migrations | Yes |
-| Data model refactoring | Yes |
-| Bug fix (no schema change) | No |
-| Performance experiments | Yes |
+| Escenario | ¿Crear Branch? |
+|-----------|----------------|
+| Migraciones de schema | Sí |
+| Refactorización de modelo de datos | Sí |
+| Corrección de bug (sin cambio de schema) | No |
+| Experimentos de rendimiento | Sí |
 
-**See:** [Database Branch Setup Guide](../workflows/database-branch-setup.md) for complete workflows.
+**Ver:** [Guía de Setup de Branch de Base de Datos](../workflows/database-branch-setup.md) para flujos de trabajo completos.
 
-## Quick Reference
+## Referencia Rápida
 
-| Situation | Action |
+| Situación | Acción |
 |-----------|--------|
-| `.worktrees/` exists | Use it (verify .gitignore) |
-| `worktrees/` exists | Use it (verify .gitignore) |
-| Both exist | Use `.worktrees/` |
-| Neither exists | Check CLAUDE.md, then ask user |
-| Not in .gitignore | Add + commit immediately |
-| No branch prefix | Auto-prefix with `feat/` |
-| Node.js project | Symlink `node_modules` by default |
-| `--fast` flag | Skip install + tests |
-| `--isolated` flag | Fresh `node_modules` install |
-| Neon detected | Suggest `neonctl branches create` |
-| PlanetScale detected | Suggest `pscale branch create` |
-| No .worktreeinclude | Create with `.env` pattern |
+| `.worktrees/` existe | Usarlo (verificar .gitignore) |
+| `worktrees/` existe | Usarlo (verificar .gitignore) |
+| Ambos existen | Usar `.worktrees/` |
+| Ninguno existe | Verificar CLAUDE.md, luego preguntar al usuario |
+| No está en .gitignore | Agregar + commitear inmediatamente |
+| Sin prefijo de branch | Auto-prefijo con `feat/` |
+| Proyecto Node.js | Symlink de `node_modules` por defecto |
+| Flag `--fast` | Omitir instalación + tests |
+| Flag `--isolated` | Instalación fresca de `node_modules` |
+| Neon detectado | Sugerir `neonctl branches create` |
+| PlanetScale detectado | Sugerir `pscale branch create` |
+| Sin .worktreeinclude | Crear con patrón `.env` |
 
-## Common Mistakes
+## Errores Comunes
 
-**Skipping .gitignore verification**
-- Worktree contents get tracked, pollute git status
+**Omitir verificación de .gitignore**
+- El contenido del worktree queda rastreado, contamina el git status
 
-**Assuming directory location**
-- Follow priority: existing > CLAUDE.md > ask
+**Asumir la ubicación del directorio**
+- Seguir la prioridad: existente > CLAUDE.md > preguntar
 
-**Installing full node_modules in every worktree**
-- Wastes disk and time. Use symlink by default, `--isolated` only when needed
+**Instalar node_modules completo en cada worktree**
+- Desperdicia disco y tiempo. Usa symlink por defecto, `--isolated` solo cuando sea necesario
 
-**Not copying .env to worktree**
-- Symptom: Claude fails with "DATABASE_URL not found"
-- Fix: Add `.env` to `.worktreeinclude`
+**No copiar .env al worktree**
+- Síntoma: Claude falla con "DATABASE_URL not found"
+- Corrección: Agregar `.env` a `.worktreeinclude`
 
-**Using shared database for schema changes**
-- Symptom: Migration conflicts, broken dev environment
-- Fix: Create database branch before modifying schema
+**Usar base de datos compartida para cambios de schema**
+- Síntoma: Conflictos de migración, entorno de desarrollo roto
+- Corrección: Crear branch de base de datos antes de modificar el schema
 
-## Usage
+## Uso
 
 ```
 /git-worktree auth

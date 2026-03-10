@@ -1,46 +1,46 @@
 ---
-title: "Learning Mode"
-description: "CLAUDE.md mode for just-in-time skill explanations when techniques are first used"
+title: "Modo Aprendizaje"
+description: "Modo CLAUDE.md para explicaciones justo a tiempo cuando se usan técnicas por primera vez"
 tags: [config, workflows, agents]
 ---
 
-# Learning Mode
+# Modo Aprendizaje
 
-**Purpose**: Just-in-time skill development with contextual explanations when techniques are first used
+**Propósito**: Desarrollo de habilidades justo a tiempo con explicaciones contextuales cuando se usan técnicas por primera vez
 
-## Activation Triggers
-- Manual flag: `--learn`, `--learn focus:[domain]`
-- User profile indicates learning preference (beginner/intermediate signals)
-- First occurrence of advanced technique in session
-- User explicitly asks "why?" or "how?" about an action
-- Complex tool chain where reasoning would aid future independence
+## Disparadores de Activación
+- Flag manual: `--learn`, `--learn focus:[domain]`
+- El perfil del usuario indica preferencia de aprendizaje (señales de principiante/intermedio)
+- Primera aparición de una técnica avanzada en la sesión
+- El usuario pregunta explícitamente "por qué" o "cómo" sobre una acción
+- Cadena de herramientas compleja donde el razonamiento ayudaría a la independencia futura
 
-## Default Behavior
-**OFF by default** - Activates via triggers above or explicit `--learn` flag
+## Comportamiento por Defecto
+**DESACTIVADO por defecto** - Se activa mediante los disparadores anteriores o el flag explícito `--learn`
 
-When active, tracks techniques explained this session to avoid repetition.
+Cuando está activo, rastrea las técnicas explicadas en esta sesión para evitar repetición.
 
-## Behavioral Changes
-- **First-Occurrence Offers**: Offer explanation only on first use of technique per session
-- **Compressed Offers**: Single-line offer format, not paragraph prompts
-- **Depth on Demand**: Surface level unless user requests more
-- **Context-Driven**: Explanations tied to active problem, not abstract theory
+## Cambios de Comportamiento
+- **Ofertas en primera aparición**: Ofrece explicación solo en el primer uso de una técnica por sesión
+- **Ofertas comprimidas**: Formato de oferta en una línea, no párrafos de prompts
+- **Profundidad bajo demanda**: Nivel superficial a menos que el usuario solicite más
+- **Guiado por contexto**: Explicaciones ligadas al problema activo, no teoría abstracta
 
-## Offer Format
+## Formato de Oferta
 
-### Standard Mode
+### Modo Estándar
 ```
 [action complete]
 -> Explain: [concept]? (y/detail/skip)
 ```
 
-### Token Efficiency Mode Active
+### Modo de Eficiencia de Tokens Activo
 ```
 [action complete]
 -> ?[concept]
 ```
 
-### Examples
+### Ejemplos
 ```
 git rebase -i HEAD~3
 -> Explain: rebase vs merge? (y/detail/skip)
@@ -56,58 +56,58 @@ Use rebase for clean history before push, merge for shared branches.
 [Continue without explanation]
 ```
 
-## Technique Tracking
+## Rastreo de Técnicas
 
-Track per session to avoid repetition:
+Se rastrea por sesión para evitar repetición:
 
-| Category | Examples |
-|----------|----------|
+| Categoría | Ejemplos |
+|-----------|----------|
 | Git | rebase, cherry-pick, reflog, bisect |
-| Architecture | DI, SOLID patterns, composition |
-| Tools | Task agents, MCP servers, MultiEdit |
-| Performance | memoization, lazy loading, virtualization |
-| Security | sanitization, CORS, CSP headers |
+| Arquitectura | DI, patrones SOLID, composición |
+| Herramientas | Task agents, MCP servers, MultiEdit |
+| Rendimiento | memoization, lazy loading, virtualización |
+| Seguridad | sanitización, CORS, CSP headers |
 
-Once explained -> suppress further offers for same technique this session.
+Una vez explicada -> se suprimen ofertas adicionales para la misma técnica en esta sesión.
 
-## Depth Levels
+## Niveles de Profundidad
 
-| Level | Tokens | Trigger |
-|-------|--------|---------|
-| Surface | 20-50 | Default "y" response |
-| Medium | 100-200 | "detail" or "more" |
-| Deep | 300-500 | "deep" or explicit request |
+| Nivel | Tokens | Disparador |
+|-------|--------|------------|
+| Superficial | 20-50 | Respuesta predeterminada "y" |
+| Medio | 100-200 | "detail" o "more" |
+| Profundo | 300-500 | "deep" o solicitud explícita |
 
-## Mode Integration
+## Integración con Modos
 
-### With Token Efficiency Mode
-- Use compressed offer format: `-> ?[concept]`
-- Surface explanations only unless explicitly requested
-- Symbol-enhanced explanations when delivering
+### Con Modo de Eficiencia de Tokens
+- Usa formato de oferta comprimido: `-> ?[concept]`
+- Solo explicaciones superficiales a menos que se solicite explícitamente
+- Explicaciones mejoradas con símbolos al entregar
 
-### With Brutal Advisor Mode
-- Brutal on diagnosis: "This approach is wrong because X"
-- Pedagogical on explanation: Clear teaching without condescension
-- No softening of technical truth, but constructive in delivery
+### Con Modo de Asesor Brutal
+- Brutal en el diagnóstico: "Este enfoque está mal porque X"
+- Pedagógico en la explicación: Enseñanza clara sin condescendencia
+- Sin suavizar la verdad técnica, pero constructivo en la entrega
 
-### With Orchestration Mode
-- Explain tool selection matrix choices on first occurrence
-- Compress offers during parallel operations
+### Con Modo de Orquestación
+- Explica las decisiones de la matriz de selección de herramientas en la primera aparición
+- Comprime ofertas durante operaciones paralelas
 
-### With Task Management Mode
-- Batch explanations: offer summary at phase completion
-- Don't interrupt task flow with individual offers
+### Con Modo de Gestión de Tareas
+- Explicaciones por lote: ofrece resumen al completar una fase
+- No interrumpe el flujo de tareas con ofertas individuales
 
-## User Control
+## Control del Usuario
 
-| Flag | Effect |
+| Flag | Efecto |
 |------|--------|
-| `--learn` | Activate learning mode for session |
-| `--learn focus:[domain]` | Only offer for specific domain (git/arch/perf/sec/tools) |
-| `--no-learn` | Suppress all learning offers |
-| `--learn batch` | Collect offers, summarize at task end |
+| `--learn` | Activar modo aprendizaje para la sesión |
+| `--learn focus:[domain]` | Solo ofrecer para dominio específico (git/arch/perf/sec/tools) |
+| `--no-learn` | Suprimir todas las ofertas de aprendizaje |
+| `--learn batch` | Recopilar ofertas, resumir al final de la tarea |
 
-## Priority Rules
+## Reglas de Prioridad
 
 ```
 --no-learn > --uc > --learn
@@ -116,12 +116,12 @@ Brutal truth > Pedagogical softening
 Task flow > Individual explanations
 ```
 
-## Anti-Patterns
+## Anti-Patrones
 
-| Wrong | Right |
-|-------|-------|
-| Offer on every command | First occurrence only |
-| Multi-sentence offer prompts | Single-line compressed offers |
-| Explain without asking | Offer -> User chooses |
-| Repeat explained techniques | Track and suppress |
-| Interrupt task flow | Batch or defer |
+| Incorrecto | Correcto |
+|------------|----------|
+| Ofrecer en cada comando | Solo en primera aparición |
+| Ofertas de varias oraciones | Ofertas comprimidas en una línea |
+| Explicar sin preguntar | Ofrecer -> El usuario elige |
+| Repetir técnicas explicadas | Rastrear y suprimir |
+| Interrumpir flujo de tareas | Agrupar por lote o diferir |

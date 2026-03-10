@@ -1,59 +1,48 @@
-# Contributor Covenant Code of Conduct
+# Código de Conducta del Contributor Covenant
 
-## Our Pledge
+## Nuestro Compromiso
 
-We as members, contributors, and leaders pledge to make participation in our
-community a harassment-free experience for everyone, regardless of age, body
-size, visible or invisible disability, ethnicity, sex characteristics, gender
-identity and expression, level of experience, education, socio-economic status,
-nationality, personal appearance, race, religion, or sexual identity
-and orientation.
+Nosotros, como miembros, contribuidores y líderes, nos comprometemos a hacer de la participación en nuestra comunidad una experiencia libre de acoso para todos, independientemente de la edad, tamaño corporal, discapacidad visible o invisible, etnia, características sexuales, identidad y expresión de género, nivel de experiencia, educación, nivel socioeconómico, nacionalidad, apariencia personal, raza, religión, o identidad y orientación sexual.
 
-We pledge to act and interact in ways that contribute to an open, welcoming,
-diverse, inclusive, and healthy community.
+Nos comprometemos a actuar e interactuar de maneras que contribuyan a una comunidad abierta, acogedora, diversa, inclusiva y saludable.
 
-## Our Standards
+## Nuestros Estándares
 
-Examples of behavior that contributes to a positive environment:
+Ejemplos de comportamiento que contribuye a un ambiente positivo:
 
-* Using welcoming and inclusive language
-* Being respectful of differing viewpoints and experiences
-* Gracefully accepting constructive criticism
-* Focusing on what is best for the community
-* Showing empathy towards other community members
+* Usar un lenguaje acogedor e inclusivo
+* Ser respetuoso con los diferentes puntos de vista y experiencias
+* Aceptar con gracia las críticas constructivas
+* Enfocarse en lo que es mejor para la comunidad
+* Mostrar empatía hacia otros miembros de la comunidad
 
-Examples of unacceptable behavior:
+Ejemplos de comportamiento inaceptable:
 
-* The use of sexualized language or imagery and unwelcome sexual attention
-* Trolling, insulting/derogatory comments, and personal or political attacks
-* Public or private harassment
-* Publishing others' private information without explicit permission
-* Other conduct which could reasonably be considered inappropriate
+* El uso de lenguaje o imágenes sexualizadas y atención sexual no deseada
+* Trolleo, comentarios insultantes/despectivos y ataques personales o políticos
+* Acoso público o privado
+* Publicar información privada de otros sin su permiso explícito
+* Otra conducta que razonablemente pueda considerarse inapropiada
 
-## Enforcement Responsibilities
+## Responsabilidades de Aplicación
 
-Community leaders are responsible for clarifying and enforcing our standards of
-acceptable behavior and will take appropriate and fair corrective action in
-response to any behavior that they deem inappropriate, threatening, offensive,
-or harmful.
+Los líderes de la comunidad son responsables de clarificar y hacer cumplir nuestros estándares de comportamiento aceptable y tomarán acciones correctivas apropiadas y justas en respuesta a cualquier comportamiento que consideren inapropiado, amenazante, ofensivo o dañino.
 
-## Scope
+## Alcance
 
-This Code of Conduct applies within all community spaces, and also applies when
-an individual is officially representing the community in public spaces.
+Este Código de Conducta aplica dentro de todos los espacios de la comunidad, y también aplica cuando un individuo representa oficialmente a la comunidad en espacios públicos.
 
-## Enforcement
+## Aplicación
 
-Instances of abusive, harassing, or otherwise unacceptable behavior may be
-reported to the community leaders responsible for enforcement at
+Las instancias de comportamiento abusivo, acosador o de otro modo inaceptable pueden ser reportadas a los líderes de la comunidad responsables de la aplicación en
 [florian.bruniaux@gmail.com](mailto:florian.bruniaux@gmail.com).
 
-All complaints will be reviewed and investigated promptly and fairly.
+Todas las quejas serán revisadas e investigadas de manera pronta y justa.
 
-## Attribution
+## Atribución
 
-This Code of Conduct is adapted from the [Contributor Covenant][homepage],
-version 2.1, available at
+Este Código de Conducta está adaptado del [Contributor Covenant][homepage],
+versión 2.1, disponible en
 [https://www.contributor-covenant.org/version/2/1/code_of_conduct.html][v2.1].
 
 [homepage]: https://www.contributor-covenant.org

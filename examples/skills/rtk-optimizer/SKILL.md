@@ -1,108 +1,108 @@
 ---
 name: rtk-optimizer
-description: Optimize command outputs with RTK (Rust Token Killer) for 70% token reduction
+description: Optimiza salidas de comandos con RTK (Rust Token Killer) para reducción del 70% de tokens
 version: 1.0.0
 tags: [optimization, tokens, efficiency, git]
 ---
 
-# RTK Optimizer Skill
+# Skill RTK Optimizer
 
-**Purpose**: Automatically suggest RTK wrappers for high-verbosity commands to reduce token consumption.
+**Propósito**: Sugerir automáticamente wrappers de RTK para comandos de alta verbosidad para reducir el consumo de tokens.
 
-## How It Works
+## Cómo Funciona
 
-1. **Detect high-verbosity commands** in user requests
-2. **Suggest RTK wrapper** if applicable
-3. **Execute with RTK** when user confirms
-4. **Track savings** over session
+1. **Detectar comandos de alta verbosidad** en las solicitudes del usuario
+2. **Sugerir wrapper de RTK** si es aplicable
+3. **Ejecutar con RTK** cuando el usuario confirme
+4. **Rastrear ahorros** durante la sesión
 
-## Supported Commands
+## Comandos Soportados
 
-### Git (>70% reduction)
-- `git log` → `rtk git log` (92.3% reduction)
-- `git status` → `rtk git status` (76.0% reduction)
-- `find` → `rtk find` (76.3% reduction)
+### Git (>70% de reducción)
+- `git log` → `rtk git log` (92.3% de reducción)
+- `git status` → `rtk git status` (76.0% de reducción)
+- `find` → `rtk find` (76.3% de reducción)
 
-### Medium-Value (50-70% reduction)
-- `git diff` → `rtk git diff` (55.9% reduction)
-- `cat <large-file>` → `rtk read <file>` (62.5% reduction)
+### Valor Medio (50-70% de reducción)
+- `git diff` → `rtk git diff` (55.9% de reducción)
+- `cat <large-file>` → `rtk read <file>` (62.5% de reducción)
 
-### JS/TS Stack (70-90% reduction)
-- `pnpm list` → `rtk pnpm list` (82% reduction)
-- `pnpm test` / `vitest run` → `rtk vitest run` (90% reduction)
+### Stack JS/TS (70-90% de reducción)
+- `pnpm list` → `rtk pnpm list` (82% de reducción)
+- `pnpm test` / `vitest run` → `rtk vitest run` (90% de reducción)
 
-### Rust Toolchain (80-90% reduction)
-- `cargo test` → `rtk cargo test` (90% reduction)
-- `cargo build` → `rtk cargo build` (80% reduction)
-- `cargo clippy` → `rtk cargo clippy` (80% reduction)
+### Toolchain de Rust (80-90% de reducción)
+- `cargo test` → `rtk cargo test` (90% de reducción)
+- `cargo build` → `rtk cargo build` (80% de reducción)
+- `cargo clippy` → `rtk cargo clippy` (80% de reducción)
 
-### Python & Go (90% reduction)
-- `pytest` → `rtk python pytest` (90% reduction)
-- `go test` → `rtk go test` (90% reduction)
+### Python y Go (90% de reducción)
+- `pytest` → `rtk python pytest` (90% de reducción)
+- `go test` → `rtk go test` (90% de reducción)
 
-### GitHub CLI (79-87% reduction)
-- `gh pr view` → `rtk gh pr view` (87% reduction)
-- `gh pr checks` → `rtk gh pr checks` (79% reduction)
+### GitHub CLI (79-87% de reducción)
+- `gh pr view` → `rtk gh pr view` (87% de reducción)
+- `gh pr checks` → `rtk gh pr checks` (79% de reducción)
 
-### File Operations
-- `ls` → `rtk ls` (condensed output)
-- `grep` → `rtk grep` (filtered output)
+### Operaciones de Archivo
+- `ls` → `rtk ls` (salida condensada)
+- `grep` → `rtk grep` (salida filtrada)
 
-## Activation Examples
+## Ejemplos de Activación
 
-**User**: "Show me the git history"
-**Skill**: Detects `git log` → Suggests `rtk git log` → Explains 92.3% token savings
+**Usuario**: "Muéstrame el historial de git"
+**Skill**: Detecta `git log` → Sugiere `rtk git log` → Explica 92.3% de ahorro de tokens
 
-**User**: "Find all markdown files"
-**Skill**: Detects `find` → Suggests `rtk find "*.md" .` → Explains 76.3% savings
+**Usuario**: "Encuentra todos los archivos markdown"
+**Skill**: Detecta `find` → Sugiere `rtk find "*.md" .` → Explica 76.3% de ahorro
 
-## Installation Check
+## Verificación de Instalación
 
-Before first use, verify RTK is installed:
+Antes del primer uso, verifica que RTK esté instalado:
 ```bash
-rtk --version  # Should output: rtk 0.16.0+
+rtk --version  # Debería mostrar: rtk 0.16.0+
 ```
 
-If not installed:
+Si no está instalado:
 ```bash
 # Homebrew (macOS/Linux)
 brew install rtk-ai/tap/rtk
 
-# Cargo (all platforms)
+# Cargo (todas las plataformas)
 cargo install rtk
 ```
 
-## Usage Pattern
+## Patrón de Uso
 
 ```markdown
-# When user requests high-verbosity command:
+# Cuando el usuario solicita un comando de alta verbosidad:
 
-1. Acknowledge request
-2. Suggest RTK optimization:
-   "I'll use `rtk git log` to reduce token usage by ~92%"
-3. Execute RTK command
-4. Track savings (optional):
-   "Saved ~13K tokens (baseline: 14K, RTK: 1K)"
+1. Reconocer la solicitud
+2. Sugerir optimización con RTK:
+   "Usaré `rtk git log` para reducir el uso de tokens en ~92%"
+3. Ejecutar el comando con RTK
+4. Rastrear ahorros (opcional):
+   "Se ahorraron ~13K tokens (base: 14K, RTK: 1K)"
 ```
 
-## Session Tracking
+## Seguimiento de Sesión
 
-Optional: Track cumulative savings across session:
+Opcional: Rastrea ahorros acumulados durante la sesión:
 
 ```bash
-# At session end
-rtk gain  # Shows total token savings for session (SQLite-backed)
+# Al final de la sesión
+rtk gain  # Muestra el ahorro total de tokens de la sesión (respaldado por SQLite)
 ```
 
-## Edge Cases
+## Casos Límite
 
-- **Small outputs** (<100 chars): Skip RTK (overhead not worth it)
-- **Already using Claude tools**: Grep/Read tools are already optimized
-- **Multiple commands**: Batch with RTK wrapper once, not per command
+- **Salidas pequeñas** (<100 caracteres): Omitir RTK (la sobrecarga no vale la pena)
+- **Ya usando herramientas de Claude**: Las herramientas Grep/Read ya están optimizadas
+- **Múltiples comandos**: Envolver con RTK una vez, no por comando
 
-## Configuration
+## Configuración
 
-Enable via CLAUDE.md:
+Habilitar vía CLAUDE.md:
 ```markdown
 ## Token Optimization
 
@@ -114,31 +114,31 @@ Use RTK (Rust Token Killer) for high-verbosity commands:
 - file finding and reading
 ```
 
-## Metrics (Verified)
+## Métricas (Verificadas)
 
-Based on real-world testing:
-- `git log`: 13,994 chars → 1,076 chars (92.3% reduction)
-- `git status`: 100 chars → 24 chars (76.0% reduction)
-- `find`: 780 chars → 185 chars (76.3% reduction)
-- `git diff`: 15,815 chars → 6,982 chars (55.9% reduction)
-- `read file`: 163,587 chars → 61,339 chars (62.5% reduction)
+Basado en pruebas del mundo real:
+- `git log`: 13,994 caracteres → 1,076 caracteres (92.3% de reducción)
+- `git status`: 100 caracteres → 24 caracteres (76.0% de reducción)
+- `find`: 780 caracteres → 185 caracteres (76.3% de reducción)
+- `git diff`: 15,815 caracteres → 6,982 caracteres (55.9% de reducción)
+- `read file`: 163,587 caracteres → 61,339 caracteres (62.5% de reducción)
 
-**Average: 72.6% token reduction**
+**Promedio: 72.6% de reducción de tokens**
 
-## Limitations
+## Limitaciones
 
-- 446 stars on GitHub, actively maintained (30 releases in 23 days)
-- Not suitable for interactive commands
-- Rapid development cadence (check for breaking changes)
+- 446 estrellas en GitHub, mantenido activamente (30 lanzamientos en 23 días)
+- No adecuado para comandos interactivos
+- Cadencia de desarrollo rápida (verificar cambios que rompen compatibilidad)
 
-## Recommendation
+## Recomendación
 
-**Use RTK for**: git workflows, file operations, test frameworks, build tools, package managers
-**Skip RTK for**: small outputs, quick exploration, interactive commands
+**Usa RTK para**: flujos de trabajo con git, operaciones de archivos, frameworks de tests, herramientas de build, gestores de paquetes
+**Omite RTK para**: salidas pequeñas, exploración rápida, comandos interactivos
 
-## References
+## Referencias
 
 - RTK GitHub: https://github.com/rtk-ai/rtk
 - RTK Website: https://www.rtk-ai.app/
-- Evaluation: `docs/resource-evaluations/rtk-evaluation.md`
-- CLAUDE.md template: `examples/claude-md/rtk-optimized.md`
+- Evaluación: `docs/resource-evaluations/rtk-evaluation.md`
+- Plantilla CLAUDE.md: `examples/claude-md/rtk-optimized.md`

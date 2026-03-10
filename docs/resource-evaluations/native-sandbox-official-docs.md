@@ -1,228 +1,228 @@
-# Resource Evaluation: Native Sandboxing Official Documentation
+# Evaluación de Recurso: Documentación Oficial de Native Sandboxing
 
 **URL**: https://code.claude.com/docs/en/sandboxing
-**Type**: Official Anthropic Documentation
-**Evaluated**: 2026-02-02
-**Evaluator**: Claude Sonnet 4.5 (via /eval-resource skill)
+**Tipo**: Documentación Oficial de Anthropic
+**Evaluado**: 2026-02-02
+**Evaluador**: Claude Sonnet 4.5 (vía skill /eval-resource)
 
 ---
 
-## Summary
+## Resumen
 
-Official documentation for Claude Code's native sandboxing feature (v2.1.0+), covering OS-level primitives (Seatbelt, bubblewrap), filesystem/network isolation, sandbox modes, security limitations, and open-source runtime.
-
----
-
-## Score: 5/5 (CRITICAL)
-
-### Scoring Breakdown
-
-| Criterion | Score | Notes |
-|-----------|-------|-------|
-| **Officialness** | 5/5 | Tier 0 - Official Anthropic documentation |
-| **Relevance** | 5/5 | Security-critical feature, massive gap in guide |
-| **Completeness** | 5/5 | Comprehensive technical details (2000+ words) |
-| **Actionability** | 5/5 | Configuration examples, troubleshooting, best practices |
-| **Timeliness** | 5/5 | Recent feature (v2.1.0+), poorly understood by community |
-
-**Overall**: Essential integration - fills critical security documentation gap
+Documentación oficial de la funcionalidad de sandboxing nativo de Claude Code (v2.1.0+), cubriendo primitivas a nivel de sistema operativo (Seatbelt, bubblewrap), aislamiento de sistema de archivos/red, modos de sandbox, limitaciones de seguridad y runtime open-source.
 
 ---
 
-## Key Points Extracted
+## Puntuación: 5/5 (CRÍTICO)
 
-1. **OS Primitives**:
-   - macOS: Seatbelt (built-in)
-   - Linux/WSL2: bubblewrap + socat (must install)
-   - WSL1: Not supported (kernel features unavailable)
+### Desglose de Puntuación
 
-2. **Isolation Model**:
-   - Filesystem: Read all (configurable), write workspace only
-   - Network: SOCKS5 proxy with domain allowlist/denylist
+| Criterio | Puntuación | Notas |
+|----------|-----------|-------|
+| **Oficialidad** | 5/5 | Tier 0 - Documentación oficial de Anthropic |
+| **Relevancia** | 5/5 | Feature crítica de seguridad, brecha masiva en la guía |
+| **Completitud** | 5/5 | Detalles técnicos completos (2000+ palabras) |
+| **Accionabilidad** | 5/5 | Ejemplos de configuración, solución de problemas, mejores prácticas |
+| **Oportunidad** | 5/5 | Feature reciente (v2.1.0+), poco comprendida por la comunidad |
 
-3. **Sandbox Modes**:
-   - Auto-allow: Bash commands auto-approved if sandboxed
-   - Regular permissions: All commands require approval
-
-4. **Escape Hatch**: `dangerouslyDisableSandbox` parameter for incompatible tools (docker, watchman)
-
-5. **Security Limitations**:
-   - Domain fronting (CDN bypass)
-   - Unix sockets privilege escalation
-   - Filesystem permission escalation
-   - Nested sandbox weakness (Linux)
-
-6. **Open-Source**: `@anthropic-ai/sandbox-runtime` npm package
-
-7. **Platform Support**: macOS ✅ | Linux ✅ | WSL2 ✅ | WSL1 ❌ | Windows (planned)
+**General**: Integración esencial - llena una brecha crítica de documentación de seguridad
 
 ---
 
-## Gap Analysis
+## Puntos Clave Extraídos
 
-### What We Had
+1. **Primitivas del SO**:
+   - macOS: Seatbelt (incorporado)
+   - Linux/WSL2: bubblewrap + socat (deben instalarse)
+   - WSL1: No soportado (funcionalidades del kernel no disponibles)
 
-- `guide/sandbox-isolation.md` - Detailed Docker Sandboxes (microVM), cloud sandboxes (E2B, Fly.io, Vercel, Cloudflare)
-- `guide/architecture.md:390` - Brief mention of native sandbox (<50 words)
-- `machine-readable/reference.yaml` - Single entry: `sandbox_native_cc: "guide/architecture.md:390"`
+2. **Modelo de Aislamiento**:
+   - Sistema de archivos: Lectura de todo (configurable), escritura solo en el workspace
+   - Red: Proxy SOCKS5 con lista de permitidos/denegados por dominio
 
-### What Was Missing
+3. **Modos de Sandbox**:
+   - Auto-allow: Comandos Bash aprobados automáticamente si están en sandbox
+   - Permisos regulares: Todos los comandos requieren aprobación
 
-| Topic | Guide Coverage (words) | Official Docs (words) | Gap |
-|-------|------------------------|----------------------|-----|
-| Native sandbox process-level | ~50 | ~800 | **16x** |
-| Network proxy architecture | 0 | ~400 | **∞** |
-| Security limitations | 0 | ~300 | **∞** |
-| OS primitives (Seatbelt/bubblewrap) | 0 | ~200 | **∞** |
-| Sandbox modes (Auto-allow vs Regular) | 0 | ~150 | **∞** |
+4. **Escape Hatch**: Parámetro `dangerouslyDisableSandbox` para herramientas incompatibles (docker, watchman)
+
+5. **Limitaciones de Seguridad**:
+   - Domain fronting (bypass de CDN)
+   - Escalamiento de privilegios por Unix sockets
+   - Escalamiento de privilegios por permisos del sistema de archivos
+   - Debilidad de sandbox anidado (Linux)
+
+6. **Open-Source**: Paquete npm `@anthropic-ai/sandbox-runtime`
+
+7. **Soporte de Plataformas**: macOS ✅ | Linux ✅ | WSL2 ✅ | WSL1 ❌ | Windows (planificado)
+
+---
+
+## Análisis de Brechas
+
+### Lo que Teníamos
+
+- `guide/sandbox-isolation.md` - Docker Sandboxes detallado (microVM), sandboxes en la nube (E2B, Fly.io, Vercel, Cloudflare)
+- `guide/architecture.md:390` - Mención breve del sandbox nativo (<50 palabras)
+- `machine-readable/reference.yaml` - Una sola entrada: `sandbox_native_cc: "guide/architecture.md:390"`
+
+### Lo que Faltaba
+
+| Tema | Cobertura de la Guía (palabras) | Docs Oficiales (palabras) | Brecha |
+|------|--------------------------------|--------------------------|--------|
+| Sandbox nativo a nivel de proceso | ~50 | ~800 | **16x** |
+| Arquitectura de proxy de red | 0 | ~400 | **∞** |
+| Limitaciones de seguridad | 0 | ~300 | **∞** |
+| Primitivas del SO (Seatbelt/bubblewrap) | 0 | ~200 | **∞** |
+| Modos de sandbox (Auto-allow vs Regular) | 0 | ~150 | **∞** |
 | Escape hatch (`dangerouslyDisableSandbox`) | 0 | ~100 | **∞** |
-| Open-source runtime | 0 | ~100 | **∞** |
+| Runtime open-source | 0 | ~100 | **∞** |
 | **TOTAL** | ~50 | ~2050 | **41x** |
 
-**Critical omissions**:
+**Omisiones críticas**:
 
-1. **Security limitations** (domain fronting, Unix sockets, filesystem privilege escalation) - 0% documented
-2. **Trade-off Docker vs Native** (microVM vs process-level) - not quantified
-3. **Open-source runtime** (`@anthropic-ai/sandbox-runtime`) - 0% mentioned → community can't audit/contribute
-4. **Platform incompatibility** (WSL1 not supported) - not documented → user frustration
+1. **Limitaciones de seguridad** (domain fronting, Unix sockets, escalamiento de privilegios del sistema de archivos) - 0% documentado
+2. **Trade-off Docker vs Nativo** (microVM vs a nivel de proceso) - no cuantificado
+3. **Runtime open-source** (`@anthropic-ai/sandbox-runtime`) - 0% mencionado → la comunidad no puede auditar/contribuir
+4. **Incompatibilidad de plataforma** (WSL1 no soportado) - no documentado → frustración del usuario
 
 ---
 
-## Fact-Check
+## Verificación de Hechos
 
-**Methodology**: Re-fetched official documentation, verified each claim
+**Metodología**: Se volvió a buscar la documentación oficial, verificando cada afirmación
 
-| Claim | Verified | Source Quote |
-|-------|----------|--------------|
-| Bubblewrap for Linux | ✅ | "Linux: Uses bubblewrap for isolation" |
-| Seatbelt for macOS | ✅ | "macOS: Uses Seatbelt for sandbox enforcement" |
+| Afirmación | Verificada | Cita de la Fuente |
+|------------|-----------|-------------------|
+| Bubblewrap para Linux | ✅ | "Linux: Uses bubblewrap for isolation" |
+| Seatbelt para macOS | ✅ | "macOS: Uses Seatbelt for sandbox enforcement" |
 | @anthropic-ai/sandbox-runtime | ✅ | "npx @anthropic-ai/sandbox-runtime <command>" |
-| Domain fronting limitation | ✅ | "may be possible to bypass... through domain fronting" |
-| Unix sockets privilege escalation | ✅ | "allowUnixSockets... could lead to sandbox bypasses" |
-| Filesystem permission escalation | ✅ | "Overly broad filesystem write permissions... privilege escalation" |
-| WSL1 not supported | ✅ | "WSL1 is not supported because bubblewrap requires kernel features" |
-| Windows native planned | ✅ | "Native Windows support is planned" |
+| Limitación de domain fronting | ✅ | "may be possible to bypass... through domain fronting" |
+| Escalamiento de privilegios por Unix sockets | ✅ | "allowUnixSockets... could lead to sandbox bypasses" |
+| Escalamiento de privilegios por permisos del sistema de archivos | ✅ | "Overly broad filesystem write permissions... privilege escalation" |
+| WSL1 no soportado | ✅ | "WSL1 is not supported because bubblewrap requires kernel features" |
+| Windows nativo planificado | ✅ | "Native Windows support is planned" |
 | dangerouslyDisableSandbox | ✅ | "may retry... with the dangerouslyDisableSandbox parameter" |
-| Auto-allow vs Regular modes | ✅ | "Auto-allow mode... Regular permissions mode" |
-| GitHub repository | ✅ | "visit the GitHub repository" (anthropic-experimental/sandbox-runtime) |
+| Modos Auto-allow vs Regular | ✅ | "Auto-allow mode... Regular permissions mode" |
+| Repositorio GitHub | ✅ | "visit the GitHub repository" (anthropic-experimental/sandbox-runtime) |
 
-**Result**: 100% verified (all claims accurate)
-
----
-
-## Technical Writer Challenge
-
-### Initial Score: 3/5 → Revised: 5/5
-
-**Challenge feedback** (technical-writer agent):
-
-1. **Score under-estimated**:
-   - Initial: "Section existante à enrichir" (3/5)
-   - Reality: ~1800 words of critical security content missing (5/5)
-
-2. **Aspects non mentionnés**:
-   - Trade-off fundamental Docker vs Native (microVM vs process-level, kernel isolation)
-   - Security limitations quantifiées (domain fronting = CDN bypass, Unix sockets = privilege escalation)
-   - Configuration examples manquants (settings.json templates)
-   - Integration workflows absents (Native + Docker + MCP combination)
-
-3. **Recommandations incomplètes**:
-   - Manque: Section dédiée `guide/sandbox-native.md` (pas juste enrichir architecture.md)
-   - Manque: Decision tree (Docker vs Native vs Cloud)
-   - Manque: Templates (config, commands, hooks)
-   - Manque: Testing workflow (vérifier sandbox fonctionne)
-   - Manque: Migration guide (Docker → Native)
-
-4. **Risques de non-intégration**:
-   - **Security incidents**: Users `--dangerously-skip-permissions` + Native CC sans comprendre limitations → exfiltration possible
-   - **Adoption freinée**: Users hésitent à utiliser autonomie (productivité perdue)
-   - **Configuration errors**: Whitelist broad CDN domains → false sense of security
-   - **Platform incompatibility**: Windows/WSL1 users confus (non supporté)
-   - **Guide crédibilité**: Doc officielle security-critical non intégrée = signal guide pas à jour
-
-**Verdict**: Score révisé 5/5 (CRITICAL) - Gap sécurité majeur avec impact production réel
+**Resultado**: 100% verificado (todas las afirmaciones precisas)
 
 ---
 
-## Integration Actions Taken
+## Cuestionamiento del Technical Writer
 
-### ✅ Completed (2026-02-02)
+### Puntuación Inicial: 3/5 → Revisada: 5/5
 
-1. **Created `guide/sandbox-native.md`** (~3000 words)
-   - OS primitives deep dive (Seatbelt vs bubblewrap)
-   - Network proxy architecture (SOCKS5, domain filtering)
-   - Security limitations with examples (domain fronting, Unix sockets, filesystem)
-   - Open-source runtime walkthrough (`@anthropic-ai/sandbox-runtime`)
-   - Sandbox modes (Auto-allow vs Regular)
+**Retroalimentación del cuestionamiento** (agente technical-writer):
+
+1. **Puntuación subestimada**:
+   - Inicial: "Sección existente a enriquecer" (3/5)
+   - Realidad: ~1800 palabras de contenido de seguridad crítico faltante (5/5)
+
+2. **Aspectos no mencionados**:
+   - Trade-off fundamental Docker vs Nativo (microVM vs a nivel de proceso, aislamiento de kernel)
+   - Limitaciones de seguridad cuantificadas (domain fronting = bypass de CDN, Unix sockets = escalamiento de privilegios)
+   - Ejemplos de configuración faltantes (plantillas settings.json)
+   - Flujos de trabajo de integración ausentes (combinación Nativo + Docker + MCP)
+
+3. **Recomendaciones incompletas**:
+   - Falta: Sección dedicada `guide/sandbox-native.md` (no solo enriquecer architecture.md)
+   - Falta: Árbol de decisión (Docker vs Nativo vs Cloud)
+   - Falta: Plantillas (config, comandos, hooks)
+   - Falta: Flujo de trabajo de pruebas (verificar que el sandbox funciona)
+   - Falta: Guía de migración (Docker → Nativo)
+
+4. **Riesgos de no-integración**:
+   - **Incidentes de seguridad**: Usuarios con `--dangerously-skip-permissions` + Native CC sin entender las limitaciones → posible exfiltración
+   - **Adopción frenada**: Usuarios dudan en usar el modo autónomo (necesario para productividad) porque no entienden las garantías del sandbox
+   - **Errores de configuración**: Permitir dominios CDN amplios → falsa sensación de seguridad
+   - **Incompatibilidad de plataforma**: Usuarios de Windows/WSL1 confundidos (no soportado)
+   - **Credibilidad de la guía**: Documentación oficial de seguridad crítica no integrada = señal de guía no actualizada
+
+**Veredicto**: Puntuación revisada 5/5 (CRÍTICO) - Brecha de seguridad mayor con impacto real en producción
+
+---
+
+## Acciones de Integración Tomadas
+
+### ✅ Completado (2026-02-02)
+
+1. **Creado `guide/sandbox-native.md`** (~3000 palabras)
+   - Profundización en primitivas del SO (Seatbelt vs bubblewrap)
+   - Arquitectura de proxy de red (SOCKS5, filtrado de dominio)
+   - Limitaciones de seguridad con ejemplos (domain fronting, Unix sockets, sistema de archivos)
+   - Guía del runtime open-source (`@anthropic-ai/sandbox-runtime`)
+   - Modos de sandbox (Auto-allow vs Regular)
    - Escape hatch (`dangerouslyDisableSandbox`, `allowUnsandboxedCommands`)
-   - Compatibility notes (watchman, docker, jest --no-watchman)
-   - Platform support (macOS, Linux, WSL2, WSL1 ❌, Windows planned)
-   - Decision tree (Docker vs Native vs Cloud)
-   - Configuration examples (Strict, Balanced, Development)
-   - Troubleshooting guide
-   - Best practices
+   - Notas de compatibilidad (watchman, docker, jest --no-watchman)
+   - Soporte de plataformas (macOS, Linux, WSL2, WSL1 ❌, Windows planificado)
+   - Árbol de decisión (Docker vs Nativo vs Cloud)
+   - Ejemplos de configuración (Estricto, Balanceado, Desarrollo)
+   - Guía de solución de problemas
+   - Mejores prácticas
 
-2. **Created this evaluation** (`docs/resource-evaluations/native-sandbox-official-docs.md`)
+2. **Creada esta evaluación** (`docs/resource-evaluations/native-sandbox-official-docs.md`)
 
-### 🔄 In Progress
+### En Progreso
 
-3. **Update `guide/sandbox-isolation.md`** (add Native vs Docker comparison)
-4. **Create templates** (sandbox-native.json, sandbox-status.md, sandbox-validation.sh)
-5. **Update `machine-readable/reference.yaml`** (add sandbox entries)
-6. **Update `guide/architecture.md:390`** (enrich Native Sandbox section)
-
----
-
-## Risks of NOT Integrating
-
-1. **Security Incidents** (High)
-   - Users run `--dangerously-skip-permissions` with Native sandbox believing they're fully protected
-   - Domain fronting bypass → credentials exfiltration
-   - Unix sockets privilege escalation → system compromise
-   - **Estimated impact**: 80%+ of users don't understand Docker microVM vs Native process-level trade-offs
-
-2. **Adoption Friction** (High)
-   - Users hesitate to use autonomous mode (necessary for productivity) because they don't understand sandbox guarantees
-   - **Estimated impact**: 50%+ of potential autonomous workflows not adopted
-
-3. **Configuration Errors** (Medium)
-   - Users whitelist `*.amazonaws.com` (includes user-generated S3 buckets) → false sense of security
-   - Users allow writes to `$PATH` directories → privilege escalation possible
-   - **Estimated impact**: 30%+ of custom sandbox configs have security issues
-
-4. **Platform Incompatibility** (Medium)
-   - Windows/WSL1 users attempt to use Native sandbox (not supported) → frustration, bug reports
-   - **Estimated impact**: 20%+ of Windows users confused
-
-5. **Missed Community Contributions** (Low)
-   - Open-source runtime (`@anthropic-ai/sandbox-runtime`) not mentioned → community can't audit/contribute
-   - **Estimated impact**: 0 community security audits, 0 contributions
-
-6. **Guide Credibility** (Medium)
-   - Official, recent, security-critical doc not integrated quickly → signal guide not keeping up with important features
-   - **Estimated impact**: Trust erosion among security-conscious users
+3. **Actualizar `guide/sandbox-isolation.md`** (agregar comparación Nativo vs Docker)
+4. **Crear plantillas** (sandbox-native.json, sandbox-status.md, sandbox-validation.sh)
+5. **Actualizar `machine-readable/reference.yaml`** (agregar entradas de sandbox)
+6. **Actualizar `guide/architecture.md:390`** (enriquecer sección Native Sandbox)
 
 ---
 
-## Recommendations for Similar Resources
+## Riesgos de NO Integrar
 
-1. **Official docs = automatic 4-5/5 consideration** (Tier 0 reliability)
-2. **Security features = elevate priority** (production safety impact)
-3. **Measure gap quantitatively** (word count, section coverage) not just "section exists"
-4. **Challenge initial scoring** (use technical-writer agent proactively)
-5. **Fact-check all claims** (re-fetch source, verify stats/attributions)
-6. **Consider ecosystem impact** (what happens if NOT integrated?)
+1. **Incidentes de Seguridad** (Alto)
+   - Los usuarios ejecutan `--dangerously-skip-permissions` con sandbox nativo creyendo estar completamente protegidos
+   - Bypass por domain fronting → exfiltración de credenciales
+   - Escalamiento de privilegios por Unix sockets → compromiso del sistema
+   - **Impacto estimado**: 80%+ de los usuarios no entienden los trade-offs entre Docker microVM y proceso nativo
+
+2. **Fricción de Adopción** (Alto)
+   - Los usuarios dudan en usar el modo autónomo (necesario para productividad) porque no entienden las garantías del sandbox
+   - **Impacto estimado**: 50%+ de flujos de trabajo autónomos potenciales no adoptados
+
+3. **Errores de Configuración** (Medio)
+   - Los usuarios permiten `*.amazonaws.com` (incluye buckets S3 generados por usuarios) → falsa sensación de seguridad
+   - Los usuarios permiten escritura en directorios `$PATH` → posible escalamiento de privilegios
+   - **Impacto estimado**: 30%+ de configuraciones personalizadas de sandbox tienen problemas de seguridad
+
+4. **Incompatibilidad de Plataforma** (Medio)
+   - Usuarios de Windows/WSL1 intentan usar el sandbox nativo (no soportado) → frustración, reportes de bugs
+   - **Impacto estimado**: 20%+ de usuarios de Windows confundidos
+
+5. **Contribuciones Comunitarias Perdidas** (Bajo)
+   - Runtime open-source (`@anthropic-ai/sandbox-runtime`) no mencionado → la comunidad no puede auditar/contribuir
+   - **Impacto estimado**: 0 auditorías de seguridad comunitarias, 0 contribuciones
+
+6. **Credibilidad de la Guía** (Medio)
+   - Documentación oficial, reciente y crítica de seguridad no integrada rápidamente → señal de que la guía no mantiene el ritmo con features importantes
+   - **Impacto estimado**: Erosión de confianza entre usuarios conscientes de la seguridad
 
 ---
 
-## References
+## Recomendaciones para Recursos Similares
 
-- **Official Docs**: https://code.claude.com/docs/en/sandboxing
-- **Open-Source Runtime**: https://github.com/anthropic-experimental/sandbox-runtime
-- **NPM Package**: https://www.npmjs.com/package/@anthropic-ai/sandbox-runtime
+1. **Docs oficiales = consideración automática de 4-5/5** (confiabilidad Tier 0)
+2. **Features de seguridad = elevar prioridad** (impacto en seguridad de producción)
+3. **Medir la brecha cuantitativamente** (conteo de palabras, cobertura de secciones) no solo "la sección existe"
+4. **Cuestionar la puntuación inicial** (usar el agente technical-writer proactivamente)
+5. **Verificar todas las afirmaciones** (volver a buscar la fuente, verificar estadísticas/atribuciones)
+6. **Considerar el impacto en el ecosistema** (¿qué sucede si NO se integra?)
+
+---
+
+## Referencias
+
+- **Docs Oficiales**: https://code.claude.com/docs/en/sandboxing
+- **Runtime Open-Source**: https://github.com/anthropic-experimental/sandbox-runtime
+- **Paquete NPM**: https://www.npmjs.com/package/@anthropic-ai/sandbox-runtime
 - **Docker Sandboxes**: https://docs.docker.com/ai/sandboxes/
-- **Guide Integration**: `guide/sandbox-native.md` (created 2026-02-02)
+- **Integración en la Guía**: `guide/sandbox-native.md` (creado el 2026-02-02)
 
 ---
 
-**Evaluation Quality**: High confidence (official source, 100% fact-checked, agent-challenged)
+**Calidad de la Evaluación**: Alta confianza (fuente oficial, 100% verificado, cuestionado por agente)

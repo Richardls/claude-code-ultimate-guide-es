@@ -1,110 +1,110 @@
 ---
 name: ccboard-install
-description: Install or update ccboard
+description: Instalar o actualizar ccboard
 category: setup
 ---
 
-# Install ccboard Command
+# Comando de Instalación de ccboard
 
-Install or update the ccboard binary via cargo.
+Instala o actualiza el binario de ccboard vía cargo.
 
-## What is ccboard?
+## ¿Qué es ccboard?
 
-ccboard is a comprehensive TUI/Web dashboard for monitoring and managing Claude Code:
+ccboard es un dashboard integral TUI/Web para monitorear y administrar Claude Code:
 
-- **8 Interactive Tabs**: Dashboard, Sessions, Config, Hooks, Agents, Costs, History, MCP
-- **Real-time Monitoring**: File watcher for live updates
-- **MCP Management**: Server status and configuration
-- **Cost Analytics**: Token usage and pricing tracking
-- **Session Explorer**: Browse and search conversation history
-- **Dual Interface**: Terminal (TUI) and Web UI
+- **8 Pestañas Interactivas**: Dashboard, Sesiones, Configuración, Hooks, Agentes, Costos, Historial, MCP
+- **Monitoreo en Tiempo Real**: Observador de archivos para actualizaciones en vivo
+- **Gestión de MCP**: Estado de servidores y configuración
+- **Análisis de Costos**: Seguimiento de uso de tokens y precios
+- **Explorador de Sesiones**: Navega y busca historial de conversaciones
+- **Interfaz Dual**: Terminal (TUI) e interfaz Web
 
-## Requirements
+## Requisitos
 
-- **Rust**: Version 1.70 or higher
-- **Cargo**: Rust package manager (comes with Rust)
+- **Rust**: Versión 1.70 o superior
+- **Cargo**: Gestor de paquetes de Rust (viene con Rust)
 
-If Rust is not installed:
+Si Rust no está instalado:
 ```bash
 curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
 ```
 
-## Usage
+## Uso
 
 ```bash
-# Install ccboard
+# Instalar ccboard
 /ccboard-install
 
-# Or manually
+# O manualmente
 cargo install ccboard
 ```
 
-## Installation Process
+## Proceso de Instalación
 
-1. Checks if cargo is installed
-2. Detects existing ccboard installation
-3. Prompts for update confirmation if already installed
-4. Installs via `cargo install ccboard --force`
-5. Verifies installation and shows version
+1. Verifica si cargo está instalado
+2. Detecta instalación existente de ccboard
+3. Solicita confirmación de actualización si ya está instalado
+4. Instala vía `cargo install ccboard --force`
+5. Verifica la instalación y muestra la versión
 
-## After Installation
+## Después de la Instalación
 
-Once installed, use these commands:
+Una vez instalado, usa estos comandos:
 
-- `/dashboard` - Launch TUI dashboard
-- `/mcp-status` - Open MCP servers tab
-- `/costs` - Open costs analysis
-- `/sessions` - Browse sessions history
-- `/ccboard-web` - Launch web interface
+- `/dashboard` - Iniciar dashboard TUI
+- `/mcp-status` - Abrir pestaña de servidores MCP
+- `/costs` - Abrir análisis de costos
+- `/sessions` - Explorar historial de sesiones
+- `/ccboard-web` - Iniciar interfaz web
 
-Or run directly:
+O ejecuta directamente:
 ```bash
-ccboard              # Launch TUI
-ccboard web          # Launch web UI
-ccboard --help       # Show all options
+ccboard              # Iniciar TUI
+ccboard web          # Iniciar interfaz web
+ccboard --help       # Mostrar todas las opciones
 ```
 
-## Troubleshooting
+## Solución de Problemas
 
-### Cargo not found
+### Cargo no encontrado
 ```bash
-# Install Rust and cargo
+# Instalar Rust y cargo
 curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
 
-# Reload shell
+# Recargar shell
 source $HOME/.cargo/env
 ```
 
-### Installation fails
+### La instalación falla
 ```bash
-# Update Rust toolchain
+# Actualizar toolchain de Rust
 rustup update
 
-# Try manual installation from source
+# Intentar instalación manual desde código fuente
 git clone https://github.com/{OWNER}/ccboard
 cd ccboard
 cargo install --path crates/ccboard
 ```
 
-### Permission denied
+### Permiso denegado
 ```bash
-# Ensure ~/.cargo/bin is in PATH
+# Asegúrate de que ~/.cargo/bin esté en el PATH
 echo 'export PATH="$HOME/.cargo/bin:$PATH"' >> ~/.bashrc
 source ~/.bashrc
 ```
 
-## Implementation
+## Implementación
 
 ```bash
 #!/bin/bash
 
-# Run installation script
+# Ejecutar script de instalación
 exec "$(dirname "$0")/../scripts/install-ccboard.sh"
 ```
 
-## Uninstallation
+## Desinstalación
 
-To remove ccboard:
+Para eliminar ccboard:
 ```bash
 cargo uninstall ccboard
 ```

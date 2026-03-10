@@ -1,25 +1,25 @@
 ---
 name: sonarqube
-description: "Analyze SonarCloud quality issues for a specific PR"
+description: "Analizar problemas de calidad de SonarCloud para un PR específico"
 ---
 
-# SonarQube Analysis
+# Análisis SonarQube
 
-Analyze SonarCloud quality issues for a specific PR. Generates comprehensive report with metrics, top violators, and action plan.
+Analiza problemas de calidad de SonarCloud para un PR específico. Genera un reporte integral con métricas, principales infractores y plan de acción.
 
-**Core principle:** Analysis-only = no code changes, pure insight.
+**Principio fundamental:** Solo análisis = sin cambios de código, pura información.
 
-## Process
+## Proceso
 
-1. **Verify Token**: Check `$SONARQUBE_TOKEN` environment variable
-2. **Fetch Issues**: Call SonarCloud API for PR issues
-3. **Parse Data**: Group by severity, type, file, rule
-4. **Generate Report**: Structured output with action plan
-5. **Cleanup**: Remove temporary files
+1. **Verificar Token**: Verificar la variable de entorno `$SONARQUBE_TOKEN`
+2. **Obtener Problemas**: Llamar a la API de SonarCloud para problemas del PR
+3. **Analizar Datos**: Agrupar por severidad, tipo, archivo, regla
+4. **Generar Reporte**: Salida estructurada con plan de acción
+5. **Limpieza**: Eliminar archivos temporales
 
-## Prerequisites
+## Prerrequisitos
 
-### Environment Variable
+### Variable de Entorno
 
 ```bash
 # Set SonarQube token (add to ~/.bashrc or ~/.zshrc)
@@ -29,14 +29,14 @@ export SONARQUBE_TOKEN="your_token_here"
 echo $SONARQUBE_TOKEN
 ```
 
-**To get token:**
-1. Go to SonarCloud → My Account → Security
-2. Generate new token
-3. Copy and export as environment variable
+**Para obtener el token:**
+1. Ve a SonarCloud → My Account → Security
+2. Genera un nuevo token
+3. Copia y exporta como variable de entorno
 
-### Project Configuration
+### Configuración del Proyecto
 
-Configure your SonarCloud project details:
+Configura los detalles de tu proyecto en SonarCloud:
 
 ```bash
 # Add to project's CLAUDE.md or as environment variables
@@ -45,11 +45,11 @@ SONAR_PROJECT_KEY="your-org_your-project"
 SONAR_BASE_URL="https://sonarcloud.io/api"
 ```
 
-**If not set:** Ask user to provide organization and project key.
+**Si no está configurado:** Pregunta al usuario que proporcione la organización y la clave del proyecto.
 
-## Fetch Issues
+## Obtener Problemas
 
-**Important:** Direct curl with `-u "$SONARQUBE_TOKEN:"` fails in zsh due to authentication parsing. Use bash script wrapper:
+**Importante:** El curl directo con `-u "$SONARQUBE_TOKEN:"` falla en zsh debido al parseo de autenticación. Usa un wrapper de script bash:
 
 ```bash
 # Create temporary bash script to handle authentication
@@ -63,16 +63,16 @@ chmod +x /tmp/fetch_sonar.sh
 /tmp/fetch_sonar.sh $PR_NUMBER > /tmp/sonar_pr_$PR_NUMBER.json
 ```
 
-**API Parameters:**
-- `componentKeys`: Your project key
-- `pullRequest`: PR number
-- `issueStatuses`: OPEN,CONFIRMED (exclude resolved)
-- `sinceLeakPeriod`: Only new issues in this PR
-- `ps`: Page size (max 500)
+**Parámetros de la API:**
+- `componentKeys`: Tu clave de proyecto
+- `pullRequest`: Número del PR
+- `issueStatuses`: OPEN,CONFIRMED (excluir resueltos)
+- `sinceLeakPeriod`: Solo problemas nuevos en este PR
+- `ps`: Tamaño de página (máximo 500)
 
-## Analysis Script
+## Script de Análisis
 
-Create Node.js analysis script at `/tmp/sonar_analyze.js`:
+Crea un script de análisis en Node.js en `/tmp/sonar_analyze.js`:
 
 ```javascript
 const fs = require('fs');
@@ -127,103 +127,103 @@ console.log(JSON.stringify({
 }, null, 2));
 ```
 
-**Run analysis:**
+**Ejecutar análisis:**
 ```bash
 node /tmp/sonar_analyze.js $PR_NUMBER > /tmp/sonar_analysis_$PR_NUMBER.json
 ```
 
-## Report Format
+## Formato del Reporte
 
-Generate formatted report from analysis:
+Genera un reporte formateado a partir del análisis:
 
 ```
 📊 SonarCloud Analysis - PR #XXX
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-📈 EXECUTIVE SUMMARY
+📈 RESUMEN EJECUTIVO
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-Total Issues: {TOTAL}
+Total de Problemas: {TOTAL}
 
-By Severity:
+Por Severidad:
 🔴 Blocker/Critical: {COUNT} ({PERCENTAGE}%)
 🟡 Major: {COUNT} ({PERCENTAGE}%)
 🔵 Minor/Info: {COUNT} ({PERCENTAGE}%)
 
-By Type:
+Por Tipo:
 🐛 Bugs: {COUNT}
-🛡️ Vulnerabilities: {COUNT}
+🛡️ Vulnerabilidades: {COUNT}
 🧹 Code Smells: {COUNT}
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-📂 TOP 10 FILES WITH ISSUES
+📂 TOP 10 ARCHIVOS CON PROBLEMAS
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-1. src/components/UserProfile.tsx - 8 issues
-2. src/services/auth.service.ts - 5 issues
-3. src/utils/validation.ts - 4 issues
+1. src/components/UserProfile.tsx - 8 problemas
+2. src/services/auth.service.ts - 5 problemas
+3. src/utils/validation.ts - 4 problemas
 ...
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-⚠️ TOP 5 VIOLATED RULES
+⚠️ TOP 5 REGLAS VIOLADAS
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-1. typescript:S1854 (MAJOR) - 12 occurrences
+1. typescript:S1854 (MAJOR) - 12 ocurrencias
    "Dead stores should be removed"
 
-2. typescript:S3776 (CRITICAL) - 8 occurrences
+2. typescript:S3776 (CRITICAL) - 8 ocurrencias
    "Cognitive Complexity of functions should not be too high"
 
-3. typescript:S1186 (MINOR) - 6 occurrences
+3. typescript:S1186 (MINOR) - 6 ocurrencias
    "Functions should not be empty"
 ...
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-✅ ACTION PLAN
+✅ PLAN DE ACCIÓN
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-Priority 1 - CRITICAL/BLOCKER ({COUNT} issues):
-  • Fix immediately before merge
-  • Focus on: {TOP_FILES}
+Prioridad 1 - CRITICAL/BLOCKER ({COUNT} problemas):
+  • Corregir inmediatamente antes del merge
+  • Enfocarse en: {TOP_FILES}
 
-Priority 2 - MAJOR ({COUNT} issues):
-  • Address in this PR if possible
-  • Consider technical debt ticket if extensive
+Prioridad 2 - MAJOR ({COUNT} problemas):
+  • Abordar en este PR si es posible
+  • Considerar ticket de deuda técnica si es extenso
 
-Priority 3 - MINOR/INFO ({COUNT} issues):
-  • Can be addressed in follow-up PR
-  • Add to backlog for refactoring sprint
+Prioridad 3 - MINOR/INFO ({COUNT} problemas):
+  • Se pueden abordar en un PR de seguimiento
+  • Agregar al backlog para sprint de refactorización
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-🔗 LINKS
+🔗 ENLACES
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-View in SonarCloud:
+Ver en SonarCloud:
 https://sonarcloud.io/project/pull_requests_list?id={PROJECT_KEY}&pullRequest={PR_NUMBER}
 ```
 
-## Severity Mapping
+## Mapeo de Severidad
 
-| SonarCloud | Symbol | Priority | Action |
-|------------|--------|----------|--------|
-| BLOCKER | 🔴 | P0 | Fix immediately |
-| CRITICAL | 🔴 | P0 | Fix immediately |
-| MAJOR | 🟡 | P1 | Fix in this PR |
-| MINOR | 🔵 | P2 | Consider for follow-up |
-| INFO | 🔵 | P3 | Optional improvement |
+| SonarCloud | Símbolo | Prioridad | Acción |
+|------------|---------|-----------|--------|
+| BLOCKER | 🔴 | P0 | Corregir de inmediato |
+| CRITICAL | 🔴 | P0 | Corregir de inmediato |
+| MAJOR | 🟡 | P1 | Corregir en este PR |
+| MINOR | 🔵 | P2 | Considerar para seguimiento |
+| INFO | 🔵 | P3 | Mejora opcional |
 
-## Issue Types
+## Tipos de Problemas
 
-| Type | Symbol | Description |
-|------|--------|-------------|
-| BUG | 🐛 | Code that is demonstrably wrong |
-| VULNERABILITY | 🛡️ | Security issues |
-| CODE_SMELL | 🧹 | Maintainability issue |
-| SECURITY_HOTSPOT | 🔒 | Security-sensitive code to review |
+| Tipo | Símbolo | Descripción |
+|------|---------|-------------|
+| BUG | 🐛 | Código que está demostrablemente mal |
+| VULNERABILITY | 🛡️ | Problemas de seguridad |
+| CODE_SMELL | 🧹 | Problema de mantenibilidad |
+| SECURITY_HOTSPOT | 🔒 | Código sensible a seguridad que requiere revisión |
 
-## Cleanup
+## Limpieza
 
-Always clean up temporary files after execution:
+Siempre limpia los archivos temporales después de la ejecución:
 
 ```bash
 rm -f /tmp/fetch_sonar.sh
@@ -232,22 +232,22 @@ rm -f /tmp/sonar_analyze.js
 rm -f /tmp/sonar_analysis_$PR_NUMBER.json
 ```
 
-## Error Handling
+## Manejo de Errores
 
-| Error | Cause | Action |
+| Error | Causa | Acción |
 |-------|-------|--------|
-| Token not set | `$SONARQUBE_TOKEN` missing | Ask user to export token |
-| 401 Unauthorized | Invalid or expired token | Request new token from SonarCloud |
-| 404 Not Found | PR doesn't exist in SonarCloud | Verify PR number and project key |
-| Empty response | No issues found | Report clean PR, congratulate team |
-| >500 issues | Pagination limit reached | Warn about incomplete data, suggest filtering |
-| Network error | API unreachable | Check internet connection, retry |
+| Token no configurado | `$SONARQUBE_TOKEN` faltante | Pedir al usuario que exporte el token |
+| 401 Unauthorized | Token inválido o expirado | Solicitar nuevo token de SonarCloud |
+| 404 Not Found | El PR no existe en SonarCloud | Verificar número de PR y clave del proyecto |
+| Respuesta vacía | No se encontraron problemas | Reportar PR limpio, felicitar al equipo |
+| >500 problemas | Límite de paginación alcanzado | Advertir sobre datos incompletos, sugerir filtrado |
+| Error de red | API inaccesible | Verificar conexión a internet, reintentar |
 
-## Configuration Options
+## Opciones de Configuración
 
-### Project-Level Configuration
+### Configuración a Nivel de Proyecto
 
-Create `.sonarcloud.properties` or add to `CLAUDE.md`:
+Crea `.sonarcloud.properties` o agrega a `CLAUDE.md`:
 
 ```properties
 # SonarCloud Configuration
@@ -257,15 +257,15 @@ SONAR_EXCLUSIONS=**/*.test.ts,**/*.spec.ts,**/migrations/**
 SONAR_COVERAGE_EXCLUSIONS=**/*.test.ts,src/test/**
 ```
 
-### API Rate Limits
+### Límites de Tasa de la API
 
-SonarCloud API limits:
-- Free tier: 10,000 requests/day
-- Paid tier: Unlimited
+Límites de la API de SonarCloud:
+- Nivel gratuito: 10,000 solicitudes/día
+- Nivel pago: Ilimitado
 
-**Tip:** Cache results for repeated queries to same PR.
+**Consejo:** Cachea los resultados para consultas repetidas al mismo PR.
 
-## Integration Examples
+## Ejemplos de Integración
 
 ### GitHub Actions
 
@@ -277,9 +277,9 @@ SonarCloud API limits:
     claude -p "/sonarqube ${{ github.event.pull_request.number }}"
 ```
 
-### Pre-merge Hook
+### Hook Pre-merge
 
-Add to `.claude/hooks/pre-merge.sh`:
+Agrega a `.claude/hooks/pre-merge.sh`:
 
 ```bash
 #!/bin/bash
@@ -287,25 +287,25 @@ PR_NUMBER=$(gh pr view --json number -q .number)
 claude -p "/sonarqube $PR_NUMBER"
 ```
 
-## Red Flags - NEVER Do
+## Banderas Rojas - NUNCA Hacer
 
-**Never:**
-- ❌ Modify code or auto-fix issues (analysis-only command)
-- ❌ Skip token verification (security risk)
-- ❌ Leave temp files in `/tmp` (cleanup required)
-- ❌ Commit SonarQube token to repository (use env vars)
-- ❌ Run without checking token expiration
+**Nunca:**
+- ❌ Modificar código o auto-corregir problemas (comando solo de análisis)
+- ❌ Omitir verificación de token (riesgo de seguridad)
+- ❌ Dejar archivos temporales en `/tmp` (limpieza requerida)
+- ❌ Commitear el token de SonarQube al repositorio (usar variables de entorno)
+- ❌ Ejecutar sin verificar expiración del token
 
-**Always:**
-- ✅ Generate structured, actionable report
-- ✅ Clean up after execution
-- ✅ Handle API errors gracefully
-- ✅ Verify token is valid before API calls
-- ✅ Parse and present data clearly
+**Siempre:**
+- ✅ Generar reporte estructurado y accionable
+- ✅ Limpiar después de la ejecución
+- ✅ Manejar errores de API con gracia
+- ✅ Verificar que el token es válido antes de llamadas a la API
+- ✅ Analizar y presentar datos de forma clara
 
-## Advanced Usage
+## Uso Avanzado
 
-### Custom Filters
+### Filtros Personalizados
 
 ```bash
 # Only show critical/blocker issues
@@ -318,42 +318,42 @@ claude -p "/sonarqube $PR_NUMBER"
 /sonarqube 123 --files "src/services/**"
 ```
 
-### Multiple PRs
+### Múltiples PRs
 
 ```bash
 # Compare issues across PRs
 /sonarqube 123,124,125 --compare
 ```
 
-## Troubleshooting
+## Solución de Problemas
 
-### Issue: "curl: (22) The requested URL returned error: 401"
+### Problema: "curl: (22) The requested URL returned error: 401"
 
-**Cause:** Invalid or missing token
+**Causa:** Token inválido o faltante
 
-**Fix:**
+**Solución:**
 ```bash
 # Regenerate token in SonarCloud
 # Export new token
 export SONARQUBE_TOKEN="new_token_here"
 ```
 
-### Issue: "Empty response or no issues"
+### Problema: "Respuesta vacía o sin problemas"
 
-**Cause:** Analysis not yet complete or PR not analyzed
+**Causa:** El análisis aún no se completó o el PR no fue analizado
 
-**Fix:** Wait for SonarCloud analysis to complete (~2-5 minutes after PR creation)
+**Solución:** Espera a que el análisis de SonarCloud se complete (~2-5 minutos después de la creación del PR)
 
-### Issue: "componentKeys not found"
+### Problema: "componentKeys not found"
 
-**Cause:** Wrong project key
+**Causa:** Clave de proyecto incorrecta
 
-**Fix:** Verify project key in SonarCloud URL:
+**Solución:** Verifica la clave del proyecto en la URL de SonarCloud:
 ```
 https://sonarcloud.io/project/overview?id=YOUR_PROJECT_KEY
 ```
 
-## Usage Examples
+## Ejemplos de Uso
 
 ```bash
 # Basic usage
@@ -369,4 +369,4 @@ https://sonarcloud.io/project/overview?id=YOUR_PROJECT_KEY
 /sonarqube 170 --critical-only
 ```
 
-PR Number: $ARGUMENTS
+Número de PR: $ARGUMENTS

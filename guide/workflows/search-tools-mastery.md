@@ -1,503 +1,503 @@
 ---
-title: "Search Tools Mastery: Combining rg, grepai, Serena & ast-grep"
-description: "Master code search by combining the right tools for maximum efficiency"
+title: "Dominio de Herramientas de Búsqueda: Combinando rg, grepai, Serena y ast-grep"
+description: "Domina la búsqueda de código combinando las herramientas correctas para máxima eficiencia"
 tags: [workflow, search, guide, mcp]
 ---
 
-# Search Tools Mastery: Combining rg, grepai, Serena & ast-grep
+# Dominio de Herramientas de Búsqueda: Combinando rg, grepai, Serena y ast-grep
 
-> **Master the art of code search by combining the right tools for maximum efficiency**
+> **Domina el arte de la búsqueda de código combinando las herramientas correctas para máxima eficiencia**
 
-**Author**: Florian BRUNIAUX | Contributions from Claude (Anthropic)
-**Reading time**: ~20 minutes
-**Last updated**: January 2026
-
----
-
-## Table of Contents
-
-1. [Quick Reference Matrix](#quick-reference-matrix)
-2. [Tool Comparison](#tool-comparison)
-3. [Decision Tree](#decision-tree)
-4. [Combined Workflows](#combined-workflows)
-5. [Real-World Scenarios](#real-world-scenarios)
-6. [Performance Optimization](#performance-optimization)
-7. [Common Pitfalls](#common-pitfalls)
+**Autor**: Florian BRUNIAUX | Contribuciones de Claude (Anthropic)
+**Tiempo de lectura**: ~20 minutos
+**Última actualización**: Enero 2026
 
 ---
 
-## Quick Reference Matrix
+## Tabla de Contenidos
 
-| I need to... | Use This Tool | Command Example |
-|--------------|---------------|-----------------|
-| Find exact text | `rg` (Grep tool) | `rg "authenticate" --type ts` |
-| Find by meaning | `grepai` | `grepai search "user login flow"` |
-| Find function definition | `Serena` | `serena find_symbol --name "login"` |
-| Find structural pattern | `ast-grep` | `ast-grep "async function $F"` |
-| See who calls function | `grepai` | `grepai trace callers "login"` |
-| Get file structure | `Serena` | `serena get_symbols_overview` |
-| Refactor across files | `Serena + ast-grep` | Combined workflow |
-| Explore unknown codebase | `grepai → Serena` | Discovery pattern |
+1. [Matriz de Referencia Rápida](#matriz-de-referencia-rápida)
+2. [Comparación de Herramientas](#comparación-de-herramientas)
+3. [Árbol de Decisión](#árbol-de-decisión)
+4. [Flujos de Trabajo Combinados](#flujos-de-trabajo-combinados)
+5. [Escenarios del Mundo Real](#escenarios-del-mundo-real)
+6. [Optimización de Rendimiento](#optimización-de-rendimiento)
+7. [Errores Comunes](#errores-comunes)
 
 ---
 
-## Tool Comparison
+## Matriz de Referencia Rápida
 
-### Complete Feature Matrix
-
-| Feature | rg (ripgrep) | grepai | Serena | ast-grep |
-|---------|--------------|--------|--------|----------|
-| **Search Type** | Regex/text | Semantic (meaning) | Symbol-aware | AST structure |
-| **Technology** | Pattern matching | Embeddings (Ollama) | Symbol parsing | Abstract Syntax Tree |
-| **Speed** | ⚡ ~20ms | 🐢 ~500ms | ⚡ ~100ms | 🕐 ~200ms |
-| **Setup** | ✅ None (built-in) | ⚠️ Ollama + install | ⚠️ MCP config | ⚠️ npm install |
-| **Integration** | ✅ Native (`Grep`) | ⚠️ MCP server | ⚠️ MCP server | ⚠️ Plugin |
-| **Privacy** | ✅ 100% local | ✅ 100% local | ✅ 100% local | ✅ 100% local |
-| **Context needed** | None | None | Project indexation | None |
-| **Languages** | All (text) | All | TS/JS/Py/Rust/Go | TS/JS/Py/Rust/Go/C++ |
-| **Call graph** | ❌ No | ✅ Yes | ❌ No | ❌ No |
-| **Symbol tracking** | ❌ No | ❌ No | ✅ Yes | ❌ No |
-| **Session memory** | ❌ No | ❌ No | ✅ Yes | ❌ No |
-| **False positives** | Medium | Low | Very low | Very low |
-| **Learning curve** | Low | Medium | Low | High |
-
-### Token Cost Comparison
-
-| Tool | Typical Query | Tokens Consumed | Results Returned |
-|------|---------------|-----------------|------------------|
-| **rg** | "authenticate" | ~500 | Exact matches only |
-| **grepai** | "auth flow" | ~2000 | Intent-based matches |
-| **Serena** | find_symbol | ~1000 | Symbol + context |
-| **ast-grep** | AST pattern | ~1500 | Structural matches |
-
-**Key insight**: rg is 4x more token-efficient but 10x less intelligent than semantic tools.
+| Necesito... | Usa Esta Herramienta | Ejemplo de Comando |
+|-------------|----------------------|-------------------|
+| Encontrar texto exacto | `rg` (Grep tool) | `rg "authenticate" --type ts` |
+| Encontrar por significado | `grepai` | `grepai search "user login flow"` |
+| Encontrar definición de función | `Serena` | `serena find_symbol --name "login"` |
+| Encontrar patrón estructural | `ast-grep` | `ast-grep "async function $F"` |
+| Ver quién llama a una función | `grepai` | `grepai trace callers "login"` |
+| Obtener estructura de archivo | `Serena` | `serena get_symbols_overview` |
+| Refactorizar entre archivos | `Serena + ast-grep` | Flujo de trabajo combinado |
+| Explorar código desconocido | `grepai → Serena` | Patrón de descubrimiento |
 
 ---
 
-## Decision Tree
+## Comparación de Herramientas
 
-### Level 1: What Do You Know?
+### Matriz Completa de Características
 
-```
-Do you know the EXACT text/pattern?
-│
-├─ YES → Use rg (ripgrep)
-│  ├─ Known function name: rg "createSession"
-│  ├─ Known import: rg "import.*React"
-│  └─ Known pattern: rg "async function"
-│
-└─ NO → Go to Level 2
-```
+| Característica | rg (ripgrep) | grepai | Serena | ast-grep |
+|----------------|--------------|--------|--------|----------|
+| **Tipo de Búsqueda** | Regex/texto | Semántica (significado) | Consciente de símbolos | Estructura AST |
+| **Tecnología** | Coincidencia de patrones | Embeddings (Ollama) | Parsing de símbolos | Abstract Syntax Tree |
+| **Velocidad** | ⚡ ~20ms | 🐢 ~500ms | ⚡ ~100ms | 🕐 ~200ms |
+| **Configuración** | ✅ Ninguna (integrado) | ⚠️ Ollama + instalación | ⚠️ Configuración MCP | ⚠️ npm install |
+| **Integración** | ✅ Nativa (`Grep`) | ⚠️ Servidor MCP | ⚠️ Servidor MCP | ⚠️ Plugin |
+| **Privacidad** | ✅ 100% local | ✅ 100% local | ✅ 100% local | ✅ 100% local |
+| **Contexto necesario** | Ninguno | Ninguno | Indexación del proyecto | Ninguno |
+| **Lenguajes** | Todos (texto) | Todos | TS/JS/Py/Rust/Go | TS/JS/Py/Rust/Go/C++ |
+| **Grafo de llamadas** | ❌ No | ✅ Sí | ❌ No | ❌ No |
+| **Rastreo de símbolos** | ❌ No | ❌ No | ✅ Sí | ❌ No |
+| **Memoria de sesión** | ❌ No | ❌ No | ✅ Sí | ❌ No |
+| **Falsos positivos** | Medio | Bajo | Muy bajo | Muy bajo |
+| **Curva de aprendizaje** | Baja | Media | Baja | Alta |
 
-### Level 2: What Are You Looking For?
+### Comparación de Costo en Tokens
 
-```
-What's your search intent?
-│
-├─ "Find by MEANING/CONCEPT"
-│  → Use grepai
-│  └─ Example: grepai search "payment validation logic"
-│
-├─ "Find FUNCTION/CLASS definition"
-│  → Use Serena
-│  └─ Example: serena find_symbol --name "UserController"
-│
-├─ "Find by CODE STRUCTURE"
-│  → Use ast-grep
-│  └─ Example: async without error handling
-│
-└─ "Understand DEPENDENCIES"
-   → Use grepai trace
-   └─ Example: grepai trace callers "validatePayment"
-```
+| Herramienta | Consulta Típica | Tokens Consumidos | Resultados Devueltos |
+|-------------|-----------------|-------------------|---------------------|
+| **rg** | "authenticate" | ~500 | Solo coincidencias exactas |
+| **grepai** | "auth flow" | ~2000 | Coincidencias basadas en intención |
+| **Serena** | find_symbol | ~1000 | Símbolo + contexto |
+| **ast-grep** | Patrón AST | ~1500 | Coincidencias estructurales |
 
-### Level 3: Optimization
+**Insight clave**: rg es 4x más eficiente en tokens pero 10x menos inteligente que las herramientas semánticas.
+
+---
+
+## Árbol de Decisión
+
+### Nivel 1: ¿Qué Sabes?
 
 ```
-Found too many results?
+¿Conoces el texto/patrón EXACTO?
 │
-├─ rg → Add --type filter or narrow path
-├─ grepai → Add --path filter or use trace
-├─ Serena → Filter by symbol type (function/class)
-└─ ast-grep → Add constraints to pattern
+├─ SÍ → Usa rg (ripgrep)
+│  ├─ Nombre de función conocido: rg "createSession"
+│  ├─ Import conocido: rg "import.*React"
+│  └─ Patrón conocido: rg "async function"
+│
+└─ NO → Ve al Nivel 2
+```
+
+### Nivel 2: ¿Qué Estás Buscando?
+
+```
+¿Cuál es tu intención de búsqueda?
+│
+├─ "Encontrar por SIGNIFICADO/CONCEPTO"
+│  → Usa grepai
+│  └─ Ejemplo: grepai search "payment validation logic"
+│
+├─ "Encontrar definición de FUNCIÓN/CLASE"
+│  → Usa Serena
+│  └─ Ejemplo: serena find_symbol --name "UserController"
+│
+├─ "Encontrar por ESTRUCTURA DE CÓDIGO"
+│  → Usa ast-grep
+│  └─ Ejemplo: async sin manejo de errores
+│
+└─ "Entender DEPENDENCIAS"
+   → Usa grepai trace
+   └─ Ejemplo: grepai trace callers "validatePayment"
+```
+
+### Nivel 3: Optimización
+
+```
+¿Encontraste demasiados resultados?
+│
+├─ rg → Agrega filtro --type o reduce la ruta
+├─ grepai → Agrega filtro --path o usa trace
+├─ Serena → Filtra por tipo de símbolo (función/clase)
+└─ ast-grep → Agrega restricciones al patrón
 ```
 
 ---
 
-## Combined Workflows
+## Flujos de Trabajo Combinados
 
-### Workflow 1: Exploring Unknown Codebase
+### Flujo de Trabajo 1: Explorando un Código Desconocido
 
-**Goal**: Understand a new project quickly
+**Objetivo**: Entender un nuevo proyecto rápidamente
 
-**Step-by-step**:
+**Paso a paso**:
 
 ```bash
-# 1. SEMANTIC DISCOVERY (grepai)
-# Find files related to authentication
+# 1. DESCUBRIMIENTO SEMÁNTICO (grepai)
+# Encontrar archivos relacionados con autenticación
 grepai search "user authentication and session management"
-# → Output: auth.service.ts, session.middleware.ts, user.controller.ts
+# → Salida: auth.service.ts, session.middleware.ts, user.controller.ts
 
-# 2. STRUCTURAL OVERVIEW (Serena)
-# Understand each file's structure
+# 2. RESUMEN ESTRUCTURAL (Serena)
+# Entender la estructura de cada archivo
 serena get_symbols_overview --file auth.service.ts
-# → Output:
+# → Salida:
 #   - class AuthService
 #     - login(email, password)
 #     - logout(sessionId)
 #     - validateSession(token)
 
-# 3. DEPENDENCY MAPPING (grepai trace)
-# See how login is used
+# 3. MAPEO DE DEPENDENCIAS (grepai trace)
+# Ver cómo se usa login
 grepai trace callers "login"
-# → Output: Called by UserController, ApiGateway, AdminPanel
+# → Salida: Called by UserController, ApiGateway, AdminPanel
 
-# 4. EXACT SEARCH (rg)
-# Find specific implementation details
+# 4. BÚSQUEDA EXACTA (rg)
+# Encontrar detalles específicos de implementación
 rg "validateSession" --type ts -A 5
-# → Output: Full function with 5 lines of context
+# → Salida: Función completa con 5 líneas de contexto
 ```
 
-**Result**: Complete understanding in 4 commands (vs 30+ file reads)
+**Resultado**: Entendimiento completo en 4 comandos (vs 30+ lecturas de archivos)
 
 ---
 
-### Workflow 2: Large-Scale Refactoring
+### Flujo de Trabajo 2: Refactorización a Gran Escala
 
-**Goal**: Rename `createSession` → `initializeUserSession` across 50+ files
+**Objetivo**: Renombrar `createSession` → `initializeUserSession` en 50+ archivos
 
-**Step-by-step**:
+**Paso a paso**:
 
 ```bash
-# 1. IMPACT ANALYSIS (grepai trace)
-# Understand full scope
+# 1. ANÁLISIS DE IMPACTO (grepai trace)
+# Entender el alcance completo
 grepai trace callers "createSession"
-# → Output: 47 callers across 23 files
+# → Salida: 47 llamadores en 23 archivos
 grepai trace callees "createSession"
-# → Output: Calls validateUser, createToken, storeSession
+# → Salida: Llama a validateUser, createToken, storeSession
 
-# 2. STRUCTURAL VALIDATION (ast-grep)
-# Ensure consistent usage pattern
+# 2. VALIDACIÓN ESTRUCTURAL (ast-grep)
+# Asegurar patrón de uso consistente
 ast-grep "createSession($$$ARGS)"
-# → Output: All invocations with their argument patterns
+# → Salida: Todas las invocaciones con sus patrones de argumentos
 
-# 3. SYMBOL-AWARE REFACTORING (Serena)
-# Precise renaming
+# 3. REFACTORIZACIÓN CONSCIENTE DE SÍMBOLOS (Serena)
+# Renombramiento preciso
 serena find_symbol --name "createSession" --include-body true
-# → Get exact definition + all references
+# → Obtener definición exacta + todas las referencias
 
 serena replace_symbol_body \
   --name "createSession" \
   --new-name "initializeUserSession"
-# → Rename across all files maintaining structure
+# → Renombrar en todos los archivos manteniendo la estructura
 
-# 4. VERIFICATION (rg)
-# Confirm no old references remain
+# 4. VERIFICACIÓN (rg)
+# Confirmar que no quedan referencias antiguas
 rg "createSession" --type ts
-# → Should return 0 results
+# → Debería devolver 0 resultados
 ```
 
-**Result**: Safe refactoring with full dependency awareness
+**Resultado**: Refactorización segura con conocimiento completo de dependencias
 
 ---
 
-### Workflow 3: Security Audit
+### Flujo de Trabajo 3: Auditoría de Seguridad
 
-**Goal**: Find security vulnerabilities
+**Objetivo**: Encontrar vulnerabilidades de seguridad
 
-**Step-by-step**:
+**Paso a paso**:
 
 ```bash
-# 1. SEMANTIC DISCOVERY (grepai)
-# Find security-sensitive code
+# 1. DESCUBRIMIENTO SEMÁNTICO (grepai)
+# Encontrar código sensible a la seguridad
 grepai search "SQL query construction"
 grepai search "user input validation"
 grepai search "password handling"
 
-# 2. STRUCTURAL PATTERNS (ast-grep)
-# Find specific vulnerability patterns
+# 2. PATRONES ESTRUCTURALES (ast-grep)
+# Encontrar patrones de vulnerabilidad específicos
 
-# SQL injection risks
+# Riesgos de inyección SQL
 ast-grep 'db.query(`${$VAR}`)'
 
-# XSS risks
+# Riesgos de XSS
 ast-grep 'innerHTML = $VAR'
 
-# Missing error handling
+# Manejo de errores faltante
 ast-grep -p 'async function $F($$$) { $$$BODY }' \
   --without 'try { $$$TRY } catch'
 
-# 3. DEPENDENCY TRACING (grepai)
-# See where vulnerable code is called
+# 3. RASTREO DE DEPENDENCIAS (grepai)
+# Ver dónde se llama al código vulnerable
 grepai trace callers "executeQuery"
-# → Identify all entry points
+# → Identificar todos los puntos de entrada
 
-# 4. EXACT VERIFICATION (rg)
-# Confirm findings
+# 4. VERIFICACIÓN EXACTA (rg)
+# Confirmar hallazgos
 rg "innerHTML\s*=" --type ts
 rg "password" --type ts | rg -v "hashed"
 ```
 
-**Result**: Comprehensive security audit in minutes
+**Resultado**: Auditoría de seguridad integral en minutos
 
 ---
 
-## Real-World Benchmarks
+## Benchmarks del Mundo Real
 
-### grepai vs grep (Janvier 2026)
+### grepai vs grep (Enero 2026)
 
-**Contexte**: Benchmark sur Excalidraw (155k lignes TypeScript)
-**Auteur**: YoanDev (mainteneur de grepai - biais potentiel)
-**Méthodologie**: 5 questions de découverte de code identiques
+**Contexto**: Benchmark en Excalidraw (155k líneas TypeScript)
+**Autor**: YoanDev (mantenedor de grepai - sesgo potencial)
+**Metodología**: 5 preguntas idénticas de descubrimiento de código
 
-| Métrique | grep | grepai | Différence |
-|----------|------|--------|------------|
+| Métrica | grep | grepai | Diferencia |
+|---------|------|--------|------------|
 | Tool calls | 139 | 62 | **-55%** |
 | Input tokens | 51k | 1.3k | **-97%** |
 
-**À retenir**: Recherche sémantique réduit drastiquement les tokens en identifiant les fichiers pertinents dès la première tentative, évitant l'exploration itérative.
+**Para recordar**: La búsqueda semántica reduce drásticamente los tokens al identificar los archivos relevantes desde el primer intento, evitando la exploración iterativa.
 
-**Limitations**:
-- Benchmark par le mainteneur de l'outil
-- Single-project validation (TypeScript only)
-- Pas de validation indépendante à ce jour
+**Limitaciones**:
+- Benchmark realizado por el mantenedor de la herramienta
+- Validación en un solo proyecto (solo TypeScript)
+- Sin validación independiente hasta la fecha
 
-**Source**: [yoandev.co/grepai-benchmark](https://yoandev.co/grepai-benchmark)
+**Fuente**: [yoandev.co/grepai-benchmark](https://yoandev.co/grepai-benchmark)
 
-> **Note**: Ce benchmark reflète l'état de janvier 2026. Les performances peuvent évoluer avec les mises à jour de Claude Code et grepai.
+> **Nota**: Este benchmark refleja el estado de enero 2026. El rendimiento puede evolucionar con las actualizaciones de Claude Code y grepai.
 
 ---
 
-### Workflow 4: Framework Migration
+### Flujo de Trabajo 4: Migración de Framework
 
-**Goal**: Migrate React class components → hooks
+**Objetivo**: Migrar componentes de clase React → hooks
 
-**Step-by-step**:
+**Paso a paso**:
 
 ```bash
-# 1. INVENTORY (ast-grep)
-# Find all class components
+# 1. INVENTARIO (ast-grep)
+# Encontrar todos los componentes de clase
 ast-grep 'class $C extends React.Component'
-# → Output: 34 components to migrate
+# → Salida: 34 componentes a migrar
 
-# 2. DEPENDENCY ANALYSIS (grepai)
-# Understand component relationships
+# 2. ANÁLISIS DE DEPENDENCIAS (grepai)
+# Entender las relaciones entre componentes
 for component in $(ast-grep 'class $C extends' --json | jq -r '.[].name'); do
   grepai trace callers "$component"
 done
-# → Build migration order (leaf components first)
+# → Construir orden de migración (componentes hoja primero)
 
-# 3. PATTERN DETECTION (ast-grep)
-# Identify lifecycle methods used
+# 3. DETECCIÓN DE PATRONES (ast-grep)
+# Identificar métodos de ciclo de vida usados
 ast-grep 'componentDidMount() { $$$BODY }'
 ast-grep 'componentWillReceiveProps($$$) { $$$BODY }'
-# → Map to equivalent hooks
+# → Mapear a hooks equivalentes
 
-# 4. INCREMENTAL MIGRATION (Serena + ast-grep)
-# Migrate one component at a time
+# 4. MIGRACIÓN INCREMENTAL (Serena + ast-grep)
+# Migrar un componente a la vez
 serena find_symbol --name "UserProfile" --include-body true
-# → Get full component code
+# → Obtener código completo del componente
 
-# Use ast-grep to transform
+# Usar ast-grep para transformar
 ast-grep --rewrite \
   --from 'class $C extends React.Component' \
   --to 'const $C = () => { }'
 
-# 5. VERIFICATION (rg + grepai)
-# Ensure migration successful
-rg "React.Component" --type tsx  # Should decrease
-grepai search "component lifecycle methods"  # Find any missed
+# 5. VERIFICACIÓN (rg + grepai)
+# Asegurar que la migración fue exitosa
+rg "React.Component" --type tsx  # Debería disminuir
+grepai search "component lifecycle methods"  # Encontrar omisiones
 ```
 
-**Result**: Systematic migration with minimal breakage
+**Resultado**: Migración sistemática con mínima rotura
 
 ---
 
-### Workflow 5: Performance Optimization
+### Flujo de Trabajo 5: Optimización de Rendimiento
 
-**Goal**: Identify and fix performance bottlenecks
+**Objetivo**: Identificar y corregir cuellos de botella de rendimiento
 
-**Step-by-step**:
+**Paso a paso**:
 
 ```bash
-# 1. HOTSPOT DISCOVERY (grepai)
-# Find performance-critical code
+# 1. DESCUBRIMIENTO DE PUNTOS CALIENTES (grepai)
+# Encontrar código crítico para el rendimiento
 grepai search "heavy computation or loops"
 grepai search "database queries in loops"
 
-# 2. PATTERN DETECTION (ast-grep)
-# Find N+1 query patterns
+# 2. DETECCIÓN DE PATRONES (ast-grep)
+# Encontrar patrones de consulta N+1
 ast-grep 'for ($$$) { await db.query($$$) }'
 
-# Find missing memoization
+# Encontrar memoización faltante
 ast-grep 'useMemo' --invert-match \
   --in 'const $VAR = $$$'
 
-# 3. CALL GRAPH ANALYSIS (grepai trace)
-# Find hot paths
+# 3. ANÁLISIS DE GRAFO DE LLAMADAS (grepai trace)
+# Encontrar rutas calientes
 grepai trace graph "renderUserList" --depth 3
-# → Visualize dependency tree
+# → Visualizar árbol de dependencias
 
-# 4. SYMBOL TRACKING (Serena)
-# Track function changes
+# 4. RASTREO DE SÍMBOLOS (Serena)
+# Rastrear cambios en funciones
 serena write_memory "perf_baseline" \
   "renderUserList: 450ms avg"
 
-# After optimization
+# Después de la optimización
 serena write_memory "perf_optimized" \
   "renderUserList: 45ms avg (10x improvement)"
 
-# 5. VERIFICATION (rg)
-# Confirm optimizations applied
+# 5. VERIFICACIÓN (rg)
+# Confirmar que las optimizaciones se aplicaron
 rg "useMemo|useCallback" --type tsx
 ```
 
-**Result**: Data-driven performance improvements
+**Resultado**: Mejoras de rendimiento basadas en datos
 
 ---
 
-## Real-World Scenarios
+## Escenarios del Mundo Real
 
-### Scenario 1: "I Don't Know What I'm Looking For"
+### Escenario 1: "No Sé Qué Estoy Buscando"
 
-**Problem**: New project, no documentation, need to add feature
+**Problema**: Proyecto nuevo, sin documentación, necesito agregar una característica
 
-**Solution**: Semantic-first discovery
+**Solución**: Descubrimiento semántico primero
 
 ```bash
-# Start broad with meaning
+# Comenzar amplio con significado
 grepai search "user profile management"
-# → Discover relevant files
+# → Descubrir archivos relevantes
 
-# Then narrow with structure
+# Luego estrechar con estructura
 serena get_symbols_overview --file user-profile.service.ts
-# → Understand available functions
+# → Entender funciones disponibles
 
-# Finally, exact search for details
+# Finalmente, búsqueda exacta para detalles
 rg "updateProfile" --type ts -C 3
 ```
 
 ---
 
-### Scenario 2: "This Function is Called from Everywhere"
+### Escenario 2: "Esta Función se Llama desde Todas Partes"
 
-**Problem**: Need to modify a function but worried about breaking things
+**Problema**: Necesito modificar una función pero me preocupa romper cosas
 
-**Solution**: Dependency mapping first
+**Solución**: Mapeo de dependencias primero
 
 ```bash
-# 1. See all callers
+# 1. Ver todos los llamadores
 grepai trace callers "calculateTotal"
-# → 47 callers found
+# → 47 llamadores encontrados
 
-# 2. Analyze caller contexts
+# 2. Analizar contextos de los llamadores
 for file in $(grepai trace callers "calculateTotal" --json | jq -r '.[].file'); do
   serena get_symbols_overview --file "$file"
 done
 
-# 3. Identify safe vs risky call sites
+# 3. Identificar sitios de llamada seguros vs riesgosos
 ast-grep 'calculateTotal($ARGS)' --json
-# → Group by argument patterns
+# → Agrupar por patrones de argumentos
 
-# 4. Make change with confidence
-# Now you know all impact points
+# 4. Hacer el cambio con confianza
+# Ahora conoces todos los puntos de impacto
 ```
 
 ---
 
-### Scenario 3: "Find All Code Doing X"
+### Escenario 3: "Encontrar Todo el Código que Hace X"
 
-**Problem**: Need to apply consistent pattern across codebase
+**Problema**: Necesito aplicar un patrón consistente en todo el código
 
-**Solution**: Combine semantic + structural
+**Solución**: Combinar semántico + estructural
 
 ```bash
-# Example: Find all error handling code
+# Ejemplo: Encontrar todo el código de manejo de errores
 
-# 1. Semantic discovery
+# 1. Descubrimiento semántico
 grepai search "error handling and exception management"
 
-# 2. Structural patterns
+# 2. Patrones estructurales
 ast-grep 'try { $$$TRY } catch ($ERR) { $$$CATCH }'
 ast-grep 'throw new Error($MSG)'
 
-# 3. Verify consistency
+# 3. Verificar consistencia
 rg "catch\s*\(" --type ts | wc -l
-# Compare with ast-grep count to find anomalies
+# Comparar con el conteo de ast-grep para encontrar anomalías
 ```
 
 ---
 
-### Scenario 4: "I Need to Understand This Module"
+### Escenario 4: "Necesito Entender Este Módulo"
 
-**Problem**: Complex module with unclear responsibilities
+**Problema**: Módulo complejo con responsabilidades poco claras
 
-**Solution**: Multi-tool analysis
+**Solución**: Análisis multi-herramienta
 
 ```bash
-# 1. Get symbol overview (Serena)
+# 1. Obtener resumen de símbolos (Serena)
 serena get_symbols_overview --file payment.module.ts
-# → See all exports, classes, functions
+# → Ver todas las exportaciones, clases, funciones
 
-# 2. Understand dependencies (grepai)
+# 2. Entender dependencias (grepai)
 grepai trace callees "PaymentModule"
-# → What does this module use?
+# → ¿Qué usa este módulo?
 
 grepai trace callers "PaymentModule"
-# → Who uses this module?
+# → ¿Quién usa este módulo?
 
-# 3. Find implementation patterns (ast-grep)
+# 3. Encontrar patrones de implementación (ast-grep)
 ast-grep 'export class $C' --file payment.module.ts
 ast-grep 'async $METHOD($$$)' --file payment.module.ts
 
-# 4. Read specific implementations (rg)
+# 4. Leer implementaciones específicas (rg)
 rg "processPayment" --type ts -A 20
 ```
 
 ---
 
-## Performance Optimization
+## Optimización de Rendimiento
 
-### Choosing the Fastest Tool
+### Eligiendo la Herramienta Más Rápida
 
-**General Rules**:
+**Reglas Generales**:
 
-1. **Known exact text** → Always use rg first
-2. **Unknown exact text** → Use grepai, then rg for verification
-3. **Refactoring** → Serena for symbol safety
-4. **Large migrations** → ast-grep for structural precision
+1. **Texto exacto conocido** → Siempre usa rg primero
+2. **Texto exacto desconocido** → Usa grepai, luego rg para verificación
+3. **Refactorización** → Serena para seguridad de símbolos
+4. **Migraciones grandes** → ast-grep para precisión estructural
 
-### Performance Benchmarks
+### Benchmarks de Rendimiento
 
-**Test**: Find authentication code in 500k line codebase
+**Prueba**: Encontrar código de autenticación en un código de 500k líneas
 
-| Strategy | Time | Results Quality |
-|----------|------|-----------------|
-| rg "auth" only | 0.2s | 5000+ false positives |
-| grepai "auth" only | 2.5s | 50 relevant results |
-| grepai → rg (combined) | 2.7s | 50 relevant, verified |
-| Serena symbols only | 1.5s | 12 auth functions |
-| ast-grep patterns | 3.0s | 8 auth flows |
+| Estrategia | Tiempo | Calidad de Resultados |
+|------------|--------|----------------------|
+| Solo rg "auth" | 0.2s | 5000+ falsos positivos |
+| Solo grepai "auth" | 2.5s | 50 resultados relevantes |
+| grepai → rg (combinado) | 2.7s | 50 relevantes, verificados |
+| Solo símbolos Serena | 1.5s | 12 funciones de auth |
+| Patrones ast-grep | 3.0s | 8 flujos de auth |
 
-**Winner**: Serena symbols (fastest + high quality) for known function names
+**Ganador**: Símbolos de Serena (más rápido + alta calidad) para nombres de función conocidos
 
-### Parallelization Strategy
+### Estrategia de Paralelización
 
-**For large codebases (>100k lines)**:
+**Para códigos grandes (>100k líneas)**:
 
 ```bash
-# Run searches in parallel
+# Ejecutar búsquedas en paralelo
 
-# Terminal 1: Semantic discovery
+# Terminal 1: Descubrimiento semántico
 grepai search "authentication flow" > /tmp/grepai-results.json &
 
-# Terminal 2: Symbol indexing
+# Terminal 2: Indexación de símbolos
 serena get_symbols_overview --file src/**/*.ts > /tmp/symbols.json &
 
-# Terminal 3: Pattern detection
+# Terminal 3: Detección de patrones
 ast-grep 'async function $F' --json > /tmp/ast-results.json &
 
-# Wait for all, then combine results
+# Esperar a todos, luego combinar resultados
 wait
 jq -s '.[0] + .[1] + .[2]' \
   /tmp/grepai-results.json \
@@ -507,171 +507,174 @@ jq -s '.[0] + .[1] + .[2]' \
 
 ---
 
-## Common Pitfalls
+## Errores Comunes
 
-### Pitfall 1: Using Semantic Search for Exact Matches
+### Error 1: Usar Búsqueda Semántica para Coincidencias Exactas
 
-❌ **Wrong**:
+❌ **Incorrecto**:
 ```bash
-grepai search "createSession"  # Slow, overkill
+grepai search "createSession"  # Lento, excesivo
 ```
 
-✅ **Right**:
+✅ **Correcto**:
 ```bash
-rg "createSession" --type ts  # Fast, precise
+rg "createSession" --type ts  # Rápido, preciso
 ```
 
-**Rule**: If you know the exact text, never use semantic search.
+**Regla**: Si conoces el texto exacto, nunca uses búsqueda semántica.
 
 ---
 
-### Pitfall 2: Using rg for Conceptual Search
+### Error 2: Usar rg para Búsqueda Conceptual
 
-❌ **Wrong**:
+❌ **Incorrecto**:
 ```bash
-rg "auth.*login.*session" --type ts  # Misses variations
+rg "auth.*login.*session" --type ts  # Pierde variaciones
 ```
 
-✅ **Right**:
+✅ **Correcto**:
 ```bash
 grepai search "authentication and session management"
 ```
 
-**Rule**: Regex doesn't understand meaning, use semantic tools.
+**Regla**: Regex no entiende significado, usa herramientas semánticas.
 
 ---
 
-### Pitfall 3: Ignoring Call Graph Before Refactoring
+### Error 3: Ignorar el Grafo de Llamadas Antes de Refactorizar
 
-❌ **Wrong**:
+❌ **Incorrecto**:
 ```bash
-# Directly refactor without checking callers
+# Refactorizar directamente sin verificar llamadores
 rg "oldFunction" --type ts | sed 's/oldFunction/newFunction/g'
 ```
 
-✅ **Right**:
+✅ **Correcto**:
 ```bash
-# Check impact first
+# Verificar impacto primero
 grepai trace callers "oldFunction"
-# See 47 callers across 23 files
-# Then plan refactoring strategy
+# Ver 47 llamadores en 23 archivos
+# Luego planificar estrategia de refactorización
 ```
 
-**Rule**: Always trace dependencies before modifying shared code.
+**Regla**: Siempre rastrea dependencias antes de modificar código compartido.
 
 ---
 
-### Pitfall 4: Not Combining Tools
+### Error 4: No Combinar Herramientas
 
-❌ **Wrong**:
+❌ **Incorrecto**:
 ```bash
-# Use only one tool for complex task
+# Usar solo una herramienta para tarea compleja
 ast-grep 'async function $F' --json | jq '.[].file' | xargs -I {} vim {}
-# Blindly edit without understanding context
+# Editar a ciegas sin entender el contexto
 ```
 
-✅ **Right**:
+✅ **Correcto**:
 ```bash
-# Combine for full understanding
+# Combinar para entendimiento completo
 ast-grep 'async function $F' --json > /tmp/async.json
 for file in $(jq -r '.[].file' /tmp/async.json); do
-  serena get_symbols_overview --file "$file"  # Context
-  grepai trace callers "$(jq -r '.[].name' /tmp/async.json)"  # Usage
+  serena get_symbols_overview --file "$file"  # Contexto
+  grepai trace callers "$(jq -r '.[].name' /tmp/async.json)"  # Uso
 done
 ```
 
-**Rule**: Complex tasks need multiple perspectives.
+**Regla**: Las tareas complejas necesitan múltiples perspectivas.
 
 ---
 
-### Pitfall 5: Over-Engineering Simple Searches
+### Error 5: Sobre-Ingeniería de Búsquedas Simples
 
-❌ **Wrong**:
+❌ **Incorrecto**:
 ```bash
-# Setup grepai + Ollama just to find a TODO comment
+# Configurar grepai + Ollama solo para encontrar un comentario TODO
 grepai search "TODO comments in the code"
 ```
 
-✅ **Right**:
+✅ **Correcto**:
 ```bash
 rg "TODO" --type ts
 ```
 
-**Rule**: Use the simplest tool that works.
+**Regla**: Usa la herramienta más simple que funcione.
 
 ---
 
-## Tool Selection Cheatsheet
+## Hoja de Referencia de Selección de Herramientas
 
-### Quick Decision Matrix
+### Matriz de Decisión Rápida
 
-| Your Situation | Use This | Not This |
-|----------------|----------|----------|
-| "Find function `login`" | rg "login" | grepai search "login" |
-| "Find login-related code" | grepai "login flow" | rg "login.*" |
-| "Rename function safely" | Serena find_symbol | rg + sed |
-| "Who calls this function?" | grepai trace callers | rg + grep |
-| "Get file structure" | Serena overview | rg "class\|function" |
-| "Find async without try/catch" | ast-grep | rg "async.*{" |
-| "Migrate React classes" | ast-grep | rg + manual |
-| "Find TODOs" | rg "TODO" | Any other tool |
-
----
-
-## Setup Priority
-
-**Recommended Setup Order**:
-
-1. **Start**: rg (already built-in with Grep tool) ✅
-2. **Next**: Serena MCP (symbol awareness, session memory)
-3. **Then**: grepai (semantic search + call graph)
-4. **Finally**: ast-grep (structural patterns, large refactoring)
-
-**Rationale**: 90% of searches work with rg + Serena. Add grepai for semantic needs. Only add ast-grep if doing large-scale refactoring/migration.
+| Tu Situación | Usa Esto | No Esto |
+|--------------|----------|---------|
+| "Encontrar función `login`" | rg "login" | grepai search "login" |
+| "Encontrar código relacionado con login" | grepai "login flow" | rg "login.*" |
+| "Renombrar función de forma segura" | Serena find_symbol | rg + sed |
+| "¿Quién llama a esta función?" | grepai trace callers | rg + grep |
+| "Obtener estructura de archivo" | Serena overview | rg "class\|function" |
+| "Encontrar async sin try/catch" | ast-grep | rg "async.*{" |
+| "Migrar clases de React" | ast-grep | rg + manual |
+| "Encontrar TODOs" | rg "TODO" | Cualquier otra herramienta |
 
 ---
 
-## Summary: The 4-Tool Symphony
+## Prioridad de Configuración
+
+**Orden de Configuración Recomendado**:
+
+1. **Inicio**: rg (ya integrado con la herramienta Grep) ✅
+2. **Siguiente**: Serena MCP (consciencia de símbolos, memoria de sesión)
+3. **Después**: grepai (búsqueda semántica + grafo de llamadas)
+4. **Finalmente**: ast-grep (patrones estructurales, refactorización a gran escala)
+
+**Justificación**: El 90% de las búsquedas funcionan con rg + Serena. Agrega grepai para necesidades semánticas. Solo agrega ast-grep si haces refactorización/migración a gran escala.
+
+---
+
+## Resumen: La Sinfonía de 4 Herramientas
 
 ```
 ┌─────────────────────────────────────────────────────────┐
-│                   SEARCH TOOL MASTERY                   │
+│             DOMINIO DE HERRAMIENTAS DE BÚSQUEDA         │
 ├─────────────────────────────────────────────────────────┤
 │                                                         │
-│  rg (ripgrep)     →  Fast, exact text matching         │
-│  ├─ Use: 90% of searches                               │
-│  └─ Speed: ⚡ ~20ms                                     │
+│  rg (ripgrep)     →  Coincidencia de texto rápida       │
+│  ├─ Uso: 90% de las búsquedas                          │
+│  └─ Velocidad: ⚡ ~20ms                                 │
 │                                                         │
-│  grepai           →  Semantic + Call graph             │
-│  ├─ Use: Concept discovery, dependency tracing         │
-│  └─ Speed: 🐢 ~500ms (but finds what rg can't)        │
+│  grepai           →  Semántica + Grafo de llamadas      │
+│  ├─ Uso: Descubrimiento de conceptos, rastreo de deps  │
+│  └─ Velocidad: 🐢 ~500ms (pero encuentra lo que        │
+│     rg no puede)                                        │
 │                                                         │
-│  Serena           →  Symbol-aware + Session memory     │
-│  ├─ Use: Refactoring, structure understanding          │
-│  └─ Speed: ⚡ ~100ms                                    │
+│  Serena           →  Consciente de símbolos + Memoria   │
+│  ├─ Uso: Refactorización, comprensión de estructura     │
+│  └─ Velocidad: ⚡ ~100ms                                │
 │                                                         │
-│  ast-grep         →  AST structural patterns           │
-│  ├─ Use: Large migrations, complex patterns            │
-│  └─ Speed: 🕐 ~200ms                                   │
+│  ast-grep         →  Patrones estructurales AST         │
+│  ├─ Uso: Migraciones grandes, patrones complejos        │
+│  └─ Velocidad: 🕐 ~200ms                               │
 │                                                         │
-│  ═══════════════════════════════════════════════════   │
+│  ═══════════════════════════════════════════════════    │
 │                                                         │
-│  Master the combination, not individual tools.          │
-│  Each tool has a sweet spot — use the right one.       │
+│  Domina la combinación, no las herramientas             │
+│  individuales.                                          │
+│  Cada herramienta tiene su punto fuerte — usa la        │
+│  correcta.                                              │
 │                                                         │
 └─────────────────────────────────────────────────────────┘
 ```
 
 ---
 
-## Further Reading
+## Lectura Adicional
 
-- [Serena MCP Guide](../ultimate-guide.md#serena-semantic-code-analysis)
-- [grepai Documentation](../ultimate-guide.md#grepai-recommended-semantic-search)
-- [ast-grep Patterns Skill](../../examples/skills/ast-grep-patterns.md)
-- [Architecture: Grep vs RAG History](../architecture.md#search-strategy-evolution)
+- [Guía de Serena MCP](../ultimate-guide.md#serena-semantic-code-analysis)
+- [Documentación de grepai](../ultimate-guide.md#grepai-recommended-semantic-search)
+- [Skill de Patrones ast-grep](../../examples/skills/ast-grep-patterns.md)
+- [Arquitectura: Historial de Evolución de Grep vs RAG](../architecture.md#search-strategy-evolution)
 
 ---
 
-**Last updated**: January 2026
-**Compatible with**: Claude Code 2.1.7+
+**Última actualización**: Enero 2026
+**Compatible con**: Claude Code 2.1.7+

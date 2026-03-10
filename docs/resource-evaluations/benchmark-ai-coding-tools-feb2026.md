@@ -1,141 +1,141 @@
-# Resource Evaluation: Benchmark Comparatif AI Coding Tools (Feb 2026)
+# Evaluación de Recurso: Benchmark Comparativo AI Coding Tools (Feb 2026)
 
-**Date**: 2026-03-02
-**Evaluator**: Claude Sonnet 4.6
-**Source**: Texte copié (pas d'URL — auteur inconnu)
-**Type**: Benchmark comparatif (Claude Code vs Cursor vs Windsurf vs Zed vs Copilot Workspace)
-**Périmètre temporel revendiqué**: Fin février 2026
-
----
-
-## Executive Summary
-
-**Score**: 3/5 (Pertinent — Complément utile)
-**Decision**: Intégration sélective (2 apports nets identifiés)
-**Confidence**: Moyenne (claims non vérifiables sans URL source)
-
-Benchmark structuré comparant 5 outils d'agentic coding avec des tableaux détaillés, un focus Claude Code et 6 recommandations documentaires. Apport réel sur deux angles manquants dans le guide : quotas précis par plan (Pro/Max) et couverture Windsurf/Zed aujourd'hui absente. Le reste chevauche des sections existantes ou est non vérifiable.
+**Fecha**: 2026-03-02
+**Evaluador**: Claude Sonnet 4.6
+**Fuente**: Texto copiado (sin URL — autor desconocido)
+**Tipo**: Benchmark comparativo (Claude Code vs Cursor vs Windsurf vs Zed vs Copilot Workspace)
+**Período temporal declarado**: Finales de febrero 2026
 
 ---
 
-## Résumé du contenu
+## Resumen Ejecutivo
 
-- **5 outils comparés** : Claude Code (CLI-first + sub-agents + hooks), Cursor (IDE fork VS Code, Tab, Composer), Windsurf (Cascade multi-agents, Wave 13), Zed (Rust natif, Ollama local), Copilot Workspace (GitHub-centré, issue → PR)
-- **Breaking news** : Sonnet 4.6 lancé "15 fév 2026" avec 1M context (beta), modèle par défaut Pro/Free ; extension VS Code GA ; nouveaux docs Hooks (26 fév)
-- **Quotas Claude Code** : Pro ≈ 10-40 prompts/5h, Max 5x = 50-200/5h, Max 20x = 200-800/5h, cap ~50 fenêtres/mois
-- **Différenciation Claude Code** : points forts = CLI + Git + sub-agents + checkpoints + CLAUDE.md/init ; points faibles = pas d'autocomplétion inline, quotas Pro serrés sur sessions intensives
-- **6 recommandations documentaires** : (1) cadrage modèles/contexte, (2) page quotas devs, (3) stack agentique, (4) comparaison IDE, (5) CLAUDE.md pédagogie, (6) VS Code flows
+**Puntuación**: 3/5 (Pertinente — Complemento útil)
+**Decisión**: Integración selectiva (2 aportes netos identificados)
+**Confianza**: Media (afirmaciones no verificables sin URL fuente)
 
----
-
-## Score de pertinence (1-5)
-
-| Score | Signification |
-|-------|---------------|
-| 5 | Essentiel - Gap majeur dans le guide |
-| 4 | Très pertinent - Amélioration significative |
-| **3** | **Pertinent - Complément utile** |
-| 2 | Marginal - Info secondaire |
-| 1 | Hors scope - Non pertinent |
-
-**Score: 3/5**
-
-**Justification** : Deux apports nets confirmés après vérification du guide, mais le reste est soit déjà couvert, soit invérifiable sans URL source. La source inconnue (texte copié, auteur non identifié) empêche un score plus élevé — standard appliqué de façon cohérente avec les évaluations précédentes.
+Benchmark estructurado que compara 5 herramientas de agentic coding con tablas detalladas, un foco en Claude Code y 6 recomendaciones documentales. Aporte real en dos ángulos ausentes en la guía: cuotas precisas por plan (Pro/Max) y cobertura de Windsurf/Zed actualmente ausente. El resto se solapa con secciones existentes o no es verificable.
 
 ---
 
-## Comparatif
+## Resumen del Contenido
 
-| Aspect | Cette ressource | Notre guide |
-|--------|----------------|-------------|
-| Cursor comparison | Benchmark détaillé (UX, pricing, limites) | ✅ Couvert (ligne 885, 947 — migration guide) |
-| Windsurf | Couvert (Wave 13, Cascade, pricing) | ⚠️ Mentions passantes (~6 lignes) |
-| Zed AI | Couvert (Rust natif, Ollama, token pricing) | ❌ Absent (pas de section dédiée) |
-| Copilot Workspace | Couvert (issue → PR workflow) | ⚠️ Mentionné en liste, pas comparé |
-| Quotas Pro/Max précis | Chiffres précis par plan et par fenêtre | ⚠️ Existe mais éparpillé (ultime-guide + known-issues) |
-| Sonnet 4.6 comme défaut | Documenté avec benchmarks préférences | ✅ Déjà dans guide (releases tracking) |
-| Stack agentique hooks | Recommandation de regroupement | ✅ Couvert mais fragmenté |
-| CLAUDE.md /init | Recommandation tutoriel pas-à-pas | ✅ Couvert (plusieurs sections) |
-| VS Code flows prédéfinis | Recommandation workflows | ✅ Couvert (extension doc) |
+- **5 herramientas comparadas**: Claude Code (CLI-first + sub-agents + hooks), Cursor (IDE fork VS Code, Tab, Composer), Windsurf (Cascade multi-agents, Wave 13), Zed (Rust nativo, Ollama local), Copilot Workspace (centrado en GitHub, issue → PR)
+- **Novedades**: Sonnet 4.6 lanzado "15 feb 2026" con 1M de contexto (beta), modelo por defecto Pro/Free; extensión VS Code GA; nuevos docs de Hooks (26 feb)
+- **Cuotas de Claude Code**: Pro ≈ 10-40 prompts/5h, Max 5x = 50-200/5h, Max 20x = 200-800/5h, límite ~50 ventanas/mes
+- **Diferenciación de Claude Code**: puntos fuertes = CLI + Git + sub-agents + checkpoints + CLAUDE.md/init; puntos débiles = sin autocompletado inline, cuotas Pro ajustadas en sesiones intensivas
+- **6 recomendaciones documentales**: (1) encuadre de modelos/contexto, (2) página de cuotas para devs, (3) stack agéntico, (4) comparación IDE, (5) pedagogía CLAUDE.md, (6) flujos VS Code
 
 ---
 
-## Recommandations d'intégration
+## Puntuación de Pertinencia (1-5)
 
-### Apport #1 — Quotas précis par plan (PRIORITÉ HAUTE)
+| Puntuación | Significado |
+|------------|-------------|
+| 5 | Esencial - Brecha mayor en la guía |
+| 4 | Muy pertinente - Mejora significativa |
+| **3** | **Pertinente - Complemento útil** |
+| 2 | Marginal - Info secundaria |
+| 1 | Fuera de alcance - No pertinente |
 
-- **Gap réel** : Les chiffres existent dans le guide mais sont éparpillés entre `ultimate-guide.md` et `guide/known-issues.md`. Pas de tableau synthétique "Pro / Max 5x / Max 20x" avec les intervalles réels par fenêtre 5h.
-- **Où** : `guide/ultimate-guide.md` section pricing/limits (~ligne 1951-2013) + potentiellement `guide/architecture.md`
-- **Comment** : Tableau unique "Plan → prompts Claude Code/5h → Sonnet heures/semaine → cap mensuel" avec note sur sub-agents et 1M context comme multiplicateurs de consommation
-- **Caveat** : Les chiffres du benchmark (10-40 / 50-200 / 200-800) sont des fourchettes communautaires, pas des SLAs officiels Anthropic. Sourcer depuis GitHub issues anthropics/claude-code ou docs officielles avant d'intégrer.
+**Puntuación: 3/5**
 
-### Apport #2 — Section Windsurf + Zed dans le comparatif outils (PRIORITÉ MOYENNE)
-
-- **Gap réel** : Le tableau comparatif ligne 885 couvre Copilot/Cursor/Claude Code. Windsurf et Zed sont absents du comparatif principal malgré leur adoption croissante.
-- **Où** : Section Migration/Comparison (~ligne 881), étendre le tableau existant
-- **Comment** : Ajouter 2 colonnes (Windsurf + Zed) + une ligne "Copilot Workspace" avec positionnement court (50-100 mots par outil). Utiliser le benchmark comme base, vérifier contre docs officielles.
-- **Attention** : Windsurf Wave 13 + SWE-1.5 et Zed token pricing (+10%) sont des claims spécifiques à vérifier contre windsurf.com/changelog et zed.dev/blog avant intégration.
-
-### À ne pas intégrer
-
-- Recommandations 3, 5, 6 (stack agentique, CLAUDE.md, VS Code flows) : déjà couverts dans le guide, intégration = duplication sans valeur ajoutée.
-- Rec 4 (page dédiée "comparaison IDE") : pertinente sur le principe mais le guide n'est pas une page marketing Anthropic — garder le focus pédagogique.
+**Justificación**: Dos aportes netos confirmados tras verificación de la guía, pero el resto ya está cubierto o es inverificable sin URL fuente. La fuente desconocida (texto copiado, autor no identificado) impide una puntuación más alta — estándar aplicado de forma coherente con las evaluaciones anteriores.
 
 ---
 
-## Challenge (technical-writer)
+## Comparativo
 
-**Score ajusté : 3/5** (downgrade depuis 4/5 initial)
+| Aspecto | Este recurso | Nuestra guía |
+|---------|-------------|--------------|
+| Comparación con Cursor | Benchmark detallado (UX, pricing, límites) | ✅ Cubierto (línea 885, 947 — guía de migración) |
+| Windsurf | Cubierto (Wave 13, Cascade, pricing) | ⚠️ Menciones al pasar (~6 líneas) |
+| Zed AI | Cubierto (Rust nativo, Ollama, token pricing) | ❌ Ausente (sin sección dedicada) |
+| Copilot Workspace | Cubierto (flujo issue → PR) | ⚠️ Mencionado en lista, no comparado |
+| Cuotas Pro/Max precisas | Cifras precisas por plan y por ventana | ⚠️ Existe pero disperso (ultimate-guide + known-issues) |
+| Sonnet 4.6 como default | Documentado con benchmarks de preferencia | ✅ Ya en la guía (seguimiento de releases) |
+| Stack agéntico hooks | Recomendación de reagrupación | ✅ Cubierto pero fragmentado |
+| CLAUDE.md /init | Recomendación de tutorial paso a paso | ✅ Cubierto (varias secciones) |
+| Flujos predefinidos VS Code | Recomendación de workflows | ✅ Cubierto (doc de extensión) |
 
-**Points du challenge :**
-- La source inconnue (texte sans URL, auteur non identifié) est un disqualificateur partiel — les évaluations précédentes de sources anonymes sans vérifiabilité finissent systématiquement en dessous de 4
-- Le lancement Sonnet 4.6 "15 fév 2026" est un claim daté précis qui mérite vérification contre `llms-full.txt` avant de s'appuyer dessus
-- Les 6 recommandations ne sont pas équivalentes : 2 adressent des gaps réels, 4 sont du polish sur ce qui existe — une évaluation rigoureuse les sépare
-- L'absence de Windsurf/Zed dans le guide est une lacune réelle mais non critique pour l'audience cible (devs CLI qui ne cherchent pas de comparatif marketing)
+---
 
-**Risques de non-intégration :**
-- Faibles à court terme : le comparatif existant (3 outils) couvre les besoins d'une majorité de lecteurs
-- Moyen terme : si Windsurf/Zed continuent de monter, l'absence dans le guide crée un angle mort de crédibilité
+## Recomendaciones de Integración
+
+### Aporte #1 — Cuotas precisas por plan (PRIORIDAD ALTA)
+
+- **Brecha real**: Las cifras existen en la guía pero están dispersas entre `ultimate-guide.md` y `guide/known-issues.md`. No hay tabla sintética "Pro / Max 5x / Max 20x" con los intervalos reales por ventana de 5h.
+- **Dónde**: `guide/ultimate-guide.md` sección pricing/limits (~línea 1951-2013) + potencialmente `guide/architecture.md`
+- **Cómo**: Tabla única "Plan → prompts Claude Code/5h → horas Sonnet/semana → límite mensual" con nota sobre sub-agents y 1M de contexto como multiplicadores de consumo
+- **Advertencia**: Las cifras del benchmark (10-40 / 50-200 / 200-800) son rangos comunitarios, no SLAs oficiales de Anthropic. Verificar desde GitHub issues anthropics/claude-code o docs oficiales antes de integrar.
+
+### Aporte #2 — Sección Windsurf + Zed en el comparativo de herramientas (PRIORIDAD MEDIA)
+
+- **Brecha real**: La tabla comparativa en línea 885 cubre Copilot/Cursor/Claude Code. Windsurf y Zed están ausentes del comparativo principal a pesar de su adopción creciente.
+- **Dónde**: Sección Migration/Comparison (~línea 881), extender la tabla existente
+- **Cómo**: Agregar 2 columnas (Windsurf + Zed) + una línea "Copilot Workspace" con posicionamiento corto (50-100 palabras por herramienta). Usar el benchmark como base, verificar contra docs oficiales.
+- **Atención**: Las afirmaciones sobre Windsurf Wave 13 + SWE-1.5 y el pricing de tokens de Zed (+10%) son claims específicos a verificar contra windsurf.com/changelog y zed.dev/blog antes de integrar.
+
+### No integrar
+
+- Recomendaciones 3, 5, 6 (stack agéntico, CLAUDE.md, flujos VS Code): ya cubiertos en la guía, integrar = duplicación sin valor agregado.
+- Rec 4 (página dedicada "comparación IDE"): pertinente en principio pero la guía no es una página de marketing de Anthropic — mantener el enfoque pedagógico.
+
+---
+
+## Cuestionamiento (technical-writer)
+
+**Puntuación ajustada: 3/5** (bajada desde 4/5 inicial)
+
+**Puntos del cuestionamiento:**
+- La fuente desconocida (texto sin URL, autor no identificado) es un descalificador parcial — las evaluaciones anteriores de fuentes anónimas sin verificabilidad terminan sistemáticamente por debajo de 4
+- El lanzamiento de Sonnet 4.6 "15 feb 2026" es una afirmación con fecha precisa que merece verificación contra `llms-full.txt` antes de apoyarse en ella
+- Las 6 recomendaciones no son equivalentes: 2 abordan brechas reales, 4 son pulido sobre lo que ya existe — una evaluación rigurosa las separa
+- La ausencia de Windsurf/Zed en la guía es una laguna real pero no crítica para la audiencia objetivo (devs CLI que no buscan un comparativo de marketing)
+
+**Riesgos de no integrar:**
+- Bajos a corto plazo: el comparativo existente (3 herramientas) cubre las necesidades de la mayoría de los lectores
+- Mediano plazo: si Windsurf/Zed siguen creciendo, la ausencia en la guía crea un punto ciego de credibilidad
 
 ---
 
 ## Fact-Check
 
-| Affirmation | Vérifiée | Source | Notes |
-|-------------|----------|--------|-------|
-| Sonnet 4.6 lancé "15 fév 2026" | ⚠️ PARTIELLE | llms-full.txt à croiser | Date précise non vérifiée dans cette évaluation |
-| Sonnet 4.6 = modèle par défaut Pro/Free | ✅ PROBABLE | Cohérent avec releases tracking guide | Vérifier contre anthropic.com/news |
-| Quotas Pro 10-40 prompts/5h | ⚠️ COMMUNAUTAIRE | GitHub issues #6611 cité dans texte | Fourchette observée, pas SLA officiel |
-| Max 5x = 50-200 prompts/5h | ⚠️ COMMUNAUTAIRE | Même source | Idem |
-| Windsurf Wave 13 : multi-agents parallèles | ⚠️ NON VÉRIFIÉE | windsurf.com/changelog (non fetchable ici) | Crédible mais non confirmé |
-| Zed Pro = $10/mo + $5 tokens | ⚠️ NON VÉRIFIÉE | zed.dev/blog/pricing... (non fetchable) | Crédible mais non confirmé |
-| Cursor Bugbot Autofix ~35% merges directs | ⚠️ NON VÉRIFIÉE | cursor.com/changelog (non fetchable) | Chiffre spécifique, vérifier |
-| Extension VS Code Claude Code en GA | ✅ CONFIRMÉE | code.claude.com/docs (dans guide) | Documenté dans releases tracking |
-| Docs Hooks Claude Code (26 fév) | ✅ PROBABLE | code.claude.com/docs/en/hooks | Cohérent avec état actuel |
+| Afirmación | Verificada | Fuente | Notas |
+|------------|-----------|--------|-------|
+| Sonnet 4.6 lanzado "15 feb 2026" | ⚠️ PARCIAL | llms-full.txt a cruzar | Fecha precisa no verificada en esta evaluación |
+| Sonnet 4.6 = modelo por defecto Pro/Free | ✅ PROBABLE | Coherente con seguimiento de releases de la guía | Verificar contra anthropic.com/news |
+| Cuotas Pro 10-40 prompts/5h | ⚠️ COMUNITARIO | GitHub issues #6611 citado en el texto | Rango observado, no SLA oficial |
+| Max 5x = 50-200 prompts/5h | ⚠️ COMUNITARIO | Misma fuente | Ídem |
+| Windsurf Wave 13: multi-agents paralelos | ⚠️ NO VERIFICADA | windsurf.com/changelog (no consultable aquí) | Creíble pero no confirmado |
+| Zed Pro = $10/mes + $5 tokens | ⚠️ NO VERIFICADA | zed.dev/blog/pricing... (no consultable) | Creíble pero no confirmado |
+| Cursor Bugbot Autofix ~35% merges directos | ⚠️ NO VERIFICADA | cursor.com/changelog (no consultable) | Cifra específica, verificar |
+| Extensión VS Code Claude Code en GA | ✅ CONFIRMADA | code.claude.com/docs (en la guía) | Documentado en seguimiento de releases |
+| Docs Hooks Claude Code (26 feb) | ✅ PROBABLE | code.claude.com/docs/en/hooks | Coherente con estado actual |
 
-**Corrections apportées** : Aucune donnée intégrée sans vérification. Claims marqués ⚠️ doivent être vérifiés avant intégration dans le guide.
+**Correcciones aplicadas**: Ningún dato integrado sin verificación. Las afirmaciones marcadas ⚠️ deben verificarse antes de integrar en la guía.
 
-**Stats nécessitant recherche externe avant intégration** :
-- Quotas Pro/Max précis → chercher dans GitHub issues anthropics/claude-code ou docs officielles
-- Windsurf Wave 13 features → vérifier windsurf.com/changelog
-- Zed token pricing → vérifier zed.dev/blog
-
----
-
-## Décision finale
-
-- **Score final** : 3/5 (Pertinent)
-- **Action** : Intégration sélective — 2 apports sur 6
-- **Confidence** : Moyenne (source anonyme, claims communautaires non tous vérifiables)
-
-### Prochaines étapes
-
-1. **Vérifier Sonnet 4.6 date** : `https://code.claude.com/docs/llms-full.txt` ou Perplexity
-2. **Vérifier quotas précis** : GitHub issues anthropics/claude-code (chercher #6611)
-3. **Si vérifiés** : Intégrer tableau quotas + étendre comparatif outils (Windsurf + Zed)
-4. **Priorité** : Moyenne (amélioration utile, non bloquante)
+**Estadísticas que requieren investigación externa antes de integrar**:
+- Cuotas Pro/Max precisas → buscar en GitHub issues anthropics/claude-code o docs oficiales
+- Características de Windsurf Wave 13 → verificar windsurf.com/changelog
+- Pricing de tokens de Zed → verificar zed.dev/blog
 
 ---
 
-*Fichier* : `docs/resource-evaluations/benchmark-ai-coding-tools-feb2026.md`
-*Prochaine révision* : 2026-06-02 (pricing et modèles évoluent vite dans ce secteur)
+## Decisión Final
+
+- **Puntuación final**: 3/5 (Pertinente)
+- **Acción**: Integración selectiva — 2 aportes de 6
+- **Confianza**: Media (fuente anónima, afirmaciones comunitarias no todas verificables)
+
+### Próximos Pasos
+
+1. **Verificar fecha de Sonnet 4.6**: `https://code.claude.com/docs/llms-full.txt` o Perplexity
+2. **Verificar cuotas precisas**: GitHub issues anthropics/claude-code (buscar #6611)
+3. **Si se verifican**: Integrar tabla de cuotas + extender comparativo de herramientas (Windsurf + Zed)
+4. **Prioridad**: Media (mejora útil, no bloqueante)
+
+---
+
+*Archivo*: `docs/resource-evaluations/benchmark-ai-coding-tools-feb2026.md`
+*Próxima revisión*: 2026-06-02 (pricing y modelos evolucionan rápido en este sector)

@@ -1,12 +1,12 @@
-# Issue Comment Templates
+# Plantillas de Comentarios para Issues
 
-Use these templates to generate GitHub issue comments during `/issue-triage` Phase 3. Comments are posted in **English** (international audience).
+Usa estas plantillas para generar comentarios en issues de GitHub durante la Fase 3 de `/issue-triage`. Los comentarios se publican en **inglés** (audiencia internacional).
 
 ---
 
-## Template 1 — Ack / Info Request
+## Plantilla 1 — Acuse de Recibo / Solicitud de Información
 
-Use when: issue is `Unclear` or `needs-info`, body is missing context, reproduction steps are absent.
+Usar cuando: la issue es `Poco Clara` o `needs-info`, el body no tiene contexto, faltan pasos de reproducción.
 
 ```markdown
 Thanks for opening this issue!
@@ -26,9 +26,9 @@ Once we have this information, we can prioritize and route the issue appropriate
 
 ---
 
-## Template 2 — Duplicate
+## Plantilla 2 — Duplicado
 
-Use when: Jaccard similarity >= 60% with an existing open or recently closed issue.
+Usar cuando: la similitud de Jaccard >= 60% con una issue abierta o cerrada recientemente.
 
 ```markdown
 Thanks for reporting this! After reviewing the backlog, this appears to be a duplicate of #{original_number}.
@@ -43,9 +43,9 @@ I'm closing this issue to consolidate discussion there. If you believe this is a
 
 ---
 
-## Template 3 — Close Stale
+## Plantilla 3 — Cierre por Inactividad
 
-Use when: issue has had no activity for >90 days and no assignee, or no response to a previous info request for >30 days.
+Usar cuando: la issue no ha tenido actividad por >90 días y no tiene asignado, o no ha habido respuesta a una solicitud de información previa por >30 días.
 
 ```markdown
 This issue has been inactive for {days} days without updates or response.
@@ -63,9 +63,9 @@ We're happy to pick this back up if it's still blocking you.
 
 ---
 
-## Template 4 — Close Out of Scope
+## Plantilla 4 — Cierre por Fuera de Alcance
 
-Use when: issue describes functionality clearly outside the project's stated scope.
+Usar cuando: la issue describe funcionalidad claramente fuera del alcance declarado del proyecto.
 
 ```markdown
 Thanks for the suggestion! After review, this falls outside the current scope of this project.
@@ -84,24 +84,24 @@ Feel free to open a discussion if you'd like to explore this further.
 
 ---
 
-## Formatting Rules
+## Reglas de Formato
 
-**Tone**: Professional, direct, respectful. The reporter invested time to file the issue.
+**Tono**: Profesional, directo, respetuoso. El reportero invirtió tiempo en crear la issue.
 
-**Rules**:
-- Never imply the reporter is wrong or wasted time
-- Be specific when referencing duplicates (title + number, not just number)
-- For close stale: always invite to reopen — do not make it feel permanent
-- For OOS: offer an alternative when possible, even if vague
-- No superlatives ("great issue", "awesome report") — factual only
+**Reglas**:
+- Nunca insinuar que el reportero se equivocó o perdió el tiempo
+- Ser específico al referenciar duplicados (título + número, no solo número)
+- Para cierre por inactividad: siempre invitar a reabrir — no hacerlo sentir permanente
+- Para fuera de alcance: ofrecer una alternativa cuando sea posible, aunque sea vaga
+- Sin superlativos ("excelente issue", "reporte increíble") — solo hechos
 
-**Customization points** (replace in all templates):
-- `{original_number}`: issue number of the canonical duplicate
-- `{one-sentence description}`: short summary of the original issue
-- `{days}`: days since last activity (from `updatedAt`)
-- Inline explanations marked with `{...}`: always fill before posting
+**Puntos de personalización** (reemplazar en todas las plantillas):
+- `{original_number}`: número de issue del duplicado canónico
+- `{one-sentence description}`: resumen corto de la issue original
+- `{days}`: días desde la última actividad (de `updatedAt`)
+- Explicaciones inline marcadas con `{...}`: siempre completar antes de publicar
 
-**Signature** (required on all comments):
+**Firma** (requerida en todos los comentarios):
 ```
 *Triaged via Claude Code /issue-triage*
 ```

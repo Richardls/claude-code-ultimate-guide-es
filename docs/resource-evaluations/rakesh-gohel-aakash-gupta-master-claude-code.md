@@ -1,176 +1,176 @@
-# Resource Evaluation: "Master Claude Code - The Complete Guide for Everyone" - Rakesh Gohel / Aakash Gupta
+# Evaluación de recurso: "Master Claude Code - The Complete Guide for Everyone" - Rakesh Gohel / Aakash Gupta
 
 **URL**: https://www.linkedin.com/posts/rakeshgohel01_i-still-think-claude-code-is-an-underrated-activity-7426689113375940608-dJCz/
-**Date de publication**: 9 février 2026
-**Auteur du post**: Rakesh Gohel (141K followers LinkedIn)
-**Auteur de l'infographie**: Aakash Gupta (PM content creator, newsletter news.aakashg.com)
-**Format**: Post LinkedIn + Infographie 1-page "Master Claude Code v1.0"
-**Engagement**: 630 likes, 34 commentaires
-**Date d'évaluation**: 10 février 2026
+**Fecha de publicación**: 9 de febrero de 2026
+**Autor del post**: Rakesh Gohel (141K seguidores en LinkedIn)
+**Autor de la infografía**: Aakash Gupta (creador de contenido PM, newsletter news.aakashg.com)
+**Formato**: Post de LinkedIn + Infografía de 1 página "Master Claude Code v1.0"
+**Engagement**: 630 likes, 34 comentarios
+**Fecha de evaluación**: 10 de febrero de 2026
 
 ---
 
-## Score: 2/5 (Marginal)
+## Puntuación: 2/5 (Marginal)
 
-**Justification**: Overview surface-level sans information nouvelle par rapport au guide. Notre cheatsheet (v3.23.4) est significativement plus détaillée et à jour. L'infographie ne couvre aucun topic avancé (architecture, sandboxing, hooks, multi-instance, cost optimization, etc.). Angle PM intéressant mais couvert par notre Cowork Guide (repo dédié). Erreur notable sur Cursor comme "best experience" (red flag technique).
-
----
-
-## Résumé du contenu
-
-**Structure de l'infographie** (9 sections):
-
-1. **Why Claude Code Changes Everything**: File system access, MCP 200+ tools, multi-agent work, Skills/CLAUDE.md
-2. **What Claude Code Can Do**: 8 use cases (code generation → debugging)
-3. **Claude Code Workflow**: 4 étapes PM-oriented (Analyze & Research → Plan & Decide → Create & Execute → Scale & Repeat)
-4. **Getting Started**: ⚠️ "Best Experience: Use with Cursor" + install instructions
-5. **MCP Servers**: "USB-C for AI" analogy, 200+ tools mention
-6. **Essential Commands**: 7 commandes basiques (/commit, /plan, /help, /fast, /model, /clear, /tasks)
-7. **Skills & CLAUDE.md**: Built-in skills list + CLAUDE.md structure
-8. **Prompting Techniques**: 6 techniques basiques (clear specs, context, examples, constraints, iteration, verification)
-9. **Resources**: Liens vers docs officielles + communauté
-
-**Angle PM/Product**:
-- Workflow "Analyze → Plan → Create → Scale" avec use cases PM
-- PRD from transcripts, Jira auto-creation, design to code
-- Audience explicite: "for Everyone" (PM, designers, devs)
+**Justificación**: Resumen superficial sin información nueva con respecto a la guía. Nuestro cheatsheet (v3.23.4) es significativamente más detallado y actualizado. La infografía no cubre ningún tema avanzado (arquitectura, sandboxing, hooks, multi-instancia, optimización de costos, etc.). Ángulo PM interesante pero cubierto por nuestra Cowork Guide (repo dedicado). Error notable sobre Cursor como "best experience" (red flag técnico).
 
 ---
 
-## Comparatif avec le guide
+## Resumen del contenido
 
-| Aspect | Infographie Gohel/Gupta | Guide Claude Code (v3.23.4) | Gap comblé? |
-|--------|-------------------------|------------------------------|-------------|
-| **Commandes essentielles** | 7 commandes basiques | 15+ commandes + flags CLI complets | ❌ |
-| **MCP** | Overview "200+ tools" + USB-C analogy | Documentation détaillée par serveur, config, sécurité | ❌ |
-| **Workflow** | 4 étapes simplifiées (PM-oriented) | 9 étapes + Plan Mode + multi-instance patterns | ❌ |
-| **CLAUDE.md** | Structure de base | Patterns avancés, sizing, precedence rules | ❌ |
-| **Skills** | Mention + built-in list | Templates, lifecycle, marketplace, quality audit | ❌ |
-| **Prompting** | 6 techniques basiques | Formule WHAT/WHERE/HOW/VERIFY + semantic anchors + provocation | ❌ |
-| **Context management** | Non couvert | 4 zones, symptoms, recovery, Fresh Context Pattern | ❌ |
-| **Architecture** | Non couvert | Architecture internals complète (architecture.md) | ❌ |
-| **Multi-agent** | Mention basique | Boris Cherny, dual-instance, Agent Teams, Gas Town | ❌ |
-| **Security/Sandbox** | Non couvert | Native sandbox, Docker, MCP secrets, security hardening | ❌ |
-| **Cost optimization** | Pricing table basique | RTK, OpusPlan, model switching, bridge pattern | ❌ |
-| **PM workflows** | Section dédiée (angle unique) | FAQ PMs (appendix) + Cowork Guide (repo dédié) | ✅ PARTIEL |
+**Estructura de la infografía** (9 secciones):
 
-**Couverture**: 0/12 aspects apportent une valeur nouvelle au guide. L'angle PM est le seul élément différenciant, mais déjà couvert par notre Cowork Guide.
+1. **Why Claude Code Changes Everything**: Acceso al sistema de archivos, MCP 200+ herramientas, trabajo multi-agente, Skills/CLAUDE.md
+2. **What Claude Code Can Do**: 8 casos de uso (generación de código → depuración)
+3. **Claude Code Workflow**: 4 etapas orientadas a PM (Analyze & Research → Plan & Decide → Create & Execute → Scale & Repeat)
+4. **Getting Started**: ⚠️ "Best Experience: Use with Cursor" + instrucciones de instalación
+5. **MCP Servers**: Analogía "USB-C for AI", mención de 200+ herramientas
+6. **Essential Commands**: 7 comandos básicos (/commit, /plan, /help, /fast, /model, /clear, /tasks)
+7. **Skills & CLAUDE.md**: Lista de skills integrados + estructura de CLAUDE.md
+8. **Prompting Techniques**: 6 técnicas básicas (especificaciones claras, contexto, ejemplos, restricciones, iteración, verificación)
+9. **Resources**: Enlaces a docs oficiales + comunidad
 
----
-
-## Fact-Check
-
-| Affirmation | Vérifiée? | Source | Correction |
-|-------------|-----------|--------|------------|
-| Rakesh Gohel = 141K followers | ✅ | LinkedIn profile | Vérifié |
-| Aakash Gupta = PM content creator | ✅ | Perplexity: newsletter news.aakashg.com, YouTube (23K+ views sur masterclass CC) | Vérifié |
-| 630 likes, 34 comments | ✅ | LinkedIn post | Vérifié |
-| "200+ Tools" MCP | ✅ Approximatif | Correct order of magnitude | OK |
-| MCP = USB-C analogy | ✅ | Déjà dans notre guide (CHANGELOG.md, resource-evaluations) | Connu |
-| Pricing Pro $20, Max 5x $100, Max 20x $200 | ✅ | Aligné avec pricing officiel (guide: subscription_limits line 1933) | Correct |
-| **"Best Experience: Use with Cursor"** | ⚠️ **Trompeur** | Claude Code = CLI standalone. Cursor a son propre agent distinct. L'extension CC dans Cursor existe mais ce n'est PAS le "best path" pour débuter. | **RED FLAG** |
-| Aakash Gupta a d'autres contenus CC | ✅ | Perplexity: Advanced Masterclass (Jan 12), PM OS (Feb 5), newsletter | Vérifié |
-| v1.0 January 2026 | ✅ | Version de l'infographie (pas de Claude Code) | Clarification nécessaire |
-
-**Erreur notable**: La recommandation "Best Experience: Use with Cursor" est techniquement trompeuse. Claude Code est un CLI standalone qui peut être utilisé:
-1. Via terminal natif (experience optimale, toutes features)
-2. Via extension VS Code/Cursor (intégration IDE)
-3. Headless mode (CI/CD)
-
-Cursor a son propre agent IA distinct. Recommander Cursor comme point d'entrée signale une confusion sur l'architecture de Claude Code ou un biais vers l'écosystème Cursor.
+**Ángulo PM/Product**:
+- Workflow "Analyze → Plan → Create → Scale" con casos de uso PM
+- PRD desde transcripciones, creación automática de Jira, diseño a código
+- Audiencia explícita: "for Everyone" (PM, diseñadores, devs)
 
 ---
 
-## Challenge technique (technical-writer)
+## Comparación con la guía
 
-**Points soulevés**:
+| Aspecto | Infografía Gohel/Gupta | Guía Claude Code (v3.23.4) | ¿Brecha cubierta? |
+|---------|-------------------------|------------------------------|-------------|
+| **Comandos esenciales** | 7 comandos básicos | 15+ comandos + flags CLI completos | ❌ |
+| **MCP** | Resumen "200+ tools" + analogía USB-C | Documentación detallada por servidor, config, seguridad | ❌ |
+| **Workflow** | 4 etapas simplificadas (orientadas a PM) | 9 etapas + Plan Mode + patrones multi-instancia | ❌ |
+| **CLAUDE.md** | Estructura básica | Patrones avanzados, dimensionamiento, reglas de precedencia | ❌ |
+| **Skills** | Mención + lista de integrados | Templates, ciclo de vida, marketplace, auditoría de calidad | ❌ |
+| **Prompting** | 6 técnicas básicas | Fórmula WHAT/WHERE/HOW/VERIFY + anclas semánticas + provocación | ❌ |
+| **Gestión de contexto** | No cubierto | 4 zonas, síntomas, recuperación, Fresh Context Pattern | ❌ |
+| **Arquitectura** | No cubierto | Arquitectura interna completa (architecture.md) | ❌ |
+| **Multi-agente** | Mención básica | Boris Cherny, dual-instance, Agent Teams, Gas Town | ❌ |
+| **Seguridad/Sandbox** | No cubierto | Sandbox nativo, Docker, secretos MCP, hardening de seguridad | ❌ |
+| **Optimización de costos** | Tabla de precios básica | RTK, OpusPlan, cambio de modelo, bridge pattern | ❌ |
+| **Workflows PM** | Sección dedicada (ángulo único) | FAQ PMs (apéndice) + Cowork Guide (repo dedicado) | ✅ PARCIAL |
 
-1. **Erreur Cursor**: La section "Getting Started" recommande Cursor comme point d'entrée. Claude Code est un CLI standalone, pas un plugin Cursor. Red flag sur la profondeur technique de l'auteur.
-
-2. **Pricing déjà obsolète**: Infographie statique v1.0 (Jan 2026) vs notre tracking continu des releases (claude-code-releases.yaml, 47 entrées à jour).
-
-3. **L'angle "for Everyone"**: Signal que l'audience non-dev existe et consomme du contenu CC, mais notre Cowork Guide couvre déjà cette niche (6 guides, 67 prompts, workflows dédiés).
-
-4. **Valeur PM**: Use cases PM (PRD from transcripts, Jira auto-creation) sont intéressants mais:
-   - Déjà mentionnés dans FAQ PMs (appendix guide)
-   - Mieux couverts dans Cowork Guide (repo dédié)
-   - Pas de workflow technique détaillé dans l'infographie
-
-**Score confirmé: 2/5**
-
-**Risques de non-intégration**: Quasi nuls. Post LinkedIn éphémère, notre guide est strictement supérieur en profondeur, précision et fraîcheur. L'angle PM est le seul élément différenciant mais déjà couvert.
-
----
-
-## Valeur ajoutée
-
-**Pour utilisateurs débutants (PM/designers)**:
-- Format visuel 1-page comme point d'entrée
-- Workflow PM-oriented (rare dans contenu CC technique)
-- Use cases concrets pour non-devs
-
-**Pour le guide**:
-- ❌ Aucune information technique nouvelle
-- ❌ Aucun code, workflow détaillé, ou template intégrable
-- ❌ Profondeur nulle sur tous les aspects couverts
-- ⚠️ Erreur Cursor réduit la crédibilité technique
-- ✅ PARTIEL: Confirme la demande pour contenu PM-oriented (déjà adressée par Cowork Guide)
-
-**Gaps identifiés**: Aucun. Tous les aspects de l'infographie sont déjà couverts en profondeur.
+**Cobertura**: 0/12 aspectos aportan un valor nuevo a la guía. El ángulo PM es el único elemento diferenciador, pero ya está cubierto por nuestra Cowork Guide.
 
 ---
 
-## Crédibilité des auteurs
+## Verificación de hechos
 
-**Rakesh Gohel** (auteur du post):
-- ✅ 141K followers LinkedIn
-- ✅ Influence sur audience AI/tech
-- ❌ Pas de contributions open-source CC identifiables
-- ⚠️ A partagé contenu tiers (Aakash Gupta), pas créé
+| Afirmación | ¿Verificada? | Fuente | Corrección |
+|------------|--------------|--------|------------|
+| Rakesh Gohel = 141K seguidores | ✅ | Perfil de LinkedIn | Verificado |
+| Aakash Gupta = creador de contenido PM | ✅ | Perplexity: newsletter news.aakashg.com, YouTube (23K+ vistas en masterclass CC) | Verificado |
+| 630 likes, 34 comentarios | ✅ | Post de LinkedIn | Verificado |
+| "200+ Tools" MCP | ✅ Aproximado | Orden de magnitud correcto | OK |
+| MCP = analogía USB-C | ✅ | Ya en nuestra guía (CHANGELOG.md, resource-evaluations) | Conocido |
+| Precios Pro $20, Max 5x $100, Max 20x $200 | ✅ | Alineado con precios oficiales (guía: subscription_limits línea 1933) | Correcto |
+| **"Best Experience: Use with Cursor"** | ⚠️ **Engañoso** | Claude Code = CLI standalone. Cursor tiene su propio agente distinto. La extensión CC en Cursor existe pero NO es el "best path" para empezar. | **RED FLAG** |
+| Aakash Gupta tiene otros contenidos CC | ✅ | Perplexity: Advanced Masterclass (12 Ene), PM OS (5 Feb), newsletter | Verificado |
+| v1.0 January 2026 | ✅ | Versión de la infografía (no de Claude Code) | Aclaración necesaria |
 
-**Aakash Gupta** (créateur de l'infographie):
-- ✅ PM content creator établi (newsletter news.aakashg.com)
-- ✅ YouTube masterclass CC (23K+ views, Jan 12 2026)
-- ✅ Multiple contenus CC (PM OS Feb 5, newsletter)
-- ❌ Pas de credentials techniques Claude Code vérifiées
-- ⚠️ Focus PM/product, pas engineering depth
+**Error notable**: La recomendación "Best Experience: Use with Cursor" es técnicamente engañosa. Claude Code es un CLI standalone que puede usarse:
+1. Vía terminal nativo (experiencia óptima, todas las funcionalidades)
+2. Vía extensión VS Code/Cursor (integración IDE)
+3. Modo headless (CI/CD)
 
-**Comparaison**:
-- **Boris Cherny** (score 4/5): Engineering Manager HashiCorp + contributions GitHub + workflows avancés
-- **Aakash Gupta** (score 2/5): PM content creator + audience large mais surface-level tech
-
----
-
-## Décision finale
-
-**Action**: Ne pas intégrer
-
-**Raisons**:
-1. ❌ Aucune information technique nouvelle vs guide actuel
-2. ❌ Couverture déjà existante pour 100% des topics (cheatsheet v3.23.4 supérieur)
-3. ⚠️ Erreur Cursor (red flag technique)
-4. ❌ Pricing statique vs tracking continu (claude-code-releases.yaml)
-5. ❌ Angle PM déjà couvert (Cowork Guide repo dédié)
-6. ❌ Format glossaire incompatible avec la profondeur du guide
-
-**Actions dérivées**:
-- ✅ Confirme demande pour contenu visuel entry-level (à considérer pour marketing)
-- ✅ Valide la pertinence du Cowork Guide (repo dédié pour audience PM/non-dev)
-- ❌ Aucune mise à jour du guide nécessaire
-
-**Confiance**: Haute (contenu vérifié, challenge effectué, fact-check complet)
+Cursor tiene su propio agente IA distinto. Recomendar Cursor como punto de entrada señala una confusión sobre la arquitectura de Claude Code o un sesgo hacia el ecosistema Cursor.
 
 ---
 
-## Métadonnées
+## Desafío técnico (technical-writer)
 
-- **Évaluateur**: Claude Sonnet 4.5 (via research + technical-writer challenge)
-- **Méthode**: Comparative analysis + fact-check (claude-code-releases.yaml) + challenge technique
-- **Sources**: LinkedIn post, Perplexity research (Aakash Gupta credentials), guide sections
-- **Version du guide**: 3.23.4
-- **Fichiers consultés**:
+**Puntos planteados**:
+
+1. **Error de Cursor**: La sección "Getting Started" recomienda Cursor como punto de entrada. Claude Code es un CLI standalone, no un plugin de Cursor. Red flag sobre la profundidad técnica del autor.
+
+2. **Precios ya obsoletos**: Infografía estática v1.0 (Ene 2026) vs nuestro seguimiento continuo de releases (claude-code-releases.yaml, 47 entradas al día).
+
+3. **El ángulo "for Everyone"**: Señala que la audiencia no-dev existe y consume contenido CC, pero nuestra Cowork Guide ya cubre ese nicho (6 guías, 67 prompts, workflows dedicados).
+
+4. **Valor PM**: Los casos de uso PM (PRD desde transcripciones, creación automática de Jira) son interesantes pero:
+   - Ya mencionados en FAQ PMs (apéndice de la guía)
+   - Mejor cubiertos en Cowork Guide (repo dedicado)
+   - Sin workflow técnico detallado en la infografía
+
+**Puntuación confirmada: 2/5**
+
+**Riesgos de no integración**: Casi nulos. Post de LinkedIn efímero, nuestra guía es estrictamente superior en profundidad, precisión y actualidad. El ángulo PM es el único elemento diferenciador pero ya está cubierto.
+
+---
+
+## Valor agregado
+
+**Para usuarios principiantes (PM/diseñadores)**:
+- Formato visual de 1 página como punto de entrada
+- Workflow orientado a PM (raro en contenido CC técnico)
+- Casos de uso concretos para no-devs
+
+**Para la guía**:
+- ❌ Ninguna información técnica nueva
+- ❌ Ningún código, workflow detallado, o template integrable
+- ❌ Profundidad nula en todos los aspectos cubiertos
+- ⚠️ Error de Cursor reduce la credibilidad técnica
+- ✅ PARCIAL: Confirma la demanda de contenido orientado a PM (ya abordada por Cowork Guide)
+
+**Brechas identificadas**: Ninguna. Todos los aspectos de la infografía ya están cubiertos en profundidad.
+
+---
+
+## Credibilidad de los autores
+
+**Rakesh Gohel** (autor del post):
+- ✅ 141K seguidores en LinkedIn
+- ✅ Influencia en audiencia AI/tech
+- ❌ Sin contribuciones open-source CC identificables
+- ⚠️ Compartió contenido de terceros (Aakash Gupta), no lo creó
+
+**Aakash Gupta** (creador de la infografía):
+- ✅ Creador de contenido PM establecido (newsletter news.aakashg.com)
+- ✅ Masterclass CC en YouTube (23K+ vistas, 12 Ene 2026)
+- ✅ Múltiples contenidos CC (PM OS 5 Feb, newsletter)
+- ❌ Sin credenciales técnicas de Claude Code verificadas
+- ⚠️ Enfoque PM/product, sin profundidad de ingeniería
+
+**Comparación**:
+- **Boris Cherny** (puntuación 4/5): Engineering Manager HashiCorp + contribuciones GitHub + workflows avanzados
+- **Aakash Gupta** (puntuación 2/5): Creador de contenido PM + audiencia amplia pero nivel técnico superficial
+
+---
+
+## Decisión final
+
+**Acción**: No integrar
+
+**Razones**:
+1. ❌ Ninguna información técnica nueva vs guía actual
+2. ❌ Cobertura ya existente para el 100% de los temas (cheatsheet v3.23.4 superior)
+3. ⚠️ Error de Cursor (red flag técnico)
+4. ❌ Precios estáticos vs seguimiento continuo (claude-code-releases.yaml)
+5. ❌ Ángulo PM ya cubierto (Cowork Guide repo dedicado)
+6. ❌ Formato glosario incompatible con la profundidad de la guía
+
+**Acciones derivadas**:
+- ✅ Confirma la demanda de contenido visual de nivel introductorio (a considerar para marketing)
+- ✅ Valida la pertinencia de la Cowork Guide (repo dedicado para audiencia PM/no-dev)
+- ❌ Ninguna actualización de la guía necesaria
+
+**Confianza**: Alta (contenido verificado, desafío realizado, verificación de hechos completa)
+
+---
+
+## Metadatos
+
+- **Evaluador**: Claude Sonnet 4.5 (vía research + desafío technical-writer)
+- **Método**: Análisis comparativo + verificación de hechos (claude-code-releases.yaml) + desafío técnico
+- **Fuentes**: Post de LinkedIn, investigación Perplexity (credenciales de Aakash Gupta), secciones de la guía
+- **Versión de la guía**: 3.23.4
+- **Archivos consultados**:
   - `machine-readable/claude-code-releases.yaml`
   - `guide/ultimate-guide.md`
   - `guide/cheatsheet.md`
   - `docs/resource-evaluations/README.md`
-  - `../claude-cowork-guide/README.md` (référence)
+  - `../claude-cowork-guide/README.md` (referencia)

@@ -1,351 +1,351 @@
 ---
-title: "Claude Code Examples"
-description: "Annotated templates teaching why patterns work, with trade-offs and alternatives"
-tags: [template, reference, workflows, architecture]
+title: "Ejemplos de Claude Code"
+description: "Templates anotados que enseñan por qué funcionan los patrones, con compromisos y alternativas"
+tags: [template, referencia, workflows, arquitectura]
 ---
 
-# Claude Code Examples
+# Ejemplos de Claude Code
 
-Annotated templates that teach you **why** patterns work, not just how to configure them. Each template includes comments explaining trade-offs, alternatives, and when to deviate.
+Templates anotados que te enseñan **por qué** funcionan los patrones, no solo cómo configurarlos. Cada template incluye comentarios que explican compromisos, alternativas y cuándo desviarse.
 
-> **[Browse Interactive Catalog](./index.html)** — View, copy, and download all templates with syntax highlighting
+> **[Explorar el Catálogo Interactivo](./index.html)** — Visualiza, copia y descarga todos los templates con resaltado de sintaxis
 
-## Structure
+## Estructura
 
-| Folder | Description | Count |
-|--------|-------------|-------|
-| [`agents/`](./agents/) | Custom AI personas for specialized tasks | 14 + 2 collections |
-| [`commands/`](./commands/) | Slash commands (workflow automation) | 31 |
-| [`hooks/`](./hooks/) | Event-driven security & automation scripts | 34 |
-| [`skills/`](./skills/) | Reusable knowledge modules — [9 on SkillHub](https://skills.palebluedot.live/owner/FlorianBruniaux) | 17 |
-| [`claude-md/`](./claude-md/) | CLAUDE.md configuration profiles | 7 |
-| [`config/`](./config/) | Settings, MCP, git templates | 8 |
-| [`memory/`](./memory/) | CLAUDE.md memory file templates | 2 |
-| [`rules/`](./rules/) | Behavioral rules for common review patterns | 5 |
-| [`scripts/`](./scripts/) | Diagnostic & utility scripts | 16 |
-| [`team-config/`](./team-config/) | Team onboarding templates | 3 |
-| [`templates/`](./templates/) | Session and workflow templates | 1 |
-| [`github-actions/`](./github-actions/) | CI/CD workflows | 4 |
-| [`workflows/`](./workflows/) | Advanced development workflows | 3 |
-| [`plugins/`](./plugins/) | Community plugins (SE-CoVe, claude-mem) | 2 |
-| [`integrations/`](./integrations/) | External tool integrations (Agent Vibes TTS) | 1 |
-| [`mcp-configs/`](./mcp-configs/) | MCP server configurations | 1 |
-| [`modes/`](./modes/) | Behavioral modes (SuperClaude) | 1 |
-| [`semantic-anchors/`](./semantic-anchors/) | Precise vocabulary for better LLM outputs | 1 |
-| [`multi-provider/`](./multi-provider/) | Multi-provider bridge → [dedicated repo](https://github.com/FlorianBruniaux/cc-copilot-bridge) | — |
+| Carpeta | Descripción | Cantidad |
+|---------|-------------|----------|
+| [`agents/`](./agents/) | Personalidades de IA personalizadas para tareas especializadas | 14 + 2 colecciones |
+| [`commands/`](./commands/) | Slash commands (automatización de flujos de trabajo) | 31 |
+| [`hooks/`](./hooks/) | Scripts de seguridad y automatización basados en eventos | 34 |
+| [`skills/`](./skills/) | Módulos de conocimiento reutilizables — [9 en SkillHub](https://skills.palebluedot.live/owner/FlorianBruniaux) | 17 |
+| [`claude-md/`](./claude-md/) | Perfiles de configuración CLAUDE.md | 7 |
+| [`config/`](./config/) | Configuraciones, MCP, templates de git | 8 |
+| [`memory/`](./memory/) | Templates de archivos de memoria CLAUDE.md | 2 |
+| [`rules/`](./rules/) | Reglas de comportamiento para patrones de revisión comunes | 5 |
+| [`scripts/`](./scripts/) | Scripts de diagnóstico y utilidades | 16 |
+| [`team-config/`](./team-config/) | Templates de incorporación de equipos | 3 |
+| [`templates/`](./templates/) | Templates de sesiones y flujos de trabajo | 1 |
+| [`github-actions/`](./github-actions/) | Flujos de trabajo CI/CD | 4 |
+| [`workflows/`](./workflows/) | Flujos de trabajo de desarrollo avanzados | 3 |
+| [`plugins/`](./plugins/) | Plugins de la comunidad (SE-CoVe, claude-mem) | 2 |
+| [`integrations/`](./integrations/) | Integraciones con herramientas externas (Agent Vibes TTS) | 1 |
+| [`mcp-configs/`](./mcp-configs/) | Configuraciones de servidores MCP | 1 |
+| [`modes/`](./modes/) | Modos de comportamiento (SuperClaude) | 1 |
+| [`semantic-anchors/`](./semantic-anchors/) | Vocabulario preciso para mejores resultados de LLM | 1 |
+| [`multi-provider/`](./multi-provider/) | Puente multi-proveedor → [repositorio dedicado](https://github.com/FlorianBruniaux/cc-copilot-bridge) | — |
 
-## Quick Start
+## Inicio Rápido
 
-1. Copy the template you need
-2. Customize for your project
-3. Place in the correct location (see paths below)
+1. Copia el template que necesites
+2. Personalízalo para tu proyecto
+3. Colócalo en la ubicación correcta (consulta las rutas a continuación)
 
-## File Locations
+## Ubicaciones de Archivos
 
-| Type | Project Location | Global Location |
-|------|------------------|-----------------|
+| Tipo | Ubicación en Proyecto | Ubicación Global |
+|------|----------------------|------------------|
 | Agents | `.claude/agents/` | `~/.claude/agents/` |
 | Skills | `.claude/skills/` | `~/.claude/skills/` |
 | Commands | `.claude/commands/` | `~/.claude/commands/` |
 | Hooks | `.claude/hooks/` | `~/.claude/hooks/` |
 | Config | `.claude/` | `~/.claude/` |
-| Memory | `./CLAUDE.md` or `.claude/CLAUDE.md` | `~/.claude/CLAUDE.md` |
+| Memory | `./CLAUDE.md` o `.claude/CLAUDE.md` | `~/.claude/CLAUDE.md` |
 | Modes | — | `~/.claude/MODE_*.md` |
 
-> **Windows**: Replace `~/.claude/` with `%USERPROFILE%\.claude\`
+> **Windows**: Reemplaza `~/.claude/` con `%USERPROFILE%\.claude\`
 
-## Templates Index
+## Índice de Templates
 
 ### Agents (16)
 
-| File | Purpose | Model |
-|------|---------|-------|
-| [code-reviewer.md](./agents/code-reviewer.md) | Thorough code review | Sonnet |
-| [test-writer.md](./agents/test-writer.md) | TDD/BDD test generation | Sonnet |
-| [security-auditor.md](./agents/security-auditor.md) | Security vulnerability detection | Sonnet |
-| [refactoring-specialist.md](./agents/refactoring-specialist.md) | Clean code refactoring | Sonnet |
-| [output-evaluator.md](./agents/output-evaluator.md) | LLM-as-a-Judge quality gate | Haiku |
-| [devops-sre.md](./agents/devops-sre.md) | Infrastructure troubleshooting with FIRE framework | Sonnet |
-| [planner.md](./agents/planner.md) | Strategic planning — read-only, before implementation | Opus |
-| [implementer.md](./agents/implementer.md) | Mechanical execution — bounded scope | Haiku |
-| [architecture-reviewer.md](./agents/architecture-reviewer.md) | Architecture & design review — read-only | Opus |
-| [adr-writer.md](./agents/adr-writer.md) | Architecture Decision Record generator — read-only | Opus |
-| [integration-reviewer.md](./agents/integration-reviewer.md) | Runtime integration validator — read-only | Sonnet |
-| [plan-challenger.md](./agents/plan-challenger.md) | Adversarial plan review across 5 dimensions — read-only | Sonnet |
-| [planning-coordinator.md](./agents/planning-coordinator.md) | Synthesis agent for dynamic research teams — read-only | Sonnet |
-| [security-patcher.md](./agents/security-patcher.md) | Apply security patches from audit findings — proposes for review | Sonnet |
-| [analytics-with-eval/](./agents/analytics-with-eval/) | Collection: analytics agent + evaluation hooks | — |
-| [cyber-defense/](./agents/cyber-defense/) | Collection: anomaly detector, log ingestor, risk classifier, threat reporter | — |
+| Archivo | Propósito | Modelo |
+|---------|-----------|--------|
+| [code-reviewer.md](./agents/code-reviewer.md) | Revisión exhaustiva de código | Sonnet |
+| [test-writer.md](./agents/test-writer.md) | Generación de tests TDD/BDD | Sonnet |
+| [security-auditor.md](./agents/security-auditor.md) | Detección de vulnerabilidades de seguridad | Sonnet |
+| [refactoring-specialist.md](./agents/refactoring-specialist.md) | Refactorización de código limpio | Sonnet |
+| [output-evaluator.md](./agents/output-evaluator.md) | Puerta de calidad LLM-as-a-Judge | Haiku |
+| [devops-sre.md](./agents/devops-sre.md) | Solución de problemas de infraestructura con el framework FIRE | Sonnet |
+| [planner.md](./agents/planner.md) | Planificación estratégica — solo lectura, antes de la implementación | Opus |
+| [implementer.md](./agents/implementer.md) | Ejecución mecánica — alcance acotado | Haiku |
+| [architecture-reviewer.md](./agents/architecture-reviewer.md) | Revisión de arquitectura y diseño — solo lectura | Opus |
+| [adr-writer.md](./agents/adr-writer.md) | Generador de Architecture Decision Records — solo lectura | Opus |
+| [integration-reviewer.md](./agents/integration-reviewer.md) | Validador de integración en tiempo de ejecución — solo lectura | Sonnet |
+| [plan-challenger.md](./agents/plan-challenger.md) | Revisión adversarial de planes en 5 dimensiones — solo lectura | Sonnet |
+| [planning-coordinator.md](./agents/planning-coordinator.md) | Agente de síntesis para equipos de investigación dinámicos — solo lectura | Sonnet |
+| [security-patcher.md](./agents/security-patcher.md) | Aplicar parches de seguridad desde hallazgos de auditoría — propone para revisión | Sonnet |
+| [analytics-with-eval/](./agents/analytics-with-eval/) | Colección: agente de analytics + hooks de evaluación | — |
+| [cyber-defense/](./agents/cyber-defense/) | Colección: detector de anomalías, ingestor de logs, clasificador de riesgo, reportador de amenazas | — |
 
-### Skills (17) — [9 on SkillHub](https://skills.palebluedot.live/owner/FlorianBruniaux)
+### Skills (17) — [9 en SkillHub](https://skills.palebluedot.live/owner/FlorianBruniaux)
 
-| File | Purpose |
-|------|---------|
-| [design-patterns/](./skills/design-patterns/) | Detect and analyze GoF design patterns with stack-aware suggestions |
-| [tdd-workflow.md](./skills/tdd-workflow.md) | Test-Driven Development process |
-| [security-checklist.md](./skills/security-checklist.md) | OWASP Top 10 security checks |
-| [pdf-generator.md](./skills/pdf-generator.md) | Professional PDF generation (Quarto/Typst) |
-| [voice-refine/](./skills/voice-refine/) | Writing voice refinement with before/after examples |
-| [ast-grep-patterns.md](./skills/ast-grep-patterns.md) | AST-based code search patterns |
-| [rtk-optimizer/](./skills/rtk-optimizer/) | RTK token optimization analysis |
-| [audit-agents-skills/](./skills/audit-agents-skills/) | Quality audit for agents, skills, and commands |
-| [skill-creator/](./skills/skill-creator/) | Create new skills with proper structure and best practices |
-| [landing-page-generator/](./skills/landing-page-generator/) | Generate deploy-ready landing pages from any repository |
-| [ccboard/](./skills/ccboard/) | Comprehensive TUI/Web dashboard for Claude Code monitoring |
-| [guide-recap/](./skills/guide-recap/) | Transform CHANGELOG entries into social content (LinkedIn, Twitter/X, Slack) |
-| [release-notes-generator/](./skills/release-notes-generator/) | Generate release notes in 3 formats from git commits |
-| [pr-triage/](./skills/pr-triage/) | 4-phase PR backlog management (audit, deep review, validated comments, worktree setup) |
-| [issue-triage/](./skills/issue-triage/) | 3-phase issue backlog management (audit, deep analysis, validated actions) |
-| [cyber-defense-team/](./skills/cyber-defense-team/) | Multi-agent cyber defense team orchestration |
-| [talk-pipeline/](./skills/talk-pipeline/) | 6-stage pipeline: raw material to slides via Kimi |
+| Archivo | Propósito |
+|---------|-----------|
+| [design-patterns/](./skills/design-patterns/) | Detectar y analizar patrones de diseño GoF con sugerencias adaptadas al stack |
+| [tdd-workflow.md](./skills/tdd-workflow.md) | Proceso de Test-Driven Development |
+| [security-checklist.md](./skills/security-checklist.md) | Verificaciones de seguridad OWASP Top 10 |
+| [pdf-generator.md](./skills/pdf-generator.md) | Generación profesional de PDF (Quarto/Typst) |
+| [voice-refine/](./skills/voice-refine/) | Refinamiento de voz de escritura con ejemplos antes/después |
+| [ast-grep-patterns.md](./skills/ast-grep-patterns.md) | Patrones de búsqueda de código basados en AST |
+| [rtk-optimizer/](./skills/rtk-optimizer/) | Análisis de optimización de tokens RTK |
+| [audit-agents-skills/](./skills/audit-agents-skills/) | Auditoría de calidad para agents, skills y commands |
+| [skill-creator/](./skills/skill-creator/) | Crear nuevos skills con estructura adecuada y mejores prácticas |
+| [landing-page-generator/](./skills/landing-page-generator/) | Generar landing pages listas para deploy desde cualquier repositorio |
+| [ccboard/](./skills/ccboard/) | Dashboard TUI/Web integral para monitoreo de Claude Code |
+| [guide-recap/](./skills/guide-recap/) | Transformar entradas del CHANGELOG en contenido social (LinkedIn, Twitter/X, Slack) |
+| [release-notes-generator/](./skills/release-notes-generator/) | Generar notas de release en 3 formatos desde commits de git |
+| [pr-triage/](./skills/pr-triage/) | Gestión de backlog de PRs en 4 fases (auditoría, revisión profunda, comentarios validados, configuración de worktree) |
+| [issue-triage/](./skills/issue-triage/) | Gestión de backlog de issues en 3 fases (auditoría, análisis profundo, acciones validadas) |
+| [cyber-defense-team/](./skills/cyber-defense-team/) | Orquestación de equipo de ciberdefensa multi-agente |
+| [talk-pipeline/](./skills/talk-pipeline/) | Pipeline de 6 etapas: material bruto a diapositivas vía Kimi |
 
 ### Commands (31)
 
-| File | Trigger | Purpose |
-|------|---------|---------|
-| [commit.md](./commands/commit.md) | `/commit` | Conventional commit messages |
-| [pr.md](./commands/pr.md) | `/pr` | Create well-structured PRs with scope analysis |
-| [review-pr.md](./commands/review-pr.md) | `/review-pr` | PR review workflow |
-| [release-notes.md](./commands/release-notes.md) | `/release-notes` | Generate release notes in 3 formats |
-| [sonarqube.md](./commands/sonarqube.md) | `/sonarqube` | Analyze SonarCloud quality issues for PRs |
-| [generate-tests.md](./commands/generate-tests.md) | `/generate-tests` | Test generation |
-| [git-worktree.md](./commands/git-worktree.md) | `/git-worktree` | Isolated git worktree setup |
-| [git-worktree-status.md](./commands/git-worktree-status.md) | `/git-worktree-status` | Check worktree background verification tasks |
-| [git-worktree-remove.md](./commands/git-worktree-remove.md) | `/git-worktree-remove` | Safe worktree removal with merge checks |
-| [git-worktree-clean.md](./commands/git-worktree-clean.md) | `/git-worktree-clean` | Batch cleanup of stale worktrees |
-| [diagnose.md](./commands/diagnose.md) | `/diagnose` | Interactive troubleshooting assistant (FR/EN) |
-| [validate-changes.md](./commands/validate-changes.md) | `/validate-changes` | LLM-as-a-Judge pre-commit validation |
-| [catchup.md](./commands/catchup.md) | `/catchup` | Restore context after /clear |
-| [security.md](./commands/security.md) | `/security` | Quick OWASP security audit |
-| [security-check.md](./commands/security-check.md) | `/security-check` | Config scan vs known threats (~30s) |
-| [security-audit.md](./commands/security-audit.md) | `/security-audit` | Full 6-phase audit with score /100 |
-| [update-threat-db.md](./commands/update-threat-db.md) | `/update-threat-db` | Research & update threat intelligence |
-| [audit-agents-skills.md](./commands/audit-agents-skills.md) | `/audit-agents-skills` | Quality audit for .claude/ config |
-| [sandbox-status.md](./commands/sandbox-status.md) | `/sandbox-status` | Sandbox isolation status check |
-| [refactor.md](./commands/refactor.md) | `/refactor` | SOLID-based code improvements |
-| [explain.md](./commands/explain.md) | `/explain` | Code explanations (3 depth levels) |
-| [optimize.md](./commands/optimize.md) | `/optimize` | Performance analysis and roadmap |
-| [ship.md](./commands/ship.md) | `/ship` | Pre-deploy checklist |
-| [learn/quiz.md](./commands/learn/quiz.md) | `/learn:quiz` | Self-testing for learning concepts |
-| [learn/teach.md](./commands/learn/teach.md) | `/learn:teach` | Step-by-step concept explanations |
-| [learn/alternatives.md](./commands/learn/alternatives.md) | `/learn:alternatives` | Compare different approaches |
-| [audit-codebase.md](./commands/audit-codebase.md) | `/audit-codebase` | Codebase health audit scoring 7 categories |
-| [plan-start.md](./commands/plan-start.md) | `/plan-start` | 5-phase planning: PRD analysis, design review, technical decisions, research team, metrics |
-| [plan-execute.md](./commands/plan-execute.md) | `/plan-execute` | Execute validated plan: worktree isolation, TDD scaffolding, parallel agents, PR creation |
-| [plan-validate.md](./commands/plan-validate.md) | `/plan-validate` | 2-layer plan validation: structural checks + specialist agents, auto-fix issues |
-| [review-plan.md](./commands/review-plan.md) | `/review-plan` | Structured plan review across 4 axes before writing code |
+| Archivo | Disparador | Propósito |
+|---------|-----------|-----------|
+| [commit.md](./commands/commit.md) | `/commit` | Mensajes de commit convencionales |
+| [pr.md](./commands/pr.md) | `/pr` | Crear PRs bien estructurados con análisis de alcance |
+| [review-pr.md](./commands/review-pr.md) | `/review-pr` | Flujo de trabajo de revisión de PR |
+| [release-notes.md](./commands/release-notes.md) | `/release-notes` | Generar notas de release en 3 formatos |
+| [sonarqube.md](./commands/sonarqube.md) | `/sonarqube` | Analizar problemas de calidad de SonarCloud para PRs |
+| [generate-tests.md](./commands/generate-tests.md) | `/generate-tests` | Generación de tests |
+| [git-worktree.md](./commands/git-worktree.md) | `/git-worktree` | Configuración aislada de git worktree |
+| [git-worktree-status.md](./commands/git-worktree-status.md) | `/git-worktree-status` | Verificar tareas de verificación en segundo plano del worktree |
+| [git-worktree-remove.md](./commands/git-worktree-remove.md) | `/git-worktree-remove` | Eliminación segura de worktree con verificaciones de merge |
+| [git-worktree-clean.md](./commands/git-worktree-clean.md) | `/git-worktree-clean` | Limpieza masiva de worktrees obsoletos |
+| [diagnose.md](./commands/diagnose.md) | `/diagnose` | Asistente interactivo de diagnóstico (FR/EN) |
+| [validate-changes.md](./commands/validate-changes.md) | `/validate-changes` | Validación pre-commit LLM-as-a-Judge |
+| [catchup.md](./commands/catchup.md) | `/catchup` | Restaurar contexto después de /clear |
+| [security.md](./commands/security.md) | `/security` | Auditoría rápida de seguridad OWASP |
+| [security-check.md](./commands/security-check.md) | `/security-check` | Escaneo de configuración vs amenazas conocidas (~30s) |
+| [security-audit.md](./commands/security-audit.md) | `/security-audit` | Auditoría completa en 6 fases con puntuación /100 |
+| [update-threat-db.md](./commands/update-threat-db.md) | `/update-threat-db` | Investigar y actualizar inteligencia de amenazas |
+| [audit-agents-skills.md](./commands/audit-agents-skills.md) | `/audit-agents-skills` | Auditoría de calidad para configuración `.claude/` |
+| [sandbox-status.md](./commands/sandbox-status.md) | `/sandbox-status` | Verificación del estado de aislamiento del sandbox |
+| [refactor.md](./commands/refactor.md) | `/refactor` | Mejoras de código basadas en SOLID |
+| [explain.md](./commands/explain.md) | `/explain` | Explicaciones de código (3 niveles de profundidad) |
+| [optimize.md](./commands/optimize.md) | `/optimize` | Análisis de rendimiento y hoja de ruta |
+| [ship.md](./commands/ship.md) | `/ship` | Checklist pre-deploy |
+| [learn/quiz.md](./commands/learn/quiz.md) | `/learn:quiz` | Auto-evaluación para aprender conceptos |
+| [learn/teach.md](./commands/learn/teach.md) | `/learn:teach` | Explicaciones de conceptos paso a paso |
+| [learn/alternatives.md](./commands/learn/alternatives.md) | `/learn:alternatives` | Comparar diferentes enfoques |
+| [audit-codebase.md](./commands/audit-codebase.md) | `/audit-codebase` | Auditoría de salud del codebase puntuando 7 categorías |
+| [plan-start.md](./commands/plan-start.md) | `/plan-start` | Planificación en 5 fases: análisis de PRD, revisión de diseño, decisiones técnicas, equipo de investigación, métricas |
+| [plan-execute.md](./commands/plan-execute.md) | `/plan-execute` | Ejecutar plan validado: aislamiento en worktree, scaffolding TDD, agentes paralelos, creación de PR |
+| [plan-validate.md](./commands/plan-validate.md) | `/plan-validate` | Validación de plan en 2 capas: verificaciones estructurales + agentes especialistas, auto-corrección de problemas |
+| [review-plan.md](./commands/review-plan.md) | `/review-plan` | Revisión estructurada de plan en 4 ejes antes de escribir código |
 
 ### Hooks (34)
 
-Security-first: 12 security hooks, 8 productivity hooks, 5 automation hooks, 5 monitoring hooks.
+Seguridad primero: 12 hooks de seguridad, 8 hooks de productividad, 5 hooks de automatización, 5 hooks de monitoreo.
 
-**Security Hooks** (13 bash):
+**Hooks de Seguridad** (13 bash):
 
-| File | Event | Purpose |
-|------|-------|---------|
-| [dangerous-actions-blocker.sh](./hooks/bash/dangerous-actions-blocker.sh) | PreToolUse | Block `rm -rf`, force-push, production ops |
-| [prompt-injection-detector.sh](./hooks/bash/prompt-injection-detector.sh) | PreToolUse | Detect injection patterns in prompts |
-| [unicode-injection-scanner.sh](./hooks/bash/unicode-injection-scanner.sh) | PreToolUse | Detect zero-width, RTL override, ANSI escape |
-| [repo-integrity-scanner.sh](./hooks/bash/repo-integrity-scanner.sh) | PreToolUse | Scan README/package.json for hidden injection |
-| [security-check.sh](./hooks/bash/security-check.sh) | PreToolUse | Block secrets in commands |
-| [sandbox-validation.sh](./hooks/bash/sandbox-validation.sh) | PreToolUse | Validate sandbox isolation |
-| [file-guard.sh](./hooks/bash/file-guard.sh) | PreToolUse | Protect sensitive files from modification |
-| [permission-request.sh](./hooks/bash/permission-request.sh) | PreToolUse | Explicit permission flow for risky ops |
-| [mcp-config-integrity.sh](./hooks/bash/mcp-config-integrity.sh) | SessionStart | Verify MCP config hash (CVE protection) |
-| [claudemd-scanner.sh](./hooks/bash/claudemd-scanner.sh) | SessionStart | Detect CLAUDE.md injection attacks |
-| [output-secrets-scanner.sh](./hooks/bash/output-secrets-scanner.sh) | PostToolUse | Prevent API keys/tokens in Claude responses |
-| [pre-commit-secrets.sh](./hooks/bash/pre-commit-secrets.sh) | Git hook | Block secrets from entering commits |
-| [security-gate.sh](./hooks/bash/security-gate.sh) | PreToolUse | Detect vulnerable code patterns before writing to source files |
+| Archivo | Evento | Propósito |
+|---------|--------|-----------|
+| [dangerous-actions-blocker.sh](./hooks/bash/dangerous-actions-blocker.sh) | PreToolUse | Bloquear `rm -rf`, force-push, operaciones en producción |
+| [prompt-injection-detector.sh](./hooks/bash/prompt-injection-detector.sh) | PreToolUse | Detectar patrones de inyección en prompts |
+| [unicode-injection-scanner.sh](./hooks/bash/unicode-injection-scanner.sh) | PreToolUse | Detectar zero-width, sobreescritura RTL, escape ANSI |
+| [repo-integrity-scanner.sh](./hooks/bash/repo-integrity-scanner.sh) | PreToolUse | Escanear README/package.json en busca de inyección oculta |
+| [security-check.sh](./hooks/bash/security-check.sh) | PreToolUse | Bloquear secretos en comandos |
+| [sandbox-validation.sh](./hooks/bash/sandbox-validation.sh) | PreToolUse | Validar aislamiento del sandbox |
+| [file-guard.sh](./hooks/bash/file-guard.sh) | PreToolUse | Proteger archivos sensibles de modificación |
+| [permission-request.sh](./hooks/bash/permission-request.sh) | PreToolUse | Flujo explícito de permisos para operaciones riesgosas |
+| [mcp-config-integrity.sh](./hooks/bash/mcp-config-integrity.sh) | SessionStart | Verificar hash de configuración MCP (protección CVE) |
+| [claudemd-scanner.sh](./hooks/bash/claudemd-scanner.sh) | SessionStart | Detectar ataques de inyección en CLAUDE.md |
+| [output-secrets-scanner.sh](./hooks/bash/output-secrets-scanner.sh) | PostToolUse | Prevenir API keys/tokens en respuestas de Claude |
+| [pre-commit-secrets.sh](./hooks/bash/pre-commit-secrets.sh) | Git hook | Bloquear secretos antes de que entren en commits |
+| [security-gate.sh](./hooks/bash/security-gate.sh) | PreToolUse | Detectar patrones de código vulnerable antes de escribir en archivos fuente |
 
-**Productivity Hooks** (10):
+**Hooks de Productividad** (10):
 
-| File | Event | Purpose |
-|------|-------|---------|
-| [auto-format.sh](./hooks/bash/auto-format.sh) | PostToolUse | Auto-format after edits (Prettier, Black, go fmt) |
-| [auto-checkpoint.sh](./hooks/bash/auto-checkpoint.sh) | PostToolUse | Auto-checkpoint work at intervals |
-| [typecheck-on-save.sh](./hooks/bash/typecheck-on-save.sh) | PostToolUse | Run TypeScript checks on save |
-| [test-on-change.sh](./hooks/bash/test-on-change.sh) | PostToolUse | Run tests on file changes |
-| [rtk-auto-wrapper.sh](./hooks/bash/rtk-auto-wrapper.sh) | PreToolUse | Auto-wrap commands with RTK for token savings |
-| [rtk-baseline.sh](./hooks/bash/rtk-baseline.sh) | SessionStart | Save RTK baseline for session savings tracking |
-| [setup-init.sh](./hooks/bash/setup-init.sh) | SessionStart | Initialize session environment |
-| [subagent-stop.sh](./hooks/bash/subagent-stop.sh) | Stop | Clean up sub-agent resources |
-| [auto-rename-session.sh](./hooks/bash/auto-rename-session.sh) | SessionEnd | AI-powered session title generation (Haiku) |
-| [velocity-governor.sh](./hooks/bash/velocity-governor.sh) | PreToolUse | Rate-limit tool calls to avoid API throttling |
+| Archivo | Evento | Propósito |
+|---------|--------|-----------|
+| [auto-format.sh](./hooks/bash/auto-format.sh) | PostToolUse | Auto-formatear después de ediciones (Prettier, Black, go fmt) |
+| [auto-checkpoint.sh](./hooks/bash/auto-checkpoint.sh) | PostToolUse | Auto-checkpoint del trabajo a intervalos |
+| [typecheck-on-save.sh](./hooks/bash/typecheck-on-save.sh) | PostToolUse | Ejecutar verificaciones de TypeScript al guardar |
+| [test-on-change.sh](./hooks/bash/test-on-change.sh) | PostToolUse | Ejecutar tests al cambiar archivos |
+| [rtk-auto-wrapper.sh](./hooks/bash/rtk-auto-wrapper.sh) | PreToolUse | Envolver comandos automáticamente con RTK para ahorro de tokens |
+| [rtk-baseline.sh](./hooks/bash/rtk-baseline.sh) | SessionStart | Guardar línea base RTK para seguimiento de ahorros de sesión |
+| [setup-init.sh](./hooks/bash/setup-init.sh) | SessionStart | Inicializar entorno de sesión |
+| [subagent-stop.sh](./hooks/bash/subagent-stop.sh) | Stop | Limpiar recursos de sub-agentes |
+| [auto-rename-session.sh](./hooks/bash/auto-rename-session.sh) | SessionEnd | Generación de título de sesión con IA (Haiku) |
+| [velocity-governor.sh](./hooks/bash/velocity-governor.sh) | PreToolUse | Limitar velocidad de llamadas a herramientas para evitar throttling de API |
 
-**Monitoring Hooks** (6):
+**Hooks de Monitoreo** (6):
 
-| File | Event | Purpose |
-|------|-------|---------|
-| [output-validator.sh](./hooks/bash/output-validator.sh) | PostToolUse | Heuristic output validation |
-| [session-logger.sh](./hooks/bash/session-logger.sh) | PostToolUse | Log operations for monitoring |
-| [session-summary.sh](./hooks/bash/session-summary.sh) | SessionEnd | Display session stats (duration, tools, cost, RTK savings) |
-| [session-summary-config.sh](./hooks/bash/session-summary-config.sh) | CLI tool | Configure session-summary sections and display |
-| [learning-capture.sh](./hooks/bash/learning-capture.sh) | Stop | Prompt for daily learning capture |
-| [privacy-warning.sh](./hooks/bash/privacy-warning.sh) | PostToolUse | Warn on potential privacy leaks |
+| Archivo | Evento | Propósito |
+|---------|--------|-----------|
+| [output-validator.sh](./hooks/bash/output-validator.sh) | PostToolUse | Validación heurística de salida |
+| [session-logger.sh](./hooks/bash/session-logger.sh) | PostToolUse | Registrar operaciones para monitoreo |
+| [session-summary.sh](./hooks/bash/session-summary.sh) | SessionEnd | Mostrar estadísticas de sesión (duración, herramientas, costo, ahorros RTK) |
+| [session-summary-config.sh](./hooks/bash/session-summary-config.sh) | CLI tool | Configurar secciones y visualización de session-summary |
+| [learning-capture.sh](./hooks/bash/learning-capture.sh) | Stop | Solicitar captura de aprendizaje diario |
+| [privacy-warning.sh](./hooks/bash/privacy-warning.sh) | PostToolUse | Advertir sobre posibles fugas de privacidad |
 
-**Notification & TTS** (3):
+**Notificaciones y TTS** (3):
 
-| File | Event | Purpose |
-|------|-------|---------|
-| [notification.sh](./hooks/bash/notification.sh) | Notification | Contextual macOS sound alerts |
-| [tts-selective.sh](./hooks/bash/tts-selective.sh) | PostToolUse | Text-to-speech for selected outputs |
+| Archivo | Evento | Propósito |
+|---------|--------|-----------|
+| [notification.sh](./hooks/bash/notification.sh) | Notification | Alertas sonoras contextuales de macOS |
+| [tts-selective.sh](./hooks/bash/tts-selective.sh) | PostToolUse | Text-to-speech para salidas seleccionadas |
 | [pre-commit-evaluator.sh](./hooks/bash/pre-commit-evaluator.sh) | Git hook | LLM-as-a-Judge pre-commit |
 
 **PowerShell** (2):
 
-| File | Event | Purpose |
-|------|-------|---------|
-| [security-check.ps1](./hooks/powershell/security-check.ps1) | PreToolUse | Block secrets in commands |
-| [auto-format.ps1](./hooks/powershell/auto-format.ps1) | PostToolUse | Auto-format after edits |
+| Archivo | Evento | Propósito |
+|---------|--------|-----------|
+| [security-check.ps1](./hooks/powershell/security-check.ps1) | PreToolUse | Bloquear secretos en comandos |
+| [auto-format.ps1](./hooks/powershell/auto-format.ps1) | PostToolUse | Auto-formatear después de ediciones |
 
-> **See [hooks/README.md](./hooks/README.md) for full documentation, configuration examples, and security hardening patterns**
+> **Consulta [hooks/README.md](./hooks/README.md) para documentación completa, ejemplos de configuración y patrones de endurecimiento de seguridad**
 
 ### Config (8)
 
-| File | Purpose |
-|------|---------|
-| [settings.json](./config/settings.json) | Hooks configuration |
-| [mcp.json](./config/mcp.json) | MCP servers setup |
-| [.gitignore-claude](./config/.gitignore-claude) | Git ignore patterns |
-| [CONTRIBUTING-ai-disclosure.md](./config/CONTRIBUTING-ai-disclosure.md) | AI disclosure template for CONTRIBUTING.md |
-| [PULL_REQUEST_TEMPLATE-ai.md](./config/PULL_REQUEST_TEMPLATE-ai.md) | PR template with AI attribution |
-| [sandbox-native.json](./config/sandbox-native.json) | Native Claude Code sandbox configuration |
-| [settings-personalization.json](./config/settings-personalization.json) | UI personalization: spinner verbs, custom tips carousel |
-| [settings.local.json.example](./config/settings.local.json.example) | Local overrides example (gitignored) |
+| Archivo | Propósito |
+|---------|-----------|
+| [settings.json](./config/settings.json) | Configuración de hooks |
+| [mcp.json](./config/mcp.json) | Configuración de servidores MCP |
+| [.gitignore-claude](./config/.gitignore-claude) | Patrones de git ignore |
+| [CONTRIBUTING-ai-disclosure.md](./config/CONTRIBUTING-ai-disclosure.md) | Template de divulgación de IA para CONTRIBUTING.md |
+| [PULL_REQUEST_TEMPLATE-ai.md](./config/PULL_REQUEST_TEMPLATE-ai.md) | Template de PR con atribución de IA |
+| [sandbox-native.json](./config/sandbox-native.json) | Configuración nativa del sandbox de Claude Code |
+| [settings-personalization.json](./config/settings-personalization.json) | Personalización de UI: verbos del spinner, carrusel de tips personalizados |
+| [settings.local.json.example](./config/settings.local.json.example) | Ejemplo de sobreescrituras locales (en gitignore) |
 
 ### Memory (2)
 
-| File | Purpose |
-|------|---------|
-| [CLAUDE.md.project-template](./memory/CLAUDE.md.project-template) | Team project memory |
-| [CLAUDE.md.personal-template](./memory/CLAUDE.md.personal-template) | Personal global memory |
+| Archivo | Propósito |
+|---------|-----------|
+| [CLAUDE.md.project-template](./memory/CLAUDE.md.project-template) | Memoria de proyecto de equipo |
+| [CLAUDE.md.personal-template](./memory/CLAUDE.md.personal-template) | Memoria global personal |
 
-### CLAUDE.md Configurations (7)
+### Configuraciones CLAUDE.md (7)
 
-| File | Purpose |
-|------|---------|
-| [learning-mode.md](./claude-md/learning-mode.md) | Learning-focused development configuration |
-| [devops-sre.md](./claude-md/devops-sre.md) | DevOps/SRE project configuration |
-| [product-designer.md](./claude-md/product-designer.md) | Product designer workflow configuration |
-| [tts-enabled.md](./claude-md/tts-enabled.md) | Text-to-speech enabled configuration |
-| [rtk-optimized.md](./claude-md/rtk-optimized.md) | RTK token-optimized configuration |
-| [session-naming.md](./claude-md/session-naming.md) | Auto-rename sessions with descriptive titles for parallel work |
-| [design-reference-file.md](./claude-md/design-reference-file.md) | Brand-book and UI kit context for consistent UI generation |
+| Archivo | Propósito |
+|---------|-----------|
+| [learning-mode.md](./claude-md/learning-mode.md) | Configuración de desarrollo orientada al aprendizaje |
+| [devops-sre.md](./claude-md/devops-sre.md) | Configuración de proyecto DevOps/SRE |
+| [product-designer.md](./claude-md/product-designer.md) | Configuración de flujo de trabajo de diseñador de producto |
+| [tts-enabled.md](./claude-md/tts-enabled.md) | Configuración con text-to-speech habilitado |
+| [rtk-optimized.md](./claude-md/rtk-optimized.md) | Configuración optimizada para tokens RTK |
+| [session-naming.md](./claude-md/session-naming.md) | Auto-renombrar sesiones con títulos descriptivos para trabajo paralelo |
+| [design-reference-file.md](./claude-md/design-reference-file.md) | Contexto de brand-book y UI kit para generación consistente de UI |
 
-> **See [guide/learning-with-ai.md](../guide/learning-with-ai.md) for learning mode documentation**
-> **See [guide/devops-sre.md](../guide/devops-sre.md) for DevOps/SRE guide**
+> **Consulta [guide/learning-with-ai.md](../guide/learning-with-ai.md) para documentación del modo aprendizaje**
+> **Consulta [guide/devops-sre.md](../guide/devops-sre.md) para la guía DevOps/SRE**
 
 ### Scripts (16)
 
-| File | Purpose | Output |
-|------|---------|--------|
-| [audit-scan.sh](./scripts/audit-scan.sh) | Fast setup audit scanner | JSON / Human |
-| [check-claude.sh](./scripts/check-claude.sh) | Health check diagnostics (macOS/Linux) | Human |
-| [check-claude.ps1](./scripts/check-claude.ps1) | Health check diagnostics (Windows) | Human |
-| [clean-reinstall-claude.sh](./scripts/clean-reinstall-claude.sh) | Clean reinstall procedure (macOS/Linux) | Human |
-| [clean-reinstall-claude.ps1](./scripts/clean-reinstall-claude.ps1) | Clean reinstall procedure (Windows) | Human |
-| [session-stats.sh](./scripts/session-stats.sh) | Analyze session logs & costs | JSON / Human |
-| [session-search.sh](./scripts/session-search.sh) | Fast session search & resume | Human |
-| [cc-sessions.py](./scripts/cc-sessions.py) | Advanced session search with incremental indexing | Human |
-| [fresh-context-loop.sh](./scripts/fresh-context-loop.sh) | Auto-restart sessions at context limits | Human |
-| [bridge.py](./scripts/bridge.py) | Plan bridging between sessions | JSON |
-| [bridge-plan-schema.json](./scripts/bridge-plan-schema.json) | JSON Schema for bridge plan v1 format | — |
-| [migrate-arguments-syntax.sh](./scripts/migrate-arguments-syntax.sh) | Migrate v1 → v2 argument syntax (bash) | Human |
-| [migrate-arguments-syntax.ps1](./scripts/migrate-arguments-syntax.ps1) | Migrate v1 → v2 argument syntax (PowerShell) | Human |
-| [rtk-benchmark.sh](./scripts/rtk-benchmark.sh) | Benchmark RTK token savings | Human |
-| [sync-claude-config.sh](./scripts/sync-claude-config.sh) | Sync Claude config across machines | Human |
-| [sonnetplan.sh](./scripts/sonnetplan.sh) | Alias to run Claude with Sonnet instead of Opus (cost optimization) | Human |
+| Archivo | Propósito | Salida |
+|---------|-----------|--------|
+| [audit-scan.sh](./scripts/audit-scan.sh) | Escáner rápido de auditoría de configuración | JSON / Humano |
+| [check-claude.sh](./scripts/check-claude.sh) | Diagnóstico de salud (macOS/Linux) | Humano |
+| [check-claude.ps1](./scripts/check-claude.ps1) | Diagnóstico de salud (Windows) | Humano |
+| [clean-reinstall-claude.sh](./scripts/clean-reinstall-claude.sh) | Procedimiento de reinstalación limpia (macOS/Linux) | Humano |
+| [clean-reinstall-claude.ps1](./scripts/clean-reinstall-claude.ps1) | Procedimiento de reinstalación limpia (Windows) | Humano |
+| [session-stats.sh](./scripts/session-stats.sh) | Analizar logs y costos de sesión | JSON / Humano |
+| [session-search.sh](./scripts/session-search.sh) | Búsqueda rápida y reanudación de sesión | Humano |
+| [cc-sessions.py](./scripts/cc-sessions.py) | Búsqueda avanzada de sesiones con indexación incremental | Humano |
+| [fresh-context-loop.sh](./scripts/fresh-context-loop.sh) | Auto-reiniciar sesiones en límites de contexto | Humano |
+| [bridge.py](./scripts/bridge.py) | Puente de planes entre sesiones | JSON |
+| [bridge-plan-schema.json](./scripts/bridge-plan-schema.json) | JSON Schema para formato bridge plan v1 | — |
+| [migrate-arguments-syntax.sh](./scripts/migrate-arguments-syntax.sh) | Migrar sintaxis de argumentos v1 → v2 (bash) | Humano |
+| [migrate-arguments-syntax.ps1](./scripts/migrate-arguments-syntax.ps1) | Migrar sintaxis de argumentos v1 → v2 (PowerShell) | Humano |
+| [rtk-benchmark.sh](./scripts/rtk-benchmark.sh) | Benchmark de ahorros de tokens RTK | Humano |
+| [sync-claude-config.sh](./scripts/sync-claude-config.sh) | Sincronizar configuración de Claude entre máquinas | Humano |
+| [sonnetplan.sh](./scripts/sonnetplan.sh) | Alias para ejecutar Claude con Sonnet en lugar de Opus (optimización de costos) | Humano |
 
-> **See [scripts/README.md](./scripts/README.md) for detailed usage**
+> **Consulta [scripts/README.md](./scripts/README.md) para uso detallado**
 
 ### Rules (5)
 
-| File | Purpose |
-|------|---------|
-| [architecture-review.md](./rules/architecture-review.md) | Rules for architecture review sessions |
-| [code-quality-review.md](./rules/code-quality-review.md) | Rules for code quality review sessions |
-| [first-principles.md](./rules/first-principles.md) | First-principles reasoning rules |
-| [performance-review.md](./rules/performance-review.md) | Rules for performance review sessions |
-| [test-review.md](./rules/test-review.md) | Rules for test review sessions |
+| Archivo | Propósito |
+|---------|-----------|
+| [architecture-review.md](./rules/architecture-review.md) | Reglas para sesiones de revisión de arquitectura |
+| [code-quality-review.md](./rules/code-quality-review.md) | Reglas para sesiones de revisión de calidad de código |
+| [first-principles.md](./rules/first-principles.md) | Reglas de razonamiento desde primeros principios |
+| [performance-review.md](./rules/performance-review.md) | Reglas para sesiones de revisión de rendimiento |
+| [test-review.md](./rules/test-review.md) | Reglas para sesiones de revisión de tests |
 
 ### Team Config (3)
 
-| File | Purpose |
-|------|---------|
-| [claude-skeleton.md](./team-config/claude-skeleton.md) | Minimal CLAUDE.md skeleton for new team members |
-| [profile-template.yaml](./team-config/profile-template.yaml) | Profile assembly template for multi-tool teams |
-| [sync-script.ts](./team-config/sync-script.ts) | Sync Claude config across team machines |
+| Archivo | Propósito |
+|---------|-----------|
+| [claude-skeleton.md](./team-config/claude-skeleton.md) | Esqueleto mínimo de CLAUDE.md para nuevos miembros del equipo |
+| [profile-template.yaml](./team-config/profile-template.yaml) | Template de ensamblaje de perfiles para equipos multi-herramienta |
+| [sync-script.ts](./team-config/sync-script.ts) | Sincronizar configuración de Claude entre máquinas del equipo |
 
 ### Templates (1)
 
-| File | Purpose |
-|------|---------|
-| [session-handoff-lorenz.md](./templates/session-handoff-lorenz.md) | Session handoff template for context continuity |
+| Archivo | Propósito |
+|---------|-----------|
+| [session-handoff-lorenz.md](./templates/session-handoff-lorenz.md) | Template de traspaso de sesión para continuidad de contexto |
 
 ### GitHub Actions (4)
 
-| File | Trigger | Purpose |
-|------|---------|---------|
-| [claude-code-review.yml](./github-actions/claude-code-review.yml) ⭐ | PR open/sync + `/claude-review` comment | Prompt-based review (externalized prompt + anti-hallucination protocol) |
-| [claude-pr-auto-review.yml](./github-actions/claude-pr-auto-review.yml) | PR open/update | Auto code review with inline comments |
-| [claude-security-review.yml](./github-actions/claude-security-review.yml) | PR open/update | Security-focused scan (OWASP) |
-| [claude-issue-triage.yml](./github-actions/claude-issue-triage.yml) | Issue opened | Auto-triage with labels and severity |
+| Archivo | Disparador | Propósito |
+|---------|-----------|-----------|
+| [claude-code-review.yml](./github-actions/claude-code-review.yml) ⭐ | PR open/sync + comentario `/claude-review` | Revisión basada en prompt (prompt externalizado + protocolo anti-alucinación) |
+| [claude-pr-auto-review.yml](./github-actions/claude-pr-auto-review.yml) | PR open/update | Revisión automática de código con comentarios inline |
+| [claude-security-review.yml](./github-actions/claude-security-review.yml) | PR open/update | Escaneo enfocado en seguridad (OWASP) |
+| [claude-issue-triage.yml](./github-actions/claude-issue-triage.yml) | Issue opened | Auto-triage con etiquetas y severidad |
 
-> **See [github-actions/README.md](./github-actions/README.md) for setup instructions and customization**
+> **Consulta [github-actions/README.md](./github-actions/README.md) para instrucciones de configuración y personalización**
 
 ### Workflows (3)
 
-| File | Purpose |
-|------|---------|
-| [database-branch-setup.md](./workflows/database-branch-setup.md) | Isolated feature dev with database branches (Neon/PlanetScale) |
-| [memory-stack-integration.md](./workflows/memory-stack-integration.md) | Multi-day workflow with memory tools (claude-mem + Serena + grepai) |
-| [remotion-quickstart.md](./workflows/remotion-quickstart.md) | Video generation workflow with Remotion |
+| Archivo | Propósito |
+|---------|-----------|
+| [database-branch-setup.md](./workflows/database-branch-setup.md) | Desarrollo aislado de features con ramas de base de datos (Neon/PlanetScale) |
+| [memory-stack-integration.md](./workflows/memory-stack-integration.md) | Flujo de trabajo multi-día con herramientas de memoria (claude-mem + Serena + grepai) |
+| [remotion-quickstart.md](./workflows/remotion-quickstart.md) | Flujo de trabajo de generación de video con Remotion |
 
 ### Plugins (2)
 
-| File | Purpose |
-|------|---------|
-| [se-cove.md](./plugins/se-cove.md) | Chain-of-Verification for independent code review (Meta AI, ACL 2024) |
-| [claude-mem.md](./plugins/claude-mem.md) | Persistent memory management plugin |
+| Archivo | Propósito |
+|---------|-----------|
+| [se-cove.md](./plugins/se-cove.md) | Chain-of-Verification para revisión independiente de código (Meta AI, ACL 2024) |
+| [claude-mem.md](./plugins/claude-mem.md) | Plugin de gestión de memoria persistente |
 
-### Integrations (1)
+### Integraciones (1)
 
-| Tool | Purpose |
-|------|---------|
-| [Agent Vibes TTS](./integrations/agent-vibes/) | Text-to-speech narration for Claude Code responses |
+| Herramienta | Propósito |
+|-------------|-----------|
+| [Agent Vibes TTS](./integrations/agent-vibes/) | Narración text-to-speech para respuestas de Claude Code |
 
-> **See [agent-vibes/README.md](./integrations/agent-vibes/README.md) for installation and voice catalog**
+> **Consulta [agent-vibes/README.md](./integrations/agent-vibes/README.md) para instalación y catálogo de voces**
 
 ### MCP Configs (1)
 
-| File | Purpose |
-|------|---------|
-| [figma.json](./mcp-configs/figma.json) | Figma MCP server configuration |
+| Archivo | Propósito |
+|---------|-----------|
+| [figma.json](./mcp-configs/figma.json) | Configuración de servidor MCP de Figma |
 
 ### Modes (1)
 
-| File | Purpose | Activation |
-|------|---------|------------|
-| [MODE_Learning.md](./modes/MODE_Learning.md) | Just-in-time explanations | `--learn` flag |
+| Archivo | Propósito | Activación |
+|---------|-----------|------------|
+| [MODE_Learning.md](./modes/MODE_Learning.md) | Explicaciones justo a tiempo | flag `--learn` |
 
-> **See [modes/README.md](./modes/README.md) for installation and SuperClaude framework reference**
+> **Consulta [modes/README.md](./modes/README.md) para instalación y referencia del framework SuperClaude**
 
 ### Semantic Anchors (1)
 
-| File | Purpose |
-|------|---------|
-| [anchor-catalog.md](./semantic-anchors/anchor-catalog.md) | Comprehensive catalog of precise technical terms for prompting |
+| Archivo | Propósito |
+|---------|-----------|
+| [anchor-catalog.md](./semantic-anchors/anchor-catalog.md) | Catálogo completo de términos técnicos precisos para prompting |
 
-> **See [Section 2.7](../guide/ultimate-guide.md#27-semantic-anchors) in the guide for how to use semantic anchors**
+> **Consulta la [Sección 2.7](../guide/ultimate-guide.md#27-semantic-anchors) en la guía para saber cómo usar semantic anchors**
 
 ### Multi-Provider Bridge
 
-| Tool | Purpose |
-|------|---------|
-| [cc-copilot-bridge](./multi-provider/) | Bridge GitHub Copilot to Claude Code CLI for flat-rate access |
+| Herramienta | Propósito |
+|-------------|-----------|
+| [cc-copilot-bridge](./multi-provider/) | Puente de GitHub Copilot a Claude Code CLI para acceso de tarifa plana |
 
-> Moved to dedicated repository: [github.com/FlorianBruniaux/cc-copilot-bridge](https://github.com/FlorianBruniaux/cc-copilot-bridge)
+> Movido a repositorio dedicado: [github.com/FlorianBruniaux/cc-copilot-bridge](https://github.com/FlorianBruniaux/cc-copilot-bridge)
 
 ---
 
-*See the [main guide](../guide/ultimate-guide.md) for detailed explanations, or the [architecture guide](../guide/architecture.md) for how Claude Code works internally.*
+*Consulta la [guía principal](../guide/ultimate-guide.md) para explicaciones detalladas, o la [guía de arquitectura](../guide/architecture.md) para entender cómo funciona Claude Code internamente.*

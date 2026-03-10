@@ -1,67 +1,67 @@
 ---
-title: "Agent Vibes - Troubleshooting Guide"
-description: "Diagnostic steps and solutions for common Agent Vibes TTS issues"
+title: "Agent Vibes - Guía de Solución de Problemas"
+description: "Pasos de diagnóstico y soluciones para problemas comunes de Agent Vibes TTS"
 tags: [guide, tts, debugging, integration]
 ---
 
-# Agent Vibes - Troubleshooting Guide
+# Agent Vibes - Guía de Solución de Problemas
 
-**Common Issues**: 7 scenarios with step-by-step solutions
-**Diagnostic Tools**: Commands and scripts for problem identification
+**Problemas Comunes**: 7 escenarios con soluciones paso a paso
+**Herramientas de Diagnóstico**: Comandos y scripts para identificación de problemas
 
 ---
 
-## Issue 1: No Audio Output
+## Problema 1: Sin Salida de Audio
 
-### Symptom
+### Síntoma
 ```
-Claude responds but no TTS audio plays
+Claude responde pero no se reproduce audio TTS
 ```
 
-### Diagnostic Steps
+### Pasos de Diagnóstico
 
 ```bash
-# 1. Check if muted
+# 1. Verificar si está silenciado
 ls -la .claude/agentvibes-muted ~/.agentvibes-muted
-# If file exists → TTS is muted
+# Si el archivo existe → TTS está silenciado
 
-# 2. Check provider configuration
+# 2. Verificar configuración del proveedor
 cat .claude/tts-provider.txt
-# Expected: "piper" or "macos"
+# Esperado: "piper" o "macos"
 
-# 3. Check voice configuration
+# 3. Verificar configuración de voz
 cat .claude/tts-voice.txt
-# Expected: voice name like "fr_FR-tom-medium"
+# Esperado: nombre de voz como "fr_FR-tom-medium"
 
-# 4. Test Piper directly
+# 4. Probar Piper directamente
 echo "Test audio" | piper -m ~/.claude/piper-voices/fr_FR-tom-medium.onnx \
   --output-file /tmp/test.wav && afplay /tmp/test.wav
 ```
 
-### Solutions
+### Soluciones
 
-**If muted**:
+**Si está silenciado**:
 ```bash
-# Unmute
+# Activar sonido
 rm .claude/agentvibes-muted
 rm ~/.agentvibes-muted 2>/dev/null
 
-# Or in Claude Code
+# O en Claude Code
 /agent-vibes:unmute
 ```
 
-**If provider misconfigured**:
+**Si el proveedor está mal configurado**:
 ```bash
-# Set Piper as provider
+# Establecer Piper como proveedor
 echo "piper" > .claude/tts-provider.txt
 
-# Verify
+# Verificar
 cat .claude/tts-provider.txt
 ```
 
-**If voice missing**:
+**Si falta la voz**:
 ```bash
-# Download missing voice
+# Descargar voz faltante
 cd ~/.claude/piper-voices
 curl -L -o fr_FR-tom-medium.onnx \
   "https://huggingface.co/rhasspy/piper-voices/resolve/main/fr/fr_FR/tom/medium/fr_FR-tom-medium.onnx"
@@ -69,98 +69,98 @@ curl -L -o fr_FR-tom-medium.onnx.json \
   "https://huggingface.co/rhasspy/piper-voices/resolve/main/fr/fr_FR/tom/medium/fr_FR-tom-medium.onnx.json"
 ```
 
-**If Piper command fails**:
+**Si el comando Piper falla**:
 ```bash
-# Reinstall Piper via pipx
+# Reinstalar Piper vía pipx
 pipx uninstall piper-tts
 pipx install piper-tts
 
-# Verify
+# Verificar
 piper --help
 ```
 
 ---
 
-## Issue 2: libespeak-ng.1.dylib Not Found
+## Problema 2: libespeak-ng.1.dylib No Encontrado
 
-### Symptom
+### Síntoma
 ```
 dyld[xxx]: Library not loaded: @rpath/libespeak-ng.1.dylib
   Referenced from: /Users/.../piper
   Reason: tried: '/usr/local/lib/libespeak-ng.1.dylib' (no such file)
 ```
 
-### Root Cause
-Piper binary requires `espeak-ng` library which is not installed.
+### Causa Raíz
+El binario de Piper requiere la biblioteca `espeak-ng` que no está instalada.
 
-### Solution
+### Solución
 
 ```bash
-# Install espeak-ng
+# Instalar espeak-ng
 brew install espeak-ng
 
-# Verify installation
+# Verificar instalación
 espeak-ng --version
-# Expected: eSpeak NG text-to-speech: 1.52.0
+# Esperado: eSpeak NG text-to-speech: 1.52.0
 
-# Find library location
+# Encontrar ubicación de la biblioteca
 find /opt/homebrew -name "libespeak-ng*.dylib"
-# Expected: /opt/homebrew/lib/libespeak-ng.1.dylib
+# Esperado: /opt/homebrew/lib/libespeak-ng.1.dylib
 
-# If Piper still fails, reinstall via pipx (not binary)
+# Si Piper aún falla, reinstalar vía pipx (no el binario)
 pipx uninstall piper-tts 2>/dev/null
 pipx install piper-tts
 
-# Test again
+# Probar de nuevo
 piper --help
 ```
 
-### Prevention
-Always install `espeak-ng` **before** installing Piper TTS.
+### Prevención
+Siempre instala `espeak-ng` **antes** de instalar Piper TTS.
 
 ---
 
-## Issue 3: Voice Sounds Robotic or Low Quality
+## Problema 3: La Voz Suena Robótica o de Baja Calidad
 
-### Symptom
+### Síntoma
 ```
-Audio plays but voice quality is poor, robotic, unnatural
+El audio se reproduce pero la calidad de voz es pobre, robótica, antinatural
 ```
 
-### Diagnostic
+### Diagnóstico
 
 ```bash
-# Check which voice model is loaded
+# Verificar qué modelo de voz está cargado
 cat .claude/tts-voice.txt
 
-# Check voice quality level
+# Verificar nivel de calidad de la voz
 ls -lh ~/.claude/piper-voices/*.onnx | grep $(cat .claude/tts-voice.txt)
-# Low quality: ~20-30MB
-# Medium quality: ~50-70MB
-# High quality: ~100-150MB
+# Baja calidad: ~20-30MB
+# Media calidad: ~50-70MB
+# Alta calidad: ~100-150MB
 ```
 
-### Solutions
+### Soluciones
 
-**Upgrade to high-quality model**:
+**Actualizar a modelo de alta calidad**:
 ```bash
-# Download high-quality French voice
+# Descargar voz francesa de alta calidad
 cd ~/.claude/piper-voices
 curl -L -o fr_FR-siwis-high.onnx \
   "https://huggingface.co/rhasspy/piper-voices/resolve/main/fr/fr_FR/siwis/high/fr_FR-siwis-high.onnx"
 curl -L -o fr_FR-siwis-high.onnx.json \
   "https://huggingface.co/rhasspy/piper-voices/resolve/main/fr/fr_FR/siwis/high/fr_FR-siwis-high.onnx.json"
 
-# Switch to high-quality voice
+# Cambiar a voz de alta calidad
 /agent-vibes:switch fr_FR-siwis-high
 ```
 
-**Alternative: Try different voice**:
+**Alternativa: Probar una voz diferente**:
 ```bash
-# Test multiple voices to find preferred one
+# Probar múltiples voces para encontrar la preferida
 /agent-vibes:preview
 
-# Or test manually
+# O probar manualmente
 for voice in fr_FR-tom-medium fr_FR-siwis-medium fr_FR-upmc-medium; do
   echo "Test voix $voice" | \
     piper -m ~/.claude/piper-voices/${voice}.onnx \
@@ -170,43 +170,43 @@ for voice in fr_FR-tom-medium fr_FR-siwis-medium fr_FR-upmc-medium; do
 done
 ```
 
-**Quality Comparison**:
-| Quality | Size | Latency | Naturalness |
-|---------|------|---------|-------------|
-| Low | ~25MB | ~100ms | ⭐️⭐️ |
-| Medium | ~60MB | ~200ms | ⭐️⭐️⭐️⭐️ |
-| High | ~120MB | ~400ms | ⭐️⭐️⭐️⭐️⭐️ |
+**Comparación de Calidad**:
+| Calidad | Tamaño | Latencia | Naturalidad |
+|---------|--------|----------|-------------|
+| Baja | ~25MB | ~100ms | ⭐️⭐️ |
+| Media | ~60MB | ~200ms | ⭐️⭐️⭐️⭐️ |
+| Alta | ~120MB | ~400ms | ⭐️⭐️⭐️⭐️⭐️ |
 
 ---
 
-## Issue 4: High Latency (>500ms)
+## Problema 4: Alta Latencia (>500ms)
 
-### Symptom
+### Síntoma
 ```
-Noticeable delay between Claude response and audio playback
+Retraso notable entre la respuesta de Claude y la reproducción de audio
 ```
 
-### Diagnostic
+### Diagnóstico
 
 ```bash
-# Time audio generation
+# Medir tiempo de generación de audio
 time (echo "Test rapide" | \
   piper -m ~/.claude/piper-voices/fr_FR-tom-medium.onnx \
   --output-file /tmp/test.wav > /dev/null 2>&1)
-# Expected: ~0.2s for medium quality
+# Esperado: ~0.2s para calidad media
 
-# Check if effects are enabled
+# Verificar si los efectos están habilitados
 cat .claude/config/audio-effects.cfg 2>/dev/null
-# Look for REVERB_ENABLED=true, ECHO_ENABLED=true
+# Buscar REVERB_ENABLED=true, ECHO_ENABLED=true
 
-# Check if background music enabled
+# Verificar si la música de fondo está habilitada
 cat .claude/config/background-music.cfg 2>/dev/null
-# Look for ENABLED=true
+# Buscar ENABLED=true
 ```
 
-### Solutions
+### Soluciones
 
-**Switch to low-quality voice** (50% faster):
+**Cambiar a voz de baja calidad** (50% más rápido):
 ```bash
 cd ~/.claude/piper-voices
 curl -L -o fr_FR-gilles-low.onnx \
@@ -217,61 +217,61 @@ curl -L -o fr_FR-gilles-low.onnx.json \
 /agent-vibes:switch fr_FR-gilles-low
 ```
 
-**Disable audio effects**:
+**Deshabilitar efectos de audio**:
 ```bash
-# In Claude Code
+# En Claude Code
 /agent-vibes:effects off
 
-# Or manually
+# O manualmente
 echo "REVERB_ENABLED=false" > .claude/config/audio-effects.cfg
 echo "ECHO_ENABLED=false" >> .claude/config/audio-effects.cfg
 ```
 
-**Disable background music**:
+**Deshabilitar música de fondo**:
 ```bash
-# In Claude Code
+# En Claude Code
 /agent-vibes:background-music off
 
-# Or manually
+# O manualmente
 echo "ENABLED=false" > .claude/config/background-music.cfg
 ```
 
-**Switch to macOS Say** (instant, lower quality):
+**Cambiar a macOS Say** (instantáneo, menor calidad):
 ```bash
 /agent-vibes:provider switch macos
 ```
 
-**Performance Comparison**:
-| Configuration | Latency | Quality |
-|---------------|---------|---------|
-| Piper High + Effects + Music | ~500ms | ⭐️⭐️⭐️⭐️⭐️ |
-| Piper Medium + Effects | ~280ms | ⭐️⭐️⭐️⭐️ |
-| Piper Medium (no effects) | ~200ms | ⭐️⭐️⭐️⭐️ |
-| Piper Low (no effects) | ~100ms | ⭐️⭐️ |
+**Comparación de Rendimiento**:
+| Configuración | Latencia | Calidad |
+|---------------|----------|---------|
+| Piper High + Efectos + Música | ~500ms | ⭐️⭐️⭐️⭐️⭐️ |
+| Piper Medium + Efectos | ~280ms | ⭐️⭐️⭐️⭐️ |
+| Piper Medium (sin efectos) | ~200ms | ⭐️⭐️⭐️⭐️ |
+| Piper Low (sin efectos) | ~100ms | ⭐️⭐️ |
 | macOS Say | ~50ms | ⭐️⭐️⭐️ |
 
 ---
 
-## Issue 5: Agent Vibes Commands Clutter Palette
+## Problema 5: Los Comandos de Agent Vibes Saturan la Paleta
 
-### Symptom
+### Síntoma
 ```
-34 /agent-vibes:* commands clutter Claude Code command palette
+34 comandos /agent-vibes:* saturan la paleta de comandos de Claude Code
 ```
 
-### Solution
+### Solución
 
 ```bash
-# Hide all Agent Vibes commands
+# Ocultar todos los comandos de Agent Vibes
 /agent-vibes:hide
 
-# Commands still work, just hidden from autocomplete
+# Los comandos siguen funcionando, solo están ocultos del autocompletado
 
-# Unhide later if needed
+# Mostrarlos de nuevo si los necesitas
 /agent-vibes:show
 ```
 
-### Alternative: Remove Agent Vibes Completely
+### Alternativa: Eliminar Agent Vibes Completamente
 
 ```bash
 npx agentvibes uninstall --yes
@@ -279,169 +279,169 @@ npx agentvibes uninstall --yes
 
 ---
 
-## Issue 6: Audio Plays Multiple Times (Echo/Repeat)
+## Problema 6: El Audio Se Reproduce Múltiples Veces (Eco/Repetición)
 
-### Symptom
+### Síntoma
 ```
-Same audio plays 2-3 times in rapid succession
+El mismo audio se reproduce 2-3 veces en sucesión rápida
 ```
 
-### Root Cause
-`flock` (file locking) not available, causing race condition with rapid messages.
+### Causa Raíz
+`flock` (bloqueo de archivos) no disponible, causando condición de carrera con mensajes rápidos.
 
-### Diagnostic
+### Diagnóstico
 
 ```bash
-# Check if flock is available
+# Verificar si flock está disponible
 which flock || /opt/homebrew/opt/util-linux/bin/flock --version
 ```
 
-### Solution
+### Solución
 
 ```bash
-# Install util-linux (contains flock)
+# Instalar util-linux (contiene flock)
 brew install util-linux
 
-# Add flock to PATH (optional)
+# Agregar flock al PATH (opcional)
 echo 'export PATH="/opt/homebrew/opt/util-linux/bin:$PATH"' >> ~/.zshrc
 source ~/.zshrc
 
-# Verify
+# Verificar
 flock --version
 ```
 
-### Workaround (if flock unavailable)
+### Solución Alternativa (si flock no está disponible)
 ```bash
-# Reduce verbosity to minimize rapid messages
+# Reducir verbosidad para minimizar mensajes rápidos
 /agent-vibes:verbosity low
 ```
 
 ---
 
-## Issue 7: Installation Hangs or Exits
+## Problema 7: La Instalación Se Cuelga o Se Cierra
 
-### Symptom
+### Síntoma
 ```
-npx agentvibes install exits with:
+npx agentvibes install se cierra con:
 ExitPromptError: User force closed the prompt
 ```
 
-### Root Cause
-Interactive installer requires terminal input, can't be automated.
+### Causa Raíz
+El instalador interactivo requiere entrada de terminal, no se puede automatizar.
 
-### Solution
+### Solución
 
 ```bash
-# Ensure you're in interactive terminal (not script)
-# Run directly in terminal, not via automation
+# Asegúrate de estar en una terminal interactiva (no un script)
+# Ejecuta directamente en la terminal, no vía automatización
 
 npx agentvibes install
 
-# If still fails, try without cache
+# Si sigue fallando, intenta sin caché
 npx --yes agentvibes@latest install
 ```
 
-### Alternative: Manual Installation
+### Alternativa: Instalación Manual
 
 ```bash
-# If installer fails repeatedly, install components manually
+# Si el instalador falla repetidamente, instala componentes manualmente
 
-# 1. Install Piper TTS
+# 1. Instalar Piper TTS
 pipx install piper-tts
 
-# 2. Download voices
+# 2. Descargar voces
 mkdir -p ~/.claude/piper-voices
 cd ~/.claude/piper-voices
-# ... download voices manually (see voice-catalog.md)
+# ... descargar voces manualmente (ver voice-catalog.md)
 
-# 3. Create config files
+# 3. Crear archivos de configuración
 echo "piper" > .claude/tts-provider.txt
 echo "fr_FR-tom-medium" > .claude/tts-voice.txt
 
-# 4. Download Agent Vibes scripts
-# (Contact maintainer or extract from npm package)
+# 4. Descargar scripts de Agent Vibes
+# (Contactar al mantenedor o extraer del paquete npm)
 ```
 
 ---
 
-## Diagnostic Script
+## Script de Diagnóstico
 
-Create comprehensive diagnostic script:
+Crea un script de diagnóstico completo:
 
 ```bash
 cat > /tmp/agent-vibes-diagnostic.sh << 'EOF'
 #!/bin/bash
-echo "=== Agent Vibes Diagnostic ==="
+echo "=== Diagnóstico de Agent Vibes ==="
 echo ""
 
-echo "1. System Dependencies"
-command -v /opt/homebrew/bin/bash && echo "  ✓ Bash 5.x" || echo "  ✗ Bash 5.x missing"
-command -v sox && echo "  ✓ sox" || echo "  ✗ sox missing"
-command -v ffmpeg && echo "  ✓ ffmpeg" || echo "  ✗ ffmpeg missing"
-command -v espeak-ng && echo "  ✓ espeak-ng" || echo "  ✗ espeak-ng missing"
-command -v piper && echo "  ✓ piper" || echo "  ✗ piper missing"
+echo "1. Dependencias del Sistema"
+command -v /opt/homebrew/bin/bash && echo "  ✓ Bash 5.x" || echo "  ✗ Bash 5.x faltante"
+command -v sox && echo "  ✓ sox" || echo "  ✗ sox faltante"
+command -v ffmpeg && echo "  ✓ ffmpeg" || echo "  ✗ ffmpeg faltante"
+command -v espeak-ng && echo "  ✓ espeak-ng" || echo "  ✗ espeak-ng faltante"
+command -v piper && echo "  ✓ piper" || echo "  ✗ piper faltante"
 echo ""
 
-echo "2. Configuration Files"
-test -f .claude/tts-provider.txt && echo "  ✓ Provider: $(cat .claude/tts-provider.txt)" || echo "  ✗ Provider not configured"
-test -f .claude/tts-voice.txt && echo "  ✓ Voice: $(cat .claude/tts-voice.txt)" || echo "  ✗ Voice not configured"
-test -f .claude/hooks/play-tts.sh && echo "  ✓ TTS hook installed" || echo "  ✗ TTS hook missing"
+echo "2. Archivos de Configuración"
+test -f .claude/tts-provider.txt && echo "  ✓ Proveedor: $(cat .claude/tts-provider.txt)" || echo "  ✗ Proveedor no configurado"
+test -f .claude/tts-voice.txt && echo "  ✓ Voz: $(cat .claude/tts-voice.txt)" || echo "  ✗ Voz no configurada"
+test -f .claude/hooks/play-tts.sh && echo "  ✓ Hook TTS instalado" || echo "  ✗ Hook TTS faltante"
 echo ""
 
-echo "3. Mute Status"
-test -f .claude/agentvibes-muted && echo "  ⚠ Project muted" || echo "  ✓ Project unmuted"
-test -f ~/.agentvibes-muted && echo "  ⚠ Global muted" || echo "  ✓ Global unmuted"
+echo "3. Estado de Silenciamiento"
+test -f .claude/agentvibes-muted && echo "  ⚠ Proyecto silenciado" || echo "  ✓ Proyecto con sonido"
+test -f ~/.agentvibes-muted && echo "  ⚠ Global silenciado" || echo "  ✓ Global con sonido"
 echo ""
 
-echo "4. Voice Models"
-echo "  Installed voices: $(ls ~/.claude/piper-voices/*.onnx 2>/dev/null | wc -l)"
+echo "4. Modelos de Voz"
+echo "  Voces instaladas: $(ls ~/.claude/piper-voices/*.onnx 2>/dev/null | wc -l)"
 ls ~/.claude/piper-voices/*.onnx 2>/dev/null | sed 's|.*/||' | sed 's|.onnx||' | sed 's/^/    - /'
 echo ""
 
-echo "5. Audio Test"
+echo "5. Prueba de Audio"
 if command -v piper > /dev/null 2>&1; then
   echo "Test" | piper -m ~/.claude/piper-voices/$(cat .claude/tts-voice.txt).onnx \
     --output-file /tmp/diagnostic-test.wav 2>&1 | grep -q "error" && \
-    echo "  ✗ Audio generation failed" || echo "  ✓ Audio generation successful"
-  afplay /tmp/diagnostic-test.wav 2>/dev/null && echo "  ✓ Audio playback successful" || echo "  ✗ Audio playback failed"
+    echo "  ✗ Generación de audio falló" || echo "  ✓ Generación de audio exitosa"
+  afplay /tmp/diagnostic-test.wav 2>/dev/null && echo "  ✓ Reproducción de audio exitosa" || echo "  ✗ Reproducción de audio falló"
 else
-  echo "  ✗ Piper not installed, skipping test"
+  echo "  ✗ Piper no instalado, omitiendo prueba"
 fi
 echo ""
 
-echo "=== End Diagnostic ==="
+echo "=== Fin del Diagnóstico ==="
 EOF
 
 chmod +x /tmp/agent-vibes-diagnostic.sh
 
-# Run diagnostic
+# Ejecutar diagnóstico
 /tmp/agent-vibes-diagnostic.sh
 ```
 
 ---
 
-## Getting Help
+## Obtener Ayuda
 
-If issues persist:
+Si los problemas persisten:
 
-1. **Run diagnostic script** (above) and share output
-2. **Check Agent Vibes GitHub Issues**: https://github.com/paulpreibisch/AgentVibes/issues
-3. **Check Claude Code Guide**: [AI Ecosystem](../../../guide/ai-ecosystem.md)
-4. **Check logs**: `tail -f ~/.claude/tts-debug.log` (if exists)
-
----
-
-## Known Limitations
-
-| Limitation | Impact | Workaround |
-|------------|--------|------------|
-| Bash 3.2 (macOS default) | Scripts fail | Install Bash 5.x via Homebrew |
-| No Windows support | Can't run natively | Use WSL2 or macOS |
-| flock optional | Audio may overlap | Install util-linux or reduce verbosity |
-| Large voice files | ~1GB disk space | Delete unused voices |
-| Latency with high-quality | ~400ms delay | Use medium or low quality |
+1. **Ejecuta el script de diagnóstico** (arriba) y comparte la salida
+2. **Revisa los Issues de GitHub de Agent Vibes**: https://github.com/paulpreibisch/AgentVibes/issues
+3. **Revisa la Guía de Claude Code**: [Ecosistema de IA](../../../guide/ai-ecosystem.md)
+4. **Revisa los logs**: `tail -f ~/.claude/tts-debug.log` (si existe)
 
 ---
 
-*Troubleshooting guide maintained by [Claude Code Ultimate Guide](https://github.com/FlorianBruniaux/claude-code-ultimate-guide)*
-*Last updated: 2026-01-22 | Agent Vibes v3.0.0*
+## Limitaciones Conocidas
+
+| Limitación | Impacto | Solución Alternativa |
+|------------|---------|----------------------|
+| Bash 3.2 (valor por defecto de macOS) | Los scripts fallan | Instalar Bash 5.x vía Homebrew |
+| Sin soporte para Windows | No se ejecuta de forma nativa | Usar WSL2 o macOS |
+| flock opcional | El audio puede superponerse | Instalar util-linux o reducir verbosidad |
+| Archivos de voz grandes | ~1GB de espacio en disco | Eliminar voces no usadas |
+| Latencia con alta calidad | ~400ms de retraso | Usar calidad media o baja |
+
+---
+
+*Guía de solución de problemas mantenida por [Claude Code Ultimate Guide](https://github.com/FlorianBruniaux/claude-code-ultimate-guide)*
+*Última actualización: 2026-01-22 | Agent Vibes v3.0.0*

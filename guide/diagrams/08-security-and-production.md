@@ -1,45 +1,45 @@
 ---
-title: "Claude Code — Security & Production Diagrams"
-description: "3-layer defense, sandbox decision, verification paradox, CI/CD pipeline"
-tags: [security, production, sandbox, ci-cd, defense]
+title: "Claude Code — Diagramas de Seguridad y Producción"
+description: "Defensa en 3 capas, decisión de sandbox, paradoja de verificación, pipeline CI/CD"
+tags: [seguridad, producción, sandbox, ci-cd, defensa]
 ---
 
-# Security & Production
+# Seguridad y Producción
 
-Patterns for safely running Claude Code in sensitive and production environments.
+Patrones para ejecutar Claude Code de forma segura en entornos sensibles y de producción.
 
 ---
 
-### Security 3-Layer Defense Model
+### Modelo de Defensa en 3 Capas de Seguridad
 
-Defense in depth for Claude Code: prevention stops most threats, detection catches what slips through, and response limits blast radius. No single layer is sufficient.
+Defensa en profundidad para Claude Code: la prevención detiene la mayoría de las amenazas, la detección atrapa lo que se filtra, y la respuesta limita el radio de impacto. Ninguna capa por sí sola es suficiente.
 
 ```mermaid
 flowchart LR
-    THREAT([Threat / Attack]) --> L1
+    THREAT([Amenaza / Ataque]) --> L1
 
-    subgraph L1["🛡️ Layer 1: Prevention"]
-        P1[MCP server vetting<br/>read source before install]
-        P2[CLAUDE.md restrictions<br/>define forbidden actions]
-        P3[.claudeignore<br/>hide sensitive files]
-        P4[Minimal permissions<br/>bypassPermissions only in CI]
+    subgraph L1["🛡️ Capa 1: Prevención"]
+        P1[Verificación de servidores MCP<br/>leer código fuente antes de instalar]
+        P2[Restricciones en CLAUDE.md<br/>definir acciones prohibidas]
+        P3[.claudeignore<br/>ocultar archivos sensibles]
+        P4[Permisos mínimos<br/>bypassPermissions solo en CI]
     end
 
-    subgraph L2["🔍 Layer 2: Detection"]
-        D1[PreToolUse hooks<br/>log all tool calls]
-        D2[Audit logs<br/>complete history]
-        D3[Anomaly alerts<br/>unexpected file access]
+    subgraph L2["🔍 Capa 2: Detección"]
+        D1[Hooks PreToolUse<br/>registrar todas las llamadas a herramientas]
+        D2[Logs de auditoría<br/>historial completo]
+        D3[Alertas de anomalías<br/>acceso inesperado a archivos]
     end
 
-    subgraph L3["🔒 Layer 3: Response"]
-        R1[Sandbox isolation<br/>Docker / Firecracker]
-        R2[Permission gates<br/>human approval on risk]
-        R3[Rollback capability<br/>git revert, backups]
+    subgraph L3["🔒 Capa 3: Respuesta"]
+        R1[Aislamiento con sandbox<br/>Docker / Firecracker]
+        R2[Puertas de permisos<br/>aprobación humana en riesgo]
+        R3[Capacidad de rollback<br/>git revert, respaldos]
     end
 
-    L1 -->|Bypassed| L2
-    L2 -->|Bypassed| L3
-    L3 --> BLOCKED([Threat contained])
+    L1 -->|Evadida| L2
+    L2 -->|Evadida| L3
+    L3 --> BLOCKED([Amenaza contenida])
 
     style THREAT fill:#E85D5D,color:#fff
     style P1 fill:#7BC47F,color:#333
@@ -69,52 +69,52 @@ flowchart LR
 ```
 
 <details>
-<summary>ASCII version</summary>
+<summary>Versión ASCII</summary>
 
 ```
-Threat
+Amenaza
   │
-Layer 1: PREVENTION
-  - MCP vetting + CLAUDE.md restrictions + .claudeignore
-  │ (bypassed) →
-Layer 2: DETECTION
-  - Hooks logging + audit logs + anomaly alerts
-  │ (bypassed) →
-Layer 3: RESPONSE
-  - Sandbox + permission gates + rollback
+Capa 1: PREVENCIÓN
+  - Verificación MCP + restricciones CLAUDE.md + .claudeignore
+  │ (evadida) →
+Capa 2: DETECCIÓN
+  - Registro de hooks + logs de auditoría + alertas de anomalías
+  │ (evadida) →
+Capa 3: RESPUESTA
+  - Sandbox + puertas de permisos + rollback
   │
-Contained
+Contenida
 ```
 
 </details>
 
-> **Source**: [Security Hardening](../security-hardening.md) — Full guide
+> **Fuente**: [Endurecimiento de Seguridad](../security-hardening.md) — Guía completa
 
 ---
 
-### Sandbox Decision Tree
+### Árbol de Decisión de Sandbox
 
-Sandboxing adds overhead. Use this tree to decide when it's mandatory, recommended, or optional for your situation.
+El sandbox agrega sobrecarga. Usa este árbol para decidir cuándo es obligatorio, recomendado u opcional para tu situación.
 
 ```mermaid
 flowchart TD
-    A([Using Claude Code]) --> B{Running on<br/>production server?}
-    B -->|Yes| C([ALWAYS sandbox<br/>Docker / Firecracker])
-    B -->|No| D{Executing untrusted<br/>code or unknown MCP?}
+    A([Usando Claude Code]) --> B{¿Ejecutándose en<br/>servidor de producción?}
+    B -->|Sí| C([SIEMPRE usar sandbox<br/>Docker / Firecracker])
+    B -->|No| D{¿Ejecutando código<br/>no confiable o MCP desconocido?}
 
-    D -->|Yes| E{What platform?}
-    E -->|macOS| F([macOS Sandbox<br/>built-in, free])
-    E -->|Linux| G([Docker sandbox<br/>recommended])
-    E -->|CI/CD| H([Ephemeral container<br/>best practice])
+    D -->|Sí| E{¿Qué plataforma?}
+    E -->|macOS| F([macOS Sandbox<br/>integrado, gratuito])
+    E -->|Linux| G([Docker sandbox<br/>recomendado])
+    E -->|CI/CD| H([Contenedor efímero<br/>mejor práctica])
 
-    D -->|No| I{Personal project<br/>known codebase?}
-    I -->|Yes| J{Comfortable with<br/>default permissions?}
-    J -->|Yes| K([Default mode<br/>sandbox optional])
-    J -->|No| L([acceptEdits mode<br/>manual file review])
+    D -->|No| I{¿Proyecto personal,<br/>código conocido?}
+    I -->|Sí| J{¿Cómodo con los<br/>permisos por defecto?}
+    J -->|Sí| K([Modo default<br/>sandbox opcional])
+    J -->|No| L([Modo acceptEdits<br/>revisión manual de archivos])
 
-    I -->|No / Unsure| M([Sandbox recommended<br/>err on side of caution])
+    I -->|No / No estoy seguro| M([Sandbox recomendado<br/>pecar de precavido])
 
-    NOTE["Rule of thumb:<br/>If in doubt → sandbox it<br/>Cost: low. Risk without it: high."] --> A
+    NOTE["Regla general:<br/>Si tienes dudas → usa sandbox<br/>Costo: bajo. Riesgo sin él: alto."] --> A
 
     style C fill:#E85D5D,color:#fff
     style F fill:#7BC47F,color:#333
@@ -147,50 +147,50 @@ flowchart TD
 ```
 
 <details>
-<summary>ASCII version</summary>
+<summary>Versión ASCII</summary>
 
 ```
-Production server? → YES → ALWAYS sandbox (Docker/Firecracker)
+¿Servidor de producción? → SÍ → SIEMPRE sandbox (Docker/Firecracker)
      │ No
-Untrusted code or unknown MCP?
-  ├─ Yes → macOS sandbox / Docker / ephemeral container
-  └─ No  → Personal project with known codebase?
-            ├─ Yes → Default or acceptEdits (sandbox optional)
-            └─ No  → Sandbox recommended
+¿Código no confiable o MCP desconocido?
+  ├─ Sí → macOS sandbox / Docker / contenedor efímero
+  └─ No  → ¿Proyecto personal con código conocido?
+            ├─ Sí → Default o acceptEdits (sandbox opcional)
+            └─ No  → Sandbox recomendado
 
-Rule: When in doubt, sandbox it.
+Regla: Si tienes dudas, usa sandbox.
 ```
 
 </details>
 
-> **Source**: [Sandbox Native](../sandbox-native.md) — Line ~512
+> **Fuente**: [Sandbox Nativo](../sandbox-native.md) — Línea ~512
 
 ---
 
-### The Verification Paradox
+### La Paradoja de Verificación
 
-Asking Claude to verify its own work is circular. The same model that produced the bug will often miss it during review. This anti-pattern causes production incidents.
+Pedirle a Claude que verifique su propio trabajo es circular. El mismo modelo que produjo el bug frecuentemente lo pasará por alto durante la revisión. Este anti-patrón causa incidentes en producción.
 
 ```mermaid
 flowchart TD
-    subgraph BAD["❌ Anti-Pattern: Circular Verification"]
-        BA([Claude writes code]) --> BB(Ask Claude:<br/>'Is this correct?')
-        BB --> BC{Claude says:<br/>'Yes, looks good!'}
-        BC -->|Deploy| BD([Bug in production])
-        BC --> BE["Why it fails:<br/>Same model<br/>Same training biases<br/>Same blind spots"]
+    subgraph BAD["❌ Anti-Patrón: Verificación Circular"]
+        BA([Claude escribe código]) --> BB(Preguntar a Claude:<br/>'¿Esto es correcto?')
+        BB --> BC{Claude dice:<br/>'¡Sí, se ve bien!'}
+        BC -->|Deploy| BD([Bug en producción])
+        BC --> BE["Por qué falla:<br/>Mismo modelo<br/>Mismos sesgos de entrenamiento<br/>Mismos puntos ciegos"]
         style BA fill:#E85D5D,color:#fff
         style BD fill:#E85D5D,color:#fff
         style BE fill:#E85D5D,color:#fff
         style BC fill:#E87E2F,color:#fff
     end
 
-    subgraph GOOD["✅ Best Practice: Independent Verification"]
-        GA([Claude writes code]) --> GB(Human reviews<br/>critical sections)
-        GA --> GC(Automated test suite<br/>runs independently)
-        GA --> GD(Different tool validates<br/>Semgrep, ESLint, etc.)
-        GB & GC & GD --> GE{All checks<br/>pass?}
-        GE -->|Yes| GF([Safe to deploy])
-        GE -->|No| GG([Fix before deploy])
+    subgraph GOOD["✅ Mejor Práctica: Verificación Independiente"]
+        GA([Claude escribe código]) --> GB(Humano revisa<br/>secciones críticas)
+        GA --> GC(Suite de tests automatizada<br/>ejecuta de forma independiente)
+        GA --> GD(Herramienta diferente valida<br/>Semgrep, ESLint, etc.)
+        GB & GC & GD --> GE{¿Todas las<br/>verificaciones pasan?}
+        GE -->|Sí| GF([Seguro para deploy])
+        GE -->|No| GG([Corregir antes de deploy])
         style GA fill:#7BC47F,color:#333
         style GB fill:#7BC47F,color:#333
         style GC fill:#7BC47F,color:#333
@@ -215,45 +215,45 @@ flowchart TD
 ```
 
 <details>
-<summary>ASCII version</summary>
+<summary>Versión ASCII</summary>
 
 ```
-BAD: Claude writes → Claude checks → "Looks good" → Deploy → Bug
-     (same model, same biases, circular)
+MALO: Claude escribe → Claude verifica → "Se ve bien" → Deploy → Bug
+      (mismo modelo, mismos sesgos, circular)
 
-GOOD: Claude writes → Human reviews (critical sections)
-                    → Automated tests (independent)
-                    → Static analysis (different tool)
-                    → All pass? → Deploy ✓
+BUENO: Claude escribe → Humano revisa (secciones críticas)
+                      → Tests automatizados (independientes)
+                      → Análisis estático (herramienta diferente)
+                      → ¿Todo pasa? → Deploy ✓
 ```
 
 </details>
 
-> **Source**: [Production Safety](../production-safety.md) — Line ~639
+> **Fuente**: [Seguridad en Producción](../production-safety.md) — Línea ~639
 
 ---
 
-### CI/CD Integration Pipeline
+### Pipeline de Integración CI/CD
 
-Claude Code can run in non-interactive mode inside CI/CD pipelines for automated code review, documentation, and quality checks on every PR.
+Claude Code puede ejecutarse en modo no interactivo dentro de pipelines CI/CD para revisión automatizada de código, documentación y verificaciones de calidad en cada PR.
 
 ```mermaid
 flowchart LR
-    PR([PR Created]) --> GH{GitHub Actions<br/>trigger}
-    GH --> ENV[Set up environment<br/>ANTHROPIC_API_KEY secret]
-    ENV --> CC[claude --print --headless<br/>'Run quality checks']
+    PR([PR Creado]) --> GH{GitHub Actions<br/>se activa}
+    GH --> ENV[Configurar entorno<br/>ANTHROPIC_API_KEY como secret]
+    ENV --> CC[claude --print --headless<br/>'Ejecutar verificaciones de calidad']
 
-    CC --> subgraph TASKS["Parallel Checks"]
-        T1[Lint check<br/>ESLint / Prettier]
-        T2[Test suite<br/>Vitest / Jest]
-        T3[Security scan<br/>Semgrep MCP]
-        T4[Doc completeness<br/>check exports]
+    CC --> subgraph TASKS["Verificaciones Paralelas"]
+        T1[Verificación de lint<br/>ESLint / Prettier]
+        T2[Suite de tests<br/>Vitest / Jest]
+        T3[Escaneo de seguridad<br/>Semgrep MCP]
+        T4[Completitud de docs<br/>verificar exports]
     end
 
-    T1 & T2 & T3 & T4 --> AGG{All<br/>checks pass?}
-    AGG -->|Yes| OK([✓ Checks green<br/>human review next])
-    AGG -->|No| FAIL([✗ Report failures<br/>on PR])
-    FAIL --> FIX([Developer fixes<br/>re-trigger CI])
+    T1 & T2 & T3 & T4 --> AGG{¿Todas las<br/>verificaciones pasan?}
+    AGG -->|Sí| OK([✓ Verificaciones en verde<br/>revisión humana a continuación])
+    AGG -->|No| FAIL([✗ Reportar fallos<br/>en el PR])
+    FAIL --> FIX([El desarrollador corrige<br/>re-activa CI])
     FIX --> CC
 
     style PR fill:#F5E6D3,color:#333
@@ -283,21 +283,21 @@ flowchart LR
 ```
 
 <details>
-<summary>ASCII version</summary>
+<summary>Versión ASCII</summary>
 
 ```
-PR created → GitHub Actions → setup ANTHROPIC_API_KEY
+PR creado → GitHub Actions → configurar ANTHROPIC_API_KEY
                                     │
                           claude --print --headless
                                     │
                     ┌───────────────┼────────────────┐
-                   Lint           Tests           Security
+                   Lint           Tests           Seguridad
                                     │
-                          All pass? ──No──► Fail PR + report
-                            │ Yes
-                          ✓ Green → human review → merge
+                          ¿Todo pasa? ──No──► Fallar PR + reportar
+                            │ Sí
+                          ✓ Verde → revisión humana → merge
 ```
 
 </details>
 
-> **Source**: [CI/CD Integration](../ultimate-guide.md#cicd-integration) — Line ~6835
+> **Fuente**: [Integración CI/CD](../ultimate-guide.md#cicd-integration) — Línea ~6835

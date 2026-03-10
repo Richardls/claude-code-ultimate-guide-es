@@ -1,6 +1,6 @@
 ---
 name: talk-stage4-position
-description: Stage 4 — Strategic angles, titles, descriptions, peer feedback draft. Includes mandatory CHECKPOINT before script can start.
+description: Etapa 4 — Ángulos estratégicos, títulos, descripciones, borrador de feedback de pares. Incluye CHECKPOINT obligatorio antes de que pueda comenzar el script.
 tags: [talk, pipeline, presentation, stage-4, checkpoint]
 allowed-tools:
   - Write
@@ -8,87 +8,87 @@ allowed-tools:
   - AskUserQuestion
 ---
 
-# Talk Stage 4: Position + CHECKPOINT
+# Etapa 4 de la charla: Position + CHECKPOINT
 
-Generates strategic angles, titles, descriptions, and a peer-feedback draft. Then **stops and waits** for your angle + title choice before Stage 5 can proceed.
+Genera ángulos estratégicos, títulos, descripciones y un borrador de feedback de pares. Luego **se detiene y espera** tu elección de ángulo + título antes de que la Etapa 5 pueda continuar.
 
-## When to Use This Skill
+## Cuándo usar este skill
 
-- After Stage 3 (Concepts) — needs the concept catalogue
-- When deciding how to frame the talk
-- Before sending the CFP (uses the generated descriptions directly)
+- Después de la Etapa 3 (Concepts) -- necesita el catálogo de conceptos
+- Al decidir cómo enmarcar la charla
+- Antes de enviar el CFP (usa las descripciones generadas directamente)
 
-## What This Skill Does
+## Qué hace este skill
 
-1. **Reads inputs** — summary + concepts + event constraints
-2. **Generates angles** — 3-4 distinct angles with force/weakness analysis
-3. **Recommends** — one clear choice with structured justification
-4. **Generates titles** — 3-5 options per angle
-5. **Generates descriptions** — short abstract + long CFP description
-6. **Generates feedback draft** — ready-to-send message (3 formats)
-7. **CHECKPOINT** — displays choice request and waits for user response
-8. **Saves 4 files**
+1. **Lee las entradas** -- resumen + conceptos + restricciones del evento
+2. **Genera ángulos** -- 3-4 ángulos distintos con análisis de fortalezas/debilidades
+3. **Recomienda** -- una elección clara con justificación estructurada
+4. **Genera títulos** -- 3-5 opciones por ángulo
+5. **Genera descripciones** -- abstract corto + descripción larga para CFP
+6. **Genera borrador de feedback** -- mensaje listo para enviar (3 formatos)
+7. **CHECKPOINT** -- muestra la solicitud de elección y espera la respuesta del usuario
+8. **Guarda 4 archivos**
 
-## Input
+## Entrada
 
-- `talks/{YYYY}-{slug}-summary.md` (required)
-- `talks/{YYYY}-{slug}-concepts.md` (required)
-- Event constraints: duration, audience, CFP format if applicable
+- `talks/{YYYY}-{slug}-summary.md` (requerido)
+- `talks/{YYYY}-{slug}-concepts.md` (requerido)
+- Restricciones del evento: duración, audiencia, formato del CFP si corresponde
 
-## Output
+## Salida
 
 - `talks/{YYYY}-{slug}-angles.md`
 - `talks/{YYYY}-{slug}-titre.md`
 - `talks/{YYYY}-{slug}-descriptions.md`
 - `talks/{YYYY}-{slug}-feedback-draft.md`
 
-## angles.md Format
+## Formato de angles.md
 
 ```markdown
 # Talk Angles — {provisional title}
 
-**Goal**: Choose the angle that maximizes impact for {audience}.
+**Goal**: Elegir el ángulo que maximice el impacto para {audience}.
 **Audience**: {audience description}
 
 ---
 
 ## Angle 1: {Angle name}
 
-**Pitch**: {2-3 sentences describing the talk from this angle}
+**Pitch**: {2-3 oraciones describiendo la charla desde este ángulo}
 
 **Strengths**:
-- {strength 1}
-- {strength 2}
+- {fortaleza 1}
+- {fortaleza 2}
 
 **Weaknesses**:
-- {weakness 1}
-- {weakness 2}
+- {debilidad 1}
+- {debilidad 2}
 
-**Audience fit**: Strong / Medium / Weak — {short justification}
+**Audience fit**: Strong / Medium / Weak — {justificación corta}
 
-**Verdict**: ⭐⭐⭐⭐⭐ (out of 5)
+**Verdict**: ⭐⭐⭐⭐⭐ (de 5)
 
 ---
 
-[Angle 2, Angle 3, (optional Angle 4) — same structure]
+[Angle 2, Angle 3, (Angle 4 opcional) — misma estructura]
 
 ---
 
 ## Recommendation: Angle {X}, enriched by the others
 
-**Angle {X} is the right choice.** Here's why:
+**El Ángulo {X} es la elección correcta.** He aquí por qué:
 
-### 1. It's the only angle that integrates the others
-[Structure showing how other angles feed into the main one]
+### 1. Es el único ángulo que integra a los demás
+[Estructura mostrando cómo los otros ángulos alimentan al principal]
 
-### 2. The narrative arc is natural and compelling
-[Why the story holds better with this angle]
+### 2. El arco narrativo es natural y convincente
+[Por qué la historia se sostiene mejor con este ángulo]
 
-### 3. The metrics lend credibility throughout
-[Which metrics support this angle most]
+### 3. Las métricas aportan credibilidad a lo largo de todo
+[Qué métricas respaldan más este ángulo]
 
-### 4. The final message emerges naturally
-[How the conclusion flows from this angle]
+### 4. El mensaje final emerge naturalmente
+[Cómo fluye la conclusión desde este ángulo]
 
 ---
 
@@ -96,11 +96,11 @@ Generates strategic angles, titles, descriptions, and a peer-feedback draft. The
 
 | Act | Duration | Main angle | Integrated sub-angle |
 |-----|----------|-----------|---------------------|
-| 1. {name} | {n} min | {main angle} | {sub-angle} |
+| 1. {name} | {n} min | {ángulo principal} | {sub-ángulo} |
 ...
 ```
 
-## titre.md Format
+## Formato de titre.md
 
 ```markdown
 # Titles — Talk {slug}
@@ -116,14 +116,14 @@ Generates strategic angles, titles, descriptions, and a peer-feedback draft. The
 **{Main title}**
 *Optional subtitle: {subtitle}*
 
-Strengths: {why this title works}
-Audience appeal: {who it hooks}
+Fortalezas: {por qué funciona este título}
+Atractivo para la audiencia: {a quién engancha}
 
 ### Option 2
 **{Title}**
-Strengths: {strengths}
+Fortalezas: {fortalezas}
 
-[Options 3-5]
+[Opciones 3-5]
 
 ---
 
@@ -133,17 +133,17 @@ Strengths: {strengths}
 - **{title}**
 - **{title}**
 
-[If Angle 3 chosen — same]
+[If Angle 3 chosen — igual]
 
 ---
 
 ## Verdict
 
 **Recommendation**: Option 1 — "{title}"
-**Why**: {short justification}
+**Why**: {justificación corta}
 ```
 
-## descriptions.md Format
+## Formato de descriptions.md
 
 ```markdown
 # Descriptions — Talk {slug}
@@ -152,93 +152,93 @@ Strengths: {strengths}
 
 ## Short description (abstract, ~100 words)
 
-{Full text — direct, engaging, starts with the impact or concrete promise.
-Not "In this talk, we will..."}
+{Texto completo — directo, atractivo, comienza con el impacto o promesa concreta.
+No "In this talk, we will..."}
 
 ---
 
 ## Long description (CFP, ~250 words)
 
-{Full text — context, what the audience will learn, who it's for.
-Includes key metrics if available.
-Direct and factual tone.}
+{Texto completo — contexto, qué aprenderá la audiencia, para quién es.
+Incluye métricas clave si están disponibles.
+Tono directo y factual.}
 
 ---
 
 ## Speaker pitch (bio-ready, ~50 words)
 
-{Speaker introduction in 1-2 sentences, their relationship to the topic}
+{Presentación del ponente en 1-2 oraciones, su relación con el tema}
 
 ---
 
 ## Tags / Keywords
 
-{5-10 relevant tags for CFP or search}
+{5-10 etiquetas relevantes para CFP o búsqueda}
 ```
 
-## CHECKPOINT (mandatory — Step 7)
+## CHECKPOINT (obligatorio — Paso 7)
 
-After generating and saving the 4 files, display:
+Después de generar y guardar los 4 archivos, mostrar:
 
 ```
 ---
-CHECKPOINT: Angle + Title choice
+CHECKPOINT: Elección de ángulo + título
 
-I've generated 4 files:
-- talks/{YYYY}-{slug}-angles.md    → {n} angles analyzed
-- talks/{YYYY}-{slug}-titre.md     → {n} title options
+He generado 4 archivos:
+- talks/{YYYY}-{slug}-angles.md    → {n} ángulos analizados
+- talks/{YYYY}-{slug}-titre.md     → {n} opciones de título
 - talks/{YYYY}-{slug}-descriptions.md
 - talks/{YYYY}-{slug}-feedback-draft.md
 
-Before starting the script (Stage 5), I need your choice:
+Antes de comenzar el script (Etapa 5), necesito tu elección:
 
-1. Which angle do you choose? (recommended: Angle {X} — {name})
-2. Which title do you prefer? (recommended: "{title}")
+1. ¿Qué ángulo eliges? (recomendado: Angle {X} — {name})
+2. ¿Qué título prefieres? (recomendado: "{title}")
 
-You can also modify, combine, or propose something different.
-Reply to start the script.
+También puedes modificar, combinar o proponer algo diferente.
+Responde para iniciar el script.
 ---
 ```
 
-**Do not invoke Stage 5 without explicit user confirmation.**
+**No invocar la Etapa 5 sin confirmación explícita del usuario.**
 
-## Angle Generation Rules
+## Reglas de generación de ángulos
 
-- Minimum 3 angles, maximum 4 (beyond that it's noise)
-- Each angle must be genuinely distinct (not variations of the same)
-- The recommendation must be clear and argued — not "your choice"
-- Always test: "can this angle sustain the full duration without repeating?"
+- Mínimo 3 ángulos, máximo 4 (más allá de eso es ruido)
+- Cada ángulo debe ser genuinamente distinto (no variaciones del mismo)
+- La recomendación debe ser clara y argumentada -- no "tú decides"
+- Siempre probar: "¿este ángulo puede sostener toda la duración sin repetirse?"
 
-## Anti-patterns
+## Anti-patrones
 
-- Click-bait titles ("What nobody tells you about AI")
-- Recommending the last angle listed by default (recency bias)
-- Descriptions that read like slide summaries
-- Skipping the CHECKPOINT — it's the pipeline's most important control point
-- Marketing language in descriptions (revolutionary, game-changer)
+- Títulos de clickbait ("Lo que nadie te dice sobre la IA")
+- Recomendar el último ángulo listado por defecto (sesgo de recencia)
+- Descripciones que parecen resúmenes de diapositivas
+- Saltarse el CHECKPOINT -- es el punto de control más importante del pipeline
+- Lenguaje de marketing en las descripciones (revolutionary, game-changer)
 
-## Validation Checklist
+## Lista de verificación de validación
 
-- [ ] 3-4 angles with force/weakness/audience-fit analysis
-- [ ] Clear recommendation with structured justification
-- [ ] 3-5 titles for the recommended angle
-- [ ] Short description (~100 words) and long description (~250 words)
-- [ ] Feedback draft generated from template
-- [ ] CHECKPOINT displayed clearly
-- [ ] 4 files saved
+- [ ] 3-4 ángulos con análisis de fortaleza/debilidad/ajuste-audiencia
+- [ ] Recomendación clara con justificación estructurada
+- [ ] 3-5 títulos para el ángulo recomendado
+- [ ] Descripción corta (~100 palabras) y descripción larga (~250 palabras)
+- [ ] Borrador de feedback generado desde la plantilla
+- [ ] CHECKPOINT mostrado claramente
+- [ ] 4 archivos guardados
 
-## Tips
+## Consejos
 
-- Send `feedback-draft.md` to a peer before the checkpoint — 10 minutes of external feedback can save hours of rework on the script
-- The recommendation is a starting point, not an order — your audience knowledge overrides any algorithmic suggestion
-- Weak titles are usually too abstract: test each title by asking "would someone in the hallway stop walking to read this?"
+- Envía `feedback-draft.md` a un par antes del checkpoint -- 10 minutos de feedback externo pueden ahorrarte horas de retrabajo en el script
+- La recomendación es un punto de partida, no una orden -- tu conocimiento de la audiencia supera cualquier sugerencia algorítmica
+- Los títulos débiles suelen ser demasiado abstractos: prueba cada título preguntando "¿alguien en el pasillo dejaría de caminar para leer esto?"
 
-## Templates
+## Plantillas
 
-- Peer feedback formats: [`templates/feedback-draft.md`](templates/feedback-draft.md)
+- Formatos de feedback de pares: [`templates/feedback-draft.md`](templates/feedback-draft.md)
 
-## Related
+## Relacionados
 
-- [Stage 3: Concepts](../stage-3-concepts/SKILL.md) — prerequisite
-- [Stage 5: Script](../stage-5-script/SKILL.md) — starts after this CHECKPOINT
-- [Orchestrator](../orchestrator/SKILL.md)
+- [Etapa 3: Concepts](../stage-3-concepts/SKILL.md) -- prerrequisito
+- [Etapa 5: Script](../stage-5-script/SKILL.md) -- comienza después de este CHECKPOINT
+- [Orquestador](../orchestrator/SKILL.md)

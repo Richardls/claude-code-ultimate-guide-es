@@ -1,25 +1,25 @@
 ---
-title: "Behavioral Design Patterns"
-description: "Reference for Observer, Strategy, Command, Chain of Responsibility and other behavior patterns"
+title: "Patrones de Diseño Behavioral"
+description: "Referencia para Observer, Strategy, Command, Chain of Responsibility y otros patrones de comportamiento"
 tags: [reference, design-patterns, architecture]
 ---
 
-# Behavioral Design Patterns
+# Patrones de Diseño Behavioral
 
-Patterns concerned with algorithms and the assignment of responsibilities between objects, focusing on communication patterns.
+Patrones relacionados con algoritmos y la asignación de responsabilidades entre objetos, enfocados en patrones de comunicación.
 
 ## Chain of Responsibility
 
-### Definition
-Passes requests along a chain of handlers, where each handler decides either to process the request or pass it to the next handler.
+### Definición
+Pasa solicitudes a lo largo de una cadena de handlers, donde cada handler decide si procesar la solicitud o pasarla al siguiente handler.
 
-### When to Use
-- [x] More than one object may handle a request, and handler isn't known a priori
-- [x] Want to issue request without specifying receiver explicitly
-- [x] Set of handlers can be specified dynamically
-- [x] Processing order matters
+### Cuándo Usar
+- [x] Más de un objeto puede manejar una solicitud, y el handler no se conoce a priori
+- [x] Se quiere emitir una solicitud sin especificar el receptor explícitamente
+- [x] El conjunto de handlers puede especificarse dinámicamente
+- [x] El orden de procesamiento importa
 
-### TypeScript Signature
+### Firma TypeScript
 ```typescript
 interface Handler {
   setNext(handler: Handler): Handler;
@@ -68,7 +68,7 @@ handlerA.setNext(handlerB);
 console.log(handlerA.handle('B')); // HandlerB processed B
 ```
 
-### Stack-Native Alternatives
+### Alternativas Nativas de Stack
 
 **Express Middleware**:
 ```typescript
@@ -83,24 +83,24 @@ app.use(errorMiddleware);
 @UseInterceptors(LoggingInterceptor)
 ```
 
-### Code Smells It Fixes
-- **Tight coupling to request handler**: Client doesn't know which handler processes request
-- **Complex conditional logic**: Each handler has simple logic
+### Code Smells que Resuelve
+- **Acoplamiento fuerte con el handler de la solicitud**: El cliente no sabe qué handler procesa la solicitud
+- **Lógica condicional compleja**: Cada handler tiene lógica simple
 
 ---
 
 ## Command
 
-### Definition
-Encapsulates a request as an object, letting you parameterize clients with different requests, queue or log requests, and support undoable operations.
+### Definición
+Encapsula una solicitud como un objeto, permitiendo parametrizar clientes con diferentes solicitudes, encolar o registrar solicitudes, y soportar operaciones de deshacer.
 
-### When to Use
-- [x] Parameterize objects with operations
-- [x] Queue, specify, and execute requests at different times
-- [x] Support undo/redo operations
-- [x] Log changes for system crash recovery
+### Cuándo Usar
+- [x] Parametrizar objetos con operaciones
+- [x] Encolar, especificar y ejecutar solicitudes en diferentes momentos
+- [x] Soportar operaciones de undo/redo
+- [x] Registrar cambios para recuperación ante fallos del sistema
 
-### TypeScript Signature
+### Firma TypeScript
 ```typescript
 // Command interface
 interface Command {
@@ -169,7 +169,7 @@ remote.execute(new TurnOffCommand(light)); // Light is off
 remote.undo();                             // Light is on
 ```
 
-### Stack-Native: Redux Actions
+### Nativo de Stack: Redux Actions
 ```typescript
 const incrementAction = { type: 'INCREMENT', payload: 1 };
 dispatch(incrementAction); // Command pattern
@@ -179,15 +179,15 @@ dispatch(incrementAction); // Command pattern
 
 ## Iterator
 
-### Definition
-Provides a way to access elements of a collection sequentially without exposing its underlying representation.
+### Definición
+Proporciona una forma de acceder a los elementos de una colección secuencialmente sin exponer su representación subyacente.
 
-### When to Use
-- [x] Need to access collection's contents without exposing internal structure
-- [x] Support multiple traversals of collections
-- [x] Provide uniform interface for traversing different structures
+### Cuándo Usar
+- [x] Necesitas acceder al contenido de una colección sin exponer su estructura interna
+- [x] Soportar múltiples recorridos de colecciones
+- [x] Proveer una interfaz uniforme para recorrer diferentes estructuras
 
-### TypeScript Signature
+### Firma TypeScript
 ```typescript
 // Iterator interface
 interface Iterator<T> {
@@ -228,7 +228,7 @@ class NumberCollection implements Iterable<number> {
 }
 ```
 
-### JavaScript Native Support
+### Soporte Nativo de JavaScript
 ```typescript
 // Symbol.iterator
 const collection = {
@@ -250,7 +250,7 @@ for (const item of collection) {
   console.log(item); // 1, 2, 3
 }
 
-// Generator (simpler)
+// Generator (más simple)
 function* numberGenerator() {
   yield 1;
   yield 2;
@@ -266,15 +266,15 @@ for (const num of numberGenerator()) {
 
 ## Mediator
 
-### Definition
-Defines an object that encapsulates how a set of objects interact, promoting loose coupling by keeping objects from referring to each other explicitly.
+### Definición
+Define un objeto que encapsula cómo interactúa un conjunto de objetos, promoviendo el acoplamiento débil al evitar que los objetos se refieran entre sí explícitamente.
 
-### When to Use
-- [x] Set of objects communicate in complex ways
-- [x] Reusing object is difficult because it refers to many others
-- [x] Behavior distributed between classes should be customizable without subclassing
+### Cuándo Usar
+- [x] Un conjunto de objetos se comunica de formas complejas
+- [x] Reutilizar un objeto es difícil porque se refiere a muchos otros
+- [x] El comportamiento distribuido entre clases debería ser personalizable sin herencia
 
-### TypeScript Signature
+### Firma TypeScript
 ```typescript
 // Mediator interface
 interface Mediator {
@@ -349,14 +349,14 @@ c1.doA();
 // Component 2 does C
 ```
 
-### Stack-Native: React Context
+### Nativo de Stack: React Context
 ```typescript
 const ChatContext = createContext<ChatMediator>(null!);
 
-// Mediator as context
+// Mediator como context
 function ChatRoom({ children }: Props) {
   const sendMessage = (from: string, to: string, msg: string) => {
-    // Mediator logic
+    // Lógica del mediator
   };
 
   return (
@@ -367,23 +367,23 @@ function ChatRoom({ children }: Props) {
 }
 ```
 
-### Code Smells It Fixes
-- **Complex web of interactions**: Centralized in mediator
-- **God object with many responsibilities**: Mediator focuses on coordination only
+### Code Smells que Resuelve
+- **Red compleja de interacciones**: Centralizada en el mediator
+- **Objeto dios con muchas responsabilidades**: El Mediator se enfoca solo en coordinación
 
 ---
 
 ## Memento
 
-### Definition
-Captures and externalizes an object's internal state without violating encapsulation, so the object can be restored to this state later.
+### Definición
+Captura y externaliza el estado interno de un objeto sin violar la encapsulación, para que el objeto pueda ser restaurado a este estado posteriormente.
 
-### When to Use
-- [x] Need to save/restore object snapshots (undo/redo)
-- [x] Direct interface to state would expose implementation
-- [x] Want to preserve encapsulation boundaries
+### Cuándo Usar
+- [x] Necesitas guardar/restaurar snapshots del objeto (undo/redo)
+- [x] Una interfaz directa al estado expondría la implementación
+- [x] Quieres preservar los límites de encapsulación
 
-### TypeScript Signature
+### Firma TypeScript
 ```typescript
 // Memento
 class Memento {
@@ -449,24 +449,24 @@ editor.restore(history.pop()!);
 console.log(editor.getContent()); // Hello World
 ```
 
-### Code Smells It Fixes
-- **Exposing internal state for undo**: Memento encapsulates state
-- **Complex undo logic**: History manages snapshots
+### Code Smells que Resuelve
+- **Exponer estado interno para undo**: Memento encapsula el estado
+- **Lógica de undo compleja**: History gestiona los snapshots
 
 ---
 
 ## Observer
 
-### Definition
-Defines a one-to-many dependency between objects so that when one object changes state, all its dependents are notified automatically.
+### Definición
+Define una dependencia de uno-a-muchos entre objetos, de modo que cuando un objeto cambia de estado, todos sus dependientes son notificados automáticamente.
 
-### When to Use
-- [x] Change to one object requires changing others (unknown number)
-- [x] Object should notify others without knowing who they are
-- [x] Event-driven architectures
-- [x] Reactive programming
+### Cuándo Usar
+- [x] Un cambio en un objeto requiere cambiar otros (cantidad desconocida)
+- [x] Un objeto debería notificar a otros sin saber quiénes son
+- [x] Arquitecturas orientadas a eventos
+- [x] Programación reactiva
 
-### TypeScript Signature
+### Firma TypeScript
 ```typescript
 // Observer interface
 interface Observer {
@@ -541,13 +541,13 @@ subject.setState(5);
 // ObserverB: State is now 5
 ```
 
-### Stack-Native Alternatives
+### Alternativas Nativas de Stack
 
 **React**:
 ```typescript
 const [value, setValue] = useState(0);
 useEffect(() => {
-  // Auto-notified on value change
+  // Notificado automáticamente al cambiar value
 }, [value]);
 ```
 
@@ -555,7 +555,7 @@ useEffect(() => {
 ```typescript
 const subject = new BehaviorSubject(0);
 subject.subscribe(value => console.log(value));
-subject.next(5); // Notifies subscribers
+subject.next(5); // Notifica a los suscriptores
 ```
 
 **Angular**:
@@ -564,28 +564,28 @@ private data$ = new BehaviorSubject<Data>(initial);
 getData() { return this.data$.asObservable(); }
 ```
 
-### Code Smells It Fixes
-- **Scattered notification logic**: Centralized in subject
-- **Tight coupling**: Observers don't know about each other
+### Code Smells que Resuelve
+- **Lógica de notificación dispersa**: Centralizada en el subject
+- **Acoplamiento fuerte**: Los observers no se conocen entre sí
 
-### Common Mistakes
-- **Memory leaks**: Forgetting to unsubscribe/detach
-- **Notification storms**: Too many updates triggering cascades
-- **Order dependency**: Observers should be independent
+### Errores Comunes
+- **Memory leaks**: Olvidar desuscribirse/desacoplarse
+- **Tormentas de notificación**: Demasiadas actualizaciones disparando cascadas
+- **Dependencia de orden**: Los observers deberían ser independientes
 
 ---
 
 ## State
 
-### Definition
-Allows an object to alter its behavior when its internal state changes, appearing to change its class.
+### Definición
+Permite a un objeto alterar su comportamiento cuando cambia su estado interno, aparentando cambiar de clase.
 
-### When to Use
-- [x] Object behavior depends on its state
-- [x] Operations have large conditional statements that depend on state
-- [x] State transitions are well-defined
+### Cuándo Usar
+- [x] El comportamiento del objeto depende de su estado
+- [x] Las operaciones tienen grandes sentencias condicionales que dependen del estado
+- [x] Las transiciones de estado están bien definidas
 
-### TypeScript Signature
+### Firma TypeScript
 ```typescript
 // State interface
 interface State {
@@ -631,7 +631,7 @@ context.request(); // StateA handles request, transitions to StateB
 context.request(); // StateB handles request, transitions to StateA
 ```
 
-### Real-World: Document States
+### Mundo Real: Estados de Documento
 ```typescript
 interface DocumentState {
   publish(doc: Document): void;
@@ -684,7 +684,7 @@ class Document {
 }
 ```
 
-### Stack-Native: React useReducer
+### Nativo de Stack: React useReducer
 ```typescript
 const reducer = (state: State, action: Action) => {
   switch (action.type) {
@@ -697,24 +697,24 @@ const reducer = (state: State, action: Action) => {
 const [state, dispatch] = useReducer(reducer, { status: 'draft' });
 ```
 
-### Code Smells It Fixes
-- **Complex conditionals on state**: Each state is a separate class
-- **Scattered state-dependent behavior**: Localized in state classes
+### Code Smells que Resuelve
+- **Condicionales complejos sobre estado**: Cada estado es una clase separada
+- **Comportamiento dependiente de estado disperso**: Localizado en clases de estado
 
 ---
 
 ## Strategy
 
-### Definition
-Defines a family of algorithms, encapsulates each one, and makes them interchangeable, letting the algorithm vary independently from clients.
+### Definición
+Define una familia de algoritmos, encapsula cada uno, y los hace intercambiables, permitiendo que el algoritmo varíe independientemente de los clientes.
 
-### When to Use
-- [x] Many related classes differ only in behavior
-- [x] Need different variants of an algorithm
-- [x] Algorithm uses data clients shouldn't know about
-- [x] Class has multiple conditional statements for selecting behavior
+### Cuándo Usar
+- [x] Muchas clases relacionadas difieren solo en comportamiento
+- [x] Se necesitan diferentes variantes de un algoritmo
+- [x] El algoritmo usa datos que los clientes no deberían conocer
+- [x] Una clase tiene múltiples sentencias condicionales para seleccionar comportamiento
 
-### TypeScript Signature
+### Firma TypeScript
 ```typescript
 // Strategy interface
 interface Strategy {
@@ -755,9 +755,9 @@ calculator.setStrategy(new MultiplyStrategy());
 console.log(calculator.calculate(5, 3)); // 15
 ```
 
-### Stack-Native: React Hooks
+### Nativo de Stack: React Hooks
 ```typescript
-// Strategies as hooks
+// Strategies como hooks
 const useCreditPayment = () => ({ process: async (amount) => { /* ... */ } });
 const usePaypalPayment = () => ({ process: async (amount) => { /* ... */ } });
 
@@ -769,35 +769,35 @@ const usePaymentStrategy = (type: PaymentType) => {
   return strategies[type];
 };
 
-// Usage in component
+// Uso en componente
 const PaymentForm = ({ type }: Props) => {
   const strategy = usePaymentStrategy(type);
   const handlePay = () => strategy.process(amount);
 };
 ```
 
-### Code Smells It Fixes
-- **Switch on type**: `switch (type) { case 'A': ... case 'B': ... }`
-  → Replace with strategy selection
-- **Hardcoded algorithms**: Strategies are interchangeable
+### Code Smells que Resuelve
+- **Switch sobre tipo**: `switch (type) { case 'A': ... case 'B': ... }`
+  → Reemplazar con selección de strategy
+- **Algoritmos hardcodeados**: Los strategies son intercambiables
 
-### Common Mistakes
-- **Strategy explosion**: Too many small strategies
-- **Client awareness**: Client shouldn't know strategy details
+### Errores Comunes
+- **Explosión de strategies**: Demasiados strategies pequeños
+- **Conocimiento del cliente**: El cliente no debería conocer detalles del strategy
 
 ---
 
 ## Template Method
 
-### Definition
-Defines the skeleton of an algorithm in a method, deferring some steps to subclasses, letting subclasses redefine certain steps without changing structure.
+### Definición
+Define el esqueleto de un algoritmo en un método, delegando algunos pasos a las subclases, permitiendo que las subclases redefinan ciertos pasos sin cambiar la estructura.
 
-### When to Use
-- [x] Implement invariant parts of algorithm once, leave varying parts to subclasses
-- [x] Common behavior among subclasses should be factored and localized
-- [x] Control subclass extensions (hook operations)
+### Cuándo Usar
+- [x] Implementar las partes invariantes del algoritmo una vez, dejando las partes variables a las subclases
+- [x] El comportamiento común entre subclases debería factorizarse y localizarse
+- [x] Controlar las extensiones de subclases (operaciones hook)
 
-### TypeScript Signature
+### Firma TypeScript
 ```typescript
 abstract class AbstractClass {
   // Template method
@@ -857,23 +857,23 @@ const classA = new ConcreteClassA();
 classA.templateMethod();
 ```
 
-### Code Smells It Fixes
-- **Duplicated algorithm structure**: Template defines common steps
-- **Inconsistent step order**: Template enforces order
+### Code Smells que Resuelve
+- **Estructura de algoritmo duplicada**: El template define los pasos comunes
+- **Orden de pasos inconsistente**: El template impone el orden
 
 ---
 
 ## Visitor
 
-### Definition
-Represents an operation to be performed on elements of an object structure, letting you define new operations without changing classes of elements.
+### Definición
+Representa una operación a realizar sobre los elementos de una estructura de objetos, permitiendo definir nuevas operaciones sin cambiar las clases de los elementos.
 
-### When to Use
-- [x] Object structure contains many classes with differing interfaces
-- [x] Many distinct operations need to be performed on objects
-- [x] Object structure rarely changes but operations on it often do
+### Cuándo Usar
+- [x] La estructura de objetos contiene muchas clases con interfaces diferentes
+- [x] Se necesitan realizar muchas operaciones distintas sobre los objetos
+- [x] La estructura de objetos cambia raramente pero las operaciones sobre ella cambian frecuentemente
 
-### TypeScript Signature
+### Firma TypeScript
 ```typescript
 // Element interface
 interface Element {
@@ -930,27 +930,27 @@ for (const element of elements) {
 }
 ```
 
-### Code Smells It Fixes
-- **Adding new operations requires modifying elements**: Visitor externalizes operations
-- **Operations scattered across classes**: Visitor groups related operations
+### Code Smells que Resuelve
+- **Agregar nuevas operaciones requiere modificar elementos**: Visitor externaliza las operaciones
+- **Operaciones dispersas entre clases**: Visitor agrupa operaciones relacionadas
 
-### Common Mistakes
-- **Adding new element types**: Requires modifying all visitors (rigid)
-- **Breaking encapsulation**: Visitor may need access to internals
+### Errores Comunes
+- **Agregar nuevos tipos de elementos**: Requiere modificar todos los visitors (rígido)
+- **Romper encapsulación**: El Visitor puede necesitar acceso a internos
 
 ---
 
 ## Interpreter
 
-### Definition
-Defines a representation for a grammar along with an interpreter that uses the representation to interpret sentences in the language.
+### Definición
+Define una representación para una gramática junto con un intérprete que usa la representación para interpretar sentencias en el lenguaje.
 
-### When to Use
-- [x] Grammar is simple (for complex grammars, use parser generators)
-- [x] Efficiency is not critical
-- [x] Building a simple domain-specific language (DSL)
+### Cuándo Usar
+- [x] La gramática es simple (para gramáticas complejas, usa generadores de parsers)
+- [x] La eficiencia no es crítica
+- [x] Construir un lenguaje de dominio específico (DSL) simple
 
-### TypeScript Signature
+### Firma TypeScript
 ```typescript
 // Context
 class Context {
@@ -1001,38 +1001,38 @@ const expression = new MultiplyExpression(
 console.log(expression.interpret(context)); // 16
 ```
 
-### Code Smells It Fixes
-- **Complex parsing logic**: Grammar rules are explicit classes
-- **Hardcoded language interpretation**: Extensible grammar
+### Code Smells que Resuelve
+- **Lógica de parsing compleja**: Las reglas gramaticales son clases explícitas
+- **Interpretación de lenguaje hardcodeada**: Gramática extensible
 
 ---
 
-## Summary Table
+## Tabla Resumen
 
-| Pattern | Complexity | Use Frequency | Main Benefit |
-|---------|------------|---------------|--------------|
-| Chain of Responsibility | Medium | Medium | Decouple sender from receiver |
-| Command | Medium | Medium | Parameterize, queue, undo operations |
-| Iterator | Low | High | Sequential access without exposure |
-| Mediator | Medium | Medium | Reduce coupling between objects |
-| Memento | Medium | Low | Save/restore state |
-| Observer | Low | Very High | One-to-many notifications |
-| State | Medium | Medium | State-dependent behavior |
-| Strategy | Low | High | Interchangeable algorithms |
-| Template Method | Medium | Medium | Algorithm skeleton with variants |
-| Visitor | High | Low | Operations on object structure |
-| Interpreter | High | Very Low | Simple DSL interpretation |
+| Patrón | Complejidad | Frecuencia de Uso | Beneficio Principal |
+|--------|------------|-------------------|---------------------|
+| Chain of Responsibility | Media | Media | Desacoplar emisor del receptor |
+| Command | Media | Media | Parametrizar, encolar, deshacer operaciones |
+| Iterator | Baja | Alta | Acceso secuencial sin exposición |
+| Mediator | Media | Media | Reducir acoplamiento entre objetos |
+| Memento | Media | Baja | Guardar/restaurar estado |
+| Observer | Baja | Muy Alta | Notificaciones de uno-a-muchos |
+| State | Media | Media | Comportamiento dependiente de estado |
+| Strategy | Baja | Alta | Algoritmos intercambiables |
+| Template Method | Media | Media | Esqueleto de algoritmo con variantes |
+| Visitor | Alta | Baja | Operaciones sobre estructura de objetos |
+| Interpreter | Alta | Muy Baja | Interpretación de DSL simple |
 
-## Best Practices
+## Mejores Prácticas
 
-1. **Observer**: Always unsubscribe to prevent memory leaks
-2. **Strategy vs State**: Strategy changes behavior externally; State changes internally
-3. **Use framework patterns**: React hooks, RxJS, Redux provide these patterns
-4. **Command for undo**: Store history of command objects
-5. **Chain of Responsibility**: Keep handlers simple, ensure request is handled
+1. **Observer**: Siempre desuscribirse para prevenir memory leaks
+2. **Strategy vs State**: Strategy cambia comportamiento externamente; State cambia internamente
+3. **Usa patrones del framework**: React hooks, RxJS, Redux proveen estos patrones
+4. **Command para undo**: Almacenar historial de objetos command
+5. **Chain of Responsibility**: Mantener handlers simples, asegurar que la solicitud se maneje
 
-## References
+## Referencias
 
 - *Design Patterns: Elements of Reusable Object-Oriented Software* (Gang of Four)
 - [Refactoring Guru: Behavioral Patterns](https://refactoring.guru/design-patterns/behavioral-patterns)
-- [RxJS Documentation](https://rxjs.dev/)
+- [Documentación de RxJS](https://rxjs.dev/)

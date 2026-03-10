@@ -1,89 +1,89 @@
-# Template: Peer Feedback Draft
+# Plantilla: borrador de feedback de pares
 
-Usage: Send to 1-2 trusted peers BEFORE submitting the CFP or finalizing the script.
-Adapt with the actual talk information before sending.
-
----
-
-## Version 1: DM / short message (Slack, LinkedIn)
-
-```
-Hi {firstname},
-
-I'm preparing a talk for {event} ({date}).
-
-Working title: "{title}"
-
-The promise: {1 sentence on what the audience will take away}
-
-Quick context: {2-3 sentences on the content — angle, key metrics, concrete examples}
-
-Would you have 10 minutes this week to give feedback?
-Mainly on: does the title hook / is the topic relevant for a {audience} audience?
-
-Thanks
-```
+Uso: Envía a 1-2 pares de confianza ANTES de enviar el CFP o finalizar el script.
+Adapta con la información real de la charla antes de enviar.
 
 ---
 
-## Version 2: Email (for less accessible peers)
+## Versión 1: DM / mensaje corto (Slack, LinkedIn)
 
 ```
-Subject: Feedback on talk "{title}" — {event}
+Hola {nombre},
 
-Hi {firstname},
+Estoy preparando una charla para {evento} ({fecha}).
 
-I'm preparing a {duration}-min talk for {event} ({date}), and I'd love your input before finalizing.
+Título de trabajo: "{título}"
 
-**Working title**: "{title}"
+La promesa: {1 oración sobre lo que la audiencia se llevará}
 
-**What I'll cover**:
-{3-5 bullets describing the content — concrete, not abstract}
+Contexto rápido: {2-3 oraciones sobre el contenido — ángulo, métricas clave, ejemplos concretos}
 
-**Audience**: {audience description}
+¿Tendrías 10 minutos esta semana para darme feedback?
+Principalmente sobre: ¿el título engancha? / ¿el tema es relevante para una audiencia de {audiencia}?
 
-**What I need**:
-- Does the title hook?
-- Does the topic feel relevant for this audience?
-- Is there something obvious I'm missing?
-
-No need for a long response — 5 sentences is enough.
-
-Thanks,
-{firstname}
+Gracias
 ```
 
 ---
 
-## Version 3: Public validation (LinkedIn post or tweet)
+## Versión 2: Email (para pares menos accesibles)
 
 ```
-I'm preparing a talk for {event}.
+Asunto: Feedback sobre charla "{título}" — {evento}
 
-Topic: {angle in 1 direct sentence, no official title yet}
+Hola {nombre},
 
-A few numbers to set the scene: {2-3 key metrics}
+Estoy preparando una charla de {duración} minutos para {evento} ({fecha}), y me encantaría tu opinión antes de finalizar.
 
-Simple question: would this topic resonate with you if you were in the room?
+**Título de trabajo**: "{título}"
 
-{optional: open question to spark comments}
+**Lo que voy a cubrir**:
+{3-5 viñetas describiendo el contenido — concretas, no abstractas}
+
+**Audiencia**: {descripción de la audiencia}
+
+**Lo que necesito**:
+- ¿El título engancha?
+- ¿El tema se siente relevante para esta audiencia?
+- ¿Hay algo obvio que me esté faltando?
+
+No necesito una respuesta larga — 5 oraciones son suficientes.
+
+Gracias,
+{nombre}
 ```
 
 ---
 
-## Pre-send Checklist
+## Versión 3: Validación pública (publicación de LinkedIn o tweet)
 
-- [ ] The title is concrete (no jargon or abstraction)
-- [ ] The promise is clear in 1 sentence
-- [ ] Key metrics are mentioned (if REX)
-- [ ] Target audience is specified
-- [ ] The ask is specific (not "give me general feedback")
-- [ ] Tone is direct, not apologetic ("it might perhaps be worth...")
+```
+Estoy preparando una charla para {evento}.
 
-## What to look for in the feedback
+Tema: {ángulo en 1 oración directa, sin título oficial todavía}
 
-1. **First reaction**: want to attend or not?
-2. **Title**: clear? catchy? too technical?
-3. **Angle**: original or already seen 10 times?
-4. **Audience fit**: does it match the {audience} profile?
-5. **Gaps**: something important that's missing?
+Algunos números para dar contexto: {2-3 métricas clave}
+
+Pregunta simple: ¿te resonaría este tema si estuvieras en la sala?
+
+{opcional: pregunta abierta para generar comentarios}
+```
+
+---
+
+## Checklist pre-envío
+
+- [ ] El título es concreto (sin jerga ni abstracción)
+- [ ] La promesa es clara en 1 oración
+- [ ] Las métricas clave están mencionadas (si es REX)
+- [ ] La audiencia objetivo está especificada
+- [ ] La solicitud es específica (no "dame feedback general")
+- [ ] El tono es directo, no apologético ("quizás podría valer la pena...")
+
+## Qué buscar en el feedback
+
+1. **Primera reacción**: ¿quiere asistir o no?
+2. **Título**: ¿claro? ¿atractivo? ¿demasiado técnico?
+3. **Ángulo**: ¿original o ya visto 10 veces?
+4. **Ajuste a la audiencia**: ¿coincide con el perfil de {audiencia}?
+5. **Vacíos**: ¿algo importante que falte?

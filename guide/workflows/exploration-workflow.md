@@ -1,323 +1,323 @@
 ---
-title: "Exploration Before Implementation"
-description: "Ask Claude for multiple approaches with trade-offs before coding to prevent anchoring bias"
+title: "Exploración Antes de la Implementación"
+description: "Pide a Claude múltiples enfoques con compromisos antes de codear para prevenir el sesgo de anclaje"
 tags: [workflow, architecture, design-patterns]
 ---
 
-# Exploration Before Implementation
+# Exploración Antes de la Implementación
 
-> **Confidence**: Tier 2 — Validated by practitioner studies (+20-30% decision quality, +40% alternatives identified).
-> **Source**: [MetalBear Engineering Blog](https://metalbear.com/blog/engineering-ai-use/), arXiv practitioner studies
+> **Confianza**: Tier 2 — Validado por estudios con profesionales (+20-30% calidad de decisiones, +40% alternativas identificadas).
+> **Fuente**: [MetalBear Engineering Blog](https://metalbear.com/blog/engineering-ai-use/), estudios de profesionales en arXiv
 
-Before coding, ask Claude for multiple approaches with trade-offs. This prevents anchoring bias—the tendency to fixate on the first solution proposed.
+Antes de codear, pide a Claude múltiples enfoques con compromisos. Esto previene el sesgo de anclaje — la tendencia a fijarse en la primera solución propuesta.
 
 ---
 
-## Table of Contents
+## Tabla de Contenidos
 
 1. [TL;DR](#tldr)
-2. [The Pattern](#the-pattern)
-3. [Anti-Anchoring Prompts](#anti-anchoring-prompts)
-4. [When to Use](#when-to-use)
-5. [Integration with Claude Code](#integration-with-claude-code)
-6. [Anti-Patterns](#anti-patterns)
-7. [See Also](#see-also)
+2. [El Patrón](#el-patrón)
+3. [Prompts Anti-Anclaje](#prompts-anti-anclaje)
+4. [Cuándo Usar](#cuándo-usar)
+5. [Integración con Claude Code](#integración-con-claude-code)
+6. [Anti-Patrones](#anti-patrones)
+7. [Ver También](#ver-también)
 
 ---
 
 ## TL;DR
 
 ```
-1. Describe problem (no code, no preconception)
-2. Request 3-5 approaches with trade-offs
-3. Ask for quantified comparison
-4. Choose approach
-5. Then implement
+1. Describe el problema (sin código, sin preconcepciones)
+2. Solicita 3-5 enfoques con compromisos
+3. Pide comparación cuantificada
+4. Elige el enfoque
+5. Luego implementa
 ```
 
-Key insight: **Once a model proposes a concrete solution, it can unintentionally narrow your thinking.**
+Idea clave: **Una vez que un modelo propone una solución concreta, puede estrechar tu pensamiento involuntariamente.**
 
 ---
 
-## The Pattern
+## El Patrón
 
-### Step 1: Problem Statement Only
+### Paso 1: Solo el Enunciado del Problema
 
-Start with the problem, not a solution direction:
-
-```
-I need to handle user sessions in a Node.js API.
-Requirements:
-- Support 10K concurrent users
-- Session data: user ID, permissions, preferences
-- Must survive server restarts
-```
-
-**Not this** (anchors on Redis):
-```
-I'm thinking of using Redis for sessions. How should I implement it?
-```
-
-### Step 2: Request Multiple Approaches
+Comienza con el problema, no con una dirección de solución:
 
 ```
-Give me 4 different approaches to solve this.
-For each, include:
-- Architecture overview
-- Pros and cons
-- Performance characteristics
-- Complexity to implement
+Necesito manejar sesiones de usuario en una API Node.js.
+Requisitos:
+- Soportar 10K usuarios concurrentes
+- Datos de sesión: ID de usuario, permisos, preferencias
+- Debe sobrevivir reinicios del servidor
 ```
 
-### Step 3: Quantified Comparison
-
+**No esto** (ancla en Redis):
 ```
-Now rank these approaches on a 1-10 scale for:
-- Latency (lower is better)
-- Scalability (10K → 100K users)
-- Operational complexity
-- Development time
+Estoy pensando en usar Redis para sesiones. ¿Cómo lo implemento?
 ```
 
-### Step 4: Choose, Then Implement
+### Paso 2: Solicitar Múltiples Enfoques
 
 ```
-I'll go with approach B (JWT + Redis hybrid).
-Now implement it following our existing patterns in src/auth/.
+Dame 4 enfoques diferentes para resolver esto.
+Para cada uno, incluye:
+- Resumen de la arquitectura
+- Pros y contras
+- Características de rendimiento
+- Complejidad de implementación
 ```
 
----
-
-## Anti-Anchoring Prompts
-
-LLMs can fixate on their first suggestion. These prompts combat that:
-
-| Prompt Type | Template | Effect |
-|-------------|----------|--------|
-| **Fresh start** | "Ignore any prior ideas. Generate 4 novel approaches to [X]" | Forces diversity |
-| **Reflection loop** | "Generate 3 options, then critique each, then recommend" | Self-correction (-25% anchoring bias) |
-| **Quantified trade-offs** | "Rank by [metric1], [metric2], [metric3] with scores 1-10" | Objective comparison |
-| **Devil's advocate** | "What are the strongest arguments against your recommendation?" | Surface hidden trade-offs |
-| **Constraint variation** | "Now solve the same problem with [opposite constraint]" | Expand solution space |
-
-### Example: Anti-Anchoring Prompt
+### Paso 3: Comparación Cuantificada
 
 ```
-I need pagination for a REST API with 1M+ records.
-
-IMPORTANT: Don't suggest offset-based pagination first.
-Generate 4 different pagination strategies, including at least one
-unconventional approach. For each:
-
-1. How it works (2-3 sentences)
-2. Best use case
-3. Worst use case
-4. Performance at 1M records
-
-Then recommend one, explaining why it beats the others for my use case.
+Ahora clasifica estos enfoques en una escala de 1-10 para:
+- Latencia (menor es mejor)
+- Escalabilidad (10K → 100K usuarios)
+- Complejidad operativa
+- Tiempo de desarrollo
 ```
 
-### Reflection Loop Prompt
+### Paso 4: Elige, Luego Implementa
 
 ```
-For implementing real-time notifications:
-
-Phase 1: Generate 3 approaches (WebSockets, SSE, Long Polling)
-Phase 2: For each, list 2 things that could go wrong in production
-Phase 3: Based on Phase 2, which approach is most resilient?
-
-Show your reasoning for each phase.
+Voy con el enfoque B (JWT + Redis híbrido).
+Ahora impleméntalo siguiendo nuestros patrones existentes en src/auth/.
 ```
 
 ---
 
-## When to Use
+## Prompts Anti-Anclaje
 
-### Use Exploration
+Los LLMs pueden fijarse en su primera sugerencia. Estos prompts combaten eso:
 
-| Scenario | Why |
-|----------|-----|
-| Greenfield features | No existing pattern to follow |
-| Architecture decisions | High impact, hard to reverse |
-| Multiple valid approaches | Need informed choice |
-| Unfamiliar domain | Don't know what you don't know |
-| Team disagreement | Get neutral analysis of options |
+| Tipo de Prompt | Plantilla | Efecto |
+|----------------|-----------|--------|
+| **Inicio fresco** | "Ignora cualquier idea previa. Genera 4 enfoques novedosos para [X]" | Fuerza diversidad |
+| **Bucle de reflexión** | "Genera 3 opciones, luego critica cada una, luego recomienda" | Auto-corrección (-25% sesgo de anclaje) |
+| **Compromisos cuantificados** | "Clasifica por [métrica1], [métrica2], [métrica3] con puntuaciones 1-10" | Comparación objetiva |
+| **Abogado del diablo** | "¿Cuáles son los argumentos más fuertes contra tu recomendación?" | Revelar compromisos ocultos |
+| **Variación de restricciones** | "Ahora resuelve el mismo problema con [restricción opuesta]" | Expandir espacio de soluciones |
 
-### Skip Exploration
+### Ejemplo: Prompt Anti-Anclaje
 
-| Scenario | Why |
-|----------|-----|
-| Bug fixes | Solution usually obvious from symptoms |
-| Single valid approach | No real choice to make |
-| Time-critical hotfixes | Speed > perfection |
-| Following existing pattern | Decision already made |
-| Trivial changes | Overhead not worth it |
+```
+Necesito paginación para una REST API con 1M+ registros.
+
+IMPORTANTE: No sugieras paginación basada en offset primero.
+Genera 4 estrategias de paginación diferentes, incluyendo al menos un
+enfoque no convencional. Para cada una:
+
+1. Cómo funciona (2-3 oraciones)
+2. Mejor caso de uso
+3. Peor caso de uso
+4. Rendimiento con 1M registros
+
+Luego recomienda una, explicando por qué supera a las demás para mi caso de uso.
+```
+
+### Prompt de Bucle de Reflexión
+
+```
+Para implementar notificaciones en tiempo real:
+
+Fase 1: Genera 3 enfoques (WebSockets, SSE, Long Polling)
+Fase 2: Para cada uno, lista 2 cosas que podrían salir mal en producción
+Fase 3: Basándote en la Fase 2, ¿qué enfoque es más resiliente?
+
+Muestra tu razonamiento para cada fase.
+```
 
 ---
 
-## Integration with Claude Code
+## Cuándo Usar
 
-### With Plan Mode
+### Usa Exploración
 
-Exploration happens **before** entering Plan Mode:
+| Escenario | Por Qué |
+|-----------|---------|
+| Funcionalidades greenfield | No hay patrón existente que seguir |
+| Decisiones de arquitectura | Alto impacto, difícil de revertir |
+| Múltiples enfoques válidos | Necesitas una elección informada |
+| Dominio desconocido | No sabes lo que no sabes |
+| Desacuerdo del equipo | Obtén análisis neutral de opciones |
+
+### Omite la Exploración
+
+| Escenario | Por Qué |
+|-----------|---------|
+| Corrección de bugs | La solución usualmente es obvia por los síntomas |
+| Un solo enfoque válido | No hay elección real que hacer |
+| Hotfixes urgentes | Velocidad > perfección |
+| Siguiendo un patrón existente | La decisión ya fue tomada |
+| Cambios triviales | La sobrecarga no lo vale |
+
+---
+
+## Integración con Claude Code
+
+### Con Plan Mode
+
+La exploración ocurre **antes** de entrar en Plan Mode:
 
 ```
-# Step 1: Explore (not in Plan Mode yet)
-I need to add caching to the API. What are my options?
+# Paso 1: Explorar (aún no en Plan Mode)
+Necesito agregar caché a la API. ¿Cuáles son mis opciones?
 
-# Claude responds with 4 approaches
+# Claude responde con 4 enfoques
 
-# Step 2: Choose
-Let's go with approach C (edge caching with Cloudflare).
+# Paso 2: Elegir
+Vamos con el enfoque C (caché en el edge con Cloudflare).
 
-# Step 3: Plan (press Shift+Tab twice to enter Plan Mode)
-Implement edge caching using Cloudflare Workers.
-Follow the patterns in our existing middleware.
+# Paso 3: Planificar (presiona Shift+Tab dos veces para entrar en Plan Mode)
+Implementa caché en el edge usando Cloudflare Workers.
+Sigue los patrones de nuestro middleware existente.
 ```
 
-### With CLAUDE.md
+### Con CLAUDE.md
 
-Add exploration triggers to your project instructions:
+Agrega disparadores de exploración a las instrucciones de tu proyecto:
 
 ```markdown
-## Workflow Preferences
+## Preferencias de Flujo de Trabajo
 
-### Before New Features
-When implementing new features, first explore 3-4 approaches
-with trade-offs before committing to implementation.
-Use quantified comparison (1-10 scale) for:
-- Performance
-- Maintainability
-- Time to implement
+### Antes de Nuevas Funcionalidades
+Cuando implementes nuevas funcionalidades, primero explora 3-4 enfoques
+con compromisos antes de comprometerte con la implementación.
+Usa comparación cuantificada (escala 1-10) para:
+- Rendimiento
+- Mantenibilidad
+- Tiempo de implementación
 ```
 
-### With Task Tool
+### Con Task Tool
 
-Track exploration as tasks:
-
-```
-TaskCreate: "Explore caching approaches"
-TaskCreate: "Choose approach based on analysis"
-TaskCreate: "Implement cache invalidation"
-TaskCreate: "Add cache headers to responses"
-# Mark completed as you progress with TaskUpdate
-```
-
----
-
-## Anti-Patterns
-
-### Premature Anchoring
+Registra la exploración como tareas:
 
 ```
-# Wrong
-"I want to use Redis for caching. How do I set it up?"
-
-# Right
-"I need caching for API responses. What are my options?"
-```
-
-You've eliminated 90% of solutions before exploring.
-
-### Shallow Comparison
-
-```
-# Wrong
-"Which is better: Redis or Memcached?"
-
-# Right
-"Compare Redis, Memcached, and in-process caching for:
-- 50MB cache size
-- Read-heavy workload (95% reads)
-- Single server deployment
-Include latency, memory overhead, and operational complexity."
-```
-
-### Ignoring Trade-offs
-
-```
-# Wrong
-"Just tell me the best approach"
-
-# Right
-"What would I give up by choosing approach A over B?
-What scenarios would make me regret this choice?"
-```
-
-### Analysis Paralysis
-
-```
-# Wrong
-Exploring 10 options for a simple feature
-
-# Right
-Set a limit: "Give me your top 3 approaches, no more"
-Make a decision and iterate if needed
+TaskCreate: "Explorar enfoques de caché"
+TaskCreate: "Elegir enfoque basándose en el análisis"
+TaskCreate: "Implementar invalidación de caché"
+TaskCreate: "Agregar headers de caché a las respuestas"
+# Marca como completadas a medida que avanzas con TaskUpdate
 ```
 
 ---
 
-## Example Session
+## Anti-Patrones
 
-### Initial Exploration
+### Anclaje Prematuro
 
 ```
-User: I need to implement real-time updates in our React dashboard.
-      The dashboard shows ~50 metrics that update every 5 seconds.
-      Currently we poll, but users complain about stale data.
+# Incorrecto
+"Quiero usar Redis para caché. ¿Cómo lo configuro?"
 
-Claude: Here are 4 approaches:
+# Correcto
+"Necesito caché para respuestas de API. ¿Cuáles son mis opciones?"
+```
+
+Has eliminado el 90% de las soluciones antes de explorar.
+
+### Comparación Superficial
+
+```
+# Incorrecto
+"¿Qué es mejor: Redis o Memcached?"
+
+# Correcto
+"Compara Redis, Memcached y caché en proceso para:
+- Tamaño de caché de 50MB
+- Carga con predominio de lecturas (95% lecturas)
+- Despliegue en servidor único
+Incluye latencia, uso de memoria y complejidad operativa."
+```
+
+### Ignorar Compromisos
+
+```
+# Incorrecto
+"Solo dime el mejor enfoque"
+
+# Correcto
+"¿Qué estaría sacrificando al elegir el enfoque A sobre el B?
+¿Qué escenarios me harían arrepentirme de esta elección?"
+```
+
+### Parálisis por Análisis
+
+```
+# Incorrecto
+Explorar 10 opciones para una funcionalidad simple
+
+# Correcto
+Establece un límite: "Dame tus 3 mejores enfoques, no más"
+Toma una decisión e itera si es necesario
+```
+
+---
+
+## Ejemplo de Sesión
+
+### Exploración Inicial
+
+```
+Usuario: Necesito implementar actualizaciones en tiempo real en nuestro dashboard React.
+      El dashboard muestra ~50 métricas que se actualizan cada 5 segundos.
+      Actualmente hacemos polling, pero los usuarios se quejan de datos desactualizados.
+
+Claude: Aquí hay 4 enfoques:
 
 **A) WebSockets**
-- Full duplex, server can push anytime
-- Pros: Lowest latency, true real-time
-- Cons: Connection management, scaling complexity
-- Best for: Sub-second updates, bidirectional communication
+- Full duplex, el servidor puede enviar en cualquier momento
+- Pros: Menor latencia, tiempo real verdadero
+- Contras: Gestión de conexiones, complejidad de escalado
+- Mejor para: Actualizaciones sub-segundo, comunicación bidireccional
 
 **B) Server-Sent Events (SSE)**
-- Unidirectional server → client stream
-- Pros: Simple, HTTP-based, auto-reconnect
-- Cons: One-way only, limited browser connections
-- Best for: Dashboard feeds, notifications
+- Stream unidireccional servidor → cliente
+- Pros: Simple, basado en HTTP, reconexión automática
+- Contras: Solo unidireccional, conexiones limitadas por navegador
+- Mejor para: Feeds de dashboard, notificaciones
 
 **C) Long Polling**
-- Client holds request until data ready
-- Pros: Works everywhere, simple fallback
-- Cons: Higher latency, more server load
-- Best for: Legacy compatibility
+- El cliente mantiene la solicitud hasta que los datos estén listos
+- Pros: Funciona en todas partes, fallback simple
+- Contras: Mayor latencia, más carga en el servidor
+- Mejor para: Compatibilidad con sistemas legados
 
 **D) GraphQL Subscriptions**
-- WebSocket-based with GraphQL schema
-- Pros: Type-safe, selective updates
-- Cons: Requires GraphQL infrastructure
-- Best for: Existing GraphQL APIs
+- Basado en WebSocket con esquema GraphQL
+- Pros: Type-safe, actualizaciones selectivas
+- Contras: Requiere infraestructura GraphQL
+- Mejor para: APIs GraphQL existentes
 
-User: Rank these for our use case (React, 50 metrics, 5s refresh,
-      team has no WebSocket experience).
+Usuario: Clasifica estos para nuestro caso de uso (React, 50 métricas, refresco 5s,
+      el equipo no tiene experiencia con WebSocket).
 
-Claude: Scores (1-10, higher is better):
+Claude: Puntuaciones (1-10, mayor es mejor):
 
-| Approach | Latency | Complexity | Team Fit | Scalability |
-|----------|---------|------------|----------|-------------|
+| Enfoque | Latencia | Complejidad | Ajuste al Equipo | Escalabilidad |
+|---------|----------|-------------|-------------------|---------------|
 | WebSockets | 10 | 4 | 3 | 7 |
 | SSE | 8 | 8 | 8 | 8 |
 | Long Polling | 5 | 9 | 9 | 5 |
 | GraphQL Subs | 9 | 3 | 2 | 7 |
 
-**Recommendation: SSE**
-Best balance of simplicity and real-time capability.
-Your team can implement it in a day, and it handles your
-50 metrics × 5s updates easily. Upgrade to WebSockets later
-if you need bidirectional or sub-second updates.
+**Recomendación: SSE**
+Mejor balance de simplicidad y capacidad en tiempo real.
+Tu equipo puede implementarlo en un día, y maneja tus
+50 métricas × actualizaciones cada 5s fácilmente. Migra a WebSockets después
+si necesitas comunicación bidireccional o actualizaciones sub-segundo.
 
-User: Let's go with SSE. Now implement it.
+Usuario: Vamos con SSE. Ahora impleméntalo.
 ```
 
 ---
 
-## See Also
+## Ver También
 
-- [plan-driven.md](./plan-driven.md) — For codebase exploration (/plan mode)
-- [iterative-refinement.md](./iterative-refinement.md) — Refine after choosing approach
-- [../examples/semantic-anchors/anchor-catalog.md](../../examples/semantic-anchors/anchor-catalog.md) — Precision vocabulary for prompts
-- [spec-first.md](./spec-first.md) — Define requirements before exploring
+- [plan-driven.md](./plan-driven.md) — Para exploración de codebase (modo /plan)
+- [iterative-refinement.md](./iterative-refinement.md) — Refina después de elegir el enfoque
+- [../examples/semantic-anchors/anchor-catalog.md](../../examples/semantic-anchors/anchor-catalog.md) — Vocabulario de precisión para prompts
+- [spec-first.md](./spec-first.md) — Define requisitos antes de explorar

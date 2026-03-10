@@ -1,35 +1,35 @@
 ---
 name: git-worktree-clean
-description: "Clean up stale git worktrees with merged branch detection and disk usage report"
+description: "Limpiar git worktrees obsoletos con detección de branches fusionados y reporte de uso de disco"
 ---
 
-# Git Worktree Clean
+# Limpieza de Git Worktree
 
-Batch cleanup of stale git worktrees. Safely removes merged branches, reports disk usage, and handles unmerged branches interactively.
+Limpieza por lotes de git worktrees obsoletos. Elimina de forma segura branches fusionados, reporta uso de disco y maneja branches no fusionados de forma interactiva.
 
-**Core principle:** Auto-clean merged worktrees, interactive review for unmerged, always report what was reclaimed.
+**Principio fundamental:** Auto-limpiar worktrees fusionados, revisión interactiva para los no fusionados, siempre reportar lo que se recuperó.
 
-**Part of:** [Worktree Lifecycle Suite](./git-worktree.md) | [`/git-worktree`](./git-worktree.md) | [`/git-worktree-status`](./git-worktree-status.md) | [`/git-worktree-remove`](./git-worktree-remove.md)
+**Parte de:** [Suite de Ciclo de Vida de Worktree](./git-worktree.md) | [`/git-worktree`](./git-worktree.md) | [`/git-worktree-status`](./git-worktree-status.md) | [`/git-worktree-remove`](./git-worktree-remove.md)
 
-## Process
+## Proceso
 
-1. **List All Worktrees**: `git worktree list`
-2. **Classify Each**: merged vs unmerged vs protected
-3. **Calculate Disk Usage**: Per-worktree size
-4. **Auto Mode**: Remove all merged worktrees (safe)
-5. **Interactive Mode**: Review unmerged worktrees one by one
-6. **Database Cleanup Reminder**: List DB branches to clean
-7. **Report**: Summary of actions taken and space reclaimed
+1. **Listar Todos los Worktrees**: `git worktree list`
+2. **Clasificar Cada Uno**: fusionado vs no fusionado vs protegido
+3. **Calcular Uso de Disco**: Tamaño por worktree
+4. **Modo Automático**: Eliminar todos los worktrees fusionados (seguro)
+5. **Modo Interactivo**: Revisar worktrees no fusionados uno por uno
+6. **Recordatorio de Limpieza de BD**: Listar branches de BD a limpiar
+7. **Reporte**: Resumen de acciones tomadas y espacio recuperado
 
 ## Flags
 
-| Flag | Effect |
+| Flag | Efecto |
 |------|--------|
-| `--dry-run` | Preview what would be cleaned, no changes |
-| `--all` | Include unmerged worktrees (interactive confirmation each) |
-| `--force` | Remove all worktrees without confirmation (dangerous) |
+| `--dry-run` | Vista previa de lo que se limpiaría, sin cambios |
+| `--all` | Incluir worktrees no fusionados (confirmación interactiva cada uno) |
+| `--force` | Eliminar todos los worktrees sin confirmación (peligroso) |
 
-## Worktree Discovery
+## Descubrimiento de Worktrees
 
 ```bash
 # Get main branch name
@@ -46,7 +46,7 @@ git worktree list --porcelain | while read line; do
 done
 ```
 
-## Classification
+## Clasificación
 
 ```bash
 for WORKTREE in $WORKTREES; do
@@ -69,7 +69,7 @@ for WORKTREE in $WORKTREES; do
 done
 ```
 
-## Disk Usage Calculation
+## Cálculo de Uso de Disco
 
 ```bash
 for WORKTREE in $ALL_WORKTREES; do
@@ -81,7 +81,7 @@ for WORKTREE in $ALL_WORKTREES; do
 done
 ```
 
-## Dry Run Mode
+## Modo Dry Run
 
 ```bash
 # --dry-run: show what would happen without making changes
@@ -103,9 +103,9 @@ echo ""
 echo "Run without --dry-run to execute."
 ```
 
-## Auto Mode (Default)
+## Modo Automático (Por Defecto)
 
-**Only removes merged worktrees. Safe by default.**
+**Solo elimina worktrees fusionados. Seguro por defecto.**
 
 ```bash
 echo "Cleaning merged worktrees..."
@@ -135,9 +135,9 @@ if [ -n "$UNMERGED_LIST" ]; then
 fi
 ```
 
-## Interactive Mode (--all)
+## Modo Interactivo (--all)
 
-**Reviews unmerged worktrees one by one:**
+**Revisa worktrees no fusionados uno por uno:**
 
 ```bash
 for WORKTREE in $UNMERGED_LIST; do
@@ -157,9 +157,9 @@ for WORKTREE in $UNMERGED_LIST; do
 done
 ```
 
-## Report Format
+## Formato del Reporte
 
-**After cleanup:**
+**Después de la limpieza:**
 
 ```
 === Worktree Cleanup Report ===
@@ -186,7 +186,7 @@ DB branches to clean:
   neonctl branches delete chore-deps-update
 ```
 
-**Dry run report:**
+**Reporte de dry run:**
 
 ```
 === Dry Run - No Changes Made ===
@@ -205,31 +205,31 @@ Would keep (1 protected):
 Potential space savings: 4.2 MB
 ```
 
-## Quick Reference
+## Referencia Rápida
 
-| Situation | Action |
+| Situación | Acción |
 |-----------|--------|
-| Default (no flags) | Remove merged worktrees only |
-| `--dry-run` | Preview without changes |
-| `--all` | Merged (auto) + unmerged (interactive) |
-| `--force` | Remove everything except protected |
-| Protected branch | Always kept |
-| Merged branch | Auto-removed |
-| Unmerged branch | Kept (default) or interactive (--all) |
-| DB branches detected | Reminder with exact commands |
+| Por defecto (sin flags) | Eliminar solo worktrees fusionados |
+| `--dry-run` | Vista previa sin cambios |
+| `--all` | Fusionados (auto) + no fusionados (interactivo) |
+| `--force` | Eliminar todo excepto protegidos |
+| Branch protegido | Siempre se mantiene |
+| Branch fusionado | Auto-eliminado |
+| Branch no fusionado | Mantenido (defecto) o interactivo (--all) |
+| Branches de BD detectados | Recordatorio con comandos exactos |
 
-## Common Mistakes
+## Errores Comunes
 
-**Running `--force` without `--dry-run` first**
-- Always preview with `--dry-run` before force-cleaning
+**Ejecutar `--force` sin `--dry-run` primero**
+- Siempre haz vista previa con `--dry-run` antes de forzar la limpieza
 
-**Forgetting DB branch cleanup**
-- Worktree cleanup doesn't auto-delete DB branches. Follow the reminder commands.
+**Olvidar limpieza de branch de BD**
+- La limpieza de worktree no elimina automáticamente branches de BD. Sigue los comandos del recordatorio.
 
-**Not running cleanup regularly**
-- Stale worktrees accumulate disk space. Run `/git-worktree-clean --dry-run` weekly.
+**No ejecutar limpieza regularmente**
+- Los worktrees obsoletos acumulan espacio en disco. Ejecuta `/git-worktree-clean --dry-run` semanalmente.
 
-## Usage
+## Uso
 
 ```
 /git-worktree-clean

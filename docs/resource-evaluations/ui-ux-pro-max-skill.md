@@ -1,96 +1,96 @@
-# Resource Evaluation: UI UX Pro Max Skill
+# Evaluación de recurso: UI UX Pro Max Skill
 
-**Date**: 2026-02-23
-**Evaluator**: Claude Code (Sonnet 4.6) + technical-writer agent challenge
-**Score**: 4/5
+**Fecha**: 2026-02-23
+**Evaluador**: Claude Code (Sonnet 4.6) + challenge del agente technical-writer
+**Puntuación**: 4/5
 
 ---
 
-## Resource
+## Recurso
 
-| Field | Value |
+| Campo | Valor |
 |-------|-------|
 | **URL** | https://github.com/nextlevelbuilder/ui-ux-pro-max-skill |
-| **Site** | https://ui-ux-pro-max-skill.nextlevelbuilder.io/ |
-| **Author** | Organisation "nextlevelbuilder" (anonyme) |
-| **License** | MIT |
-| **Version** | v2.2.1 (26 jan 2026) |
-| **Created** | 30 nov 2025 |
-| **Stars** | 33,658 (vérifiés gh CLI) |
-| **Forks** | 3,327 (vérifiés gh CLI) |
+| **Sitio** | https://ui-ux-pro-max-skill.nextlevelbuilder.io/ |
+| **Autor** | Organización "nextlevelbuilder" (anónima) |
+| **Licencia** | MIT |
+| **Versión** | v2.2.1 (26 ene 2026) |
+| **Creado** | 30 nov 2025 |
+| **Stars** | 33,658 (verificadas vía gh CLI) |
+| **Forks** | 3,327 (verificados vía gh CLI) |
 
 ---
 
-## Summary
+## Resumen
 
-Skill multi-plateforme (15 assistants AI) fournissant un moteur de design intelligence pour Claude Code et ses équivalents. Engine Python offline (BM25 sur JSON de règles locales). Feature flagship v2.0 : Design System Generator → génère MASTER.md + pages/ overrides.
+Skill multiplataforma (15 asistentes de IA) que proporciona un motor de design intelligence para Claude Code y sus equivalentes. Engine Python offline (BM25 sobre JSON de reglas locales). Feature principal v2.0: Design System Generator → genera MASTER.md + pages/ overrides.
 
-**Contenu** : 67 styles UI, 96 palettes couleurs, 57 typographies, 25 charts, 99 UX guidelines, 100 règles industrie.
-
----
-
-## Fact-Check Results
-
-| Claim | Status | Source |
-|-------|--------|--------|
-| 33,658 stars | ✅ Vérifié | `gh api repos/nextlevelbuilder/ui-ux-pro-max-skill` |
-| 3,327 forks | ✅ Vérifié | gh CLI |
-| Créé 30 nov 2025 | ✅ Vérifié | `created_at` gh CLI |
-| Mis à jour 23 fev 2026 | ✅ Vérifié | `updated_at` gh CLI |
-| Site HTTP 200 | ✅ Vérifié | `curl -s -o /dev/null -w "%{http_code}"` |
-| v2.2.1 latest | ✅ Vérifié | Perplexity + releases page |
-| 67 styles | ⚠️ README claim | Non compté individuellement |
-| 96 palettes | ⚠️ README claim | Non compté individuellement |
-| Python 80.6%, TS 18% | ✅ Vérifié | GitHub languages bar |
-| BM25 engine | ✅ Vérifié | README technique |
-| Auteur identifié | ⚠️ Org anonyme | "nextlevelbuilder", aucun individu nommé |
+**Contenido**: 67 estilos UI, 96 paletas de colores, 57 tipografías, 25 charts, 99 UX guidelines, 100 reglas de industria.
 
 ---
 
-## Gap Analysis
+## Resultados del Fact-Check
 
-| Aspect | Cette ressource | Guide (avant intégration) |
-|--------|----------------|--------------------------|
-| Skill design UI/UX spécialisé | ✅ Leader du marché | ❌ Absent |
-| Design System Generator | ✅ Feature flagship | ❌ Absent |
-| Multi-plateforme AI (15 outils) | ✅ Couvert | ⚠️ Partiel |
-| Community skills section | ✅ Exemple majeur | ✅ Autres entrées présentes |
-
----
-
-## Challenge (technical-writer agent)
-
-L'agent a challengé le score et le plan avec ces arguments :
-
-1. **Placement** : Section 5 "Skills" peut induire en erreur — ce n'est pas un skill Claude Code natif mais un outil externe avec CLI Python. Reconnu dans la documentation (sous-section dédiée "Community Skill Repositories", pas dans la mécanique de création de skills).
-
-2. **Score ajusté initial** : 2.75/5 proposé par l'agent (avant vérification des stars). Post-vérification, 4/5 maintenu car traction organique confirmée.
-
-3. **Sécurité** : Note `npm install -g` insuffisante → enrichie dans la doc finale avec alternative git clone et instructions d'audit.
-
-4. **Protocole de test recommandé** (non exécuté avant intégration) :
-   - Star history curve (star-history.com) → vérifier organicité
-   - `npm view uipro-cli scripts` → chercher preinstall/postinstall suspect
-   - Clone + lecture `search.py` head → vérifier absence de requêtes réseau runtime
-   - Test Design System Generator en environnement isolé
+| Afirmación | Estado | Fuente |
+|------------|--------|--------|
+| 33,658 stars | ✅ Verificado | `gh api repos/nextlevelbuilder/ui-ux-pro-max-skill` |
+| 3,327 forks | ✅ Verificado | gh CLI |
+| Creado 30 nov 2025 | ✅ Verificado | `created_at` gh CLI |
+| Actualizado 23 feb 2026 | ✅ Verificado | `updated_at` gh CLI |
+| Sitio HTTP 200 | ✅ Verificado | `curl -s -o /dev/null -w "%{http_code}"` |
+| v2.2.1 latest | ✅ Verificado | Perplexity + página de releases |
+| 67 estilos | ⚠️ Afirmación del README | No contados individualmente |
+| 96 paletas | ⚠️ Afirmación del README | No contadas individualmente |
+| Python 80.6%, TS 18% | ✅ Verificado | Barra de lenguajes de GitHub |
+| Engine BM25 | ✅ Verificado | README técnico |
+| Autor identificado | ⚠️ Org anónima | "nextlevelbuilder", ningún individuo nombrado |
 
 ---
 
-## Decision
+## Análisis de brechas
 
-| Field | Value |
+| Aspecto | Este recurso | Guía (antes de integración) |
+|---------|-------------|---------------------------|
+| Skill especializado de diseño UI/UX | ✅ Líder del mercado | ❌ Ausente |
+| Design System Generator | ✅ Feature principal | ❌ Ausente |
+| Multiplataforma IA (15 herramientas) | ✅ Cubierto | ⚠️ Parcial |
+| Sección de community skills | ✅ Ejemplo mayor | ✅ Otras entradas presentes |
+
+---
+
+## Challenge (agente technical-writer)
+
+El agente desafió la puntuación y el plan con estos argumentos:
+
+1. **Ubicación**: La Sección 5 "Skills" puede inducir a error — no es un skill nativo de Claude Code sino una herramienta externa con CLI Python. Reconocido en la documentación (subsección dedicada "Community Skill Repositories", no en la mecánica de creación de skills).
+
+2. **Puntuación ajustada inicial**: 2.75/5 propuesto por el agente (antes de verificación de stars). Post-verificación, 4/5 mantenido porque la tracción orgánica fue confirmada.
+
+3. **Seguridad**: Nota `npm install -g` insuficiente → enriquecida en la documentación final con alternativa git clone e instrucciones de auditoría.
+
+4. **Protocolo de prueba recomendado** (no ejecutado antes de la integración):
+   - Curva de star history (star-history.com) → verificar organicidad
+   - `npm view uipro-cli scripts` → buscar preinstall/postinstall sospechoso
+   - Clone + lectura `search.py` head → verificar ausencia de peticiones de red en runtime
+   - Probar Design System Generator en entorno aislado
+
+---
+
+## Decisión
+
+| Campo | Valor |
 |-------|-------|
-| **Score** | 4/5 |
-| **Action** | Intégré dans `guide/ultimate-guide.md §5.5` |
-| **Placement** | Section 5.5 Community Skill Repositories — "Design Intelligence: UI UX Pro Max" |
-| **Confidence** | Haute (traction vérifiée) / Moyenne (claims fonctionnels non audités) |
-| **Tests pending** | Star history curve, npm audit, search.py source review |
+| **Puntuación** | 4/5 |
+| **Acción** | Integrado en `guide/ultimate-guide.md §5.5` |
+| **Ubicación** | Sección 5.5 Community Skill Repositories — "Design Intelligence: UI UX Pro Max" |
+| **Confianza** | Alta (tracción verificada) / Media (afirmaciones funcionales no auditadas) |
+| **Pruebas pendientes** | Curva de star history, auditoría npm, revisión de search.py |
 
 ---
 
-## References
+## Referencias
 
-- Perplexity searches : jimmysong.io mention, mcpmarket.com listing, YouTube tutorial (fev 2026), hylarucoder benchmark repo
-- gh CLI verification : stars, forks, dates
-- README v2.0 : Design System Generator workflow documenté
-- Technical-writer agent challenge : session 2026-02-23
+- Búsquedas Perplexity: mención en jimmysong.io, listado en mcpmarket.com, tutorial de YouTube (feb 2026), repo de benchmark hylarucoder
+- Verificación gh CLI: stars, forks, fechas
+- README v2.0: Workflow del Design System Generator documentado
+- Challenge del agente technical-writer: sesión 2026-02-23

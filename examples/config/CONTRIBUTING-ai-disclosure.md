@@ -1,55 +1,55 @@
 ---
-title: "AI Assistance Disclosure (CONTRIBUTING.md Template)"
-description: "CONTRIBUTING.md template section for disclosing AI tool usage in pull requests"
+title: "Divulgación de Asistencia de IA (Plantilla CONTRIBUTING.md)"
+description: "Sección de plantilla CONTRIBUTING.md para divulgar el uso de herramientas de IA en pull requests"
 tags: [template, config, ai-ecosystem]
 ---
 
-# AI Assistance Disclosure (CONTRIBUTING.md Template)
+# Divulgación de Asistencia de IA (Plantilla CONTRIBUTING.md)
 
-> Copy this section into your project's CONTRIBUTING.md
+> Copia esta sección en el CONTRIBUTING.md de tu proyecto
 
 ---
 
-## AI Assistance Disclosure
+## Divulgación de Asistencia de IA
 
-If you use any AI tools to help with your contribution, please disclose this
-in your pull request description.
+Si usas alguna herramienta de IA para ayudar con tu contribución, por favor divúlgalo
+en la descripción de tu pull request.
 
-### What to Disclose
+### Qué Divulgar
 
-| AI Usage | Example Disclosure |
-|----------|-------------------|
-| **AI-generated code** | "This PR was written primarily by Claude Code" |
-| **AI-assisted research** | "I consulted ChatGPT to understand the codebase" |
-| **AI-suggested approach** | "Copilot suggested the algorithm structure" |
-| **AI-drafted docs** | "Documentation was drafted with Claude assistance" |
+| Uso de IA | Ejemplo de Divulgación |
+|-----------|----------------------|
+| **Código generado por IA** | "Este PR fue escrito principalmente por Claude Code" |
+| **Investigación asistida por IA** | "Consulté ChatGPT para entender el codebase" |
+| **Enfoque sugerido por IA** | "Copilot sugirió la estructura del algoritmo" |
+| **Documentación redactada por IA** | "La documentación fue redactada con asistencia de Claude" |
 
-### What Doesn't Need Disclosure
+### Qué No Necesita Divulgación
 
-- Trivial autocomplete (single keywords, short phrases)
-- IDE syntax helpers (formatting, auto-imports)
-- Grammar/spell checking
-- Code formatting tools (prettier, black)
+- Autocompletado trivial (palabras clave individuales, frases cortas)
+- Ayudantes de sintaxis del IDE (formato, auto-imports)
+- Corrección gramatical/ortográfica
+- Herramientas de formato de código (prettier, black)
 
-### Why We Ask
+### Por Qué lo Pedimos
 
-AI-generated code often requires more careful review:
+El código generado por IA a menudo requiere una revisión más cuidadosa:
 
-- May use patterns unfamiliar to the codebase
-- Could introduce subtle bugs humans wouldn't make
-- Might miss project-specific conventions
-- Sometimes "looks right" but has logical issues
+- Puede usar patrones poco familiares para el codebase
+- Podría introducir bugs sutiles que un humano no cometería
+- Podría no seguir convenciones específicas del proyecto
+- A veces "se ve correcto" pero tiene problemas lógicos
 
-Disclosure helps maintainers:
-- Allocate review time appropriately
-- Know where to look more carefully
-- Provide better feedback on AI usage
+La divulgación ayuda a los mantenedores a:
+- Asignar tiempo de revisión apropiadamente
+- Saber dónde mirar con más cuidado
+- Dar mejor retroalimentación sobre el uso de IA
 
-This is a **courtesy to reviewers**, not a judgment on AI use.
+Esto es una **cortesía hacia los revisores**, no un juicio sobre el uso de IA.
 
-### Suggested Disclosure Format
+### Formato Sugerido de Divulgación
 
-In your PR description:
+En la descripción de tu PR:
 
 ```markdown
 ## AI Assistance
@@ -64,11 +64,11 @@ All code has been reviewed and understood by the author.
 
 ---
 
-## Attribution
+## Atribución
 
-Based on policies from:
+Basado en políticas de:
 - [Ghostty](https://github.com/ghostty-org/ghostty/blob/main/CONTRIBUTING.md)
 - [LLVM](https://llvm.org/docs/DeveloperPolicy.html)
 - [Fedora](https://docs.fedoraproject.org/en-US/project/ai-policy/)
 
-For more context, see [AI Traceability Guide](https://github.com/FlorianBruniaux/claude-code-ultimate-guide/blob/main/guide/ai-traceability.md).
+Para más contexto, consulta la [Guía de Trazabilidad de IA](https://github.com/FlorianBruniaux/claude-code-ultimate-guide/blob/main/guide/ai-traceability.md).

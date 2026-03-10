@@ -1,292 +1,292 @@
-# Claude Code Ultimate Guide - Project Context
+# Claude Code Ultimate Guide - Contexto del Proyecto
 
-## Purpose
+## Propósito
 
-This repository is the **comprehensive documentation for Claude Code** (Anthropic's CLI tool). It teaches users how to use Claude Code effectively through guides, examples, and templates.
+Este repositorio es la **documentación integral de Claude Code** (la herramienta CLI de Anthropic). Enseña a los usuarios cómo usar Claude Code de manera efectiva a través de guías, ejemplos y templates.
 
-**Meta-note**: This repo documents Claude Code, so its own configuration should be exemplary.
+**Meta-nota**: Este repo documenta Claude Code, por lo que su propia configuración debe ser ejemplar.
 
-## Repository Structure
+## Estructura del Repositorio
 
 ```
-guide/                    # Core documentation
-├── ultimate-guide.md     # Main guide (~20K lines, the reference)
-├── cheatsheet.md         # 1-page printable summary
-├── architecture.md       # How Claude Code works internally
-├── methodologies.md      # TDD, SDD, BDD workflows
-├── data-privacy.md       # What data is sent to Anthropic
-├── security-hardening.md # Security best practices
-└── workflows/            # Step-by-step workflow guides
+guide/                    # Documentación principal
+├── ultimate-guide.md     # Guía principal (~20K líneas, la referencia)
+├── cheatsheet.md         # Resumen imprimible de 1 página
+├── architecture.md       # Cómo funciona Claude Code internamente
+├── methodologies.md      # Flujos de trabajo TDD, SDD, BDD
+├── data-privacy.md       # Qué datos se envían a Anthropic
+├── security-hardening.md # Mejores prácticas de seguridad
+└── workflows/            # Guías paso a paso de flujos de trabajo
 
-examples/                 # Production-ready templates
-├── agents/               # Custom agent templates
-├── commands/             # Slash command templates
-├── hooks/                # Event hook examples (bash/powershell)
-├── skills/               # Skill module templates
-└── scripts/              # Utility scripts (audit, health check)
+examples/                 # Templates listos para producción
+├── agents/               # Templates de agentes personalizados
+├── commands/             # Templates de slash commands
+├── hooks/                # Ejemplos de hooks de eventos (bash/powershell)
+├── skills/               # Templates de módulos de skills
+└── scripts/              # Scripts utilitarios (auditoría, health check)
 
-machine-readable/         # For LLM consumption
-├── reference.yaml        # Condensed index (~2K tokens)
-└── llms.txt              # AI indexation file
+machine-readable/         # Para consumo de LLM
+├── reference.yaml        # Índice condensado (~2K tokens)
+└── llms.txt              # Archivo de indexación para IA
 
-whitepapers/              # Focused whitepapers (FR + EN)
-├── fr/                   # 10 source files in French (.qmd)
-└── en/                   # 10 translated files in English (.qmd)
-# Published at: https://www.florian.bruniaux.com/guides
+whitepapers/              # Whitepapers enfocados (FR + EN)
+├── fr/                   # 10 archivos fuente en francés (.qmd)
+└── en/                   # 10 archivos traducidos en inglés (.qmd)
+# Publicado en: https://www.florian.bruniaux.com/guides
 
-tools/                    # Interactive utilities
-├── audit-prompt.md       # Setup audit prompt
-└── onboarding-prompt.md  # Personalized learning prompt
+tools/                    # Utilidades interactivas
+├── audit-prompt.md       # Prompt de auditoría de configuración
+└── onboarding-prompt.md  # Prompt de aprendizaje personalizado
 
-docs/                     # Public documentation (tracked)
-└── resource-evaluations/ # External resource evaluations (68 files)
+docs/                     # Documentación pública (rastreada)
+└── resource-evaluations/ # Evaluaciones de recursos externos (68 archivos)
 
-claudedocs/               # Claude working documents (gitignored)
-├── resource-evaluations/ # Research working docs (prompts, private audits)
-└── *.md                  # Analysis reports, plans, working docs
+claudedocs/               # Documentos de trabajo de Claude (en gitignore)
+├── resource-evaluations/ # Documentos de trabajo de investigación (prompts, auditorías privadas)
+└── *.md                  # Reportes de análisis, planes, documentos de trabajo
 ```
 
-## Key Files
+## Archivos Clave
 
-| File | Purpose |
-|------|---------|
-| `VERSION` | Single source of truth for version (currently 3.27.0) |
-| `guide/ultimate-guide.md` | The main reference (search here first) |
-| `guide/cheatsheet.md` | Quick reference for daily use |
-| `machine-readable/reference.yaml` | LLM-optimized index with line numbers |
-| `CHANGELOG.md` | All changes with detailed descriptions |
+| Archivo | Propósito |
+|---------|-----------|
+| `VERSION` | Fuente única de verdad para la versión (actualmente 3.27.0) |
+| `guide/ultimate-guide.md` | La referencia principal (busca aquí primero) |
+| `guide/cheatsheet.md` | Referencia rápida para uso diario |
+| `machine-readable/reference.yaml` | Índice optimizado para LLM con números de línea |
+| `CHANGELOG.md` | Todos los cambios con descripciones detalladas |
 
-## Commands
+## Comandos
 
-### Version Management
+### Gestión de Versiones
 ```bash
-# Check version consistency across all docs
+# Verificar consistencia de versiones en todos los docs
 ./scripts/sync-version.sh --check
 
-# Fix version mismatches (updates from VERSION file)
+# Corregir discrepancias de versión (actualiza desde el archivo VERSION)
 ./scripts/sync-version.sh
 
-# Bump version
+# Incrementar versión
 echo "3.7.0" > VERSION && ./scripts/sync-version.sh
 ```
 
-### Whitepaper Generation (PDF + EPUB)
+### Generación de Whitepapers (PDF + EPUB)
 
 ```bash
-# --- PDF (default format: whitepaper-typst → Typst → PDF) ---
+# --- PDF (formato predeterminado: whitepaper-typst → Typst → PDF) ---
 
-# Single file
+# Archivo individual
 cd whitepapers/fr && quarto render 00-introduction-serie.qmd
 
-# All FR whitepapers
+# Todos los whitepapers FR
 cd whitepapers/fr && quarto render *.qmd
 
-# All EN whitepapers
+# Todos los whitepapers EN
 cd whitepapers/en && quarto render *.qmd
 
-# Preview with hot-reload
+# Vista previa con recarga en caliente
 cd whitepapers/fr && quarto preview 00-introduction-serie.qmd
 
-# Batch with error summary (loop)
+# Lote con resumen de errores (bucle)
 cd whitepapers/fr && for f in *.qmd; do echo "→ $f" && quarto render "$f" 2>&1 | grep -E "(Output created|ERROR)"; done
 
-# --- EPUB (format: epub → Pandoc → EPUB3) ---
+# --- EPUB (formato: epub → Pandoc → EPUB3) ---
 
-# Single file
+# Archivo individual
 cd whitepapers/fr && quarto render 00-introduction-serie.qmd --to epub
 
-# All EPUBs (FR + EN) → epub-output/{fr,en}/
+# Todos los EPUBs (FR + EN) → epub-output/{fr,en}/
 cd whitepapers && ./render-epub.sh all
-cd whitepapers && ./render-epub.sh fr   # French only
-cd whitepapers && ./render-epub.sh en   # English only
+cd whitepapers && ./render-epub.sh fr   # Solo francés
+cd whitepapers && ./render-epub.sh en   # Solo inglés
 ```
 
-**PDF stack** : Quarto → Typst 0.13 → PDF. Template : `whitepapers/_extensions/whitepaper/`. Palette Bold Guy (warm beige + orange brûlé).
+**Stack PDF**: Quarto → Typst 0.13 → PDF. Template: `whitepapers/_extensions/whitepaper/`. Paleta Bold Guy (beige cálido + naranja quemado).
 
-**EPUB stack** : Quarto → Pandoc → EPUB3. CSS : `whitepapers/epub-styles.css`. Cover : `_extensions/whitepaper/assets/claude-code-ai-logo.jpg`.
+**Stack EPUB**: Quarto → Pandoc → EPUB3. CSS: `whitepapers/epub-styles.css`. Portada: `_extensions/whitepaper/assets/claude-code-ai-logo.jpg`.
 
-**Skill disponible** : `/pdf-generator` pour aide contextuelle (template YAML, stack, dépannage).
+**Skill disponible**: `/pdf-generator` para ayuda contextual (template YAML, stack, solución de problemas).
 
-### Recap Cards (Fiches Mémo Thématiques)
+### Fichas Resumen (Fichas Temáticas)
 
-Fiches A4 1-page imprimables, format intermédiaire entre cheatsheet et whitepapers.
+Fichas A4 de 1 página imprimibles, formato intermedio entre cheatsheet y whitepapers.
 
 ```bash
-# Single card
+# Ficha individual
 cd whitepapers/recap-cards/fr && quarto render 01-commandes-essentielles.qmd --to recap-card-typst
 
-# All FR cards (via script)
+# Todas las fichas FR (mediante script)
 cd whitepapers/recap-cards && ./render-recap-cards.sh fr
 
-# All cards (FR + EN)
+# Todas las fichas (FR + EN)
 cd whitepapers/recap-cards && ./render-recap-cards.sh all
 ```
 
-**Stack** : Extension `recap-card` (`whitepapers/_extensions/recap-card/`). Format `recap-card-typst`. Même palette Bold Guy.
+**Stack**: Extensión `recap-card` (`whitepapers/_extensions/recap-card/`). Formato `recap-card-typst`. Misma paleta Bold Guy.
 
-**Source des fiches** : `whitepapers/recap-cards/fr/*.qmd` (FR), `whitepapers/recap-cards/en/*.qmd` (EN à venir).
+**Fuente de las fichas**: `whitepapers/recap-cards/fr/*.qmd` (FR), `whitepapers/recap-cards/en/*.qmd` (EN próximamente).
 
-**25 fiches planifiées** — 5 prototypes Phase 1-2 livrés : 01, 03, 04, 06, 25.
+**25 fichas planificadas** — 5 prototipos Fase 1-2 entregados: 01, 03, 04, 06, 25.
 
-### Before Committing
+### Antes de Hacer Commit
 ```bash
-# Verify versions are synchronized
+# Verificar que las versiones estén sincronizadas
 ./scripts/sync-version.sh --check
 ```
 
-### Slash Commands (Maintenance)
+### Slash Commands (Mantenimiento)
 
-Custom slash commands available in this project:
+Slash commands personalizados disponibles en este proyecto:
 
-| Command | Description |
+| Comando | Descripción |
 |---------|-------------|
-| `/release <bump-type>` | Release guide version (CHANGELOG + VERSION + sync + commit + push) |
-| `/update-infos-release [bump-type]` | Update Claude Code releases tracking + optional guide version bump |
-| `/version` | Display current guide and Claude Code versions with stats |
-| `/changelog [count]` | View recent CHANGELOG entries (default: 5) |
-| `/sync` | Check guide/landing synchronization status |
-| `/audit-agents-skills [path]` | Audit quality of agents, skills, and commands in .claude/ config |
-| `/security-check` | Quick config check against known threats database (~30s) |
-| `/security-audit` | Full 6-phase security audit with score /100 (2-5min) |
-| `/update-threat-db` | Research & update threat intelligence database |
+| `/release <bump-type>` | Liberar versión de la guía (CHANGELOG + VERSION + sync + commit + push) |
+| `/update-infos-release [bump-type]` | Actualizar seguimiento de releases de Claude Code + bump opcional de versión de la guía |
+| `/version` | Mostrar versiones actuales de la guía y Claude Code con estadísticas |
+| `/changelog [count]` | Ver entradas recientes del CHANGELOG (predeterminado: 5) |
+| `/sync` | Verificar estado de sincronización guía/landing |
+| `/audit-agents-skills [path]` | Auditar calidad de agents, skills y commands en la configuración `.claude/` |
+| `/security-check` | Verificación rápida de configuración contra base de datos de amenazas conocidas (~30s) |
+| `/security-audit` | Auditoría completa de seguridad en 6 fases con puntuación /100 (2-5min) |
+| `/update-threat-db` | Investigar y actualizar base de datos de inteligencia de amenazas |
 
-**Examples:**
+**Ejemplos:**
 ```
 /release patch                 # Bump patch + release (3.20.4 → 3.20.5)
 /release minor                 # Bump minor + release (3.20.4 → 3.21.0)
-/update-infos-release          # Update CC releases only
-/update-infos-release patch    # Update CC + bump guide (3.9.11 → 3.9.12)
-/update-infos-release minor    # Update CC + bump guide (3.9.11 → 3.10.0)
-/version                       # Show versions and content stats
-/changelog 10                  # Last 10 CHANGELOG entries
-/sync                          # Check guide/landing sync status
-/audit-agents-skills           # Audit current project
-/audit-agents-skills --fix     # Audit + fix suggestions
-/audit-agents-skills ~/other   # Audit another project
-/security-check                # Quick scan config vs known threats
-/security-audit                # Full audit with posture score /100
-/update-threat-db              # Research + update threat-db.yaml
+/update-infos-release          # Actualizar solo releases de CC
+/update-infos-release patch    # Actualizar CC + bump guía (3.9.11 → 3.9.12)
+/update-infos-release minor    # Actualizar CC + bump guía (3.9.11 → 3.10.0)
+/version                       # Mostrar versiones y estadísticas de contenido
+/changelog 10                  # Últimas 10 entradas del CHANGELOG
+/sync                          # Verificar estado de sincronización guía/landing
+/audit-agents-skills           # Auditar proyecto actual
+/audit-agents-skills --fix     # Auditar + sugerencias de corrección
+/audit-agents-skills ~/other   # Auditar otro proyecto
+/security-check                # Escaneo rápido de configuración vs amenazas conocidas
+/security-audit                # Auditoría completa con puntuación de postura /100
+/update-threat-db              # Investigar + actualizar threat-db.yaml
 ```
 
-These commands are defined in `.claude/commands/` and automate:
-- Claude Code releases tracking (YAML + Markdown + Landing badge)
-- Guide version management (VERSION file + sync across all docs)
-- CHANGELOG updates
-- Landing site synchronization verification
-- Git commit and push to both repositories
+Estos comandos están definidos en `.claude/commands/` y automatizan:
+- Seguimiento de releases de Claude Code (YAML + Markdown + Badge del Landing)
+- Gestión de versiones de la guía (archivo VERSION + sincronización en todos los docs)
+- Actualizaciones del CHANGELOG
+- Verificación de sincronización del sitio Landing
+- Git commit y push a ambos repositorios
 
-### Command Naming Conventions
+### Convenciones de Nombres de Comandos
 
-Implicit prefixes used in `.claude/commands/`:
+Prefijos implícitos usados en `.claude/commands/`:
 
-| Prefix | Pattern | Examples |
-|--------|---------|---------|
-| `audit-*` | Quality checks with scored output | `audit-agents-skills`, `audit-deps` |
-| `update-*` | Sync or refresh data from external source | `update-infos-release`, `update-threat-db` |
-| `security-*` | Security scans, ascending depth | `security-check` (quick), `security-audit` (full) |
-| *(no prefix)* | Core guide workflow commands | `release`, `sync`, `version`, `changelog` |
+| Prefijo | Patrón | Ejemplos |
+|---------|--------|----------|
+| `audit-*` | Verificaciones de calidad con salida puntuada | `audit-agents-skills`, `audit-deps` |
+| `update-*` | Sincronizar o actualizar datos desde fuente externa | `update-infos-release`, `update-threat-db` |
+| `security-*` | Escaneos de seguridad, profundidad ascendente | `security-check` (rápido), `security-audit` (completo) |
+| *(sin prefijo)* | Comandos principales del flujo de trabajo de la guía | `release`, `sync`, `version`, `changelog` |
 
-When adding a new command, pick the prefix that matches the action type. Avoid creating new prefix categories unless the existing four don't fit.
+Al agregar un nuevo comando, elige el prefijo que corresponda al tipo de acción. Evita crear nuevas categorías de prefijos a menos que las cuatro existentes no sean adecuadas.
 
-## Conventions
+## Convenciones
 
-### Documentation Style
-- **Accuracy over marketing**: No invented percentages or unverified claims
-- **Practical examples**: Every concept has a concrete example
-- **Source attribution**: Credit community contributions with links
-- **Version alignment**: All version numbers must match `VERSION` file
+### Estilo de Documentación
+- **Precisión sobre marketing**: Sin porcentajes inventados ni afirmaciones no verificadas
+- **Ejemplos prácticos**: Cada concepto tiene un ejemplo concreto
+- **Atribución de fuentes**: Acreditar contribuciones de la comunidad con enlaces
+- **Alineación de versiones**: Todos los números de versión deben coincidir con el archivo `VERSION`
 
-### File Organization
-- New guides → `guide/`
-- New templates → `examples/{agents,commands,hooks,skills}/`
-- Navigation updates → Update both `README.md` and `guide/README.md`
+### Organización de Archivos
+- Nuevas guías → `guide/`
+- Nuevos templates → `examples/{agents,commands,hooks,skills}/`
+- Actualizaciones de navegación → Actualizar tanto `README.md` como `guide/README.md`
 
-### Versioning
-- `VERSION` file is the single source of truth
-- Run `./scripts/sync-version.sh` after changing version
-- Files that contain version: README.md, cheatsheet.md, ultimate-guide.md, reference.yaml
+### Versionado
+- El archivo `VERSION` es la fuente única de verdad
+- Ejecuta `./scripts/sync-version.sh` después de cambiar la versión
+- Archivos que contienen la versión: README.md, cheatsheet.md, ultimate-guide.md, reference.yaml
 
-## Current Focus
+## Enfoque Actual
 
-Check `IDEAS.md` for planned improvements and `CHANGELOG.md [Unreleased]` for work in progress.
+Revisa `IDEAS.md` para mejoras planificadas y `CHANGELOG.md [Unreleased]` para trabajo en progreso.
 
-## Model Configuration
+## Configuración del Modelo
 
-**Recommended mode**: `/model opusplan`
+**Modo recomendado**: `/model opusplan`
 
-**Rationale**: This documentation repository benefits from hybrid intelligence:
-- **Planning phase** (Opus + thinking): Architecture decisions, research synthesis, multi-file analysis
-- **Execution phase** (Sonnet): Doc updates, version syncing, template edits, formatting
+**Justificación**: Este repositorio de documentación se beneficia de inteligencia híbrida:
+- **Fase de planificación** (Opus + thinking): Decisiones de arquitectura, síntesis de investigación, análisis multi-archivo
+- **Fase de ejecución** (Sonnet): Actualizaciones de docs, sincronización de versiones, edición de templates, formato
 
-**OpusPlan workflow**:
-1. `/model opusplan` → Set hybrid mode
-2. `/plan` or `Shift+Tab × 2` → Plan with Opus (thinking enabled)
-3. `Shift+Tab` → Execute with Sonnet (faster, cheaper)
+**Flujo de trabajo OpusPlan**:
+1. `/model opusplan` → Establecer modo híbrido
+2. `/plan` o `Shift+Tab × 2` → Planificar con Opus (thinking habilitado)
+3. `Shift+Tab` → Ejecutar con Sonnet (más rápido, más económico)
 
-**Typical task breakdown**:
-| Task Type | Model | Justification |
-|-----------|-------|---------------|
-| Doc edits, typo fixes | Sonnet | Straightforward, no deep reasoning |
-| Version sync, formatting | Sonnet | Mechanical pattern matching |
-| Guide restructuring | Opus (plan) → Sonnet (execute) | Needs architecture thinking first |
-| Research synthesis | Opus (plan) → Sonnet (write) | Complex analysis, then clear writing |
-| Multi-file consistency checks | Opus (plan) → Sonnet (fix) | Dependency analysis, then edits |
+**Desglose típico de tareas**:
+| Tipo de Tarea | Modelo | Justificación |
+|---------------|--------|---------------|
+| Ediciones de docs, corrección de typos | Sonnet | Directo, no requiere razonamiento profundo |
+| Sincronización de versiones, formato | Sonnet | Coincidencia mecánica de patrones |
+| Reestructuración de la guía | Opus (plan) → Sonnet (ejecutar) | Necesita pensamiento arquitectónico primero |
+| Síntesis de investigación | Opus (plan) → Sonnet (escribir) | Análisis complejo, luego escritura clara |
+| Verificaciones de consistencia multi-archivo | Opus (plan) → Sonnet (corregir) | Análisis de dependencias, luego ediciones |
 
-**Cost optimization**: OpusPlan pays Opus only for planning (typically 10-20% of tokens), Sonnet handles 80-90% of execution work.
+**Optimización de costos**: OpusPlan usa Opus solo para planificación (típicamente 10-20% de los tokens), Sonnet maneja el 80-90% del trabajo de ejecución.
 
-## Landing Site Synchronization
+## Sincronización del Sitio Landing
 
-**Important**: Ce guide a un site landing associé qui doit être mis à jour après certains changements.
+**Importante**: Esta guía tiene un sitio landing asociado que debe actualizarse después de ciertos cambios.
 
-**Landing repo**: `/Users/florianbruniaux/Sites/perso/claude-code-ultimate-guide-landing/`
+**Repo del Landing**: `/Users/florianbruniaux/Sites/perso/claude-code-ultimate-guide-landing/`
 
-### Éléments à synchroniser
+### Elementos a Sincronizar
 
-| Élément | Source (guide) | Destination (landing) |
-|---------|----------------|----------------------|
-| Version | `VERSION` | index.html footer + FAQ |
-| Templates count | Count `examples/` files | Badges, title, meta tags |
-| Guide lines | `wc -l guide/ultimate-guide.md` | Badges |
-| Golden Rules | README.md | index.html section |
-| FAQ | README.md | index.html FAQ |
+| Elemento | Fuente (guía) | Destino (landing) |
+|----------|---------------|-------------------|
+| Versión | `VERSION` | index.html footer + FAQ |
+| Cantidad de templates | Contar archivos de `examples/` | Badges, título, meta tags |
+| Líneas de la guía | `wc -l guide/ultimate-guide.md` | Badges |
+| Golden Rules | README.md | Sección en index.html |
+| FAQ | README.md | FAQ en index.html |
 
-### Triggers de sync
+### Disparadores de Sincronización
 
-Après ces modifications, **rappeler** de mettre à jour le landing:
+Después de estas modificaciones, **recordar** actualizar el landing:
 
-1. **Version bump** → Modifier `VERSION` ici, puis landing
-2. **Ajout/suppression templates** → Recalculer count, mettre à jour landing
-3. **Modification Golden Rules ou FAQ** → Répercuter sur landing
-4. **Changement significatif du guide** (>100 lignes)
+1. **Bump de versión** → Modificar `VERSION` aquí, luego el landing
+2. **Agregar/eliminar templates** → Recalcular cantidad, actualizar landing
+3. **Modificación de Golden Rules o FAQ** → Replicar en el landing
+4. **Cambio significativo en la guía** (>100 líneas)
 
-### Rebuild du guide reader (à chaque release)
+### Rebuild del Guide Reader (en cada release)
 
-Le landing expose le contenu du guide sur `cc.bruniaux.com/guide/`. Le contenu est généré depuis ce repo au moment du build — **jamais commité dans le landing**.
+El landing expone el contenido de la guía en `cc.bruniaux.com/guide/`. El contenido se genera desde este repo al momento del build — **nunca se hace commit en el landing**.
 
 ```bash
-# Depuis le repo landing, avant chaque push sur main :
+# Desde el repo landing, antes de cada push a main:
 cd ../claude-code-ultimate-guide-landing
 node scripts/prepare-guide-content.mjs && pnpm build
 ```
 
-**Quand le faire** : à chaque release (`/release patch|minor|major`) pour que le site reflète la dernière version du guide.
+**Cuándo hacerlo**: en cada release (`/release patch|minor|major`) para que el sitio refleje la última versión de la guía.
 
-### Commande de vérification
+### Comando de Verificación
 
 ```bash
 ./scripts/check-landing-sync.sh
 ```
 
-**Ce que fait le script (4 vérifications):**
+**Lo que hace el script (4 verificaciones):**
 
-| Check | Source | Comparaison |
-|-------|--------|-------------|
-| Version | `VERSION` | index.html (footer + FAQ) |
+| Verificación | Fuente | Comparación |
+|--------------|--------|-------------|
+| Versión | `VERSION` | index.html (footer + FAQ) |
 | Templates | `find examples/` | index.html + examples.html |
-| Quiz questions | `questions.json` | index.html + quiz.html |
-| Guide lines | `wc -l ultimate-guide.md` | index.html (tolérance ±500) |
+| Preguntas del quiz | `questions.json` | index.html + quiz.html |
+| Líneas de la guía | `wc -l ultimate-guide.md` | index.html (tolerancia ±500) |
 
-**Output attendu (si synchronisé):**
+**Salida esperada (si está sincronizado):**
 ```
 === Landing Site Sync Check ===
 
@@ -316,30 +316,30 @@ node scripts/prepare-guide-content.mjs && pnpm build
 All synced!
 ```
 
-**En cas de mismatch:**
-- Le script indique quel fichier est désynchronisé
-- Exit code = nombre d'issues trouvées
-- Consulter `landing/CLAUDE.md` pour les numéros de ligne exacts à modifier
+**En caso de discrepancia:**
+- El script indica qué archivo está desincronizado
+- Exit code = cantidad de problemas encontrados
+- Consultar `landing/CLAUDE.md` para los números de línea exactos a modificar
 
-## Écosystème Complet (4 Repositories)
+## Ecosistema Completo (4 Repositorios)
 
-Ce guide fait partie d'un écosystème de 4 repositories interconnectés, séparant les audiences (devs vs knowledge workers) et les use cases (documentation vs vitrine).
+Esta guía forma parte de un ecosistema de 4 repositorios interconectados, separando las audiencias (devs vs knowledge workers) y los casos de uso (documentación vs vitrina).
 
-### Architecture
+### Arquitectura
 
 ```
-        REPOS SOURCES (Documentation)
+        REPOS FUENTE (Documentación)
         ┌──────────────────┬──────────────────┐
         │                  │                  │
     ┌───▼───┐          ┌───▼───┐
     │ Guide │          │Cowork │
     │ Code  │◄────────►│ Guide │
-    │ vX.Y  │ liens    │ v1.0  │
+    │ vX.Y  │ enlaces  │ v1.0  │
     └───┬───┘          └───┬───┘
         │                  │
-        │ source           │ source
+        │ fuente           │ fuente
         │                  │
-        LANDING SITES (Vitrine)
+        SITIOS LANDING (Vitrina)
         ┌──────────────────┬──────────────────┐
         │                  │                  │
     ┌───▼───┐          ┌───▼───┐
@@ -349,188 +349,188 @@ Ce guide fait partie d'un écosystème de 4 repositories interconnectés, sépar
     └───────┘          └───────┘
 ```
 
-### 1. Claude Code Ultimate Guide (ce repo)
+### 1. Claude Code Ultimate Guide (este repo)
 
-**Pour qui**: Développeurs utilisant Claude Code CLI
+**Para quién**: Desarrolladores que usan Claude Code CLI
 
-| Aspect | Détails |
-|--------|---------|
+| Aspecto | Detalles |
+|---------|----------|
 | **GitHub** | https://github.com/FlorianBruniaux/claude-code-ultimate-guide |
 | **Local** | `/Users/florianbruniaux/Sites/perso/claude-code-ultimate-guide/` |
-| **Contenu** | Guide ~19K lignes, 116 templates, workflows, architecture |
-| **Audience** | Développeurs, DevOps, tech leads |
+| **Contenido** | Guía ~19K líneas, 116 templates, workflows, arquitectura |
+| **Audiencia** | Desarrolladores, DevOps, tech leads |
 
-### 2. Claude Cowork Guide (repo dédié)
+### 2. Claude Cowork Guide (repo dedicado)
 
-**Pour qui**: Knowledge workers utilisant Claude Desktop (non-devs)
+**Para quién**: Knowledge workers que usan Claude Desktop (no-devs)
 
-| Aspect | Détails |
-|--------|---------|
+| Aspecto | Detalles |
+|---------|----------|
 | **GitHub** | https://github.com/FlorianBruniaux/claude-cowork-guide |
 | **Local** | `/Users/florianbruniaux/Sites/perso/claude-cowork-guide/` |
-| **Contenu** | 6 guides, 67 prompts, 5 workflows, cheatsheet, FAQ |
-| **Audience** | Non-devs, assistants, managers, knowledge workers |
+| **Contenido** | 6 guías, 67 prompts, 5 workflows, cheatsheet, FAQ |
+| **Audiencia** | No-devs, asistentes, managers, knowledge workers |
 
-**Migration**: Le dossier `cowork/` a été migré du repo principal vers ce repo dédié (v1.0.0, commit 7a686a8).
+**Migración**: La carpeta `cowork/` fue migrada del repo principal a este repo dedicado (v1.0.0, commit 7a686a8).
 
 ### 3. Code Landing Site
 
-**Pour qui**: Visiteurs découvrant le guide Code
+**Para quién**: Visitantes que descubren la guía Code
 
-| Aspect | Détails |
-|--------|---------|
+| Aspecto | Detalles |
+|---------|----------|
 | **Local** | `/Users/florianbruniaux/Sites/perso/claude-code-ultimate-guide-landing/` |
-| **Contenu** | Page marketing, badges, FAQ, quiz (274 questions) |
-| **Sync avec** | Guide principal (version, templates, guide lines) |
+| **Contenido** | Página de marketing, badges, FAQ, quiz (274 preguntas) |
+| **Sincronizado con** | Guía principal (versión, templates, líneas de la guía) |
 
 ### 4. Cowork Landing Site
 
-**Pour qui**: Visiteurs découvrant le guide Cowork
+**Para quién**: Visitantes que descubren la guía Cowork
 
-| Aspect | Détails |
-|--------|---------|
+| Aspecto | Detalles |
+|---------|----------|
 | **Local** | `/Users/florianbruniaux/Sites/perso/claude-cowork-guide-landing/` |
-| **Contenu** | Page marketing Cowork, prompts showcase |
-| **Sync avec** | Cowork guide (version, prompts count) |
+| **Contenido** | Página de marketing Cowork, showcase de prompts |
+| **Sincronizado con** | Guía Cowork (versión, cantidad de prompts) |
 
-### Synchronisation Inter-Repos
+### Sincronización Entre Repos
 
-**Déclencheurs de mise à jour multi-repos**:
+**Disparadores de actualización multi-repos**:
 
-| Changement | Repos à mettre à jour |
-|------------|----------------------|
-| Version bump (Guide Code) | 1. Guide Code, 2. Code Landing |
-| Templates ajoutés/supprimés | 1. Guide Code, 2. Code Landing |
-| Version bump (Cowork) | 1. Cowork Guide, 2. Cowork Landing |
-| Prompts ajoutés/supprimés | 1. Cowork Guide, 2. Cowork Landing |
-| Cross-links modifiés | Tous les 4 repos |
+| Cambio | Repos a actualizar |
+|--------|-------------------|
+| Bump de versión (Guide Code) | 1. Guide Code, 2. Code Landing |
+| Templates agregados/eliminados | 1. Guide Code, 2. Code Landing |
+| Bump de versión (Cowork) | 1. Cowork Guide, 2. Cowork Landing |
+| Prompts agregados/eliminados | 1. Cowork Guide, 2. Cowork Landing |
+| Cross-links modificados | Los 4 repos |
 
-**Scripts de vérification**:
+**Scripts de verificación**:
 
 ```bash
-# Vérifier sync Code Landing
+# Verificar sincronización del Code Landing
 ./scripts/check-landing-sync.sh
 
-# Vérifier sync Cowork
+# Verificar sincronización del Cowork
 cd ../claude-cowork-guide && ./scripts/check-version-sync.sh
 ```
 
-### Relations & Liens
+### Relaciones y Enlaces
 
 **Guide Code → Cowork Guide**:
-- `guide/cowork.md`: Summary avec liens vers repo dédié
-- `guide/README.md`: Table avec 6 liens vers guides Cowork
-- `machine-readable/reference.yaml`: 23 entrées pointant vers GitHub
+- `guide/cowork.md`: Resumen con enlaces al repo dedicado
+- `guide/README.md`: Tabla con 6 enlaces a guías Cowork
+- `machine-readable/reference.yaml`: 23 entradas apuntando a GitHub
 
 **Landing Code ↔ Landing Cowork**:
-- Cross-links bidirectionnels (hero, ecosystem, sections)
-- Navigation fluide entre les 2 audiences
+- Cross-links bidireccionales (hero, ecosistema, secciones)
+- Navegación fluida entre las 2 audiencias
 
-**Principe**: Séparation claire des audiences, navigation facilitée, synchronisation maintenue.
+**Principio**: Separación clara de audiencias, navegación facilitada, sincronización mantenida.
 
-### Historique de l'Écosystème
+### Historial del Ecosistema
 
-| Date | Événement | Commits |
-|------|-----------|---------|
-| 2026-01-19 | Création repo Cowork dédié v1.0.0 | 7a686a8 |
-| 2026-01-19 | MAJ README Guide Code → liens GitHub | 9a743cd |
-| 2026-01-20 | Suppression cowork/ du guide principal | 9a29ba4 |
-| 2026-01-20 | Sync Code Landing (v3.9.7, 66 templates) | 5b5ce62 |
+| Fecha | Evento | Commits |
+|-------|--------|---------|
+| 2026-01-19 | Creación del repo Cowork dedicado v1.0.0 | 7a686a8 |
+| 2026-01-19 | Actualización README Guide Code → enlaces GitHub | 9a743cd |
+| 2026-01-20 | Eliminación de cowork/ del guía principal | 9a29ba4 |
+| 2026-01-20 | Sincronización Code Landing (v3.9.7, 66 templates) | 5b5ce62 |
 | 2026-01-20 | Fix Cowork Landing (paths, README, UI) | cab83f5, af497b7, 539912b |
 
-**Résultat**: 7 commits, 4 repos synchronisés, -8,297 lignes (cleanup massif), écosystème opérationnel.
+**Resultado**: 7 commits, 4 repos sincronizados, -8,297 líneas (limpieza masiva), ecosistema operativo.
 
-## Research Resources
+## Recursos de Investigación
 
-**Perplexity Pro disponible**: Pour toute recherche nécessitant des sources fiables ou des informations récentes sur Claude Code, Anthropic, ou les pratiques de développement assisté par IA:
-- Demande-moi de faire une recherche Perplexity (plus efficace que WebSearch basique)
-- Je te fournirai les résultats avec les sources
-- Utile pour: nouvelles features Claude Code, best practices communauté, comparaisons d'outils, documentation officielle mise à jour
+**Perplexity Pro disponible**: Para cualquier investigación que requiera fuentes confiables o información reciente sobre Claude Code, Anthropic, o prácticas de desarrollo asistido por IA:
+- Pídeme hacer una búsqueda en Perplexity (más eficiente que WebSearch básico)
+- Te proporcionaré los resultados con las fuentes
+- Útil para: nuevas features de Claude Code, mejores prácticas de la comunidad, comparaciones de herramientas, documentación oficial actualizada
 
-## Claude Code Releases Tracking
+## Seguimiento de Releases de Claude Code
 
-Ce repo maintient un historique condensé des releases officielles de Claude Code.
+Este repo mantiene un historial condensado de las releases oficiales de Claude Code.
 
-### Fichiers
+### Archivos
 
-| Fichier | Rôle |
-|---------|------|
-| `machine-readable/claude-code-releases.yaml` | Source de vérité (YAML) |
-| `guide/claude-code-releases.md` | Version lisible (Markdown) |
-| `scripts/update-cc-releases.sh` | Script de vérification des nouvelles versions |
+| Archivo | Rol |
+|---------|-----|
+| `machine-readable/claude-code-releases.yaml` | Fuente de verdad (YAML) |
+| `guide/claude-code-releases.md` | Versión legible (Markdown) |
+| `scripts/update-cc-releases.sh` | Script de verificación de nuevas versiones |
 
-### Vérifier les nouvelles versions
+### Verificar Nuevas Versiones
 
 ```bash
 ./scripts/update-cc-releases.sh
 ```
 
-Le script:
-1. Fetch le CHANGELOG officiel depuis GitHub
-2. Compare avec notre version trackée
-3. Affiche les nouvelles releases à condenser
+El script:
+1. Obtiene el CHANGELOG oficial desde GitHub
+2. Compara con nuestra versión rastreada
+3. Muestra las nuevas releases a condensar
 
-### Workflow de mise à jour
+### Flujo de Trabajo de Actualización
 
-1. **Vérifier**: `./scripts/update-cc-releases.sh`
-2. **MAJ YAML**: Ajouter nouvelle entrée dans `claude-code-releases.yaml`
-   - Mettre à jour `latest` et `updated`
-   - Ajouter l'entrée dans `releases` (condensée: 2-4 highlights max)
-   - Ajouter aux `breaking_summary` si applicable
-   - Ajouter aux `milestones` si feature majeure
-3. **MAJ Markdown**: Mettre à jour `claude-code-releases.md` en cohérence
-4. **Landing sync**: `./scripts/check-landing-sync.sh`
+1. **Verificar**: `./scripts/update-cc-releases.sh`
+2. **Actualizar YAML**: Agregar nueva entrada en `claude-code-releases.yaml`
+   - Actualizar `latest` y `updated`
+   - Agregar la entrada en `releases` (condensada: 2-4 highlights máximo)
+   - Agregar a `breaking_summary` si aplica
+   - Agregar a `milestones` si es una feature importante
+3. **Actualizar Markdown**: Actualizar `claude-code-releases.md` de forma coherente
+4. **Sincronización del Landing**: `./scripts/check-landing-sync.sh`
 5. **Commit**: `docs: update Claude Code releases (vX.Y.Z)`
 
-### Format des entrées YAML
+### Formato de Entradas YAML
 
 ```yaml
 - version: "2.1.13"
   date: "2026-01-20"
   highlights:
-    - "Feature principale"
-    - "Autre feature notable"
+    - "Feature principal"
+    - "Otra feature notable"
   breaking:
-    - "Description du breaking change (si applicable)"
+    - "Descripción del breaking change (si aplica)"
 ```
 
-## Resource Evaluation Workflow
+## Flujo de Trabajo de Evaluación de Recursos
 
-External resources (articles, videos, discussions) are evaluated before integration into the guide.
+Los recursos externos (artículos, videos, discusiones) se evalúan antes de integrarlos en la guía.
 
-### Process
+### Proceso
 
-1. **Research**: Initial Perplexity search → Save prompt + results in `claudedocs/resource-evaluations/` (private)
-1b. **Cross-reference**: Si ressource liée à Claude Code, vérifier les claims contre `https://code.claude.com/docs/llms-full.txt` (source officielle ~98KB)
-2. **Evaluation**: Systematic scoring (1-5) → Create evaluation file in `docs/resource-evaluations/` (tracked)
-3. **Challenge**: Technical review by agent to ensure objectivity
-4. **Decision**: Integrate (score 3+), mention (score 2), or reject (score 1)
+1. **Investigación**: Búsqueda inicial en Perplexity → Guardar prompt + resultados en `claudedocs/resource-evaluations/` (privado)
+1b. **Verificación cruzada**: Si el recurso está relacionado con Claude Code, verificar las afirmaciones contra `https://code.claude.com/docs/llms-full.txt` (fuente oficial ~98KB)
+2. **Evaluación**: Puntuación sistemática (1-5) → Crear archivo de evaluación en `docs/resource-evaluations/` (rastreado)
+3. **Cuestionamiento**: Revisión técnica por agente para asegurar objetividad
+4. **Decisión**: Integrar (puntuación 3+), mencionar (puntuación 2), o rechazar (puntuación 1)
 
-### File Organization
+### Organización de Archivos
 
-| Location | Content | Tracking |
-|----------|---------|----------|
-| `docs/resource-evaluations/` | Final evaluations (68 files) | ✅ Git tracked (public) |
-| `claudedocs/resource-evaluations/` | Working docs, prompts, private audits | ❌ Gitignored (private) |
+| Ubicación | Contenido | Seguimiento |
+|-----------|-----------|-------------|
+| `docs/resource-evaluations/` | Evaluaciones finales (68 archivos) | Git rastreado (público) |
+| `claudedocs/resource-evaluations/` | Documentos de trabajo, prompts, auditorías privadas | En gitignore (privado) |
 
-### Scoring Grid
+### Grilla de Puntuación
 
-| Score | Action |
-|-------|--------|
-| 5 | Critical - Integrate immediately (<24h) |
-| 4 | High Value - Integrate within 1 week |
-| 3 | Moderate - Integrate when time available |
-| 2 | Marginal - Minimal mention or skip |
-| 1 | Low - Reject |
+| Puntuación | Acción |
+|------------|--------|
+| 5 | Crítico - Integrar inmediatamente (<24h) |
+| 4 | Alto Valor - Integrar dentro de 1 semana |
+| 3 | Moderado - Integrar cuando haya tiempo disponible |
+| 2 | Marginal - Mención mínima u omitir |
+| 1 | Bajo - Rechazar |
 
-See full methodology: [`docs/resource-evaluations/README.md`](docs/resource-evaluations/README.md)
+Ver metodología completa: [`docs/resource-evaluations/README.md`](docs/resource-evaluations/README.md)
 
-## Quick Lookups
+## Consultas Rápidas
 
-For answering questions about Claude Code:
-0. **Doc officielle Anthropic (LLM-optimized)**: `https://code.claude.com/docs/llms.txt` (index ~65 pages) ou `https://code.claude.com/docs/llms-full.txt` (doc complète ~98KB) pour les faits officiels
-1. Search `machine-readable/reference.yaml` first (has line numbers to full guide)
-2. Use those line numbers to read relevant sections from `guide/ultimate-guide.md`
-3. Check `examples/` for ready-to-use templates
-4. Check `guide/claude-code-releases.md` for recent features/changes
-5. Si info manquante ou incertaine → demander une recherche Perplexity (communauté, comparaisons, retours)
+Para responder preguntas sobre Claude Code:
+0. **Doc oficial de Anthropic (optimizada para LLM)**: `https://code.claude.com/docs/llms.txt` (índice ~65 páginas) o `https://code.claude.com/docs/llms-full.txt` (doc completa ~98KB) para los datos oficiales
+1. Buscar primero en `machine-readable/reference.yaml` (tiene números de línea hacia la guía completa)
+2. Usar esos números de línea para leer las secciones relevantes de `guide/ultimate-guide.md`
+3. Revisar `examples/` para templates listos para usar
+4. Revisar `guide/claude-code-releases.md` para features/cambios recientes
+5. Si falta información o hay incertidumbre → pedir una búsqueda en Perplexity (comunidad, comparaciones, opiniones)

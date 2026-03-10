@@ -1,72 +1,72 @@
 ---
 name: pr
-description: "Analyze changes, detect scope issues, and create a well-structured PR"
+description: "Analizar cambios, detectar problemas de alcance y crear un PR bien estructurado"
 ---
 
-# Create Pull Request
+# Crear Pull Request
 
-Analyze changes, detect scope issues, and create a well-structured PR following project conventions.
+Analiza cambios, detecta problemas de alcance y crea un PR bien estructurado siguiendo las convenciones del proyecto.
 
-## Process
+## Proceso
 
-1. **Analyze Changes**: Calculate complexity score from files, commits, and directories
-2. **Detect Scope Issues**: Warn if PR is too large or mixes unrelated changes
-3. **Suggest Split**: If needed, group commits by scope and propose separate PRs
-4. **Collect Info**: Ask for type, target branch, draft status, labels
-5. **Generate Content**: Create TLDR + description + checklist
-6. **Create PR**: Execute `gh pr create` with proper formatting
-7. **Remind Follow-up**: Display post-PR checklist (SonarQube, Claude Review)
+1. **Analizar Cambios**: Calcula el puntaje de complejidad a partir de archivos, commits y directorios
+2. **Detectar Problemas de Alcance**: Advierte si el PR es muy grande o mezcla cambios no relacionados
+3. **Sugerir División**: Si es necesario, agrupa commits por alcance y propone PRs separados
+4. **Recopilar Info**: Pregunta por tipo, rama destino, estado de borrador, etiquetas
+5. **Generar Contenido**: Crea TLDR + descripción + checklist
+6. **Crear PR**: Ejecuta `gh pr create` con formato apropiado
+7. **Recordar Seguimiento**: Muestra checklist post-PR (SonarQube, Claude Review)
 
-## Complexity Score
+## Puntaje de Complejidad
 
-Calculate PR complexity to detect if split is needed:
+Calcula la complejidad del PR para detectar si se necesita dividir:
 
-| Criterion | Weight | Description |
-|-----------|--------|-------------|
-| Code files | x2 | `*.ts, *.tsx` (excluding tests) |
-| Test files | x0.5 | `*.test.ts, *.spec.ts` |
-| Config files | x1 | `*.json, *.yml, *.md` |
-| Directories | x3 | Distinct `src/*` directories |
-| Commits | x1 | Number of commits |
+| Criterio | Peso | Descripción |
+|----------|------|-------------|
+| Archivos de código | x2 | `*.ts, *.tsx` (excluyendo tests) |
+| Archivos de test | x0.5 | `*.test.ts, *.spec.ts` |
+| Archivos de config | x1 | `*.json, *.yml, *.md` |
+| Directorios | x3 | Directorios `src/*` distintos |
+| Commits | x1 | Número de commits |
 
-**Thresholds**: 0-15 ✅ Normal | 16-25 ⚠️ Large | 26+ 🔴 Split recommended
+**Umbrales**: 0-15 ✅ Normal | 16-25 ⚠️ Grande | 26+ 🔴 Se recomienda dividir
 
-## Scope Coherence
+## Coherencia del Alcance
 
-| Pattern | Verdict |
-|---------|---------|
-| Single scope | ✅ OK |
-| Related scopes (sessions + calendar) | ✅ OK |
-| Unrelated scopes (payments + auth) | 🔴 Split |
-| feat + fix same scope | ✅ OK |
-| feat + fix different scopes | 🔴 Split |
+| Patrón | Veredicto |
+|--------|-----------|
+| Alcance único | ✅ OK |
+| Alcances relacionados (sessions + calendar) | ✅ OK |
+| Alcances no relacionados (payments + auth) | 🔴 Dividir |
+| feat + fix mismo alcance | ✅ OK |
+| feat + fix alcances diferentes | 🔴 Dividir |
 
-## Split Suggestion Format
+## Formato de Sugerencia de División
 
-When split is recommended, display:
+Cuando se recomienda dividir, mostrar:
 
 ```
-🔴 Scope trop large (score: 32)
+🔴 Alcance demasiado grande (puntaje: 32)
 
-Commits par scope :
-├── payments (5 commits, 8 fichiers)
+Commits por alcance:
+├── payments (5 commits, 8 archivos)
 │   ├── feat(payments): add Stripe checkout
 │   └── fix(payments): handle currency
 │
-└── notifications (3 commits, 6 fichiers)
+└── notifications (3 commits, 6 archivos)
     └── feat(notifications): add email templates
 
-💡 Suggestion :
-1. PR #1 : feature/payments-stripe → Commits payments
-2. PR #2 : feature/notifications → Commits notifications
+💡 Sugerencia:
+1. PR #1: feature/payments-stripe → Commits payments
+2. PR #2: feature/notifications → Commits notifications
 
-Options :
-[A] Continuer avec une seule PR (non recommandé)
-[B] Découper (semi-auto - commandes git fournies)
-[C] Voir détail fichiers
+Opciones:
+[A] Continuar con un solo PR (no recomendado)
+[B] Dividir (semi-auto - comandos git proporcionados)
+[C] Ver detalle de archivos
 ```
 
-**Semi-auto split** provides copy-paste commands:
+**División semi-auto** proporciona comandos para copiar y pegar:
 ```bash
 git checkout develop
 git checkout -b feature/payments-stripe
@@ -74,28 +74,28 @@ git cherry-pick abc1234 def5678
 git push -u origin feature/payments-stripe
 ```
 
-## Questions to Ask
+## Preguntas a Realizar
 
-1. **Type**: feature | fix | tech | docs | security
-2. **Target Branch**: Show recent branches (develop, main, others)
-3. **Draft**: Yes (WIP) | No (ready for review)
-4. **Labels**: Based on type + optional (breaking-change, security)
+1. **Tipo**: feature | fix | tech | docs | security
+2. **Rama Destino**: Mostrar ramas recientes (develop, main, otras)
+3. **Borrador**: Sí (WIP) | No (listo para revisión)
+4. **Etiquetas**: Basadas en tipo + opcionales (breaking-change, security)
 
-## PR Title Format
+## Formato del Título del PR
 
 ```
 <type>(<scope>): <description>
 ```
 
-Examples:
+Ejemplos:
 - `feat(payments): add Stripe checkout integration`
 - `fix(sessions): resolve timezone calculation bug`
 
-## PR Body Template
+## Plantilla del Cuerpo del PR
 
 ```markdown
 ## TLDR
-<!-- 2 lines max - Executive summary -->
+<!-- 2 líneas máximo - Resumen ejecutivo -->
 
 ---
 
@@ -103,18 +103,18 @@ Examples:
 {Feature | Fix | Tech | Docs | Security}
 
 ## Description
-{Context and changes}
+{Contexto y cambios}
 
 ## Technical Changes
-{List of main modifications}
+{Lista de principales modificaciones}
 
 ## Tests
-- [ ] Unit tests added/passing
-- [ ] Manual testing completed
+- [ ] Tests unitarios agregados/pasando
+- [ ] Pruebas manuales completadas
 
 ## Checklist
-- [ ] Code follows conventions
-- [ ] No console.log left
+- [ ] El código sigue las convenciones
+- [ ] No quedaron console.log
 - [ ] Types OK (`pnpm typecheck`)
 
 ---
@@ -124,19 +124,19 @@ Examples:
 Co-Authored-By: Claude <noreply@anthropic.com>
 ```
 
-## Available Labels
+## Etiquetas Disponibles
 
-| Label | Color | Use When |
-|-------|-------|----------|
-| `feature` | 🟢 | New functionality |
-| `fix` | 🔴 | Bug fix |
-| `tech` | 🔵 | Refactoring, tech debt |
-| `docs` | 📘 | Documentation only |
-| `security` | 🟣 | Security fix |
-| `breaking-change` | ⚫ | Breaking changes |
-| `WIP` | 🟡 | Work in progress (draft) |
+| Etiqueta | Color | Cuándo Usarla |
+|----------|-------|---------------|
+| `feature` | 🟢 | Nueva funcionalidad |
+| `fix` | 🔴 | Corrección de bug |
+| `tech` | 🔵 | Refactorización, deuda técnica |
+| `docs` | 📘 | Solo documentación |
+| `security` | 🟣 | Corrección de seguridad |
+| `breaking-change` | ⚫ | Cambios que rompen compatibilidad |
+| `WIP` | 🟡 | Trabajo en progreso (borrador) |
 
-## Commands to Execute
+## Comandos a Ejecutar
 
 ```bash
 # 1. Get base branch (usually develop)
@@ -164,32 +164,32 @@ gh pr create \
   --draft  # if WIP
 ```
 
-## Post-PR Output
+## Salida Post-PR
 
-After PR creation, ALWAYS display:
+Después de la creación del PR, SIEMPRE mostrar:
 
 ```
-✅ PR créée : https://github.com/org/repo/pull/XXX
+✅ PR creado: https://github.com/org/repo/pull/XXX
 
-📋 Prochaines étapes automatiques :
-   • SonarQube analysera la qualité du code (bugs, vulnérabilités, code smells)
-   • Claude Code Review fournira un feedback IA sur votre PR
+📋 Próximos pasos automáticos:
+   • SonarQube analizará la calidad del código (bugs, vulnerabilidades, code smells)
+   • Claude Code Review proporcionará feedback de IA sobre tu PR
 
-⏳ Pensez à surveiller ces analyses dans les prochaines minutes.
-   Si des problèmes sont détectés, corrigez-les avant de demander une review humaine.
+⏳ Recuerda monitorear estos análisis en los próximos minutos.
+   Si se detectan problemas, corrígelos antes de solicitar una revisión humana.
 ```
 
-## Edge Cases
+## Casos Límite
 
-| Situation | Behavior |
-|-----------|----------|
-| No scope in commits | Analyze by directories |
-| Non-conventional commits | Warn + ask type manually |
-| No commits (same as base) | Error: "Aucun changement" |
-| Single commit | Use commit message as title |
-| Merge commits | Ignore (`--no-merges`) |
+| Situación | Comportamiento |
+|-----------|----------------|
+| Sin scope en commits | Analizar por directorios |
+| Commits no convencionales | Advertir + preguntar tipo manualmente |
+| Sin commits (igual que base) | Error: "Sin cambios" |
+| Un solo commit | Usar mensaje del commit como título |
+| Merge commits | Ignorar (`--no-merges`) |
 
-## Usage
+## Uso
 
 ```
 /pr
@@ -197,4 +197,4 @@ After PR creation, ALWAYS display:
 /pr --draft
 ```
 
-Target: $ARGUMENTS (optional: --base, --draft)
+Objetivo: $ARGUMENTS (opcional: --base, --draft)

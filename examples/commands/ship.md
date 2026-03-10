@@ -1,24 +1,24 @@
 ---
 name: ship
-description: "Comprehensive pre-deployment verification to ensure release readiness"
+description: "Verificación integral pre-despliegue para asegurar que el release está listo"
 ---
 
-# Ship Command - Pre-Deploy Checklist
+# Comando Ship - Checklist Pre-Despliegue
 
-Comprehensive pre-deployment verification to ensure release readiness.
+Verificación integral pre-despliegue para asegurar que el release está listo.
 
-## Purpose
+## Propósito
 
-Run before every production deployment to verify:
-- Code quality gates
-- Test coverage
-- Security checks
-- Documentation updates
-- Environment readiness
+Ejecutar antes de cada despliegue a producción para verificar:
+- Gates de calidad de código
+- Cobertura de tests
+- Verificaciones de seguridad
+- Actualizaciones de documentación
+- Preparación del entorno
 
-## Pre-Deploy Checklist
+## Checklist Pre-Despliegue
 
-### 🔴 Blockers (Must Pass)
+### 🔴 Bloqueadores (Deben Pasar)
 
 ```bash
 # 1. All tests passing
@@ -36,7 +36,7 @@ npm run build 2>/dev/null || pnpm build 2>/dev/null
 grep -rn "API_KEY=\|SECRET=\|PASSWORD=" --include="*.{ts,js,json}" . 2>/dev/null | grep -v node_modules | grep -v ".env.example"
 ```
 
-### 🟠 High Priority (Should Pass)
+### 🟠 Prioridad Alta (Deberían Pasar)
 
 ```bash
 # 5. Security audit
@@ -53,7 +53,7 @@ grep -rn "TODO\|FIXME\|XXX\|HACK" --include="*.{ts,js}" src/ 2>/dev/null | head 
 [ -d "migrations" ] && echo "Migrations: $(ls migrations | wc -l) total"
 ```
 
-### 🟡 Recommended (Nice to Have)
+### 🟡 Recomendado (Bueno Tenerlo)
 
 ```bash
 # 9. Documentation updated
@@ -66,65 +66,65 @@ cat package.json | jq -r '.version' 2>/dev/null || echo "Check version manually"
 [ -f ".env.example" ] && echo "✅ .env.example exists" || echo "⚠️ Missing .env.example"
 ```
 
-## Output Format
+## Formato de Salida
 
 ---
 
-### 🚀 Ship Readiness Report
+### 🚀 Reporte de Preparación para Envío
 
-**Branch**: [current branch]
-**Commit**: [HEAD short hash]
-**Target**: [production/staging]
-**Timestamp**: [date/time]
+**Rama**: [rama actual]
+**Commit**: [hash corto de HEAD]
+**Destino**: [producción/staging]
+**Timestamp**: [fecha/hora]
 
-### Blockers (Must Fix Before Deploy)
+### Bloqueadores (Deben Corregirse Antes del Despliegue)
 
-| Check | Status | Details |
-|-------|--------|---------|
-| Tests | ✅/❌ | X passed, Y failed |
-| TypeScript | ✅/❌ | X errors |
-| Lint | ✅/❌ | X warnings, Y errors |
-| Build | ✅/❌ | Success/Failed |
-| Secrets | ✅/❌ | X potential leaks |
+| Verificación | Estado | Detalles |
+|-------------|--------|----------|
+| Tests | ✅/❌ | X pasaron, Y fallaron |
+| TypeScript | ✅/❌ | X errores |
+| Lint | ✅/❌ | X advertencias, Y errores |
+| Build | ✅/❌ | Exitoso/Falló |
+| Secretos | ✅/❌ | X posibles fugas |
 
-### High Priority
+### Prioridad Alta
 
-| Check | Status | Action |
-|-------|--------|--------|
-| Security Audit | ⚠️/✅ | X vulnerabilities |
-| Console Logs | ⚠️/✅ | X found in src/ |
-| TODOs | ⚠️/✅ | X critical TODOs |
-| Migrations | ⚠️/✅ | X pending |
+| Verificación | Estado | Acción |
+|-------------|--------|--------|
+| Auditoría de Seguridad | ⚠️/✅ | X vulnerabilidades |
+| Console Logs | ⚠️/✅ | X encontrados en src/ |
+| TODOs | ⚠️/✅ | X TODOs críticos |
+| Migraciones | ⚠️/✅ | X pendientes |
 
-### Recommended
+### Recomendado
 
-| Check | Status | Note |
-|-------|--------|------|
-| Docs Updated | ⚠️/✅ | CHANGELOG updated |
-| Version Bumped | ⚠️/✅ | Current: X.Y.Z |
-| Env Documented | ⚠️/✅ | .env.example present |
+| Verificación | Estado | Nota |
+|-------------|--------|------|
+| Docs Actualizados | ⚠️/✅ | CHANGELOG actualizado |
+| Versión Incrementada | ⚠️/✅ | Actual: X.Y.Z |
+| Env Documentado | ⚠️/✅ | .env.example presente |
 
-### 📊 Summary
+### 📊 Resumen
 
 ```
-🔴 Blockers:    X/5 passed
-🟠 High:        X/4 passed
-🟡 Recommended: X/3 passed
-─────────────────────────
-Overall:        [READY TO SHIP / NOT READY]
+🔴 Bloqueadores:    X/5 pasaron
+🟠 Alta:            X/4 pasaron
+🟡 Recomendado:     X/3 pasaron
+─────────────────────────────
+General:            [LISTO PARA ENVIAR / NO LISTO]
 ```
 
-### 🎯 Action Items
+### 🎯 Elementos de Acción
 
-1. [Most critical fix needed]
-2. [Second priority]
-3. [Third priority]
+1. [Corrección más crítica necesaria]
+2. [Segunda prioridad]
+3. [Tercera prioridad]
 
 ---
 
-## Environment-Specific Checks
+## Verificaciones Específicas por Entorno
 
-### Production Deploy
+### Despliegue a Producción
 
 ```bash
 # Verify production env vars
@@ -137,7 +137,7 @@ grep -rn "DEBUG=true\|NODE_ENV=development" .env* 2>/dev/null
 grep -rn "localhost\|127\.0\.0\.1" --include="*.{ts,js,json}" src/ 2>/dev/null | grep -v test | head -5
 ```
 
-### Staging Deploy
+### Despliegue a Staging
 
 ```bash
 # Staging-specific checks
@@ -147,9 +147,9 @@ grep -rn "localhost\|127\.0\.0\.1" --include="*.{ts,js,json}" src/ 2>/dev/null |
 grep -rn "FEATURE_FLAG\|ENABLE_" .env* 2>/dev/null
 ```
 
-## CI/CD Integration
+## Integración con CI/CD
 
-Add to your pipeline:
+Agrega a tu pipeline:
 
 ```yaml
 # GitHub Actions example
@@ -167,9 +167,9 @@ ship-check:
         npm audit --audit-level=high
 ```
 
-## Post-Deploy Verification
+## Verificación Post-Despliegue
 
-After deployment, verify:
+Después del despliegue, verificar:
 
 ```bash
 # 1. Health check
@@ -182,9 +182,9 @@ curl -s https://your-app.com/version | jq .
 npm run test:smoke 2>/dev/null || echo "Run smoke tests manually"
 ```
 
-## Rollback Preparation
+## Preparación de Rollback
 
-Before shipping, ensure you can rollback:
+Antes de enviar, asegúrate de poder hacer rollback:
 
 ```bash
 # Note current production tag
@@ -198,40 +198,40 @@ git describe --tags --abbrev=0
 # Rails: rails db:rollback (dry-run)
 ```
 
-## Usage
+## Uso
 
-**Full checklist:**
+**Checklist completo:**
 ```
 /ship
 ```
 
-**Production deploy:**
+**Despliegue a producción:**
 ```
 /ship --production
 ```
 
-**Quick check (blockers only):**
+**Verificación rápida (solo bloqueadores):**
 ```
 /ship --quick
 ```
 
-**With specific target:**
+**Con destino específico:**
 ```
 /ship --target=staging
 ```
 
-## Tips
+## Consejos
 
-1. **Run early, run often**: Don't wait until deploy day
-2. **Automate in CI**: Make blockers fail the pipeline
-3. **Team agreement**: Define what's a blocker vs warning
-4. **Document exceptions**: If skipping a check, note why
-5. **Monitor after deploy**: Ship is not done until monitoring confirms success
+1. **Ejecuta temprano, ejecuta seguido**: No esperes hasta el día del despliegue
+2. **Automatiza en CI**: Haz que los bloqueadores fallen el pipeline
+3. **Acuerdo del equipo**: Define qué es un bloqueador vs advertencia
+4. **Documenta excepciones**: Si omites una verificación, anota por qué
+5. **Monitorea después del despliegue**: El envío no está completo hasta que el monitoreo confirme éxito
 
-## Related Commands
+## Comandos Relacionados
 
-- `/release-notes` - Generate changelog and announcements
-- `/validate-changes` - LLM-based code review
-- `/security` - Deep security audit
+- `/release-notes` - Generar changelog y anuncios
+- `/validate-changes` - Revisión de código basada en LLM
+- `/security` - Auditoría profunda de seguridad
 
 $ARGUMENTS

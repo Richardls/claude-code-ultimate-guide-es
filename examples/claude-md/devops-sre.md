@@ -1,20 +1,20 @@
 ---
-title: "DevOps/SRE CLAUDE.md Template"
-description: "CLAUDE.md configuration for infrastructure projects and SRE workflows"
+title: "Plantilla CLAUDE.md para DevOps/SRE"
+description: "Configuración de CLAUDE.md para proyectos de infraestructura y flujos de trabajo SRE"
 tags: [claude-md, template, devops, ci-cd, observability]
 ---
 
-# DevOps/SRE CLAUDE.md Template
+# Plantilla CLAUDE.md para DevOps/SRE
 
-A CLAUDE.md configuration optimized for infrastructure projects and SRE workflows.
+Una configuración de CLAUDE.md optimizada para proyectos de infraestructura y flujos de trabajo SRE.
 
-## Usage
+## Uso
 
-Copy this content to your project's `CLAUDE.md` file and customize the sections marked with `[brackets]`.
+Copia este contenido al archivo `CLAUDE.md` de tu proyecto y personaliza las secciones marcadas con `[corchetes]`.
 
 ---
 
-## Template
+## Plantilla
 
 ```markdown
 # DevOps/SRE Project Configuration
@@ -120,11 +120,11 @@ Use the FIRE framework for all infrastructure issues:
 
 ---
 
-## Customization Guide
+## Guía de Personalización
 
-### For Kubernetes-Heavy Teams
+### Para Equipos Enfocados en Kubernetes
 
-Add to "Common Contexts":
+Agrega a "Common Contexts":
 ```markdown
 ### Critical Pods
 - `payment-api`: Direct revenue impact, max 30s downtime
@@ -136,9 +136,9 @@ Add to "Common Contexts":
 - auth-service: min 2, max 5, scale on connections
 ```
 
-### For Terraform-Heavy Teams
+### Para Equipos Enfocados en Terraform
 
-Add section:
+Agrega esta sección:
 ```markdown
 ## Terraform Conventions
 - State backend: [S3 bucket / GCS bucket]
@@ -152,9 +152,9 @@ Add section:
 - Outputs: Always export ARN, ID, name
 ```
 
-### For Multi-Cloud Teams
+### Para Equipos Multi-Cloud
 
-Add to "Environment":
+Agrega a "Environment":
 ```markdown
 ### Cloud Credentials
 - AWS: Profile `company-prod` / `company-staging`
@@ -169,9 +169,9 @@ Add to "Environment":
 
 ---
 
-## Integration with Agents
+## Integración con Agentes
 
-Pair this CLAUDE.md with the DevOps/SRE agent:
+Combina este CLAUDE.md con el agente DevOps/SRE:
 
 ```json
 {
@@ -184,12 +184,12 @@ Pair this CLAUDE.md with the DevOps/SRE agent:
 }
 ```
 
-Then invoke with: `@sre investigate this pod crash`
+Luego invócalo con: `@sre investigate this pod crash`
 
 ---
 
-## See Also
+## Ver También
 
-- [DevOps & SRE Guide](../../guide/devops-sre.md) — Complete FIRE framework documentation
-- [DevOps Agent](../agents/devops-sre.md) — Agent persona for infrastructure tasks
-- [Security Hardening](../../guide/security-hardening.md) — Security best practices
+- [Guía de DevOps & SRE](../../guide/devops-sre.md) — Documentación completa del framework FIRE
+- [Agente DevOps](../agents/devops-sre.md) — Persona de agente para tareas de infraestructura
+- [Endurecimiento de Seguridad](../../guide/security-hardening.md) — Mejores prácticas de seguridad

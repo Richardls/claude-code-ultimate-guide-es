@@ -1,8 +1,8 @@
-# Newsletter Template
+# Plantilla de Newsletter
 
-Target: ~500 words. Structured sections with depth.
+Objetivo: ~500 palabras. Secciones estructuradas con profundidad.
 
-## FR Template
+## Plantilla FR
 
 ```markdown
 # {title_fr}
@@ -26,7 +26,7 @@ Target: ~500 words. Structured sections with depth.
 [Guide complet]({landing_url}) | [GitHub]({github_url})
 ```
 
-## EN Template
+## Plantilla EN
 
 ```markdown
 # {title_en}
@@ -50,11 +50,11 @@ Target: ~500 words. Structured sections with depth.
 [Full guide]({landing_url}) | [GitHub]({github_url})
 ```
 
-## Field Rules
+## Reglas de campos
 
-### title (max 80 chars)
+### title (máx 80 caracteres)
 
-Version or week framing, descriptive.
+Enmarcado por versión o semana, descriptivo.
 
 ```
 FR: "Guide v3.20.5 : Reference visuelle enrichie"
@@ -64,9 +64,9 @@ FR: "Semaine du 27 janvier : 4 releases, 9 patterns avances"
 EN: "Week of January 27: 4 releases, 9 advanced patterns"
 ```
 
-### intro_paragraph (2-3 sentences, max 150 words)
+### intro_paragraph (2-3 oraciones, máx 150 palabras)
 
-What happened and why it matters. No hype.
+Qué pasó y por qué importa. Sin exageraciones.
 
 ```
 FR: "La version 3.20.5 du Claude Code Ultimate Guide ajoute 4 nouveaux
@@ -78,9 +78,9 @@ diagrams to the visual reference. The guide now contains 20 diagrams
 covering TDD, security, and learning workflows."
 ```
 
-### highlights_section (bullet list, 3-5 items)
+### highlights_section (lista con viñetas, 3-5 elementos)
 
-Top scored entries, transformed. Each bullet: 1-2 sentences max.
+Entradas con mayor puntuación, transformadas. Cada viñeta: 1-2 oraciones máximo.
 
 ```
 FR:
@@ -96,14 +96,14 @@ EN:
 - **Secret Exposure Timeline**: Emergency actions by time window (15min/1h/24h)
 ```
 
-### detail_section (1-2 paragraphs, max 200 words)
+### detail_section (1-2 párrafos, máx 200 palabras)
 
-Expand on the most interesting highlight. Provide context, explain what the user gains.
-Credit sources if applicable.
+Expandir sobre el destacado más interesante. Proporcionar contexto, explicar qué gana el usuario.
+Acreditar fuentes si corresponde.
 
-### takeaway (1-2 sentences)
+### takeaway (1-2 oraciones)
 
-Single actionable insight or summary.
+Una sola conclusión accionable o resumen.
 
 ```
 FR: "Si vous apprenez mieux en visuel, les 20 diagrammes du guide couvrent
@@ -113,12 +113,12 @@ EN: "If you're a visual learner, the guide's 20 diagrams now cover the most
 common workflows, from TDD to incident management."
 ```
 
-## Constraints
+## Restricciones
 
-- Total: 400-600 words
-- Emoji budget: 2-3 (section headers only)
-- No hype words
+- Total: 400-600 palabras
+- Presupuesto de emojis: 2-3 (solo en encabezados de sección)
+- Sin palabras exageradas
 - FR: vouvoiement
 - EN: American English
-- Both links (landing + GitHub) in footer
-- Credit all named sources
+- Ambos enlaces (landing + GitHub) en el pie
+- Acreditar todas las fuentes nombradas

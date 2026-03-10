@@ -1,428 +1,428 @@
 ---
-title: "Plan-Driven Development"
-description: "Use /plan mode for non-trivial tasks to explore and propose implementation plans"
+title: "Desarrollo Guiado por Plan"
+description: "Usa el modo /plan para tareas no triviales para explorar y proponer planes de implementación"
 tags: [workflow, guide, architecture]
 ---
 
-# Plan-Driven Development
+# Desarrollo Guiado por Plan
 
-> **Confidence**: Tier 1 — Based on Claude Code's native /plan mode functionality.
+> **Confianza**: Tier 1 — Basado en la funcionalidad nativa del modo /plan de Claude Code.
 
-Use `/plan` mode for anything non-trivial. Claude explores the codebase (read-only), then proposes an implementation plan for your approval.
+Usa el modo `/plan` para cualquier cosa no trivial. Claude explora el codebase (solo lectura), luego propone un plan de implementación para tu aprobación.
 
 ---
 
-## Table of Contents
+## Tabla de Contenidos
 
 1. [TL;DR](#tldr)
-2. [The /plan Workflow](#the-plan-workflow)
-3. [When to Use](#when-to-use)
-4. [Plan File Structure](#plan-file-structure)
-5. [Integration with Other Workflows](#integration-with-other-workflows)
-6. [Tips](#tips)
-7. [Advanced: Custom Markdown Plans (Boris Tane Pattern)](#advanced-custom-markdown-plans-boris-tane-pattern)
-8. [See Also](#see-also)
+2. [El Flujo de Trabajo /plan](#el-flujo-de-trabajo-plan)
+3. [Cuándo Usar](#cuándo-usar)
+4. [Estructura del Archivo de Plan](#estructura-del-archivo-de-plan)
+5. [Integración con Otros Flujos de Trabajo](#integración-con-otros-flujos-de-trabajo)
+6. [Consejos](#consejos)
+7. [Avanzado: Planes Markdown Personalizados (Patrón Boris Tane)](#avanzado-planes-markdown-personalizados-patrón-boris-tane)
+8. [Ver También](#ver-también)
 
 ---
 
 ## TL;DR
 
 ```
-1. Enter Plan Mode (Shift+Tab twice) or ask complex question
-2. Claude explores codebase (read-only)
-3. Claude writes plan to .claude/plans/
-4. You review and approve
-5. Claude executes
+1. Entra en Plan Mode (Shift+Tab dos veces) o haz una pregunta compleja
+2. Claude explora el codebase (solo lectura)
+3. Claude escribe el plan en .claude/plans/
+4. Tú revisas y apruebas
+5. Claude ejecuta
 ```
 
 ---
 
-## The /plan Workflow
+## El Flujo de Trabajo /plan
 
-### Step 1: Enter Plan Mode
+### Paso 1: Entrar en Plan Mode
 
-Toggle Plan Mode with `Shift+Tab` (press twice to cycle Normal → Auto-Accept → Plan):
+Activa Plan Mode con `Shift+Tab` (presiona dos veces para alternar Normal → Auto-Accept → Plan):
 ```
-# Press Shift+Tab twice to enter Plan Mode
-# (Plan Mode indicator appears in the UI)
-```
-
-Or ask a complex question that triggers plan mode automatically:
-```
-How should I refactor the authentication system to support OAuth?
+# Presiona Shift+Tab dos veces para entrar en Plan Mode
+# (El indicador de Plan Mode aparece en la UI)
 ```
 
-### Step 2: Claude Explores
+O haz una pregunta compleja que active el modo de plan automáticamente:
+```
+¿Cómo debería refactorizar el sistema de autenticación para soportar OAuth?
+```
 
-In plan mode, Claude:
-- Reads relevant files
-- Searches for patterns
-- Understands existing architecture
-- CANNOT make any changes
+### Paso 2: Claude Explora
 
-### Step 3: Claude Writes Plan
+En modo plan, Claude:
+- Lee archivos relevantes
+- Busca patrones
+- Entiende la arquitectura existente
+- NO PUEDE hacer ningún cambio
 
-Claude creates a plan file at `.claude/plans/[name].md`:
+### Paso 3: Claude Escribe el Plan
+
+Claude crea un archivo de plan en `.claude/plans/[nombre].md`:
 
 ```markdown
-# Plan: Refactor Authentication for OAuth
+# Plan: Refactorizar Autenticación para OAuth
 
-## Summary
-Add OAuth support while maintaining existing email/password auth.
+## Resumen
+Agregar soporte OAuth manteniendo la autenticación existente de email/contraseña.
 
-## Files to Modify
-- src/auth/providers/index.ts (add OAuth provider)
-- src/auth/middleware.ts (handle OAuth tokens)
-- src/config/auth.ts (OAuth config)
+## Archivos a Modificar
+- src/auth/providers/index.ts (agregar proveedor OAuth)
+- src/auth/middleware.ts (manejar tokens OAuth)
+- src/config/auth.ts (configuración OAuth)
 
-## Files to Create
+## Archivos a Crear
 - src/auth/providers/oauth.ts
 - src/auth/providers/google.ts
 
-## Implementation Steps
-1. Create OAuth provider interface
-2. Implement Google OAuth provider
-3. Update middleware to detect token type
-4. Add OAuth routes
-5. Update config schema
+## Pasos de Implementación
+1. Crear interfaz de proveedor OAuth
+2. Implementar proveedor OAuth de Google
+3. Actualizar middleware para detectar tipo de token
+4. Agregar rutas OAuth
+5. Actualizar esquema de configuración
 
-## Risks
-- Breaking existing sessions during migration
-- Token format differences between providers
+## Riesgos
+- Romper sesiones existentes durante la migración
+- Diferencias de formato de token entre proveedores
 ```
 
-### Step 4: You Review
+### Paso 4: Tú Revisas
 
-Review the plan for:
-- Completeness (all requirements covered)
-- Correctness (right approach for your codebase)
-- Scope (not over-engineering)
+Revisa el plan buscando:
+- Completitud (todos los requisitos cubiertos)
+- Corrección (enfoque adecuado para tu codebase)
+- Alcance (sin sobre-ingeniería)
 
-### Step 5: Approve and Execute
+### Paso 5: Aprueba y Ejecuta
 
 ```
-Looks good. Proceed with the plan.
+Se ve bien. Procede con el plan.
 ```
 
-Or request changes:
+O solicita cambios:
 ```
-Modify the plan: also add support for GitHub OAuth, not just Google.
+Modifica el plan: también agrega soporte para OAuth de GitHub, no solo Google.
 ```
 
 ---
 
-## When to Use
+## Cuándo Usar
 
-### Use Plan Mode
+### Usa Plan Mode
 
-| Scenario | Why |
-|----------|-----|
-| Multi-file changes | See all affected files upfront |
-| Architecture changes | Validate approach before coding |
-| New features | Ensure complete implementation |
-| Unfamiliar codebase | Let Claude explore first |
-| Risky operations | Review before execution |
+| Escenario | Por Qué |
+|-----------|---------|
+| Cambios multi-archivo | Ver todos los archivos afectados por adelantado |
+| Cambios de arquitectura | Validar el enfoque antes de codear |
+| Nuevas funcionalidades | Asegurar implementación completa |
+| Codebase desconocido | Deja que Claude explore primero |
+| Operaciones riesgosas | Revisar antes de ejecutar |
 
-### Skip Plan Mode
+### Omite Plan Mode
 
-| Scenario | Why |
-|----------|-----|
-| Single-line fixes | Obvious, low risk |
-| Typo corrections | No planning needed |
-| Simple questions | Exploration, not implementation |
-| Adding comments | Trivial change |
+| Escenario | Por Qué |
+|-----------|---------|
+| Correcciones de una línea | Obvio, bajo riesgo |
+| Correcciones de typos | No necesita planificación |
+| Preguntas simples | Exploración, no implementación |
+| Agregar comentarios | Cambio trivial |
 
 ---
 
-## Plan File Structure
+## Estructura del Archivo de Plan
 
-Plans are stored in `.claude/plans/` with auto-generated names.
+Los planes se almacenan en `.claude/plans/` con nombres auto-generados.
 
-### Typical Plan Sections
+### Secciones Típicas del Plan
 
 ```markdown
-# Plan: [Title]
+# Plan: [Título]
 
-## Summary
-[1-2 sentence overview]
+## Resumen
+[Resumen de 1-2 oraciones]
 
-## Context
-[Why this change is needed]
+## Contexto
+[Por qué se necesita este cambio]
 
-## Files to Modify
-[List of existing files that will change]
+## Archivos a Modificar
+[Lista de archivos existentes que cambiarán]
 
-## Files to Create
-[List of new files]
+## Archivos a Crear
+[Lista de archivos nuevos]
 
-## Files to Delete
-[List of files to remove, if any]
+## Archivos a Eliminar
+[Lista de archivos a eliminar, si los hay]
 
-## Implementation Steps
-[Ordered list of steps]
+## Pasos de Implementación
+[Lista ordenada de pasos]
 
-## Testing Strategy
-[How to verify the changes]
+## Estrategia de Testing
+[Cómo verificar los cambios]
 
-## Risks & Mitigations
-[What could go wrong and how to handle it]
+## Riesgos y Mitigaciones
+[Qué podría salir mal y cómo manejarlo]
 
-## Open Questions
-[Things to clarify before proceeding]
+## Preguntas Abiertas
+[Cosas a clarificar antes de proceder]
 ```
 
 ---
 
-## Integration with Other Workflows
+## Integración con Otros Flujos de Trabajo
 
 ### Plan + TDD
 
 ```
-# Enter Plan Mode (Shift+Tab twice), then:
+# Entra en Plan Mode (Shift+Tab dos veces), luego:
 
-I need to implement a rate limiter.
-Plan the test cases first, then the implementation.
+Necesito implementar un rate limiter.
+Planifica los casos de prueba primero, luego la implementación.
 ```
 
-Claude plans both tests and implementation in proper TDD order.
+Claude planifica tanto los tests como la implementación en el orden TDD correcto.
 
 ### Plan + Spec-First
 
 ```
-# Enter Plan Mode (Shift+Tab twice), then:
+# Entra en Plan Mode (Shift+Tab dos veces), luego:
 
-Review the Payment Processing spec in CLAUDE.md.
-Create an implementation plan that satisfies all acceptance criteria.
+Revisa la especificación de Procesamiento de Pagos en CLAUDE.md.
+Crea un plan de implementación que satisfaga todos los criterios de aceptación.
 ```
 
 ### Plan + Task Tool
 
-After plan approval, Claude can break down into tasks:
+Después de la aprobación del plan, Claude puede desglosar en tareas:
 
 ```
-Approved. Create tasks from this plan and start implementing.
+Aprobado. Crea tareas a partir de este plan y comienza a implementar.
 ```
 
 ---
 
-## Tips
+## Consejos
 
-### Be Specific About Scope
-
-```
-# Too vague (after entering Plan Mode via Shift+Tab twice)
-Improve the API
-
-# Better
-Add pagination to the /users endpoint with cursor-based navigation.
-Maintain backwards compatibility with existing clients.
-```
-
-### Request Plan Modifications
+### Sé Específico Sobre el Alcance
 
 ```
-The plan looks good but:
-- Add error handling for network failures
-- Skip the caching optimization for now
-- Include rollback procedure
+# Demasiado vago (después de entrar en Plan Mode vía Shift+Tab dos veces)
+Mejora la API
+
+# Mejor
+Agrega paginación al endpoint /users con navegación basada en cursor.
+Mantén compatibilidad hacia atrás con clientes existentes.
 ```
 
-### Use for Architecture Decisions
+### Solicita Modificaciones al Plan
 
 ```
-# Enter Plan Mode (Shift+Tab twice), then:
+El plan se ve bien pero:
+- Agrega manejo de errores para fallos de red
+- Omite la optimización de caché por ahora
+- Incluye procedimiento de rollback
+```
 
-I'm considering two approaches for state management:
+### Usa para Decisiones de Arquitectura
+
+```
+# Entra en Plan Mode (Shift+Tab dos veces), luego:
+
+Estoy considerando dos enfoques para gestión de estado:
 A) Redux Toolkit
 B) Zustand
 
-Explore the codebase and recommend which fits better.
+Explora el codebase y recomienda cuál encaja mejor.
 ```
 
-### Save Plans for Documentation
+### Guarda Planes como Documentación
 
-Plans in `.claude/plans/` serve as decision documentation:
-- Why certain approaches were chosen
-- What files were expected to change
-- Implementation order rationale
-
----
-
-## Advanced: Custom Markdown Plans (Boris Tane Pattern)
-
-> **Source**: Boris Tane, Engineering Lead @ Cloudflare — ["How I use Claude Code"](https://boristane.com/blog/how-i-use-claude-code/) (Feb 2026). 9 months of production usage.
-> **Confidence**: Tier 2 — Practitioner-validated pattern, not official Anthropic documentation.
-
-When Plan Mode isn't enough, iterative human/agent planning before any code is written.
-
-### Why Custom Plans Over /plan
-
-| Factor | Plan Mode (native) | Custom .md plan |
-|--------|----------------|-----------------|
-| **Persistence** | Lost on context compaction | Survives compaction, shareable |
-| **Review surface** | Chat-based, linear | Structured file, diffs |
-| **Iteration** | Back-and-forth in conversation | Annotate file, re-run |
-| **Shared state** | Per-session | "Shared mutable state" between human and agent |
-| **Best for** | Standard features, <30 min tasks | Complex features, architectural decisions |
-
-**Decision rule**: Use Plan Mode (Shift+Tab twice) for known scope. Use custom `.md` plans when you expect misunderstandings or want explicit sign-off on approach before a single line of code.
+Los planes en `.claude/plans/` sirven como documentación de decisiones:
+- Por qué se eligieron ciertos enfoques
+- Qué archivos se esperaba que cambiaran
+- Justificación del orden de implementación
 
 ---
 
-### The Three-Phase Workflow
+## Avanzado: Planes Markdown Personalizados (Patrón Boris Tane)
+
+> **Fuente**: Boris Tane, Engineering Lead @ Cloudflare — ["How I use Claude Code"](https://boristane.com/blog/how-i-use-claude-code/) (Feb 2026). 9 meses de uso en producción.
+> **Confianza**: Tier 2 — Patrón validado por profesionales, no es documentación oficial de Anthropic.
+
+Cuando Plan Mode no es suficiente, planificación iterativa humano/agente antes de escribir cualquier código.
+
+### Por Qué Planes Personalizados Sobre /plan
+
+| Factor | Plan Mode (nativo) | Plan .md personalizado |
+|--------|-------------------|----------------------|
+| **Persistencia** | Se pierde en compactación de contexto | Sobrevive la compactación, compartible |
+| **Superficie de revisión** | Basada en chat, lineal | Archivo estructurado, diffs |
+| **Iteración** | Ida y vuelta en conversación | Anotar archivo, re-ejecutar |
+| **Estado compartido** | Por sesión | "Estado mutable compartido" entre humano y agente |
+| **Mejor para** | Funcionalidades estándar, tareas <30 min | Funcionalidades complejas, decisiones arquitectónicas |
+
+**Regla de decisión**: Usa Plan Mode (Shift+Tab dos veces) para alcance conocido. Usa planes `.md` personalizados cuando esperas malentendidos o quieres aprobación explícita del enfoque antes de una sola línea de código.
+
+---
+
+### El Flujo de Trabajo en Tres Fases
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
-│  Phase 1: RESEARCH                                              │
-│  → Emphatic prompt → research.md (written, not verbal)          │
+│  Fase 1: INVESTIGACIÓN                                          │
+│  → Prompt enfático → research.md (escrito, no verbal)           │
 ├─────────────────────────────────────────────────────────────────┤
-│  Phase 2: PLANNING (Annotation Cycle)                           │
-│  → plan.md draft → human annotates → agent updates → repeat    │
-│  → Exit: plan approved, no open questions                       │
+│  Fase 2: PLANIFICACIÓN (Ciclo de Anotación)                     │
+│  → borrador plan.md → humano anota → agente actualiza → repetir│
+│  → Salida: plan aprobado, sin preguntas abiertas                │
 ├─────────────────────────────────────────────────────────────────┤
-│  Phase 3: IMPLEMENTATION                                        │
-│  → Mechanical execution, decisions already made                 │
+│  Fase 3: IMPLEMENTACIÓN                                         │
+│  → Ejecución mecánica, decisiones ya tomadas                    │
 └─────────────────────────────────────────────────────────────────┘
 ```
 
 ---
 
-### Phase 1: Emphatic Research
+### Fase 1: Investigación Enfática
 
-Claude skims without strong signal. Use emphatic language to force depth:
+Claude hojea sin señal fuerte. Usa lenguaje enfático para forzar profundidad:
 
 ```
-Research the authentication system in this codebase deeply.
-Understand the intricacies of how sessions are managed, in great detail.
-Cover edge cases, existing patterns, and any non-obvious dependencies.
+Investiga el sistema de autenticación en este codebase profundamente.
+Entiende las complejidades de cómo se gestionan las sesiones, en gran detalle.
+Cubre casos límite, patrones existentes y cualquier dependencia no obvia.
 
-Write your findings to research.md — do not implement anything.
+Escribe tus hallazgos en research.md — no implementes nada.
 ```
 
-**Why it works**: "deeply", "in great detail", "intricacies" shift Claude from surface scan to thorough investigation. Output must be written to a file — verbal summaries disappear on context compaction.
+**Por qué funciona**: "profundamente", "en gran detalle", "complejidades" cambian a Claude de un escaneo superficial a una investigación exhaustiva. La salida debe escribirse en un archivo — los resúmenes verbales desaparecen en la compactación de contexto.
 
-**Research.md should include**:
-- Existing patterns and conventions
-- File paths and key functions
-- Non-obvious dependencies
-- Constraints and risks identified
+**Research.md debería incluir**:
+- Patrones y convenciones existentes
+- Rutas de archivos y funciones clave
+- Dependencias no obvias
+- Restricciones y riesgos identificados
 
 ---
 
-### Phase 2: The Annotation Cycle
+### Fase 2: El Ciclo de Anotación
 
-The core of the Boris Tane pattern. Iterate on `plan.md` until ready, **before any implementation**.
+El núcleo del patrón Boris Tane. Itera sobre `plan.md` hasta estar listo, **antes de cualquier implementación**.
 
 ```
 ┌──────────────────────────────────────────────────────────────┐
-│                    ANNOTATION CYCLE                           │
+│                    CICLO DE ANOTACIÓN                         │
 │                                                              │
-│  Human prompt ──→ Agent writes plan.md                       │
+│  Prompt humano ──→ Agente escribe plan.md                    │
 │       ↑                    ↓                                 │
-│  Annotate plan    Human reviews plan.md                      │
-│  (add comments,          ↓                                   │
-│   ask questions,   Issues found?                             │
-│   flag trade-offs)       ├─ Yes → Annotate → loop           │
-│                          └─ No  → Approved → Phase 3        │
+│  Anotar plan      Humano revisa plan.md                      │
+│  (agregar comentarios,     ↓                                 │
+│   hacer preguntas,   ¿Problemas encontrados?                 │
+│   señalar compromisos)     ├─ Sí → Anotar → bucle            │
+│                            └─ No  → Aprobado → Fase 3        │
 │                                                              │
-│  Typical: 1-6 iterations before approval                     │
+│  Típico: 1-6 iteraciones antes de la aprobación              │
 └──────────────────────────────────────────────────────────────┘
 ```
 
-**Guard prompt** — always include this to prevent premature implementation:
+**Prompt de protección** — siempre incluye esto para prevenir implementación prematura:
 
 ```
-Based on research.md, write a plan for implementing [feature].
+Basándote en research.md, escribe un plan para implementar [funcionalidad].
 
-Include: approach, affected file paths, code snippets for key decisions,
-trade-offs considered, and open questions.
+Incluye: enfoque, rutas de archivos afectados, fragmentos de código para decisiones clave,
+compromisos considerados y preguntas abiertas.
 
-Write to plan.md. Do NOT implement anything yet.
+Escríbelo en plan.md. NO implementes nada todavía.
 ```
 
-**What plan.md should contain**:
+**Qué debería contener plan.md**:
 
 ```markdown
-# Plan: [Feature Name]
+# Plan: [Nombre de la Funcionalidad]
 
-## Approach
-[Strategy and rationale]
+## Enfoque
+[Estrategia y justificación]
 
-## Files Affected
-- path/to/file.ts — what changes and why
-- path/to/other.ts — what changes and why
+## Archivos Afectados
+- path/to/file.ts — qué cambia y por qué
+- path/to/other.ts — qué cambia y por qué
 
-## Key Implementation Details
-[Code snippets for non-obvious parts — not the full implementation]
+## Detalles Clave de Implementación
+[Fragmentos de código para partes no obvias — no la implementación completa]
 
-## Trade-offs
-- Option A vs B: chose A because X
-- Considered but rejected: Y (reason)
+## Compromisos
+- Opción A vs B: se eligió A porque X
+- Considerado pero rechazado: Y (razón)
 
-## Open Questions
-- [ ] Should we handle edge case Z?
-- [ ] Does this affect the mobile client?
+## Preguntas Abiertas
+- [ ] ¿Deberíamos manejar el caso límite Z?
+- [ ] ¿Esto afecta al cliente mobile?
 ```
 
-**Annotation example**:
+**Ejemplo de anotación**:
 
 ```markdown
-## Approach
-Use JWT tokens stored in httpOnly cookies.
-<!-- Human annotation: ✓ Agreed. But also consider refresh token rotation -->
+## Enfoque
+Usar tokens JWT almacenados en cookies httpOnly.
+<!-- Anotación humana: ✓ De acuerdo. Pero también considerar rotación de refresh tokens -->
 
-## Open Questions
-- [ ] Should we handle token expiry in middleware?
-<!-- Human annotation: Yes, centralize this — don't leave it to each route -->
+## Preguntas Abiertas
+- [ ] ¿Deberíamos manejar la expiración del token en el middleware?
+<!-- Anotación humana: Sí, centraliza esto — no lo dejes a cada ruta -->
 ```
 
-**Exit criteria** — plan is ready when:
-- No open questions remain
-- Trade-offs are documented and agreed
-- File paths are specific (not "some auth file")
-- Key snippets show the approach, not just describe it
+**Criterios de salida** — el plan está listo cuando:
+- No quedan preguntas abiertas
+- Los compromisos están documentados y acordados
+- Las rutas de archivos son específicas (no "algún archivo de auth")
+- Los fragmentos clave muestran el enfoque, no solo lo describen
 
-> "The markdown file acts as shared mutable state between you and the agent." — Boris Tane
+> "El archivo markdown actúa como estado mutable compartido entre tú y el agente." — Boris Tane
 
 ---
 
-### Phase 3: Mechanical Implementation
+### Fase 3: Implementación Mecánica
 
-Once the plan is approved, implementation becomes execution — no creative decisions left.
+Una vez aprobado el plan, la implementación se convierte en ejecución — no quedan decisiones creativas.
 
 ```
-Implement everything in plan.md.
-Work through each item sequentially.
-Mark tasks as completed as you go with [x].
-Do not stop between tasks to ask for confirmation — keep going until done.
+Implementa todo lo que está en plan.md.
+Trabaja cada elemento secuencialmente.
+Marca las tareas como completadas a medida que avanzas con [x].
+No te detengas entre tareas para pedir confirmación — continúa hasta terminar.
 ```
 
-**Feedback during implementation**:
-- Keep it terse: short phrases or screenshots, not paragraphs
-- Decisions are already made — redirect scope changes back to plan.md
-- If something unexpected comes up: pause, update plan.md, continue
+**Retroalimentación durante la implementación**:
+- Mantenla concisa: frases cortas o capturas de pantalla, no párrafos
+- Las decisiones ya están tomadas — redirige cambios de alcance de vuelta a plan.md
+- Si surge algo inesperado: pausa, actualiza plan.md, continúa
 
-**Mindset shift**: Phase 3 is mechanical. All thinking happened in Phase 2.
+**Cambio de mentalidad**: La Fase 3 es mecánica. Todo el pensamiento ocurrió en la Fase 2.
 
 ---
 
-### Complementary Techniques
+### Técnicas Complementarias
 
-| Technique | What | When |
-|-----------|------|------|
-| **Cherry-picking** | Implement subset of plan.md | Plan too large, ship incrementally |
-| **Scope trimming** | Remove items from plan before implementing | Reduce risk, focus on core |
-| **Reference-based guidance** | Point to existing code: "do it like auth.ts" | Enforce consistency |
-| **Revert & re-scope** | `git revert` + restart with narrower plan | Plan went wrong, reset cleanly |
+| Técnica | Qué | Cuándo |
+|---------|-----|--------|
+| **Cherry-picking** | Implementar subconjunto de plan.md | Plan demasiado grande, entregar incrementalmente |
+| **Recorte de alcance** | Eliminar ítems del plan antes de implementar | Reducir riesgo, enfocarse en lo esencial |
+| **Guía basada en referencia** | Apuntar a código existente: "hazlo como auth.ts" | Imponer consistencia |
+| **Revertir y re-delimitar** | `git revert` + reiniciar con plan más acotado | El plan salió mal, resetear limpiamente |
 
 ---
 
-## See Also
+## Ver También
 
-- [exploration-workflow.md](./exploration-workflow.md) — Explore alternatives before planning
-- [../ultimate-guide.md](../ultimate-guide.md) — Section 2.3 Plan Mode
-- [tdd-with-claude.md](./tdd-with-claude.md) — Combine with TDD
-- [spec-first.md](./spec-first.md) — Combine with Spec-First
-- [iterative-refinement.md](./iterative-refinement.md) — Post-plan iteration
-- [task-management.md](./task-management.md) — Track plan execution across sessions with Tasks API
-- [dual-instance-planning.md](./dual-instance-planning.md) — Advanced: Use two Claude instances (planner + implementer) for quality-focused workflows
+- [exploration-workflow.md](./exploration-workflow.md) — Explora alternativas antes de planificar
+- [../ultimate-guide.md](../ultimate-guide.md) — Sección 2.3 Plan Mode
+- [tdd-with-claude.md](./tdd-with-claude.md) — Combina con TDD
+- [spec-first.md](./spec-first.md) — Combina con Spec-First
+- [iterative-refinement.md](./iterative-refinement.md) — Iteración post-plan
+- [task-management.md](./task-management.md) — Registra la ejecución del plan entre sesiones con Tasks API
+- [dual-instance-planning.md](./dual-instance-planning.md) — Avanzado: Usa dos instancias de Claude (planificador + implementador) para flujos de trabajo enfocados en calidad

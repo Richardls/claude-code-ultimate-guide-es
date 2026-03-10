@@ -1,55 +1,55 @@
 ---
-title: "RTK Token Optimization Template"
-description: "CLAUDE.md configuration for minimizing token consumption with RTK CLI proxy"
+title: "Plantilla de Optimización de Tokens RTK"
+description: "Configuración de CLAUDE.md para minimizar el consumo de tokens con el proxy CLI de RTK"
 tags: [claude-md, template, performance]
 ---
 
-# RTK Token Optimization
+# Optimización de Tokens RTK
 
-**Context**: Using RTK (Rust Token Killer) to minimize token consumption from command outputs.
+**Contexto**: Uso de RTK (Rust Token Killer) para minimizar el consumo de tokens en las salidas de comandos.
 
-## Commands to Optimize
+## Comandos a Optimizar
 
-Always use RTK wrapper for these high-verbosity commands:
+Siempre usa el wrapper RTK para estos comandos de alta verbosidad:
 
-### Git Operations (92.3% avg reduction)
-- `rtk git log` instead of `git log`
-- `rtk git status` instead of `git status`
-- `rtk git diff` instead of `git diff`
+### Operaciones Git (92.3% de reducción promedio)
+- `rtk git log` en lugar de `git log`
+- `rtk git status` en lugar de `git status`
+- `rtk git diff` en lugar de `git diff`
 
-### File Operations (69.4% avg reduction)
-- `rtk find "*.md" .` instead of `find . -name "*.md"`
-- `rtk read <file>` instead of `cat <file>` (for large files >10K lines)
-- `rtk ls .` instead of `ls -la`
-- `rtk grep "pattern"` instead of `grep -r "pattern"`
+### Operaciones de Archivos (69.4% de reducción promedio)
+- `rtk find "*.md" .` en lugar de `find . -name "*.md"`
+- `rtk read <file>` en lugar de `cat <file>` (para archivos grandes >10K líneas)
+- `rtk ls .` en lugar de `ls -la`
+- `rtk grep "pattern"` en lugar de `grep -r "pattern"`
 
-### JS/TS Stack (70-90% reduction)
-- `rtk vitest run` instead of `pnpm test`
-- `rtk pnpm list` instead of `pnpm list`
-- `rtk pnpm outdated` instead of `pnpm outdated`
-- `rtk prisma migrate status` instead of `pnpm prisma migrate status`
+### Stack JS/TS (70-90% de reducción)
+- `rtk vitest run` en lugar de `pnpm test`
+- `rtk pnpm list` en lugar de `pnpm list`
+- `rtk pnpm outdated` en lugar de `pnpm outdated`
+- `rtk prisma migrate status` en lugar de `pnpm prisma migrate status`
 
-### Rust Toolchain (80-90% reduction)
-- `rtk cargo test` instead of `cargo test`
-- `rtk cargo build` instead of `cargo build`
-- `rtk cargo clippy` instead of `cargo clippy`
+### Toolchain de Rust (80-90% de reducción)
+- `rtk cargo test` en lugar de `cargo test`
+- `rtk cargo build` en lugar de `cargo build`
+- `rtk cargo clippy` en lugar de `cargo clippy`
 
-### Python (90% reduction)
-- `rtk python pytest` instead of `pytest`
+### Python (90% de reducción)
+- `rtk python pytest` en lugar de `pytest`
 
-### Go (90% reduction)
-- `rtk go test` instead of `go test`
+### Go (90% de reducción)
+- `rtk go test` en lugar de `go test`
 
-### GitHub CLI (79-87% reduction)
-- `rtk gh pr view <num>` instead of `gh pr view <num>`
-- `rtk gh pr checks <num>` instead of `gh pr checks <num>`
+### GitHub CLI (79-87% de reducción)
+- `rtk gh pr view <num>` en lugar de `gh pr view <num>`
+- `rtk gh pr checks <num>` en lugar de `gh pr checks <num>`
 
-## Token Savings Target
+## Objetivo de Ahorro de Tokens
 
-**Baseline**: ~150K tokens per 30-min session
-**With RTK**: ~45K tokens (70% reduction)
+**Línea base**: ~150K tokens por sesión de 30 min
+**Con RTK**: ~45K tokens (70% de reducción)
 
-## Installation
+## Instalación
 
 ```bash
 # Homebrew (macOS/Linux)
@@ -62,19 +62,19 @@ cargo install rtk
 rtk init
 ```
 
-## Verification
+## Verificación
 
-Check RTK availability:
+Comprueba la disponibilidad de RTK:
 ```bash
 rtk --version  # Should show: rtk 0.16.0+
 ```
 
-## When NOT to use RTK
+## Cuándo NO usar RTK
 
-- Quick exploration (1-2 commands): overhead not worth it
-- Already using tools like Grep/Read (Claude native tools are optimized)
-- Small outputs (<100 chars): minimal gain
+- Exploración rápida (1-2 comandos): la sobrecarga no lo justifica
+- Si ya usas herramientas como Grep/Read (las herramientas nativas de Claude están optimizadas)
+- Salidas pequeñas (<100 caracteres): ganancia mínima
 
-## Automation
+## Automatización
 
-Use RTK automatically via hook (see `.claude/hooks/bash/rtk-wrapper.sh`) or `rtk init` for hook-first setup.
+Usa RTK automáticamente mediante un hook (consulta `.claude/hooks/bash/rtk-wrapper.sh`) o `rtk init` para configuración basada en hooks.

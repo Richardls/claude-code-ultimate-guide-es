@@ -1,38 +1,38 @@
-# Landing Page Pattern Reference
+# Referencia del Patrón de Landing Page
 
-Documentation of the established landing page pattern used in `claude-code-ultimate-guide-landing` and `claude-cowork-guide-landing`.
+Documentación del patrón establecido de landing page usado en `claude-code-ultimate-guide-landing` y `claude-cowork-guide-landing`.
 
-## Tech Stack
+## Stack Tecnológico
 
-| Component | Choice | Rationale |
-|-----------|--------|-----------|
-| Framework | None (vanilla) | Simplicity, no build step, easy hosting |
-| Styling | Single CSS file | Maintainable, no preprocessor needed |
-| JavaScript | Vanilla + MiniSearch CDN | Minimal dependencies, lazy-loaded |
-| Deployment | GitHub Pages + Actions | Free, automatic, reliable |
-| Search | MiniSearch with fallback | Client-side, fast, no backend needed |
+| Componente | Elección | Justificación |
+|-----------|----------|---------------|
+| Framework | Ninguno (vanilla) | Simplicidad, sin paso de build, fácil hosting |
+| Estilos | Un solo archivo CSS | Mantenible, sin necesidad de preprocesador |
+| JavaScript | Vanilla + MiniSearch CDN | Dependencias mínimas, carga lazy |
+| Deploy | GitHub Pages + Actions | Gratuito, automático, confiable |
+| Búsqueda | MiniSearch con fallback | Del lado del cliente, rápida, sin backend necesario |
 
-## File Structure
+## Estructura de Archivos
 
 ```
 project-landing/
-├── index.html              # Main landing (all sections)
-├── styles.css              # Complete stylesheet (~3000 lines)
-├── search.js               # Search modal + keyboard nav
-├── search-data.js          # Search index arrays
-├── *-data.js               # Additional data files (optional)
-├── favicon.svg             # Project icon
+├── index.html              # Landing principal (todas las secciones)
+├── styles.css              # Hoja de estilos completa (~3000 líneas)
+├── search.js               # Modal de búsqueda + navegación por teclado
+├── search-data.js          # Arrays de índice de búsqueda
+├── *-data.js               # Archivos de datos adicionales (opcional)
+├── favicon.svg             # Ícono del proyecto
 ├── robots.txt              # SEO
-├── CLAUDE.md               # Claude instructions
-├── README.md               # Repo documentation
-├── assets/                 # Images, screenshots
+├── CLAUDE.md               # Instrucciones de Claude
+├── README.md               # Documentación del repo
+├── assets/                 # Imágenes, screenshots
 └── .github/workflows/
-    └── static.yml          # Pages deployment
+    └── static.yml          # Deploy de Pages
 ```
 
-## HTML Structure
+## Estructura HTML
 
-### Document Head
+### Encabezado del Documento
 
 ```html
 <!DOCTYPE html>
@@ -67,7 +67,7 @@ project-landing/
 </head>
 ```
 
-### Body Structure
+### Estructura del Body
 
 ```html
 <body>
@@ -80,21 +80,21 @@ project-landing/
     <section class="features">...</section>
     <section class="install">...</section>
     <section class="faq">...</section>
-    <!-- More sections -->
+    <!-- Más secciones -->
   </main>
 
   <footer class="footer">...</footer>
 
-  <!-- Search Modal -->
+  <!-- Modal de búsqueda -->
   <div id="search-modal" class="search-modal" role="dialog" aria-modal="true">...</div>
 
-  <!-- Scripts (order matters) -->
+  <!-- Scripts (el orden importa) -->
   <script src="search-data.js"></script>
   <script src="search.js"></script>
 </body>
 ```
 
-## Section Patterns
+## Patrones de Sección
 
 ### Header
 
@@ -125,14 +125,14 @@ project-landing/
 </header>
 ```
 
-### Hero Section
+### Sección Hero
 
 ```html
 <section class="hero">
   <div class="container">
     <div class="hero-badges">
       <img src="https://img.shields.io/badge/..." alt="...">
-      <!-- More badges -->
+      <!-- Más badges -->
     </div>
     <h1 class="hero-title">[Main Title]</h1>
     <p class="hero-tagline">[Tagline/TL;DR]</p>
@@ -148,7 +148,7 @@ project-landing/
 </section>
 ```
 
-### Risk Banner (Optional)
+### Risk Banner (Opcional)
 
 ```html
 <div class="risk-banner" role="alert">
@@ -162,7 +162,7 @@ project-landing/
 </div>
 ```
 
-### Features Grid
+### Grilla de Features
 
 ```html
 <section id="features" class="features">
@@ -174,13 +174,13 @@ project-landing/
         <h3 class="feature-title">[Title]</h3>
         <p class="feature-desc">[Description]</p>
       </div>
-      <!-- More cards -->
+      <!-- Más tarjetas -->
     </div>
   </div>
 </section>
 ```
 
-### Code Block with Copy
+### Bloque de Código con Copiar
 
 ```html
 <div class="code-block">
@@ -194,7 +194,7 @@ project-landing/
 </div>
 ```
 
-### FAQ Section
+### Sección FAQ
 
 ```html
 <section id="faq" class="faq">
@@ -207,7 +207,7 @@ project-landing/
           <p>[Answer]</p>
         </div>
       </details>
-      <!-- More items -->
+      <!-- Más items -->
     </div>
   </div>
 </section>
@@ -237,13 +237,13 @@ project-landing/
 </footer>
 ```
 
-## CSS Architecture
+## Arquitectura CSS
 
-### Custom Properties (Theme)
+### Custom Properties (Tema)
 
 ```css
 :root {
-  /* Colors - Dark Theme */
+  /* Colores - Tema Oscuro */
   --color-bg: #0d1117;
   --color-surface: #161b22;
   --color-surface-hover: #21262d;
@@ -257,7 +257,7 @@ project-landing/
   --color-warning: #d29922;
   --color-danger: #f85149;
 
-  /* Spacing */
+  /* Espaciado */
   --space-xs: 0.25rem;
   --space-sm: 0.5rem;
   --space-md: 1rem;
@@ -266,7 +266,7 @@ project-landing/
   --space-2xl: 3rem;
   --space-3xl: 4rem;
 
-  /* Typography */
+  /* Tipografía */
   --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-mono: 'SF Mono', Consolas, 'Liberation Mono', monospace;
   --font-size-sm: 0.875rem;
@@ -282,14 +282,14 @@ project-landing/
   --radius: 6px;
   --radius-lg: 12px;
 
-  /* Shadows */
+  /* Sombras */
   --shadow-sm: 0 1px 2px rgba(0,0,0,0.3);
   --shadow-md: 0 4px 6px rgba(0,0,0,0.3);
   --shadow-lg: 0 10px 15px rgba(0,0,0,0.3);
 }
 ```
 
-### Component Patterns
+### Patrones de Componentes
 
 ```css
 /* Container */
@@ -344,7 +344,7 @@ project-landing/
 }
 ```
 
-### Responsive Breakpoints
+### Breakpoints Responsive
 
 ```css
 /* Tablet */
@@ -352,19 +352,19 @@ project-landing/
   .hero-title { font-size: var(--font-size-3xl); }
   .header-actions { display: none; }
   .nav { display: none; }
-  /* Mobile nav toggle */
+  /* Toggle de nav móvil */
 }
 
-/* Mobile */
+/* Móvil */
 @media (max-width: 480px) {
   .hero-ctas { flex-direction: column; }
   .features-grid { grid-template-columns: 1fr; }
 }
 ```
 
-## JavaScript Patterns
+## Patrones JavaScript
 
-### Search Implementation
+### Implementación de Búsqueda
 
 ```javascript
 (function() {
@@ -373,23 +373,23 @@ project-landing/
   let searchIndex = null;
   let miniSearchLoaded = false;
 
-  // Lazy load MiniSearch
+  // Carga lazy de MiniSearch
   async function loadMiniSearch() {
     if (miniSearchLoaded) return;
     await loadScript('https://cdn.jsdelivr.net/npm/minisearch@7/dist/umd/index.min.js');
     miniSearchLoaded = true;
   }
 
-  // Build index from window.SEARCH_* data
+  // Construir índice desde datos window.SEARCH_*
   function buildIndex() {
     const items = [
       ...(window.SEARCH_FEATURES || []),
       ...(window.SEARCH_FAQ || []),
     ];
-    // ... index building
+    // ... construcción del índice
   }
 
-  // Keyboard navigation
+  // Navegación por teclado
   document.addEventListener('keydown', (e) => {
     if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
       e.preventDefault();
@@ -399,7 +399,7 @@ project-landing/
 })();
 ```
 
-### Copy Code Function
+### Función de Copiar Código
 
 ```javascript
 async function copyCode(button) {
@@ -418,9 +418,9 @@ async function copyCode(button) {
 }
 ```
 
-## Deployment
+## Deploy
 
-### GitHub Actions Workflow
+### Workflow de GitHub Actions
 
 ```yaml
 name: Deploy to GitHub Pages
@@ -455,24 +455,24 @@ jobs:
         uses: actions/deploy-pages@v4
 ```
 
-## Accessibility Checklist
+## Checklist de Accesibilidad
 
-- [ ] Skip link to main content
-- [ ] Semantic HTML (header, main, section, footer)
-- [ ] ARIA labels on interactive elements
-- [ ] Keyboard navigation for modals
-- [ ] Focus visible styles
-- [ ] Color contrast WCAG AA
-- [ ] Reduced motion respect
-- [ ] Alt text on images
+- [ ] Skip link al contenido principal
+- [ ] HTML semántico (header, main, section, footer)
+- [ ] Etiquetas ARIA en elementos interactivos
+- [ ] Navegación por teclado en modales
+- [ ] Estilos de focus visibles
+- [ ] Contraste de color WCAG AA
+- [ ] Respeto a movimiento reducido
+- [ ] Texto alternativo en imágenes
 
-## SEO Checklist
+## Checklist de SEO
 
-- [ ] Descriptive title tag
+- [ ] Tag title descriptivo
 - [ ] Meta description
-- [ ] Canonical URL
-- [ ] Open Graph tags
-- [ ] Twitter Card tags
-- [ ] Structured data (Schema.org)
+- [ ] URL canónica
+- [ ] Tags Open Graph
+- [ ] Tags Twitter Card
+- [ ] Datos estructurados (Schema.org)
 - [ ] robots.txt
-- [ ] Semantic heading hierarchy
+- [ ] Jerarquía semántica de encabezados

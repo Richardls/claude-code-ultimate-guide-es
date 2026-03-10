@@ -1,65 +1,65 @@
 ---
 title: "Remotion + Claude Code Quickstart"
-description: "15-minute quickstart to create programmatic videos with Remotion and Claude Code"
+description: "Inicio rápido de 15 minutos para crear videos programáticos con Remotion y Claude Code"
 tags: [tutorial, workflow, integration]
 ---
 
 # Remotion + Claude Code Quickstart
 
-**Objectif**: Créer votre première vidéo programmatique avec Remotion et Claude Code en 15 minutes.
+**Objetivo**: Crear tu primer video programático con Remotion y Claude Code en 15 minutos.
 
-**Niveau**: Débutant React (connaissances basiques suffisantes)
+**Nivel**: Principiante en React (conocimientos básicos suficientes)
 
 ---
 
-## ⚡ Prérequis
+## Prerrequisitos
 
-| Requis | Version minimum | Vérification |
+| Requerido | Versión mínima | Verificación |
 |--------|-----------------|--------------|
 | **Node.js** | 18+ | `node --version` |
 | **npm** | 8+ | `npm --version` |
 | **Claude Code** | 2.1+ | `claude --version` |
-| **React basics** | JSX syntax | Connaître `<div>`, `props`, `useState` |
+| **Bases de React** | Sintaxis JSX | Conocer `<div>`, `props`, `useState` |
 
-**Temps estimé**: 15-20 minutes (première fois)
+**Tiempo estimado**: 15-20 minutos (primera vez)
 
 ---
 
-## 📦 Étape 1: Installation des Remotion Skills
+## Paso 1: Instalación de los Remotion Skills
 
-### Option A: Via skills.sh (Recommandé)
+### Opción A: Vía skills.sh (Recomendado)
 
 ```bash
-# Dans un nouveau dossier de projet
+# En una nueva carpeta de proyecto
 mkdir my-remotion-test && cd my-remotion-test
 
-# Installer les skills Remotion pour Claude Code
+# Instalar los skills de Remotion para Claude Code
 npx skills add remotion-dev/skills
 ```
 
-**Résultat attendu**:
+**Resultado esperado**:
 ```
 ✓ Skills added to .claude/skills/
   - remotion-best-practices
   - remotion-animations
   - remotion-audio
-  [... 20+ skills installés]
+  [... 20+ skills instalados]
 ```
 
-### Option B: Manual (si skills.sh indisponible)
+### Opción B: Manual (si skills.sh no está disponible)
 
 ```bash
-# Cloner le repo skills directement
+# Clonar el repo de skills directamente
 git clone https://github.com/remotion-dev/skills.git .claude/skills/remotion
 ```
 
 ---
 
-## 🎬 Étape 2: Créer votre premier projet Remotion
+## Paso 2: Crear tu primer proyecto Remotion
 
-### Via Claude Code (méthode recommandée)
+### Vía Claude Code (método recomendado)
 
-Lancez Claude Code et utilisez ce prompt:
+Lanza Claude Code y usa este prompt:
 
 ```
 Create a new Remotion project for a simple 5-second video with:
@@ -70,19 +70,19 @@ Create a new Remotion project for a simple 5-second video with:
 Use npx create-video to scaffold the project.
 ```
 
-**Ce que Claude va faire**:
-1. Exécuter `npx create-video@latest my-video`
-2. Générer le boilerplate Remotion
-3. Créer un composant React pour votre vidéo
-4. Configurer `remotion.config.ts`
+**Lo que Claude va a hacer**:
+1. Ejecutar `npx create-video@latest my-video`
+2. Generar el boilerplate de Remotion
+3. Crear un componente React para tu video
+4. Configurar `remotion.config.ts`
 
-### Résultat attendu
+### Resultado esperado
 
 ```
 my-remotion-test/
 ├── src/
 │   ├── Root.tsx           # Entry point
-│   ├── HelloWorld.tsx     # Votre composition vidéo
+│   ├── HelloWorld.tsx     # Tu composición de video
 │   └── ...
 ├── public/
 ├── package.json
@@ -91,69 +91,69 @@ my-remotion-test/
 
 ---
 
-## 🖼️ Étape 3: Prévisualiser votre vidéo
+## Paso 3: Previsualizar tu video
 
-### Lancer le studio Remotion
+### Lanzar el studio de Remotion
 
 ```bash
 npm start
 ```
 
-**Résultat**: Un serveur local démarre à `http://localhost:3000`
+**Resultado**: Un servidor local se inicia en `http://localhost:3000`
 
-**Interface du Studio**:
-- Timeline interactive (scrub pour voir les frames)
-- Live preview de votre composition
-- Contrôles de playback
-- Panel de props (modifier les paramètres en temps réel)
+**Interfaz del Studio**:
+- Timeline interactivo (scrub para ver los frames)
+- Vista previa en vivo de tu composición
+- Controles de reproducción
+- Panel de props (modificar los parámetros en tiempo real)
 
-### Tester les modifications
+### Probar las modificaciones
 
-Dans `src/HelloWorld.tsx`, modifiez le texte:
+En `src/HelloWorld.tsx`, modifica el texto:
 
 ```tsx
 <h1 style={{fontSize: 100}}>Hello Remotion!</h1>
 ```
 
-**Hot reload** → Changement visible immédiatement dans le studio.
+**Hot reload** -> Cambio visible inmediatamente en el studio.
 
 ---
 
-## 📹 Étape 4: Rendre votre vidéo
+## Paso 4: Renderizar tu video
 
-### Commande de base
+### Comando básico
 
 ```bash
 npm run build
 ```
 
-**Ce qui se passe**:
-1. Remotion compile votre React code
-2. Génère chaque frame (30 fps × durée = 150 frames pour 5s)
-3. FFmpeg encode les frames en MP4
-4. Sortie: `out/video.mp4`
+**Lo que sucede**:
+1. Remotion compila tu código React
+2. Genera cada frame (30 fps x duración = 150 frames para 5s)
+3. FFmpeg codifica los frames en MP4
+4. Salida: `out/video.mp4`
 
-### Options de rendu avancées
+### Opciones de renderizado avanzadas
 
 ```bash
-# Haute qualité (1080p, 60fps)
+# Alta calidad (1080p, 60fps)
 npx remotion render src/index.ts HelloWorld out/video.mp4 \
   --width 1920 \
   --height 1080 \
   --fps 60
 
-# Format GIF
+# Formato GIF
 npx remotion render src/index.ts HelloWorld out/video.gif \
   --image-format png
 ```
 
 ---
 
-## 🤖 Étape 5: Itérer avec Claude Code
+## Paso 5: Iterar con Claude Code
 
-### Prompts efficaces
+### Prompts efectivos
 
-**Exemple 1: Ajouter une animation**
+**Ejemplo 1: Agregar una animación**
 ```
 Add a smooth scale animation to the title:
 - Start at scale 0.8
@@ -161,7 +161,7 @@ Add a smooth scale animation to the title:
 - Use spring physics with config {damping: 20}
 ```
 
-**Exemple 2: Ajouter de l'audio**
+**Ejemplo 2: Agregar audio**
 ```
 Add background music to the video:
 - Use a public domain track from /public/music.mp3
@@ -169,7 +169,7 @@ Add background music to the video:
 - Volume at 0.5
 ```
 
-**Exemple 3: Séquences multiples**
+**Ejemplo 3: Secuencias múltiples**
 ```
 Create a 3-scene video:
 1. Intro (0-2s): Logo fade in
@@ -177,48 +177,48 @@ Create a 3-scene video:
 3. Outro (8-10s): Call to action text
 ```
 
-### Pattern Claude Code efficace
+### Patrón eficiente con Claude Code
 
 ```
-1. Describe what you want (natural language)
-   └─ Claude génère le JSX + animations
+1. Describe lo que quieres (lenguaje natural)
+   └─ Claude genera el JSX + animaciones
 
-2. Preview in Studio
-   └─ Vérifier visuellement
+2. Preview en el Studio
+   └─ Verificar visualmente
 
-3. Iterate with specific feedback
+3. Iterar con feedback específico
    └─ "Make the transition slower"
    └─ "Change color to #FF6B35"
 
-4. Render final video
+4. Renderizar video final
    └─ npm run build
 ```
 
 ---
 
-## 🐛 Troubleshooting
+## Solución de Problemas
 
-### Problème: "Command not found: remotion"
+### Problema: "Command not found: remotion"
 
-**Solution**:
+**Solución**:
 ```bash
-# Installer globalement
+# Instalar globalmente
 npm install -g @remotion/cli
 
-# Ou utiliser npx
+# O usar npx
 npx remotion --version
 ```
 
-### Problème: "React is not defined"
+### Problema: "React is not defined"
 
-**Solution**: Vérifier que `react` et `react-dom` sont dans `package.json`:
+**Solución**: Verificar que `react` y `react-dom` estén en `package.json`:
 ```bash
 npm install react react-dom
 ```
 
-### Problème: FFmpeg error lors du rendu
+### Problema: Error de FFmpeg durante el renderizado
 
-**Solution**: Installer FFmpeg:
+**Solución**: Instalar FFmpeg:
 ```bash
 # macOS
 brew install ffmpeg
@@ -230,25 +230,25 @@ sudo apt-get install ffmpeg
 choco install ffmpeg
 ```
 
-### Problème: Claude génère du code qui ne compile pas
+### Problema: Claude genera código que no compila
 
-**Cause**: Skills pas chargés correctement.
+**Causa**: Skills no cargados correctamente.
 
-**Solution**:
+**Solución**:
 ```bash
-# Vérifier que .claude/skills/ existe
+# Verificar que .claude/skills/ exista
 ls -la .claude/skills/remotion
 
-# Re-sourcer les skills
+# Recargar los skills
 claude --reload-skills
 ```
 
-### Problème: Vidéo rendue mais écran noir
+### Problema: Video renderizado pero pantalla negra
 
-**Debug**:
-1. Vérifier la console du Studio (F12)
-2. Chercher les erreurs TypeScript
-3. Vérifier que `<Composition>` a les bonnes props:
+**Depuración**:
+1. Verificar la consola del Studio (F12)
+2. Buscar errores de TypeScript
+3. Verificar que `<Composition>` tenga las props correctas:
    ```tsx
    <Composition
      id="HelloWorld"
@@ -262,39 +262,39 @@ claude --reload-skills
 
 ---
 
-## 📊 Métriques de succès
+## Métricas de Éxito
 
-Après ce quickstart, vous devriez avoir:
+Después de este inicio rápido, deberías tener:
 
-- ✅ Projet Remotion fonctionnel (structure scaffoldée)
-- ✅ Vidéo de test rendue (MP4 dans `out/`)
-- ✅ Comprendre le workflow Claude → Preview → Render
-- ✅ 1-2 animations créées via prompts Claude
+- Proyecto Remotion funcional (estructura scaffoldeada)
+- Video de prueba renderizado (MP4 en `out/`)
+- Comprender el flujo de trabajo Claude -> Preview -> Render
+- 1-2 animaciones creadas vía prompts de Claude
 
-**Temps de rendu typique** (5s video, 1080p):
-- MacBook Pro M1: ~10-15 secondes
-- Intel i5: ~30-45 secondes
-- Cloud (GitHub Actions): ~60-90 secondes
+**Tiempo de renderizado típico** (video de 5s, 1080p):
+- MacBook Pro M1: ~10-15 segundos
+- Intel i5: ~30-45 segundos
+- Cloud (GitHub Actions): ~60-90 segundos
 
 ---
 
-## 🎯 Prochaines étapes
+## Próximos Pasos
 
-### Niveau intermédiaire
+### Nivel intermedio
 
-1. **Ajouter des assets**:
+1. **Agregar assets**:
    ```
    Claude, import an image from /public/logo.png and animate it rotating 360°
    ```
 
-2. **Data-driven videos**:
+2. **Videos basados en datos**:
    ```tsx
-   // Générer 100 vidéos à partir d'un dataset
+   // Generar 100 videos a partir de un dataset
    const data = [{name: "John", score: 95}, ...];
    npx remotion render --props='{"data": data}'
    ```
 
-3. **Compositions complexes**:
+3. **Composiciones complejas**:
    ```
    Create a video with 3 scenes using <Sequence>:
    - Scene 1: Intro (0-30 frames)
@@ -302,48 +302,48 @@ Après ce quickstart, vous devriez avoir:
    - Scene 3: Outro (150-180 frames)
    ```
 
-### Ressources
+### Recursos
 
-| Ressource | URL | Type |
+| Recurso | URL | Tipo |
 |-----------|-----|------|
-| **Remotion Docs** | [remotion.dev/docs](https://www.remotion.dev/docs/) | Documentation officielle |
+| **Remotion Docs** | [remotion.dev/docs](https://www.remotion.dev/docs/) | Documentación oficial |
 | **Agent Skills Repo** | [github.com/remotion-dev/skills](https://github.com/remotion-dev/skills) | GitHub |
-| **Discord Community** | [remotion.dev/discord](https://www.remotion.dev/discord) | Support communautaire (~1.5K membres) |
-| **Examples Gallery** | [remotion.dev/showcase](https://www.remotion.dev/showcase) | Inspiration |
+| **Discord Community** | [remotion.dev/discord](https://www.remotion.dev/discord) | Soporte de la comunidad (~1.5K miembros) |
+| **Examples Gallery** | [remotion.dev/showcase](https://www.remotion.dev/showcase) | Inspiración |
 
 ---
 
-## 💡 Cas d'usage validés
+## Casos de Uso Validados
 
-| Use Case | Exemple | Difficulté |
+| Caso de Uso | Ejemplo | Dificultad |
 |----------|---------|------------|
-| **Product demos** | Feature walkthrough avec highlights | ⭐⭐ |
-| **YouTube intros** | Animated logo + title card | ⭐ |
-| **Data viz** | Graphiques animés, infographics | ⭐⭐⭐ |
-| **Social media** | Instagram stories, TikTok templates | ⭐⭐ |
-| **Explainer videos** | Step-by-step tutorials animés | ⭐⭐⭐⭐ |
+| **Product demos** | Feature walkthrough con highlights | ⭐⭐ |
+| **YouTube intros** | Logo animado + title card | ⭐ |
+| **Data viz** | Gráficos animados, infografías | ⭐⭐⭐ |
+| **Social media** | Instagram stories, templates de TikTok | ⭐⭐ |
+| **Videos explicativos** | Tutoriales step-by-step animados | ⭐⭐⭐⭐ |
 
-**Success stories**: Icon.me ($5M ARR), Submagic ($8M ARR), Crayo ($500K/mois)
-
----
-
-## ⚠️ Limitations importantes
-
-1. **React knowledge requise**: Claude aide, mais comprendre JSX = essentiel pour debug
-2. **Courbe d'apprentissage**: Premières vidéos = 2-4h. Maîtrise = 2-4 semaines
-3. **Coûts**: License commerciale (>3 personnes) + Claude API + compute pour rendering
-4. **Pas un remplaçant After Effects**: Paradigme différent (code vs timeline)
+**Casos de éxito**: Icon.me ($5M ARR), Submagic ($8M ARR), Crayo ($500K/mes)
 
 ---
 
-## 🎓 Exemple complet de session
+## Limitaciones Importantes
+
+1. **Se requiere conocimiento de React**: Claude ayuda, pero entender JSX = esencial para depurar
+2. **Curva de aprendizaje**: Primeros videos = 2-4h. Dominio = 2-4 semanas
+3. **Costos**: Licencia comercial (>3 personas) + Claude API + cómputo para renderizado
+4. **No es un reemplazo de After Effects**: Paradigma diferente (código vs timeline)
+
+---
+
+## Ejemplo Completo de Sesión
 
 ```bash
 # 1. Setup
 mkdir remotion-demo && cd remotion-demo
 npx skills add remotion-dev/skills
 
-# 2. Claude Code prompt
+# 2. Prompt en Claude Code
 claude
 
 > Create a 10-second countdown timer video:
@@ -353,149 +353,149 @@ claude
 > - Background gradient that changes color per number
 > - Add a "beep" sound effect on each number change
 
-# Claude génère le code...
+# Claude genera el código...
 
 # 3. Preview
 npm start
-# Ouvrir http://localhost:3000
+# Abrir http://localhost:3000
 
-# 4. Ajustements
+# 4. Ajustes
 > Make the spring animation bouncier (increase damping to 40)
 > Change gradient colors to warm tones (orange to red)
 
-# 5. Render final
+# 5. Renderizar final
 npm run build
 
-# Résultat: out/video.mp4 (10 secondes, 300 frames)
+# Resultado: out/video.mp4 (10 segundos, 300 frames)
 ```
 
-**Durée totale session**: ~25 minutes (incluant itérations)
+**Duración total de la sesión**: ~25 minutos (incluyendo iteraciones)
 
 ---
 
-## 📝 Checklist avant production
+## Checklist antes de producción
 
-- [ ] Tester le rendu complet (pas juste preview)
-- [ ] Vérifier les performances (watch mode vs production)
-- [ ] Valider les assets (licences, résolution, formats)
-- [ ] Prévoir les coûts de rendering (cloud vs local)
-- [ ] Documenter les props dynamiques (pour data-driven use cases)
-- [ ] Setup CI/CD si génération automatique (GitHub Actions + Remotion Lambda)
+- [ ] Probar el renderizado completo (no solo preview)
+- [ ] Verificar el rendimiento (watch mode vs producción)
+- [ ] Validar los assets (licencias, resolución, formatos)
+- [ ] Prever los costos de renderizado (cloud vs local)
+- [ ] Documentar los props dinámicos (para casos de uso basados en datos)
+- [ ] Configurar CI/CD si hay generación automática (GitHub Actions + Remotion Lambda)
 
 ---
 
-## 📚 Ressources Complémentaires
+## Recursos Complementarios
 
-### 🎯 Top 3 Essentielles (Start Here)
+### Top 3 Esenciales (Empieza Aquí)
 
-| Ressource | Type | URL | Pourquoi |
+| Recurso | Tipo | URL | Por qué |
 |-----------|------|-----|----------|
-| **Official Resources** | Hub central | [remotion.dev/docs/resources](https://www.remotion.dev/docs/resources) | 50+ templates, intégrations, effects |
-| **Fireship Tutorial** | Vidéo (8min) | [This video was made with code](https://www.youtube.com/watch?v=deg8bOoziaE) | Intro ultra-rapide, 1M+ vues |
-| **Discord Community** | Support live | [Remotion Discord](https://discord.com/servers/remotion-809501355504959528) | 5.6K+ membres, bot AI intégré |
+| **Official Resources** | Hub central | [remotion.dev/docs/resources](https://www.remotion.dev/docs/resources) | 50+ templates, integraciones, efectos |
+| **Fireship Tutorial** | Video (8min) | [This video was made with code](https://www.youtube.com/watch?v=deg8bOoziaE) | Intro ultra-rápida, 1M+ vistas |
+| **Discord Community** | Soporte en vivo | [Remotion Discord](https://discord.com/servers/remotion-809501355504959528) | 5.6K+ miembros, bot IA integrado |
 
-### 📖 Tutoriels Écrits Recommandés
+### Tutoriales Escritos Recomendados
 
-| Article | Niveau | URL | Spécialité |
+| Artículo | Nivel | URL | Especialidad |
 |---------|--------|-----|-----------|
-| **ClipCat Beginner's Guide** | Débutant | [Create Videos Programmatically](https://www.clipcat.com/blog/create-videos-programmatically-using-react-a-beginners-guide-to-remotion/) | Installation pas-à-pas |
-| **Prismic Tutorial** | Débutant | [Learn to Create Videos](https://prismic.io/blog/create-videos-with-code-remotion-tutorial) | Fondamentaux complets |
-| **SitePoint Introduction** | Intermédiaire | [Remotion Tutorial](https://www.sitepoint.com/remotion-create-animated-videos-using-html-css-react/) | Data fetching, composants |
+| **ClipCat Beginner's Guide** | Principiante | [Create Videos Programmatically](https://www.clipcat.com/blog/create-videos-programmatically-using-react-a-beginners-guide-to-remotion/) | Instalación paso a paso |
+| **Prismic Tutorial** | Principiante | [Learn to Create Videos](https://prismic.io/blog/create-videos-with-code-remotion-tutorial) | Fundamentos completos |
+| **SitePoint Introduction** | Intermedio | [Remotion Tutorial](https://www.sitepoint.com/remotion-create-animated-videos-using-html-css-react/) | Data fetching, componentes |
 
-### 🎥 Tutoriels Vidéo par Objectif
+### Tutoriales en Video por Objetivo
 
-**Démarrer rapidement** (15 min):
-- [Fireship - This video was made with code](https://www.youtube.com/watch?v=deg8bOoziaE) (8:41, 1M vues)
+**Empezar rápidamente** (15 min):
+- [Fireship - This video was made with code](https://www.youtube.com/watch?v=deg8bOoziaE) (8:41, 1M vistas)
 
-**Apprendre en profondeur** (1-2h):
-- [CoderOne - Create Videos with React](https://www.youtube.com/watch?v=VOX98RoITMk) (1h, exemple complet logo animé)
+**Aprender en profundidad** (1-2h):
+- [CoderOne - Create Videos with React](https://www.youtube.com/watch?v=VOX98RoITMk) (1h, ejemplo completo de logo animado)
 
-**Intégration Claude Code** (30 min):
-- [Snapper AI - Generate Animated Videos](https://www.youtube.com/watch?v=EwKCAgt4aKI) (9:48, jan 2026)
-- [chantastic - Making Remotion Videos](https://www.youtube.com/watch?v=z87bczUZ0uo) (30 min, jan 2026)
+**Integración con Claude Code** (30 min):
+- [Snapper AI - Generate Animated Videos](https://www.youtube.com/watch?v=EwKCAgt4aKI) (9:48, ene 2026)
+- [chantastic - Making Remotion Videos](https://www.youtube.com/watch?v=z87bczUZ0uo) (30 min, ene 2026)
 
-### 🛠️ Templates & Exemples
+### Templates y Ejemplos
 
-| Template | Usage | Lien | Complexité |
+| Template | Uso | Enlace | Complejidad |
 |----------|-------|------|-----------|
-| **Hello World** | Premier projet | [Official Templates](https://www.remotion.dev/templates/) | ⭐ Simple |
-| **Audiogram** | Podcast viz | [Official Templates](https://www.remotion.dev/templates/) | ⭐⭐ Moyen |
-| **GitHub Unwrapped** | Cas prod réel | [github.com/remotion-dev/github-unwrapped](https://github.com/remotion-dev/github-unwrapped) | ⭐⭐⭐ Avancé |
+| **Hello World** | Primer proyecto | [Official Templates](https://www.remotion.dev/templates/) | Simple |
+| **Audiogram** | Visualización de podcast | [Official Templates](https://www.remotion.dev/templates/) | Medio |
+| **GitHub Unwrapped** | Caso real en producción | [github.com/remotion-dev/github-unwrapped](https://github.com/remotion-dev/github-unwrapped) | Avanzado |
 
-**Page complète**: [remotion.dev/docs/resources](https://www.remotion.dev/docs/resources) (50+ templates maintenus)
+**Página completa**: [remotion.dev/docs/resources](https://www.remotion.dev/docs/resources) (50+ templates mantenidos)
 
-### 🏆 Success Stories (Inspiration)
+### Casos de Éxito (Inspiración)
 
-Produits réels générant des revenus avec Remotion:
+Productos reales generando ingresos con Remotion:
 
-- **Icon.me**: $5M ARR en 30 jours (créateur d'annonces)
-- **Revid.ai**: $1M ARR en 15 mois (plateforme vidéo IA)
-- **Typeframes**: Post-acquisition (vidéos présentation produit)
+- **Icon.me**: $5M ARR en 30 días (creador de anuncios)
+- **Revid.ai**: $1M ARR en 15 meses (plataforma de video IA)
+- **Typeframes**: Post-adquisición (videos de presentación de producto)
 
-[Voir tous les showcases](https://www.remotion.dev/showcase)
+[Ver todos los showcases](https://www.remotion.dev/showcase)
 
-### 💬 Où Poser des Questions
+### Dónde Hacer Preguntas
 
-| Plateforme | URL | Meilleur pour | Activité |
+| Plataforma | URL | Mejor para | Actividad |
 |------------|-----|---------------|----------|
-| **Discord** | [Remotion Discord](https://discord.com/servers/remotion-809501355504959528) | Support rapide, bot AI | ⭐⭐⭐⭐⭐ Très élevée |
-| **GitHub Discussions** | [remotion-dev/discussions](https://github.com/orgs/remotion-dev/discussions) | Questions architecturales | ⭐⭐⭐ Modérée |
-| **Stack Overflow** | [#remotion tag](https://stackoverflow.com/questions/tagged/remotion) | Problèmes spécifiques | ⭐⭐ Faible |
+| **Discord** | [Remotion Discord](https://discord.com/servers/remotion-809501355504959528) | Soporte rápido, bot IA | Muy alta |
+| **GitHub Discussions** | [remotion-dev/discussions](https://github.com/orgs/remotion-dev/discussions) | Preguntas de arquitectura | Moderada |
+| **Stack Overflow** | [#remotion tag](https://stackoverflow.com/questions/tagged/remotion) | Problemas específicos | Baja |
 
-**Tip**: Sur Discord, taggez le bot CrawlChat AI pour réponses instantanées avec sources docs.
+**Tip**: En Discord, etiqueta al bot CrawlChat AI para respuestas instantáneas con fuentes de la documentación.
 
-### 🚀 Ressources Avancées
+### Recursos Avanzados
 
-**Performance & Optimization**:
+**Rendimiento y Optimización**:
 - [Official Performance Docs](https://www.remotion.dev/docs/performance)
 - [YouTube: Optimizing Remotion Lambda](https://www.youtube.com/results?search_query=optimizing+remotion+lambda+jonny+burger) (Jonny Burger, 17 min)
 
-**Agent Skills & IA**:
+**Agent Skills e IA**:
 - [Official AI Skills Docs](https://www.remotion.dev/docs/ai/skills)
-- [AIbase Article](https://news.aibase.com/news/24827) (jan 2026, très récent)
+- [AIbase Article](https://news.aibase.com/news/24827) (ene 2026, muy reciente)
 
-**Déploiement**:
-- [Railway Template](https://railway.com/deploy/remotion-on-rails) (1-click deploy)
-- [Lambda Docs](https://www.remotion.dev/docs/lambda) (AWS serverless rendering)
+**Despliegue**:
+- [Railway Template](https://railway.com/deploy/remotion-on-rails) (deploy en 1 clic)
+- [Lambda Docs](https://www.remotion.dev/docs/lambda) (renderizado serverless en AWS)
 
-### 📊 Paquets Utiles
+### Paquetes Útiles
 
-| Paquet | Usage | Installation |
+| Paquete | Uso | Instalación |
 |--------|-------|--------------|
-| `@remotion/shapes` | Formes SVG (triangles, étoiles) | `npm i @remotion/shapes` |
-| `remotion-transition-series` | Transitions entre scènes | `npm i remotion-transition-series` |
-| `remotion-subtitle` | Sous-titres automatiques | `npm i remotion-subtitle` |
-| `@remotion/tailwind` | Intégration Tailwind CSS | `npm i @remotion/tailwind` |
+| `@remotion/shapes` | Formas SVG (triángulos, estrellas) | `npm i @remotion/shapes` |
+| `remotion-transition-series` | Transiciones entre escenas | `npm i remotion-transition-series` |
+| `remotion-subtitle` | Subtítulos automáticos | `npm i remotion-subtitle` |
+| `@remotion/tailwind` | Integración con Tailwind CSS | `npm i @remotion/tailwind` |
 
-[Liste complète sur Resources page](https://www.remotion.dev/docs/resources)
-
----
-
-## 🎓 Itinéraire d'Apprentissage Suggéré
-
-### Semaine 1: Fondamentaux (6-8h)
-1. Lire docs officielles (2h)
-2. Regarder Fireship tutorial (15 min)
-3. Faire ClipCat guide - créer Hello World (2h)
-4. Reproduire exemple CoderOne (2-3h)
-5. Joindre Discord, poser questions
-
-### Semaine 2: Pratique (8-10h)
-1. Créer 3 vidéos différentes (intros, countdown, data viz)
-2. Explorer GitHub Unwrapped code source
-3. Tester intégration Claude Code (Agent Skills)
-4. Expérimenter avec paquets (@remotion/shapes, transitions)
-
-### Semaine 3: Production (ongoing)
-1. Créer projet réel pour use case spécifique
-2. Optimiser performances (Lambda si nécessaire)
-3. Setup CI/CD (GitHub Actions)
-4. Partager sur Discord pour feedback
+[Lista completa en la página de Resources](https://www.remotion.dev/docs/resources)
 
 ---
 
-**Créé**: 2026-01-23
-**Mis à jour**: 2026-01-24 (ajout ressources)
-**Testé avec**: Claude Code 2.1.17, Remotion 4.x, Node.js 20.x
-**Durée moyenne**: 15-20 min (première vidéo), 5-10 min (suivantes)
-**Ressources vérifiées**: 2026-01-24 (Perplexity Pro, 50+ sources)
+## Itinerario de Aprendizaje Sugerido
+
+### Semana 1: Fundamentos (6-8h)
+1. Leer la documentación oficial (2h)
+2. Ver el tutorial de Fireship (15 min)
+3. Hacer la guía de ClipCat - crear Hello World (2h)
+4. Reproducir el ejemplo de CoderOne (2-3h)
+5. Unirse a Discord, hacer preguntas
+
+### Semana 2: Práctica (8-10h)
+1. Crear 3 videos diferentes (intros, countdown, data viz)
+2. Explorar el código fuente de GitHub Unwrapped
+3. Probar la integración con Claude Code (Agent Skills)
+4. Experimentar con paquetes (@remotion/shapes, transiciones)
+
+### Semana 3: Producción (continuo)
+1. Crear un proyecto real para un caso de uso específico
+2. Optimizar rendimiento (Lambda si es necesario)
+3. Configurar CI/CD (GitHub Actions)
+4. Compartir en Discord para recibir feedback
+
+---
+
+**Creado**: 2026-01-23
+**Actualizado**: 2026-01-24 (agregados recursos)
+**Probado con**: Claude Code 2.1.17, Remotion 4.x, Node.js 20.x
+**Duración promedio**: 15-20 min (primer video), 5-10 min (siguientes)
+**Recursos verificados**: 2026-01-24 (Perplexity Pro, 50+ fuentes)

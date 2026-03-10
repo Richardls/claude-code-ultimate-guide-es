@@ -1,44 +1,44 @@
 ---
-title: "Task Management Workflow"
-description: "Multi-session task coordination using Tasks API and TodoWrite for complex projects"
+title: "Flujo de Trabajo de Gestión de Tareas"
+description: "Coordinación de tareas multi-sesión usando Tasks API y TodoWrite para proyectos complejos"
 tags: [workflow, guide, agents]
 ---
 
-# Task Management Workflow
+# Flujo de Trabajo de Gestión de Tareas
 
-**Version**: Claude Code v2.1.16+
-**Prerequisites**: Understanding of multi-session workflows, basic CLI proficiency
-**Time**: 15-30 min to learn, applies to all complex projects
+**Versión**: Claude Code v2.1.16+
+**Prerrequisitos**: Comprensión de flujos de trabajo multi-sesión, competencia básica en CLI
+**Tiempo**: 15-30 min para aprender, se aplica a todos los proyectos complejos
 
-## Overview
+## Resumen
 
-Task management in Claude Code evolved significantly in v2.1.16 with the introduction of the **Tasks API**, complementing the original **TodoWrite** tool. This workflow teaches you when to use each system and how to leverage multi-session task coordination for complex projects.
+La gestión de tareas en Claude Code evolucionó significativamente en v2.1.16 con la introducción de la **Tasks API**, complementando la herramienta original **TodoWrite**. Este flujo de trabajo te enseña cuándo usar cada sistema y cómo aprovechar la coordinación de tareas multi-sesión para proyectos complejos.
 
-**When to use this workflow:**
-- Projects spanning multiple coding sessions
-- Multi-agent coordination scenarios
-- Complex task hierarchies with dependencies
-- Need to resume work after context compaction or session interruption
+**Cuándo usar este flujo de trabajo:**
+- Proyectos que abarcan múltiples sesiones de codificación
+- Escenarios de coordinación multi-agente
+- Jerarquías de tareas complejas con dependencias
+- Necesidad de retomar trabajo después de compactación de contexto o interrupción de sesión
 
-**When NOT to use:**
-- Single-session, straightforward implementations
-- Quick fixes or exploratory coding
-- Tasks completable in <10 minutes
+**Cuándo NO usar:**
+- Implementaciones directas de una sola sesión
+- Correcciones rápidas o codificación exploratoria
+- Tareas completables en <10 minutos
 
 ---
 
-## System Comparison Quick Reference
+## Referencia Rápida de Comparación de Sistemas
 
-| Feature | TodoWrite (Legacy) | Tasks API (v2.1.16+) |
-|---------|-------------------|---------------------|
-| **Persistence** | Session memory only | Disk storage (`~/.claude/tasks/`) |
-| **Multi-session** | ❌ Lost on session end | ✅ Survives across sessions |
-| **Dependencies** | ❌ Manual ordering | ✅ Task blocking (A blocks B) |
-| **Coordination** | Single agent | ✅ Multi-agent with broadcast |
-| **Status tracking** | pending/in_progress/completed | pending/in_progress/completed |
-| **When to use** | Simple single-session todos | Complex multi-session projects |
+| Característica | TodoWrite (Legacy) | Tasks API (v2.1.16+) |
+|---------------|-------------------|---------------------|
+| **Persistencia** | Solo memoria de sesión | Almacenamiento en disco (`~/.claude/tasks/`) |
+| **Multi-sesión** | Lost on session end | Sobrevive entre sesiones |
+| **Dependencias** | Ordenamiento manual | Bloqueo de tareas (A bloquea B) |
+| **Coordinación** | Agente único | Multi-agente con broadcast |
+| **Seguimiento de estado** | pending/in_progress/completed | pending/in_progress/completed |
+| **Cuándo usar** | Todos simples de una sola sesión | Proyectos complejos multi-sesión |
 
-**Migration flag** (v2.1.19+):
+**Flag de migración** (v2.1.19+):
 ```bash
 # Use old system (TodoWrite)
 CLAUDE_CODE_ENABLE_TASKS=false claude
@@ -49,13 +49,13 @@ claude
 
 ---
 
-## Workflow Phase 1: Task Planning
+## Fase 1 del Flujo de Trabajo: Planificación de Tareas
 
-**Goal**: Decompose complex work into trackable, executable units
+**Objetivo**: Descomponer trabajo complejo en unidades rastreables y ejecutables
 
-### Step 1: Analyze Scope
+### Paso 1: Analizar el Alcance
 
-Before creating tasks, understand what you're building:
+Antes de crear tareas, entiende qué vas a construir:
 
 ```bash
 # Discovery pattern
@@ -66,11 +66,11 @@ claude
   - Identify integration points"
 ```
 
-### Step 2: Design Task Hierarchy
+### Paso 2: Diseñar la Jerarquía de Tareas
 
-Break work into logical phases with dependencies:
+Divide el trabajo en fases lógicas con dependencias:
 
-**Example: Authentication System**
+**Ejemplo: Sistema de Autenticación**
 ```
 Authentication System (parent)
 ├── 1. Login endpoint (no dependencies)
@@ -79,9 +79,9 @@ Authentication System (parent)
 └── 4. Integration tests (depends on #1, #2, #3)
 ```
 
-### Step 3: Create Task Structure
+### Paso 3: Crear la Estructura de Tareas
 
-Use `TaskCreate` to materialize your plan:
+Usa `TaskCreate` para materializar tu plan:
 
 ```bash
 # Session 1: Planning phase
@@ -103,7 +103,7 @@ claude
   Use TaskCreate with proper metadata."
 ```
 
-**Expected output from Claude:**
+**Salida esperada de Claude:**
 ```json
 {
   "tasks": [
@@ -134,17 +134,17 @@ claude
 
 ---
 
-## Workflow Phase 2: Task Execution
+## Fase 2 del Flujo de Trabajo: Ejecución de Tareas
 
-**Goal**: Execute tasks systematically with progress tracking
+**Objetivo**: Ejecutar tareas sistemáticamente con seguimiento de progreso
 
-### Execution Pattern
+### Patrón de Ejecución
 
 ```
 TaskList → TaskGet (next pending) → Execute → TaskUpdate → Validate → Repeat
 ```
 
-### Step 1: Discover Next Task
+### Paso 1: Descubrir la Siguiente Tarea
 
 ```bash
 # Session 2: Start implementation
@@ -154,7 +154,7 @@ claude
 > "TaskList to show all pending tasks"
 ```
 
-**Output:**
+**Salida:**
 ```
 Tasks for 'auth-system-v2':
 ✅ task-login: Create login endpoint [completed]
@@ -163,13 +163,13 @@ Tasks for 'auth-system-v2':
 ⏳ task-tests: Write integration tests [pending, blocked by: task-refresh, task-logout]
 ```
 
-### Step 2: Get Task Details
+### Paso 2: Obtener Detalles de la Tarea
 
 ```bash
 > "TaskGet task-refresh to see full requirements"
 ```
 
-**Output:**
+**Salida:**
 ```json
 {
   "id": "task-refresh",
@@ -185,7 +185,7 @@ Tasks for 'auth-system-v2':
 }
 ```
 
-### Step 3: Execute & Update
+### Paso 3: Ejecutar y Actualizar
 
 ```bash
 > "Mark task-refresh as in_progress, then implement the token refresh endpoint according to requirements"
@@ -198,7 +198,7 @@ Tasks for 'auth-system-v2':
 # Claude executes: TaskUpdate task-refresh status=completed
 ```
 
-### Step 4: Validate
+### Paso 4: Validar
 
 ```bash
 > "Run tests for token refresh functionality"
@@ -212,30 +212,30 @@ Tasks for 'auth-system-v2':
 
 ---
 
-## Workflow Phase 3: Session Management
+## Fase 3 del Flujo de Trabajo: Gestión de Sesiones
 
-**Goal**: Seamlessly resume work across sessions and context boundaries
+**Objetivo**: Retomar trabajo sin problemas entre sesiones y límites de contexto
 
-### Persistence Mechanism
+### Mecanismo de Persistencia
 
-**Storage location**: `~/.claude/tasks/<task-list-id>/`
+**Ubicación de almacenamiento**: `~/.claude/tasks/<task-list-id>/`
 
-Tasks survive:
-- Session termination
-- Context compaction (`/compact`)
-- System restarts
-- Multiple days of interruption
+Las tareas sobreviven a:
+- Terminación de sesión
+- Compactación de contexto (`/compact`)
+- Reinicios del sistema
+- Múltiples días de interrupción
 
-#### ⚠️ Field Visibility Limitations
+#### Limitaciones de Visibilidad de Campos
 
-**TaskList returns only**: `id`, `subject`, `status`, `owner`, `blockedBy`
+**TaskList devuelve solo**: `id`, `subject`, `status`, `owner`, `blockedBy`
 
-**Missing in TaskList output**:
-- `description` (requires TaskGet per task)
-- `metadata` (custom fields like priority, estimates)
-- `activeForm` (progress spinner text)
+**Falta en la salida de TaskList**:
+- `description` (requiere TaskGet por tarea)
+- `metadata` (campos personalizados como prioridad, estimaciones)
+- `activeForm` (texto de spinner de progreso)
 
-**Workflow adjustment**:
+**Ajuste del flujo de trabajo**:
 
 ```bash
 # DON'T: Assume you can scan all descriptions
@@ -247,22 +247,22 @@ TaskGet(task-auth-login)    # Get full details for specific task
 TaskGet(task-auth-tests)    # Get details for next task
 ```
 
-**When this matters**:
-- Complex projects with detailed task descriptions (>50 words per task)
-- Multi-agent coordination requiring shared context visibility
-- Need to quickly scan all task notes to decide resumption point
+**Cuándo esto importa**:
+- Proyectos complejos con descripciones de tareas detalladas (>50 palabras por tarea)
+- Coordinación multi-agente que requiere visibilidad de contexto compartido
+- Necesidad de escanear rápidamente todas las notas de tareas para decidir el punto de reanudación
 
-**Cost awareness**:
-- TaskList = 1 API call
-- Fetching descriptions for N tasks = 1 + N calls
-- For 20 tasks, that's 20x overhead if you need all descriptions
+**Conciencia de costos**:
+- TaskList = 1 llamada API
+- Obtener descripciones de N tareas = 1 + N llamadas
+- Para 20 tareas, eso es 20x de overhead si necesitas todas las descripciones
 
-**Mitigation**:
-- Use `subject` field for critical info (visible in TaskList)
-- Keep `description` concise (50-100 words max)
-- Store detailed plans in markdown files (`docs/plan-*.md`)
+**Mitigación**:
+- Usa el campo `subject` para información crítica (visible en TaskList)
+- Mantén `description` conciso (50-100 palabras máximo)
+- Almacena planes detallados en archivos markdown (`docs/plan-*.md`)
 
-### Resume Pattern
+### Patrón de Reanudación
 
 ```bash
 # Days later, different terminal session
@@ -280,9 +280,9 @@ claude
 > "Continue with next pending task that isn't blocked"
 ```
 
-### Multi-Terminal Coordination
+### Coordinación Multi-Terminal
 
-**Use case**: Run multiple Claude instances working on the same project
+**Caso de uso**: Ejecutar múltiples instancias de Claude trabajando en el mismo proyecto
 
 ```bash
 # Terminal 1: Frontend work
@@ -298,7 +298,7 @@ claude
 # Both terminals see real-time state updates
 ```
 
-**⚠️ Warning**: Use repository-specific task list IDs to avoid cross-project contamination:
+**Advertencia**: Usa IDs de lista de tareas específicos del repositorio para evitar contaminación entre proyectos:
 ```bash
 # ❌ BAD: Generic ID used across multiple repos
 export CLAUDE_CODE_TASK_LIST_ID="my-project"
@@ -309,11 +309,11 @@ export CLAUDE_CODE_TASK_LIST_ID="mycompany-api-auth-refactor"
 
 ---
 
-## Integration: TDD + Task Management
+## Integración: TDD + Gestión de Tareas
 
-Combine Test-Driven Development with task tracking for systematic test coverage.
+Combina Test-Driven Development con seguimiento de tareas para cobertura de pruebas sistemática.
 
-### Pattern: Test-First Task Execution
+### Patrón: Ejecución de Tareas Test-First
 
 ```bash
 export CLAUDE_CODE_TASK_LIST_ID="tdd-feature-x"
@@ -330,7 +330,7 @@ claude
   Use TDD red-green-refactor cycle per task."
 ```
 
-### Example: Login Feature with TDD
+### Ejemplo: Feature de Login con TDD
 
 ```bash
 # Phase 1: Red (failing tests)
@@ -360,15 +360,15 @@ TaskCreate: {
 }
 ```
 
-**Full workflow reference**: See [TDD with Claude](tdd-with-claude.md#task-management-integration)
+**Referencia completa del flujo de trabajo**: Ver [TDD con Claude](tdd-with-claude.md#task-management-integration)
 
 ---
 
-## Integration: Plan-Driven + Task Management
+## Integración: Desarrollo Plan-Driven + Gestión de Tareas
 
-Convert strategic plans into executable task hierarchies.
+Convierte planes estratégicos en jerarquías de tareas ejecutables.
 
-### Pattern: Plan-to-Tasks Transformation
+### Patrón: Transformación de Plan a Tareas
 
 ```bash
 # Step 1: Enter plan mode
@@ -385,9 +385,9 @@ claude
 > "Convert this plan into a task hierarchy using TaskCreate"
 ```
 
-### Example: Microservices Migration
+### Ejemplo: Migración a Microservicios
 
-**Plan output:**
+**Salida del plan:**
 ```
 Phase 1: Analysis (Week 1)
 - Map monolith dependencies
@@ -405,7 +405,7 @@ Phase 3: Migration (Week 3-6)
 - Migrate database schemas
 ```
 
-**Tasks transformation:**
+**Transformación a tareas:**
 ```bash
 TaskCreate: {
   title: "Microservices migration",
@@ -432,39 +432,39 @@ TaskCreate: {
 }
 ```
 
-**Full workflow reference**: See [Plan-Driven Development](plan-driven.md#task-hierarchy-design)
+**Referencia completa del flujo de trabajo**: Ver [Desarrollo Plan-Driven](plan-driven.md#task-hierarchy-design)
 
 ---
 
-## TodoWrite Migration Guide
+## Guía de Migración de TodoWrite
 
-### When to Migrate
+### Cuándo Migrar
 
-**Stay with TodoWrite if:**
-- ✅ All work completes in a single session
-- ✅ No multi-agent coordination needed
-- ✅ Simple linear task lists (no dependencies)
-- ✅ Using Claude Code < v2.1.16
+**Quédate con TodoWrite si:**
+- Todos los trabajos se completan en una sola sesión
+- No se necesita coordinación multi-agente
+- Listas de tareas lineales simples (sin dependencias)
+- Usas Claude Code < v2.1.16
 
-**Migrate to Tasks API if:**
-- ✅ Work spans multiple sessions
-- ✅ Need task persistence across days/weeks
-- ✅ Complex dependency graphs
-- ✅ Multi-terminal collaboration
-- ✅ Want to resume after context compaction
+**Migra a Tasks API si:**
+- El trabajo abarca múltiples sesiones
+- Necesitas persistencia de tareas a lo largo de días/semanas
+- Grafos de dependencias complejos
+- Colaboración multi-terminal
+- Quieres retomar después de compactación de contexto
 
-### Migration Steps
+### Pasos de Migración
 
-#### Step 1: Identify TodoWrite Usage
+#### Paso 1: Identificar Uso de TodoWrite
 
 ```bash
 # Find existing TodoWrite usage in your CLAUDE.md or workflows
 grep -r "TodoWrite" .claude/
 ```
 
-#### Step 2: Convert TodoWrite Lists to Tasks
+#### Paso 2: Convertir Listas de TodoWrite a Tasks
 
-**Before (TodoWrite):**
+**Antes (TodoWrite):**
 ```markdown
 - [ ] Implement user authentication
 - [ ] Add password hashing
@@ -472,7 +472,7 @@ grep -r "TodoWrite" .claude/
 - [ ] Write tests
 ```
 
-**After (Tasks API):**
+**Después (Tasks API):**
 ```bash
 export CLAUDE_CODE_TASK_LIST_ID="user-auth-2026"
 claude
@@ -484,16 +484,16 @@ claude
      - Child: 'Write tests' (depends on auth, hashing, sessions)"
 ```
 
-#### Step 3: Update CLAUDE.md Instructions
+#### Paso 3: Actualizar Instrucciones en CLAUDE.md
 
-**Before:**
+**Antes:**
 ```markdown
 For complex tasks:
 - Use TodoWrite to create task list
 - Execute tasks sequentially
 ```
 
-**After:**
+**Después:**
 ```markdown
 For complex tasks:
 - Set CLAUDE_CODE_TASK_LIST_ID=<project-name>
@@ -502,7 +502,7 @@ For complex tasks:
 - Resume with TaskList in new sessions
 ```
 
-#### Step 4: Test Migration
+#### Paso 4: Probar la Migración
 
 ```bash
 # Create test task list
@@ -522,11 +522,11 @@ claude
 
 ---
 
-## Patterns & Anti-Patterns
+## Patrones y Anti-Patrones
 
-### ✅ Good Patterns
+### Buenos Patrones
 
-#### 1. Hierarchical Task Decomposition
+#### 1. Descomposición Jerárquica de Tareas
 
 ```bash
 Project (parent)
@@ -538,9 +538,9 @@ Project (parent)
         └── ...
 ```
 
-**Why it works**: Mirrors natural project structure, makes dependencies explicit
+**Por qué funciona**: Refleja la estructura natural del proyecto, hace las dependencias explícitas
 
-#### 2. Dependency-First Ordering
+#### 2. Ordenamiento por Dependencias
 
 ```bash
 # Always define dependencies when creating tasks
@@ -551,9 +551,9 @@ TaskCreate: {
 }
 ```
 
-**Why it works**: Prevents premature execution, enforces quality gates
+**Por qué funciona**: Previene ejecución prematura, impone puertas de calidad
 
-#### 3. Granular Status Updates
+#### 3. Actualizaciones de Estado Granulares
 
 ```bash
 # Bad: Large task marked completed without intermediate updates
@@ -568,9 +568,9 @@ TaskUpdate: {id: "auth-system", status: "in_progress", progress: "75%"}
 TaskUpdate: {id: "auth-system", status: "completed"}
 ```
 
-**Why it works**: Provides visibility, enables context-aware resumption
+**Por qué funciona**: Proporciona visibilidad, permite reanudación con conocimiento de contexto
 
-#### 4. Metadata-Rich Tasks
+#### 4. Tareas Ricas en Metadata
 
 ```bash
 TaskCreate: {
@@ -587,11 +587,11 @@ TaskCreate: {
 }
 ```
 
-**Why it works**: Context-rich resumption, easier delegation, better documentation
+**Por qué funciona**: Reanudación rica en contexto, delegación más fácil, mejor documentación
 
-### ❌ Anti-Patterns
+### Anti-Patrones
 
-#### 1. Monolithic Tasks (>10 steps)
+#### 1. Tareas Monolíticas (>10 pasos)
 
 ```bash
 # ❌ BAD: Task too large, hard to track progress
@@ -611,7 +611,7 @@ TaskCreate: {
 }
 ```
 
-#### 2. Missing Dependencies
+#### 2. Dependencias Faltantes
 
 ```bash
 # ❌ BAD: Tasks can execute in wrong order
@@ -625,7 +625,7 @@ TaskCreate: {
 }
 ```
 
-#### 3. Orphan Tasks Without Context
+#### 3. Tareas Huérfanas Sin Contexto
 
 ```bash
 # ❌ BAD: Future you won't remember what this means
@@ -647,7 +647,7 @@ TaskCreate: {
 }
 ```
 
-#### 4. Status Mismatch
+#### 4. Desajuste de Estado
 
 ```bash
 # ❌ BAD: Task marked completed but tests fail
@@ -664,13 +664,13 @@ TaskUpdate: {id: "login-feature", status: "in_progress", metadata: {test_results
 
 ---
 
-## Troubleshooting
+## Solución de Problemas
 
-### Q: Tasks don't persist across sessions
+### P: Las tareas no persisten entre sesiones
 
-**Symptom**: `TaskList` shows empty after restarting Claude
+**Síntoma**: `TaskList` muestra vacío después de reiniciar Claude
 
-**Solution**:
+**Solución**:
 ```bash
 # Ensure CLAUDE_CODE_TASK_LIST_ID is set before launching
 export CLAUDE_CODE_TASK_LIST_ID="your-project-name"
@@ -680,13 +680,13 @@ claude
 ls ~/.claude/tasks/your-project-name/
 ```
 
-### Q: Multiple projects sharing task lists
+### P: Múltiples proyectos compartiendo listas de tareas
 
-**Symptom**: Seeing tasks from Project A when working on Project B
+**Síntoma**: Ves tareas del Proyecto A cuando trabajas en el Proyecto B
 
-**Cause**: Using same task list ID across different repositories
+**Causa**: Usar el mismo ID de lista de tareas en diferentes repositorios
 
-**Solution**:
+**Solución**:
 ```bash
 # Use repo-specific IDs with context
 cd ~/projects/api
@@ -698,13 +698,13 @@ export CLAUDE_CODE_TASK_LIST_ID="frontend-redesign"
 claude
 ```
 
-### Q: TodoWrite still used instead of Tasks API
+### P: TodoWrite se sigue usando en lugar de Tasks API
 
-**Symptom**: Tasks not persisting even with task list ID set
+**Síntoma**: Las tareas no persisten incluso con el ID de lista de tareas configurado
 
-**Cause**: `CLAUDE_CODE_ENABLE_TASKS=false` set in environment
+**Causa**: `CLAUDE_CODE_ENABLE_TASKS=false` configurado en el entorno
 
-**Solution**:
+**Solución**:
 ```bash
 # Check environment
 env | grep CLAUDE_CODE_ENABLE_TASKS
@@ -716,13 +716,13 @@ unset CLAUDE_CODE_ENABLE_TASKS
 export CLAUDE_CODE_ENABLE_TASKS=true
 ```
 
-### Q: Task dependencies not enforced
+### P: Las dependencias de tareas no se respetan
 
-**Symptom**: Claude executes blocked tasks before dependencies complete
+**Síntoma**: Claude ejecuta tareas bloqueadas antes de que las dependencias se completen
 
-**Cause**: Dependencies not properly defined in TaskCreate
+**Causa**: Las dependencias no se definieron correctamente en TaskCreate
 
-**Solution**:
+**Solución**:
 ```bash
 # Ensure dependencies use correct task IDs
 TaskCreate: {
@@ -738,13 +738,13 @@ TaskGet task-b-id
 
 ---
 
-## Advanced: Custom Task Metadata
+## Avanzado: Metadata Personalizada de Tareas
 
-Extend tasks with domain-specific metadata for enhanced workflows.
+Extiende las tareas con metadata específica del dominio para flujos de trabajo mejorados.
 
-### Metadata Conventions
+### Convenciones de Metadata
 
-**Performance optimization tasks:**
+**Tareas de optimización de rendimiento:**
 ```json
 {
   "metadata": {
@@ -757,7 +757,7 @@ Extend tasks with domain-specific metadata for enhanced workflows.
 }
 ```
 
-**Security tasks:**
+**Tareas de seguridad:**
 ```json
 {
   "metadata": {
@@ -770,7 +770,7 @@ Extend tasks with domain-specific metadata for enhanced workflows.
 }
 ```
 
-**Bug fix tasks:**
+**Tareas de corrección de bugs:**
 ```json
 {
   "metadata": {
@@ -783,7 +783,7 @@ Extend tasks with domain-specific metadata for enhanced workflows.
 }
 ```
 
-### Querying by Metadata
+### Consultas por Metadata
 
 ```bash
 # Filter tasks by type (requires scripting, not built-in)
@@ -795,23 +795,23 @@ TaskList | jq '.tasks[] | select(.metadata.priority == "high" and .status == "pe
 
 ---
 
-## Related Workflows
+## Flujos de Trabajo Relacionados
 
-- **[TDD with Claude](tdd-with-claude.md)** - Test-first development with task tracking
-- **[Plan-Driven Development](plan-driven.md)** - Strategic planning to task hierarchies
-- **[Iterative Refinement](iterative-refinement.md)** - Incremental improvements with tasks
-- **[Exploration Workflow](exploration-workflow.md)** - Discovery phase before task creation
+- **[TDD con Claude](tdd-with-claude.md)** - Desarrollo test-first con seguimiento de tareas
+- **[Desarrollo Plan-Driven](plan-driven.md)** - Planificación estratégica a jerarquías de tareas
+- **[Refinamiento Iterativo](iterative-refinement.md)** - Mejoras incrementales con tareas
+- **[Flujo de Trabajo de Exploración](exploration-workflow.md)** - Fase de descubrimiento antes de crear tareas
 
 ---
 
-## Reference
+## Referencia
 
-**Tool documentation**: See [Ultimate Guide Section 5.X](../ultimate-guide.md#5x-task-management-system)
+**Documentación de herramientas**: Ver [Sección 5.X de la Guía Definitiva](../ultimate-guide.md#5x-task-management-system)
 
-**Sources:**
-- Official: [Claude Code CHANGELOG v2.1.16](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md)
-- Official: [System Prompts - TaskCreate](https://github.com/Piebald-AI/claude-code-system-prompts)
-- Community: [paddo.dev - From Beads to Tasks](https://paddo.dev/blog/from-beads-to-tasks/)
-- Community: [llbbl.blog - Two Changes in Claude Code](https://llbbl.blog/2026/01/25/two-changes-in-claude-code.html)
+**Fuentes:**
+- Oficial: [Claude Code CHANGELOG v2.1.16](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md)
+- Oficial: [System Prompts - TaskCreate](https://github.com/Piebald-AI/claude-code-system-prompts)
+- Comunidad: [paddo.dev - From Beads to Tasks](https://paddo.dev/blog/from-beads-to-tasks/)
+- Comunidad: [llbbl.blog - Two Changes in Claude Code](https://llbbl.blog/2026/01/25/two-changes-in-claude-code.html)
 
-**Version tracking**: This workflow documents Claude Code v2.1.16+ (released 2026-01-22). Verify latest changes in [claude-code-releases.yaml](../../machine-readable/claude-code-releases.yaml).
+**Seguimiento de versiones**: Este flujo de trabajo documenta Claude Code v2.1.16+ (publicado 2026-01-22). Verifica los últimos cambios en [claude-code-releases.yaml](../../machine-readable/claude-code-releases.yaml).

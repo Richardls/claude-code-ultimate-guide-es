@@ -1,64 +1,64 @@
-# Resource Evaluation: Docker Sandboxes & Sandbox Isolation Landscape
+# Evaluación de Recurso: Docker Sandboxes y Panorama de Aislamiento en Sandbox
 
-| Field | Value |
+| Campo | Valor |
 |-------|-------|
-| **Resource** | Docker Sandboxes blog + [docs.docker.com/ai/sandboxes/](https://docs.docker.com/ai/sandboxes/) |
-| **Type** | Product launch + official documentation |
-| **Published** | 2026-01-30 |
-| **Score** | **4/5** (High Value) |
-| **Action** | Integrated — new guide file + reference.yaml + cross-references |
+| **Recurso** | Blog de Docker Sandboxes + [docs.docker.com/ai/sandboxes/](https://docs.docker.com/ai/sandboxes/) |
+| **Tipo** | Lanzamiento de producto + documentación oficial |
+| **Publicado** | 2026-01-30 |
+| **Puntuación** | **4/5** (Alto Valor) |
+| **Acción** | Integrado — nuevo archivo en la guía + reference.yaml + referencias cruzadas |
 
 ---
 
-## Summary
+## Resumen
 
-1. **Docker Sandboxes** (Docker Desktop 4.58+) provide microVM-based isolation for AI coding agents, replacing the older container-based approach. Claude Code runs with `--dangerously-skip-permissions` inside the sandbox since the VM itself is the security boundary.
-2. **Network policies** offer allowlist/denylist modes with domain-level filtering, per-sandbox config, and built-in monitoring via `docker sandbox network log`. Private CIDR ranges blocked by default.
-3. **Custom templates** use standard Dockerfiles extending `docker/sandbox-templates:claude-code`. Base image includes Ubuntu, Node.js, Python 3, Go, Git, Docker CLI, GitHub CLI, ripgrep, jq.
-4. **The broader landscape** includes Fly.io Sprites (Firecracker microVMs, ~300ms checkpoint/restore), Cloudflare Sandbox SDK (container-based, Workers integration), E2B (open-source Firecracker, 150ms cold boot), and Vercel Sandboxes (GA 2026-01-30, Firecracker microVMs).
-5. **Gap in the guide**: No existing documentation on running Claude Code in isolated environments. The `--dangerously-skip-permissions` warning (ultimate-guide.md:3943) lacks a safe alternative path.
+1. **Docker Sandboxes** (Docker Desktop 4.58+) proporciona aislamiento basado en microVM para agentes de codificación con IA, reemplazando el enfoque anterior basado en contenedores. Claude Code se ejecuta con `--dangerously-skip-permissions` dentro del sandbox, ya que la VM en sí es la barrera de seguridad.
+2. **Políticas de red** ofrecen modos de allowlist/denylist con filtrado a nivel de dominio, configuración por sandbox, y monitoreo integrado vía `docker sandbox network log`. Los rangos CIDR privados se bloquean por defecto.
+3. **Templates personalizados** usan Dockerfiles estándar que extienden `docker/sandbox-templates:claude-code`. La imagen base incluye Ubuntu, Node.js, Python 3, Go, Git, Docker CLI, GitHub CLI, ripgrep, jq.
+4. **El panorama más amplio** incluye Fly.io Sprites (microVMs Firecracker, ~300ms checkpoint/restore), Cloudflare Sandbox SDK (basado en contenedores, integración con Workers), E2B (Firecracker open-source, 150ms arranque en frío), y Vercel Sandboxes (GA 2026-01-30, microVMs Firecracker).
+5. **Brecha en la guía**: No existía documentación sobre la ejecución de Claude Code en entornos aislados. La advertencia de `--dangerously-skip-permissions` (ultimate-guide.md:3943) carecía de una alternativa segura.
 
-## Gap Analysis
+## Análisis de Brechas
 
-| Topic | Before | After |
-|-------|--------|-------|
-| Safe autonomous execution | Warning only ("never use --dsp") | Documented pattern: sandbox + --dsp |
-| Docker Sandboxes | Not mentioned | Full guide with commands, network, templates |
-| Cloud sandbox alternatives | Not mentioned | 4 alternatives with comparison matrix |
-| Isolation decision tree | Missing | Flowchart: local vs cloud vs serverless |
-| Network policy configuration | Missing | Allowlist/denylist modes documented |
-| Custom template creation | Missing | Dockerfile pattern documented |
+| Tema | Antes | Después |
+|------|-------|---------|
+| Ejecución autónoma segura | Solo advertencia ("nunca uses --dsp") | Patrón documentado: sandbox + --dsp |
+| Docker Sandboxes | No mencionado | Guía completa con comandos, red, templates |
+| Alternativas de sandbox en la nube | No mencionado | 4 alternativas con matriz comparativa |
+| Árbol de decisión de aislamiento | Ausente | Diagrama de flujo: local vs nube vs serverless |
+| Configuración de políticas de red | Ausente | Modos allowlist/denylist documentados |
+| Creación de templates personalizados | Ausente | Patrón de Dockerfile documentado |
 
-## Integration Decision
+## Decisión de Integración
 
-**Score justification**: 4/5 (High Value) rather than 5/5 because:
-- Docker Sandboxes are genuinely useful and fill a real gap (safe autonomy)
-- Official Docker documentation is reliable (Tier 1 source)
-- However, the feature is Docker Desktop-only (no standalone Docker Engine support)
-- Linux support limited to legacy container mode (not microVM)
-- MCP Gateway not yet supported inside sandboxes
-- Cloud alternatives are supplementary context, not Claude Code-specific features
+**Justificación de la puntuación**: 4/5 (Alto Valor) en lugar de 5/5 porque:
+- Docker Sandboxes es genuinamente útil y cubre una brecha real (autonomía segura)
+- La documentación oficial de Docker es confiable (fuente Tier 1)
+- Sin embargo, la funcionalidad es exclusiva de Docker Desktop (sin soporte para Docker Engine independiente)
+- El soporte en Linux se limita al modo legacy de contenedores (no microVM)
+- MCP Gateway aún no está soportado dentro de los sandboxes
+- Las alternativas en la nube son contexto complementario, no funcionalidades específicas de Claude Code
 
-**Action**: Create dedicated guide file (`guide/sandbox-isolation.md`) covering Docker Sandboxes as the primary solution with alternatives for cloud/CI scenarios.
+**Acción**: Crear archivo dedicado en la guía (`guide/sandbox-isolation.md`) cubriendo Docker Sandboxes como la solución principal con alternativas para escenarios en la nube/CI.
 
-## Fact-Check
+## Verificación de Datos
 
-| Claim | Verification | Status |
-|-------|-------------|--------|
-| Docker Sandboxes use microVMs, not containers | docs.docker.com/ai/sandboxes/ | Verified |
-| Claude Code runs with --dsp inside sandbox | docs.docker.com/ai/sandboxes/claude-code/ | Verified |
-| Supported agents: Claude Code, Codex, Gemini, cagent, Kiro | docs.docker.com/ai/sandboxes/ | Verified |
-| Network allowlist/denylist modes | docs.docker.com/ai/sandboxes/network-policies/ | Verified |
-| macOS + Windows only for microVM mode | docs.docker.com/ai/sandboxes/ | Verified |
-| Fly.io Sprites use Firecracker microVMs | sprites.dev | Verified |
-| E2B cold boot ~150ms | e2b.dev | Claimed by vendor |
-| Vercel Sandboxes GA 2026-01-30 | vercel.com announcement | Verified |
-| Cloudflare uses containers, not microVMs | developers.cloudflare.com/sandbox/ | Verified |
+| Afirmación | Verificación | Estado |
+|------------|-------------|--------|
+| Docker Sandboxes usa microVMs, no contenedores | docs.docker.com/ai/sandboxes/ | Verificado |
+| Claude Code se ejecuta con --dsp dentro del sandbox | docs.docker.com/ai/sandboxes/claude-code/ | Verificado |
+| Agentes soportados: Claude Code, Codex, Gemini, cagent, Kiro | docs.docker.com/ai/sandboxes/ | Verificado |
+| Modos de red allowlist/denylist | docs.docker.com/ai/sandboxes/network-policies/ | Verificado |
+| Solo macOS + Windows para modo microVM | docs.docker.com/ai/sandboxes/ | Verificado |
+| Fly.io Sprites usa microVMs Firecracker | sprites.dev | Verificado |
+| Arranque en frío de E2B ~150ms | e2b.dev | Afirmado por el proveedor |
+| Vercel Sandboxes GA 2026-01-30 | Anuncio de vercel.com | Verificado |
+| Cloudflare usa contenedores, no microVMs | developers.cloudflare.com/sandbox/ | Verificado |
 
-## Integration Applied
+## Integración Aplicada
 
-- `guide/sandbox-isolation.md` — New guide file (~10 min read)
-- `machine-readable/reference.yaml` — 13 new sandbox_* index entries
-- `guide/ultimate-guide.md:3943` — Cross-reference added after --dsp warning
-- `guide/README.md` — Navigation entry added
-- `docs/resource-evaluations/README.md` — Index entry added
+- `guide/sandbox-isolation.md` — Nuevo archivo en la guía (~10 min de lectura)
+- `machine-readable/reference.yaml` — 13 nuevas entradas de índice sandbox_*
+- `guide/ultimate-guide.md:3943` — Referencia cruzada agregada después de la advertencia de --dsp
+- `guide/README.md` — Entrada de navegación agregada
+- `docs/resource-evaluations/README.md` — Entrada de índice agregada

@@ -1,171 +1,171 @@
 ---
 name: landing-page-generator
-description: Generate complete landing pages from repositories. Analyzes README, features, and structure to create static sites following established patterns. Use for new project landings, open-source showcases, documentation portals.
+description: Genera landing pages completas a partir de repositorios. Analiza README, funcionalidades y estructura para crear sitios estáticos siguiendo patrones establecidos. Usa para landing de nuevos proyectos, showcases open-source, portales de documentación.
 tags: [landing-page, static-site, github-pages, marketing]
 ---
 
-# Landing Page Generator
+# Generador de Landing Pages
 
-Generate a complete, deploy-ready landing page from any repository by analyzing its documentation and structure.
+Genera una landing page completa, lista para deploy, a partir de cualquier repositorio analizando su documentación y estructura.
 
-## When to Use This Skill
+## Cuándo Usar Este Skill
 
-- Creating a landing page for a GitHub repository
-- Generating static sites from existing documentation
-- Standardizing landing pages across multiple projects
-- Converting README content to marketing/showcase pages
+- Crear una landing page para un repositorio de GitHub
+- Generar sitios estáticos a partir de documentación existente
+- Estandarizar landing pages entre múltiples proyectos
+- Convertir contenido de README en páginas de marketing/showcase
 
-## What This Skill Does
+## Qué Hace Este Skill
 
-1. **Analyze Repository**: Read README.md, CHANGELOG.md, package.json/VERSION, docs/, assets/
-2. **Extract Content**: Identify title, tagline, features, installation, screenshots
-3. **Map to Sections**: Hero, Features, Install, FAQ, Footer (+ optional: Risk Banner, Pricing)
-4. **Generate Landing**: Create complete static site (HTML + CSS + JS)
-5. **Deploy-Ready Output**: Include GitHub Actions workflow for GitHub Pages
+1. **Analizar Repositorio**: Leer README.md, CHANGELOG.md, package.json/VERSION, docs/, assets/
+2. **Extraer Contenido**: Identificar título, tagline, funcionalidades, instalación, screenshots
+3. **Mapear a Secciones**: Hero, Features, Install, FAQ, Footer (+ opcionales: Risk Banner, Pricing)
+4. **Generar Landing**: Crear sitio estático completo (HTML + CSS + JS)
+5. **Salida Lista para Deploy**: Incluir workflow de GitHub Actions para GitHub Pages
 
-## How to Use
+## Cómo Usar
 
-### Basic Usage
+### Uso Básico
 
 ```
 /landing-page-generator from ~/path/to/repo
 ```
 
-### With Options
+### Con Opciones
 
 ```
 /landing-page-generator from ~/path/to/repo --risk-banner --pricing-table
 ```
 
-### Available Options
+### Opciones Disponibles
 
-| Option | Description | Default |
-|--------|-------------|---------|
-| `--risk-banner` | Add prominent warning/disclaimer banner above fold | false |
-| `--pricing-table` | Include pricing comparison section | false |
-| `--screenshots <path>` | Path to screenshots folder | ./assets/ |
-| `--theme [dark\|light]` | Color theme variant | dark |
-| `--search` | Enable Cmd+K search | true |
-| `--output <path>` | Output directory | ./[repo-name]-landing/ |
+| Opción | Descripción | Por Defecto |
+|--------|-------------|-------------|
+| `--risk-banner` | Agregar banner prominente de advertencia/disclaimer arriba del fold | false |
+| `--pricing-table` | Incluir sección de comparación de precios | false |
+| `--screenshots <path>` | Ruta a la carpeta de screenshots | ./assets/ |
+| `--theme [dark\|light]` | Variante de tema de color | dark |
+| `--search` | Habilitar búsqueda Cmd+K | true |
+| `--output <path>` | Directorio de salida | ./[repo-name]-landing/ |
 
-## Workflow
+## Flujo de Trabajo
 
-### Step 1: Repository Analysis
+### Paso 1: Análisis del Repositorio
 
-Read and analyze these files from the source repo:
+Leer y analizar estos archivos del repo fuente:
 
 ```
-README.md        → Primary content source (title, tagline, features, install)
-CHANGELOG.md     → Version info, recent changes
-package.json     → Version number, dependencies, metadata
-VERSION          → Alternative version source
-docs/            → Additional documentation pages
-assets/          → Screenshots, images
-LICENSE          → License type for badge
+README.md        → Fuente principal de contenido (título, tagline, funcionalidades, instalación)
+CHANGELOG.md     → Información de versión, cambios recientes
+package.json     → Número de versión, dependencias, metadatos
+VERSION          → Fuente alternativa de versión
+docs/            → Páginas de documentación adicional
+assets/          → Screenshots, imágenes
+LICENSE          → Tipo de licencia para badge
 ```
 
-### Step 2: Content Extraction Map
+### Paso 2: Mapa de Extracción de Contenido
 
-| Source | Target Section | Extraction Method |
-|--------|---------------|-------------------|
-| README title/badges | Hero | First H1 + shield.io badge lines |
-| README TL;DR | Hero tagline | First paragraph or blockquote after title |
-| README features | Features grid | H2/H3 sections with bullet lists |
-| README install | Quick Start | Code blocks with shell commands |
-| README usage | Examples | Code blocks with examples |
-| README FAQ | FAQ | Details/summary or H3+P patterns |
-| CHANGELOG | What's New | Latest 1-3 releases |
-| assets/*.png | Screenshots | Gallery section |
+| Fuente | Sección Destino | Método de Extracción |
+|--------|----------------|---------------------|
+| Título/badges del README | Hero | Primer H1 + líneas de badges de shield.io |
+| TL;DR del README | Tagline del Hero | Primer párrafo o blockquote después del título |
+| Funcionalidades del README | Grilla de Features | Secciones H2/H3 con listas de viñetas |
+| Instalación del README | Quick Start | Bloques de código con comandos shell |
+| Uso del README | Ejemplos | Bloques de código con ejemplos |
+| FAQ del README | FAQ | Patrones details/summary o H3+P |
+| CHANGELOG | Novedades | Últimas 1-3 releases |
+| assets/*.png | Screenshots | Sección de galería |
 
-### Step 3: Section Generation
+### Paso 3: Generación de Secciones
 
-Generate these sections in order:
+Generar estas secciones en orden:
 
 1. **Header** (sticky)
-   - Logo/project name
-   - Nav links: Features, Install, FAQ
-   - Actions: Search (Cmd+K), GitHub Star, primary CTA
+   - Logo/nombre del proyecto
+   - Links de navegación: Features, Install, FAQ
+   - Acciones: Búsqueda (Cmd+K), GitHub Star, CTA principal
 
-2. **Risk Banner** (if `--risk-banner`)
-   - Orange/warning style above fold
-   - Clear, visible disclaimer text
-   - Link to detailed disclosure section
+2. **Risk Banner** (si `--risk-banner`)
+   - Estilo naranja/advertencia arriba del fold
+   - Texto de disclaimer claro y visible
+   - Link a sección de disclosure detallada
 
-3. **Hero Section**
-   - Title from README H1
-   - Tagline from TL;DR/first paragraph
-   - Stats badges (version, license, platform)
-   - CTAs: "Quick Start" (primary), "View on GitHub" (secondary)
+3. **Sección Hero**
+   - Título del H1 del README
+   - Tagline del TL;DR/primer párrafo
+   - Badges de estadísticas (versión, licencia, plataforma)
+   - CTAs: "Quick Start" (primario), "View on GitHub" (secundario)
 
-4. **Architecture/Overview** (if diagram in README)
-   - ASCII diagram converted to styled block
-   - Or overview cards
+4. **Arquitectura/Resumen** (si hay diagrama en el README)
+   - Diagrama ASCII convertido a bloque estilizado
+   - O tarjetas de resumen
 
-5. **Features Grid**
-   - 4-6 feature cards from README features
-   - Icon + title + description pattern
+5. **Grilla de Features**
+   - 4-6 tarjetas de funcionalidades del README
+   - Patrón ícono + título + descripción
 
-6. **Pricing Table** (if `--pricing-table`)
-   - Plans comparison table
-   - Multipliers/usage table if present
+6. **Tabla de Precios** (si `--pricing-table`)
+   - Tabla de comparación de planes
+   - Tabla de multiplicadores/uso si está presente
 
-7. **Screenshots Gallery** (if assets exist)
-   - Tab-based or carousel gallery
-   - Captions from alt text
+7. **Galería de Screenshots** (si existen assets)
+   - Galería basada en tabs o carrusel
+   - Descripciones del texto alt
 
-8. **Quick Start Section**
-   - One-liner install command (featured code block)
-   - Setup steps
-   - First usage example
+8. **Sección Quick Start**
+   - Comando de instalación en una línea (bloque de código destacado)
+   - Pasos de configuración
+   - Primer ejemplo de uso
 
-9. **Risk Disclosure** (if `--risk-banner`)
-   - Full disclaimer section
-   - ToS considerations
-   - Recommendations
+9. **Disclosure de Riesgo** (si `--risk-banner`)
+   - Sección completa de disclaimer
+   - Consideraciones de ToS
+   - Recomendaciones
 
-10. **FAQ Section**
-    - Generated from README FAQ or common questions
-    - Collapsible details pattern
+10. **Sección FAQ**
+    - Generada del FAQ del README o preguntas comunes
+    - Patrón de details colapsables
 
-11. **Related Projects** (if links in README)
-    - Cards linking to dependencies/related repos
+11. **Proyectos Relacionados** (si hay links en el README)
+    - Tarjetas vinculando a dependencias/repos relacionados
 
 12. **Footer**
-    - Quick links
-    - License badge
-    - Version info
-    - Author/repo links
+    - Links rápidos
+    - Badge de licencia
+    - Información de versión
+    - Links de autor/repo
 
-### Step 4: Output Structure
+### Paso 4: Estructura de Salida
 
 ```
 [project-name]-landing/
-├── index.html              # Main landing page
-├── styles.css              # Complete stylesheet
-├── search.js               # Cmd+K search functionality
-├── search-data.js          # Search index (FAQ, features)
-├── favicon.svg             # Generated or copied
+├── index.html              # Landing page principal
+├── styles.css              # Hoja de estilos completa
+├── search.js               # Funcionalidad de búsqueda Cmd+K
+├── search-data.js          # Índice de búsqueda (FAQ, features)
+├── favicon.svg             # Generado o copiado
 ├── robots.txt              # SEO
-├── CLAUDE.md               # Project instructions
-├── README.md               # Landing repo documentation
-├── assets/                 # Copied screenshots
-│   └── [copied from source]
+├── CLAUDE.md               # Instrucciones del proyecto
+├── README.md               # Documentación del repo landing
+├── assets/                 # Screenshots copiados
+│   └── [copiados de fuente]
 └── .github/
     └── workflows/
-        └── static.yml      # GitHub Pages deployment
+        └── static.yml      # Deploy a GitHub Pages
 ```
 
-## Tech Stack
+## Stack Tecnológico
 
-- **No build step**: Pure HTML + CSS + JS
-- **Search**: MiniSearch lazy-loaded from CDN with fallback
-- **Deployment**: GitHub Pages via Actions
-- **Styling**: CSS custom properties, responsive, dark theme default
-- **Accessibility**: Skip links, ARIA labels, keyboard navigation
+- **Sin paso de build**: HTML + CSS + JS puros
+- **Búsqueda**: MiniSearch cargado de forma lazy desde CDN con fallback
+- **Deploy**: GitHub Pages vía Actions
+- **Estilos**: CSS custom properties, responsive, tema oscuro por defecto
+- **Accesibilidad**: Skip links, etiquetas ARIA, navegación por teclado
 
-## CSS Patterns (from established landings)
+## Patrones CSS (de landings establecidas)
 
-### Component Classes
+### Clases de Componentes
 
 ```css
 /* Buttons */
@@ -181,7 +181,7 @@ Generate these sections in order:
 .visually-hidden, .skip-link
 ```
 
-### CSS Variables
+### Variables CSS
 
 ```css
 :root {
@@ -203,36 +203,36 @@ Generate these sections in order:
 }
 ```
 
-## Example
+## Ejemplo
 
-**User**: `/landing-page-generator from ~/projects/my-project --risk-banner --pricing-table`
+**Usuario**: `/landing-page-generator from ~/projects/my-project --risk-banner --pricing-table`
 
-**Output**:
+**Salida**:
 
-Creates `~/projects/my-project-landing/` with:
-- Complete landing page showcasing the multi-provider router
-- Prominent ToS risk banner (orange, above fold)
-- Provider cards (Anthropic, Copilot, Ollama)
-- Pricing tables from README
-- Screenshots gallery
-- GitHub Pages deployment ready
+Crea `~/projects/my-project-landing/` con:
+- Landing page completa mostrando el router multi-proveedor
+- Banner prominente de riesgo ToS (naranja, arriba del fold)
+- Tarjetas de proveedores (Anthropic, Copilot, Ollama)
+- Tablas de precios del README
+- Galería de screenshots
+- Deploy a GitHub Pages listo
 
 ## Tips
 
-- Always include `--risk-banner` for projects with legal/ToS considerations
-- Screenshots significantly improve landing quality - ensure assets/ is populated
-- The skill preserves README language (English/French)
-- Review generated FAQ - may need customization
-- Test responsive design after generation
+- Siempre incluye `--risk-banner` para proyectos con consideraciones legales/ToS
+- Los screenshots mejoran significativamente la calidad del landing - asegúrate de que assets/ esté poblado
+- El skill preserva el idioma del README (inglés/francés/español)
+- Revisa el FAQ generado - puede necesitar personalización
+- Prueba el diseño responsive después de generar
 
-## Related Use Cases
+## Casos de Uso Relacionados
 
-- Open-source project showcases
-- Documentation portals
-- Product landing pages
-- Tool/utility marketing sites
+- Showcases de proyectos open-source
+- Portales de documentación
+- Landing pages de productos
+- Sitios de marketing de herramientas/utilidades
 
-## References
+## Referencias
 
-See `references/landing-pattern.md` for detailed pattern documentation.
-See `assets/` for reusable templates and snippets.
+Consulta `references/landing-pattern.md` para documentación detallada del patrón.
+Consulta `assets/` para templates y snippets reutilizables.

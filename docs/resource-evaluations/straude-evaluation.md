@@ -1,65 +1,65 @@
-# Évaluation de Ressource: Straude (straude.com)
+# Evaluación de recurso: Straude (straude.com)
 
-**Source**: [straude.com](https://straude.com) / [npm: straude](https://www.npmjs.com/package/straude)
-**Type**: Outil communautaire (CLI npm)
-**Producteur**: oscar.hong2015@gmail.com (indépendant)
-**Date d'analyse**: 2026-03-04
-**Méthode**: Inspection directe du code source (`npm pack straude@0.1.9`, lecture des fichiers compilés)
-**Guide cible**: Claude Code Ultimate Guide
-
----
-
-## 📄 Résumé du contenu
-
-Straude est un dashboard social pour tracker et partager sa consommation Claude Code. L'outil pousse les stats d'usage locales (tokens, coûts, modèles) vers une plateforme partagée avec leaderboard, streaks, et rang global.
-
-**Flux technique**:
-1. Authentification OAuth via navigateur → token stocké dans `~/.straude/config.json`
-2. Collecte via `ccusage daily --json` (outil officiel Claude Code) et `@ccusage/codex`
-3. POST des données agrégées sur `https://straude.com/api/usage/submit`
-
-**Données envoyées au serveur** (par jour):
-- Coût en USD
-- Tokens : input, output, cache creation, cache read, total
-- Modèles utilisés (ex: `claude-sonnet-4-6`, `claude-opus-4-6`)
-- Breakdown coût par modèle
-- Hash SHA256 des données brutes ccusage
-- `device_id` : UUID aléatoire généré à la première utilisation
-- `device_name` : hostname de la machine (ex: `prenom-macbook.local`)
-
-**Ce qui n'est PAS envoyé**: fichiers, code source, conversations, clés API.
+**Fuente**: [straude.com](https://straude.com) / [npm: straude](https://www.npmjs.com/package/straude)
+**Tipo**: Herramienta comunitaria (CLI npm)
+**Productor**: oscar.hong2015@gmail.com (independiente)
+**Fecha de análisis**: 2026-03-04
+**Método**: Inspección directa del código fuente (`npm pack straude@0.1.9`, lectura de archivos compilados)
+**Guía objetivo**: Claude Code Ultimate Guide
 
 ---
 
-## 🎯 Score de pertinence: 3/5 (Intégration partielle)
+## Resumen del contenido
 
-| Score | Signification |
-|-------|---------------|
-| 5 | Essentiel - Gap majeur dans le guide |
-| 4 | Très pertinent - Amélioration significative |
-| **3** | **Pertinent - Complément utile** |
-| 2 | Marginal - Info secondaire |
-| 1 | Hors scope - Non pertinent |
+Straude es un dashboard social para rastrear y compartir tu consumo de Claude Code. La herramienta envía las estadísticas de uso locales (tokens, costos, modelos) hacia una plataforma compartida con leaderboard, streaks y ranking global.
 
-### Justification
+**Flujo técnico**:
+1. Autenticación OAuth vía navegador → token almacenado en `~/.straude/config.json`
+2. Recolección vía `ccusage daily --json` (herramienta oficial de Claude Code) y `@ccusage/codex`
+3. POST de datos agregados a `https://straude.com/api/usage/submit`
 
-Notre guide documente déjà `ccusage` (l'outil de référence) et `ccburn`. Straude couvre un angle différent — le tracking social — qui n'était pas documenté. La pertinence est réelle mais limitée : c'est un outil de niche (leaderboard), encore très jeune (13 jours à la date d'analyse), sans historique de confiance ni politique de confidentialité publiée.
+**Datos enviados al servidor** (por día):
+- Costo en USD
+- Tokens: input, output, cache creation, cache read, total
+- Modelos utilizados (ej: `claude-sonnet-4-6`, `claude-opus-4-6`)
+- Desglose de costo por modelo
+- Hash SHA256 de los datos brutos de ccusage
+- `device_id`: UUID aleatorio generado en el primer uso
+- `device_name`: hostname de la máquina (ej: `nombre-macbook.local`)
 
-Le score 3/5 se justifie par:
-- Angle unique (social tracking) non couvert ailleurs dans le guide
-- Analyse de sécurité disponible et factuelle
-- Usage réel possible sans risque majeur identifié
-- Maturité insuffisante pour un score plus élevé
+**Lo que NO se envía**: archivos, código fuente, conversaciones, claves API.
 
 ---
 
-## 🔍 Analyse de sécurité détaillée
+## Puntuación de pertinencia: 3/5 (Integración parcial)
 
-### Inspection du code source
+| Puntuación | Significado |
+|------------|-------------|
+| 5 | Esencial - Brecha mayor en la guía |
+| 4 | Muy pertinente - Mejora significativa |
+| **3** | **Pertinente - Complemento útil** |
+| 2 | Marginal - Info secundaria |
+| 1 | Fuera de alcance - No pertinente |
 
-Le package a été inspecté directement depuis le registre npm (`npm pack straude@0.1.9`) et les fichiers compilés lus intégralement. Pas d'obfuscation détectée.
+### Justificación
 
-**Architecture** (20 fichiers, 35KB non compressés):
+Nuestra guía ya documenta `ccusage` (la herramienta de referencia) y `ccburn`. Straude cubre un ángulo diferente — el tracking social — que no estaba documentado. La pertinencia es real pero limitada: es una herramienta de nicho (leaderboard), todavía muy joven (13 días a la fecha de análisis), sin historial de confianza ni política de privacidad publicada.
+
+La puntuación 3/5 se justifica por:
+- Ángulo único (social tracking) no cubierto en otro lugar de la guía
+- Análisis de seguridad disponible y factual
+- Uso real posible sin riesgo mayor identificado
+- Madurez insuficiente para una puntuación más alta
+
+---
+
+## Análisis de seguridad detallado
+
+### Inspección del código fuente
+
+El paquete fue inspeccionado directamente desde el registro npm (`npm pack straude@0.1.9`) y los archivos compilados leídos integralmente. No se detectó ofuscación.
+
+**Arquitectura** (20 archivos, 35KB sin comprimir):
 
 ```
 dist/
@@ -70,123 +70,123 @@ dist/
 │   ├── push.js           # Collecte ccusage + POST /api/usage/submit
 │   └── status.js         # GET /api/users/me/status
 └── lib/
-    ├── auth.js           # Lecture/écriture ~/.straude/config.json
-    ├── api.js            # fetch() avec Bearer token
+    ├── auth.js           # Lectura/escritura ~/.straude/config.json
+    ├── api.js            # fetch() con Bearer token
     ├── ccusage.js        # exec("ccusage daily --json")
     └── codex.js          # exec("npx @ccusage/codex daily --json")
 ```
 
-### Points positifs
+### Puntos positivos
 
-- Token stocké avec permissions `0600` (lecture propriétaire uniquement)
-- Pas d'accès au filesystem au-delà de `~/.straude/config.json`
-- Pas de daemon ou persistence système (pas de crontab, launchd, systemd)
-- Payload limité aux métriques agrégées, cohérent avec la description
-- Option `--dry-run` pour inspecter sans envoyer
+- Token almacenado con permisos `0600` (lectura solo del propietario)
+- Sin acceso al filesystem más allá de `~/.straude/config.json`
+- Sin daemon o persistencia del sistema (sin crontab, launchd, systemd)
+- Payload limitado a métricas agregadas, coherente con la descripción
+- Opción `--dry-run` para inspeccionar sin enviar
 
-### Points de vigilance
+### Puntos de vigilancia
 
-| Risque | Niveau | Détail |
-|--------|--------|--------|
-| Projet très récent | Moyen | Créé 2026-02-18, 10 versions en 13 jours, pas d'audit externe |
-| Hostname envoyé | Faible | `device_name = os.hostname()` → souvent identifiable |
-| Pas de politique confidentialité | Moyen | Aucune mention légale sur straude.com à date |
-| Données sur serveur tiers | Faible | Coûts et tokens publiés partiellement (rang global) |
-| Dépendance transitoire | Faible | Installe `@ccusage/codex@18` via npx sans confirmation explicite |
+| Riesgo | Nivel | Detalle |
+|--------|-------|---------|
+| Proyecto muy reciente | Medio | Creado 2026-02-18, 10 versiones en 13 días, sin auditoría externa |
+| Hostname enviado | Bajo | `device_name = os.hostname()` → frecuentemente identificable |
+| Sin política de privacidad | Medio | Ninguna mención legal en straude.com a la fecha |
+| Datos en servidor de terceros | Bajo | Costos y tokens publicados parcialmente (ranking global) |
+| Dependencia transitoria | Bajo | Instala `@ccusage/codex@18` vía npx sin confirmación explícita |
 
-### Verdict sécurité
+### Veredicto de seguridad
 
-**Pas de malware ni de comportement malveillant détecté.** Le code est lisible, cohérent, et fait ce qu'il dit. Les risques sont ceux d'un projet indie jeune sans track record : absence de garanties sur la pérennité du service, la gestion des données, et la confidentialité des métriques.
-
----
-
-## ⚖️ Comparatif avec l'existant
-
-| Aspect | ccusage | ccburn | Straude |
-|--------|---------|--------|---------|
-| Tracking local | ✅ Complet | ✅ Visuel | ✅ Via ccusage |
-| Partage/leaderboard | ❌ | ❌ | ✅ Unique |
-| Streak / gamification | ❌ | ❌ | ✅ |
-| Données envoyées serveur | ❌ | ❌ | ✅ (métriques agrégées) |
-| Audit de sécurité | N/A | N/A | Fait (2026-03-04) |
-| Maturité | ✅ Stable | ✅ Stable | ⚠️ Jeune |
-| Open source | ✅ | ✅ | ⚠️ Code compilé only |
+**No se detectó malware ni comportamiento malicioso.** El código es legible, coherente, y hace lo que dice. Los riesgos son los de un proyecto indie joven sin track record: ausencia de garantías sobre la perennidad del servicio, la gestión de datos y la confidencialidad de las métricas.
 
 ---
 
-## 📍 Recommandations
+## Comparativo con lo existente
 
-### Action: Intégrer dans third-party-tools.md
-
-**Raisons**:
-1. Angle unique (social tracking) non couvert ailleurs
-2. Analyse de sécurité factuelle disponible — bonne occasion de documenter la bonne pratique d'inspecter un outil avant de le lancer
-3. Le guide a déjà ccusage et ccburn ; Straude complète logiquement la section
-
-### Ce qui a été intégré
-
-- Entrée complète dans `guide/third-party-tools.md` (section Token & Cost Tracking)
-- Description fonctionnelle, tableau des données transmises, notes de sécurité
-- Recommandation `--dry-run` mise en avant
-
-### Éléments à surveiller (follow-up recommandé)
-
-- Publication d'une politique de confidentialité sur straude.com
-- Maturité du projet (stars GitHub, adoption communautaire)
-- Éventuels rapports d'incidents ou audits externes
+| Aspecto | ccusage | ccburn | Straude |
+|---------|---------|--------|---------|
+| Tracking local | ✅ Completo | ✅ Visual | ✅ Vía ccusage |
+| Compartir/leaderboard | ❌ | ❌ | ✅ Único |
+| Streak / gamificación | ❌ | ❌ | ✅ |
+| Datos enviados al servidor | ❌ | ❌ | ✅ (métricas agregadas) |
+| Auditoría de seguridad | N/A | N/A | Realizada (2026-03-04) |
+| Madurez | ✅ Estable | ✅ Estable | ⚠️ Joven |
+| Open source | ✅ | ✅ | ⚠️ Solo código compilado |
 
 ---
 
-## 🔥 Challenge
+## Recomendaciones
 
-**Points de résistance potentiels**:
+### Acción: Integrar en third-party-tools.md
 
-1. "Un outil de 13 jours mérite-t-il une entrée dans le guide ?"
+**Razones**:
+1. Ángulo único (social tracking) no cubierto en otro lugar
+2. Análisis de seguridad factual disponible — buena oportunidad de documentar la buena práctica de inspeccionar una herramienta antes de ejecutarla
+3. La guía ya tiene ccusage y ccburn; Straude completa lógicamente la sección
 
-   Réponse : Oui, à condition de contextualiser clairement la maturité et les risques — ce qui est fait. Le guide documente déjà des outils récents (RTK). L'analyse de sécurité ajoute de la valeur indépendamment de l'outil lui-même.
+### Lo que se integró
 
-2. "L'envoi de données usage vers un tiers est-il acceptable ?"
+- Entrada completa en `guide/third-party-tools.md` (sección Token & Cost Tracking)
+- Descripción funcional, tabla de datos transmitidos, notas de seguridad
+- Recomendación `--dry-run` destacada
 
-   Réponse : C'est un choix utilisateur, pas une décision du guide. Notre rôle est d'informer clairement ce qui est transmis (fait), pas de décider à la place de l'utilisateur.
+### Elementos a monitorear (seguimiento recomendado)
 
-3. "Le code source n'est pas open source, juste compilé lisible."
-
-   Point valide. Noté comme limitation dans la fiche. Le TypeScript compilé sans minification reste lisible et auditable, ce qui est suffisant pour une analyse de surface.
-
-**Verdict challenge**: Score 3/5 maintenu. Intégration justifiée avec les guardrails documentés.
+- Publicación de una política de privacidad en straude.com
+- Madurez del proyecto (stars en GitHub, adopción comunitaria)
+- Eventuales reportes de incidentes o auditorías externas
 
 ---
 
-## ✅ Fact-Check
+## Challenge
 
-| Affirmation | Vérifiée | Source |
-|-------------|----------|--------|
-| Créé le 2026-02-18 | ✅ | `npm view straude time.created` |
-| Version 0.1.9, 10 releases | ✅ | npm registry JSON |
-| Maintenu par oscar.hong2015@gmail.com | ✅ | npm registry JSON |
-| Token stocké en 0600 | ✅ | `dist/lib/auth.js` ligne `writeFileSync(..., { mode: 0o600 })` |
-| Hostname envoyé | ✅ | `dist/commands/push.js` : `device_name: hostname()` |
-| Données envoyées = métriques agrégées uniquement | ✅ | Corps du POST dans `push.js`, aucun accès fs autre que `~/.straude` |
-| Pas de policy confidentialité | ✅ | straude.com inspecté 2026-03-04 |
+**Puntos de resistencia potenciales**:
+
+1. "¿Una herramienta de 13 días merece una entrada en la guía?"
+
+   Respuesta: Sí, con la condición de contextualizar claramente la madurez y los riesgos — lo cual se hizo. La guía ya documenta herramientas recientes (RTK). El análisis de seguridad agrega valor independientemente de la herramienta en sí.
+
+2. "¿El envío de datos de uso hacia un tercero es aceptable?"
+
+   Respuesta: Es una elección del usuario, no una decisión de la guía. Nuestro rol es informar claramente lo que se transmite (hecho), no decidir en lugar del usuario.
+
+3. "El código fuente no es open source, solo compilado legible."
+
+   Punto válido. Anotado como limitación en la ficha. El TypeScript compilado sin minificación sigue siendo legible y auditable, lo cual es suficiente para un análisis de superficie.
+
+**Veredicto del challenge**: Puntuación 3/5 mantenida. Integración justificada con los guardrails documentados.
+
+---
+
+## Fact-Check
+
+| Afirmación | Verificada | Fuente |
+|------------|-----------|--------|
+| Creado el 2026-02-18 | ✅ | `npm view straude time.created` |
+| Versión 0.1.9, 10 releases | ✅ | npm registry JSON |
+| Mantenido por oscar.hong2015@gmail.com | ✅ | npm registry JSON |
+| Token almacenado en 0600 | ✅ | `dist/lib/auth.js` línea `writeFileSync(..., { mode: 0o600 })` |
+| Hostname enviado | ✅ | `dist/commands/push.js`: `device_name: hostname()` |
+| Datos enviados = métricas agregadas únicamente | ✅ | Cuerpo del POST en `push.js`, ningún acceso fs aparte de `~/.straude` |
+| Sin política de privacidad | ✅ | straude.com inspeccionado 2026-03-04 |
 | DEFAULT_API_URL = https://straude.com | ✅ | `dist/config.js` |
 
 ---
 
-## 🎯 Décision finale
+## Decisión final
 
-| Critère | Valeur |
-|---------|--------|
-| **Score final** | 3/5 |
-| **Action** | ✅ Intégré (third-party-tools.md) |
-| **Confiance** | Haute (code source inspecté directement) |
+| Criterio | Valor |
+|----------|-------|
+| **Puntuación final** | 3/5 |
+| **Acción** | ✅ Integrado (third-party-tools.md) |
+| **Confianza** | Alta (código fuente inspeccionado directamente) |
 
-**Résumé**: Outil unique pour le tracking social de consommation Claude Code. Analyse de sécurité rassurante sur les risques malveillants, réserves légitimes sur la maturité et l'absence de politique de confidentialité. Intégration avec guardrails clairs.
+**Resumen**: Herramienta única para el tracking social de consumo de Claude Code. Análisis de seguridad tranquilizador respecto a riesgos maliciosos, reservas legítimas sobre la madurez y la ausencia de política de privacidad. Integración con guardrails claros.
 
 ---
 
-## 📚 Références
+## Referencias
 
-- Fiche dans le guide: `guide/third-party-tools.md` (section Token & Cost Tracking, après ccburn)
-- Package npm: https://www.npmjs.com/package/straude
-- Site: https://straude.com
-- Code inspecté: `npm pack straude@0.1.9` → 20 fichiers, 35KB
+- Ficha en la guía: `guide/third-party-tools.md` (sección Token & Cost Tracking, después de ccburn)
+- Paquete npm: https://www.npmjs.com/package/straude
+- Sitio: https://straude.com
+- Código inspeccionado: `npm pack straude@0.1.9` → 20 archivos, 35KB

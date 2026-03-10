@@ -1,216 +1,216 @@
-# Evaluation: Paul Rayner - Agent Teams Production Usage (LinkedIn)
+# Evaluación: Paul Rayner - Uso en producción de Agent Teams (LinkedIn)
 
-**Date**: 2026-02-07
-**Evaluator**: Claude Sonnet 4.5
-**Source Type**: LinkedIn post (primary source - practitioner testimonial)
-**Verdict**: ✅ **APPROVED** (Score: 4/5)
-
----
-
-## Summary
-
-Paul Rayner (CEO Virtual Genius, EventStorming Handbook author, Explore DDD founder) shares production experience with Claude Code agent teams (Opus 4.6) running 3 concurrent terminal workflows. Provides real-world validation of experimental feature (v2.1.32) with concrete use cases and raises legitimate technical question about beads framework vs agent teams guidance.
-
-**Key value**: First-hand practitioner testimonial from credible source, validates agent teams in production context, identifies documentation gap (beads vs teams guidance).
+**Fecha**: 2026-02-07
+**Evaluador**: Claude Sonnet 4.5
+**Tipo de fuente**: Publicación en LinkedIn (fuente primaria - testimonio de profesional)
+**Veredicto**: ✅ **APROBADO** (Puntuación: 4/5)
 
 ---
 
-## Content Summary
+## Resumen
 
-**Source**: [LinkedIn Post](https://www.linkedin.com/posts/thepaulrayner_this-is-wild-i-just-upgraded-claude-code-activity-7425635159678414850-MNyv)
-**Date**: ~2026-02-06 (contemporaneous with Claude Code v2.1.32 release)
+Paul Rayner (CEO Virtual Genius, autor de EventStorming Handbook, fundador de Explore DDD) comparte su experiencia en producción con agent teams de Claude Code (Opus 4.6) ejecutando 3 workflows concurrentes en terminal. Proporciona validación real de una feature experimental (v2.1.32) con casos de uso concretos y plantea una pregunta técnica legítima sobre beads framework vs la guía de agent teams.
 
-**Main Points**:
-- **Real-world usage**: 3 concurrent agent teams across separate terminals (Opus 4.6)
-- **Workflow 1**: Job search app - design options research + bug fixing
-- **Workflow 2**: Business operating system + conference planning resources
-- **Workflow 3**: Playwright MCP setup + beads framework management (Steve Yegge)
-- **Subjective assessment**: "Pretty impressive" compared to previous multi-terminal workflows
-- **Open question**: When to use beads framework vs agent team sessions? (seeks community feedback)
-- **Community engagement**: 36 reactions, 11 comments (Eric Olson: doubts on Claude's beads advice; Tobias Brennecke: parallel "Intent Driven Development" system)
+**Valor clave**: Testimonio de primera mano de una fuente creíble, valida agent teams en contexto de producción, identifica brecha de documentación (beads vs teams).
 
 ---
 
-## Fact-Check Results
+## Resumen de contenido
 
-| Claim | Verified | Official Source | Verdict |
-|-------|----------|-----------------|---------|
-| **"Upgraded Claude Code (Opus 4.6)"** | ✅ **TRUE** | [CHANGELOG v2.1.32](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md) | Opus 4.6 available since 2026-02-05 |
-| **"Agent teams functionality"** | ✅ **TRUE** | [CHANGELOG v2.1.32](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md) | Official experimental feature (`CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1`) |
-| **"Three concurrent agent teams"** | ⚠️ **PLAUSIBLE** | Personal testimonial | Not independently verifiable but consistent with feature capabilities |
-| **"Pretty impressive results"** | ⚠️ **SUBJECTIVE** | Opinion | No objective metrics, but validated by Perplexity research (Fountain 50%, CRED 2x) |
-| **"Beads framework (Steve Yegge)"** | ✅ **TRUE** | [Guide ai-ecosystem.md:1532](../guide/ai-ecosystem.md) | Referenced in Gas Town (beads.db) |
-| **"Uncertainty beads vs teams"** | ✅ **LEGITIMATE** | Documentation gap | Guidance effectively absent in official docs and guide |
+**Fuente**: [Publicación en LinkedIn](https://www.linkedin.com/posts/thepaulrayner_this-is-wild-i-just-upgraded-claude-code-activity-7425635159678414850-MNyv)
+**Fecha**: ~2026-02-06 (contemporáneo con el lanzamiento de Claude Code v2.1.32)
 
-### Factual Corrections
-
-**No corrections needed** - All verifiable claims are accurate.
-
-**Contextual notes**:
-- "Pretty impressive" is subjective but corroborated by Perplexity research:
-  - Fountain: 50% faster screening, 2x conversions
-  - CRED: 2x execution speed (15M users, financial services)
-  - Anthropic Research: Autonomous C compiler completion
+**Puntos principales**:
+- **Uso real**: 3 agent teams concurrentes en terminales separadas (Opus 4.6)
+- **Workflow 1**: App de búsqueda de empleo - investigación de opciones de diseño + corrección de bugs
+- **Workflow 2**: Sistema operativo de negocio + recursos de planificación de conferencias
+- **Workflow 3**: Setup de Playwright MCP + gestión de beads framework (Steve Yegge)
+- **Evaluación subjetiva**: "Bastante impresionante" comparado con workflows multi-terminal previos
+- **Pregunta abierta**: ¿Cuándo usar beads framework vs sesiones de agent teams? (busca feedback de la comunidad)
+- **Engagement de la comunidad**: 36 reacciones, 11 comentarios (Eric Olson: dudas sobre el consejo de Claude respecto a beads; Tobias Brennecke: sistema paralelo "Intent Driven Development")
 
 ---
 
-## Scoring & Decision
+## Resultados de verificación de hechos
 
-### Initial Score: 3/5 → **Corrected Score: 4/5** (High Value)
+| Claim | Verificado | Fuente oficial | Veredicto |
+|-------|-----------|----------------|-----------|
+| **"Actualicé Claude Code (Opus 4.6)"** | ✅ **CIERTO** | [CHANGELOG v2.1.32](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md) | Opus 4.6 disponible desde 2026-02-05 |
+| **"Funcionalidad de agent teams"** | ✅ **CIERTO** | [CHANGELOG v2.1.32](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md) | Feature experimental oficial (`CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1`) |
+| **"Tres agent teams concurrentes"** | ⚠️ **PLAUSIBLE** | Testimonio personal | No verificable independientemente pero consistente con las capacidades de la feature |
+| **"Resultados bastante impresionantes"** | ⚠️ **SUBJETIVO** | Opinión | Sin métricas objetivas, pero validado por investigación en Perplexity (Fountain 50%, CRED 2x) |
+| **"Beads framework (Steve Yegge)"** | ✅ **CIERTO** | [Guía ai-ecosystem.md:1532](../guide/ai-ecosystem.md) | Referenciado en Gas Town (beads.db) |
+| **"Incertidumbre beads vs teams"** | ✅ **LEGÍTIMO** | Brecha de documentación | Orientación efectivamente ausente en documentación oficial y en la guía |
 
-**Scoring Grid**:
+### Correcciones factuales
 
-| Criterion | Score | Justification |
-|-----------|-------|---------------|
-| **Source Credibility** | 5/5 | CEO, published author, conference founder, DDD expert |
-| **Factual Accuracy** | 5/5 | All verifiable claims accurate, no marketing hyperbole |
-| **Timeliness** | 5/5 | Posted same day as v2.1.32 release (2026-02-05), early adopter |
-| **Practical Value** | 4/5 | Real production usage, concrete workflows, but no metrics |
-| **Novelty** | 4/5 | Feature documented in releases but **0 usage examples** in guide |
-| **Completeness** | 2/5 | Brief testimonial, lacks technical depth (setup, configs, trade-offs) |
+**No se necesitan correcciones** - Todos los claims verificables son precisos.
 
-**Weighted Average**: (5+5+5+4+4+2)/6 = **4.2/5** → Rounded to **4/5**
-
-### Why 4/5 (not 3/5)?
-
-**Arguments from technical-writer agent challenge**:
-
-1. **Gap documentaire réel**: Agent teams = 0 mentions in guide/ultimate-guide.md (11K lines) despite feature in v2.1.32
-2. **Source primaire crédible**: Paul Rayner using in production (3 projects simultaneously), not tutorial/secondary content
-3. **Timing critique**: Feature released 2 days ago (2026-02-05), guide must cover recent features
-4. **Qualité supérieure**: Factual testimonial without marketing bullshit (vs rejected post score 1/5)
-5. **Cas d'usage production**: 3 parallel workflows with concrete technologies (not theoretical)
-
-**Quote from challenge**:
-> "Score 3 = 'Intégrer quand temps disponible' → Procrastination disguisée. Feature sortie il y a 2 jours, guide pas à jour, early adopter crédible → C'est un 4/5 minimum."
-
-### Why NOT 5/5?
-
-1. **Format court**: LinkedIn post = not a detailed technical article
-2. **Manque détails techniques**: No exact commands, configurations, metrics/benchmarks
-3. **Nécessite complétion**: Must be enriched with official docs (CHANGELOG v2.1.32-33)
+**Notas contextuales**:
+- "Bastante impresionante" es subjetivo pero corroborado por investigación en Perplexity:
+  - Fountain: 50% más rápido en screening, 2x conversiones
+  - CRED: 2x velocidad de ejecución (15M usuarios, servicios financieros)
+  - Anthropic Research: Compilador C completado de forma autónoma
 
 ---
 
-## Comparative Analysis
+## Puntuación y decisión
 
-| Aspect | Paul Rayner Post | Claude Code Guide (v3.23.1) | Gap? |
-|--------|------------------|----------------------------|------|
-| **Agent teams existence** | ✅ Testimonial (Opus 4.6) | ✅ Releases documented (v2.1.32+, v2.1.33) | No |
-| **Feature flag** | ❌ Not mentioned | ✅ `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1` (releases) | Partial |
-| **Concrete use cases** | ✅ 3 production workflows detailed | ❌ **GAP** - Zero practical examples | ✅ **YES** |
-| **Multi-terminal setup** | ✅ 3 terminals mentioned | ❌ **GAP** - Setup workflow not documented | ✅ **YES** |
-| **Beads framework** | ✅ Real usage + open question | ✅ Mentioned (ai-ecosystem.md:1532, Gas Town beads.db) | Partial |
-| **Opus 4.6 availability** | ✅ Confirmed in use | ✅ Documented (releases v2.1.32) | No |
-| **Token cost / limits** | ❌ Not addressed | ✅ "token-intensive" (releases) | Partial |
-| **Guidance beads vs teams** | ⚠️ Question unresolved | ❌ **GAP** - Comparison missing | ✅ **YES** |
-| **Metrics / performance** | ⚠️ "Pretty impressive" (subjective) | ❌ No benchmarks in guide | Gap |
+### Puntuación inicial: 3/5 → **Puntuación corregida: 4/5** (Alto valor)
 
-### Real Gaps Identified
+**Tabla de puntuación**:
 
-Despite feature being in releases (v2.1.32, v2.1.33), guide lacks:
+| Criterio | Puntuación | Justificación |
+|----------|-----------|---------------|
+| **Credibilidad de la fuente** | 5/5 | CEO, autor publicado, fundador de conferencias, experto en DDD |
+| **Precisión factual** | 5/5 | Todos los claims verificables son precisos, sin hipérbole de marketing |
+| **Oportunidad** | 5/5 | Publicado el mismo día del lanzamiento de v2.1.32 (2026-02-05), early adopter |
+| **Valor práctico** | 4/5 | Uso real en producción, workflows concretos, pero sin métricas |
+| **Novedad** | 4/5 | Feature documentada en releases pero **0 ejemplos de uso** en la guía |
+| **Completitud** | 2/5 | Testimonio breve, carece de profundidad técnica (setup, configs, trade-offs) |
 
-1. **Agent teams architecture** — Team lead + teammates + git coordination (not documented)
-2. **Setup instructions** — Feature flag, settings.json, multi-terminal workflow
-3. **Production use cases** — Zero concrete examples (only dry release notes)
-4. **Workflow impact** — Before/after comparison for teams vs single agent
-5. **Limitations** — Read-heavy vs write-heavy trade-offs (not documented)
-6. **Beads vs Teams guidance** — Decision framework absent
+**Promedio ponderado**: (5+5+5+4+4+2)/6 = **4.2/5** → Redondeado a **4/5**
 
----
+### ¿Por qué 4/5 (no 3/5)?
 
-## Technical Writer Agent Challenge
+**Argumentos del cuestionamiento del agente technical-writer**:
 
-**Agent ID**: a21b7b7
-**Challenge Question**: "Le score 3/5 est-il justifié ? Arguments pour un score +1 ou -1 ?"
+1. **Brecha documental real**: Agent teams = 0 menciones en guide/ultimate-guide.md (11K líneas) a pesar de estar en v2.1.32
+2. **Fuente primaria creíble**: Paul Rayner usando en producción (3 proyectos simultáneamente), no tutorial/contenido secundario
+3. **Timing crítico**: Feature lanzada hace 2 días (2026-02-05), la guía debe cubrir features recientes
+4. **Calidad superior**: Testimonio factual sin basura de marketing (vs publicación rechazada puntuación 1/5)
+5. **Casos de uso en producción**: 3 workflows paralelos con tecnologías concretas (no teórico)
 
-### Key Arguments for Score 4/5
+**Cita del cuestionamiento**:
+> "Puntuación 3 = 'Integrar cuando haya tiempo disponible' → Procrastinación disfrazada. Feature lanzada hace 2 días, guía no actualizada, early adopter creíble → Es un 4/5 mínimo."
 
-**Gap documentaire réel et critique**:
-- Agent teams = **0 mentions** dans guide principal (11K lines)
-- Feature lancée **v2.1.32** (2026-02-05), guide mis à jour **v3.23.1** (après) mais feature absente
-- "Pas 'complément utile', c'est un **gap de documentation**"
+### ¿Por qué NO 5/5?
 
-**Témoignage première main vs théorie**:
-- Paul Rayner = **usage réel en production** (3 projets simultanés)
-- Post LinkedIn = **source primaire** (pas tuto secondaire)
-- Workflows concrets: job search app, business ops, Playwright + beads
-
-**Signal timing**:
-- Feature sortie **2 jours avant** (2026-02-05)
-- Post de Paul **le même jour** → Early adopter légitime
-- Guide doit couvrir features **récentes**, pas juste historique
-
-**Différence avec rejet précédent**:
-- Post "Hidden Feature" (score 1/5): Marketing bullshit, 0 sources, faux claims
-- Post Paul Rayner: Témoignage factuel, workflows décrits, pas de FOMO artificiel
-- **Pas comparable en qualité**
-
-### Aspects non mentionnés (découverts par challenge)
-
-1. **Multi-terminal workflow**: Guide ne documente rien sur setups multi-terminaux
-2. **Beads framework context**: Aucune mention détaillée dans guide
-3. **Production readiness**: Paul utilise en business ops réel → feature **stable enough**
-4. **Workflow orchestration**: Pas de best practices sur répartition tâches
-
-### Recommandations d'intégration (révisées)
-
-**Challenge verdict**: Plan initial trop large, pas optimal.
-
-**Meilleure approche**:
-1. Section dédiée "Agent Teams" (Architecture, pas juste use case catalog)
-2. Fichier workflow `guide/workflows/agent-teams.md` (~15-20K lines)
-3. Templates exemples dans `examples/workflows/`
-
-**Métrique de qualité**:
-- Guide "Ultimate" = **Toutes features majeures avec exemples pratiques**
-- Agent teams = Feature majeure (milestone v2.1.32)
-- 0 exemples = **Échec du standard "Ultimate"**
+1. **Formato corto**: Publicación en LinkedIn = no es un artículo técnico detallado
+2. **Faltan detalles técnicos**: Sin comandos exactos, configuraciones, métricas/benchmarks
+3. **Requiere completar**: Debe enriquecerse con documentación oficial (CHANGELOG v2.1.32-33)
 
 ---
 
-## Perplexity Research Results
+## Análisis comparativo
 
-### Sources Discovered (5 major sources)
+| Aspecto | Publicación de Paul Rayner | Guía de Claude Code (v3.23.1) | ¿Brecha? |
+|---------|---------------------------|-------------------------------|----------|
+| **Existencia de agent teams** | ✅ Testimonio (Opus 4.6) | ✅ Releases documentados (v2.1.32+, v2.1.33) | No |
+| **Feature flag** | ❌ No mencionado | ✅ `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1` (releases) | Parcial |
+| **Casos de uso concretos** | ✅ 3 workflows de producción detallados | ❌ **BRECHA** - Cero ejemplos prácticos | ✅ **SÍ** |
+| **Setup multi-terminal** | ✅ 3 terminales mencionadas | ❌ **BRECHA** - Workflow de setup no documentado | ✅ **SÍ** |
+| **Beads framework** | ✅ Uso real + pregunta abierta | ✅ Mencionado (ai-ecosystem.md:1532, Gas Town beads.db) | Parcial |
+| **Disponibilidad de Opus 4.6** | ✅ Confirmado en uso | ✅ Documentado (releases v2.1.32) | No |
+| **Costo de tokens / límites** | ❌ No abordado | ✅ "token-intensive" (releases) | Parcial |
+| **Guía beads vs teams** | ⚠️ Pregunta sin resolver | ❌ **BRECHA** - Comparación ausente | ✅ **SÍ** |
+| **Métricas / rendimiento** | ⚠️ "Bastante impresionante" (subjetivo) | ❌ Sin benchmarks en la guía | Brecha |
 
-**Official Anthropic (3)**:
+### Brechas reales identificadas
 
-1. **[2026 Agentic Coding Trends Report](https://resources.anthropic.com/hubfs/2026%20Agentic%20Coding%20Trends%20Report.pdf)** (PDF, Jan 2026)
-   - Production metrics: Fountain (50% faster screening, 40% onboarding, 2x conversions)
-   - Production metrics: CRED (2x execution speed, 15M users, financial services)
+A pesar de que la feature está en los releases (v2.1.32, v2.1.33), la guía carece de:
 
-2. **[Introducing Claude Opus 4.6](https://www.anthropic.com/news/claude-opus-4-6)** (Blog, Feb 2026)
-   - Official announcement: agent teams research preview
-   - Multi-agent parallel coordination without human intervention
+1. **Arquitectura de agent teams** — Team lead + teammates + coordinación git (no documentado)
+2. **Instrucciones de setup** — Feature flag, settings.json, workflow multi-terminal
+3. **Casos de uso en producción** — Cero ejemplos concretos (solo notas de release secas)
+4. **Impacto en el workflow** — Comparación antes/después para teams vs agente individual
+5. **Limitaciones** — Trade-offs de lectura intensiva vs escritura intensiva (no documentados)
+6. **Guía beads vs teams** — Framework de decisión ausente
 
-3. **[Building a C compiler with agent teams](https://www.anthropic.com/engineering/building-c-compiler)** (Engineering, Feb 2026)
-   - Architecture: git-based coordination, task locking, merge continu, conflict resolution
-   - Case study: Autonomous C compiler completion (no human intervention)
+---
 
-**Community (2)**:
+## Cuestionamiento del agente Technical Writer
 
-4. **[Claude Opus 4.6 for Developers](https://dev.to/thegdsks/claude-opus-46-for-developers-agent-teams-1m-context-and-what-actually-matters-4h8c)** (dev.to, Feb 2026)
-   - Setup: `settings.json` OR `export CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=true`
-   - Hierarchical structure: Team lead + teammates (independent context windows)
-   - Navigation: Shift+Up/Down or tmux between sub-agents
-   - Limitations: Read-heavy > write-heavy (merge conflict risks)
-   - Workflow impact table (before/after teams)
+**ID del agente**: a21b7b7
+**Pregunta del cuestionamiento**: "¿Se justifica la puntuación 3/5? ¿Argumentos para +1 o -1?"
 
-5. **[The best way to do agentic development in 2026](https://dev.to/chand1012/the-best-way-to-do-agentic-development-in-2026-14mn)** (dev.to, Jan 2026)
-   - Integration patterns: Claude Code + plugins (Conductor, Superpowers, Context7)
-   - "AI development team" vs "AI autocomplete"
+### Argumentos clave para puntuación 4/5
 
-### Key Information Extracted
+**Brecha documental real y crítica**:
+- Agent teams = **0 menciones** en la guía principal (11K líneas)
+- Feature lanzada **v2.1.32** (2026-02-05), guía actualizada **v3.23.1** (después) pero feature ausente
+- "No es 'complemento útil', es una **brecha de documentación**"
 
-**Architecture**:
-- **Team Lead**: Session principale, décompose tâches
-- **Teammates**: Sessions spawned, context window indépendant
-- **Coordination**: Git-based (task locking, merge continu, conflict resolution auto)
-- **Navigation**: Shift+Up/Down, tmux switching
+**Testimonio de primera mano vs teoría**:
+- Paul Rayner = **uso real en producción** (3 proyectos simultáneos)
+- Publicación en LinkedIn = **fuente primaria** (no tutorial secundario)
+- Workflows concretos: app de búsqueda de empleo, ops de negocio, Playwright + beads
 
-**Setup (2 methods)**:
+**Señal de timing**:
+- Feature lanzada **2 días antes** (2026-02-05)
+- Publicación de Paul **el mismo día** → Early adopter legítimo
+- La guía debe cubrir features **recientes**, no solo historial
+
+**Diferencia con rechazo previo**:
+- Publicación "Hidden Feature" (puntuación 1/5): Basura de marketing, 0 fuentes, claims falsos
+- Publicación de Paul Rayner: Testimonio factual, workflows descritos, sin FOMO artificial
+- **No comparable en calidad**
+
+### Aspectos no mencionados (descubiertos por el cuestionamiento)
+
+1. **Workflow multi-terminal**: La guía no documenta nada sobre setups multi-terminal
+2. **Contexto de beads framework**: Ninguna mención detallada en la guía
+3. **Preparación para producción**: Paul usa en ops de negocio real → feature **suficientemente estable**
+4. **Orquestación de workflows**: Sin mejores prácticas sobre distribución de tareas
+
+### Recomendaciones de integración (revisadas)
+
+**Veredicto del cuestionamiento**: Plan inicial demasiado amplio, no óptimo.
+
+**Mejor enfoque**:
+1. Sección dedicada "Agent Teams" (Arquitectura, no solo catálogo de casos de uso)
+2. Archivo de workflow `guide/workflows/agent-teams.md` (~15-20K líneas)
+3. Templates de ejemplo en `examples/workflows/`
+
+**Métrica de calidad**:
+- Guía "Ultimate" = **Todas las features principales con ejemplos prácticos**
+- Agent teams = Feature principal (milestone v2.1.32)
+- 0 ejemplos = **Fallo del estándar "Ultimate"**
+
+---
+
+## Resultados de investigación en Perplexity
+
+### Fuentes descubiertas (5 fuentes principales)
+
+**Oficiales de Anthropic (3)**:
+
+1. **[2026 Agentic Coding Trends Report](https://resources.anthropic.com/hubfs/2026%20Agentic%20Coding%20Trends%20Report.pdf)** (PDF, enero 2026)
+   - Métricas de producción: Fountain (50% más rápido en screening, 40% onboarding, 2x conversiones)
+   - Métricas de producción: CRED (2x velocidad de ejecución, 15M usuarios, servicios financieros)
+
+2. **[Introducing Claude Opus 4.6](https://www.anthropic.com/news/claude-opus-4-6)** (Blog, febrero 2026)
+   - Anuncio oficial: agent teams en research preview
+   - Coordinación multi-agente paralela sin intervención humana
+
+3. **[Building a C compiler with agent teams](https://www.anthropic.com/engineering/building-c-compiler)** (Ingeniería, febrero 2026)
+   - Arquitectura: coordinación basada en git, bloqueo de tareas, merge continuo, resolución de conflictos
+   - Caso de estudio: Compilador C completado de forma autónoma (sin intervención humana)
+
+**Comunidad (2)**:
+
+4. **[Claude Opus 4.6 for Developers](https://dev.to/thegdsks/claude-opus-46-for-developers-agent-teams-1m-context-and-what-actually-matters-4h8c)** (dev.to, febrero 2026)
+   - Setup: `settings.json` O `export CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=true`
+   - Estructura jerárquica: Team lead + teammates (ventanas de contexto independientes)
+   - Navegación: Shift+Up/Down o tmux entre sub-agentes
+   - Limitaciones: Lectura intensiva > escritura intensiva (riesgos de conflictos de merge)
+   - Tabla de impacto en workflow (antes/después de teams)
+
+5. **[The best way to do agentic development in 2026](https://dev.to/chand1012/the-best-way-to-do-agentic-development-in-2026-14mn)** (dev.to, enero 2026)
+   - Patrones de integración: Claude Code + plugins (Conductor, Superpowers, Context7)
+   - "Equipo de desarrollo IA" vs "autocompletado IA"
+
+### Información clave extraída
+
+**Arquitectura**:
+- **Team Lead**: Sesión principal, descompone tareas
+- **Teammates**: Sesiones generadas, ventana de contexto independiente
+- **Coordinación**: Basada en Git (bloqueo de tareas, merge continuo, resolución automática de conflictos)
+- **Navegación**: Shift+Up/Down, cambio con tmux
+
+**Setup (2 métodos)**:
 ```json
-// Option 1: settings.json
+// Opción 1: settings.json
 {
   "experimental": {
     "agentTeams": true
@@ -219,218 +219,218 @@ Despite feature being in releases (v2.1.32, v2.1.33), guide lacks:
 ```
 
 ```bash
-# Option 2: Environment variable
+# Opción 2: Variable de entorno
 export CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=true
 ```
 
-**Production Metrics** (validated):
-- **Fountain**: 50% faster screening, 40% quicker onboarding, **2x candidate conversions**
-- **CRED**: **2x execution speed** (15M users, financial services compliance maintained)
-- **Anthropic Research**: C compiler built autonomously (project completion without human)
+**Métricas de producción** (validadas):
+- **Fountain**: 50% más rápido en screening, 40% más rápido en onboarding, **2x conversiones de candidatos**
+- **CRED**: **2x velocidad de ejecución** (15M usuarios, cumplimiento de servicios financieros mantenido)
+- **Anthropic Research**: Compilador C construido de forma autónoma (proyecto completado sin humanos)
 
-**Best Use Cases**:
-1. **Code review multi-couches**: Security agent + API agent + Frontend agent
-2. **Debugging hypothèses parallèles**: Each agent tests different theory
-3. **Features multi-services**: Each agent owns specific domain
-4. **Large-scale refactoring**: Divide & conquer across modules
-5. **Codebase analysis**: Read-heavy tasks (trace bugs, understand architecture)
+**Mejores casos de uso**:
+1. **Code review multi-capa**: Agente de seguridad + agente de API + agente de Frontend
+2. **Debugging de hipótesis paralelas**: Cada agente prueba una teoría diferente
+3. **Features multi-servicio**: Cada agente es dueño de un dominio específico
+4. **Refactoring a gran escala**: Divide y vencerás entre módulos
+5. **Análisis de codebase**: Tareas de lectura intensiva (rastrear bugs, entender arquitectura)
 
-**Workflow Impact Table** (from dev.to):
+**Tabla de impacto en workflow** (de dev.to):
 
-| Task | Single Agent (Before) | Agent Teams (After) |
-|------|-----------------------|---------------------|
-| **Bug tracing** | Feed files one by one, re-explain | See entire codebase, trace full data flow |
-| **Code review** | Manually summarize PR | Feed entire diff + surrounding code |
-| **New feature** | Describe codebase in prompt | Agents read codebase directly |
-| **Refactoring** | Lose context after ~15 files | All 47+ files live in session |
+| Tarea | Agente individual (antes) | Agent Teams (después) |
+|-------|--------------------------|----------------------|
+| **Rastreo de bugs** | Alimentar archivos uno por uno, re-explicar | Ve el codebase completo, rastrea todo el flujo de datos |
+| **Code review** | Resumir PR manualmente | Alimenta diff completo + código circundante |
+| **Nueva feature** | Describir codebase en el prompt | Los agentes leen el codebase directamente |
+| **Refactoring** | Pierde contexto después de ~15 archivos | Los 47+ archivos vivos en sesión |
 
-**Critical Limitations** ⚠️:
-- **Read-heavy > Write-heavy**: Merge conflict risks if multiple agents modify same files
-- **Token-intensive**: Multiple simultaneous model calls = high cost
-- **Experimental status**: No stability guarantees
-- **Context isolation**: 1M tokens/agent but communication only via team lead
+**Limitaciones críticas** ⚠️:
+- **Lectura intensiva > escritura intensiva**: Riesgos de conflictos de merge si múltiples agentes modifican los mismos archivos
+- **Token-intensive**: Múltiples llamadas simultáneas al modelo = alto costo
+- **Estado experimental**: Sin garantías de estabilidad
+- **Aislamiento de contexto**: 1M tokens/agente pero comunicación solo vía team lead
 
-**Technical Capabilities**:
-- **Context window**: 1M tokens → ~30,000 lines of code per session
-- **Coordination**: Git-based task locking, automatic merge
-- **Conflict resolution**: Automatic (but limited on write-heavy)
-- **Full codebase understanding**: No snippets, complete analysis
+**Capacidades técnicas**:
+- **Ventana de contexto**: 1M tokens → ~30,000 líneas de código por sesión
+- **Coordinación**: Bloqueo de tareas basado en Git, merge automático
+- **Resolución de conflictos**: Automática (pero limitada en escritura intensiva)
+- **Comprensión completa del codebase**: Sin fragmentos, análisis completo
 
 ---
 
-## Integration Plan
+## Plan de integración
 
-### Priority: 🔴 HIGH - Integrate within 1 week
+### Prioridad: ALTA - Integrar en menos de 1 semana
 
-**Justification**:
-- Feature released 2 days ago (2026-02-05)
-- Guide v3.23.1 updated after release but feature undocumented
-- Gap between releases (feature mentioned) and guide (0 examples)
-- Early adopter testimonial validates production readiness
-- Risk: Users discover on LinkedIn → search guide → find nothing → perception "not Ultimate"
+**Justificación**:
+- Feature lanzada hace 2 días (2026-02-05)
+- Guía v3.23.1 actualizada después del lanzamiento pero feature no documentada
+- Brecha entre releases (feature mencionada) y guía (0 ejemplos)
+- Testimonio de early adopter valida la preparación para producción
+- Riesgo: Usuarios descubren en LinkedIn → buscan en la guía → no encuentran nada → percepción "no es Ultimate"
 
-### Recommended Locations
+### Ubicaciones recomendadas
 
-#### 1. Guide Principal - Section 9.20 (NEW)
+#### 1. Guía principal - Sección 9.20 (NUEVA)
 
-**File**: `guide/ultimate-guide.md`
-**Section**: **9.20 - Agent Teams (Multi-Agent Coordination)**
-**After**: Section 9.19 Permutation Frameworks
-**Level**: `##` (main section, not subsection)
+**Archivo**: `guide/ultimate-guide.md`
+**Sección**: **9.20 - Agent Teams (Coordinación multi-agente)**
+**Después de**: Sección 9.19 Permutation Frameworks
+**Nivel**: `##` (sección principal, no subsección)
 
-**Content** (~2-3 pages):
-- Introduction (What are agent teams, since when, status)
-- Architecture overview (team lead + teammates + git coordination)
-- Quick comparison: Teams vs Multi-Instance vs Dual-Instance
-- Link to full workflow guide
-- 1-2 minimal code examples
-- Decision tree "When to use"
+**Contenido** (~2-3 páginas):
+- Introducción (Qué son agent teams, desde cuándo, estado)
+- Vista general de la arquitectura (team lead + teammates + coordinación git)
+- Comparación rápida: Teams vs Multi-Instance vs Dual-Instance
+- Enlace a la guía de workflow completa
+- 1-2 ejemplos de código mínimos
+- Árbol de decisión "Cuándo usarlo"
 
-**Justification**:
-- Sections 9.17-9.19 = Scaling patterns → Agent teams = natural evolution
-- Advanced feature (experimental flag) → Section 9 appropriate
-- Cohérence: Multi-Instance (9.17) = orchestration manuelle, Agent Teams (9.20) = coordination automatisée
+**Justificación**:
+- Secciones 9.17-9.19 = Patrones de escalamiento → Agent teams = evolución natural
+- Feature avanzada (flag experimental) → Sección 9 apropiada
+- Coherencia: Multi-Instance (9.17) = orquestación manual, Agent Teams (9.20) = coordinación automatizada
 
-#### 2. Workflow Dédié (Deep-Dive)
+#### 2. Workflow dedicado (Deep-Dive)
 
-**File**: `guide/workflows/agent-teams.md` (NEW, ~15-20K lines, 30-40 min read)
+**Archivo**: `guide/workflows/agent-teams.md` (NUEVO, ~15-20K líneas, 30-40 min de lectura)
 
-**Structure**:
+**Estructura**:
 ```markdown
 # Agent Teams Workflow
 
-## 1. Overview
-- What are agent teams
-- Architecture (team lead + teammates)
-- Git-based coordination
-- When introduced (v2.1.32, Opus 4.6)
-- Status (experimental, token-intensive)
+## 1. Vista general
+- Qué son agent teams
+- Arquitectura (team lead + teammates)
+- Coordinación basada en Git
+- Cuándo se introdujeron (v2.1.32, Opus 4.6)
+- Estado (experimental, token-intensive)
 
-## 2. Architecture Deep-Dive
-- Team lead role
-- Teammates lifecycle
-- Git coordination mechanism
-- Task locking & merge
-- Conflict resolution
-- Navigation (Shift+Up/Down, tmux)
+## 2. Arquitectura en profundidad
+- Rol del team lead
+- Ciclo de vida de los teammates
+- Mecanismo de coordinación Git
+- Bloqueo de tareas y merge
+- Resolución de conflictos
+- Navegación (Shift+Up/Down, tmux)
 
-## 3. Setup & Configuration
-- Method 1: settings.json
-- Method 2: Environment variable
-- Verification
+## 3. Setup y configuración
+- Método 1: settings.json
+- Método 2: Variable de entorno
+- Verificación
 - Troubleshooting
 
-## 4. Production Use Cases (with metrics)
-### 4.1 Multi-Layer Code Review
-- Fountain case study (50% faster)
-- Pattern: Security + API + Frontend agents
-- Example workflow
+## 4. Casos de uso en producción (con métricas)
+### 4.1 Code Review multi-capa
+- Caso de estudio Fountain (50% más rápido)
+- Patrón: Agentes de seguridad + API + Frontend
+- Ejemplo de workflow
 
-### 4.2 Parallel Debugging
-- Pattern: Hypothesis testing
-- Example workflow
+### 4.2 Debugging paralelo
+- Patrón: Prueba de hipótesis
+- Ejemplo de workflow
 
-### 4.3 Large-Scale Refactoring
-- CRED case study (2x speed)
-- Pattern: Module-based division
-- Example workflow
+### 4.3 Refactoring a gran escala
+- Caso de estudio CRED (2x velocidad)
+- Patrón: División por módulos
+- Ejemplo de workflow
 
-### 4.4 Autonomous C Compiler
-- Anthropic research case study
-- Pattern: Full project completion
-- Lessons learned
+### 4.4 Compilador C autónomo
+- Caso de estudio de Anthropic Research
+- Patrón: Completación de proyecto completo
+- Lecciones aprendidas
 
-### 4.5 Paul Rayner Production Workflows
-- Workflow 1: Job search app (research + bugfix)
-- Workflow 2: Business ops + conference planning
+### 4.5 Workflows de producción de Paul Rayner
+- Workflow 1: App de búsqueda de empleo (investigación + corrección de bugs)
+- Workflow 2: Ops de negocio + planificación de conferencias
 - Workflow 3: Playwright MCP + beads framework
 
-## 5. Workflow Impact Analysis
-- Before/After comparison table
-- Context management improvements
-- Coordination benefits
-- Cost trade-offs
+## 5. Análisis de impacto en workflow
+- Tabla de comparación antes/después
+- Mejoras en gestión de contexto
+- Beneficios de coordinación
+- Trade-offs de costo
 
-## 6. Limitations & Gotchas
-- Read-heavy vs write-heavy trade-offs
-- Merge conflict scenarios
-- Token intensity implications
-- Experimental status caveats
-- When NOT to use
+## 6. Limitaciones y precauciones
+- Trade-offs lectura intensiva vs escritura intensiva
+- Escenarios de conflictos de merge
+- Implicaciones de intensidad de tokens
+- Caveats del estado experimental
+- Cuándo NO usarlo
 
-## 7. Decision Framework
+## 7. Framework de decisión
 ### Teams vs Multi-Instance vs Dual-Instance
-- Comparison table
-- Decision tree
-- Use case mapping
+- Tabla comparativa
+- Árbol de decisión
+- Mapeo de casos de uso
 
 ### Teams vs Beads Framework
-- Architecture differences
-- When to use beads (Gas Town)
-- When to use agent teams
-- Open questions (community feedback needed)
+- Diferencias de arquitectura
+- Cuándo usar beads (Gas Town)
+- Cuándo usar agent teams
+- Preguntas abiertas (se necesita feedback de la comunidad)
 
-## 8. Best Practices
-- Task decomposition strategies
-- Coordination patterns
-- Git worktree management
-- Cost optimization
-- Quality assurance
+## 8. Mejores prácticas
+- Estrategias de descomposición de tareas
+- Patrones de coordinación
+- Gestión de git worktrees
+- Optimización de costos
+- Aseguramiento de calidad
 
 ## 9. Troubleshooting
-- Common issues
-- Navigation problems
-- Merge conflicts
-- Performance optimization
+- Problemas comunes
+- Problemas de navegación
+- Conflictos de merge
+- Optimización de rendimiento
 
-## 10. Future Directions
-- Roadmap (if known)
-- Community feedback
-- Related features
+## 10. Direcciones futuras
+- Roadmap (si se conoce)
+- Feedback de la comunidad
+- Features relacionadas
 
-## Sources
-[5 sources: 3 Anthropic official + 2 dev.to + Paul Rayner LinkedIn]
+## Fuentes
+[5 fuentes: 3 oficiales de Anthropic + 2 dev.to + publicación de Paul Rayner en LinkedIn]
 ```
 
-**Justification**:
-- Production metrics rich (50%, 2x, C compiler) → deserves deep-dive
-- 3+ distinct workflows → too verbose for ultimate-guide.md
-- Non-trivial setup (experimental flag, git worktrees) → step-by-step guide needed
-- Consistency: Other complex patterns have workflows (tdd-with-claude.md, task-management.md)
+**Justificación**:
+- Métricas de producción ricas (50%, 2x, compilador C) → merece un deep-dive
+- 3+ workflows distintos → demasiado verboso para ultimate-guide.md
+- Setup no trivial (flag experimental, git worktrees) → se necesita guía paso a paso
+- Consistencia: Otros patrones complejos tienen workflows (tdd-with-claude.md, task-management.md)
 
-#### 3. Navigation Updates
+#### 3. Actualizaciones de navegación
 
-**README.md - Learning Paths**:
+**README.md - Rutas de aprendizaje**:
 
-Power User path (step 7, after Observability):
+Ruta Power User (paso 7, después de Observabilidad):
 ```markdown
-7. [Agent Teams](./guide/workflows/agent-teams.md) — Multi-agent coordination (Opus 4.6 experimental)
+7. [Agent Teams](./guide/workflows/agent-teams.md) — Coordinación multi-agente (Opus 4.6 experimental)
 ```
 
-**README.md - "What Makes This Guide Unique"**:
+**README.md - "Lo que hace única a esta guía"**:
 
-New section after "257-Question Quiz":
+Nueva sección después de "257-Question Quiz":
 ```markdown
-### 🤖 Agent Teams Coverage (v2.1.32+)
+### Cobertura de Agent Teams (v2.1.32+)
 
-**Only comprehensive guide to Anthropic's experimental multi-agent coordination**:
-- Production metrics (Fountain 50% faster, CRED 2x speed)
-- 3 validated workflows (multi-layer review, parallel debugging, large-scale refactoring)
-- Git-based coordination patterns
-- When to use vs Multi-Instance vs Dual-Instance
+**La única guía completa sobre la coordinación multi-agente experimental de Anthropic**:
+- Métricas de producción (Fountain 50% más rápido, CRED 2x velocidad)
+- 3 workflows validados (review multi-capa, debugging paralelo, refactoring a gran escala)
+- Patrones de coordinación basados en Git
+- Cuándo usar vs Multi-Instance vs Dual-Instance
 
-[Agent Teams Workflow →](./guide/workflows/agent-teams.md)
+[Workflow de Agent Teams →](./guide/workflows/agent-teams.md)
 ```
 
-#### 4. Machine-Readable Index
+#### 4. Índice machine-readable
 
-**File**: `machine-readable/reference.yaml`
+**Archivo**: `machine-readable/reference.yaml`
 
-**Entries** (9 new):
+**Entradas** (9 nuevas):
 ```yaml
 # Agent Teams (v2.1.32+ experimental)
 agent_teams: "guide/workflows/agent-teams.md"
-agent_teams_overview: "guide/ultimate-guide.md:14050"  # Section 9.20
+agent_teams_overview: "guide/ultimate-guide.md:14050"  # Sección 9.20
 agent_teams_vs_multi_instance: "guide/workflows/agent-teams.md:45"
 agent_teams_setup: "guide/workflows/agent-teams.md:120"
 agent_teams_workflows: "guide/workflows/agent-teams.md:280"
@@ -447,112 +447,112 @@ agent_teams_sources:
   - "https://www.linkedin.com/posts/thepaulrayner_this-is-wild-i-just-upgraded-claude-code-activity-7425635159678414850-MNyv"
 ```
 
-#### 5. Quiz Questions
+#### 5. Preguntas del quiz
 
-**File**: `quiz/questions/04-agents.yaml` or new category `10-agent-teams.yaml`
+**Archivo**: `quiz/questions/04-agents.yaml` o nueva categoría `10-agent-teams.yaml`
 
-**Suggested questions** (5-7):
+**Preguntas sugeridas** (5-7):
 
-1. **Setup**: Which methods enable agent teams? (settings.json, env var, both)
-2. **Use cases**: Best scenario for agent teams? (read-heavy coordination vs write-heavy solo)
-3. **Comparison**: Teams vs Multi-Instance? (coordination vs parallelism)
-4. **Limitations**: Main risk with agent teams? (merge conflicts on write-heavy)
-5. **Model requirement**: Minimum model tier? (Opus 4.6)
-6. **Architecture**: Role of team lead? (task decomposition + coordination)
-7. **Navigation**: How to switch between agents? (Shift+Up/Down, tmux)
+1. **Setup**: ¿Qué métodos habilitan agent teams? (settings.json, variable de entorno, ambos)
+2. **Casos de uso**: ¿Mejor escenario para agent teams? (coordinación de lectura intensiva vs escritura intensiva individual)
+3. **Comparación**: ¿Teams vs Multi-Instance? (coordinación vs paralelismo)
+4. **Limitaciones**: ¿Riesgo principal con agent teams? (conflictos de merge en escritura intensiva)
+5. **Requisito de modelo**: ¿Nivel mínimo de modelo? (Opus 4.6)
+6. **Arquitectura**: ¿Rol del team lead? (descomposición de tareas + coordinación)
+7. **Navegación**: ¿Cómo cambiar entre agentes? (Shift+Up/Down, tmux)
 
-#### 6. Landing Site (Optional)
+#### 6. Sitio Landing (Opcional)
 
-**Section**: Features (not Hero, not Badges - experimental status)
+**Sección**: Features (no Hero, no Badges - estado experimental)
 
-**Card**:
+**Tarjeta**:
 ```html
 <div class="feature-card">
-  <h3>🤖 Agent Teams (Experimental)</h3>
-  <p>Multi-agent coordination with team lead + teammates (Opus 4.6+)</p>
+  <h3>Agent Teams (Experimental)</h3>
+  <p>Coordinación multi-agente con team lead + teammates (Opus 4.6+)</p>
   <ul>
-    <li><strong>50% faster</strong> code review (Fountain case study)</li>
-    <li><strong>2x speed</strong> debugging (CRED case study)</li>
-    <li>Git-based coordination for complex workflows</li>
+    <li><strong>50% más rápido</strong> en code review (caso de estudio Fountain)</li>
+    <li><strong>2x velocidad</strong> en debugging (caso de estudio CRED)</li>
+    <li>Coordinación basada en Git para workflows complejos</li>
   </ul>
-  <a href="guide/workflows/agent-teams.html">Learn more →</a>
+  <a href="guide/workflows/agent-teams.html">Saber más →</a>
 </div>
 ```
 
-**Justification**:
-- Features section appropriate (cutting-edge but experimental)
-- NOT Hero (too unstable for headline)
-- NOT Badges (not mature enough for marketing badge)
+**Justificación**:
+- Sección Features apropiada (de vanguardia pero experimental)
+- NO en Hero (demasiado inestable para titular)
+- NO en Badges (no lo suficientemente maduro para badge de marketing)
 
 ---
 
-## Risks of Non-Integration
+## Riesgos de no integrar
 
-### Short-term (1-2 weeks):
-- Guide incomplete on **recent feature** (released 2 days ago)
-- Users discover agent teams on LinkedIn → search guide → **0 results**
-- Perception: Guide not "Ultimate", not up-to-date
+### Corto plazo (1-2 semanas):
+- Guía incompleta en **feature reciente** (lanzada hace 2 días)
+- Usuarios descubren agent teams en LinkedIn → buscan en la guía → **0 resultados**
+- Percepción: La guía no es "Ultimate", no está actualizada
 
-### Medium-term (1-3 months):
-- **Loss of credibility** if other sources document better (Medium, Reddit)
-- Gap between releases (agent teams mentioned) and guide (0 practical examples)
-- Users go to dev.to/Reddit for learning → guide becomes **secondary reference**
+### Mediano plazo (1-3 meses):
+- **Pérdida de credibilidad** si otras fuentes documentan mejor (Medium, Reddit)
+- Brecha entre releases (agent teams mencionadas) y guía (0 ejemplos prácticos)
+- Usuarios van a dev.to/Reddit para aprender → la guía se convierte en **referencia secundaria**
 
-### Long-term (6+ months):
-- Pattern established: New features → Releases only → No practical examples
-- Guide becomes **glorified changelog**, not true usage guide
-- **Missed opportunity**: Paul Rayner = credible early adopter, primary source
+### Largo plazo (6+ meses):
+- Patrón establecido: Nuevas features → Solo en releases → Sin ejemplos prácticos
+- La guía se convierte en un **changelog glorificado**, no una verdadera guía de uso
+- **Oportunidad perdida**: Paul Rayner = early adopter creíble, fuente primaria
 
-**Metric of quality**:
-- "Ultimate" Guide = **All major features with practical examples**
-- Agent teams = Major feature (milestone v2.1.32)
-- 0 examples = **Failure of "Ultimate" standard**
-
----
-
-## Final Decision
-
-- **Score**: **4/5** (High Value - Integrate within 1 week)
-- **Action**: **APPROVED** - Integrate with 5 sources (3 Anthropic + 2 dev.to + Paul Rayner)
-- **Confidence**: **High** (rigorous fact-check, multiple source validation, gap confirmed)
-- **Documentary value**: **High** (primary source + validates feature in production)
-
-### Principle Applied
-
-**"Accuracy over marketing"** (RULES.md) is **RESPECTED**:
-- ✅ Credible source (Paul Rayner: CEO, published author, DDD expert)
-- ✅ Factual testimonial (no FOMO, no marketing hyperbole)
-- ✅ Verifiable (official feature v2.1.32)
-- ✅ No marketing bullshit (vs "Hidden Feature" post rejected 1/5)
-
-**Critical difference from previous rejection**:
-- **Rejected post** (score 1/5): Marketing language, false claims, 0 sources
-- **Paul Rayner post** (score 4/5): Factual testimonial, production usage, credible early adopter
+**Métrica de calidad**:
+- Guía "Ultimate" = **Todas las features principales con ejemplos prácticos**
+- Agent teams = Feature principal (milestone v2.1.32)
+- 0 ejemplos = **Fallo del estándar "Ultimate"**
 
 ---
 
-## Action Plan
+## Decisión final
 
-**Execution Order** (6 steps):
+- **Puntuación**: **4/5** (Alto valor - Integrar en menos de 1 semana)
+- **Acción**: **APROBADO** - Integrar con 5 fuentes (3 Anthropic + 2 dev.to + Paul Rayner)
+- **Confianza**: **Alta** (verificación rigurosa, validación con múltiples fuentes, brecha confirmada)
+- **Valor documental**: **Alto** (fuente primaria + valida feature en producción)
 
-1. ✅ **This evaluation** (`docs/resource-evaluations/2026-02-07-paul-rayner-agent-teams-linkedin.md`)
-2. 🔴 **Create `guide/workflows/agent-teams.md`** (deep-dive with 5 sources) — **4-6h**
-3. 🔴 **Add Section 9.20** in `ultimate-guide.md` (intro + link workflow) — **1-2h**
-4. 🔴 **Update `reference.yaml`** (9 entries) — **15 min**
-5. 🟡 **README Power User path** (step 7) + "What Makes Unique" section — **15 min**
-6. 🟡 **Quiz questions** (5-7, category Advanced) — **30 min**
-7. 🟢 **Landing Features section** (optional, carte dédiée) — **20 min**
+### Principio aplicado
 
-**Total estimated time**: ~6-8 hours (documentation + review)
+**"Precisión sobre marketing"** (RULES.md) **SE RESPETA**:
+- ✅ Fuente creíble (Paul Rayner: CEO, autor publicado, experto DDD)
+- ✅ Testimonio factual (sin FOMO, sin hipérbole de marketing)
+- ✅ Verificable (feature oficial v2.1.32)
+- ✅ Sin basura de marketing (vs publicación "Hidden Feature" rechazada 1/5)
 
-**Sources to cite**:
-1. ✅ [Anthropic Opus 4.6 announcement](https://www.anthropic.com/news/claude-opus-4-6)
+**Diferencia crítica con el rechazo anterior**:
+- **Publicación rechazada** (puntuación 1/5): Lenguaje de marketing, claims falsos, 0 fuentes
+- **Publicación de Paul Rayner** (puntuación 4/5): Testimonio factual, uso en producción, early adopter creíble
+
+---
+
+## Plan de acción
+
+**Orden de ejecución** (6 pasos):
+
+1. ✅ **Esta evaluación** (`docs/resource-evaluations/2026-02-07-paul-rayner-agent-teams-linkedin.md`)
+2. **Crear `guide/workflows/agent-teams.md`** (deep-dive con 5 fuentes) — **4-6h**
+3. **Agregar Sección 9.20** en `ultimate-guide.md` (intro + enlace a workflow) — **1-2h**
+4. **Actualizar `reference.yaml`** (9 entradas) — **15 min**
+5. **Ruta Power User en README** (paso 7) + sección "Lo que hace única" — **15 min**
+6. **Preguntas del quiz** (5-7, categoría Avanzado) — **30 min**
+7. **Sección Features del Landing** (opcional, tarjeta dedicada) — **20 min**
+
+**Tiempo total estimado**: ~6-8 horas (documentación + revisión)
+
+**Fuentes a citar**:
+1. ✅ [Anuncio de Anthropic Opus 4.6](https://www.anthropic.com/news/claude-opus-4-6)
 2. ✅ [Building a C compiler with agent teams](https://www.anthropic.com/engineering/building-c-compiler)
 3. ✅ [2026 Agentic Coding Trends Report](https://resources.anthropic.com/hubfs/2026%20Agentic%20Coding%20Trends%20Report.pdf)
 4. ✅ [dev.to: Claude Opus 4.6 for Developers](https://dev.to/thegdsks/claude-opus-46-for-developers-agent-teams-1m-context-and-what-actually-matters-4h8c)
-5. ✅ [Paul Rayner LinkedIn post](https://www.linkedin.com/posts/thepaulrayner_this-is-wild-i-just-upgraded-claude-code-activity-7425635159678414850-MNyv)
+5. ✅ [Publicación de Paul Rayner en LinkedIn](https://www.linkedin.com/posts/thepaulrayner_this-is-wild-i-just-upgraded-claude-code-activity-7425635159678414850-MNyv)
 
 ---
 
-**Evaluation completed**: 2026-02-07
-**Result**: Score 4/5 approved. Integration recommended within 1 week to maintain "Ultimate" guide standard. Documentation gap confirmed: agent teams = 0 mentions in guide despite v2.1.32 release. Primary source (Paul Rayner) + Perplexity research (5 sources) provide sufficient material for comprehensive coverage.
+**Evaluación completada**: 2026-02-07
+**Resultado**: Puntuación 4/5 aprobada. Integración recomendada en menos de 1 semana para mantener el estándar de guía "Ultimate". Brecha de documentación confirmada: agent teams = 0 menciones en la guía a pesar del lanzamiento v2.1.32. Fuente primaria (Paul Rayner) + investigación en Perplexity (5 fuentes) proporcionan material suficiente para cobertura completa.

@@ -1,94 +1,94 @@
 ---
-title: "Claude Cowork: Agentic Desktop for Knowledge Work"
-description: "Summary of Claude's agentic desktop feature for non-technical knowledge workers"
+title: "Claude Cowork: Escritorio Agéntico para Trabajo del Conocimiento"
+description: "Resumen de la funcionalidad de escritorio agéntico de Claude para trabajadores del conocimiento no técnicos"
 tags: [guide, agents, workflows]
 ---
 
-# Claude Cowork: Agentic Desktop for Knowledge Work
+# Claude Cowork: Escritorio Agéntico para Trabajo del Conocimiento
 
-> **📦 Complete documentation migrated to dedicated repository**
-> This file is a summary. For full documentation, see:
+> **Documentación completa migrada a repositorio dedicado**
+> Este archivo es un resumen. Para la documentación completa, consulta:
 > **https://github.com/FlorianBruniaux/claude-cowork-guide**
 
 ---
 
-## Quick Overview
+## Descripción General Rápida
 
-**Cowork** is Claude's agentic desktop feature that extends autonomous AI capabilities to non-technical users through the Claude Desktop app. Instead of terminal commands, Cowork accesses local folders and files directly.
+**Cowork** es la funcionalidad de escritorio agéntico de Claude que extiende las capacidades autónomas de IA a usuarios no técnicos a través de la aplicación Claude Desktop. En lugar de comandos de terminal, Cowork accede directamente a carpetas y archivos locales.
 
-### Key Facts
+### Datos Clave
 
-| Aspect | Details |
-|--------|---------|
-| **Status** | Research preview (January 2026) |
-| **Access** | Pro ($20/mo) or Max ($100-200/mo) subscription, macOS only |
-| **Focus** | File manipulation, document generation, organization |
-| **Difference from Code** | No code execution—files only |
+| Aspecto | Detalles |
+|---------|----------|
+| **Estado** | Research preview (enero 2026) |
+| **Acceso** | Suscripción Pro ($20/mes) o Max ($100-200/mes), solo macOS |
+| **Enfoque** | Manipulación de archivos, generación de documentos, organización |
+| **Diferencia con Code** | No ejecuta código — solo archivos |
 
 ---
 
-## Three Claude Tools: Which One for You?
+## Tres Herramientas de Claude: ¿Cuál es para Ti?
 
-Three tools, one subscription ($20/mo Pro). They're complementary, not competing.
+Tres herramientas, una suscripción ($20/mes Pro). Son complementarias, no competidoras.
 
 | | Claude AI | Claude Code | Cowork |
 |---|-----------|-------------|--------|
-| **Interface** | Web / Mobile | Terminal (CLI) | Desktop app |
-| **Tagline** | You write, think, search | You code at scale | You automate without code |
-| **Definition** | Generalist conversational assistant | Autonomous agent for full codebases | Agentic file workflows for non-devs |
-| **Primary use cases** | Writing, brainstorming, research | Debugging, refactoring, testing | File organization, PDF extraction, cross-app workflows |
-| **Executes code** | No | Yes | No |
-| **File system access** | Upload only | Full | Folder sandbox |
-| **Setup required** | None | npm install -g @anthropic-ai/claude-code | macOS app install |
-| **Maturity** | Production | Production | Research preview |
-| **Ideal profile** | Writer · Consultant · Student | Developer · Engineer · Tech Lead | Ops · Assistant · SMB non-tech |
-| **Main tradeoff** | No system access | Token costs on heavy projects | macOS only, limited config |
+| **Interfaz** | Web / Móvil | Terminal (CLI) | Aplicación de escritorio |
+| **Eslogan** | Escribes, piensas, buscas | Codificas a escala | Automatizas sin código |
+| **Definición** | Asistente conversacional generalista | Agente autónomo para bases de código completas | Flujos de trabajo agénticos de archivos para no-devs |
+| **Casos de uso principales** | Escritura, lluvia de ideas, investigación | Debugging, refactorización, testing | Organización de archivos, extracción de PDF, flujos de trabajo entre aplicaciones |
+| **Ejecuta código** | No | Sí | No |
+| **Acceso al sistema de archivos** | Solo subida | Completo | Sandbox de carpeta |
+| **Configuración requerida** | Ninguna | npm install -g @anthropic-ai/claude-code | Instalación de la app macOS |
+| **Madurez** | Producción | Producción | Research preview |
+| **Perfil ideal** | Escritor · Consultor · Estudiante | Desarrollador · Ingeniero · Tech Lead | Ops · Asistente · PyME no-tech |
+| **Principal contrapartida** | Sin acceso al sistema | Costos de tokens en proyectos pesados | Solo macOS, configuración limitada |
 
-→ [Full Cowork vs Code comparison](https://github.com/FlorianBruniaux/claude-cowork-guide/blob/main/reference/comparison.md)
+> [Comparación completa de Cowork vs Code](https://github.com/FlorianBruniaux/claude-cowork-guide/blob/main/reference/comparison.md)
 
-### Decision guide
+### Guía de decisión
 
-- **Writing a doc or doing research?** → Claude AI
-- **Coding: refactoring, debugging, tests?** → Claude Code (you're in the right place)
-- **Organizing files, extracting PDFs, no code?** → Cowork
-
----
-
-## Use Cases
-
-- **File Organization** — Messy folders → organized structure
-- **Expense Tracking** — Receipts → Excel reports
-- **Report Synthesis** — Multiple docs → unified report
-- **Meeting Prep** — Research → briefing documents
-
-→ [Detailed Workflows](https://github.com/FlorianBruniaux/claude-cowork-guide/tree/main/workflows)
+- **¿Escribiendo un documento o investigando?** -> Claude AI
+- **¿Programando: refactorización, debugging, tests?** -> Claude Code (estás en el lugar correcto)
+- **¿Organizando archivos, extrayendo PDFs, sin código?** -> Cowork
 
 ---
 
-## Security Summary
+## Casos de Uso
 
-No official security documentation exists yet. Essential practices:
+- **Organización de Archivos** — Carpetas desordenadas -> estructura organizada
+- **Seguimiento de Gastos** — Recibos -> reportes Excel
+- **Síntesis de Reportes** — Múltiples documentos -> reporte unificado
+- **Preparación de Reuniones** — Investigación -> documentos de briefing
 
-1. **Dedicated workspace** — Never grant access to Documents/Desktop
-2. **Review plans** — Check every action before approval
-3. **No credentials** — Keep sensitive data out of workspace
-4. **Backup first** — Before destructive operations
-
-→ [Complete Security Guide](https://github.com/FlorianBruniaux/claude-cowork-guide/blob/main/guide/03-security.md)
+> [Flujos de Trabajo Detallados](https://github.com/FlorianBruniaux/claude-cowork-guide/tree/main/workflows)
 
 ---
 
-## Documentation
+## Resumen de Seguridad
 
-| Resource | Description |
-|----------|-------------|
-| **[Complete Documentation](https://github.com/FlorianBruniaux/claude-cowork-guide/blob/main/README.md)** | Full Cowork guide hub |
-| **[Getting Started](https://github.com/FlorianBruniaux/claude-cowork-guide/blob/main/guide/01-getting-started.md)** | Setup and first workflow |
-| **[Capabilities](https://github.com/FlorianBruniaux/claude-cowork-guide/blob/main/guide/02-capabilities.md)** | What Cowork can/cannot do |
-| **[Prompt Library](https://github.com/FlorianBruniaux/claude-cowork-guide/tree/main/prompts)** | 50+ ready-to-use prompts |
-| **[Cheatsheet](https://github.com/FlorianBruniaux/claude-cowork-guide/blob/main/reference/cheatsheet.md)** | 1-page quick reference |
-| **[FAQ](https://github.com/FlorianBruniaux/claude-cowork-guide/blob/main/reference/faq.md)** | Common questions |
+Aún no existe documentación de seguridad oficial. Prácticas esenciales:
+
+1. **Espacio de trabajo dedicado** — Nunca otorgues acceso a Documentos/Escritorio
+2. **Revisa los planes** — Verifica cada acción antes de aprobar
+3. **Sin credenciales** — Mantén los datos sensibles fuera del espacio de trabajo
+4. **Respaldo previo** — Antes de operaciones destructivas
+
+> [Guía de Seguridad Completa](https://github.com/FlorianBruniaux/claude-cowork-guide/blob/main/guide/03-security.md)
 
 ---
 
-*Back to [AI Ecosystem Guide](./ai-ecosystem.md) | [Ultimate Guide](./ultimate-guide.md) | [Main README](../README.md)*
+## Documentación
+
+| Recurso | Descripción |
+|---------|-------------|
+| **[Documentación Completa](https://github.com/FlorianBruniaux/claude-cowork-guide/blob/main/README.md)** | Hub completo de la guía Cowork |
+| **[Primeros Pasos](https://github.com/FlorianBruniaux/claude-cowork-guide/blob/main/guide/01-getting-started.md)** | Configuración y primer flujo de trabajo |
+| **[Capacidades](https://github.com/FlorianBruniaux/claude-cowork-guide/blob/main/guide/02-capabilities.md)** | Qué puede y no puede hacer Cowork |
+| **[Biblioteca de Prompts](https://github.com/FlorianBruniaux/claude-cowork-guide/tree/main/prompts)** | Más de 50 prompts listos para usar |
+| **[Cheatsheet](https://github.com/FlorianBruniaux/claude-cowork-guide/blob/main/reference/cheatsheet.md)** | Referencia rápida de 1 página |
+| **[FAQ](https://github.com/FlorianBruniaux/claude-cowork-guide/blob/main/reference/faq.md)** | Preguntas frecuentes |
+
+---
+
+*Volver a [Guía del Ecosistema de IA](./ai-ecosystem.md) | [Guía Definitiva](./ultimate-guide.md) | [README Principal](../README.md)*

@@ -1,8 +1,8 @@
-# Kimi Presentation Template
+# Plantilla de presentación para Kimi
 
-> Copy-paste this entire prompt into Kimi.com to generate the presentation.
-> Fill in all {PLACEHOLDER} values before sending.
-> Search for `{` in the file to find remaining placeholders.
+> Copia y pega este prompt completo en Kimi.com para generar la presentación.
+> Completa todos los valores `{PLACEHOLDER}` antes de enviar.
+> Busca `{` en el archivo para encontrar los placeholders restantes.
 
 ---
 
@@ -115,20 +115,20 @@ Please create a professional conference talk presentation with the following spe
 
 ## Speaker Notes Guidelines
 
-For each slide, speaker notes include:
-- The key narrative beat (what emotion/reaction to aim for)
-- Exact phrasing for critical moments (punchlines, transitions)
-- Timing guidance
-- Pause indicators for dramatic effect
+Para cada diapositiva, las notas del ponente incluyen:
+- El beat narrativo clave (qué emoción/reacción buscar)
+- Fraseo exacto para momentos críticos (punchlines, transiciones)
+- Guía de cronometraje
+- Indicadores de pausa para efecto dramático
 
-Key storytelling moments requiring deliberate pauses:
+Momentos clave de storytelling que requieren pausas deliberadas:
 1. {PAUSE_MOMENT_1} — {WHY_PAUSE}
 2. {PAUSE_MOMENT_2} — {WHY_PAUSE}
 3. {PAUSE_MOMENT_3} — {WHY_PAUSE}
 
 ## Screenshot Placeholders
 
-Several slides are designed to accommodate real screenshots. Mark these areas clearly with a placeholder rectangle labeled "SCREENSHOT AREA":
+Varias diapositivas están diseñadas para acomodar capturas de pantalla reales. Marca estas áreas claramente con un rectángulo placeholder etiquetado "SCREENSHOT AREA":
 
 | Slide | Screenshot | Source |
 |-------|-----------|--------|

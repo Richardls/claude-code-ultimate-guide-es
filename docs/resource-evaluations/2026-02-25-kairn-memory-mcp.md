@@ -1,47 +1,47 @@
-# Evaluation: Kairn — Knowledge Graph Memory MCP
+# Evaluación: Kairn — Knowledge Graph Memory MCP
 
-**Date**: 2026-02-25
-**Evaluator**: Claude (eval-resource skill)
-**Score**: 4/5 — Intégré
-
----
-
-## Sources évaluées
-
-1. **LinkedIn post** — Robin Lorenz, "Context Engineering for Claude Code", 24 fév. 2026
-   - Score: 2/5 — Watch list (claims invérifiables, pas de code source)
-2. **GitHub repo** — [kairn-ai/kairn](https://github.com/kairn-ai/kairn) (MIT, Python 100%)
-   - Score: 4/5 — **Intégré**
+**Fecha**: 2026-02-25
+**Evaluador**: Claude (eval-resource skill)
+**Puntuación**: 4/5 — Integrado
 
 ---
 
-## Résumé Kairn
+## Fuentes evaluadas
 
-MCP server Python offrant une mémoire organisée en knowledge graph avec 18 outils.
+1. **Post de LinkedIn** — Robin Lorenz, "Context Engineering for Claude Code", 24 feb. 2026
+   - Puntuación: 2/5 — Watch list (afirmaciones no verificables, sin código fuente)
+2. **Repo de GitHub** — [kairn-ai/kairn](https://github.com/kairn-ai/kairn) (MIT, Python 100%)
+   - Puntuación: 4/5 — **Integrado**
 
-**Différenciateurs clés vs Serena/doobidoo**:
+---
+
+## Resumen de Kairn
+
+MCP server en Python que ofrece una memoria organizada en knowledge graph con 18 herramientas.
+
+**Diferenciadores clave vs Serena/doobidoo**:
 - Typed relationships (`depends-on`, `resolves`, `causes`)
-- Biological decay model : solutions ~200j, workarounds ~50j (auto-pruning)
+- Modelo de decaimiento biológico: soluciones ~200d, workarounds ~50d (auto-pruning)
 - Full-text search + confidence routing
-- Cross-session et cross-IDE
+- Cross-session y cross-IDE
 
 ---
 
-## Décision d'intégration
+## Decisión de integración
 
-| Élément modifié | Description |
-|-----------------|-------------|
-| `guide/ultimate-guide.md` ~10233 | Nouvelle section "Kairn: Knowledge Graph Memory with Biological Decay" |
-| `guide/ultimate-guide.md` | Comparison Matrix + "When to use" table — colonne Kairn ajoutée |
-| `guide/ultimate-guide.md` | Doobidoo limitation "No expiration" → pointe vers Kairn |
-| `examples/config/mcp.json` | Entrée `kairn` ajoutée |
+| Elemento modificado | Descripción |
+|---------------------|-------------|
+| `guide/ultimate-guide.md` ~10233 | Nueva sección "Kairn: Knowledge Graph Memory with Biological Decay" |
+| `guide/ultimate-guide.md` | Comparison Matrix + tabla "When to use" — columna Kairn agregada |
+| `guide/ultimate-guide.md` | Limitación de Doobidoo "No expiration" → apunta hacia Kairn |
+| `examples/config/mcp.json` | Entrada `kairn` agregada |
 
 ---
 
 ## Watch list — LinkedIn Lorenz
 
-**Score: 2/5** — Réévaluer si un repo/article technique accompagne le post.
+**Puntuación: 2/5** — Reevaluar si un repo/artículo técnico acompaña el post.
 
-Raison du rejet : post LinkedIn sans code source, stats non vérifiables (93% réduction tokens), Perplexity n'a trouvé aucune trace indépendante. La philosophie "infrastructure outlives prompts" est déjà couverte dans `guide/methodologies.md`.
+Razón del rechazo: post de LinkedIn sin código fuente, estadísticas no verificables (93% reducción de tokens), Perplexity no encontró ningún rastro independiente. La filosofía "infrastructure outlives prompts" ya está cubierta en `guide/methodologies.md`.
 
-**Réévaluation trigger** : publication d'un repo GitHub accompagnant le post.
+**Disparador de reevaluación**: publicación de un repo de GitHub que acompañe el post.

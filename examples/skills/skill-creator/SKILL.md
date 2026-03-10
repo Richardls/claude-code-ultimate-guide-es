@@ -1,186 +1,186 @@
 ---
 name: skill-creator
-description: Create new Claude Code skills with proper structure, YAML frontmatter, and bundled resources. Generates skill templates following best practices for modular, self-contained capability packages.
+description: Crea nuevos skills de Claude Code con estructura adecuada, frontmatter YAML y recursos incluidos. Genera plantillas de skills siguiendo buenas prácticas para paquetes de capacidades modulares y autocontenidos.
 tags: [meta, skill, generator, claude-code]
 ---
 
-# Skill Creator
+# Creador de Skills
 
-This skill helps you create new Claude Code skills with proper structure and best practices.
+Este skill te ayuda a crear nuevos skills de Claude Code con la estructura adecuada y buenas prácticas.
 
-## When to Use This Skill
+## Cuándo Usar Este Skill
 
-- Creating a new custom skill for your project
-- Standardizing skill structure across your team
-- Generating skill templates with scripts, references, and assets
-- Packaging skills for distribution
+- Creando un nuevo skill personalizado para tu proyecto
+- Estandarizando la estructura de skills en tu equipo
+- Generando plantillas de skills con scripts, referencias y recursos
+- Empaquetando skills para distribución
 
-## Skill Structure
+## Estructura de un Skill
 
-A Claude skill consists of:
+Un skill de Claude consiste en:
 
 ```
 skill-name/
-├── SKILL.md          # Required: Main skill file with YAML frontmatter
-├── scripts/          # Optional: Executable code for deterministic tasks
-├── references/       # Optional: Documentation loaded contextually
-└── assets/           # Optional: Templates, images, boilerplate (not loaded into context)
+├── SKILL.md          # Requerido: Archivo principal del skill con frontmatter YAML
+├── scripts/          # Opcional: Código ejecutable para tareas deterministas
+├── references/       # Opcional: Documentación cargada contextualmente
+└── assets/           # Opcional: Plantillas, imágenes, boilerplate (no se carga en el contexto)
 ```
 
-## SKILL.md Format
+## Formato de SKILL.md
 
-Every skill requires a `SKILL.md` file with:
+Todo skill requiere un archivo `SKILL.md` con:
 
 ```markdown
 ---
 name: skill-name
-description: One-line description of what the skill does and when to use it.
+description: Descripción en una línea de lo que hace el skill y cuándo usarlo.
 ---
 
-# Skill Name
+# Nombre del Skill
 
-Brief introduction explaining the skill's purpose.
+Breve introducción explicando el propósito del skill.
 
-## When to Use This Skill
+## Cuándo Usar Este Skill
 
-- Trigger condition 1
-- Trigger condition 2
-- Trigger condition 3
+- Condición de activación 1
+- Condición de activación 2
+- Condición de activación 3
 
-## What This Skill Does
+## Qué Hace Este Skill
 
-1. **Step 1**: Description
-2. **Step 2**: Description
-3. **Step 3**: Description
+1. **Paso 1**: Descripción
+2. **Paso 2**: Descripción
+3. **Paso 3**: Descripción
 
-## How to Use
+## Cómo Usar
 
-### Basic Usage
-[Examples of how to invoke the skill]
+### Uso Básico
+[Ejemplos de cómo invocar el skill]
 
-### With Options
-[Advanced usage patterns]
+### Con Opciones
+[Patrones de uso avanzado]
 
-## Example
+## Ejemplo
 
-**User**: "Example prompt"
+**Usuario**: "Prompt de ejemplo"
 
-**Output**:
-[Example output]
+**Salida**:
+[Ejemplo de salida]
 
-## Tips
+## Consejos
 
-- Best practice 1
-- Best practice 2
+- Buena práctica 1
+- Buena práctica 2
 
-## Related Use Cases
+## Casos de Uso Relacionados
 
-- Related task 1
-- Related task 2
+- Tarea relacionada 1
+- Tarea relacionada 2
 ```
 
-## How to Use
+## Cómo Usar
 
-### Create a New Skill
-
-```
-Create a new skill called "my-skill-name" in ~/.claude/skills/
-```
-
-### Create with Specific Purpose
+### Crear un Nuevo Skill
 
 ```
-Create a skill for generating release notes from git commits,
-with templates for CHANGELOG.md and Slack announcements
+Crea un nuevo skill llamado "my-skill-name" en ~/.claude/skills/
 ```
 
-### Initialize Skill Structure
+### Crear con Propósito Específico
 
-Run the initialization script:
+```
+Crea un skill para generar notas de release a partir de commits de git,
+con plantillas para CHANGELOG.md y anuncios de Slack
+```
+
+### Inicializar Estructura del Skill
+
+Ejecuta el script de inicialización:
 
 ```bash
 python3 ~/.claude/skills/skill-creator/scripts/init_skill.py <skill-name> --path <output-directory>
 ```
 
-### Package Skill for Distribution
+### Empaquetar Skill para Distribución
 
 ```bash
 python3 ~/.claude/skills/skill-creator/scripts/package_skill.py <path/to/skill-folder> [output-directory]
 ```
 
-## Design Principles
+## Principios de Diseño
 
-### Progressive Disclosure
+### Divulgación Progresiva
 
-Context loads hierarchically to optimize token usage:
-1. **Metadata** (~100 words): Always present via skill description
-2. **SKILL.md** (<5k words): Loaded when skill is triggered
-3. **Bundled resources**: Loaded as needed during execution
+El contexto se carga jerárquicamente para optimizar el uso de tokens:
+1. **Metadatos** (~100 palabras): Siempre presentes vía la descripción del skill
+2. **SKILL.md** (<5k palabras): Se carga cuando el skill se activa
+3. **Recursos incluidos**: Se cargan según sea necesario durante la ejecución
 
-### Organizational Patterns
+### Patrones de Organización
 
-Choose the pattern that fits your skill:
+Elige el patrón que se ajuste a tu skill:
 
-| Pattern | Best For | Structure |
+| Patrón | Mejor Para | Estructura |
 |---------|----------|-----------|
-| **Workflow-Based** | Sequential procedures | Step-by-step instructions |
-| **Task-Based** | Multiple operations | Collection of tasks |
-| **Reference/Guidelines** | Standards, specs | Rules and examples |
-| **Capabilities-Based** | Interrelated features | Feature descriptions |
+| **Basado en Flujo de Trabajo** | Procedimientos secuenciales | Instrucciones paso a paso |
+| **Basado en Tareas** | Múltiples operaciones | Colección de tareas |
+| **Referencia/Directrices** | Estándares, especificaciones | Reglas y ejemplos |
+| **Basado en Capacidades** | Funcionalidades interrelacionadas | Descripción de funcionalidades |
 
-### Naming Conventions
+### Convenciones de Nombres
 
-- Use `kebab-case` for skill names: `release-notes-generator`
-- Use descriptive names that indicate purpose
-- Keep names concise but meaningful
+- Usa `kebab-case` para nombres de skills: `release-notes-generator`
+- Usa nombres descriptivos que indiquen el propósito
+- Mantén los nombres concisos pero significativos
 
-## Bundled Resources
+## Recursos Incluidos
 
 ### scripts/
 
-Executable code for deterministic, repeatable tasks:
-- `init_skill.py` - Initialize new skill structure
-- `package_skill.py` - Package skill for distribution
+Código ejecutable para tareas deterministas y repetibles:
+- `init_skill.py` - Inicializar nueva estructura de skill
+- `package_skill.py` - Empaquetar skill para distribución
 
 ### references/
 
-Documentation loaded contextually:
-- API documentation
-- Style guides
-- Domain knowledge
+Documentación cargada contextualmente:
+- Documentación de API
+- Guías de estilo
+- Conocimiento de dominio
 
 ### assets/
 
-Templates and resources (not auto-loaded):
-- Output templates
-- Boilerplate code
-- Images and fonts
+Plantillas y recursos (no se cargan automáticamente):
+- Plantillas de salida
+- Código boilerplate
+- Imágenes y fuentes
 
-## Example: Creating a Release Notes Skill
+## Ejemplo: Creando un Skill de Notas de Release
 
-**User**: "Create a skill for generating release notes with 3 output formats: CHANGELOG.md, PR body, and Slack message"
+**Usuario**: "Crea un skill para generar notas de release con 3 formatos de salida: CHANGELOG.md, cuerpo de PR y mensaje de Slack"
 
-**Steps**:
-1. Initialize structure: `init_skill.py release-notes-generator --path ~/.claude/skills/`
-2. Add templates to `assets/`:
+**Pasos**:
+1. Inicializar estructura: `init_skill.py release-notes-generator --path ~/.claude/skills/`
+2. Agregar plantillas a `assets/`:
    - `changelog-template.md`
    - `pr-release-template.md`
    - `slack-template.md`
-3. Add transformation rules to `references/`:
+3. Agregar reglas de transformación a `references/`:
    - `tech-to-product-mappings.md`
-4. Complete `SKILL.md` with usage instructions
-5. Package: `package_skill.py ~/.claude/skills/release-notes-generator`
+4. Completar `SKILL.md` con instrucciones de uso
+5. Empaquetar: `package_skill.py ~/.claude/skills/release-notes-generator`
 
-## Tips
+## Consejos
 
-- Keep SKILL.md under 5000 words for efficient context usage
-- Use references/ for domain knowledge that doesn't change often
-- Put templates in assets/ so they're not auto-loaded
-- Test your skill with real use cases before packaging
-- Include concrete examples in your SKILL.md
+- Mantén SKILL.md por debajo de 5000 palabras para uso eficiente del contexto
+- Usa references/ para conocimiento de dominio que no cambie frecuentemente
+- Coloca las plantillas en assets/ para que no se carguen automáticamente
+- Prueba tu skill con casos de uso reales antes de empaquetar
+- Incluye ejemplos concretos en tu SKILL.md
 
-## Related Use Cases
+## Casos de Uso Relacionados
 
-- Creating project-specific automation skills
-- Building team-shared development workflows
-- Packaging reusable Claude capabilities
+- Crear skills de automatización específicos para un proyecto
+- Construir flujos de trabajo de desarrollo compartidos en equipo
+- Empaquetar capacidades reutilizables de Claude

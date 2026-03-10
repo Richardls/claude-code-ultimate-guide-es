@@ -1,91 +1,91 @@
-# Tech-to-Product Transformation Rules
+# Reglas de transformación de técnico a producto
 
-This document defines how to transform technical commit messages into user-friendly product language.
+Este documento define cómo transformar mensajes técnicos de commits en lenguaje de producto amigable para el usuario.
 
-## Transformation Categories
+## Categorías de transformación
 
-### 1. COMMUNICATE (Transform to product language)
+### 1. COMUNICAR (Transformar a lenguaje de producto)
 
-| Technical Pattern | Product Message |
-|-------------------|-----------------|
-| `N+1 queries`, `DataLoader`, `batching` | "Faster list loading" |
-| `embeddings`, `vector search`, `pgvector` | "Improved intelligent search" |
-| `permissions`, `scope`, `access control` | "Fixed an access bug" |
-| `retry logic`, `resilience`, `connection errors` | "Better connection stability" |
-| `SSE`, `real-time`, `WebSocket` | "Real-time updates" |
-| `cache`, `memoization` | "Improved performance" |
-| `responsive`, `mobile` | "Better mobile experience" |
-| `accessibility`, `a11y`, `WCAG` | "Improved accessibility" |
-| `monitoring`, `alerting`, `error tracking` | "Better error tracking" |
-| `validation`, `sanitization` | "Enhanced security" |
+| Patrón técnico | Mensaje de producto |
+|----------------|---------------------|
+| `N+1 queries`, `DataLoader`, `batching` | "Carga de listas más rápida" |
+| `embeddings`, `vector search`, `pgvector` | "Búsqueda inteligente mejorada" |
+| `permissions`, `scope`, `access control` | "Corrección de un bug de acceso" |
+| `retry logic`, `resilience`, `connection errors` | "Mayor estabilidad de conexión" |
+| `SSE`, `real-time`, `WebSocket` | "Actualizaciones en tiempo real" |
+| `cache`, `memoization` | "Rendimiento mejorado" |
+| `responsive`, `mobile` | "Mejor experiencia móvil" |
+| `accessibility`, `a11y`, `WCAG` | "Accesibilidad mejorada" |
+| `monitoring`, `alerting`, `error tracking` | "Mejor rastreo de errores" |
+| `validation`, `sanitization` | "Seguridad mejorada" |
 
-### 2. DO NOT COMMUNICATE (Internal/Technical only)
+### 2. NO COMUNICAR (Solo interno/técnico)
 
-These patterns should NOT appear in Slack announcements:
+Estos patrones NO deben aparecer en anuncios de Slack:
 
-| Technical Pattern | Reason |
-|-------------------|--------|
-| `refactor`, `refactoring` | Internal code quality |
-| `webpack`, `turbopack`, `bundler` | Build tooling |
-| `eslint`, `prettier`, `linting` | Code style |
-| `kebab-case`, `naming convention` | Internal standards |
-| `TypeScript`, `type safety` | Developer experience |
-| `test`, `spec`, `coverage` | Testing infrastructure |
-| `chore`, `maintenance` | Routine maintenance |
-| `docs`, `documentation` | Internal docs |
-| `deps`, `dependencies`, `bump` | Dependency updates |
-| `CI`, `CD`, `workflow` | DevOps infrastructure |
+| Patrón técnico | Razón |
+|----------------|-------|
+| `refactor`, `refactoring` | Calidad interna del código |
+| `webpack`, `turbopack`, `bundler` | Herramientas de build |
+| `eslint`, `prettier`, `linting` | Estilo de código |
+| `kebab-case`, `naming convention` | Estándares internos |
+| `TypeScript`, `type safety` | Experiencia del desarrollador |
+| `test`, `spec`, `coverage` | Infraestructura de pruebas |
+| `chore`, `maintenance` | Mantenimiento rutinario |
+| `docs`, `documentation` | Documentación interna |
+| `deps`, `dependencies`, `bump` | Actualizaciones de dependencias |
+| `CI`, `CD`, `workflow` | Infraestructura de DevOps |
 
-### 3. SECURITY (Always communicate, simplified)
+### 3. SEGURIDAD (Siempre comunicar, simplificado)
 
-| Technical | Product |
-|-----------|---------|
-| `CVE-XXXX-XXXXX` | "Fixed a security vulnerability" |
-| `XSS`, `injection` | "Enhanced data protection" |
-| `authentication`, `auth bypass` | "Improved login security" |
-| `CORS`, `CSRF` | "Protection against web attacks" |
+| Técnico | Producto |
+|---------|----------|
+| `CVE-XXXX-XXXXX` | "Corrección de una vulnerabilidad de seguridad" |
+| `XSS`, `injection` | "Protección de datos mejorada" |
+| `authentication`, `auth bypass` | "Seguridad de inicio de sesión mejorada" |
+| `CORS`, `CSRF` | "Protección contra ataques web" |
 
-## Context-Aware Transformations
+## Transformaciones según contexto
 
-### API-related
-- "Fix endpoint rate limiting" -> "Improved API stability"
-- "Add request validation" -> "Better input handling"
-- "Optimize query performance" -> "Faster data loading"
+### Relacionadas con API
+- "Fix endpoint rate limiting" -> "Estabilidad de API mejorada"
+- "Add request validation" -> "Mejor manejo de entradas"
+- "Optimize query performance" -> "Carga de datos más rápida"
 
-### Dashboard-related
-- "Fix dashboard widget rendering" -> "Fixed display issues on dashboard"
-- "Add export functionality" -> "New data export feature"
-- "Improve chart performance" -> "Faster dashboard loading"
+### Relacionadas con Dashboard
+- "Fix dashboard widget rendering" -> "Corrección de problemas de visualización en el dashboard"
+- "Add export functionality" -> "Nueva funcionalidad de exportación de datos"
+- "Improve chart performance" -> "Carga del dashboard más rápida"
 
-### Notification-related
-- "Fix email delivery queue" -> "Improved notification reliability"
-- "Add webhook retry logic" -> "More reliable integrations"
-- "Optimize notification batching" -> "Faster notification delivery"
+### Relacionadas con notificaciones
+- "Fix email delivery queue" -> "Confiabilidad de notificaciones mejorada"
+- "Add webhook retry logic" -> "Integraciones más confiables"
+- "Optimize notification batching" -> "Entrega de notificaciones más rápida"
 
-### Search-related
-- "Fix search indexing race condition" -> "Improved search reliability"
-- "Add fuzzy matching" -> "Better search results"
-- "Optimize search query execution" -> "Faster search"
+### Relacionadas con búsqueda
+- "Fix search indexing race condition" -> "Confiabilidad de búsqueda mejorada"
+- "Add fuzzy matching" -> "Mejores resultados de búsqueda"
+- "Optimize search query execution" -> "Búsqueda más rápida"
 
-## Role-Based Impact
+## Impacto por rol
 
-Always specify who is affected:
+Siempre especificar quién se ve afectado:
 
-| Impact | Roles |
-|--------|-------|
-| Dashboard changes | End-users, Admins |
-| API changes | End-users, Power users |
-| Admin panel | Admins only |
-| Billing/Payment | Admins, Stakeholders |
-| Reports/Analytics | Admins, Power users |
-| Notifications | All users |
-| Search | All users |
+| Impacto | Roles |
+|---------|-------|
+| Cambios en dashboard | Usuarios finales, Administradores |
+| Cambios en API | Usuarios finales, Usuarios avanzados |
+| Panel de administración | Solo administradores |
+| Facturación/Pagos | Administradores, Partes interesadas |
+| Reportes/Analytics | Administradores, Usuarios avanzados |
+| Notificaciones | Todos los usuarios |
+| Búsqueda | Todos los usuarios |
 
-## Severity Indicators
+## Indicadores de severidad
 
-Use these prefixes when appropriate:
+Usa estos prefijos cuando sea apropiado:
 
-- **Critical** : Production-blocking issues
-- **Important** : User-facing bugs
-- **Minor** : Quality of life improvements
-- *Do not mention* : Internal fixes
+- **Crítico** : Problemas que bloquean producción
+- **Importante** : Bugs que afectan al usuario
+- **Menor** : Mejoras de calidad de vida
+- *No mencionar* : Correcciones internas

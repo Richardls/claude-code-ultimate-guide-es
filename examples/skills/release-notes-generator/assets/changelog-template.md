@@ -1,58 +1,58 @@
-# CHANGELOG Section Template
+# Plantilla de sección de CHANGELOG
 
-Use this template for generating CHANGELOG.md entries.
+Usa esta plantilla para generar entradas de CHANGELOG.md.
 
 ```markdown
 ## [X.Y.Z] - YYYY-MM-DD
 
 ### Objective
-[1-2 sentence summary of this release]
+[Resumen de 1-2 oraciones de esta release]
 
 ### New Features
 
 #### [Feature Name] (#PR_NUMBER)
-- **Description** : [Clear functional description]
-- **Spec link** : [Link to spec if available]
+- **Description** : [Descripción funcional clara]
+- **Spec link** : [Enlace a la spec si está disponible]
 - **Impacted components** : `component-a`, `service-b`, etc.
-- **Impact** : [Who is affected: End-users / Admins / All]
+- **Impact** : [Quién se ve afectado: Usuarios finales / Administradores / Todos]
 
 ### Bug Fixes
 
 #### [Module/Component] (#PR_NUMBER)
-- **Issue** : [Bug description]
-- **Cause** : [Root cause identified]
-- **Fix** : [Fix description]
-- **[Error tracker]** : PROJECT-XX (if applicable)
+- **Issue** : [Descripción del bug]
+- **Cause** : [Causa raíz identificada]
+- **Fix** : [Descripción de la corrección]
+- **[Error tracker]** : PROJECT-XX (si corresponde)
 
 ### Technical Improvements
 
 #### Performance
-- [Optimization description with measurable impact if possible]
+- [Descripción de la optimización con impacto medible si es posible]
 
 #### UI/UX
-- [Interface improvement description]
+- [Descripción de la mejora de interfaz]
 
 #### Architecture
-- [Significant refactoring description]
+- [Descripción del refactoring significativo]
 
 ### Security
-- **[CVE-XXXX-XXXXX]** : [Description and impact]
+- **[CVE-XXXX-XXXXX]** : [Descripción e impacto]
 
 ### Database Migrations
 
 #### Deployment Process
 
-**Step 1: Apply migrations**
+**Paso 1: Aplicar migraciones**
 ```bash
 [migration-command]
 ```
 
-**Step 2: Data migration scripts** (if applicable)
+**Paso 2: Scripts de migración de datos** (si corresponde)
 ```bash
 [data-migration-command]
 ```
 
-**Post-migration verification**
+**Verificación post-migración**
 ```sql
 -- Verification queries
 SELECT COUNT(*) FROM [table];
@@ -60,34 +60,34 @@ SELECT COUNT(*) FROM [table];
 
 ### Breaking Changes
 
-**None** or:
+**Ninguno** o:
 
-- **[Component/API]** : Breaking change description
-  - **Migration required** : How to migrate
-  - **Impact** : Who is affected
+- **[Component/API]** : Descripción del cambio incompatible
+  - **Migración requerida** : Cómo migrar
+  - **Impacto** : Quién se ve afectado
 
 ### Deprecations
 
-**None** or:
+**Ninguno** o:
 
-- **[Feature X]** : Deprecated in this version
-  - **Reason** : Why
-  - **Alternative** : What to use instead
-  - **Planned removal** : Version X.Y.Z
+- **[Feature X]** : Deprecado en esta versión
+  - **Razón** : Por qué
+  - **Alternativa** : Qué usar en su lugar
+  - **Eliminación planificada** : Versión X.Y.Z
 
 ### Tests
-- [X] unit tests for [feature]
-- [X] integration tests for [module]
+- [X] pruebas unitarias para [feature]
+- [X] pruebas de integración para [module]
 
 ### Statistics
 - **PRs** : #XX, #YY, #ZZ
-- **Files impacted** : XX+
-- **New tables** : [list if applicable]
-- **Migrations** : X migrations
-- **Breaking changes** : 0
+- **Archivos afectados** : XX+
+- **Nuevas tablas** : [lista si corresponde]
+- **Migraciones** : X migraciones
+- **Cambios incompatibles** : 0
 
 ### Links
 - PR: https://github.com/{owner}/{repo}/pull/XXX
-- Included PRs : #XX, #YY, #ZZ
-- [Error tracker] issues : PROJECT-XX
+- PRs incluidos : #XX, #YY, #ZZ
+- Issues de [Error tracker] : PROJECT-XX
 ```

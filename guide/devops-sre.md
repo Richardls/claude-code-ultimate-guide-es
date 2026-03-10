@@ -1,94 +1,94 @@
 ---
-title: "DevOps & SRE with Claude Code"
-description: "FIRE framework for infrastructure diagnosis and DevOps workflows with Claude Code"
+title: "DevOps & SRE con Claude Code"
+description: "Framework FIRE para diagnóstico de infraestructura y flujos de trabajo DevOps con Claude Code"
 tags: [devops, guide, ci-cd, workflows]
 ---
 
-# DevOps & SRE with Claude Code
+# DevOps & SRE con Claude Code
 
-**Reading time**: 30 minutes
-**Skill level**: Intermediate (assumes DevOps basics)
-**Prerequisites**: Claude Code basics ([Sections 1-2](./ultimate-guide.md#1-getting-started) of main guide)
+**Tiempo de lectura**: 30 minutos
+**Nivel de habilidad**: Intermedio (asume conocimientos básicos de DevOps)
+**Prerrequisitos**: Conceptos básicos de Claude Code ([Secciones 1-2](./ultimate-guide.md#1-getting-started) de la guía principal)
 
 ---
 
-> **The FIRE Framework**: A systematic approach to infrastructure diagnosis with Claude Code.
+> **El Framework FIRE**: Un enfoque sistemático para el diagnóstico de infraestructura con Claude Code.
 >
 > **F**irst Response → **I**nvestigate → **R**emediate → **E**valuate
 
 ---
 
-## Table of Contents
+## Tabla de Contenidos
 
-1. [Quick Start](#quick-start)
-2. [Pattern: Infrastructure Diagnosis](#pattern-infrastructure-diagnosis)
-3. [Pattern: Incident Response](#pattern-incident-response)
-4. [Pattern: Infrastructure as Code](#pattern-infrastructure-as-code)
-5. [Guardrails & Adoption](#guardrails--adoption)
-6. [Quick Reference](#quick-reference)
+1. [Inicio Rápido](#quick-start)
+2. [Patrón: Diagnóstico de Infraestructura](#pattern-infrastructure-diagnosis)
+3. [Patrón: Respuesta a Incidentes](#pattern-incident-response)
+4. [Patrón: Infraestructura como Código](#pattern-infrastructure-as-code)
+5. [Controles y Adopción](#guardrails--adoption)
+6. [Referencia Rápida](#quick-reference)
 
 ---
 
-# Quick Start
+# Inicio Rápido
 
-**Goal**: Get productive with Claude Code for DevOps in 5 minutes.
+**Objetivo**: Ser productivo con Claude Code para DevOps en 5 minutos.
 
-## Quick Self-Check
+## Autoevaluación Rápida
 
-| Situation | Jump To |
+| Situación | Ir A |
 |-----------|---------|
-| I'm in an active incident NOW | [Emergency: K8s Troubleshooting](#kubernetes-troubleshooting) |
-| First time using Claude for DevOps | [Tutorial: First Diagnosis](#your-first-infrastructure-diagnosis) |
-| Want to automate my runbooks | [Pattern: Incident Response](#pattern-incident-response) |
-| Evaluating for my team | [Guardrails & Adoption](#guardrails--adoption) |
-| Need ready-to-use prompts | [Quick Reference](#quick-reference) |
+| Estoy en un incidente activo AHORA | [Emergencia: Troubleshooting K8s](#kubernetes-troubleshooting) |
+| Primera vez usando Claude para DevOps | [Tutorial: Primer Diagnóstico](#your-first-infrastructure-diagnosis) |
+| Quiero automatizar mis runbooks | [Patrón: Respuesta a Incidentes](#pattern-incident-response) |
+| Evaluando para mi equipo | [Controles y Adopción](#guardrails--adoption) |
+| Necesito prompts listos para usar | [Referencia Rápida](#quick-reference) |
 
-## The FIRE Framework
+## El Framework FIRE
 
-Every infrastructure diagnosis with Claude follows this pattern:
+Cada diagnóstico de infraestructura con Claude sigue este patrón:
 
 ```
-F - First Response   → Give Claude the symptom + context
-I - Investigate      → Claude analyzes logs, metrics, config
-R - Remediate        → Claude proposes fix (with human approval)
-E - Evaluate         → Postmortem, documentation, prevention
+F - First Response   → Dale a Claude el síntoma + contexto
+I - Investigate      → Claude analiza logs, métricas, configuración
+R - Remediate        → Claude propone la solución (con aprobación humana)
+E - Evaluate         → Postmortem, documentación, prevención
 ```
 
-### Why FIRE?
+### ¿Por Qué FIRE?
 
-| Phase | Human Role | Claude Role |
+| Fase | Rol Humano | Rol de Claude |
 |-------|------------|-------------|
-| **F**irst Response | Describe symptom, provide context | Triage, prioritize checks |
-| **I**nvestigate | Run commands, paste output | Analyze, correlate, hypothesize |
-| **R**emediate | **Approve or reject** | Propose fix, explain impact |
-| **E**valuate | Review, share knowledge | Generate postmortem, docs |
+| **F**irst Response | Describir síntoma, proporcionar contexto | Triaje, priorizar verificaciones |
+| **I**nvestigate | Ejecutar comandos, pegar output | Analizar, correlacionar, formular hipótesis |
+| **R**emediate | **Aprobar o rechazar** | Proponer solución, explicar impacto |
+| **E**valuate | Revisar, compartir conocimiento | Generar postmortem, documentación |
 
-**Critical**: Claude proposes, you approve. This is especially important for:
-- Destructive operations (delete, scale down, restart)
-- Production environments
-- Security-sensitive changes
+**Crítico**: Claude propone, tú apruebas. Esto es especialmente importante para:
+- Operaciones destructivas (eliminar, reducir escala, reiniciar)
+- Entornos de producción
+- Cambios sensibles en seguridad
 
-## Your First Infrastructure Diagnosis
+## Tu Primer Diagnóstico de Infraestructura
 
-### Example: Pod CrashLoopBackOff
+### Ejemplo: Pod CrashLoopBackOff
 
 ```bash
-# Step 1: FIRST RESPONSE - Give context
+# Paso 1: FIRST RESPONSE - Da contexto
 claude "I have a pod in CrashLoopBackOff in the payment-service namespace.
 Environment: production
 Cluster: gke-prod-us-east1
 Started: 10 minutes ago
 What are the first 3 things I should check?"
 
-# Step 2: INVESTIGATE - Run suggested commands and share output
+# Paso 2: INVESTIGATE - Ejecuta los comandos sugeridos y comparte el output
 kubectl describe pod payment-api-7d4b8c6f5-x2j9k -n payment-service
-# Copy output and paste to Claude
+# Copia el output y pégalo en Claude
 
-# Step 3: REMEDIATE - Claude proposes, you approve
+# Paso 3: REMEDIATE - Claude propone, tú apruebas
 claude "Based on this describe output, what's the fix?
 CONSTRAINT: Show me the exact command but don't execute anything."
 
-# Step 4: EVALUATE - Document the incident
+# Paso 4: EVALUATE - Documenta el incidente
 claude "Create a brief incident note for our wiki:
 - What happened
 - Root cause
@@ -96,7 +96,7 @@ claude "Create a brief incident note for our wiki:
 - Prevention recommendation"
 ```
 
-### What Claude Returns (First Response Example)
+### Lo Que Claude Devuelve (Ejemplo de First Response)
 
 ```markdown
 ## CrashLoopBackOff Triage (Priority Order)
@@ -122,15 +122,15 @@ claude "Create a brief incident note for our wiki:
 
 ---
 
-# Pattern: Infrastructure Diagnosis
+# Patrón: Diagnóstico de Infraestructura
 
-**Goal**: Systematic troubleshooting for common infrastructure issues.
+**Objetivo**: Troubleshooting sistemático para problemas comunes de infraestructura.
 
-## Kubernetes Troubleshooting
+## Troubleshooting de Kubernetes
 
-### K8s MCP Server Setup
+### Configuración del MCP Server de K8s
 
-For persistent K8s context, install the K8s MCP server:
+Para contexto persistente de K8s, instala el MCP server de K8s:
 
 ```json
 // ~/.claude.json (or .mcp.json)
@@ -144,13 +144,13 @@ For persistent K8s context, install the K8s MCP server:
 }
 ```
 
-**Benefits**: Claude can query cluster state directly, reducing copy-paste cycles.
+**Beneficios**: Claude puede consultar el estado del cluster directamente, reduciendo los ciclos de copiar y pegar.
 
-**Without MCP**: You'll pipe kubectl output to Claude manually (still effective).
+**Sin MCP**: Vas a canalizar el output de kubectl a Claude manualmente (sigue siendo efectivo).
 
-### Prompts by Symptom
+### Prompts por Síntoma
 
-Copy-paste these prompts, replacing `<bracketed>` values.
+Copia y pega estos prompts, reemplazando los valores entre `<corchetes>`.
 
 #### CrashLoopBackOff
 
@@ -162,10 +162,10 @@ kubectl describe pod <pod> -n <ns> | claude "Analyze this CrashLoopBackOff:
 4. Give me the exact commands to investigate each hypothesis"
 ```
 
-**Common Causes Claude Will Identify**:
-- Exit 137: OOMKilled (memory limit hit)
-- Exit 1: Application error (bad config, missing dependency)
-- Exit 143: SIGTERM (graceful shutdown timeout)
+**Causas Comunes que Claude Identificará**:
+- Exit 137: OOMKilled (límite de memoria alcanzado)
+- Exit 1: Error de aplicación (mala configuración, dependencia faltante)
+- Exit 143: SIGTERM (timeout de apagado graceful)
 
 #### OOMKilled
 
@@ -177,7 +177,7 @@ kubectl top pods -n <ns> && kubectl describe pod <pod> -n <ns> | claude "This po
 4. If under-provisioned: suggest optimal resource settings based on this data"
 ```
 
-**Follow-up for Memory Leaks**:
+**Seguimiento para Memory Leaks**:
 ```bash
 claude "The pod has been restarting every 2 hours with OOMKilled.
 Memory grows linearly from 200Mi to 512Mi limit before crash.
@@ -194,7 +194,7 @@ kubectl describe pod <pod> -n <ns> | claude "ImagePullBackOff diagnosis:
 3. Give me commands to verify the image exists and credentials work"
 ```
 
-#### Pending Pod (Not Scheduling)
+#### Pod Pendiente (No Programado)
 
 ```bash
 kubectl describe pod <pod> -n <ns> && kubectl describe nodes | claude "Pod stuck in Pending:
@@ -203,7 +203,7 @@ kubectl describe pod <pod> -n <ns> && kubectl describe nodes | claude "Pod stuck
 3. What's the quickest fix vs proper solution?"
 ```
 
-#### Service Not Reachable
+#### Servicio No Alcanzable
 
 ```bash
 kubectl get svc,endpoints -n <ns> && kubectl describe svc <svc> -n <ns> | claude "Service not reachable:
@@ -213,11 +213,11 @@ kubectl get svc,endpoints -n <ns> && kubectl describe svc <svc> -n <ns> | claude
 Give me diagnostic commands for each possibility"
 ```
 
-### Case Study: Production Outage Root Cause
+### Caso de Estudio: Root Cause de Caída en Producción
 
-**Situation**: E-commerce platform, 3 AM page, checkout service returning 503s.
+**Situación**: Plataforma de e-commerce, alerta a las 3 AM, servicio de checkout devolviendo 503s.
 
-**FIRE in Action**:
+**FIRE en Acción**:
 
 ```bash
 # F - First Response
@@ -227,12 +227,12 @@ Environment: AWS EKS production, us-east-1.
 Recent changes: deployment 2 hours ago (new feature flag logic).
 What's the fastest diagnostic path?"
 
-# I - Investigate (Claude suggested checking pods first)
+# I - Investigate (Claude sugirió verificar los pods primero)
 kubectl get pods -n checkout -l app=checkout-service
 # Output: 3/5 pods in CrashLoopBackOff
 
 kubectl logs checkout-service-xxx --previous | tail -50 | claude "Analyze crash logs"
-# Claude identifies: panic: nil pointer dereference in feature flag code
+# Claude identifica: panic: nil pointer dereference en código de feature flag
 
 # R - Remediate
 claude "Root cause identified: nil pointer in feature flag logic from recent deploy.
@@ -240,12 +240,12 @@ Options:
 A) Rollback to previous version
 B) Hotfix the nil check
 Which is faster and safer at 3 AM?"
-# Claude recommends: Rollback (faster, proven state, fix properly tomorrow)
+# Claude recomienda: Rollback (más rápido, estado probado, arreglar correctamente mañana)
 
 kubectl rollout undo deployment/checkout-service -n checkout
-# Service restored in 2 minutes
+# Servicio restaurado en 2 minutos
 
-# E - Evaluate (next day)
+# E - Evaluate (al día siguiente)
 claude "Create postmortem from this incident:
 Timeline: 3:02 AM alert, 3:15 AM root cause found, 3:17 AM rollback, 3:19 AM resolved
 Root cause: Feature flag nil pointer from commit abc123
@@ -253,19 +253,19 @@ Impact: 15 minutes checkout downtime
 Format: Blameless, focused on prevention"
 ```
 
-**Outcome**: 15-minute MTTR, clear postmortem, prevention action items identified.
+**Resultado**: 15 minutos de MTTR, postmortem claro, acciones de prevención identificadas.
 
-## Log Analysis & Correlation
+## Análisis y Correlación de Logs
 
-### Multi-Service Log Correlation
+### Correlación de Logs Multi-Servicio
 
 ```bash
-# Collect logs from related services
+# Recolectar logs de servicios relacionados
 kubectl logs -l app=api-gateway -n ingress --since=10m > gateway.log
 kubectl logs -l app=auth-service -n auth --since=10m > auth.log
 kubectl logs -l app=payment-service -n payment --since=10m > payment.log
 
-# Analyze correlation
+# Analizar correlación
 cat gateway.log auth.log payment.log | claude "Correlate these logs:
 1. Find the request flow for failed transactions
 2. Identify where the failure originates
@@ -273,10 +273,10 @@ cat gateway.log auth.log payment.log | claude "Correlate these logs:
 4. Create a timeline of events"
 ```
 
-### Log Pattern Detection
+### Detección de Patrones en Logs
 
 ```bash
-# Find anomalies in error patterns
+# Encontrar anomalías en patrones de error
 grep -E "ERROR|WARN|Exception" app.log | claude "Analyze error patterns:
 1. Cluster similar errors (group by type, not timestamp)
 2. What's the most frequent vs most severe?
@@ -284,7 +284,7 @@ grep -E "ERROR|WARN|Exception" app.log | claude "Analyze error patterns:
 4. Prioritize investigation order"
 ```
 
-### Prometheus/Grafana Query Help
+### Ayuda con Consultas Prometheus/Grafana
 
 ```bash
 claude "I need a PromQL query to:
@@ -294,49 +294,49 @@ claude "I need a PromQL query to:
 Include the alert rule YAML too"
 ```
 
-## What Claude CAN'T Do (Limitations)
+## Lo que Claude NO PUEDE Hacer (Limitaciones)
 
-Understanding limitations prevents frustration and unsafe reliance.
+Entender las limitaciones previene frustración y dependencia insegura.
 
-| Limitation | Impact | Workaround |
+| Limitación | Impacto | Alternativa |
 |------------|--------|------------|
-| **No real-time cluster state** | Can't see current pod status | Use K8s MCP or paste kubectl output |
-| **No direct API access** | Can't call AWS/GCP APIs | Use MCP servers or share CLI output |
-| **Context window limits** | ~100K tokens max | Focus on relevant logs, not full dumps |
-| **No persistent memory** | Forgets between sessions | Use CLAUDE.md for project context |
-| **Hallucination risk** | May suggest invalid flags | Always verify commands before running |
-| **No real-time metrics** | Can't see current graphs | Screenshot Grafana or paste metric values |
-| **No secrets access** | Can't read vault/secrets | Good! Never share secrets with any LLM |
+| **Sin estado del cluster en tiempo real** | No puede ver el estado actual de los pods | Usa MCP de K8s o pega output de kubectl |
+| **Sin acceso directo a APIs** | No puede llamar APIs de AWS/GCP | Usa MCP servers o comparte output del CLI |
+| **Límites de ventana de contexto** | ~100K tokens máximo | Enfócate en logs relevantes, no volcados completos |
+| **Sin memoria persistente** | Olvida entre sesiones | Usa CLAUDE.md para contexto del proyecto |
+| **Riesgo de alucinación** | Puede sugerir flags inválidos | Siempre verifica los comandos antes de ejecutarlos |
+| **Sin métricas en tiempo real** | No puede ver gráficos actuales | Captura de pantalla de Grafana o pega valores de métricas |
+| **Sin acceso a secrets** | No puede leer vault/secrets | ¡Bien! Nunca compartas secrets con ningún LLM |
 
-### When NOT to Use Claude
+### Cuándo NO Usar Claude
 
-- **Time-critical decisions under 30 seconds**: Your muscle memory is faster
-- **Highly confidential incidents**: Data breach investigation (legal implications)
-- **Simple, obvious fixes**: If you know the answer, just do it
-- **Compliance-restricted environments**: Check if AI tools are allowed
-- **AI-specific security incidents**: Prompt injection detected, MCP compromised, agent exfiltrating data → See [Security Hardening — Response](./security-hardening.md#part-3-response-when-things-go-wrong) for dedicated procedures (kill switch architecture, containment levels, incident timelines)
+- **Decisiones críticas en menos de 30 segundos**: Tu memoria muscular es más rápida
+- **Incidentes altamente confidenciales**: Investigación de brechas de datos (implicaciones legales)
+- **Soluciones simples y obvias**: Si sabes la respuesta, simplemente hazlo
+- **Entornos con restricciones de cumplimiento**: Verifica si las herramientas de IA están permitidas
+- **Incidentes de seguridad específicos de IA**: Prompt injection detectado, MCP comprometido, agente exfiltrando datos → Ver [Security Hardening — Response](./security-hardening.md#part-3-response-when-things-go-wrong) para procedimientos dedicados (arquitectura de kill switch, niveles de contención, líneas de tiempo de incidentes)
 
-### When Claude Excels
+### Cuándo Claude Destaca
 
-- **Complex root cause analysis**: Multiple interacting systems
-- **Documentation generation**: Postmortems, runbooks, procedures
-- **Learning new tools**: Unfamiliar cloud services, new k8s features
-- **Second opinion**: Validating your hypothesis
-- **Bulk operations**: Generating configs for multiple environments
+- **Análisis complejo de causa raíz**: Múltiples sistemas interactuando
+- **Generación de documentación**: Postmortems, runbooks, procedimientos
+- **Aprendiendo nuevas herramientas**: Servicios cloud desconocidos, nuevas features de K8s
+- **Segunda opinión**: Validar tu hipótesis
+- **Operaciones masivas**: Generar configuraciones para múltiples entornos
 
 ---
 
-# Pattern: Incident Response
+# Patrón: Respuesta a Incidentes
 
-**Goal**: Structured workflows for incident management.
+**Objetivo**: Flujos de trabajo estructurados para la gestión de incidentes.
 
-## Solo Incident Workflow
+## Flujo de Trabajo de Incidentes en Solitario
 
-**Reality**: At 3 AM, you're alone. This workflow is designed for one person.
+**Realidad**: A las 3 AM, estás solo. Este flujo de trabajo está diseñado para una persona.
 
-### FIRE in Action: Solo Incident
+### FIRE en Acción: Incidente en Solitario
 
-#### F - First Response (30 seconds)
+#### F - First Response (30 segundos)
 
 ```bash
 claude "INCIDENT: [symptom - be specific]
@@ -346,7 +346,7 @@ Current impact: [% users affected, revenue impact if known]
 What are the 3 most critical things to check first?"
 ```
 
-**Example**:
+**Ejemplo**:
 ```bash
 claude "INCIDENT: API returning 500 errors on /checkout endpoint
 Context: checkout-service, production-us-east-1, started 5 min ago
@@ -355,24 +355,24 @@ Current impact: ~30% of checkout requests failing
 What are the 3 most critical things to check first?"
 ```
 
-#### I - Investigate (2-5 minutes)
+#### I - Investigate (2-5 minutos)
 
-Run Claude's suggested commands, share output:
+Ejecuta los comandos sugeridos por Claude, comparte el output:
 
 ```bash
-# Claude suggested checking pod health first
+# Claude sugirió verificar la salud de los pods primero
 kubectl get pods -n checkout | claude "Quick assessment of this pod list"
 
-# Then checking recent logs
+# Luego verificar los logs recientes
 kubectl logs -l app=checkout --since=5m | head -100 | claude "Analyze for error patterns"
 
-# Then checking the deployment diff
+# Luego verificar el diff del deployment
 kubectl rollout history deployment/checkout-service -n checkout | claude "What changed in the last deployment?"
 ```
 
-**Pro tip**: Keep a terminal for running commands, another for Claude conversation.
+**Tip profesional**: Mantén una terminal para ejecutar comandos, otra para la conversación con Claude.
 
-#### R - Remediate (with approval)
+#### R - Remediate (con aprobación)
 
 ```bash
 claude "Based on investigation:
@@ -386,7 +386,7 @@ Propose remediation options:
 CONSTRAINT: I need to approve before any action. Show exact commands."
 ```
 
-**Approval Gate Example**:
+**Ejemplo de Puerta de Aprobación**:
 ```
 Claude: "Recommended: Rollback to v2.3.3
 Command: kubectl rollout undo deployment/checkout-service -n checkout
@@ -395,10 +395,10 @@ Alternative: Scale down the new payment provider feature flag
 
 Which approach do you want to take?"
 
-You: "Proceed with rollback"
+Tú: "Proceed with rollback"
 ```
 
-#### E - Evaluate (post-incident, not during)
+#### E - Evaluate (post-incidente, no durante)
 
 ```bash
 claude "Create incident postmortem:
@@ -415,9 +415,9 @@ Format: Blameless, focus on systems not people
 Include: Action items with owners"
 ```
 
-## Communication During Incidents
+## Comunicación Durante Incidentes
 
-### Stakeholder Update Generator
+### Generador de Actualizaciones para Stakeholders
 
 ```bash
 claude "Generate incident update for stakeholders:
@@ -432,12 +432,12 @@ Tone: Professional, reassuring, factual
 Length: 3 sentences max"
 ```
 
-**Output Example**:
+**Ejemplo de Output**:
 > We experienced a 15-minute disruption to our checkout service affecting approximately 30% of transactions, which has now been resolved. The issue was caused by a software bug in a recent update and was quickly rolled back. We'll deploy a permanent fix during our next scheduled maintenance window with no expected customer impact.
 
-### Incident Bridge Prompt
+### Prompt de Puente de Incidentes
 
-For real-time incident channels:
+Para canales de incidentes en tiempo real:
 
 ```bash
 claude "I'm managing an incident bridge. Help me:
@@ -450,81 +450,81 @@ Current status: [paste latest update]
 What should I communicate to the bridge now?"
 ```
 
-## Multi-Agent Pattern: Post-Incident Analysis
+## Patrón Multi-Agente: Análisis Post-Incidente
 
-**When to use multi-agent**: Not during active incidents. Use for comprehensive analysis afterward.
+**Cuándo usar multi-agente**: No durante incidentes activos. Úsalo para análisis exhaustivo después.
 
 ```bash
-# Agent 1: Timeline Reconstruction
+# Agente 1: Reconstrucción de Línea de Tiempo
 claude "You are an incident timeline analyst.
 From these logs and Slack messages, reconstruct a precise timeline:
 [paste logs and comms]
 Output: Timestamped events, who did what when"
 
-# Agent 2: Root Cause Analysis
+# Agente 2: Análisis de Causa Raíz
 claude "You are a root cause analyst.
 Given this timeline and system architecture, perform 5-whys analysis:
 [paste timeline from Agent 1]
 Output: Root cause chain, contributing factors"
 
-# Agent 3: Prevention Recommendations
+# Agente 3: Recomendaciones de Prevención
 claude "You are an SRE process improvement specialist.
 Given this root cause analysis:
 [paste RCA from Agent 2]
 Output: Prioritized prevention measures, effort estimates, ownership suggestions"
 ```
 
-### Case Study: OpsWorker.ai MTTR Reduction
+### Caso de Estudio: Reducción de MTTR en OpsWorker.ai
 
-**Context**: SRE team managing 200+ microservices, 5 on-call engineers.
+**Contexto**: Equipo SRE gestionando 200+ microservicios, 5 ingenieros de guardia.
 
-**Before Claude**:
-- Average MTTR: 45 minutes
-- Postmortems: Often delayed or skipped
-- Knowledge silos: Each engineer knew different services
+**Antes de Claude**:
+- MTTR promedio: 45 minutos
+- Postmortems: Frecuentemente retrasados o omitidos
+- Silos de conocimiento: Cada ingeniero conocía diferentes servicios
 
-**Claude Integration**:
-1. FIRE framework adopted for all incidents
-2. Claude generates initial postmortem draft within 1 hour
-3. Runbooks augmented with Claude-assisted troubleshooting
+**Integración de Claude**:
+1. Framework FIRE adoptado para todos los incidentes
+2. Claude genera borrador inicial de postmortem en 1 hora
+3. Runbooks mejorados con troubleshooting asistido por Claude
 
-**After 3 Months**:
-- Average MTTR: 18 minutes (60% reduction)
-- Postmortem completion: 95% within 24 hours
-- Knowledge sharing: Claude-generated runbooks accessible to all
+**Después de 3 Meses**:
+- MTTR promedio: 18 minutos (reducción del 60%)
+- Finalización de postmortems: 95% dentro de 24 horas
+- Compartición de conocimiento: Runbooks generados por Claude accesibles para todos
 
-**Key Insight**: Biggest gains weren't speed—they were consistency and documentation.
+**Hallazgo Clave**: Las mayores ganancias no fueron la velocidad, sino la consistencia y la documentación.
 
 ---
 
-# Pattern: Infrastructure as Code
+# Patrón: Infraestructura como Código
 
-**Goal**: Leverage Claude for Terraform, Ansible, and GitOps workflows.
+**Objetivo**: Aprovechar Claude para flujos de trabajo con Terraform, Ansible y GitOps.
 
-## Terraform with Claude
+## Terraform con Claude
 
-### Reference: Anton Babenko's Terraform Skill
+### Referencia: Terraform Skill de Anton Babenko
 
-The most comprehensive Terraform skill for Claude Code:
+El skill de Terraform más completo para Claude Code:
 
-**Repository**: [antonbabenko/terraform-skill](https://github.com/antonbabenko/terraform-skill)
-**Author**: Anton Babenko (creator of terraform-aws-modules, 1B+ downloads)
+**Repositorio**: [antonbabenko/terraform-skill](https://github.com/antonbabenko/terraform-skill)
+**Autor**: Anton Babenko (creador de terraform-aws-modules, 1B+ descargas)
 
 ```bash
-# Install
+# Instalar
 cd ~/.claude/skills/
 git clone https://github.com/antonbabenko/terraform-skill.git terraform
 ```
 
-**What it provides**:
-- Best practices for module structure
-- AWS, GCP, Azure patterns
-- State management guidance
-- CI/CD integration patterns
+**Lo que proporciona**:
+- Mejores prácticas para estructura de módulos
+- Patrones para AWS, GCP, Azure
+- Guía de gestión de estado
+- Patrones de integración CI/CD
 
-### Common Terraform Prompts
+### Prompts Comunes de Terraform
 
-#### Plan Review
+#### Revisión de Plan
 
 ```bash
 terraform plan -out=plan.txt && cat plan.txt | claude "Review this Terraform plan:
@@ -534,7 +534,7 @@ terraform plan -out=plan.txt && cat plan.txt | claude "Review this Terraform pla
 4. Cost implications if visible"
 ```
 
-#### Module Generation
+#### Generación de Módulos
 
 ```bash
 claude "Generate a Terraform module for:
@@ -549,7 +549,7 @@ Follow these conventions:
 - Output the service URL and ARN"
 ```
 
-#### State Surgery Helper
+#### Asistente de Cirugía de Estado
 
 ```bash
 claude "I need to move a resource to a different state file:
@@ -560,13 +560,13 @@ Target state: terraform-shared/terraform.tfstate
 What's the safest procedure? Include rollback steps."
 ```
 
-### Drift Detection Workflow
+### Flujo de Trabajo de Detección de Drift
 
 ```bash
-# Detect drift
+# Detectar drift
 terraform plan -detailed-exitcode 2>&1 | tee drift.txt
 
-# Analyze with Claude
+# Analizar con Claude
 cat drift.txt | claude "Analyze this Terraform drift:
 1. What changed outside of Terraform?
 2. Is this drift expected (manual change) or concerning?
@@ -574,9 +574,9 @@ cat drift.txt | claude "Analyze this Terraform drift:
 4. What's the safest remediation path?"
 ```
 
-## Ansible with Claude
+## Ansible con Claude
 
-### Playbook Review
+### Revisión de Playbook
 
 ```bash
 cat playbook.yml | claude "Review this Ansible playbook:
@@ -586,7 +586,7 @@ cat playbook.yml | claude "Review this Ansible playbook:
 4. Performance optimizations?"
 ```
 
-### Role Generation
+### Generación de Roles
 
 ```bash
 claude "Generate an Ansible role for:
@@ -601,9 +601,9 @@ Follow best practices:
 - Include molecule tests structure"
 ```
 
-## GitOps with Claude
+## GitOps con Claude
 
-### ArgoCD Application Review
+### Revisión de Aplicación ArgoCD
 
 ```bash
 cat application.yaml | claude "Review this ArgoCD Application:
@@ -613,7 +613,7 @@ cat application.yaml | claude "Review this ArgoCD Application:
 4. Namespace and project permissions correct?"
 ```
 
-### Helm Values Generation
+### Generación de Helm Values
 
 ```bash
 claude "Generate Helm values for deploying [application] to:
@@ -627,12 +627,12 @@ Base chart: [chart name]
 Include comments explaining each value"
 ```
 
-## Security Review Automation
+## Automatización de Revisión de Seguridad
 
-### Infrastructure Security Scan
+### Escaneo de Seguridad de Infraestructura
 
 ```bash
-# Run tfsec or checkov, analyze results
+# Ejecutar tfsec o checkov, analizar resultados
 tfsec . --format=json | claude "Analyze these security findings:
 1. Prioritize by severity and exploitability
 2. Which are false positives in our context?
@@ -640,7 +640,7 @@ tfsec . --format=json | claude "Analyze these security findings:
 4. Which can we ignore with a documented reason?"
 ```
 
-### IAM Policy Review
+### Revisión de Políticas IAM
 
 ```bash
 cat iam-policy.json | claude "Review this IAM policy:
@@ -652,30 +652,30 @@ cat iam-policy.json | claude "Review this IAM policy:
 
 ---
 
-# Guardrails & Adoption
+# Controles y Adopción
 
-**Goal**: Implement Claude Code safely and get team buy-in.
+**Objetivo**: Implementar Claude Code de forma segura y obtener aceptación del equipo.
 
-## Cost Awareness
+## Conciencia de Costos
 
-### Claude Code Costs
+### Costos de Claude Code
 
-| Model | Input (1M tokens) | Output (1M tokens) |
+| Modelo | Input (1M tokens) | Output (1M tokens) |
 |-------|-------------------|-------------------|
 | Sonnet 4 | $3 | $15 |
 | Opus 4 | $15 | $75 |
 
-**Typical DevOps session**: 20K-50K tokens = $0.10-$0.50
+**Sesión típica de DevOps**: 20K-50K tokens = $0.10-$0.50
 
-**Cost control strategies**:
-1. Use Sonnet for routine tasks (default)
-2. Reserve Opus for complex multi-system analysis
-3. Use `/compact` to reduce context when conversation gets long
-4. Avoid pasting entire log files; grep relevant sections first
+**Estrategias de control de costos**:
+1. Usa Sonnet para tareas rutinarias (predeterminado)
+2. Reserva Opus para análisis complejos multi-sistema
+3. Usa `/compact` para reducir contexto cuando la conversación se alarga
+4. Evita pegar archivos de log completos; filtra las secciones relevantes primero con grep
 
-### Infrastructure Costs from Claude Suggestions
+### Costos de Infraestructura por Sugerencias de Claude
 
-**Beware**: Claude doesn't see your cloud bill. Always ask:
+**Cuidado**: Claude no ve tu factura de la nube. Siempre pregunta:
 
 ```bash
 claude "Before I apply these changes, estimate:
@@ -684,19 +684,19 @@ claude "Before I apply these changes, estimate:
 3. Cost optimization alternatives?"
 ```
 
-## Security Boundaries
+## Límites de Seguridad
 
-### Never Share with Claude
+### Nunca Compartas con Claude
 
-| Data Type | Why Not | Alternative |
+| Tipo de Dato | Por Qué No | Alternativa |
 |-----------|---------|-------------|
-| API keys, tokens | Could be cached/logged | Use placeholders: `<API_KEY>` |
-| Production secrets | Security risk | Describe the secret type, not value |
-| Customer PII | Privacy/compliance | Use anonymized examples |
-| Proprietary algorithms | IP protection | Describe behavior, not code |
-| Incident details with PII | Legal liability | Sanitize before sharing |
+| API keys, tokens | Podría ser cacheado/registrado | Usa placeholders: `<API_KEY>` |
+| Secrets de producción | Riesgo de seguridad | Describe el tipo de secret, no el valor |
+| PII de clientes | Privacidad/cumplimiento | Usa ejemplos anonimizados |
+| Algoritmos propietarios | Protección de IP | Describe el comportamiento, no el código |
+| Detalles de incidentes con PII | Responsabilidad legal | Sanitiza antes de compartir |
 
-### Safe Prompting Template
+### Template de Prompts Seguros
 
 ```bash
 claude "Debug this authentication issue:
@@ -710,12 +710,12 @@ Here's the sanitized log:
 [paste log with secrets replaced]"
 ```
 
-### Approval Gates for Production
+### Puertas de Aprobación para Producción
 
-Always require human approval for:
+Siempre requiere aprobación humana para:
 
 ```yaml
-# Example: Production change checklist
+# Ejemplo: Checklist de cambios en producción
 approval_required:
   - kubectl delete
   - kubectl scale (down)
@@ -727,46 +727,46 @@ approval_required:
   - Any security group modification
 ```
 
-## Team Rollout Checklist
+## Checklist de Despliegue en el Equipo
 
-### Phase 1: Pilot (1-2 engineers, 2 weeks)
+### Fase 1: Piloto (1-2 ingenieros, 2 semanas)
 
-- [ ] Install Claude Code for pilot users
-- [ ] Create team CLAUDE.md with common context
-- [ ] Document first 5 successful use cases
-- [ ] Identify one workflow to standardize
-- [ ] Track time saved (before/after)
+- [ ] Instalar Claude Code para usuarios piloto
+- [ ] Crear CLAUDE.md del equipo con contexto común
+- [ ] Documentar los primeros 5 casos de uso exitosos
+- [ ] Identificar un flujo de trabajo para estandarizar
+- [ ] Rastrear tiempo ahorrado (antes/después)
 
-### Phase 2: Expand (Team, 4 weeks)
+### Fase 2: Expandir (Equipo, 4 semanas)
 
-- [ ] Share pilot learnings in team meeting
-- [ ] Create team-specific prompts library
-- [ ] Establish security guidelines (what to share/not share)
-- [ ] Set up shared skills/commands repository
-- [ ] Define when to use Claude vs when not to
+- [ ] Compartir aprendizajes del piloto en reunión de equipo
+- [ ] Crear biblioteca de prompts específicos del equipo
+- [ ] Establecer lineamientos de seguridad (qué compartir/no compartir)
+- [ ] Configurar repositorio compartido de skills/commands
+- [ ] Definir cuándo usar Claude vs cuándo no
 
-### Phase 3: Optimize (Ongoing)
+### Fase 3: Optimizar (Continuo)
 
-- [ ] Monthly review of prompt library
-- [ ] A/B test: Claude-assisted vs traditional for similar incidents
-- [ ] Contribute back to community (awesome-lists, this guide)
-- [ ] Track MTTR, postmortem completion, documentation quality
+- [ ] Revisión mensual de la biblioteca de prompts
+- [ ] A/B test: asistido por Claude vs tradicional para incidentes similares
+- [ ] Contribuir de vuelta a la comunidad (awesome-lists, esta guía)
+- [ ] Rastrear MTTR, finalización de postmortems, calidad de documentación
 
-### Adoption Pitfalls to Avoid
+### Errores de Adopción a Evitar
 
-| Pitfall | Why It Happens | Prevention |
+| Error | Por Qué Ocurre | Prevención |
 |---------|---------------|------------|
-| **Over-reliance** | Claude is so helpful | Mandate learning time, not just output |
-| **Blind trust** | Commands usually work | Always review before running |
-| **Context dumping** | Hope Claude figures it out | Provide focused context, not everything |
-| **Skipping verification** | Time pressure | Build verification into workflow |
-| **Shadow usage** | No team visibility | Share wins, normalize usage |
+| **Sobre-dependencia** | Claude es muy útil | Exige tiempo de aprendizaje, no solo resultados |
+| **Confianza ciega** | Los comandos generalmente funcionan | Siempre revisa antes de ejecutar |
+| **Volcado de contexto** | Esperar que Claude lo resuelva | Proporciona contexto enfocado, no todo |
+| **Omitir verificación** | Presión de tiempo | Incluye la verificación en el flujo de trabajo |
+| **Uso en las sombras** | Sin visibilidad del equipo | Comparte logros, normaliza el uso |
 
 ---
 
-# Quick Reference
+# Referencia Rápida
 
-## FIRE Framework Summary
+## Resumen del Framework FIRE
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
@@ -791,47 +791,47 @@ approval_required:
 └─────────────────────────────────────────────────────────────┘
 ```
 
-## Prompts by Symptom
+## Prompts por Síntoma
 
 ### Kubernetes
 
-| Symptom | Prompt |
+| Síntoma | Prompt |
 |---------|--------|
 | CrashLoopBackOff | `kubectl describe pod <pod> -n <ns> \| claude "Exit code meaning? 3 likely causes? Commands to investigate?"` |
 | OOMKilled | `kubectl top pods && describe pod \| claude "Leak or under-provisioned? Optimal resources?"` |
 | ImagePullBackOff | `kubectl describe pod \| claude "Auth, network, or wrong image? Verification commands?"` |
 | Pending | `kubectl describe pod && describe nodes \| claude "Resource, selector, or affinity issue?"` |
-| Service unreachable | `kubectl get svc,endpoints \| claude "Healthy endpoints? Selector matching? Network policy?"` |
+| Servicio inalcanzable | `kubectl get svc,endpoints \| claude "Healthy endpoints? Selector matching? Network policy?"` |
 
-### Cloud/Infrastructure
+### Cloud/Infraestructura
 
-| Symptom | Prompt |
+| Síntoma | Prompt |
 |---------|--------|
-| High latency | `[metrics] \| claude "Bottleneck location? Is it compute, network, or dependency?"` |
-| Disk full | `df -h && du -sh /* \| claude "What's consuming space? Safe to delete?"` |
-| Connection refused | `netstat -tlnp \| claude "Service listening? Port correct? Firewall rules?"` |
-| SSL cert expiry | `openssl s_client -connect host:443 \| claude "Days until expiry? Renewal steps?"` |
-| DNS issues | `dig +trace domain \| claude "Where does resolution fail?"` |
+| Alta latencia | `[metrics] \| claude "Bottleneck location? Is it compute, network, or dependency?"` |
+| Disco lleno | `df -h && du -sh /* \| claude "What's consuming space? Safe to delete?"` |
+| Conexión rechazada | `netstat -tlnp \| claude "Service listening? Port correct? Firewall rules?"` |
+| Expiración de certificado SSL | `openssl s_client -connect host:443 \| claude "Days until expiry? Renewal steps?"` |
+| Problemas de DNS | `dig +trace domain \| claude "Where does resolution fail?"` |
 
 ### Terraform
 
-| Task | Prompt |
+| Tarea | Prompt |
 |------|--------|
-| Plan review | `terraform plan \| claude "Dangerous changes? Missing changes? Cost impact?"` |
-| Drift analysis | `terraform plan -detailed-exitcode \| claude "What drifted? Expected? Remediation?"` |
-| Module request | `claude "Generate Terraform module for [resource] with [requirements]"` |
+| Revisión de plan | `terraform plan \| claude "Dangerous changes? Missing changes? Cost impact?"` |
+| Análisis de drift | `terraform plan -detailed-exitcode \| claude "What drifted? Expected? Remediation?"` |
+| Solicitud de módulo | `claude "Generate Terraform module for [resource] with [requirements]"` |
 
-## MCP Servers for DevOps
+## MCP Servers para DevOps
 
-| Server | Purpose | Install |
+| Server | Propósito | Instalación |
 |--------|---------|---------|
-| Kubernetes | Direct cluster access | `npx -y @anthropic/mcp-kubernetes` |
-| AWS | AWS API access | `npx -y @anthropic/mcp-aws` |
-| GCP | GCP API access | `npx -y @anthropic/mcp-gcp` |
-| Prometheus | Direct metrics queries | Community: search awesome-mcp-servers |
-| Terraform | State/plan analysis | Community: search awesome-mcp-servers |
+| Kubernetes | Acceso directo al cluster | `npx -y @anthropic/mcp-kubernetes` |
+| AWS | Acceso a API de AWS | `npx -y @anthropic/mcp-aws` |
+| GCP | Acceso a API de GCP | `npx -y @anthropic/mcp-gcp` |
+| Prometheus | Consultas directas de métricas | Comunidad: buscar awesome-mcp-servers |
+| Terraform | Análisis de estado/plan | Comunidad: buscar awesome-mcp-servers |
 
-**Config location**: `~/.claude.json` (field `"mcpServers"`)
+**Ubicación de configuración**: `~/.claude.json` (campo `"mcpServers"`)
 
 ```json
 {
@@ -844,33 +844,33 @@ approval_required:
 }
 ```
 
-## External Resources
+## Recursos Externos
 
 ### Awesome Lists
 
-- **[awesome-claude-code-subagents](https://github.com/VoltAgent/awesome-claude-code-subagents)** (8.1k stars): Agent personas including SRE
-- **[awesome-claude-skills](https://github.com/travisvn/awesome-claude-skills)** (4.6k stars): Skills including infra-related
+- **[awesome-claude-code-subagents](https://github.com/VoltAgent/awesome-claude-code-subagents)** (8.1k estrellas): Personas de agentes incluyendo SRE
+- **[awesome-claude-skills](https://github.com/travisvn/awesome-claude-skills)** (4.6k estrellas): Skills incluyendo relacionados con infraestructura
 
-### Official Resources
+### Recursos Oficiales
 
-- **[terraform-skill](https://github.com/antonbabenko/terraform-skill)**: Production-grade Terraform skill by Anton Babenko
-- **[Claude Code Docs](https://docs.anthropic.com/en/docs/claude-code)**: Official documentation
+- **[terraform-skill](https://github.com/antonbabenko/terraform-skill)**: Skill de Terraform de nivel producción por Anton Babenko
+- **[Claude Code Docs](https://docs.anthropic.com/en/docs/claude-code)**: Documentación oficial
 
-### Community
+### Comunidad
 
-- **Anthropic Discord**: #claude-code channel
+- **Anthropic Discord**: canal #claude-code
 - **Reddit**: r/ClaudeAI
-- **GitHub**: Open issues on awesome-lists for feature requests
+- **GitHub**: Abre issues en los awesome-lists para solicitudes de features
 
 ---
 
-## See Also
+## Ver También
 
-- **[Agent Template](../examples/agents/devops-sre.md)**: DevOps/SRE agent persona for Claude
-- **[CLAUDE.md Template](../examples/claude-md/devops-sre.md)**: Project configuration for DevOps teams
-- **[Security Hardening Guide](./security-hardening.md)**: Additional security practices
-- **[Architecture Guide](./architecture.md)**: How Claude Code works internally
+- **[Agent Template](../examples/agents/devops-sre.md)**: Persona de agente DevOps/SRE para Claude
+- **[CLAUDE.md Template](../examples/claude-md/devops-sre.md)**: Configuración de proyecto para equipos DevOps
+- **[Guía de Security Hardening](./security-hardening.md)**: Prácticas adicionales de seguridad
+- **[Guía de Arquitectura](./architecture.md)**: Cómo funciona Claude Code internamente
 
 ---
 
-*Contributions welcome! If you have DevOps prompts that work well, consider adding them to the awesome-lists or submitting a PR to this guide.*
+*¡Contribuciones bienvenidas! Si tienes prompts de DevOps que funcionan bien, considera agregarlos a los awesome-lists o enviar un PR a esta guía.*

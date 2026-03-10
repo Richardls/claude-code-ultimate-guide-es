@@ -1,126 +1,126 @@
-# Resource Evaluation: `shanraisshan/claude-code-best-practice` — Claude Code Best Practices Repo
+# Evaluación de Recurso: `shanraisshan/claude-code-best-practice` — Repo de Mejores Prácticas de Claude Code
 
-**Date**: 2026-02-26
-**Evaluator**: Claude (Sonnet 4.6)
+**Fecha**: 2026-02-26
+**Evaluador**: Claude (Sonnet 4.6)
 **URL**: https://github.com/shanraisshan/claude-code-best-practice
-**Source**: LinkedIn post by Jean-Christophe Cherid (99% of devs are using Claude wrong)
-**Author**: Shan Rais Shan
-**Last Updated**: Feb 26, 2026
+**Fuente**: Publicación en LinkedIn de Jean-Christophe Cherid (99% of devs are using Claude wrong)
+**Autor**: Shan Rais Shan
+**Última Actualización**: 26 de febrero de 2026
 
 ---
 
-## Summary
+## Resumen
 
-Reference repository for Claude Code best practices. Continuously updated as Claude Code evolves. Key content:
+Repositorio de referencia para mejores prácticas de Claude Code. Actualizado continuamente a medida que Claude Code evoluciona. Contenido clave:
 
-- Complete frontmatter references for agents (15 fields), skills (10 fields), and commands
-- Global vs project-level settings taxonomy (Tasks system v2.1.16, Agent Teams experimental)
-- Boris Cherny 12 customization tips (Feb 12, 2026, official source)
-- "My Experience" sections with practical advice (CLAUDE.md < 150 lines, /compact at 50%, etc.)
-- Command → Agent → Skills architecture pattern with working example
-- CLI startup flags complete reference
-- MCP servers for daily use (Context7, Playwright, Claude in Chrome, DeepWiki, Excalidraw)
-- Agent memory scopes (user/project/local) with cross-session learning patterns
-- Self-evolving agent pattern (agent updates its own skills after execution)
-
----
-
-## Evaluation Scoring
-
-| Criterion | Score | Notes |
-|-----------|-------|-------|
-| **Relevance** | 5/5 | Direct Claude Code content, frequently updated |
-| **Originality** | 4/5 | Practical field-level reference rarely found elsewhere |
-| **Authority** | 4/5 | Links to official docs (code.claude.com) for every claim, verified |
-| **Accuracy** | 5/5 | All major claims verified against official docs (code.claude.com/docs/en/sub-agents) |
-| **Actionability** | 4/5 | Direct corrections and additions needed in guide |
-
-**Overall Score**: **4/5 (High Value)**
+- Referencias completas de frontmatter para agents (15 campos), skills (10 campos) y commands
+- Taxonomía de configuraciones globales vs nivel de proyecto (Tasks system v2.1.16, Agent Teams experimental)
+- 12 tips de personalización de Boris Cherny (12 de febrero de 2026, fuente oficial)
+- Secciones "My Experience" con consejos prácticos (CLAUDE.md < 150 líneas, /compact al 50%, etc.)
+- Patrón de arquitectura Command → Agent → Skills con ejemplo funcional
+- Referencia completa de flags de inicio del CLI
+- Servidores MCP para uso diario (Context7, Playwright, Claude in Chrome, DeepWiki, Excalidraw)
+- Scopes de memoria de agentes (user/project/local) con patrones de aprendizaje entre sesiones
+- Patrón de agente auto-evolutivo (el agente actualiza sus propias skills después de la ejecución)
 
 ---
 
-## Gap Analysis — Critical Finding
+## Puntuación de Evaluación
 
-### CRITICAL BUG in our guide (line 5646)
+| Criterio | Puntuación | Notas |
+|----------|-----------|-------|
+| **Relevancia** | 5/5 | Contenido directo de Claude Code, actualizado frecuentemente |
+| **Originalidad** | 4/5 | Referencia práctica a nivel de campo raramente encontrada en otro lugar |
+| **Autoridad** | 4/5 | Enlaza a la documentación oficial (code.claude.com) para cada afirmación, verificado |
+| **Precisión** | 5/5 | Todas las afirmaciones principales verificadas contra la documentación oficial (code.claude.com/docs/en/sub-agents) |
+| **Accionabilidad** | 4/5 | Se necesitan correcciones y adiciones directas en la guía |
 
-Current text in `guide/ultimate-guide.md:5646`:
+**Puntuación General**: **4/5 (Alto Valor)**
+
+---
+
+## Análisis de Brechas — Hallazgo Crítico
+
+### BUG CRÍTICO en nuestra guía (línea 5646)
+
+Texto actual en `guide/ultimate-guide.md:5646`:
 > "Community patterns: Some users add extra fields like skills, background, isolation, or memory in their agent definitions. These are not part of the official documented spec..."
 
-**This is factually wrong.** The official Claude Code docs (`code.claude.com/docs/en/sub-agents`) explicitly document ALL these fields in the "Supported frontmatter fields" table:
+**Esto es factualmente incorrecto.** La documentación oficial de Claude Code (`code.claude.com/docs/en/sub-agents`) documenta explícitamente TODOS estos campos en la tabla "Supported frontmatter fields":
 
-| Field | Official Status | Our Guide Says |
-|-------|----------------|----------------|
-| `skills` | ✅ OFFICIAL | "community pattern" |
-| `background` | ✅ OFFICIAL | "community pattern" |
-| `isolation` | ✅ OFFICIAL | "community pattern" |
-| `memory` | ✅ OFFICIAL (user/project/local) | "community pattern" |
-| `disallowedTools` | ✅ OFFICIAL | Partially covered |
-| `permissionMode` | ✅ OFFICIAL | Partially covered |
-| `maxTurns` | ✅ OFFICIAL | Partially covered |
-| `mcpServers` | ✅ OFFICIAL | Partially covered |
-| `hooks` | ✅ OFFICIAL | Partially covered |
-| `color` | ✅ OFFICIAL | Not mentioned |
+| Campo | Estado Oficial | Nuestra Guía Dice |
+|-------|---------------|-------------------|
+| `skills` | ✅ OFICIAL | "community pattern" |
+| `background` | ✅ OFICIAL | "community pattern" |
+| `isolation` | ✅ OFICIAL | "community pattern" |
+| `memory` | ✅ OFICIAL (user/project/local) | "community pattern" |
+| `disallowedTools` | ✅ OFICIAL | Parcialmente cubierto |
+| `permissionMode` | ✅ OFICIAL | Parcialmente cubierto |
+| `maxTurns` | ✅ OFICIAL | Parcialmente cubierto |
+| `mcpServers` | ✅ OFICIAL | Parcialmente cubierto |
+| `hooks` | ✅ OFICIAL | Parcialmente cubierto |
+| `color` | ✅ OFICIAL | No mencionado |
 
-### Already Covered in Guide
+### Ya Cubierto en la Guía
 
-| Resource Topic | Guide Coverage | Location |
-|----------------|----------------|----------|
-| `isolation: worktree` for agents | ✅ Covered | ultimate-guide.md:14277 |
-| `$ARGUMENTS[N]` syntax | ✅ Covered | ultimate-guide.md:7601 |
-| Background subagents | ✅ Covered | ultimate-guide.md:5798 |
-| Skills context:fork | ✅ Covered | quiz/questions/05-skills.yaml |
-| Boris Cherny tips | ✅ Integrated | (previous session) |
+| Tema del Recurso | Cobertura de la Guía | Ubicación |
+|------------------|---------------------|-----------|
+| `isolation: worktree` para agents | ✅ Cubierto | ultimate-guide.md:14277 |
+| Sintaxis `$ARGUMENTS[N]` | ✅ Cubierto | ultimate-guide.md:7601 |
+| Subagentes en background | ✅ Cubierto | ultimate-guide.md:5798 |
+| Skills context:fork | ✅ Cubierto | quiz/questions/05-skills.yaml |
+| Tips de Boris Cherny | ✅ Integrado | (sesión anterior) |
 
-### Not Well Covered
+### No Bien Cubierto
 
-| Topic | Gap Level | Notes |
-|-------|-----------|-------|
-| Agent memory scopes (user/project/local) | HIGH | Mislabeled "community pattern" |
-| `background: true` frontmatter field | HIGH | Mislabeled "community pattern" |
-| Command → Agent → Skills architecture (explicit) | MEDIUM | Pattern exists but not named |
-| Self-evolving agents (agent updates its own skills) | LOW | Novel pattern |
-| `!`command`` dynamic injection in skills | MEDIUM | Covered for `!` shell but not for skill frontmatter context |
-
----
-
-## Recommendations
-
-**Priorité 1 — Critique**: Corriger `guide/ultimate-guide.md:5646`
-- Remplacer le warning "community patterns" par la liste complète des champs officiels
-- Ajouter tableau complet des frontmatter fields avec descriptions (cf. rapport du repo)
-
-**Priorité 2 — Haute**: Documenter les memory scopes (user/project/local)
-- Ajouter section dans `guide/ultimate-guide.md` section agents
-- Avec exemples de cas d'usage pour chaque scope
-
-**Priorité 3 — Moyenne**: Command → Agent → Skills architecture
-- Nommer et documenter ce pattern explicitement
-- Le repo a un exemple concret (weather orchestration) à référencer
+| Tema | Nivel de Brecha | Notas |
+|------|----------------|-------|
+| Scopes de memoria de agentes (user/project/local) | ALTO | Etiquetado incorrectamente como "community pattern" |
+| Campo frontmatter `background: true` | ALTO | Etiquetado incorrectamente como "community pattern" |
+| Arquitectura Command → Agent → Skills (explícita) | MEDIO | El patrón existe pero no está nombrado |
+| Agentes auto-evolutivos (el agente actualiza sus skills) | BAJO | Patrón novedoso |
+| Inyección dinámica `!`command`` en skills | MEDIO | Cubierto para `!` shell pero no para contexto de frontmatter de skills |
 
 ---
 
-## Fact-Check
+## Recomendaciones
 
-| Affirmation | Vérifiée | Source |
-|-------------|----------|--------|
-| `background`, `isolation`, `memory`, `skills` sont des champs officiels | ✅ Confirmé | code.claude.com/docs/en/sub-agents |
-| `memory` a 3 scopes : user, project, local | ✅ Confirmé | code.claude.com/docs/en/sub-agents#enable-persistent-memory |
-| `isolation: worktree` isole dans un git worktree temp | ✅ Confirmé | code.claude.com/docs/en/sub-agents |
-| Boris Cherny = créateur de Claude Code, tips datés Feb 12, 2026 | ✅ Confirmé | X/@bcherny |
-| 37 settings et 84 env vars | ✅ Confirmé | code.claude.com/docs/en/settings |
+**Prioridad 1 — Crítica**: Corregir `guide/ultimate-guide.md:5646`
+- Reemplazar el warning de "community patterns" por la lista completa de campos oficiales
+- Agregar tabla completa de campos de frontmatter con descripciones (cf. reporte del repo)
 
-**Corrections apportées**: Aucune (toutes les claims du repo sont vérifiées)
+**Prioridad 2 — Alta**: Documentar los scopes de memoria (user/project/local)
+- Agregar sección en `guide/ultimate-guide.md` sección de agents
+- Con ejemplos de casos de uso para cada scope
+
+**Prioridad 3 — Media**: Arquitectura Command → Agent → Skills
+- Nombrar y documentar este patrón explícitamente
+- El repo tiene un ejemplo concreto (weather orchestration) para referenciar
 
 ---
 
-## Decision
+## Verificación de Hechos
 
-- **Score final**: 4/5 (High Value)
-- **Action**: Intégrer — correction critique de la ligne 5646 en priorité
-- **Confiance**: Haute (toutes les claims vérifiées contre doc officielle)
+| Afirmación | Verificada | Fuente |
+|------------|-----------|--------|
+| `background`, `isolation`, `memory`, `skills` son campos oficiales | ✅ Confirmado | code.claude.com/docs/en/sub-agents |
+| `memory` tiene 3 scopes: user, project, local | ✅ Confirmado | code.claude.com/docs/en/sub-agents#enable-persistent-memory |
+| `isolation: worktree` aísla en un git worktree temporal | ✅ Confirmado | code.claude.com/docs/en/sub-agents |
+| Boris Cherny = creador de Claude Code, tips del 12 de febrero de 2026 | ✅ Confirmado | X/@bcherny |
+| 37 settings y 84 variables de entorno | ✅ Confirmado | code.claude.com/docs/en/settings |
 
-### Actions concrètes
+**Correcciones aplicadas**: Ninguna (todas las afirmaciones del repo están verificadas)
 
-1. **[URGENT]** Corriger `guide/ultimate-guide.md:5646` — supprimer le warning "community patterns", remplacer par tableau officiel des frontmatter fields
-2. **[HIGH]** Ajouter section "Agent Memory Scopes" avec user/project/local
-3. **[MEDIUM]** Nommer le pattern Command → Agent → Skills dans le guide
+---
+
+## Decisión
+
+- **Puntuación final**: 4/5 (Alto Valor)
+- **Acción**: Integrar — corrección crítica de la línea 5646 como prioridad
+- **Confianza**: Alta (todas las afirmaciones verificadas contra la documentación oficial)
+
+### Acciones concretas
+
+1. **[URGENTE]** Corregir `guide/ultimate-guide.md:5646` — eliminar el warning de "community patterns", reemplazar por tabla oficial de campos de frontmatter
+2. **[ALTA]** Agregar sección "Agent Memory Scopes" con user/project/local
+3. **[MEDIA]** Nombrar el patrón Command → Agent → Skills en la guía

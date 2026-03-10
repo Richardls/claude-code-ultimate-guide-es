@@ -1,25 +1,25 @@
 ---
 name: validate-changes
-description: Evaluate staged changes using LLM-as-a-Judge before committing
+description: Evaluar cambios en staging usando LLM-as-a-Judge antes de hacer commit
 ---
 
-# Validate Changes Before Commit
+# Validar Cambios Antes de Hacer Commit
 
-Evaluate staged git changes using the output-evaluator agent to catch issues before committing.
+Evalúa los cambios en staging de git usando el agente output-evaluator para detectar problemas antes de hacer commit.
 
-## Process
+## Proceso
 
-### Step 1: Check for Staged Changes
+### Paso 1: Verificar Cambios en Staging
 
-Run `git diff --cached --stat` to see what's staged. If nothing is staged, inform the user and exit.
+Ejecuta `git diff --cached --stat` para ver qué está en staging. Si no hay nada en staging, informa al usuario y finaliza.
 
-### Step 2: Get the Full Diff
+### Paso 2: Obtener el Diff Completo
 
-Run `git diff --cached` to get the complete diff of all staged changes.
+Ejecuta `git diff --cached` para obtener el diff completo de todos los cambios en staging.
 
-### Step 3: Invoke the Evaluator
+### Paso 3: Invocar el Evaluador
 
-Use the Task tool to launch the `output-evaluator` agent with the diff:
+Usa la herramienta Task para lanzar el agente `output-evaluator` con el diff:
 
 ```
 Evaluate these staged changes for correctness, completeness, and safety.
@@ -29,86 +29,86 @@ Changes:
 [paste the git diff here]
 ```
 
-### Step 4: Parse and Act on Verdict
+### Paso 4: Analizar y Actuar según el Veredicto
 
-Based on the evaluation result:
+Basándote en el resultado de la evaluación:
 
-**If APPROVE:**
-- Tell the user the changes passed evaluation
-- Show the summary and scores
-- Ask if they want to proceed with commit
+**Si es APPROVE:**
+- Informa al usuario que los cambios pasaron la evaluación
+- Muestra el resumen y las puntuaciones
+- Pregunta si quiere proceder con el commit
 
-**If NEEDS_REVIEW:**
-- Show all issues found (grouped by severity)
-- Show the suggestion from the evaluator
-- Ask the user how to proceed:
-  - Fix issues and re-evaluate
-  - Commit anyway (acknowledge risks)
-  - Abort
+**Si es NEEDS_REVIEW:**
+- Muestra todos los problemas encontrados (agrupados por severidad)
+- Muestra la sugerencia del evaluador
+- Pregunta al usuario cómo proceder:
+  - Corregir problemas y re-evaluar
+  - Hacer commit de todas formas (reconociendo los riesgos)
+  - Abortar
 
-**If REJECT:**
-- Clearly state the changes were rejected
-- Show critical issues that caused rejection
-- Do NOT offer to commit anyway
-- Suggest specific fixes
+**Si es REJECT:**
+- Indica claramente que los cambios fueron rechazados
+- Muestra los problemas críticos que causaron el rechazo
+- NO ofrezcas hacer commit de todas formas
+- Sugiere correcciones específicas
 
-### Step 5: Commit (if approved)
+### Paso 5: Commit (si se aprobó)
 
-If user confirms, create the commit using the standard commit flow.
+Si el usuario confirma, crea el commit usando el flujo estándar de commit.
 
-## Usage Examples
+## Ejemplos de Uso
 
 ```
 /validate-changes
 ```
 
-Output:
+Salida:
 ```
-Evaluating 3 staged files...
+Evaluando 3 archivos en staging...
 
-VERDICT: NEEDS_REVIEW
+VEREDICTO: NEEDS_REVIEW
 
-Scores:
-  Correctness:  8/10
-  Completeness: 6/10
-  Safety:       9/10
+Puntuaciones:
+  Corrección:   8/10
+  Completitud:  6/10
+  Seguridad:    9/10
 
-Issues Found:
+Problemas Encontrados:
   [MEDIUM] src/api/handler.ts:45
-    Missing error handling for network failures
+    Falta manejo de errores para fallas de red
 
   [LOW] src/utils/format.ts:12
-    Consider adding input validation
+    Considera agregar validación de entrada
 
-Suggestion: Add try-catch around the fetch call in handler.ts
+Sugerencia: Agregar try-catch alrededor de la llamada fetch en handler.ts
 
-How would you like to proceed?
-  1. Fix issues and re-evaluate
-  2. Commit anyway (1 medium issue)
-  3. Abort
+¿Cómo te gustaría proceder?
+  1. Corregir problemas y re-evaluar
+  2. Hacer commit de todas formas (1 problema medio)
+  3. Abortar
 ```
 
-## Cost Awareness
+## Conciencia de Costos
 
-This command invokes an LLM evaluation, which uses API tokens:
-- **Typical cost**: $0.01-0.05 per evaluation (using Haiku)
-- **Larger diffs**: May cost more due to increased token usage
+Este comando invoca una evaluación LLM, que usa tokens de API:
+- **Costo típico**: $0.01-0.05 por evaluación (usando Haiku)
+- **Diffs más grandes**: Pueden costar más debido al mayor uso de tokens
 
-## When to Use
+## Cuándo Usarlo
 
-- After significant code changes before committing
-- When working on unfamiliar parts of the codebase
-- For changes that affect security-sensitive code
-- Before pushing to shared branches
+- Después de cambios significativos de código antes de hacer commit
+- Cuando trabajas en partes desconocidas del codebase
+- Para cambios que afectan código sensible a seguridad
+- Antes de hacer push a ramas compartidas
 
-## When to Skip
+## Cuándo Omitirlo
 
-- Trivial changes (typos, formatting)
-- Documentation-only changes
-- When you've already manually reviewed thoroughly
-- When iterating quickly on a feature branch
+- Cambios triviales (errores tipográficos, formato)
+- Cambios solo de documentación
+- Cuando ya revisaste manualmente a fondo
+- Cuando estás iterando rápidamente en una rama de funcionalidad
 
-## Integration with Git Hooks
+## Integración con Git Hooks
 
-For automatic evaluation on every commit, see `pre-commit-evaluator.sh` hook.
-This command is the manual alternative when you want control over when evaluation runs.
+Para evaluación automática en cada commit, consulta el hook `pre-commit-evaluator.sh`.
+Este comando es la alternativa manual cuando quieres controlar cuándo se ejecuta la evaluación.

@@ -1,114 +1,115 @@
-# Claude Code Mobile Access
+# Acceso Móvil a Claude Code
 
-> **⚠️ STATUS: WIP / UNTESTED**
+> **⚠️ ESTADO: WIP / NO PROBADO**
 >
-> This guide is a work in progress. The setup has not been fully tested across different environments.
-> Use at your own risk. Contributions and feedback welcome.
+> Esta guía es un trabajo en progreso. La configuración no ha sido completamente probada en diferentes entornos.
+> Úsala bajo tu propio riesgo. Las contribuciones y el feedback son bienvenidos.
 
 ---
 
-## The Problem
+## El Problema
 
-Claude Code CLI is a **local interactive process**, not a service with a session API. Each instance is autonomous. Even `claude --remote` only offloads execution—it doesn't create a relay system.
+El CLI de Claude Code es un **proceso interactivo local**, no un servicio con una API de sesión. Cada instancia es autónoma. Incluso `claude --remote` solo delega la ejecución — no crea un sistema de relay.
 
-**What's missing**: A native `claude --serve` mode that exposes a WebSocket API, allows multiple clients, and maintains the same conversation context.
+**Lo que falta**: Un modo nativo `claude --serve` que exponga una API WebSocket, permita múltiples clientes y mantenga el mismo contexto de conversación.
 
-**The workaround**: Expose your terminal via web browser using `ttyd`, accessible from anywhere via `Tailscale` VPN.
+**La solución alternativa**: Exponer tu terminal via navegador web usando `ttyd`, accesible desde cualquier lugar via VPN `Tailscale`.
 
 ---
 
-## Solution: ttyd + Tailscale
+## Solución: ttyd + Tailscale
 
 ```
-YOUR COMPUTER                     YOUR PHONE
+TU COMPUTADORA                   TU TELÉFONO
 ┌─────────────────┐               ┌─────────────────┐
-│  Claude Code    │◄──────────────│  Browser        │
-│  (runs here)    │   Tailscale   │  (same session) │
-│                 │   (VPN)       │                 │
+│  Claude Code    │◄──────────────│  Navegador      │
+│  (se ejecuta   │   Tailscale   │  (misma sesión) │
+│   aquí)        │   (VPN)       │                 │
 └─────────────────┘               └─────────────────┘
 ```
 
-- **ttyd**: Exposes your terminal in a web browser
-- **Tailscale**: Free VPN that gives your computer a fixed IP, accessible from anywhere (4G, public WiFi, etc.)
-- **tmux**: Keeps session alive even if you close the browser
+- **ttyd**: Expone tu terminal en un navegador web
+- **Tailscale**: VPN gratuita que le da a tu computadora una IP fija, accesible desde cualquier lugar (4G, WiFi público, etc.)
+- **tmux**: Mantiene la sesión viva incluso si cierras el navegador
 
-**Use case**: Follow and continue Claude Code sessions from your phone (commuting, away from desk, etc.)
+**Caso de uso**: Seguir y continuar sesiones de Claude Code desde tu teléfono (en el transporte, lejos del escritorio, etc.)
 
 ---
 
-## Architecture Comparison
+## Comparación de Arquitecturas
 
-### ttyd + Tailscale (Self-hosted)
+### ttyd + Tailscale (Auto-hospedado)
 
 ```
-YOUR COMPUTER                     YOUR PHONE
+TU COMPUTADORA                   TU TELÉFONO
 ┌─────────────────┐               ┌─────────────────┐
-│  Claude Code    │◄──────────────│  Browser        │
-│  (runs here)    │   Tailscale   │  (same session) │
-│  ┌───────────┐  │   VPN         │                 │
-│  │   ttyd    │  │               └─────────────────┘
+│  Claude Code    │◄──────────────│  Navegador      │
+│  (se ejecuta   │   Tailscale   │  (misma sesión) │
+│   aquí)        │   VPN         │                 │
+│  ┌───────────┐  │               └─────────────────┘
+│  │   ttyd    │  │
 │  └───────────┘  │
 └─────────────────┘
-✅ ToS-Safe: CLI officiel, pas d'intermédiaire cloud
+✅ Seguro según ToS: CLI oficial, sin intermediario en la nube
 ```
 
-### Happy Coder (App native)
+### Happy Coder (App nativa)
 
 ```
-YOUR COMPUTER                     YOUR PHONE
+TU COMPUTADORA                   TU TELÉFONO
 ┌─────────────────┐               ┌─────────────────┐
 │  Claude Code    │               │  Happy App      │
-│  (CLI officiel) │◄─────────────►│  (Expo native)  │
-│       ▲         │   Local sync  │                 │
+│  (CLI oficial)  │◄─────────────►│  (Expo nativo)  │
+│       ▲         │   Sync local  │                 │
 │  subprocess     │               └─────────────────┘
 │  ┌───────────┐  │
 │  │ Happy Hub │  │
 │  └───────────┘  │
 └─────────────────┘
-✅ ToS-Safe: Wrapper local, subprocess Node.js
+✅ Seguro según ToS: Wrapper local, subprocess Node.js
 ```
 
-### Remoto.sh (Cloud relay)
+### Remoto.sh (Relay en la nube)
 
 ```
-REMOTO CLOUD                      YOUR PHONE
+NUBE DE REMOTO                    TU TELÉFONO
 ┌─────────────────┐               ┌─────────────────┐
-│  Docker         │◄──────────────│  Browser        │
+│  Docker         │◄──────────────│  Navegador      │
 │  Container      │   WebSocket   │                 │
 │  ┌───────────┐  │               └─────────────────┘
 │  │ Claude    │  │
 │  │ Code CLI  │  │
 │  └───────────┘  │
 └─────────────────┘
-⚠️ ToS Risk: Cloud wrapping = potentiel "proxy non autorisé"
+⚠️ Riesgo de ToS: Cloud wrapping = potencial "proxy no autorizado"
 ```
 
 ---
 
-## Why This Approach?
+## ¿Por Qué Este Enfoque?
 
-### ToS Considerations
+### Consideraciones de ToS
 
-Some third-party wrappers (like OpenCode) have been blocked by Anthropic for ToS violations. This approach is **ToS-safe** because:
+Algunos wrappers de terceros (como OpenCode) han sido bloqueados por Anthropic por violaciones de ToS. Este enfoque es **seguro según los ToS** porque:
 
-- You're using the **official Claude Code CLI**
-- ttyd just exposes your terminal via browser (no wrapper)
-- Tailscale is just a VPN for secure access
-- No third-party client interacting with Claude's API
-
----
-
-## Prerequisites
-
-- macOS or Linux
-- Claude Code CLI installed and authenticated
-- Tailscale account (free tier works)
+- Estás usando el **CLI oficial de Claude Code**
+- ttyd solo expone tu terminal via navegador (sin wrapper)
+- Tailscale es solo una VPN para acceso seguro
+- Ningún cliente de terceros interactúa con la API de Claude
 
 ---
 
-## Installation
+## Prerrequisitos
 
-### Quick Setup Script
+- macOS o Linux
+- CLI de Claude Code instalado y autenticado
+- Cuenta de Tailscale (el tier gratuito funciona)
+
+---
+
+## Instalación
+
+### Script de Configuración Rápida
 
 ```bash
 #!/bin/bash
@@ -182,7 +183,7 @@ echo "  3. Run: claude-mobile"
 echo ""
 ```
 
-### Manual Installation
+### Instalación Manual
 
 ```bash
 # macOS
@@ -196,25 +197,25 @@ curl -fsSL https://tailscale.com/install.sh | sh
 
 ---
 
-## Usage
+## Uso
 
-### First Time Setup
+### Primera Configuración
 
 ```bash
-# 1. Connect to Tailscale (one-time)
+# 1. Conectar a Tailscale (una sola vez)
 tailscale up
-# Follow the link to authenticate with Google/GitHub/etc.
+# Sigue el enlace para autenticarte con Google/GitHub/etc.
 
-# 2. Install Tailscale on your phone
+# 2. Instala Tailscale en tu teléfono
 # iOS: App Store → Tailscale
 # Android: Play Store → Tailscale
-# Login with same account
+# Inicia sesión con la misma cuenta
 
-# 3. Start Claude Code Mobile
+# 3. Inicia Claude Code Mobile
 claude-mobile
 ```
 
-### Output
+### Salida
 
 ```
 ══════════════════════════════════
@@ -226,78 +227,78 @@ claude-mobile
 ══════════════════════════════════
 ```
 
-### On Your Phone
+### En Tu Teléfono
 
-1. Open Safari/Chrome
-2. Go to `http://100.78.42.15:7681` (use your actual Tailscale IP)
-3. Login with `claude` / `claude123`
-4. You now have Claude Code in your browser
+1. Abre Safari/Chrome
+2. Ve a `http://100.78.42.15:7681` (usa tu IP real de Tailscale)
+3. Inicia sesión con `claude` / `claude123`
+4. Ahora tienes Claude Code en tu navegador
 
 ---
 
-## Configuration
+## Configuración
 
-### Change Password
+### Cambiar Contraseña
 
 ```bash
 export CLAUDE_MOBILE_PASS="your-secure-password"
 claude-mobile
 ```
 
-Or add to your shell config:
+O agrégalo a la configuración de tu shell:
 
 ```bash
 echo 'export CLAUDE_MOBILE_PASS="your-secure-password"' >> ~/.zshrc
 ```
 
-### Change Port
+### Cambiar Puerto
 
-Edit `~/.local/bin/claude-mobile` and change `PORT=7681` to your preferred port.
-
----
-
-## Security
-
-| Layer | Protection |
-|-------|------------|
-| **Network** | Tailscale uses WireGuard encryption |
-| **Authentication** | Basic auth (username:password) via ttyd |
-| **Access** | Only accessible from your Tailscale network |
-
-**Recommendations**:
-- Use a strong password (not the default `claude123`)
-- Don't expose ttyd directly to the internet without Tailscale
-- Keep Tailscale client updated on all devices
+Edita `~/.local/bin/claude-mobile` y cambia `PORT=7681` a tu puerto preferido.
 
 ---
 
-## Troubleshooting
+## Seguridad
 
-### "not connected" instead of IP
+| Capa | Protección |
+|------|------------|
+| **Red** | Tailscale usa encriptación WireGuard |
+| **Autenticación** | Auth básica (usuario:contraseña) via ttyd |
+| **Acceso** | Solo accesible desde tu red Tailscale |
+
+**Recomendaciones**:
+- Usa una contraseña segura (no la predeterminada `claude123`)
+- No expongas ttyd directamente a internet sin Tailscale
+- Mantén el cliente de Tailscale actualizado en todos los dispositivos
+
+---
+
+## Solución de Problemas
+
+### "not connected" en lugar de IP
 
 ```bash
-# Check Tailscale status
+# Verificar estado de Tailscale
 tailscale status
 
-# If disconnected, reconnect
+# Si está desconectado, reconectar
 tailscale up
 ```
 
-### Can't access from phone
+### No puedo acceder desde el teléfono
 
-1. Ensure Tailscale app is installed on phone and connected to same account
-2. Check firewall isn't blocking port 7681
-3. Try accessing locally first: `http://localhost:7681`
+1. Asegúrate de que la app de Tailscale esté instalada en el teléfono y conectada a la misma cuenta
+2. Verifica que el firewall no esté bloqueando el puerto 7681
+3. Intenta acceder localmente primero: `http://localhost:7681`
 
-### Session not persisting
+### La sesión no persiste
 
-The tmux session should persist. To manually reattach:
+La sesión de tmux debería persistir. Para reconectarse manualmente:
 
 ```bash
 tmux attach -t cc
 ```
 
-### ttyd command not found
+### Comando ttyd no encontrado
 
 ```bash
 # macOS
@@ -309,77 +310,77 @@ sudo snap install ttyd --classic
 
 ---
 
-## Alternatives Comparison
+## Comparación de Alternativas
 
-| Solution | Type | Pros | Cons | ToS | Stars |
-|----------|------|------|------|-----|-------|
-| **ttyd + Tailscale** ✅ | Self-hosted | Gratuit, max contrôle, CLI officiel | Setup manuel, UX terminal | ✅ Safe | N/A |
-| [Happy Coder](https://github.com/slopus/happy) | App native | Voice, encryption, multi-instances, mobile-first | Dépendance projet tiers | ✅ Safe | 7.8K |
-| [Remoto.sh](https://remoto.sh) | Cloud relay | Setup rapide, browser only | Cloud wrapping, latence, coût | ⚠️ Risk | N/A |
-| tmux + SSH | Self-hosted | Zero deps, CLI officiel | Besoin client SSH mobile | ✅ Safe | N/A |
+| Solución | Tipo | Ventajas | Desventajas | ToS | Stars |
+|----------|------|----------|-------------|-----|-------|
+| **ttyd + Tailscale** ✅ | Auto-hospedado | Gratuito, máximo control, CLI oficial | Setup manual, UX de terminal | ✅ Seguro | N/A |
+| [Happy Coder](https://github.com/slopus/happy) | App nativa | Voz, encriptación, multi-instancias, mobile-first | Dependencia de proyecto tercero | ✅ Seguro | 7.8K |
+| [Remoto.sh](https://remoto.sh) | Relay en la nube | Setup rápido, solo navegador | Cloud wrapping, latencia, costo | ⚠️ Riesgo | N/A |
+| tmux + SSH | Auto-hospedado | Cero dependencias, CLI oficial | Necesita cliente SSH móvil | ✅ Seguro | N/A |
 
-We chose ttyd + Tailscale because:
-- It's just your terminal exposed via browser
-- No third-party wrapper around Claude Code
-- Zero ToS risk—you're using the official CLI
+Elegimos ttyd + Tailscale porque:
+- Es simplemente tu terminal expuesta via navegador
+- Sin wrapper de terceros alrededor de Claude Code
+- Cero riesgo de ToS — estás usando el CLI oficial
 
 ---
 
-### Happy Coder - Alternative Recommandée
+### Happy Coder - Alternativa Recomendada
 
-Si vous préférez une **app native** plutôt qu'un terminal web :
+Si prefieres una **app nativa** en lugar de una terminal web:
 
-- **Repo** : [github.com/slopus/happy](https://github.com/slopus/happy)
-- **Stars** : 7.8K (janvier 2026)
-- **License** : MIT
-- **Stack** : Tauri (desktop) + Expo (mobile)
-- **Providers** : Claude Code, Codex, Gemini
+- **Repo**: [github.com/slopus/happy](https://github.com/slopus/happy)
+- **Stars**: 7.8K (enero 2026)
+- **Licencia**: MIT
+- **Stack**: Tauri (desktop) + Expo (mobile)
+- **Providers**: Claude Code, Codex, Gemini
 
-**Pourquoi ToS-safe** : Happy Coder est un wrapper local qui exécute le CLI officiel via subprocess Node.js. Pas d'appels API directs, pas de proxy cloud.
+**Por qué es seguro según ToS**: Happy Coder es un wrapper local que ejecuta el CLI oficial via subprocess Node.js. Sin llamadas directas a la API, sin proxy en la nube.
 
-**Installation** :
+**Instalación**:
 ```bash
 npm i -g happy-coder && happy
 ```
 
 ---
 
-### Remoto.sh - Alternative Cloud (avec risques)
+### Remoto.sh - Alternativa en la Nube (con riesgos)
 
-**Pourquoi risqué** : Remoto.sh utilise des conteneurs Docker cloud comme relay. Selon les ToS Anthropic (§4.2), les "proxies non autorisés qui masquent l'origine des requêtes" sont interdits. Des suspensions ont été signalées sur Reddit/HN pour usage similaire.
+**Por qué es riesgoso**: Remoto.sh usa contenedores Docker en la nube como relay. Según los ToS de Anthropic (§4.2), los "proxies no autorizados que enmascaran el origen de las solicitudes" están prohibidos. Se han reportado suspensiones en Reddit/HN por uso similar.
 
-> **Recommandation** : Préférer Happy Coder ou ttyd+Tailscale pour éviter les risques ToS.
-
----
-
-## Related Resources
-
-- [ttyd GitHub](https://github.com/tsl0922/ttyd) - Terminal web server
-- [Tailscale](https://tailscale.com/) - Zero-config VPN
-- [ttyd + Claude Code Guide](https://aiengineerguide.com/blog/agentic-cli-browser-ttyd/) - Community tutorial
-- [VPS Setup Guide](https://joshualent.com/snippets/claude-phone/) - Alternative: run on VPS
+> **Recomendación**: Prefiere Happy Coder o ttyd+Tailscale para evitar riesgos de ToS.
 
 ---
 
-## Sources
+## Recursos Relacionados
 
-- [Happy Coder GitHub](https://github.com/slopus/happy) - 7.8K ⭐, MIT license
-- [ttyd GitHub](https://github.com/tsl0922/ttyd) - Terminal web server
-- [Tailscale](https://tailscale.com/) - Zero-config VPN
-- [Remoto.sh](https://remoto.sh) - Cloud terminal (ToS risk noted)
-- ToS Anthropic §4.2 - Proxies non autorisés
-
----
-
-## Contributing
-
-This doc is **WIP/UNTESTED**. If you test this setup, please share:
-- Your OS/environment
-- Any issues encountered
-- Suggested improvements
-
-Open an issue or PR on this repo.
+- [ttyd GitHub](https://github.com/tsl0922/ttyd) - Servidor web de terminal
+- [Tailscale](https://tailscale.com/) - VPN sin configuración
+- [ttyd + Claude Code Guide](https://aiengineerguide.com/blog/agentic-cli-browser-ttyd/) - Tutorial de la comunidad
+- [Guía de configuración en VPS](https://joshualent.com/snippets/claude-phone/) - Alternativa: ejecutar en VPS
 
 ---
 
-*Last updated: January 2026 | Status: WIP/UNTESTED | Data verified: Happy Coder 7.8K ⭐ (2026-01-19)*
+## Fuentes
+
+- [Happy Coder GitHub](https://github.com/slopus/happy) - 7.8K ⭐, licencia MIT
+- [ttyd GitHub](https://github.com/tsl0922/ttyd) - Servidor web de terminal
+- [Tailscale](https://tailscale.com/) - VPN sin configuración
+- [Remoto.sh](https://remoto.sh) - Terminal en la nube (riesgo de ToS anotado)
+- ToS Anthropic §4.2 - Proxies no autorizados
+
+---
+
+## Contribuir
+
+Esta documentación está en estado **WIP/NO PROBADO**. Si pruebas esta configuración, por favor comparte:
+- Tu OS/entorno
+- Cualquier problema encontrado
+- Mejoras sugeridas
+
+Abre un issue o PR en este repositorio.
+
+---
+
+*Última actualización: Enero 2026 | Estado: WIP/NO PROBADO | Datos verificados: Happy Coder 7.8K ⭐ (2026-01-19)*

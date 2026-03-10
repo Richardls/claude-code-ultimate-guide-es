@@ -1,171 +1,171 @@
-# Evaluation: "Claude Code Hidden Feature" Social Media Post
+# Evaluación: Publicación en redes sociales "Claude Code Hidden Feature"
 
-**Date**: 2026-01-27
-**Evaluator**: Claude Sonnet 4.5
-**Source Type**: Copied text (unsourced social media post)
-**Verdict**: ❌ **REJECTED** (Score: 1/5)
-
----
-
-## Summary
-
-Social media post claiming Claude Code has a "hidden feature" for parallel agent execution, using aggressive marketing language and creating artificial FOMO. Post lacks citations and presents publicly documented features as "secrets."
+**Fecha**: 2026-01-27
+**Evaluador**: Claude Sonnet 4.5
+**Tipo de fuente**: Texto copiado (publicación de redes sociales sin fuente)
+**Veredicto**: ❌ **RECHAZADO** (Puntuación: 1/5)
 
 ---
 
-## Content Summary
+## Resumen
 
-- **Main claim**: "Hidden feature" enables automatic spawning of parallel agents like a "team"
-- **Mechanism described**: Feature flag that automatically creates agents for each task
-- **Tone**: Marketing hyperbole ("retourne internet", "tu passes à côté d'un truc énorme")
-- **Call to action**: "Find the flag with Perplexity"
-- **Sources cited**: None
+Publicación en redes sociales que afirma que Claude Code tiene una "feature oculta" para ejecución paralela de agentes, usando lenguaje de marketing agresivo y creando FOMO artificial. La publicación carece de citas y presenta features públicamente documentadas como "secretos".
 
 ---
 
-## Fact-Check Results
+## Resumen de contenido
 
-| Claim | Verified | Official Source | Verdict |
-|-------|----------|-----------------|---------|
-| "Hidden feature" | ❌ **FALSE** | [CHANGELOG v2.1.16](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#2116---2026-01-22) | **Public** since Jan 2026 |
-| "Tasks → auto-spawn agents" | ⚠️ **PARTIALLY TRUE** | [Tasks API docs](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md) | Sub-agents exist, not automatic |
-| "CLAUDE_CODE_ENABLE_TASKS flag" | ✅ **TRUE** | [v2.1.19 release](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#2119---2026-01-25) | Migration flag (revert), not activation |
-| "Team coordination" | ⚠️ **PARTIALLY TRUE** | [TeammateTool gist](https://gist.github.com/kieranklaassen/4f2aba89594a4aea4ad64d753984b2ea) | Real but experimental, not "hidden" |
-| "Retourne internet" / "Prendre de l'avance" | ❌ **MARKETING LIES** | N/A | Unverifiable hyperbole |
-
-### Factual Corrections
-
-**What is TRUE (and already officially documented):**
-
-1. **Tasks API** (v2.1.16+): Task management with dependencies - [CHANGELOG](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#2116---2026-01-22)
-2. **Parallel sub-agents**: `Task` tool spawns independent agents - [Docs](https://code.claude.com/docs/en/sub-agents)
-3. **TeammateTool**: Multi-agent orchestration (real, not hidden) - [Community gist](https://gist.github.com/kieranklaassen/4f2aba89594a4aea4ad64d753984b2ea)
-4. **CLAUDE_CODE_ENABLE_TASKS=false**: Migration flag to **disable** new system - [v2.1.19](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#2119---2026-01-25)
-
-**What is FALSE:**
-
-- ❌ Not "hidden" → Documented since v2.1.16 (Jan 22, 2026)
-- ❌ Not recent → Released 5 days ago at evaluation time
-- ❌ Flag doesn't "unlock" → It reverts to old system
-- ❌ Not exclusive → Available to all Claude Code users
+- **Claim principal**: Una "feature oculta" permite la generación automática de agentes paralelos como un "equipo"
+- **Mecanismo descrito**: Feature flag que crea automáticamente agentes para cada tarea
+- **Tono**: Hipérbole de marketing ("retourne internet", "tu passes à côté d'un truc énorme")
+- **Llamado a la acción**: "Encuentra el flag con Perplexity"
+- **Fuentes citadas**: Ninguna
 
 ---
 
-## Scoring & Decision
+## Resultados de verificación de hechos
 
-### Score: 1/5 ❌ - REJECT
+| Claim | Verificado | Fuente oficial | Veredicto |
+|-------|-----------|----------------|-----------|
+| "Feature oculta" | ❌ **FALSO** | [CHANGELOG v2.1.16](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#2116---2026-01-22) | **Pública** desde enero 2026 |
+| "Tasks → auto-spawn agents" | ⚠️ **PARCIALMENTE CIERTO** | [Docs de Tasks API](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md) | Los sub-agentes existen, no son automáticos |
+| "CLAUDE_CODE_ENABLE_TASKS flag" | ✅ **CIERTO** | [Release v2.1.19](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#2119---2026-01-25) | Flag de migración (revert), no de activación |
+| "Coordinación de equipo" | ⚠️ **PARCIALMENTE CIERTO** | [Gist de TeammateTool](https://gist.github.com/kieranklaassen/4f2aba89594a4aea4ad64d753984b2ea) | Real pero experimental, no "oculto" |
+| "Retourne internet" / "Prendre de l'avance" | ❌ **MENTIRAS DE MARKETING** | N/A | Hipérbole no verificable |
 
-**Rationale:**
+### Correcciones factuales
 
-1. **Fundamental dishonesty**: Presents public features as "hidden"
-2. **FOMO creation**: Manipulative language designed to create urgency
-3. **Zero sources**: No official citations = massive red flag
-4. **Contradicts guide principles**: "Accuracy over marketing" (RULES.md line ~350)
-5. **Zero documentary value**: All true facts already in CHANGELOG
+**Lo que ES CIERTO (y ya está oficialmente documentado):**
 
-**Why rejection is important:**
+1. **Tasks API** (v2.1.16+): Gestión de tareas con dependencias - [CHANGELOG](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#2116---2026-01-22)
+2. **Sub-agentes paralelos**: La herramienta `Task` genera agentes independientes - [Docs](https://code.claude.com/docs/en/sub-agents)
+3. **TeammateTool**: Orquestación multi-agente (real, no oculta) - [Gist de la comunidad](https://gist.github.com/kieranklaassen/4f2aba89594a4aea4ad64d753984b2ea)
+4. **CLAUDE_CODE_ENABLE_TASKS=false**: Flag de migración para **desactivar** el nuevo sistema - [v2.1.19](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#2119---2026-01-25)
 
-This guide has 15K+ lines and 66+ templates built on rigorous sourcing. **One low-quality source can contaminate credibility.** Readers must trust 100% of cited sources.
+**Lo que ES FALSO:**
 
-### What Would Have Justified Score 3+:
-
-- ✅ Cite official CHANGELOG
-- ✅ Professional, factual tone
-- ✅ Pedagogical explanation (how/why use feature)
-- ✅ Mention limitations and use cases
-- ✅ Distinguish "experimental" from "stable" features
-
----
-
-## Comparative Analysis
-
-| Aspect | This Source | Our Guide (v3.15.0) | Gap? |
-|--------|-------------|---------------------|------|
-| **Tasks API (v2.1.16+)** | ⚠️ "Hidden" (false) | ✅ Documented (line 3200-3500) | No |
-| **CLAUDE_CODE_ENABLE_TASKS** | ⚠️ Presented as "activation" | ✅ Documented (line 3213) | No |
-| **Sub-agents parallel** | ⚠️ "Feature flag" | ✅ Documented (Task tool) | No |
-| **TeammateTool** | ❌ Not mentioned | ❌ **GAP IDENTIFIED** | ✅ **YES** |
-| **Swarm mode** | ❌ Not mentioned | ❌ **GAP IDENTIFIED** | ✅ **YES** |
-| **Professional tone** | ❌ Marketing hyperbole | ✅ Factual & sourced | - |
-
-### Real Gaps Identified (Independent of Source)
-
-Despite this source's low quality, it revealed two real gaps in our guide:
-
-1. **TeammateTool**: Real experimental feature not yet documented
-   - Confirmed by: [Community gist](https://gist.github.com/kieranklaassen/4f2aba89594a4aea4ad64d753984b2ea), [GitHub Issue #3013](https://github.com/anthropics/claude-code/issues/3013)
-   - Status: Partially feature-flagged, usable but unstable
-
-2. **Swarm mode / claude-sneakpeek**: Parallel build enabling unreleased features
-   - Source: [GitHub mikekelly/claude-sneakpeek](https://github.com/mikekelly/claude-sneakpeek)
-   - Status: Unofficial method, unknown risks
+- ❌ No es "oculto" → Documentado desde v2.1.16 (22 de enero de 2026)
+- ❌ No es reciente → Publicado 5 días antes en el momento de la evaluación
+- ❌ El flag no "desbloquea" → Revierte al sistema anterior
+- ❌ No es exclusivo → Disponible para todos los usuarios de Claude Code
 
 ---
 
-## Technical Writer Agent Challenge
+## Puntuación y decisión
 
-**Score adjustment**: 3/5 → 1/5 (challenge accepted)
+### Puntuación: 1/5 ❌ - RECHAZAR
 
-**Key arguments from technical-writer agent:**
+**Justificación:**
 
-1. **"Score 3/5 too generous"** → "Fundamentally dishonest. Reject."
-2. **"Negative pedagogical value"** → "Teaches bad practices: seek secrets vs read docs"
-3. **"Zero documentary value"** → "All facts already in CHANGELOG. Adds nothing."
-4. **"Test: remove marketing → what remains?"** → "Public facts. Value = 0."
-5. **"Risk of precedent"** → "Next step: integrate unsourced Reddit threads?"
+1. **Deshonestidad fundamental**: Presenta features públicas como "ocultas"
+2. **Creación de FOMO**: Lenguaje manipulador diseñado para crear urgencia
+3. **Cero fuentes**: Sin citas oficiales = señal de alarma masiva
+4. **Contradice los principios de la guía**: "Precisión sobre marketing" (RULES.md línea ~350)
+5. **Cero valor documental**: Todos los hechos verdaderos ya están en el CHANGELOG
 
-**Question returned**: *"Why hesitate to reject? Pressure to 'cover everything' even low quality?"*
+**Por qué el rechazo es importante:**
 
-**Answer**: No pressure. Standard applied: accuracy over coverage. This source fails quality bar.
+Esta guía tiene más de 15K líneas y 66+ templates construidos sobre fuentes rigurosas. **Una sola fuente de baja calidad puede contaminar la credibilidad.** Los lectores deben confiar en el 100% de las fuentes citadas.
 
----
+### Lo que habría justificado una puntuación de 3+:
 
-## Actions Taken
-
-### ❌ Not Integrated
-
-- Did NOT cite this source in guide
-- Did NOT create "Hidden Features" section (reinforces myth)
-- Did NOT legitimize low-quality social media content
-
-### ✅ Improvements Made (Independent of Source)
-
-1. **Added TeammateTool documentation**
-   - Location: `guide/ultimate-guide.md` line 3294
-   - Content: Experimental status, capabilities, limitations, official sources
-   - Warning: Unstable, no official support
-
-2. **Created "Myths vs Reality" appendix**
-   - Location: `guide/ultimate-guide.md` line 15257 (Appendix D)
-   - Sections:
-     - ❌ Myth: "Hidden features unlockable with flags"
-     - ❌ Myth: "Tasks API = autonomous agents"
-     - ❌ Myth: "100x faster than competitors"
-     - ✅ Reality: What makes Claude Code actually special
-     - How to spot reliable information
-
-3. **Enhanced cheatsheet visibility**
-   - Location: `guide/cheatsheet.md` after "File References"
-   - Section: "Features Méconnues (But Official!)"
-   - Lists: Tasks API, Background Agents, TeammateTool, Session Forking, LSP Tool
-   - Pro tip: "Read the CHANGELOG—these aren't secrets!"
-
-4. **Updated machine-readable index**
-   - Location: `machine-readable/reference.yaml`
-   - Added: TeammateTool (line 3294), Appendix D (line 15257)
-   - Added: Myths sections with line numbers
+- ✅ Citar el CHANGELOG oficial
+- ✅ Tono profesional y factual
+- ✅ Explicación pedagógica (cómo/por qué usar la feature)
+- ✅ Mencionar limitaciones y casos de uso
+- ✅ Distinguir features "experimentales" de "estables"
 
 ---
 
-## Research Sources Used
+## Análisis comparativo
 
-### Official
+| Aspecto | Esta fuente | Nuestra guía (v3.15.0) | ¿Brecha? |
+|---------|------------|------------------------|----------|
+| **Tasks API (v2.1.16+)** | ⚠️ "Oculta" (falso) | ✅ Documentada (línea 3200-3500) | No |
+| **CLAUDE_CODE_ENABLE_TASKS** | ⚠️ Presentada como "activación" | ✅ Documentada (línea 3213) | No |
+| **Sub-agentes paralelos** | ⚠️ "Feature flag" | ✅ Documentada (herramienta Task) | No |
+| **TeammateTool** | ❌ No mencionada | ❌ **BRECHA IDENTIFICADA** | ✅ **SÍ** |
+| **Swarm mode** | ❌ No mencionado | ❌ **BRECHA IDENTIFICADA** | ✅ **SÍ** |
+| **Tono profesional** | ❌ Hipérbole de marketing | ✅ Factual y con fuentes | - |
+
+### Brechas reales identificadas (independientes de la fuente)
+
+A pesar de la baja calidad de esta fuente, reveló dos brechas reales en nuestra guía:
+
+1. **TeammateTool**: Feature experimental real aún no documentada
+   - Confirmada por: [Gist de la comunidad](https://gist.github.com/kieranklaassen/4f2aba89594a4aea4ad64d753984b2ea), [GitHub Issue #3013](https://github.com/anthropics/claude-code/issues/3013)
+   - Estado: Parcialmente bajo feature flag, utilizable pero inestable
+
+2. **Swarm mode / claude-sneakpeek**: Build paralelo que habilita features no publicadas
+   - Fuente: [GitHub mikekelly/claude-sneakpeek](https://github.com/mikekelly/claude-sneakpeek)
+   - Estado: Método no oficial, riesgos desconocidos
+
+---
+
+## Cuestionamiento del agente Technical Writer
+
+**Ajuste de puntuación**: 3/5 → 1/5 (cuestionamiento aceptado)
+
+**Argumentos clave del agente technical-writer:**
+
+1. **"Puntuación 3/5 demasiado generosa"** → "Fundamentalmente deshonesta. Rechazar."
+2. **"Valor pedagógico negativo"** → "Enseña malas prácticas: buscar secretos vs leer documentación"
+3. **"Cero valor documental"** → "Todos los hechos ya están en el CHANGELOG. No aporta nada."
+4. **"Prueba: quitar el marketing → ¿qué queda?"** → "Hechos públicos. Valor = 0."
+5. **"Riesgo de precedente"** → "¿Siguiente paso: integrar hilos de Reddit sin fuentes?"
+
+**Pregunta devuelta**: *"¿Por qué dudas en rechazar? ¿Presión por 'cubrir todo' incluso lo de baja calidad?"*
+
+**Respuesta**: Sin presión. Estándar aplicado: precisión sobre cobertura. Esta fuente no pasa el filtro de calidad.
+
+---
+
+## Acciones tomadas
+
+### ❌ No integrado
+
+- NO se citó esta fuente en la guía
+- NO se creó una sección "Hidden Features" (refuerza el mito)
+- NO se legitimó contenido de redes sociales de baja calidad
+
+### ✅ Mejoras realizadas (independientes de la fuente)
+
+1. **Se agregó documentación de TeammateTool**
+   - Ubicación: `guide/ultimate-guide.md` línea 3294
+   - Contenido: Estado experimental, capacidades, limitaciones, fuentes oficiales
+   - Advertencia: Inestable, sin soporte oficial
+
+2. **Se creó apéndice "Mitos vs Realidad"**
+   - Ubicación: `guide/ultimate-guide.md` línea 15257 (Apéndice D)
+   - Secciones:
+     - ❌ Mito: "Features ocultas desbloqueables con flags"
+     - ❌ Mito: "Tasks API = agentes autónomos"
+     - ❌ Mito: "100x más rápido que la competencia"
+     - ✅ Realidad: Lo que hace a Claude Code realmente especial
+     - Cómo identificar información confiable
+
+3. **Se mejoró la visibilidad del cheatsheet**
+   - Ubicación: `guide/cheatsheet.md` después de "File References"
+   - Sección: "Features poco conocidas (¡pero oficiales!)"
+   - Lista: Tasks API, Background Agents, TeammateTool, Session Forking, LSP Tool
+   - Consejo pro: "¡Lee el CHANGELOG — esto no son secretos!"
+
+4. **Se actualizó el índice machine-readable**
+   - Ubicación: `machine-readable/reference.yaml`
+   - Agregado: TeammateTool (línea 3294), Apéndice D (línea 15257)
+   - Agregado: Secciones de mitos con números de línea
+
+---
+
+## Fuentes de investigación utilizadas
+
+### Oficiales
 
 - [Claude Code CHANGELOG v2.1.16](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#2116---2026-01-22)
 - [Claude Code CHANGELOG v2.1.19](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#2119---2026-01-25)
 - [Claude Code Docs - Sub-Agents](https://code.claude.com/docs/en/sub-agents)
 
-### Community (Reliable)
+### Comunidad (confiables)
 
 - [kieranklaassen - TeammateTool Complete Guide (Gist)](https://gist.github.com/kieranklaassen/4f2aba89594a4aea4ad64d753984b2ea)
 - [GitHub Issue #3013 - Parallel Agent Execution](https://github.com/anthropics/claude-code/issues/3013)
@@ -173,53 +173,53 @@ Despite this source's low quality, it revealed two real gaps in our guide:
 - [Tim Dietrich - Parallel Subagents](https://timdietrich.me/blog/claude-code-parallel-subagents/)
 - [Medium - Multi-agent parallel coding](https://medium.com/@codecentrevibe/claude-code-multi-agent-parallel-coding-83271c4675fa)
 
-### Search Engines Used
+### Motores de búsqueda utilizados
 
 - **Perplexity Search**: "Claude Code CLAUDE_CODE_ENABLE_TASKS feature flag parallel agents 2026"
 - **Google WebSearch**: "site:github.com anthropics/claude-code TeammateTool"
-- **WebFetch**: Official CHANGELOG, TeammateTool gist, claude-sneakpeek repo
+- **WebFetch**: CHANGELOG oficial, gist de TeammateTool, repo claude-sneakpeek
 
 ---
 
-## Final Decision
+## Decisión final
 
-- **Score**: 1/5 ❌
-- **Action**: **REJECT** - Do not integrate
-- **Confidence**: Very High (rigorous fact-check completed)
-- **Documentary value**: Zero
-- **Gaps identified**: TeammateTool + Swarm mode (worth documenting with **official sources only**)
+- **Puntuación**: 1/5 ❌
+- **Acción**: **RECHAZAR** - No integrar
+- **Confianza**: Muy alta (verificación de hechos rigurosa completada)
+- **Valor documental**: Cero
+- **Brechas identificadas**: TeammateTool + Swarm mode (vale la pena documentarlas solo con **fuentes oficiales**)
 
-### Principle Applied
+### Principio aplicado
 
-From RULES.md line ~350:
+De RULES.md línea ~350:
 
-> **No Marketing Language**: Never use "blazingly fast", "100% secure", "magnificent", "excellent"
+> **Sin lenguaje de marketing**: Nunca usar "increíblemente rápido", "100% seguro", "magnífico", "excelente"
 
-This source violates our core editorial principle. Rejection maintains guide integrity.
+Esta fuente viola nuestro principio editorial central. El rechazo mantiene la integridad de la guía.
 
 ---
 
-## Recommendation for Future
+## Recomendación para el futuro
 
-**Red flags checklist** (signs of misinformation):
+**Lista de señales de alarma** (indicios de desinformación):
 
-- ❌ "Hidden feature that will blow your mind!"
-- ❌ "Secret trick devs don't want you to know"
-- ❌ No official source citations
-- ❌ FOMO language: "falling behind if not using"
-- ❌ Dramatic claims without evidence
+- ❌ "¡Feature oculta que te va a volar la cabeza!"
+- ❌ "Truco secreto que los devs no quieren que sepas"
+- ❌ Sin citas de fuentes oficiales
+- ❌ Lenguaje FOMO: "te estás quedando atrás si no lo usas"
+- ❌ Claims dramáticos sin evidencia
 
-**Trusted sources checklist**:
+**Lista de fuentes confiables**:
 
-- ✅ Official [Claude Code docs](https://code.claude.com/docs)
+- ✅ [Documentación oficial de Claude Code](https://code.claude.com/docs)
 - ✅ [GitHub CHANGELOG](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md)
-- ✅ GitHub Issues with Anthropic staff responses
-- ✅ Community resources citing official sources
-- ✅ This guide (14+ evaluated resources, clear sourcing)
+- ✅ GitHub Issues con respuestas del personal de Anthropic
+- ✅ Recursos de la comunidad que citan fuentes oficiales
+- ✅ Esta guía (14+ recursos evaluados, fuentes claras)
 
-**Moral**: Truth > Hype. Accuracy > Coverage. Official sources > Rumors.
+**Moraleja**: Verdad > Hype. Precisión > Cobertura. Fuentes oficiales > Rumores.
 
 ---
 
-**Evaluation completed**: 2026-01-27
-**Result**: Improved guide quality by rejecting low-quality source while documenting real gaps with proper sources.
+**Evaluación completada**: 2026-01-27
+**Resultado**: Se mejoró la calidad de la guía rechazando una fuente de baja calidad mientras se documentaron brechas reales con fuentes apropiadas.

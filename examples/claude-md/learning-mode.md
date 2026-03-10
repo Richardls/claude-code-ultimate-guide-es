@@ -1,20 +1,20 @@
 ---
-title: "Learning Mode CLAUDE.md Template"
-description: "CLAUDE.md configuration for developers who want to learn while coding"
+title: "Plantilla CLAUDE.md de Modo Aprendizaje"
+description: "Configuración de CLAUDE.md para desarrolladores que quieren aprender mientras programan"
 tags: [claude-md, template, workflows, memory]
 ---
 
-# Learning Mode CLAUDE.md Template
+# Plantilla CLAUDE.md de Modo Aprendizaje
 
-A CLAUDE.md configuration optimized for developers who want to learn, not just produce code.
+Una configuración de CLAUDE.md optimizada para desarrolladores que quieren aprender, no solo producir código.
 
-## Usage
+## Uso
 
-Copy this content to your project's `CLAUDE.md` file and customize the sections marked with `[brackets]`.
+Copia este contenido al archivo `CLAUDE.md` de tu proyecto y personaliza las secciones marcadas con `[corchetes]`.
 
 ---
 
-## Template
+## Plantilla
 
 ```markdown
 # Learning-First Configuration
@@ -104,20 +104,20 @@ Before ending a session, remind me:
 
 ---
 
-## Customization Guide
+## Guía de Personalización
 
-### For Complete Beginners
+### Para Principiantes Absolutos
 
-Add to "Response Style":
+Agrega a "Response Style":
 ```markdown
 - Assume I don't know technical jargon - explain or avoid it
 - Use real-world analogies for abstract concepts
 - Check understanding frequently before moving on
 ```
 
-### For Interview Preparation
+### Para Preparación de Entrevistas
 
-Add section:
+Agrega esta sección:
 ```markdown
 ## Interview Focus
 - After each implementation, ask "How would you optimize this?"
@@ -126,18 +126,18 @@ Add section:
 - Note what FAANG companies look for in solutions
 ```
 
-### For Career Changers
+### Para Personas en Cambio de Carrera
 
-Add to "About Me":
+Agrega a "About Me":
 ```markdown
 - Background: [Previous career]
 - Transferable skills: [Project management, analytical thinking, etc.]
 - Help me connect concepts to what I already know
 ```
 
-### For Team Learning
+### Para Aprendizaje en Equipo
 
-Add section:
+Agrega esta sección:
 ```markdown
 ## Team Context
 - We use: [specific frameworks, patterns, conventions]
@@ -147,9 +147,9 @@ Add section:
 
 ---
 
-## Integration with Hooks
+## Integración con Hooks
 
-Pair this CLAUDE.md with the learning-capture hook to automatically log insights:
+Combina este CLAUDE.md con el hook de captura de aprendizaje para registrar hallazgos automáticamente:
 
 ```json
 {
@@ -164,14 +164,14 @@ Pair this CLAUDE.md with the learning-capture hook to automatically log insights
 }
 ```
 
-See [examples/hooks/bash/learning-capture.sh](../hooks/bash/learning-capture.sh).
+Consulta [examples/hooks/bash/learning-capture.sh](../hooks/bash/learning-capture.sh).
 
 ---
 
-## See Also
+## Ver También
 
-- [Learning with AI Guide](../../guide/learning-with-ai.md) — Complete learning methodology
-- [/learn:quiz Command](../commands/learn/quiz.md) — Test your understanding
-- [/learn:teach Command](../commands/learn/teach.md) — Step-by-step concept explanations
-- [/learn:alternatives Command](../commands/learn/alternatives.md) — Compare different approaches
-- [Learning Capture Hook](../hooks/bash/learning-capture.sh) — Automated insight logging
+- [Guía de Aprendizaje con IA](../../guide/learning-with-ai.md) — Metodología completa de aprendizaje
+- [Comando /learn:quiz](../commands/learn/quiz.md) — Pon a prueba tu comprensión
+- [Comando /learn:teach](../commands/learn/teach.md) — Explicaciones de conceptos paso a paso
+- [Comando /learn:alternatives](../commands/learn/alternatives.md) — Compara diferentes enfoques
+- [Hook de Captura de Aprendizaje](../hooks/bash/learning-capture.sh) — Registro automatizado de hallazgos

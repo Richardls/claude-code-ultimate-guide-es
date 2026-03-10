@@ -1,10 +1,10 @@
-# CHANGELOG Parsing Rules
+# Reglas de análisis del CHANGELOG
 
-How to extract and categorize entries from `CHANGELOG.md` for social content generation.
+Cómo extraer y categorizar entradas de `CHANGELOG.md` para la generación de contenido social.
 
-## CHANGELOG Format
+## Formato del CHANGELOG
 
-The project follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
+El proyecto sigue [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ```
 ## [Unreleased]
@@ -23,85 +23,85 @@ The project follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - **Title**: Description
 
 ---
-(horizontal rule separates grouped entries within same version)
+(la línea horizontal separa entradas agrupadas dentro de la misma versión)
 ```
 
-## Extraction Methods
+## Métodos de extracción
 
-### By Version (`/guide-recap v3.20.5`)
+### Por versión (`/guide-recap v3.20.5`)
 
-1. Read CHANGELOG.md
-2. Find line matching `## [3.20.5]`
-3. Extract everything until next `## [` line
-4. Parse all `### Added/Changed/Fixed` sections
+1. Leer CHANGELOG.md
+2. Encontrar la línea que coincida con `## [3.20.5]`
+3. Extraer todo hasta la siguiente línea `## [`
+4. Analizar todas las secciones `### Added/Changed/Fixed`
 
-### Latest (`/guide-recap latest`)
+### Última (`/guide-recap latest`)
 
-1. Read CHANGELOG.md
-2. Skip `## [Unreleased]`
-3. Extract first `## [X.Y.Z]` block (= latest released version)
+1. Leer CHANGELOG.md
+2. Omitir `## [Unreleased]`
+3. Extraer el primer bloque `## [X.Y.Z]` (= última versión publicada)
 
-### By Week (`/guide-recap week` or `/guide-recap week 2026-01-27`)
+### Por semana (`/guide-recap week` o `/guide-recap week 2026-01-27`)
 
-1. Determine date range:
-   - `week` with no date: Monday of current week -> today
-   - `week YYYY-MM-DD`: That Monday -> following Sunday
-2. Read CHANGELOG.md
-3. Collect all `## [X.Y.Z] - YYYY-MM-DD` entries where date falls in range
-4. Aggregate all entries across versions
+1. Determinar rango de fechas:
+   - `week` sin fecha: lunes de la semana actual -> hoy
+   - `week YYYY-MM-DD`: ese lunes -> domingo siguiente
+2. Leer CHANGELOG.md
+3. Recopilar todas las entradas `## [X.Y.Z] - YYYY-MM-DD` cuya fecha esté en el rango
+4. Agregar todas las entradas entre versiones
 
-## Entry Structure
+## Estructura de entradas
 
-Each top-level bullet under `### Added/Changed/Fixed` is one **entry**. Parse:
+Cada viñeta de nivel superior bajo `### Added/Changed/Fixed` es una **entrada**. Analizar:
 
-| Field | Source | Example |
+| Campo | Fuente | Ejemplo |
 |-------|--------|---------|
-| `title` | Bold text after `- **` | `Visual Reference` |
-| `description` | Text after `:` or `--` on same line | `4 new high-value ASCII diagrams (16 -> 20 total)` |
-| `sub_items` | Indented bullets below | List of detail lines |
-| `section` | Parent `###` header | `Added`, `Changed`, `Fixed` |
-| `files` | Filenames/paths in description | `guide/ultimate-guide.md`, `machine-readable/reference.yaml` |
-| `source` | URLs or named references | `Pat Cullen's Final Review Gist` |
-| `metrics` | Numbers in description | `227 -> 257`, `+522 lines`, `4 new` |
-| `score` | Evaluation score if present | `Score: 4/5` |
+| `title` | Texto en negrita después de `- **` | `Visual Reference` |
+| `description` | Texto después de `:` o `--` en la misma línea | `4 new high-value ASCII diagrams (16 -> 20 total)` |
+| `sub_items` | Viñetas indentadas debajo | Lista de líneas de detalle |
+| `section` | Encabezado padre `###` | `Added`, `Changed`, `Fixed` |
+| `files` | Nombres/rutas de archivos en la descripción | `guide/ultimate-guide.md`, `machine-readable/reference.yaml` |
+| `source` | URLs o referencias nombradas | `Pat Cullen's Final Review Gist` |
+| `metrics` | Números en la descripción | `227 -> 257`, `+522 lines`, `4 new` |
+| `score` | Puntuación de evaluación si está presente | `Score: 4/5` |
 
-## Category Classification
+## Clasificación por categoría
 
-Each entry gets exactly one category with a weight:
+Cada entrada recibe exactamente una categoría con un peso:
 
-| Category | Weight | Pattern |
-|----------|--------|---------|
-| `NEW_CONTENT` | 3 | New guide sections, new files, new diagrams, new quiz questions |
-| `GROWTH_METRIC` | 2 | Line count increases, template counts, quiz count changes |
-| `RESEARCH` | 1 | Resource evaluations, external source integrations |
-| `FIX` | 1 | Bug fixes, corrections, accuracy improvements |
-| `MAINTENANCE` | 0 | README updates, badge updates, count syncs, landing syncs |
+| Categoría | Peso | Patrón |
+|-----------|------|--------|
+| `NEW_CONTENT` | 3 | Nuevas secciones de guía, nuevos archivos, nuevos diagramas, nuevas preguntas de quiz |
+| `GROWTH_METRIC` | 2 | Aumentos en conteo de líneas, conteos de plantillas, cambios en conteo de quiz |
+| `RESEARCH` | 1 | Evaluaciones de recursos, integraciones de fuentes externas |
+| `FIX` | 1 | Correcciones de bugs, arreglos, mejoras de precisión |
+| `MAINTENANCE` | 0 | Actualizaciones de README, actualizaciones de badges, sincronización de conteos, sincronización de landing |
 
-### Classification Rules
+### Reglas de clasificación
 
-1. If entry creates a new `.md` file or new section -> `NEW_CONTENT`
-2. If entry contains `-> ` with numbers (growth) -> `GROWTH_METRIC`
-3. If entry references external source with evaluation score -> `RESEARCH`
-4. If entry is under `### Fixed` -> `FIX`
-5. If entry only updates counts, badges, or sync -> `MAINTENANCE`
-6. If entry has sub-items with substantial content -> upgrade one level
-7. When ambiguous, prefer higher-weight category
+1. Si la entrada crea un nuevo archivo `.md` o nueva sección -> `NEW_CONTENT`
+2. Si la entrada contiene `-> ` con números (crecimiento) -> `GROWTH_METRIC`
+3. Si la entrada referencia una fuente externa con puntuación de evaluación -> `RESEARCH`
+4. Si la entrada está bajo `### Fixed` -> `FIX`
+5. Si la entrada solo actualiza conteos, badges o sincronización -> `MAINTENANCE`
+6. Si la entrada tiene sub-elementos con contenido sustancial -> subir un nivel
+7. Cuando sea ambiguo, preferir la categoría de mayor peso
 
-### Examples
+### Ejemplos
 
 ```
-"4 new ASCII diagrams (16 -> 20)"           -> NEW_CONTENT (new diagrams)
-"30 New Quiz Questions (227 -> 257)"        -> NEW_CONTENT (new questions)
-"Quiz badge updated (227 -> 257)"           -> MAINTENANCE (badge sync)
-"Guide line count: 15,771 -> 16,293"        -> GROWTH_METRIC (growth)
-"Score: 4/5 - Docker Sandboxes"             -> RESEARCH (evaluation)
-"Fixed 14 -> 15 categories in landing"      -> FIX (correction)
-"README.md: Added Visual Reference to table" -> MAINTENANCE (nav update)
+"4 new ASCII diagrams (16 -> 20)"           -> NEW_CONTENT (nuevos diagramas)
+"30 New Quiz Questions (227 -> 257)"        -> NEW_CONTENT (nuevas preguntas)
+"Quiz badge updated (227 -> 257)"           -> MAINTENANCE (sincronización de badge)
+"Guide line count: 15,771 -> 16,293"        -> GROWTH_METRIC (crecimiento)
+"Score: 4/5 - Docker Sandboxes"             -> RESEARCH (evaluación)
+"Fixed 14 -> 15 categories in landing"      -> FIX (corrección)
+"README.md: Added Visual Reference to table" -> MAINTENANCE (actualización de navegación)
 ```
 
-## Scoring Algorithm
+## Algoritmo de puntuación
 
-For each entry, compute:
+Para cada entrada, calcular:
 
 ```
 score = (category_weight * 3)
@@ -112,31 +112,31 @@ score = (category_weight * 3)
       + (breaking * 2)
 ```
 
-| Factor | Value | Detection |
+| Factor | Valor | Detección |
 |--------|-------|-----------|
-| `category_weight` | 0-3 | From category table above |
-| `has_number` | 0 or 1 | Entry contains numeric change (`N -> M`, `+N lines`, `N new`) |
-| `named_source` | 0 or 1 | Entry credits a person or external source |
-| `new_file` | 0 or 1 | Entry mentions creating a new file (`NEW`, new `.md`) |
-| `impact_files` | 0-3 | Count of distinct files mentioned (capped at 3) |
-| `breaking` | 0 or 1 | Entry is under `### Breaking` or mentions breaking change |
+| `category_weight` | 0-3 | De la tabla de categorías anterior |
+| `has_number` | 0 o 1 | La entrada contiene un cambio numérico (`N -> M`, `+N lines`, `N new`) |
+| `named_source` | 0 o 1 | La entrada acredita a una persona o fuente externa |
+| `new_file` | 0 o 1 | La entrada menciona la creación de un nuevo archivo (`NEW`, nuevo `.md`) |
+| `impact_files` | 0-3 | Conteo de archivos distintos mencionados (tope en 3) |
+| `breaking` | 0 o 1 | La entrada está bajo `### Breaking` o menciona un cambio incompatible |
 
-### Score Interpretation
+### Interpretación de puntuación
 
-| Score | Action |
-|-------|--------|
-| 10+ | Lead highlight (hook line) |
-| 6-9 | Secondary highlight (bullet point) |
-| 3-5 | Include if space allows |
-| 0-2 | Skip (maintenance noise) |
+| Puntuación | Acción |
+|------------|--------|
+| 10+ | Destacado principal (línea gancho) |
+| 6-9 | Destacado secundario (viñeta) |
+| 3-5 | Incluir si hay espacio |
+| 0-2 | Omitir (ruido de mantenimiento) |
 
-Select top 3-4 entries by score. If all scores < 3, flag as "no social content recommended."
+Seleccionar las 3-4 mejores entradas por puntuación. Si todas las puntuaciones < 3, marcar como "no se recomienda contenido social."
 
-## Week Aggregation Rules
+## Reglas de agregación semanal
 
-When generating for a week with multiple versions:
+Al generar para una semana con múltiples versiones:
 
-1. Score all entries across all versions in the date range
-2. De-duplicate: if same topic appears in multiple versions, keep highest-scored one
-3. Prefix week output with version count: `X releases this week`
-4. Use date range in header, not individual version numbers
+1. Puntuar todas las entradas de todas las versiones en el rango de fechas
+2. Deduplicar: si el mismo tema aparece en múltiples versiones, conservar el de mayor puntuación
+3. Prefijo de la salida semanal con conteo de versiones: `X releases esta semana`
+4. Usar rango de fechas en el encabezado, no números de versión individuales

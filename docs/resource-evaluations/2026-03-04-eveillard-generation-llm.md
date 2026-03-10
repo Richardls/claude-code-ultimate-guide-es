@@ -1,76 +1,76 @@
-# Resource Evaluation: Mathieu Eveillard — "Génération LLM : sale temps pour les juniors"
+# Evaluación de Recurso: Mathieu Eveillard — "Génération LLM : sale temps pour les juniors"
 
-**Date**: 2026-03-04
-**Source**: LinkedIn post + https://www.mathieueveillard.com/blog/generation-llm
-**Type**: Opinion editorial (blog/LinkedIn)
-**Author**: Mathieu Eveillard — Software quality expert, France
-**Score**: 2/5
-
----
-
-## Summary
-
-Opinion piece arguing junior developers are not building foundational skills because they over-delegate to LLMs. Core thesis: you can't outsource the cognitive effort of learning. Responsibility for structured mentoring falls on experienced developers and organizations. "It works" is not sufficient — developers must understand architecture, modularization, and testing to use AI responsibly.
-
-Key claims:
-- Juniors use LLMs without the prerequisite knowledge to evaluate output quality
-- LLMs are neutral tools; the problem is the absence of method and architectural knowledge
-- Experienced developers and organizations must structure "compagnonnage" (apprenticeship) to transmit fundamentals
-- Architecture decisions (hexagonal, modularization) have no visible user impact but change everything about maintainability
+**Fecha**: 2026-03-04
+**Fuente**: Post de LinkedIn + https://www.mathieueveillard.com/blog/generation-llm
+**Tipo**: Editorial de opinión (blog/LinkedIn)
+**Autor**: Mathieu Eveillard — Experto en calidad de software, Francia
+**Puntuación**: 2/5
 
 ---
 
-## Score Justification
+## Resumen
 
-**2/5 — Does not integrate directly. Reveals a gap worth filling.**
+Artículo de opinión que argumenta que los desarrolladores junior no están construyendo habilidades fundamentales porque delegan demasiado a los LLMs. Tesis central: no puedes externalizar el esfuerzo cognitivo del aprendizaje. La responsabilidad de una mentoría estructurada recae en los desarrolladores experimentados y las organizaciones. "Funciona" no es suficiente — los desarrolladores deben entender arquitectura, modularización y testing para usar la IA de manera responsable.
 
-The article provides a narrative, opinion-based version of a diagnostic that the guide already covers with more rigor and data (Shen & Tamkin 2026, METR RCT, DORA). It validates our existing work but adds no research or actionable frameworks.
-
-What it *does* reveal: the guide had no section for tech leads or engineering managers responsible for structuring team-level learning. The article points at that gap without filling it.
-
----
-
-## Gap Identified → Action Taken
-
-**Gap**: `guide/learning-with-ai.md` was entirely written for individual developers. No content for the person responsible for onboarding policy, mentoring structure, or team-level AI governance.
-
-**Action**: Added new section "For Tech Leads & Engineering Managers" (§12) to `guide/learning-with-ai.md`, covering:
-- Structured onboarding (4-week model, not "here's your license")
-- Metrics for real growth vs. velocity
-- Three scalable mentoring models (pair rotations, architecture hot seat, collective CLAUDE.md ownership)
-- Team-level CLAUDE.md policy template
-- Warning signs at team level with specific responses
-- Quick checklist
-
-Research validated with Perplexity:
-- Create Future (2025): structured AI training raises junior savings from 14-42% to 35-65%
-- Stanford Digital Economy Study (2025): 22-25 age group employment down ~20% by July 2025
-- LeadDev (2025): tech CEO perspectives on structured junior development in AI teams
+Afirmaciones clave:
+- Los juniors usan LLMs sin el conocimiento previo necesario para evaluar la calidad de la salida
+- Los LLMs son herramientas neutrales; el problema es la ausencia de método y conocimiento arquitectónico
+- Los desarrolladores experimentados y las organizaciones deben estructurar el "compagnonnage" (aprendizaje) para transmitir los fundamentos
+- Las decisiones de arquitectura (hexagonal, modularización) no tienen impacto visible para el usuario pero cambian todo respecto a la mantenibilidad
 
 ---
 
-## What the Article Does NOT Cover
+## Justificación de la Puntuación
 
-- Scalability of compagnonnage past teams of 5-10
-- Empirical support for the labor market claims ("sale temps")
-- Any actionable framework (it's diagnostic, not prescriptive)
-- Team-level tooling or policy structures
+**2/5 — No se integra directamente. Revela una brecha que vale la pena llenar.**
+
+El artículo proporciona una versión narrativa y basada en opinión de un diagnóstico que la guía ya cubre con más rigor y datos (Shen & Tamkin 2026, METR RCT, DORA). Valida nuestro trabajo existente pero no agrega investigación ni frameworks accionables.
+
+Lo que *sí* revela: la guía no tenía una sección para tech leads o engineering managers responsables de estructurar el aprendizaje a nivel de equipo. El artículo apunta a esa brecha sin llenarla.
+
+---
+
+## Brecha Identificada → Acción Tomada
+
+**Brecha**: `guide/learning-with-ai.md` estaba escrito completamente para desarrolladores individuales. Sin contenido para la persona responsable de la política de onboarding, la estructura de mentoría o la gobernanza de IA a nivel de equipo.
+
+**Acción**: Se agregó nueva sección "For Tech Leads & Engineering Managers" (§12) a `guide/learning-with-ai.md`, cubriendo:
+- Onboarding estructurado (modelo de 4 semanas, no "aquí tienes tu licencia")
+- Métricas para crecimiento real vs. velocidad
+- Tres modelos de mentoría escalables (rotaciones de pair programming, architecture hot seat, ownership colectivo de CLAUDE.md)
+- Template de política de CLAUDE.md a nivel de equipo
+- Señales de alerta a nivel de equipo con respuestas específicas
+- Checklist rápida
+
+Investigación validada con Perplexity:
+- Create Future (2025): el entrenamiento estructurado en IA eleva los ahorros de juniors del 14-42% al 35-65%
+- Stanford Digital Economy Study (2025): empleo del grupo de edad 22-25 bajó ~20% para julio de 2025
+- LeadDev (2025): perspectivas de CTOs tech sobre desarrollo estructurado de juniors en equipos de IA
+
+---
+
+## Lo que el Artículo NO Cubre
+
+- Escalabilidad del compagnonnage más allá de equipos de 5-10
+- Respaldo empírico para las afirmaciones del mercado laboral ("sale temps")
+- Cualquier framework accionable (es diagnóstico, no prescriptivo)
+- Herramientas o estructuras de políticas a nivel de equipo
 
 ---
 
 ## Fact-Check
 
-| Claim | Status |
-|-------|--------|
-| LLMs at 20-40€/month | Plausible (Claude/GPT pricing 2026) |
-| "Loi de l'Instrument" reference | Correct (Maslow's Law of the Instrument) |
-| Article URL functional | SSL error during evaluation — content obtained via LinkedIn post |
-| Stats on junior skill degradation | Opinion-based, no study cited |
+| Afirmación | Estado |
+|------------|--------|
+| LLMs a 20-40€/mes | Plausible (precios de Claude/GPT 2026) |
+| Referencia a "Loi de l'Instrument" | Correcto (Ley del Instrumento de Maslow) |
+| URL del artículo funcional | Error SSL durante la evaluación — contenido obtenido vía post de LinkedIn |
+| Estadísticas sobre degradación de habilidades junior | Basado en opinión, ningún estudio citado |
 
 ---
 
-## Decision
+## Decisión
 
-**Do not cite this article as a primary source.** It could be mentioned as a practitioner voice in a section on organizational responsibility, but its anecdotal nature makes it weak compared to existing sources (Shen & Tamkin, METR, Borg et al.) already in the guide.
+**No citar este artículo como fuente primaria.** Podría mencionarse como voz de practicante en una sección sobre responsabilidad organizacional, pero su naturaleza anecdótica lo hace débil comparado con las fuentes existentes (Shen & Tamkin, METR, Borg et al.) que ya están en la guía.
 
-The real output of this evaluation was identifying and filling the team lead gap — not integrating the article itself.
+El verdadero resultado de esta evaluación fue identificar y llenar la brecha de team lead — no integrar el artículo en sí.

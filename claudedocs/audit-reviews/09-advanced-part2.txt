@@ -1,15 +1,15 @@
-PASS: Q09-015
-PASS: Q09-016
-PASS: Q09-017
-PASS: Q09-018
-PASS: Q09-019
-PASS: Q09-020
-PASS: Q09-021
-PASS: Q09-022
-PASS: Q09-023
-PASS: Q09-024
-PASS: Q09-025
-ISSUE: Q09-026 - [warning] FACTUAL_ACCURACY - Guide says ">10 occurrences = established" (line 5227) not ">10 occurrences", threshold should be "10+" or "≥10"
-PASS: Q09-027
-ISSUE: Q09-028 - [info] FACTUAL_ACCURACY - Guide references Osmani's article which mentions "comprehension debt" but doesn't explicitly define it as "Code you shipped but don't fully understand" - explanation is correct but attribution could be clearer
-ISSUE: Q09-029 - [critical] CORRECT_ANSWER - Guide quote says "I treat Claude.md as compounding memory: every mistake becomes a durable rule for the team" (line 12856) - the 4-step cycle explanation is NOT from Boris Cherny, it's an interpretation. The correct answer explains a process not explicitly stated in the guide.
+APROBADO: Q09-015
+APROBADO: Q09-016
+APROBADO: Q09-017
+APROBADO: Q09-018
+APROBADO: Q09-019
+APROBADO: Q09-020
+APROBADO: Q09-021
+APROBADO: Q09-022
+APROBADO: Q09-023
+APROBADO: Q09-024
+APROBADO: Q09-025
+PROBLEMA: Q09-026 - [advertencia] PRECISIÓN_FACTUAL - La guía dice ">10 ocurrencias = establecido" (línea 5227) no ">10 ocurrencias", el umbral debería ser "10+" o ">=10"
+APROBADO: Q09-027
+PROBLEMA: Q09-028 - [info] PRECISIÓN_FACTUAL - La guía hace referencia al artículo de Osmani que menciona "deuda de comprensión" pero no la define explícitamente como "Código que enviaste pero que no comprendes completamente" - la explicación es correcta pero la atribución podría ser más clara
+PROBLEMA: Q09-029 - [crítico] RESPUESTA_CORRECTA - La cita de la guía dice "Trato Claude.md como memoria acumulativa: cada error se convierte en una regla duradera para el equipo" (línea 12856) - la explicación del ciclo de 4 pasos NO es de Boris Cherny, es una interpretación. La respuesta correcta explica un proceso no declarado explícitamente en la guía.

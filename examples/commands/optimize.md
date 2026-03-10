@@ -1,35 +1,35 @@
 ---
 name: optimize
-description: "Analyze and suggest performance improvements for code, queries, or systems"
+description: "Analizar y sugerir mejoras de rendimiento para código, consultas o sistemas"
 ---
 
-# Performance Optimizer
+# Optimizador de Rendimiento
 
-Analyze and suggest performance improvements for code, queries, or systems.
+Analiza y sugiere mejoras de rendimiento para código, consultas o sistemas.
 
-## Purpose
+## Propósito
 
-Identify optimization opportunities:
-- Runtime performance bottlenecks
-- Memory usage issues
-- Database query inefficiencies
-- Bundle size problems
-- Algorithm complexity
+Identificar oportunidades de optimización:
+- Cuellos de botella en rendimiento de ejecución
+- Problemas de uso de memoria
+- Ineficiencias en consultas de base de datos
+- Problemas de tamaño de bundle
+- Complejidad algorítmica
 
-## Instructions
+## Instrucciones
 
-### Step 1: Scope Identification
+### Paso 1: Identificación del Alcance
 
-Determine optimization target:
-- **Function**: Single function performance
-- **Module**: Related functions/classes
-- **Query**: Database query optimization
-- **Bundle**: Frontend bundle analysis
-- **System**: Architecture-level optimization
+Determinar el objetivo de optimización:
+- **Function**: Rendimiento de una sola función
+- **Module**: Funciones/clases relacionadas
+- **Query**: Optimización de consultas de base de datos
+- **Bundle**: Análisis de bundle del frontend
+- **System**: Optimización a nivel de arquitectura
 
-### Step 2: Performance Analysis
+### Paso 2: Análisis de Rendimiento
 
-#### Runtime Analysis
+#### Análisis de Ejecución
 
 ```bash
 # Find potentially slow patterns
@@ -42,7 +42,7 @@ grep -rn "for.*for\|\.forEach.*\.forEach\|\.map.*\.map" --include="*.{ts,js}" . 
 grep -rn "readFileSync\|writeFileSync\|execSync" --include="*.{ts,js}" . | head -10
 ```
 
-#### Memory Analysis
+#### Análisis de Memoria
 
 ```bash
 # Large array operations
@@ -52,7 +52,7 @@ grep -rn "new Array\|Array\.from\|\.concat\|spread" --include="*.{ts,js}" . | he
 grep -rn "addEventListener\|setInterval\|setTimeout" --include="*.{ts,js}" . | head -10
 ```
 
-#### Database Query Analysis
+#### Análisis de Consultas de Base de Datos
 
 ```bash
 # N+1 query patterns
@@ -62,7 +62,7 @@ grep -rn "await.*find\|await.*query" --include="*.{ts,js}" . | head -15
 grep -rn "WHERE\|ORDER BY\|GROUP BY" --include="*.{ts,js,sql}" . | head -15
 ```
 
-#### Bundle Analysis
+#### Análisis de Bundle
 
 ```bash
 # Check bundle size (if applicable)
@@ -72,37 +72,37 @@ grep -rn "WHERE\|ORDER BY\|GROUP BY" --include="*.{ts,js,sql}" . | head -15
 [ -f "package.json" ] && cat package.json | jq '.dependencies | keys[]' | head -20
 ```
 
-### Step 3: Prioritization
+### Paso 3: Priorización
 
-Rank findings by:
-1. **Impact**: How much will this improve performance?
-2. **Effort**: How hard is the fix?
-3. **Risk**: What could break?
+Clasificar hallazgos por:
+1. **Impacto**: ¿Cuánto mejorará el rendimiento?
+2. **Esfuerzo**: ¿Qué tan difícil es la corrección?
+3. **Riesgo**: ¿Qué podría romperse?
 
-## Output Format
+## Formato de Salida
 
 ---
 
-### ⚡ Performance Analysis
+### ⚡ Análisis de Rendimiento
 
-**Target**: [file/module/system]
-**Analysis Date**: [timestamp]
+**Objetivo**: [archivo/módulo/sistema]
+**Fecha de Análisis**: [timestamp]
 
-### 📊 Current Metrics (if measurable)
+### 📊 Métricas Actuales (si son medibles)
 
-| Metric | Current | Target | Gap |
-|--------|---------|--------|-----|
-| Response time | Xms | <Yms | -Z% needed |
-| Memory usage | XMB | <YMB | -Z% needed |
-| Bundle size | XKB | <YKB | -Z% needed |
+| Métrica | Actual | Objetivo | Brecha |
+|---------|--------|----------|--------|
+| Tiempo de respuesta | Xms | <Yms | -Z% necesario |
+| Uso de memoria | XMB | <YMB | -Z% necesario |
+| Tamaño de bundle | XKB | <YKB | -Z% necesario |
 
-### 🔴 Critical Issues
+### 🔴 Problemas Críticos
 
-#### 1. [Issue Title] - [Location]
+#### 1. [Título del Problema] - [Ubicación]
 
-**Problem**: [What's slow and why]
+**Problema**: [Qué es lento y por qué]
 
-**Current**:
+**Actual**:
 ```typescript
 // O(n²) - nested loops
 users.forEach(user => {
@@ -112,7 +112,7 @@ users.forEach(user => {
 });
 ```
 
-**Optimized**:
+**Optimizado**:
 ```typescript
 // O(n) - Map lookup
 const permMap = new Map(permissions.map(p => [p.userId, p]));
@@ -122,101 +122,101 @@ users.forEach(user => {
 });
 ```
 
-**Impact**: ~10x faster for 1000 users
-**Effort**: Low (5 min)
-**Risk**: Low
+**Impacto**: ~10x más rápido para 1000 usuarios
+**Esfuerzo**: Bajo (5 min)
+**Riesgo**: Bajo
 
-### 🟠 High Priority
+### 🟠 Prioridad Alta
 
-| Issue | Location | Impact | Effort |
-|-------|----------|--------|--------|
-| [description] | file:line | [estimate] | [time] |
+| Problema | Ubicación | Impacto | Esfuerzo |
+|----------|-----------|---------|----------|
+| [descripción] | file:line | [estimación] | [tiempo] |
 
-### 🟡 Medium Priority
+### 🟡 Prioridad Media
 
-| Issue | Location | Impact | Effort |
-|-------|----------|--------|--------|
-| [description] | file:line | [estimate] | [time] |
+| Problema | Ubicación | Impacto | Esfuerzo |
+|----------|-----------|---------|----------|
+| [descripción] | file:line | [estimación] | [tiempo] |
 
-### 💡 Quick Wins
+### 💡 Victorias Rápidas
 
-1. [Small change with good impact]
-2. [Another quick optimization]
-3. [Low-hanging fruit]
+1. [Cambio pequeño con buen impacto]
+2. [Otra optimización rápida]
+3. [Fruta al alcance de la mano]
 
-### 📈 Optimization Roadmap
+### 📈 Hoja de Ruta de Optimización
 
 ```
-Week 1: Critical fixes (items 1-3)
-Week 2: High priority (items 4-6)
-Week 3: Measure and validate improvements
+Semana 1: Correcciones críticas (elementos 1-3)
+Semana 2: Prioridad alta (elementos 4-6)
+Semana 3: Medir y validar mejoras
 ```
 
 ---
 
-## Common Patterns
+## Patrones Comunes
 
-### Array Operations
+### Operaciones con Arrays
 
-| Pattern | Issue | Fix |
-|---------|-------|-----|
-| `arr.filter().map()` | Two iterations | Single `reduce()` or `flatMap()` |
-| `arr.find()` in loop | O(n²) | Build Map/Set first |
-| `[...arr1, ...arr2]` | Memory allocation | `arr1.concat(arr2)` or push |
+| Patrón | Problema | Solución |
+|--------|----------|----------|
+| `arr.filter().map()` | Dos iteraciones | Un solo `reduce()` o `flatMap()` |
+| `arr.find()` en bucle | O(n²) | Construir Map/Set primero |
+| `[...arr1, ...arr2]` | Asignación de memoria | `arr1.concat(arr2)` o push |
 
-### Database
+### Base de Datos
 
-| Pattern | Issue | Fix |
-|---------|-------|-----|
-| Loop with await | N+1 queries | Batch query with `IN` |
-| `SELECT *` | Over-fetching | Select only needed columns |
-| Missing WHERE index | Full table scan | Add composite index |
+| Patrón | Problema | Solución |
+|--------|----------|----------|
+| Loop con await | Consultas N+1 | Consulta por lotes con `IN` |
+| `SELECT *` | Sobre-carga de datos | Seleccionar solo columnas necesarias |
+| WHERE sin índice | Escaneo completo de tabla | Agregar índice compuesto |
 
 ### React/Frontend
 
-| Pattern | Issue | Fix |
-|---------|-------|-----|
-| Inline functions in JSX | Re-renders | `useCallback` |
-| Large list rendering | DOM thrashing | Virtualization |
-| Unoptimized images | Slow LCP | Next/Image, lazy loading |
+| Patrón | Problema | Solución |
+|--------|----------|----------|
+| Funciones inline en JSX | Re-renderizados | `useCallback` |
+| Renderizado de listas grandes | Saturación del DOM | Virtualización |
+| Imágenes sin optimizar | LCP lento | Next/Image, lazy loading |
 
 ### Node.js
 
-| Pattern | Issue | Fix |
-|---------|-------|-----|
-| Sync file operations | Blocks event loop | Async alternatives |
-| JSON.parse large files | Memory spike | Streaming parser |
-| No connection pooling | Connection overhead | Pool with pg-pool, etc. |
+| Patrón | Problema | Solución |
+|--------|----------|----------|
+| Operaciones sync de archivos | Bloquea el event loop | Alternativas async |
+| JSON.parse de archivos grandes | Pico de memoria | Parser con streaming |
+| Sin connection pooling | Overhead de conexiones | Pool con pg-pool, etc. |
 
-## Usage
+## Uso
 
-**Analyze specific file:**
+**Analizar archivo específico:**
 ```
 /optimize src/services/user.ts
 ```
 
-**Focus on specific area:**
+**Enfocarse en un área específica:**
 ```
 /optimize --queries src/repositories/
 /optimize --bundle
 /optimize --memory src/workers/
 ```
 
-**With target metrics:**
+**Con métricas objetivo:**
 ```
 /optimize --target=100ms src/api/search.ts
 ```
 
-**Quick scan:**
+**Escaneo rápido:**
 ```
 /optimize --quick
 ```
 
-## Notes
+## Notas
 
-- Measurements beat assumptions: profile before optimizing
-- Premature optimization is the root of all evil (Knuth)
-- Focus on hot paths: optimize what runs often
-- Consider trade-offs: speed vs readability vs maintainability
+- Las mediciones superan a las suposiciones: haz profiling antes de optimizar
+- La optimización prematura es la raíz de todo mal (Knuth)
+- Enfócate en las rutas calientes: optimiza lo que se ejecuta con frecuencia
+- Considera las compensaciones: velocidad vs legibilidad vs mantenibilidad
 
 $ARGUMENTS

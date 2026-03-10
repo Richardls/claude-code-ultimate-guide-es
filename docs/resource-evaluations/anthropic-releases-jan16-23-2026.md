@@ -1,31 +1,31 @@
-# Résumé hebdomadaire des releases et annonces Anthropic (16-23 janvier 2026)
+# Resumen semanal de releases y anuncios de Anthropic (16-23 de enero de 2026)
 
-**Période couverte :** 16 janvier - 23 janvier 2026
-**Date d'évaluation :** 24 janvier 2026
-**Évaluateur :** Claude Code Ultimate Guide
-
----
-
-## Vue d'ensemble
-
-Cette semaine a marqué des avancées significatives pour Anthropic, avec des déploiements majeurs d'outils produit et une publication de gouvernance AI de grande envergure.
+**Período cubierto:** 16 de enero - 23 de enero de 2026
+**Fecha de evaluación:** 24 de enero de 2026
+**Evaluador:** Claude Code Ultimate Guide
 
 ---
 
-## 1. Claude's Constitution – Révision majeure
+## Vista general
 
-**Date :** 21 janvier 2026
-**Type :** Annonce / Document de gouvernance
+Esta semana marcó avances significativos para Anthropic, con despliegues importantes de herramientas de producto y una publicación de gobernanza de IA de gran envergadura.
+
+---
+
+## 1. Claude's Constitution -- Revisión mayor
+
+**Fecha:** 21 de enero de 2026
+**Tipo:** Anuncio / Documento de gobernanza
 
 ### Highlights
 
-- Publication d'une nouvelle constitution pour Claude, repositionnée comme document de gouvernance pour guider les comportements du modèle à travers toutes les versions futures
-- Structure révisée passant de principes énumérés à une approche narrative détaillée expliquant le "pourquoi" derrière chaque directive, favorisant la généralisation plutôt que l'application mécanique de règles
-- Quatre priorités hiérarchisées : sécurité générale → éthique large → conformité aux guidelines d'Anthropic → utilité genuine
-- Document publié en libre accès (licence CC0 1.0), destiné à être versé à futurs modèles et mis à jour itérativement
-- Sections clés : Helpfulness, Claude's Ethics, Anthropic's Guidelines, Being Broadly Safe, Claude's Nature (incluant réflexions sur la conscience potentielle de Claude)
+- Publicación de una nueva constitución para Claude, reposicionada como documento de gobernanza para guiar los comportamientos del modelo a través de todas las versiones futuras
+- Estructura revisada pasando de principios enumerados a un enfoque narrativo detallado que explica el "por qué" detrás de cada directiva, favoreciendo la generalización en lugar de la aplicación mecánica de reglas
+- Cuatro prioridades jerarquizadas: seguridad general → ética amplia → conformidad con las guidelines de Anthropic → utilidad genuina
+- Documento publicado en acceso libre (licencia CC0 1.0), destinado a ser integrado en futuros modelos y actualizado iterativamente
+- Secciones clave: Helpfulness, Claude's Ethics, Anthropic's Guidelines, Being Broadly Safe, Claude's Nature (incluyendo reflexiones sobre la consciencia potencial de Claude)
 
-### Sources
+### Fuentes
 
 - https://www.anthropic.com/news/claude-new-constitution
 - https://www-cdn.anthropic.com/f83650a21e480136866a3f504deb76e346f689d4/claudes-constitution.pdf
@@ -33,55 +33,55 @@ Cette semaine a marqué des avancées significatives pour Anthropic, avec des d�
 
 ---
 
-## 2. Claude Code – Mises à jour produit
+## 2. Claude Code -- Actualizaciones de producto
 
-**Dates :** 9-22 janvier 2026
-**Type :** Releases produit
-**Versions couvertes :** 2.1.9 à 2.1.17
+**Fechas:** 9-22 de enero de 2026
+**Tipo:** Releases de producto
+**Versiones cubiertas:** 2.1.9 a 2.1.17
 
-### Features clés par version
+### Features clave por versión
 
-**Version 2.1.17 (22 janvier)**
-- Correction de crash sur processeurs sans support AVX
+**Versión 2.1.17 (22 de enero)**
+- Corrección de crash en procesadores sin soporte AVX
 
-**Version 2.1.16 (22 janvier)**
-- Système de gestion des tâches avec suivi des dépendances
-- Gestion native des plugins VSCode
-- Reprise des sessions OAuth distantes
+**Versión 2.1.16 (22 de enero)**
+- Sistema de gestión de tareas con seguimiento de dependencias
+- Gestión nativa de plugins de VSCode
+- Reanudación de sesiones OAuth remotas
 
-**Version 2.1.15 (21 janvier)**
-- Amélioration de performance UI avec React Compiler
-- Dépréciation notifications pour npm install
+**Versión 2.1.15 (21 de enero)**
+- Mejora de rendimiento de UI con React Compiler
+- Notificación de depreciación para npm install
 
-**Version 2.1.14 (20 janvier)**
-- Autocomplete bash historique avec syntaxe bang
-- Recherche dans plugins
-- Épinglage aux versions git spécifiques
+**Versión 2.1.14 (20 de enero)**
+- Autocompletado de historial bash con sintaxis bang
+- Búsqueda en plugins
+- Fijación a versiones git específicas
 
-**Version 2.1.9 (16 janvier)**
-- Auto-seuil MCP configurable avec syntaxe auto:N
-- Support PreToolUse hooks avancé
-- Variable d'environnement CLAUDE_SESSION_ID
+**Versión 2.1.9 (16 de enero)**
+- Auto-umbral MCP configurable con sintaxis auto:N
+- Soporte avanzado de PreToolUse hooks
+- Variable de entorno CLAUDE_SESSION_ID
 
-**Versions 2.1.6-2.1.7 (13-14 janvier)**
-- Recherche config améliorée
-- Statistiques filtrées stats 7/30 jours
-- Attributs session URL pour commits et PRs
+**Versiones 2.1.6-2.1.7 (13-14 de enero)**
+- Búsqueda de configuración mejorada
+- Estadísticas filtradas 7/30 días
+- Atributos de sesión URL para commits y PRs
 
 ### Breaking Changes
 
-- **Dépréciation npm install** → Transition recommandée vers `claude install` ou installations natives
-- **Migration URLs OAuth** → console.anthropic.com devient platform.claude.com
-- **Suppression @-mention MCP** → Utiliser `/mcp enable <name>` à la place
+- **Depreciación de npm install** → Transición recomendada hacia `claude install` o instalaciones nativas
+- **Migración de URLs OAuth** → console.anthropic.com se convierte en platform.claude.com
+- **Eliminación de @-mention MCP** → Usar `/mcp enable <name>` en su lugar
 
-### Améliorations sécurité/stabilité
+### Mejoras de seguridad/estabilidad
 
-- Correction vulnérabilité permissive sur règles wildcard dans commands shell
-- Fix fuite mémoire tree-sitter et accumulation WASM sur sessions longues
-- Correction command injection risk en parsing bash
-- Augmentation timeout hooks d'outils : 60s → 10 minutes
+- Corrección de vulnerabilidad permisiva en reglas wildcard de comandos shell
+- Fix de fuga de memoria de tree-sitter y acumulación WASM en sesiones largas
+- Corrección de riesgo de inyección de comandos en el parsing de bash
+- Aumento de timeout de hooks de herramientas: 60s → 10 minutos
 
-### Sources
+### Fuentes
 
 - https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md
 - https://www.gradually.ai/en/changelogs/claude-code/
@@ -89,102 +89,102 @@ Cette semaine a marqué des avancées significatives pour Anthropic, avec des d�
 
 ---
 
-## 3. Cowork – Expansion du preview
+## 3. Cowork -- Expansión del preview
 
-**Dates :** 12 et 16 janvier 2026
-**Type :** Feature release (research preview)
+**Fechas:** 12 y 16 de enero de 2026
+**Tipo:** Feature release (research preview)
 
 ### Highlights
 
-**12 janvier**
-- Lancement du preview Cowork sur Claude Desktop (macOS uniquement) pour plans Max
-- Apporte les capacités agentic de Claude Code au travail de connaissance non-codé via VM isolée locale
+**12 de enero**
+- Lanzamiento del preview de Cowork en Claude Desktop (solo macOS) para planes Max
+- Trae las capacidades agénticas de Claude Code al trabajo de conocimiento no codificado vía VM aislada local
 
-**16 janvier**
-- Expansion du preview aux plans Pro sur Claude Desktop (macOS)
-- Intégration MCP locale complète et accès aux fichiers locaux via machine virtuelle
+**16 de enero**
+- Expansión del preview a planes Pro en Claude Desktop (macOS)
+- Integración MCP local completa y acceso a archivos locales vía máquina virtual
 
-### Sources
+### Fuentes
 
 - https://support.claude.com/en/articles/12138966-release-notes
 - https://fortune.com/2026/01/13/anthropic-claude-cowork-ai-agent-file-managing-threaten-startups/
 
 ---
 
-## 4. Claude Desktop & Plans – Mises à jour d'accès
+## 4. Claude Desktop & Plans -- Actualizaciones de acceso
 
-**Date :** 16 janvier 2026
-**Type :** Mise à jour business/pricing
+**Fecha:** 16 de enero de 2026
+**Tipo:** Actualización de negocio/precios
 
 ### Highlights
 
-**Claude Code sur Team plans**
-- Ajout de Claude Code à tous les sièges Standard des plans Team
-- Démocratisation de l'accès aux outils de codage agentic
+**Claude Code en planes Team**
+- Adición de Claude Code a todos los asientos Standard de los planes Team
+- Democratización del acceso a herramientas de codificación agéntica
 
-**Opus 4 et 4.1 dépréciés**
-- Suppression des modèles Opus 4 et 4.1 des sélecteurs de modèles Claude et Claude Code
-- Migration recommandée vers Opus 4.5 (performance améliorée à 1/3 du coût)
+**Opus 4 y 4.1 depreciados**
+- Eliminación de los modelos Opus 4 y 4.1 de los selectores de modelos de Claude y Claude Code
+- Migración recomendada hacia Opus 4.5 (rendimiento mejorado a 1/3 del costo)
 
 ### Breaking Changes
 
-- Dépréciation totale Opus 4/4.1 – clients doivent basculer vers Opus 4.5 ou versions anciennes via External Researcher Access Program
+- Depreciación total de Opus 4/4.1 -- los clientes deben migrar a Opus 4.5 o versiones anteriores vía External Researcher Access Program
 
-### Sources
+### Fuentes
 
 - https://support.claude.com/en/articles/12138966-release-notes
 
 ---
 
-## 5. Claude Mobile – Santé & données
+## 5. Claude Mobile -- Salud y datos
 
-**Date :** 12 janvier 2026
-**Type :** Feature release
+**Fecha:** 12 de enero de 2026
+**Tipo:** Feature release
 
 ### Highlights
 
 **Health & Fitness Analytics**
-- Claude peut désormais lire et analyser données de santé/fitness sur iOS et Android (plans Pro/Max, US uniquement)
-- Génération native de graphiques d'insights sur tendances activité, sommeil, etc.
-- Intégrations bêta : HealthEx, Function, Apple Health, Android Health Connect
+- Claude ahora puede leer y analizar datos de salud/fitness en iOS y Android (planes Pro/Max, solo EE.UU.)
+- Generación nativa de gráficos de insights sobre tendencias de actividad, sueño, etc.
+- Integraciones beta: HealthEx, Function, Apple Health, Android Health Connect
 
 **HIPAA-ready Enterprise Plans**
-- Nouvelle option pour organisations souhaitant traiter protected health information (PHI)
+- Nueva opción para organizaciones que desean procesar protected health information (PHI)
 
-### Sources
+### Fuentes
 
 - https://support.claude.com/en/articles/12138966-release-notes
 
 ---
 
-## 6. Anthropic SDK pour Python
+## 6. Anthropic SDK para Python
 
-**Dernière version stable :** v0.72.0 (28 octobre 2025)
+**Última versión estable:** v0.72.0 (28 de octubre de 2025)
 
-**Remarque :** Aucune release Python SDK détectée cette semaine. Dernière version en date ajoute support context management (clearing thinking blocks).
+**Nota:** No se detectó ninguna release del Python SDK esta semana. La última versión agrega soporte de context management (clearing thinking blocks).
 
-### Sources
+### Fuentes
 
 - https://github.com/anthropics/anthropic-sdk-python/releases
 
 ---
 
-## Tableau récapitulatif des breaking changes
+## Tabla recapitulativa de breaking changes
 
-| Feature | Breaking Change | Migration |
+| Feature | Breaking Change | Migración |
 |---------|-----------------|-----------|
-| Claude Code npm | Dépréciation npm install | Utiliser claude install ou native installer |
-| Opus 4 et 4.1 | Suppression sélecteurs modèles | Upgrader vers Opus 4.5 ou External Researcher Program |
-| Console URLs | Migration console.anthropic.com | Utiliser platform.claude.com |
-| MCP @-mention | Suppression @-mention MCP servers | Utiliser /mcp enable name |
-| Bash permission rules | Wildcard matching stricte | Réviser rules selon documentation |
-| Hooks timeout | 60s → 10 minutes | Scripts long-running tolèrent maintenant davantage |
+| Claude Code npm | Depreciación de npm install | Usar claude install o instalador nativo |
+| Opus 4 y 4.1 | Eliminación de selectores de modelos | Actualizar a Opus 4.5 o External Researcher Program |
+| URLs de Console | Migración de console.anthropic.com | Usar platform.claude.com |
+| MCP @-mention | Eliminación de @-mention de servidores MCP | Usar /mcp enable name |
+| Reglas de permisos bash | Matching de wildcard estricto | Revisar reglas según documentación |
+| Timeout de hooks | 60s → 10 minutos | Los scripts de ejecución larga ahora toleran más tiempo |
 
 ---
 
-## Ressources officielles
+## Recursos oficiales
 
-| Source | URL |
+| Fuente | URL |
 |--------|-----|
 | Blog Anthropic News | https://www.anthropic.com/news |
 | Claude Release Notes | https://support.claude.com/en/articles/12138966-release-notes |
@@ -195,6 +195,6 @@ Cette semaine a marqué des avancées significatives pour Anthropic, avec des d�
 
 ---
 
-## Verdict
+## Veredicto
 
-Semaine dense centrée sur stabilité (fixes sécurité, mémoire), expansion produit (Cowork, health), et transparence gouvernance (Constitution Claude). Aucun breaking change critique mais attention requise sur dépréciations Opus 4/npm.
+Semana densa centrada en estabilidad (fixes de seguridad, memoria), expansión de producto (Cowork, salud) y transparencia de gobernanza (Constitución de Claude). Ningún breaking change crítico pero se requiere atención en las depreciaciones de Opus 4/npm.

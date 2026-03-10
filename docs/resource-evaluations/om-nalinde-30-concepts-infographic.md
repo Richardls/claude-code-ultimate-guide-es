@@ -1,167 +1,167 @@
-# Resource Evaluation: "30 Claude Code Concepts" - Om Nalinde (LinkedIn)
+# Evaluación de Recurso: "30 Claude Code Concepts" - Om Nalinde (LinkedIn)
 
 **URL**: https://www.linkedin.com/posts/that-aum_if-youre-just-getting-started-with-claude-activity-7425498761629601792-nyO6
-**Date de publication**: 6 février 2026
-**Auteur**: Om Nalinde (LinkedIn)
-**Format**: Infographic visuelle (30 cartes, grid 5x6)
-**Engagement**: 731 likes, 61 commentaires
-**Date d'évaluation**: 9 février 2026
+**Fecha de publicación**: 6 de febrero de 2026
+**Autor**: Om Nalinde (LinkedIn)
+**Formato**: Infografía visual (30 tarjetas, grilla 5x6)
+**Engagement**: 731 likes, 61 comentarios
+**Fecha de evaluación**: 9 de febrero de 2026
 
 ---
 
-## Score: 2/5 (Marginal)
+## Puntuación: 2/5 (Marginal)
 
-**Justification**: Glossaire visuel de 30 concepts Claude Code sans profondeur technique. Le guide couvre déjà 22/30 concepts en détail. Aucune information nouvelle intégrable, aucun code, aucun workflow. Erreur factuelle sur "Slack Integration". Auteur non vérifié techniquement.
+**Justificación**: Glosario visual de 30 conceptos de Claude Code sin profundidad técnica. La guía ya cubre 22/30 conceptos en detalle. Ninguna información nueva integrable, ningún código, ningún flujo de trabajo. Error factual sobre "Slack Integration". Autor no verificado técnicamente.
 
 ---
 
-## Résumé du contenu
+## Resumen del contenido
 
-- Infographic "cheat sheet" listant 30 concepts en 5 catégories:
+- Infografía tipo "cheat sheet" que lista 30 conceptos en 5 categorías:
   - **Core** (6): Claude Code, CLI, CLAUDE.md, Context, Compaction, Checkpoints
   - **Configuration** (6): Permissions, MCP, Tool Use, Commands, Plan Mode, Background Tasks
   - **Extensibility** (6): Subagents, Hooks, Skills, Plugins, Agent SDK, Worktrees
   - **Integration** (6): VS Code, JetBrains, GitHub Actions, Chrome, Slack, Headless
   - **Features** (6): Inline Diffs, @Mentions, LSP, Model Selection, Ultrathink, Settings
-- Chaque concept = 1 titre + 1 description d'une ligne (~15 mots)
-- Post texte promet un guide "100 Pro Hacks" à venir
-- Format visuel attrayant, zéro code, zéro profondeur technique
+- Cada concepto = 1 título + 1 descripción de una línea (~15 palabras)
+- El texto del post promete una guía "100 Pro Hacks" próximamente
+- Formato visual atractivo, cero código, cero profundidad técnica
 
 ---
 
-## Comparatif avec le guide
+## Comparativo con la guía
 
-| Concept | Infographic | Guide actuel | Gap? |
-|---------|-------------|--------------|------|
-| **Core (6)** | 1 ligne/concept | Sections dédiées (centaines de lignes) | ❌ |
-| **Configuration (6)** | 1 ligne/concept | Sections dédiées + exemples | ❌ |
-| **Extensibility (6)** | 1 ligne/concept | Sections dédiées + templates | ❌ |
-| **Background Tasks** | 1 ligne | Références dispersées, pas de section | ✅ PARTIAL |
-| **Agent SDK** | 1 ligne | Mention Xcode uniquement | ✅ PARTIAL |
-| **VS Code/JetBrains** | 1 ligne chacun | 5-6 lignes chacun | ✅ PARTIAL |
-| **Chrome** | 1 ligne | 1 ligne | ❌ |
-| **Slack** | 1 ligne | ABSENT (mais info inexacte) | ⚠️ |
-| **Headless** | 1 ligne | Bien documenté | ❌ |
-| **LSP Support** | 1 ligne | BARELY mentionné | ✅ PARTIAL |
-| **@Mentions** | 1 ligne | Présent dans tables, pas de section | ✅ PARTIAL |
-| **Inline Diffs** | 1 ligne | BARELY mentionné | ✅ PARTIAL |
-| **Worktrees/Ultrathink/Settings** | 1 ligne chacun | Bien documentés | ❌ |
+| Concepto | Infografía | Guía actual | ¿Brecha? |
+|----------|------------|-------------|----------|
+| **Core (6)** | 1 línea/concepto | Secciones dedicadas (cientos de líneas) | ❌ |
+| **Configuration (6)** | 1 línea/concepto | Secciones dedicadas + ejemplos | ❌ |
+| **Extensibility (6)** | 1 línea/concepto | Secciones dedicadas + plantillas | ❌ |
+| **Background Tasks** | 1 línea | Referencias dispersas, sin sección dedicada | ✅ PARCIAL |
+| **Agent SDK** | 1 línea | Mención solo de Xcode | ✅ PARCIAL |
+| **VS Code/JetBrains** | 1 línea cada uno | 5-6 líneas cada uno | ✅ PARCIAL |
+| **Chrome** | 1 línea | 1 línea | ❌ |
+| **Slack** | 1 línea | AUSENTE (pero información inexacta) | ⚠️ |
+| **Headless** | 1 línea | Bien documentado | ❌ |
+| **LSP Support** | 1 línea | APENAS mencionado | ✅ PARCIAL |
+| **@Mentions** | 1 línea | Presente en tablas, sin sección dedicada | ✅ PARCIAL |
+| **Inline Diffs** | 1 línea | APENAS mencionado | ✅ PARCIAL |
+| **Worktrees/Ultrathink/Settings** | 1 línea cada uno | Bien documentados | ❌ |
 
-**Couverture**: 22/30 concepts déjà bien documentés dans le guide.
+**Cobertura**: 22/30 conceptos ya bien documentados en la guía.
 
 ---
 
-## Fact-Check
+## Verificación de Hechos
 
-| Affirmation | Vérifiée? | Source |
-|-------------|-----------|--------|
+| Afirmación | ¿Verificada? | Fuente |
+|------------|-------------|--------|
 | "Claude in Chrome - Browser extension for live debugging" | ✅ | v2.0.72 Beta (claude-code-releases.yaml:313) |
-| "Slack Integration - Mention Claude in Slack for PRs" | ❌ **INEXACT** | MCP server Slack existe (v2.1.13) mais PAS de feature native "@claude dans Slack". L'infographic confond MCP server avec integration native type GitHub. |
-| "Agent SDK - Dev toolkit to build custom agents" | ✅ | Produit Anthropic séparé (TypeScript/Python), distinct de Claude Code |
-| "Plugins - Bundled packages you can install" | ✅ | Plugin system documenté (v2.1.x) |
-| "Background Tasks - Long-running processes" | ✅ | Feature existante (Ctrl+B, /tasks) |
-| "LSP Support - Go-to-definition, find references" | ✅ | Ajouté dans v2.0.74 (releases:328) |
-| "Inline Diffs - Visual side-by-side display" | ✅ | Feature IDE extensions |
+| "Slack Integration - Mention Claude in Slack for PRs" | ❌ **INEXACTO** | El servidor MCP de Slack existe (v2.1.13) pero NO hay una feature nativa "@claude en Slack". La infografía confunde servidor MCP con integración nativa tipo GitHub. |
+| "Agent SDK - Dev toolkit to build custom agents" | ✅ | Producto separado de Anthropic (TypeScript/Python), distinto de Claude Code |
+| "Plugins - Bundled packages you can install" | ✅ | Sistema de plugins documentado (v2.1.x) |
+| "Background Tasks - Long-running processes" | ✅ | Feature existente (Ctrl+B, /tasks) |
+| "LSP Support - Go-to-definition, find references" | ✅ | Agregado en v2.0.74 (releases:328) |
+| "Inline Diffs - Visual side-by-side display" | ✅ | Feature de extensiones IDE |
 
-**Erreur factuelle**: "Slack Integration" tel que décrit n'existe pas dans Claude Code. Il existe un MCP server Slack (OAuth, channels), mais ce n'est PAS la même chose qu'une intégration native permettant de "@claude" dans Slack pour des PRs.
-
----
-
-## Valeur ajoutée
-
-**Pour utilisateurs débutants**:
-- Format visuel attrayant comme point d'entrée
-- Liste des 30 concepts principaux en un coup d'œil
-- Peut servir de checklist "ai-je exploré ce concept?"
-
-**Pour le guide**:
-- ❌ Aucune information technique nouvelle
-- ❌ Aucun code, workflow, ou exemple intégrable
-- ❌ Profondeur nulle (1 ligne par concept)
-- ⚠️ Erreur factuelle sur Slack réduit la crédibilité
-
-**Gaps identifiés** (indépendants de cette ressource):
-
-L'analyse a révélé 8 concepts sous-couverts dans le guide:
-
-| # | Gap | Priorité | Justification |
-|---|-----|----------|---------------|
-| 1 | Background Tasks (section dédiée) | **Haute** | Feature officielle, références dispersées, aucune section dédiée |
-| 2 | IDE Extensions (VS Code + JetBrains) | **Haute** | 5-6 lignes chacun pour des surfaces d'intégration majeures |
-| 3 | LSP Support | **Moyenne** | Feature v2.0.74, pas de section dans le guide |
-| 4 | Agent SDK | **Moyenne** | Produit séparé, mérite clarification vs Claude Code |
-| 5 | @Mentions (@path) | **Moyenne** | Présent dans tables mais pas de section dédiée |
-| 6 | Claude in Chrome | **Moyenne** | Beta v2.0.72, 1 seule ligne dans le guide |
-| 7 | Inline Diffs | **Basse** | Feature UI implicite, pas critique |
-| 8 | GitHub @claude mentions | **Basse** | Feature distincte du CI/CD headless déjà documenté |
-
-**Note**: Ces gaps sont des **lacunes du guide à traiter séparément**, pas de la valeur apportée par cette infographic.
+**Error factual**: "Slack Integration" tal como se describe no existe en Claude Code. Existe un servidor MCP de Slack (OAuth, canales), pero NO es lo mismo que una integración nativa que permita "@claude" en Slack para PRs.
 
 ---
 
-## Challenge technique
+## Valor agregado
 
-**Points soulevés par technical-writer**:
+**Para usuarios principiantes**:
+- Formato visual atractivo como punto de entrada
+- Lista de los 30 conceptos principales de un vistazo
+- Puede servir como checklist "¿he explorado este concepto?"
 
-1. **Argument pour 1/5**:
-   - Contenu = repackaging de 30 termes sans profondeur
-   - Aucune valeur intégrable
-   - Erreur Slack réduit crédibilité
-   - Auteur non vérifié techniquement
+**Para la guía**:
+- ❌ Ninguna información técnica nueva
+- ❌ Ningún código, flujo de trabajo, ni ejemplo integrable
+- ❌ Profundidad nula (1 línea por concepto)
+- ⚠️ Error factual sobre Slack reduce la credibilidad
 
-2. **Argument pour 3/5**:
-   - Aucun argument solide trouvé
-   - L'engagement (731 likes) ne valide pas la profondeur technique
-   - Pas de credentials vérifiées (contrairement à Wooldridge qui a été bumped 2→3)
+**Brechas identificadas** (independientes de este recurso):
 
-3. **Angle mort identifié**:
-   - L'engagement élevé signale une **demande pour du contenu entry-level/visuel**, pas une validation de qualité technique
+El análisis reveló 8 conceptos sub-cubiertos en la guía:
 
-**Score ajusté**: 2/5 (inchangé)
+| # | Brecha | Prioridad | Justificación |
+|---|--------|-----------|---------------|
+| 1 | Background Tasks (sección dedicada) | **Alta** | Feature oficial, referencias dispersas, ninguna sección dedicada |
+| 2 | IDE Extensions (VS Code + JetBrains) | **Alta** | 5-6 líneas cada uno para superficies de integración mayores |
+| 3 | LSP Support | **Media** | Feature v2.0.74, sin sección en la guía |
+| 4 | Agent SDK | **Media** | Producto separado, merece clarificación vs Claude Code |
+| 5 | @Mentions (@path) | **Media** | Presente en tablas pero sin sección dedicada |
+| 6 | Claude in Chrome | **Media** | Beta v2.0.72, solo 1 línea en la guía |
+| 7 | Inline Diffs | **Baja** | Feature de UI implícita, no crítica |
+| 8 | GitHub @claude mentions | **Baja** | Feature distinta del CI/CD headless ya documentado |
+
+**Nota**: Estas brechas son **lagunas de la guía a tratar por separado**, no valor aportado por esta infografía.
 
 ---
 
-## Crédibilité de l'auteur
+## Cuestionamiento técnico
+
+**Puntos planteados por el technical-writer**:
+
+1. **Argumento para 1/5**:
+   - Contenido = reempaquetado de 30 términos sin profundidad
+   - Ningún valor integrable
+   - Error de Slack reduce credibilidad
+   - Autor no verificado técnicamente
+
+2. **Argumento para 3/5**:
+   - Ningún argumento sólido encontrado
+   - El engagement (731 likes) no valida la profundidad técnica
+   - Sin credenciales verificadas (a diferencia de Wooldridge que fue subido de 2→3)
+
+3. **Punto ciego identificado**:
+   - El alto engagement señala una **demanda de contenido de nivel principiante/visual**, no una validación de calidad técnica
+
+**Puntuación ajustada**: 2/5 (sin cambios)
+
+---
+
+## Credibilidad del autor
 
 **Om Nalinde** (LinkedIn @that-aum):
-- ❌ Pas de credentials techniques vérifiables via Perplexity
-- ❌ Pas de contributions open-source identifiables
-- ❌ Pas d'expertise Claude Code démontrée
-- ✅ Engagement élevé sur LinkedIn (731 likes)
-- ⚠️ Promet un "100 Pro Hacks" guide à venir (non publié à ce jour)
+- ❌ Sin credenciales técnicas verificables vía Perplexity
+- ❌ Sin contribuciones open-source identificables
+- ❌ Sin expertise demostrada en Claude Code
+- ✅ Alto engagement en LinkedIn (731 likes)
+- ⚠️ Promete una guía "100 Pro Hacks" próximamente (no publicada a la fecha)
 
-**Comparaison**:
-- Wooldridge (score 3/5): PhD + livre publié + credentials vérifiées
-- Om Nalinde (score 2/5): Engagement LinkedIn uniquement
-
----
-
-## Décision finale
-
-**Action**: Ne pas intégrer
-
-**Raisons**:
-1. Aucune information technique nouvelle
-2. Couverture déjà existante pour 22/30 concepts
-3. Erreur factuelle sur Slack Integration
-4. Format glossaire non compatible avec la profondeur du guide
-5. Auteur non vérifié techniquement
-
-**Actions dérivées**:
-- ✅ Tracer les 8 gaps identifiés comme améliorations futures (indépendamment de cette ressource)
-- ✅ Considérer la création d'une infographic officielle basée sur le guide (format visuel demandé par la communauté)
-
-**Confiance**: Haute (contenu vérifié, challenge effectué, fact-check complet)
+**Comparación**:
+- Wooldridge (puntuación 3/5): PhD + libro publicado + credenciales verificadas
+- Om Nalinde (puntuación 2/5): Solo engagement en LinkedIn
 
 ---
 
-## Métadonnées
+## Decisión final
 
-- **Evaluateur**: Claude Sonnet 4.5 (via research + technical-writer challenge)
-- **Méthode**: Comparative analysis + fact-check (claude-code-releases.yaml) + challenge
-- **Sources**: LinkedIn post, claude-code-releases.yaml, Perplexity research
-- **Version du guide**: 3.9.9
-- **Fichiers consultés**:
+**Acción**: No integrar
+
+**Razones**:
+1. Ninguna información técnica nueva
+2. Cobertura ya existente para 22/30 conceptos
+3. Error factual sobre Slack Integration
+4. Formato glosario no compatible con la profundidad de la guía
+5. Autor no verificado técnicamente
+
+**Acciones derivadas**:
+- ✅ Rastrear las 8 brechas identificadas como mejoras futuras (independientemente de este recurso)
+- ✅ Considerar la creación de una infografía oficial basada en la guía (formato visual demandado por la comunidad)
+
+**Confianza**: Alta (contenido verificado, cuestionamiento efectuado, verificación de hechos completa)
+
+---
+
+## Metadatos
+
+- **Evaluador**: Claude Sonnet 4.5 (vía research + cuestionamiento del technical-writer)
+- **Método**: Análisis comparativo + verificación de hechos (claude-code-releases.yaml) + cuestionamiento
+- **Fuentes**: Post de LinkedIn, claude-code-releases.yaml, investigación Perplexity
+- **Versión de la guía**: 3.9.9
+- **Archivos consultados**:
   - `machine-readable/claude-code-releases.yaml`
   - `guide/ultimate-guide.md`
   - `docs/resource-evaluations/README.md`

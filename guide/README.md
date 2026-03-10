@@ -1,89 +1,89 @@
 ---
-title: "Guide Documentation"
-description: "Index of all core documentation files for mastering Claude Code"
+title: "Documentación de la Guía"
+description: "Índice de todos los archivos de documentación principal para dominar Claude Code"
 tags: [guide, reference]
 ---
 
-# Guide Documentation
+# Documentación de la Guía
 
-Core documentation for mastering Claude Code.
+Documentación principal para dominar Claude Code.
 
-## Contents
+## Contenidos
 
-| File | Description | Time |
-|------|-------------|------|
-| [ultimate-guide.md](./ultimate-guide.md) | Complete reference covering all Claude Code features | ~3 hours |
-| [mcp-servers-ecosystem.md](./mcp-servers-ecosystem.md) | **Community MCP servers**: 8 validated servers (Playwright, Semgrep, Kubernetes, etc.) with production configs | 25 min |
-| [third-party-tools.md](./third-party-tools.md) | **Community tools**: GUIs, TUIs, config managers, token trackers, alternative UIs | 15 min |
-| [claude-code-releases.md](./claude-code-releases.md) | Official release history (condensed) | 10 min |
-| [known-issues.md](./known-issues.md) | **Critical bugs tracker**: security issues, token consumption, verified community reports | 15 min |
-| [cheatsheet.md](./cheatsheet.md) | 1-page printable quick reference | 5 min |
-| [visual-reference.md](./visual-reference.md) | Visual cheatsheet — ASCII diagrams for key concepts | 5 min |
-| [diagrams/](./diagrams/) | **Visual Diagrams Series**: 41 Mermaid interactive diagrams for model selection, agent lifecycle, security, multi-agent patterns | 15 min |
-| [architecture.md](./architecture.md) | How Claude Code works internally (master loop, tools, context) | 25 min |
-| [learning-with-ai.md](./learning-with-ai.md) | Guide for juniors on using AI without losing skills | 15 min |
-| [adoption-approaches.md](./adoption-approaches.md) | Implementation strategies for teams | 15 min |
-| [agent-evaluation.md](./agent-evaluation.md) | **Agent quality metrics**: Measuring custom agent effectiveness with hooks, tests, and feedback loops | 20 min |
-| [data-privacy.md](./data-privacy.md) | Data retention and privacy guide | 10 min |
-| [observability.md](./observability.md) | Session monitoring and cost tracking | 15 min |
-| [methodologies.md](./methodologies.md) | 15 development methodologies reference (TDD, SDD, BDD, etc.) | 20 min |
-| [security-hardening.md](./security-hardening.md) | Security threats, MCP vetting, injection defense | 25 min |
-| [ai-traceability.md](./ai-traceability.md) | AI attribution, disclosure policies, git-ai, compliance | 20 min |
-| [devops-sre.md](./devops-sre.md) | FIRE framework for infrastructure diagnosis and incident response | 30 min |
-| [sandbox-isolation.md](./sandbox-isolation.md) | Docker Sandboxes, cloud alternatives, safe autonomy workflows | 10 min |
-| [ai-ecosystem.md](./ai-ecosystem.md) | Complementary AI tools (Perplexity, Gemini, Kimi, NotebookLM, TTS) | 30 min |
-| [cowork.md](./cowork.md) | Claude Cowork: Summary (see [dedicated repo](https://github.com/FlorianBruniaux/claude-cowork-guide) for full docs) | 5 min |
-| [ai-roles.md](./ai-roles.md) | AI roles mapping: when to use Claude Code vs Claude Desktop vs API | 10 min |
-| [production-safety.md](./production-safety.md) | Production safety: guardrails, review gates, rollback strategies | 15 min |
-| [remarkable-ai.md](./remarkable-ai.md) | Remarkable AI usage patterns and power-user techniques | 10 min |
-| [sandbox-native.md](./sandbox-native.md) | Native Claude Code sandbox: configuration and security model | 10 min |
-| [search-tools-cheatsheet.md](./search-tools-cheatsheet.md) | Search tools quick reference: rg, grepai, Serena, ast-grep | 5 min |
-| [workflows/](./workflows/) | Practical workflow guides for Claude Code | 30 min |
+| Archivo | Descripción | Tiempo |
+|---------|-------------|--------|
+| [ultimate-guide.md](./ultimate-guide.md) | Referencia completa que cubre todas las funcionalidades de Claude Code | ~3 horas |
+| [mcp-servers-ecosystem.md](./mcp-servers-ecosystem.md) | **Servidores MCP de la comunidad**: 8 servidores validados (Playwright, Semgrep, Kubernetes, etc.) con configuraciones de producción | 25 min |
+| [third-party-tools.md](./third-party-tools.md) | **Herramientas de la comunidad**: GUIs, TUIs, gestores de configuración, rastreadores de tokens, interfaces alternativas | 15 min |
+| [claude-code-releases.md](./claude-code-releases.md) | Historial oficial de releases (condensado) | 10 min |
+| [known-issues.md](./known-issues.md) | **Rastreador de bugs críticos**: problemas de seguridad, consumo de tokens, reportes verificados de la comunidad | 15 min |
+| [cheatsheet.md](./cheatsheet.md) | Referencia rápida imprimible de 1 página | 5 min |
+| [visual-reference.md](./visual-reference.md) | Cheatsheet visual — diagramas ASCII para conceptos clave | 5 min |
+| [diagrams/](./diagrams/) | **Serie de Diagramas Visuales**: 41 diagramas interactivos Mermaid para selección de modelos, ciclo de vida de agentes, seguridad, patrones multi-agente | 15 min |
+| [architecture.md](./architecture.md) | Cómo funciona Claude Code internamente (bucle principal, herramientas, contexto) | 25 min |
+| [learning-with-ai.md](./learning-with-ai.md) | Guía para juniors sobre cómo usar IA sin perder habilidades | 15 min |
+| [adoption-approaches.md](./adoption-approaches.md) | Estrategias de implementación para equipos | 15 min |
+| [agent-evaluation.md](./agent-evaluation.md) | **Métricas de calidad de agentes**: Medición de la efectividad de agentes personalizados con hooks, tests y ciclos de retroalimentación | 20 min |
+| [data-privacy.md](./data-privacy.md) | Guía de retención de datos y privacidad | 10 min |
+| [observability.md](./observability.md) | Monitoreo de sesiones y seguimiento de costos | 15 min |
+| [methodologies.md](./methodologies.md) | Referencia de 15 metodologías de desarrollo (TDD, SDD, BDD, etc.) | 20 min |
+| [security-hardening.md](./security-hardening.md) | Amenazas de seguridad, evaluación de MCP, defensa contra inyecciones | 25 min |
+| [ai-traceability.md](./ai-traceability.md) | Atribución de IA, políticas de divulgación, git-ai, cumplimiento | 20 min |
+| [devops-sre.md](./devops-sre.md) | Framework FIRE para diagnóstico de infraestructura y respuesta a incidentes | 30 min |
+| [sandbox-isolation.md](./sandbox-isolation.md) | Sandboxes Docker, alternativas en la nube, flujos de autonomía seguros | 10 min |
+| [ai-ecosystem.md](./ai-ecosystem.md) | Herramientas de IA complementarias (Perplexity, Gemini, Kimi, NotebookLM, TTS) | 30 min |
+| [cowork.md](./cowork.md) | Claude Cowork: Resumen (consulta el [repositorio dedicado](https://github.com/FlorianBruniaux/claude-cowork-guide) para la documentación completa) | 5 min |
+| [ai-roles.md](./ai-roles.md) | Mapeo de roles de IA: cuándo usar Claude Code vs Claude Desktop vs API | 10 min |
+| [production-safety.md](./production-safety.md) | Seguridad en producción: guardrails, puertas de revisión, estrategias de rollback | 15 min |
+| [remarkable-ai.md](./remarkable-ai.md) | Patrones de uso destacados de IA y técnicas para usuarios avanzados | 10 min |
+| [sandbox-native.md](./sandbox-native.md) | Sandbox nativo de Claude Code: configuración y modelo de seguridad | 10 min |
+| [search-tools-cheatsheet.md](./search-tools-cheatsheet.md) | Referencia rápida de herramientas de búsqueda: rg, grepai, Serena, ast-grep | 5 min |
+| [workflows/](./workflows/) | Guías prácticas de flujos de trabajo para Claude Code | 30 min |
 
-### Cowork Documentation
+### Documentación de Cowork
 
-For knowledge workers using Claude Cowork (agentic desktop):
+Para trabajadores del conocimiento que usan Claude Cowork (escritorio agéntico):
 
-| Resource | Description |
-|----------|-------------|
-| **[Cowork Hub](https://github.com/FlorianBruniaux/claude-cowork-guide/blob/main/README.md)** | Complete Cowork documentation |
-| [Getting Started](https://github.com/FlorianBruniaux/claude-cowork-guide/blob/main/guide/01-getting-started.md) | Setup and first workflow |
-| [Capabilities](https://github.com/FlorianBruniaux/claude-cowork-guide/blob/main/guide/02-capabilities.md) | What Cowork can/cannot do |
-| [Security Guide](https://github.com/FlorianBruniaux/claude-cowork-guide/blob/main/guide/03-security.md) | Safe usage practices |
-| [Prompt Library](https://github.com/FlorianBruniaux/claude-cowork-guide/tree/main/prompts) | 50+ ready-to-use prompts |
-| [Cheatsheet](https://github.com/FlorianBruniaux/claude-cowork-guide/blob/main/reference/cheatsheet.md) | 1-page quick reference |
+| Recurso | Descripción |
+|---------|-------------|
+| **[Hub de Cowork](https://github.com/FlorianBruniaux/claude-cowork-guide/blob/main/README.md)** | Documentación completa de Cowork |
+| [Primeros Pasos](https://github.com/FlorianBruniaux/claude-cowork-guide/blob/main/guide/01-getting-started.md) | Configuración y primer flujo de trabajo |
+| [Capacidades](https://github.com/FlorianBruniaux/claude-cowork-guide/blob/main/guide/02-capabilities.md) | Qué puede y no puede hacer Cowork |
+| [Guía de Seguridad](https://github.com/FlorianBruniaux/claude-cowork-guide/blob/main/guide/03-security.md) | Prácticas de uso seguro |
+| [Biblioteca de Prompts](https://github.com/FlorianBruniaux/claude-cowork-guide/tree/main/prompts) | Más de 50 prompts listos para usar |
+| [Cheatsheet](https://github.com/FlorianBruniaux/claude-cowork-guide/blob/main/reference/cheatsheet.md) | Referencia rápida de 1 página |
 
-### Workflows
+### Flujos de Trabajo
 
-Hands-on guides for effective development patterns:
+Guías prácticas para patrones de desarrollo efectivos:
 
-| File | Description |
-|------|-------------|
-| [workflows/tdd-with-claude.md](./workflows/tdd-with-claude.md) | Test-Driven Development with Claude |
-| [workflows/spec-first.md](./workflows/spec-first.md) | Spec-First Development (SDD) |
-| [workflows/plan-driven.md](./workflows/plan-driven.md) | Using /plan mode effectively |
-| [workflows/iterative-refinement.md](./workflows/iterative-refinement.md) | Iterative improvement loops |
-| [workflows/tts-setup.md](./workflows/tts-setup.md) | Add text-to-speech narration to Claude Code (18 min) |
-| [workflows/task-management.md](./workflows/task-management.md) | Multi-session task tracking, TodoWrite migration |
-| [workflows/agent-teams.md](./workflows/agent-teams.md) | Orchestrating multi-agent teams for complex tasks |
-| [workflows/agent-teams-quick-start.md](./workflows/agent-teams-quick-start.md) | Quick start guide for agent team patterns |
-| [workflows/dual-instance-planning.md](./workflows/dual-instance-planning.md) | Dual-instance planning: Opus plans, Sonnet executes |
-| [workflows/event-driven-agents.md](./workflows/event-driven-agents.md) | Event-driven agent coordination patterns |
-| [workflows/plan-pipeline.md](./workflows/plan-pipeline.md) | End-to-end plan pipeline: start, validate, execute |
-| [workflows/design-to-code.md](./workflows/design-to-code.md) | Convert Figma/wireframes to working code |
-| [workflows/exploration-workflow.md](./workflows/exploration-workflow.md) | Systematically explore unfamiliar codebases |
-| [workflows/pdf-generation.md](./workflows/pdf-generation.md) | Generate professional PDFs with Quarto/Typst |
-| [workflows/search-tools-mastery.md](./workflows/search-tools-mastery.md) | Master rg, grepai, Serena, ast-grep combined workflows |
-| [workflows/skeleton-projects.md](./workflows/skeleton-projects.md) | Use battle-tested repos as scaffolding for new projects |
-| [workflows/talk-pipeline.md](./workflows/talk-pipeline.md) | 6-stage talk preparation: raw material to slides |
-| [workflows/team-ai-instructions.md](./workflows/team-ai-instructions.md) | Scale CLAUDE.md across multi-developer teams |
+| Archivo | Descripción |
+|---------|-------------|
+| [workflows/tdd-with-claude.md](./workflows/tdd-with-claude.md) | Desarrollo Guiado por Tests con Claude |
+| [workflows/spec-first.md](./workflows/spec-first.md) | Desarrollo Spec-First (SDD) |
+| [workflows/plan-driven.md](./workflows/plan-driven.md) | Uso efectivo del modo /plan |
+| [workflows/iterative-refinement.md](./workflows/iterative-refinement.md) | Ciclos de mejora iterativa |
+| [workflows/tts-setup.md](./workflows/tts-setup.md) | Agregar narración text-to-speech a Claude Code (18 min) |
+| [workflows/task-management.md](./workflows/task-management.md) | Seguimiento de tareas multi-sesión, migración de TodoWrite |
+| [workflows/agent-teams.md](./workflows/agent-teams.md) | Orquestación de equipos multi-agente para tareas complejas |
+| [workflows/agent-teams-quick-start.md](./workflows/agent-teams-quick-start.md) | Guía de inicio rápido para patrones de equipos de agentes |
+| [workflows/dual-instance-planning.md](./workflows/dual-instance-planning.md) | Planificación con doble instancia: Opus planifica, Sonnet ejecuta |
+| [workflows/event-driven-agents.md](./workflows/event-driven-agents.md) | Patrones de coordinación de agentes basados en eventos |
+| [workflows/plan-pipeline.md](./workflows/plan-pipeline.md) | Pipeline de plan completo: inicio, validación, ejecución |
+| [workflows/design-to-code.md](./workflows/design-to-code.md) | Convertir Figma/wireframes en código funcional |
+| [workflows/exploration-workflow.md](./workflows/exploration-workflow.md) | Exploración sistemática de bases de código desconocidas |
+| [workflows/pdf-generation.md](./workflows/pdf-generation.md) | Generación de PDFs profesionales con Quarto/Typst |
+| [workflows/search-tools-mastery.md](./workflows/search-tools-mastery.md) | Dominar flujos de trabajo combinados de rg, grepai, Serena, ast-grep |
+| [workflows/skeleton-projects.md](./workflows/skeleton-projects.md) | Usar repositorios probados como andamiaje para nuevos proyectos |
+| [workflows/talk-pipeline.md](./workflows/talk-pipeline.md) | Pipeline de 6 etapas para preparación de charlas: material crudo a diapositivas |
+| [workflows/team-ai-instructions.md](./workflows/team-ai-instructions.md) | Escalar CLAUDE.md en equipos de múltiples desarrolladores |
 
-## Recommended Reading Order
+## Orden de Lectura Recomendado
 
-1. **New users**: Start with Quick Start section in `ultimate-guide.md`
-2. **Daily reference**: Print `cheatsheet.md`
-3. **Team leads**: Read `adoption-approaches.md` for rollout strategies
+1. **Usuarios nuevos**: Comienza con la sección de Inicio Rápido en `ultimate-guide.md`
+2. **Referencia diaria**: Imprime `cheatsheet.md`
+3. **Líderes de equipo**: Lee `adoption-approaches.md` para estrategias de implementación
 
 ---
 
-*Back to [main README](../README.md)*
+*Volver al [README principal](../README.md)*

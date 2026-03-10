@@ -1,29 +1,29 @@
 ---
-description: "Performance review criteria for plan and code reviews"
+description: "Criterios de revisión de rendimiento para revisiones de planes y código"
 ---
 
-# Performance Review Criteria
+# Criterios de Revisión de Rendimiento
 
-When reviewing performance, evaluate these dimensions:
+Al revisar el rendimiento, evalúa estas dimensiones:
 
-## Database Access
-- Are there N+1 query patterns (loop with individual queries)?
-- Are queries using appropriate indexes?
-- Is data fetched at the right granularity (not over-fetching)?
-- Are bulk operations used where possible?
+## Acceso a Base de Datos
+- ¿Hay patrones de consulta N+1 (bucle con consultas individuales)?
+- ¿Las consultas están usando índices apropiados?
+- ¿Los datos se obtienen con la granularidad correcta (sin over-fetching)?
+- ¿Se usan operaciones en lote donde sea posible?
 
-## Memory
-- Are large datasets streamed rather than loaded entirely in memory?
-- Are there potential memory leaks (event listeners, unclosed connections)?
-- Is object allocation minimized in hot paths?
+## Memoria
+- ¿Los datasets grandes se procesan en streaming en lugar de cargarse completamente en memoria?
+- ¿Hay fugas de memoria potenciales (event listeners, conexiones sin cerrar)?
+- ¿La asignación de objetos está minimizada en los hot paths?
 
-## Caching
-- What data is expensive to compute and stable enough to cache?
-- Are cache invalidation strategies defined?
-- Is caching applied at the right layer (application, database, CDN)?
+## Caché
+- ¿Qué datos son costosos de calcular y suficientemente estables para cachear?
+- ¿Están definidas las estrategias de invalidación de caché?
+- ¿El caché se aplica en la capa correcta (aplicación, base de datos, CDN)?
 
-## Complexity
-- Are there O(n^2) or worse algorithms that could be optimized?
-- Are hot paths identified and optimized?
-- Is unnecessary work being done (redundant computations, unused data transforms)?
-- Are expensive operations deferred or lazy-loaded where possible?
+## Complejidad
+- ¿Hay algoritmos O(n^2) o peores que podrían optimizarse?
+- ¿Los hot paths están identificados y optimizados?
+- ¿Se está haciendo trabajo innecesario (cálculos redundantes, transformaciones de datos sin usar)?
+- ¿Las operaciones costosas se difieren o cargan de forma lazy donde sea posible?

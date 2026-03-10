@@ -1,124 +1,124 @@
-# Evaluation: SKILL.md / SKILLMIND — Boris Cherny Workflow Practices
+# Evaluación: SKILL.md / SKILLMIND — Prácticas de Workflow de Boris Cherny
 
-**Date:** 2026-02-19
-**Evaluator:** Claude (Sonnet 4.6)
-**Status:** Mention uniquement (voir conclusion)
+**Fecha:** 2026-02-19
+**Evaluador:** Claude (Sonnet 4.6)
+**Estado:** Solo mención (ver conclusión)
 
-**Sources:**
+**Fuentes:**
 - LinkedIn: [Stanislav Beliaev — "This SKILL.md file will make you 10x engineer"](https://www.linkedin.com/posts/stasbel_this-%F0%9D%97%A6%F0%9D%97%9E%F0%9D%97%9C%F0%9D%97%9F%F0%9D%97%9F%F0%9D%97%BA%F0%9D%97%B1-file-will-make-you-10x-activity-7430215933832425472-MDvA)
-- X/Twitter: [bcherny/status/2017742741636321619](https://x.com/bcherny/status/2017742741636321619) (non fetchable — JS requis)
+- X/Twitter: [bcherny/status/2017742741636321619](https://x.com/bcherny/status/2017742741636321619) (no se pudo consultar — requiere JS)
 
 ---
 
-## 📄 Résumé du contenu
+## Resumen del Contenido
 
-- **Format**: Fichier SKILL.md (ou CLAUDE.md-style) contenant des workflow practices attribuées à Boris Cherny (créateur Claude Code @ Anthropic)
-- **Workflow Orchestration (6 practices)**: Plan Node Default, Subagent Strategy, Self-Improvement Loop, Verification Before Done, Demand Elegance (Balanced), Autonomous Bug Fixing
-- **Task Management (6 items)**: Plan First (`tasks/todo.md`), Verify Plan, Track Progress, Explain Changes, Document Results, Capture Lessons (`tasks/lessons.md`)
+- **Formato**: Archivo SKILL.md (o estilo CLAUDE.md) que contiene prácticas de workflow atribuidas a Boris Cherny (creador de Claude Code @ Anthropic)
+- **Workflow Orchestration (6 prácticas)**: Plan Node Default, Subagent Strategy, Self-Improvement Loop, Verification Before Done, Demand Elegance (Balanced), Autonomous Bug Fixing
+- **Task Management (6 elementos)**: Plan First (`tasks/todo.md`), Verify Plan, Track Progress, Explain Changes, Document Results, Capture Lessons (`tasks/lessons.md`)
 - **Core Principles (3)**: Simplicity First, No Laziness, Minimal Impact
-- **Concept clé unique**: Self-Improvement Loop — après TOUTE correction utilisateur → mettre à jour `tasks/lessons.md` avec des règles, review au début de session suivante → "compounding improvement"
-- **Engagement LinkedIn**: 43 likes, 8 commentaires (relativement faible pour 64K followers — signal de niche)
+- **Concepto clave único**: Self-Improvement Loop — después de TODA corrección del usuario → actualizar `tasks/lessons.md` con reglas, revisar al inicio de la sesión siguiente → "compounding improvement"
+- **Engagement LinkedIn**: 43 likes, 8 comentarios (relativamente bajo para 64K seguidores — señal de nicho)
 
 ---
 
-## 🎯 Score de pertinence (1-5)
+## Puntuación de Relevancia (1-5)
 
-| Score | Signification |
-|-------|---------------|
-| 5 | Essentiel - Gap majeur dans le guide |
-| 4 | Très pertinent - Amélioration significative |
-| 3 | Pertinent - Complément utile |
-| 2 | Marginal - Info secondaire |
-| 1 | Hors scope - Non pertinent |
+| Puntuación | Significado |
+|------------|-------------|
+| 5 | Esencial - Brecha mayor en la guía |
+| 4 | Muy relevante - Mejora significativa |
+| 3 | Relevante - Complemento útil |
+| 2 | Marginal - Info secundaria |
+| 1 | Fuera de alcance - No relevante |
 
-**Score: 2/5** (après challenge)
+**Puntuación: 2/5** (después del desafío)
 
-**Justification:**
+**Justificación:**
 
-La majorité du contenu est déjà couverte dans le guide:
-- Plan mode pour tâches non-triviales → documenté (section plan mode)
-- Subagent strategy → documenté (section subagents)
-- Compounding via CLAUDE.md → documenté (ligne ~3989)
-- "Would a staff engineer approve this?" → documenté (ligne 14274)
-- Ralph Loop avec PROGRESS.md → couvre le même besoin que tasks/lessons.md (ligne 1575-1595)
-- Simplicity / No Laziness / Minimal Impact → PRINCIPLES.md et CLAUDE.md best practices
+La mayoría del contenido ya está cubierto en la guía:
+- Plan mode para tareas no triviales → documentado (sección plan mode)
+- Subagent strategy → documentado (sección subagents)
+- Compounding vía CLAUDE.md → documentado (línea ~3989)
+- "Would a staff engineer approve this?" → documentado (línea 14274)
+- Ralph Loop con PROGRESS.md → cubre la misma necesidad que tasks/lessons.md (línea 1575-1595)
+- Simplicity / No Laziness / Minimal Impact → PRINCIPLES.md y mejores prácticas de CLAUDE.md
 
-**Delta réel = tasks/lessons.md comme convention alternative** — un fichier runtime créé pendant le travail (vs CLAUDE.md qui est une config upfront). C'est une différence d'implémentation, pas un concept nouveau.
-
----
-
-## ⚖️ Comparatif
-
-| Aspect | Cette ressource | Notre guide |
-|--------|----------------|-------------|
-| Plan mode (tâches non-triviales) | ✅ Couvert | ✅ Présent |
-| Subagent strategy | ✅ Couvert | ✅ Présent |
-| Persistent memory via fichier | ✅ `tasks/lessons.md` | ✅ Ralph Loop (PROGRESS.md) + Serena MCP |
-| "Staff engineer approval" check | ✅ Couvert | ✅ Présent (ligne 14274) |
-| Self-improvement / compounding | ✅ Pattern spécifique | ✅ CLAUDE.md compounding (ligne ~3989) |
-| Autonomous bug fixing (principe) | ✅ Explicite | ⚠️ Implicite, non nommé |
-| Demand Elegance (principe nommé) | ✅ Nommé | ⚠️ Implicite (YAGNI, KISS) |
-| tasks/lessons.md convention | ✅ Runtime file | ❌ Non documenté comme tel |
+**Delta real = tasks/lessons.md como convención alternativa** — un archivo runtime creado durante el trabajo (vs CLAUDE.md que es una configuración upfront). Es una diferencia de implementación, no un concepto nuevo.
 
 ---
 
-## 📍 Recommandations
+## Comparativo
 
-**Score 2/5 → Mention uniquement, pas d'intégration majeure.**
-
-**Raisons du score modéré:**
-1. **Attribution incertaine**: Le post LinkedIn est une source secondaire. Le tweet @bcherny est une source primaire potentielle mais non fetchable. Intégrer sans vérification = risque de duplication avec attribution inférieure aux sources primaires déjà dans le guide.
-2. **Contenu majoritairement redondant**: 5 des 6 workflow practices existent déjà dans le guide sous d'autres formulations.
-3. **Delta réel = nommage**: `tasks/lessons.md` vs `PROGRESS.md` + CLAUDE.md = même concept, convention différente.
-
-**Si source primaire confirmée (bcherny tweet direct):** Score → 3/5
-
-Action recommandée:
-- **Option 1 (minimale)**: Ajouter `tasks/lessons.md` comme exemple alternatif dans la section Ralph Loop (ligne ~1590), une ligne de mention
-- **Option 2 (si confirmé Cherny)**: Créer un court callout "Boris Cherny's lessons.md pattern" dans la section Memory Files comme implémentation légère sans MCP
-
-**Où si intégration:**
-- `guide/ultimate-guide.md` ligne ~1590 (Fresh Context Pattern / Ralph Loop)
-- `examples/claude-md/` — ajouter un template avec `tasks/lessons.md` convention
+| Aspecto | Este recurso | Nuestra guía |
+|---------|-------------|--------------|
+| Plan mode (tareas no triviales) | ✅ Cubierto | ✅ Presente |
+| Subagent strategy | ✅ Cubierto | ✅ Presente |
+| Memoria persistente vía archivo | ✅ `tasks/lessons.md` | ✅ Ralph Loop (PROGRESS.md) + Serena MCP |
+| Verificación "Staff engineer approval" | ✅ Cubierto | ✅ Presente (línea 14274) |
+| Self-improvement / compounding | ✅ Patrón específico | ✅ CLAUDE.md compounding (línea ~3989) |
+| Autonomous bug fixing (principio) | ✅ Explícito | ⚠️ Implícito, no nombrado |
+| Demand Elegance (principio nombrado) | ✅ Nombrado | ⚠️ Implícito (YAGNI, KISS) |
+| Convención tasks/lessons.md | ✅ Archivo runtime | ❌ No documentado como tal |
 
 ---
 
-## 🔥 Challenge (agent technique)
+## Recomendaciones
 
-**Score challengé: 2/5 (depuis 3/5)**
+**Puntuación 2/5 → Solo mención, no integración mayor.**
 
-Points du challenge:
-- **Attribution non vérifiée**: "Basé sur Boris Cherny" via un post LinkedIn secondaire → ne pas traiter comme source primaire. Le guide a déjà des sources primaires vérifiées (InfoQ Jan 2026, paddo.dev, Twitter officiel de Cherny).
-- **tasks/lessons.md = CLAUDE.md dans un dossier tasks/**: Différence de convention, pas de substance. La valeur ajoutée est quasi-nulle si le pattern est "write rules to a markdown file".
-- **5/6 practices déjà dans le guide**: La redondance est élevée.
-- **Seul point potentiellement nouveau**: "Autonomous Bug Fixing" comme principe autonome nommé explicitement — le guide ne l'articule pas comme tel ("just fix it, zero context switching").
-- **"Demand Elegance"**: Intéressant comme formulation, mais KISS/YAGNI couvrent l'intention.
+**Razones de la puntuación moderada:**
+1. **Atribución incierta**: El post de LinkedIn es una fuente secundaria. El tweet @bcherny es una fuente primaria potencial pero no se pudo consultar. Integrar sin verificación = riesgo de duplicación con atribución inferior a las fuentes primarias ya en la guía.
+2. **Contenido mayoritariamente redundante**: 5 de las 6 prácticas de workflow ya existen en la guía bajo otras formulaciones.
+3. **Delta real = nomenclatura**: `tasks/lessons.md` vs `PROGRESS.md` + CLAUDE.md = mismo concepto, convención diferente.
 
-**Risques de non-intégration**: Quasi nuls — le guide couvre l'essentiel via des sources meilleures.
+**Si se confirma la fuente primaria (tweet directo de bcherny):** Puntuación → 3/5
 
----
+Acción recomendada:
+- **Opción 1 (mínima)**: Agregar `tasks/lessons.md` como ejemplo alternativo en la sección Ralph Loop (línea ~1590), una línea de mención
+- **Opción 2 (si se confirma Cherny)**: Crear un breve callout "Boris Cherny's lessons.md pattern" en la sección Memory Files como implementación ligera sin MCP
 
-## ✅ Fact-Check
-
-| Affirmation | Vérifiée | Source |
-|-------------|----------|--------|
-| Stanislav Beliaev: 64,853 followers | ✅ | LinkedIn fetch direct |
-| Date publication: Feb 19, 2026 | ✅ | LinkedIn fetch direct |
-| "Based on Boris Cherny best practices" | ⚠️ | Secondaire — tweet @bcherny non fetchable |
-| Boris Cherny = créateur Claude Code @ Anthropic | ✅ | Documenté dans le guide (ligne 15153) |
-| 43 likes, 8 commentaires | ✅ | LinkedIn fetch direct |
-
-**Stats non vérifiées**: Attribution directe à Boris Cherny — le tweet @bcherny référencé n'a pas pu être fetchable (JS requis sur X). La source primaire existe potentiellement mais n'est pas vérifiable sans accès X authentifié.
-
-**Aucune hallucination de chiffres détectée.**
+**Dónde si se integra:**
+- `guide/ultimate-guide.md` línea ~1590 (Fresh Context Pattern / Ralph Loop)
+- `examples/claude-md/` — agregar un template con convención `tasks/lessons.md`
 
 ---
 
-## 🎯 Décision finale
+## Desafío (agente técnico)
 
-- **Score final: 2/5**
-- **Action: Mention uniquement** — Ajouter une ligne dans la section Ralph Loop/Fresh Context Pattern mentionnant la convention `tasks/lessons.md` comme alternative lightweight
-- **Condition pour réévaluation**: Confirmation que le tweet @bcherny/status/2017742741636321619 contient du contenu inédit non déjà capturé via ses sources primaires existantes
-- **Confiance: Moyenne** — Contenu vérifié mais attribution primaire non confirmable
+**Puntuación desafiada: 2/5 (desde 3/5)**
 
-**Pas d'intégration majeure recommandée en l'état.**
+Puntos del desafío:
+- **Atribución no verificada**: "Basado en Boris Cherny" vía un post de LinkedIn secundario → no tratar como fuente primaria. La guía ya tiene fuentes primarias verificadas (InfoQ Ene 2026, paddo.dev, Twitter oficial de Cherny).
+- **tasks/lessons.md = CLAUDE.md en una carpeta tasks/**: Diferencia de convención, no de sustancia. El valor agregado es casi nulo si el patrón es "write rules to a markdown file".
+- **5/6 prácticas ya en la guía**: La redundancia es alta.
+- **Único punto potencialmente nuevo**: "Autonomous Bug Fixing" como principio autónomo nombrado explícitamente — la guía no lo articula como tal ("just fix it, zero context switching").
+- **"Demand Elegance"**: Interesante como formulación, pero KISS/YAGNI cubren la intención.
+
+**Riesgos de no integración**: Casi nulos — la guía cubre lo esencial vía fuentes mejores.
+
+---
+
+## Verificación de Hechos
+
+| Afirmación | Verificada | Fuente |
+|-----------|-----------|--------|
+| Stanislav Beliaev: 64,853 seguidores | ✅ | Consulta directa de LinkedIn |
+| Fecha de publicación: 19 feb 2026 | ✅ | Consulta directa de LinkedIn |
+| "Based on Boris Cherny best practices" | ⚠️ | Secundaria — tweet @bcherny no se pudo consultar |
+| Boris Cherny = creador de Claude Code @ Anthropic | ✅ | Documentado en la guía (línea 15153) |
+| 43 likes, 8 comentarios | ✅ | Consulta directa de LinkedIn |
+
+**Estadísticas no verificadas**: Atribución directa a Boris Cherny — el tweet @bcherny referenciado no se pudo consultar (JS requerido en X). La fuente primaria existe potencialmente pero no es verificable sin acceso autenticado a X.
+
+**Ninguna alucinación de cifras detectada.**
+
+---
+
+## Decisión Final
+
+- **Puntuación final: 2/5**
+- **Acción: Solo mención** — Agregar una línea en la sección Ralph Loop/Fresh Context Pattern mencionando la convención `tasks/lessons.md` como alternativa lightweight
+- **Condición para reevaluación**: Confirmación de que el tweet @bcherny/status/2017742741636321619 contiene contenido inédito no capturado ya vía sus fuentes primarias existentes
+- **Confianza: Media** — Contenido verificado pero atribución primaria no confirmable
+
+**No se recomienda integración mayor en el estado actual.**

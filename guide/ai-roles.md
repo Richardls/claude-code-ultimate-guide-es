@@ -1,24 +1,24 @@
 ---
-title: "AI Roles & Career Paths: The New Engineering Landscape"
-description: "Comprehensive map of emerging AI roles — from Prompt Engineer to Harness Engineer — with responsibilities, required skills, and career trajectories"
+title: "Roles de AI y trayectorias profesionales: El nuevo panorama de ingeniería"
+description: "Mapa completo de los roles emergentes en AI — desde Prompt Engineer hasta Harness Engineer — con responsabilidades, habilidades requeridas y trayectorias profesionales"
 tags: [roles, careers, ai-engineer, prompt-engineer, harness-engineer, context-engineer, guide]
 ---
 
-# AI Roles & Career Paths: The New Engineering Landscape
+# Roles de AI y trayectorias profesionales: El nuevo panorama de ingeniería
 
-> **Last updated**: March 2026
+> **Última actualización**: Marzo 2026
 >
-> **Confidence**: Tier 2 — Based on job market data, industry publications, and emerging field research
+> **Confianza**: Nivel 2 — Basado en datos del mercado laboral, publicaciones de la industria e investigación de campos emergentes
 >
-> **Reading time**: ~20 minutes
+> **Tiempo de lectura**: ~20 minutos
 
-The AI wave didn't just create new tools. It created new jobs that didn't exist 3 years ago and is reshaping what existing roles mean. This guide maps the full landscape: what each role does, what skills it requires, how they relate to each other, and where each one is heading.
+La ola de AI no solo creó nuevas herramientas. Creó nuevos trabajos que no existían hace 3 años y está transformando lo que significan los roles existentes. Esta guía mapea el panorama completo: qué hace cada rol, qué habilidades requiere, cómo se relacionan entre sí y hacia dónde se dirige cada uno.
 
 ---
 
-## Table of Contents
+## Tabla de contenidos
 
-1. [The Landscape in One View](#1-the-landscape-in-one-view)
+1. [El panorama en una vista](#1-el-panorama-en-una-vista)
 2. [Prompt Engineer](#2-prompt-engineer)
 3. [Context Engineer](#3-context-engineer)
 4. [AI Engineer](#4-ai-engineer)
@@ -26,527 +26,527 @@ The AI wave didn't just create new tools. It created new jobs that didn't exist 
 6. [AI Agent Engineer](#6-ai-agent-engineer)
 7. [Founding AI Engineer](#7-founding-ai-engineer)
 8. [AI Architect](#8-ai-architect)
-9. [Platform Engineer (AI context)](#9-platform-engineer-ai-context)
+9. [Platform Engineer (contexto AI)](#9-platform-engineer-contexto-ai)
 10. [Harness Engineer](#10-harness-engineer)
 11. [AI Product Manager](#11-ai-product-manager)
 12. [AI Safety & Eval Engineer](#12-ai-safety--eval-engineer)
 13. [ML Engineer](#13-ml-engineer)
-14. [Career Decision Matrix](#14-career-decision-matrix)
-15. [Salary Benchmarks (2025-2026)](#15-salary-benchmarks-2025-2026)
-16. [What's Not a Role (Yet)](#16-whats-not-a-role-yet)
-17. [Job Listings](#17-job-listings)
+14. [Matriz de decisión de carrera](#14-matriz-de-decisión-de-carrera)
+15. [Benchmarks salariales (2025-2026)](#15-benchmarks-salariales-2025-2026)
+16. [Lo que aún no es un rol](#16-lo-que-aún-no-es-un-rol)
+17. [Ofertas de empleo](#17-ofertas-de-empleo)
 
 ---
 
-## 1. The Landscape in One View
+## 1. El panorama en una vista
 
-Two axes structure this landscape: **proximity to the model** (are you training it, prompting it, or building infrastructure around it?) and **proximity to production** (research vs. shipped product).
+Dos ejes estructuran este panorama: **proximidad al modelo** (¿lo estás entrenando, consultándolo o construyendo infraestructura a su alrededor?) y **proximidad a producción** (investigación vs. producto desplegado).
 
 ```
-              ← Closer to the model          Closer to infrastructure →
+              ← Más cerca del modelo          Más cerca de infraestructura →
 
-Research    ML Engineer ←────────────────────────── AI Architect
+Investigación    ML Engineer ←────────────────────────── AI Architect
             AI Safety Engineer                       Platform Engineer
                   │                                        │
                   │                                        │
-Production   LLM Engineer ──── AI Engineer ──── AI Agent Engineer
+Producción   LLM Engineer ──── AI Engineer ──── AI Agent Engineer
              Context Engineer                    Harness Engineer
              Prompt Engineer                     Founding AI Engineer
                                                  AI Product Manager
 ```
 
-Most new job demand sits in the **bottom-right**: building reliable AI systems that ship and stay reliable in production. The "pure research" quadrant remains competitive and specialized. The highest growth is in the applied, product-facing roles.
+La mayor demanda de nuevos empleos se encuentra en la **esquina inferior derecha**: construir sistemas de AI confiables que se despliegan y se mantienen confiables en producción. El cuadrante de "investigación pura" sigue siendo competitivo y especializado. El mayor crecimiento está en los roles aplicados orientados al producto.
 
 ---
 
 ## 2. Prompt Engineer
 
-**Status**: First wave (2022-2023), partially commoditized but still relevant in specialized contexts.
+**Estado**: Primera ola (2022-2023), parcialmente comoditizado pero aún relevante en contextos especializados.
 
-### What they do
+### Qué hacen
 
-Craft and optimize the instructions sent to AI models to get reliable, high-quality outputs. The scope ranges from one-shot prompts to complex multi-step prompt chains for production systems.
+Diseñan y optimizan las instrucciones enviadas a modelos de AI para obtener salidas confiables y de alta calidad. El alcance va desde prompts de un solo intento hasta cadenas de prompts complejas de múltiples pasos para sistemas en producción.
 
-### Responsibilities
+### Responsabilidades
 
-- Design prompt templates for specific use cases (customer support, code generation, document analysis)
-- Run systematic A/B tests to measure prompt performance
-- Document prompt libraries and version them
-- Optimize prompts for cost (fewer tokens, same quality)
-- Work with domain experts to encode knowledge into prompts
+- Diseñar templates de prompts para casos de uso específicos (soporte al cliente, generación de código, análisis de documentos)
+- Ejecutar pruebas A/B sistemáticas para medir el rendimiento de prompts
+- Documentar bibliotecas de prompts y versionarlas
+- Optimizar prompts para costo (menos tokens, misma calidad)
+- Trabajar con expertos de dominio para codificar conocimiento en prompts
 
-### Required skills
+### Habilidades requeridas
 
-| Technical | Soft |
-|-----------|------|
-| Understanding of LLM behavior and failure modes | Communication with non-technical stakeholders |
-| Basic Python (for automation and testing) | Systematic experimentation mindset |
-| Familiarity with evaluation frameworks | Attention to edge cases |
-| Versioning practices | Documentation discipline |
+| Técnicas | Blandas |
+|----------|---------|
+| Comprensión del comportamiento y modos de falla de LLMs | Comunicación con stakeholders no técnicos |
+| Python básico (para automatización y testing) | Mentalidad de experimentación sistemática |
+| Familiaridad con frameworks de evaluación | Atención a casos límite |
+| Prácticas de versionado | Disciplina de documentación |
 
-### Where it's heading
+### Hacia dónde se dirige
 
-The "prompt engineer" title as a standalone role is consolidating into broader AI Engineer or Context Engineer roles. Where it persists: companies with very specific, high-stakes prompt domains (legal, medical, financial compliance). Upskill toward context engineering or AI engineering if you're in this role.
+El título de "prompt engineer" como rol independiente se está consolidando en roles más amplios de AI Engineer o Context Engineer. Donde persiste: empresas con dominios de prompts muy específicos y de alto riesgo (legal, médico, cumplimiento financiero). Si estás en este rol, capacítate hacia context engineering o AI engineering.
 
-### Entry paths
+### Caminos de entrada
 
-Technical writer, QA engineer, domain expert (law, medicine, finance), content strategist.
+Technical writer, QA engineer, experto de dominio (derecho, medicina, finanzas), estratega de contenido.
 
 ---
 
 ## 3. Context Engineer
 
-**Status**: Emerging — one of the fastest-growing specializations in 2025.
+**Estado**: Emergente — una de las especializaciones de más rápido crecimiento en 2025.
 
-### What they do
+### Qué hacen
 
-Context engineering is the evolution of prompt engineering. Where prompt engineers craft instructions, context engineers design **systems** that give AI models the right information, at the right time, in the right format. Andrej Karpathy explicitly moved from "vibe coding" framing to "context engineering" as the more precise description of this work.
+Context engineering es la evolución del prompt engineering. Donde los prompt engineers diseñan instrucciones, los context engineers diseñan **sistemas** que dan a los modelos de AI la información correcta, en el momento correcto, en el formato correcto. Andrej Karpathy pasó explícitamente del enfoque de "vibe coding" a "context engineering" como la descripción más precisa de este trabajo.
 
-> "Context Engineering is providing the right information and tools, in the right format, at the right time." — Philipp Schmid, Google
+> "Context Engineering es proporcionar la información y herramientas correctas, en el formato correcto, en el momento correcto." — Philipp Schmid, Google
 
-### Responsibilities
+### Responsabilidades
 
-- Design RAG (Retrieval-Augmented Generation) systems and knowledge bases
-- Manage context windows across multi-turn interactions and long-horizon tasks
-- Define what agents remember, retrieve, or forget during task execution
-- Structure information hierarchies (system prompts, conversation history, retrieved docs, tool definitions, safety constraints)
-- Optimize context for accuracy and cost simultaneously
-- Measure context quality through systematic evals
+- Diseñar sistemas RAG (Retrieval-Augmented Generation) y bases de conocimiento
+- Gestionar ventanas de contexto a través de interacciones multi-turno y tareas de horizonte largo
+- Definir qué recuerdan, recuperan u olvidan los agentes durante la ejecución de tareas
+- Estructurar jerarquías de información (system prompts, historial de conversación, documentos recuperados, definiciones de herramientas, restricciones de seguridad)
+- Optimizar contexto para precisión y costo simultáneamente
+- Medir la calidad del contexto a través de evaluaciones sistemáticas
 
-### Required skills
+### Habilidades requeridas
 
-| Technical | Soft |
-|-----------|------|
-| Python (context pipeline automation) | Systems thinking |
-| Vector databases (Pinecone, Chroma, Weaviate) | Information architecture instinct |
-| SQL and NoSQL (context retrieval) | Cross-functional collaboration |
-| Cloud platforms (AWS/Azure/GCP) | Curiosity and continuous learning |
-| RAG architectures, embedding models | Precision in documentation |
+| Técnicas | Blandas |
+|----------|---------|
+| Python (automatización de pipelines de contexto) | Pensamiento sistémico |
+| Bases de datos vectoriales (Pinecone, Chroma, Weaviate) | Instinto de arquitectura de información |
+| SQL y NoSQL (recuperación de contexto) | Colaboración interfuncional |
+| Plataformas cloud (AWS/Azure/GCP) | Curiosidad y aprendizaje continuo |
+| Arquitecturas RAG, modelos de embeddings | Precisión en documentación |
 
-### Relationship to other roles
+### Relación con otros roles
 
-Context engineers work upstream of AI engineers (they define what context is available) and downstream of domain experts (they encode domain knowledge into retrievable structures). Closely related to platform engineers in large organizations.
+Los context engineers trabajan antes que los AI engineers (definen qué contexto está disponible) y después de los expertos de dominio (codifican el conocimiento del dominio en estructuras recuperables). Estrechamente relacionados con los platform engineers en organizaciones grandes.
 
-### Entry paths
+### Caminos de entrada
 
-Data engineer, backend engineer, ML engineer, information architect.
+Data engineer, backend engineer, ML engineer, arquitecto de información.
 
 ---
 
 ## 4. AI Engineer
 
-**Status**: Mainstream — the generalist role for building AI-powered products.
+**Estado**: Mainstream — el rol generalista para construir productos potenciados por AI.
 
-### What they do
+### Qué hacen
 
-Build end-to-end AI systems. Not researchers (they don't train models from scratch), but not just integrators either. They take LLMs and orchestration frameworks and build systems that ship. Think of them as software engineers who've added LLM integration, evals, and AI product intuition to their stack.
+Construyen sistemas de AI de principio a fin. No son investigadores (no entrenan modelos desde cero), pero tampoco son solo integradores. Toman LLMs y frameworks de orquestación y construyen sistemas que se despliegan. Piensa en ellos como ingenieros de software que han agregado integración de LLMs, evaluaciones e intuición de producto AI a su stack.
 
-### Responsibilities
+### Responsabilidades
 
-- Design and implement LLM-powered applications (chatbots, agents, pipelines)
-- Build evaluation frameworks to measure model output quality
-- Integrate AI capabilities into existing software systems
-- Monitor AI systems in production (latency, cost, quality drift)
-- Select appropriate models for specific tasks (capability vs. cost tradeoffs)
-- Implement fine-tuning or RAG when base models aren't sufficient
+- Diseñar e implementar aplicaciones impulsadas por LLMs (chatbots, agentes, pipelines)
+- Construir frameworks de evaluación para medir la calidad de salida del modelo
+- Integrar capacidades de AI en sistemas de software existentes
+- Monitorear sistemas de AI en producción (latencia, costo, degradación de calidad)
+- Seleccionar modelos apropiados para tareas específicas (tradeoffs de capacidad vs. costo)
+- Implementar fine-tuning o RAG cuando los modelos base no son suficientes
 
-### Required skills
+### Habilidades requeridas
 
-| Technical | Soft |
-|-----------|------|
-| Strong software engineering foundations | Product judgment |
-| Python (primary), JavaScript (often needed) | Pragmatism over research purity |
-| Familiarity with major LLM APIs (Anthropic, OpenAI, Gemini) | Fast iteration mindset |
-| Eval design and measurement | Ability to work with ambiguous requirements |
-| Understanding of embeddings, RAG, agent frameworks | Communication of AI limitations to stakeholders |
-| MLOps basics (deployment, monitoring, versioning) | |
+| Técnicas | Blandas |
+|----------|---------|
+| Bases sólidas de ingeniería de software | Juicio de producto |
+| Python (principal), JavaScript (frecuentemente necesario) | Pragmatismo sobre pureza de investigación |
+| Familiaridad con APIs principales de LLMs (Anthropic, OpenAI, Gemini) | Mentalidad de iteración rápida |
+| Diseño y medición de evaluaciones | Capacidad de trabajar con requerimientos ambiguos |
+| Comprensión de embeddings, RAG, frameworks de agentes | Comunicación de limitaciones de AI a stakeholders |
+| Fundamentos de MLOps (despliegue, monitoreo, versionado) | |
 
-### The critical distinction from ML Engineer
+### La distinción crítica con ML Engineer
 
-AI engineers work with existing models. ML engineers build and train models. In practice, most companies hiring in 2025-2026 need AI engineers (apply the models) not ML engineers (build the models).
+Los AI engineers trabajan con modelos existentes. Los ML engineers construyen y entrenan modelos. En la práctica, la mayoría de las empresas que contratan en 2025-2026 necesitan AI engineers (aplicar los modelos) no ML engineers (construir los modelos).
 
-### Entry paths
+### Caminos de entrada
 
-Software engineer (most common), backend engineer, data engineer, ML engineer transitioning to applied work.
+Software engineer (más común), backend engineer, data engineer, ML engineer en transición a trabajo aplicado.
 
 ---
 
 ## 5. LLM Engineer
 
-**Status**: Specialized variant of AI Engineer, prominent in model-heavy companies.
+**Estado**: Variante especializada de AI Engineer, prominente en empresas centradas en modelos.
 
-### What they do
+### Qué hacen
 
-Deep specialization in large language model integration and optimization. Where AI engineers are generalists, LLM engineers go deep on the model layer: fine-tuning, RLHF, model selection, prompt optimization at scale, and evaluation infrastructure.
+Especialización profunda en la integración y optimización de modelos de lenguaje grandes. Donde los AI engineers son generalistas, los LLM engineers profundizan en la capa del modelo: fine-tuning, RLHF, selección de modelos, optimización de prompts a escala e infraestructura de evaluación.
 
-### Responsibilities
+### Responsabilidades
 
-- Fine-tuning base models for domain-specific tasks
-- Designing and running systematic model evaluations (evals)
-- Implementing RLHF or similar feedback mechanisms
-- Model performance benchmarking and regression testing
-- Managing model versions and A/B testing new model releases
-- Building tooling for model monitoring and drift detection
+- Fine-tuning de modelos base para tareas específicas del dominio
+- Diseñar y ejecutar evaluaciones sistemáticas de modelos (evals)
+- Implementar RLHF o mecanismos de retroalimentación similares
+- Benchmarking de rendimiento de modelos y testing de regresión
+- Gestionar versiones de modelos y pruebas A/B de nuevas releases
+- Construir herramientas para monitoreo de modelos y detección de drift
 
-### Required skills
+### Habilidades requeridas
 
-| Technical | Soft |
-|-----------|------|
-| Python (fluent) | Scientific rigor |
-| PyTorch or JAX | Statistical thinking |
-| Transformers architecture knowledge | Patience with slow feedback loops |
-| Evaluation framework design | Documentation of experiments |
-| Distributed training basics | |
+| Técnicas | Blandas |
+|----------|---------|
+| Python (fluido) | Rigor científico |
+| PyTorch o JAX | Pensamiento estadístico |
+| Conocimiento de arquitectura Transformers | Paciencia con ciclos de retroalimentación lentos |
+| Diseño de frameworks de evaluación | Documentación de experimentos |
+| Fundamentos de entrenamiento distribuido | |
 
-### Where it's heading
+### Hacia dónde se dirige
 
-Strong demand at AI companies (Anthropic, OpenAI, scale-ups) and in large enterprises building proprietary models. Distinct from AI engineer in its proximity to the model itself. Expect this role to bifurcate: pure research at labs vs. applied fine-tuning at enterprises.
+Fuerte demanda en empresas de AI (Anthropic, OpenAI, scale-ups) y en grandes empresas construyendo modelos propietarios. Se distingue del AI engineer por su proximidad al modelo en sí. Se espera que este rol se bifurque: investigación pura en laboratorios vs. fine-tuning aplicado en empresas.
 
 ---
 
 ## 6. AI Agent Engineer
 
-**Status**: High growth — one of the most in-demand specialized roles in 2025-2026.
+**Estado**: Alto crecimiento — uno de los roles especializados más demandados en 2025-2026.
 
-### What they do
+### Qué hacen
 
-Design and build autonomous agent systems. While AI engineers build general AI products, agent engineers specialize in systems that plan, reason, use tools, and execute multi-step tasks without constant human intervention.
+Diseñan y construyen sistemas de agentes autónomos. Mientras los AI engineers construyen productos de AI generales, los agent engineers se especializan en sistemas que planifican, razonan, usan herramientas y ejecutan tareas de múltiples pasos sin intervención humana constante.
 
-### Responsibilities
+### Responsabilidades
 
-- Design multi-agent architectures (orchestrator + specialist agents)
-- Build agent memory systems (short-term, long-term, episodic)
-- Implement tool use and API integrations for agents
-- Design guardrails and safety mechanisms for autonomous systems
-- Build human-in-the-loop checkpoints for high-risk decisions
-- Monitor agent behavior in production (reliability, cost, anomaly detection)
-- Test agent systems systematically (agentic eval is a distinct discipline)
+- Diseñar arquitecturas multi-agente (orquestador + agentes especialistas)
+- Construir sistemas de memoria de agentes (corto plazo, largo plazo, episódica)
+- Implementar uso de herramientas e integraciones de API para agentes
+- Diseñar guardrails y mecanismos de seguridad para sistemas autónomos
+- Construir checkpoints human-in-the-loop para decisiones de alto riesgo
+- Monitorear comportamiento de agentes en producción (confiabilidad, costo, detección de anomalías)
+- Probar sistemas de agentes de forma sistemática (la evaluación de agentes es una disciplina distinta)
 
-### Required skills
+### Habilidades requeridas
 
-| Technical | Soft |
-|-----------|------|
-| Agent frameworks (LangChain, AutoGen, Claude Agent SDK, CrewAI) | Systems thinking |
-| Orchestration patterns | Risk judgment (when to let agents act autonomously) |
-| Tool/API integration | User experience intuition |
-| Async programming | Debugging patience (agents fail in non-deterministic ways) |
-| Observability and tracing (LangSmith, Langfuse, etc.) | |
+| Técnicas | Blandas |
+|----------|---------|
+| Frameworks de agentes (LangChain, AutoGen, Claude Agent SDK, CrewAI) | Pensamiento sistémico |
+| Patrones de orquestación | Juicio de riesgo (cuándo dejar que los agentes actúen autónomamente) |
+| Integración de herramientas/APIs | Intuición de experiencia de usuario |
+| Programación asíncrona | Paciencia para debugging (los agentes fallan de maneras no determinísticas) |
+| Observabilidad y tracing (LangSmith, Langfuse, etc.) | |
 
-### Key challenge specific to this role
+### Desafío clave específico de este rol
 
-Non-determinism. Agent systems fail in ways that are hard to reproduce. Observability tooling (tracing every agent step) is as critical as the agent code itself. Engineers who treat agent debugging like debugging traditional code struggle.
+No determinismo. Los sistemas de agentes fallan de maneras difíciles de reproducir. Las herramientas de observabilidad (rastreo de cada paso del agente) son tan críticas como el código del agente en sí. Los ingenieros que tratan el debugging de agentes como el debugging de código tradicional tienen dificultades.
 
 ---
 
 ## 7. Founding AI Engineer
 
-**Status**: Highly sought after in AI-native startups and seed-to-Series A companies.
+**Estado**: Muy buscado en startups AI-native y empresas de etapa seed a Serie A.
 
-### What they do
+### Qué hacen
 
-A hybrid role unique to early-stage companies: part AI engineer, part product engineer, part technical co-founder. They own core product functionality end-to-end, from architecture decisions to customer interactions, while building on top of AI capabilities.
+Un rol híbrido único de empresas en etapa temprana: parte AI engineer, parte product engineer, parte cofundador técnico. Son dueños de la funcionalidad del producto core de principio a fin, desde decisiones de arquitectura hasta interacciones con clientes, mientras construyen sobre capacidades de AI.
 
-> Typically targets engineers with 0-4 years of experience who are comfortable with ambiguity, figure things out independently, and already use AI tools daily in their workflow.
+> Típicamente busca ingenieros con 0-4 años de experiencia que estén cómodos con la ambigüedad, resuelvan cosas de forma independiente y ya usen herramientas de AI a diario en su flujo de trabajo.
 
-### Responsibilities
+### Responsabilidades
 
-- Build entire product features from architecture to deployment, not just assigned tickets
-- Make foundational technical decisions that will shape the company's stack for years
-- Work directly with founders on product strategy and prioritization
-- Use AI coding tools as force multipliers to ship at startup speed
-- Interact directly with early customers to understand problems
-- Define engineering culture before it calcifies
+- Construir features completas del producto desde la arquitectura hasta el despliegue, no solo tickets asignados
+- Tomar decisiones técnicas fundamentales que darán forma al stack de la empresa por años
+- Trabajar directamente con los fundadores en estrategia y priorización de producto
+- Usar herramientas de AI coding como multiplicadores de fuerza para entregar a velocidad de startup
+- Interactuar directamente con clientes tempranos para entender problemas
+- Definir la cultura de ingeniería antes de que se calcifique
 
-### What makes this role different
+### Qué hace diferente a este rol
 
-Scope of ownership and ambiguity. A senior engineer at a large company works within defined systems. A founding engineer defines the systems. The leverage is massive in both directions: great decisions compound, bad ones become technical debt that's hard to escape.
+Alcance de ownership y ambigüedad. Un ingeniero senior en una empresa grande trabaja dentro de sistemas definidos. Un founding engineer define los sistemas. La palanca es masiva en ambas direcciones: las buenas decisiones se componen, las malas se convierten en deuda técnica difícil de escapar.
 
-### Required profile
+### Perfil requerido
 
-- Bias toward action over analysis paralysis
-- Comfort shipping imperfect things and iterating
-- Product intuition alongside technical skills
-- Already fluent with AI coding tools (Claude Code, Cursor, Copilot)
-- Able to context-switch from infra to product to customer research in the same day
+- Sesgo hacia la acción sobre la parálisis por análisis
+- Comodidad entregando cosas imperfectas e iterando
+- Intuición de producto junto con habilidades técnicas
+- Ya fluido con herramientas de AI coding (Claude Code, Cursor, Copilot)
+- Capaz de cambiar de contexto entre infra, producto e investigación de clientes en el mismo día
 
-### Entry paths
+### Caminos de entrada
 
-Strong mid-level engineers at established companies who want more ownership. Common source: engineers who've been quietly building side projects with AI tools.
+Ingenieros mid-level fuertes en empresas establecidas que quieren más ownership. Fuente común: ingenieros que han estado construyendo proyectos personales con herramientas de AI de forma silenciosa.
 
 ---
 
 ## 8. AI Architect
 
-**Status**: Senior/Staff level — emerging role in larger organizations.
+**Estado**: Nivel Senior/Staff — rol emergente en organizaciones más grandes.
 
-### What they do
+### Qué hacen
 
-Design enterprise AI systems at the system level. Where AI engineers ship features, AI architects define the patterns, platforms, and decision frameworks that multiple teams use. They make the technology choices that others live with for years.
+Diseñan sistemas de AI empresariales a nivel de sistema. Donde los AI engineers entregan features, los AI architects definen los patrones, plataformas y frameworks de decisión que múltiples equipos utilizan. Toman las decisiones tecnológicas con las que otros conviven por años.
 
-### Responsibilities
+### Responsabilidades
 
-- Define AI technology strategy and stack decisions (which models, which frameworks, which providers)
-- Design enterprise AI reference architectures
-- Set standards for AI system observability, security, and governance
-- Evaluate build vs. buy decisions for AI capabilities
-- Ensure AI systems are scalable, cost-effective, and auditable
-- Bridge between business requirements and technical AI implementation
+- Definir estrategia de tecnología AI y decisiones de stack (qué modelos, qué frameworks, qué proveedores)
+- Diseñar arquitecturas de referencia AI empresariales
+- Establecer estándares para observabilidad, seguridad y gobernanza de sistemas AI
+- Evaluar decisiones de build vs. buy para capacidades de AI
+- Asegurar que los sistemas de AI sean escalables, costo-efectivos y auditables
+- Hacer puente entre requerimientos de negocio e implementación técnica de AI
 
-### Required skills
+### Habilidades requeridas
 
-- Deep experience across AI/ML stack (models, infrastructure, MLOps)
-- Strong communication skills (presenting to C-suite, working with legal/compliance)
-- Understanding of cloud provider AI offerings (AWS Bedrock, Azure OpenAI, Vertex AI)
-- Security and compliance awareness (GDPR, AI Act, SOC2)
-- Experience designing distributed systems at scale
+- Experiencia profunda a través del stack AI/ML (modelos, infraestructura, MLOps)
+- Fuertes habilidades de comunicación (presentar a ejecutivos, trabajar con legal/compliance)
+- Comprensión de ofertas AI de proveedores cloud (AWS Bedrock, Azure OpenAI, Vertex AI)
+- Conciencia de seguridad y cumplimiento (GDPR, AI Act, SOC2)
+- Experiencia diseñando sistemas distribuidos a escala
 
-### Entry paths
+### Caminos de entrada
 
-Senior AI engineer → Staff → Architect. Often takes 5-8 years in AI-adjacent roles. Alternatively: cloud architect + strong AI self-study.
+AI engineer senior → Staff → Architect. Generalmente toma 5-8 años en roles adyacentes a AI. Alternativamente: cloud architect + fuerte autoestudio en AI.
 
 ---
 
-## 9. Platform Engineer (AI context)
+## 9. Platform Engineer (contexto AI)
 
-**Status**: Established role, significantly reshaped by AI.
+**Estado**: Rol establecido, significativamente transformado por AI.
 
-### What they do
+### Qué hacen
 
-Build and maintain the internal developer platform. With AI, this role has expanded to include the "golden path" for AI development: standardized ways for teams to integrate LLMs, common observability infrastructure, cost controls, and guardrails so individual teams don't reinvent the wheel or create security risks.
+Construyen y mantienen la plataforma interna de desarrolladores. Con AI, este rol se ha expandido para incluir el "golden path" para el desarrollo de AI: formas estandarizadas para que los equipos integren LLMs, infraestructura común de observabilidad, controles de costos y guardrails para que los equipos individuales no reinventen la rueda ni creen riesgos de seguridad.
 
-### AI-specific responsibilities added to traditional platform work
+### Responsabilidades específicas de AI agregadas al trabajo de plataforma tradicional
 
-- Provide standardized LLM integration patterns (internal SDKs, proxies, abstractions)
-- Manage API keys, rate limits, and cost allocation across teams
-- Build AI observability infrastructure (tracing, logging, alerting)
-- Enforce security policies for AI outputs (PII filtering, output validation)
-- Maintain model registries and versioning systems
-- Create "paved roads" for RAG patterns, agent architectures, eval pipelines
+- Proporcionar patrones estandarizados de integración de LLMs (SDKs internos, proxies, abstracciones)
+- Gestionar API keys, rate limits y asignación de costos entre equipos
+- Construir infraestructura de observabilidad AI (tracing, logging, alerting)
+- Aplicar políticas de seguridad para salidas de AI (filtrado de PII, validación de salidas)
+- Mantener registros de modelos y sistemas de versionado
+- Crear "caminos pavimentados" para patrones RAG, arquitecturas de agentes, pipelines de evaluación
 
-### Why this role matters more with AI
+### Por qué este rol importa más con AI
 
-When every team is building their own LLM integrations, you get: duplicated cost, inconsistent security, no centralized observability, and no shared learnings. Platform engineers who understand AI prevent this fragmentation. They're the reason the AI investment in a company scales instead of sprawling.
+Cuando cada equipo construye sus propias integraciones de LLMs, obtienes: costos duplicados, seguridad inconsistente, sin observabilidad centralizada y sin aprendizajes compartidos. Los platform engineers que entienden AI previenen esta fragmentación. Son la razón por la que la inversión en AI de una empresa escala en lugar de dispersarse.
 
-### Required skills (AI additions)
+### Habilidades requeridas (adiciones AI)
 
-MLOps tooling, LLM gateway products (LiteLLM, Portkey), cloud AI services, cost optimization patterns, security for AI (prompt injection mitigation, output filtering).
+Herramientas de MLOps, productos de gateway LLM (LiteLLM, Portkey), servicios AI cloud, patrones de optimización de costos, seguridad para AI (mitigación de prompt injection, filtrado de salidas).
 
 ---
 
 ## 10. Harness Engineer
 
-**Status**: Emerging — formalized by Martin Fowler in 2025, not yet institutionalized as a standalone title.
+**Estado**: Emergente — formalizado por Martin Fowler en 2025, aún no institucionalizado como título independiente.
 
-### What they do
+### Qué hacen
 
-Build the infrastructure that keeps AI agents "under harness" — under control. As agentic AI systems generate code, take actions, and operate with increasing autonomy, harness engineers build the systems that ensure they stay within architectural constraints, produce coherent output, and don't accumulate entropy over time.
+Construyen la infraestructura que mantiene a los agentes de AI "bajo riendas" — bajo control. A medida que los sistemas de AI agénticos generan código, toman acciones y operan con creciente autonomía, los harness engineers construyen los sistemas que aseguran que se mantengan dentro de las restricciones arquitectónicas, produzcan salidas coherentes y no acumulen entropía con el tiempo.
 
-> Source: [Martin Fowler — Harness Engineering](https://martinfowler.com/articles/exploring-gen-ai/harness-engineering.html)
+> Fuente: [Martin Fowler — Harness Engineering](https://martinfowler.com/articles/exploring-gen-ai/harness-engineering.html)
 
-### The three pillars
+### Los tres pilares
 
-**1. Context engineering (knowledge infrastructure)**
-Not one-off prompts, but a continuously updated knowledge base embedded in the codebase. Agents know your conventions, architecture decisions, and domain context. Dynamic access to observability data and documentation.
+**1. Context engineering (infraestructura de conocimiento)**
+No prompts únicos, sino una base de conocimiento continuamente actualizada integrada en el codebase. Los agentes conocen tus convenciones, decisiones de arquitectura y contexto del dominio. Acceso dinámico a datos de observabilidad y documentación.
 
-**2. Architectural constraints (agent guardrails)**
-- LLM-based watchdog agents that review generated code
-- Custom deterministic linters enforcing your specific architectural patterns
-- Structural tests (ArchUnit-style) that run automatically
-- Pre-commit hooks that reject code violating established constraints
+**2. Restricciones arquitectónicas (guardrails de agentes)**
+- Agentes watchdog basados en LLM que revisan código generado
+- Linters determinísticos personalizados que aplican tus patrones arquitectónicos específicos
+- Tests estructurales (estilo ArchUnit) que se ejecutan automáticamente
+- Pre-commit hooks que rechazan código que viola restricciones establecidas
 
-**3. Entropy management (drift prevention)**
-Periodic agents that scan the codebase for: outdated documentation, architectural violations that slipped through, abandoned patterns that reappeared, inconsistencies introduced by multiple agents working in parallel.
+**3. Gestión de entropía (prevención de drift)**
+Agentes periódicos que escanean el codebase en busca de: documentación desactualizada, violaciones arquitectónicas que se escaparon, patrones abandonados que reaparecieron, inconsistencias introducidas por múltiples agentes trabajando en paralelo.
 
-### The core insight
+### La perspectiva central
 
-Without a harness, AI agents produce code that individually looks fine but collectively drifts away from your architecture, your patterns, and your documentation. The harness is what makes "AI generates most of the code" sustainable at scale rather than a path to unmaintainable systems.
+Sin un harness, los agentes de AI producen código que individualmente se ve bien pero que colectivamente se aleja de tu arquitectura, tus patrones y tu documentación. El harness es lo que hace que "AI genera la mayor parte del código" sea sostenible a escala en lugar de un camino hacia sistemas inmantenibles.
 
-### Organizational impact
+### Impacto organizacional
 
-This role pushes toward **intentional technological convergence**: organizations with 2-3 primary tech stacks benefit far more from standardized harnesses than organizations with 10 different stacks. It's a deliberate trade of technical freedom for reliability.
+Este rol empuja hacia la **convergencia tecnológica intencional**: las organizaciones con 2-3 stacks tecnológicos principales se benefician mucho más de harnesses estandarizados que las organizaciones con 10 stacks diferentes. Es un intercambio deliberado de libertad técnica por confiabilidad.
 
 > "Ce n'est pas quelque chose dans lequel vous pouvez vous lancer pour des résultats rapides." — Martin Fowler
 
-### Where this role will emerge
+### Dónde emergerá este rol
 
-Currently absorbed by: platform engineers, staff/principal engineers, architecture guilds. Likely to become an explicit role in:
-- Companies running autonomous coding agents at scale
-- Large enterprises with 50+ engineers using AI coding tools
-- Organizations that've experienced "AI entropy" firsthand (code that works but nobody understands anymore)
+Actualmente absorbido por: platform engineers, ingenieros staff/principal, guilds de arquitectura. Es probable que se convierta en un rol explícito en:
+- Empresas que ejecutan agentes de coding autónomos a escala
+- Grandes empresas con más de 50 ingenieros usando herramientas de AI coding
+- Organizaciones que han experimentado "entropía AI" de primera mano (código que funciona pero que ya nadie entiende)
 
-### Required skills
+### Habilidades requeridas
 
-Software architecture, linter/static analysis tooling, LLM orchestration, observability, codebase knowledge management, entropy detection patterns.
+Arquitectura de software, herramientas de linter/análisis estático, orquestación de LLMs, observabilidad, gestión de conocimiento del codebase, patrones de detección de entropía.
 
 ---
 
 ## 11. AI Product Manager
 
-**Status**: Mainstream and growing, with significant premium over traditional PM roles.
+**Estado**: Mainstream y en crecimiento, con un premium significativo sobre roles de PM tradicionales.
 
-### What they do
+### Qué hacen
 
-Product management with deep AI fluency. They understand what AI can and can't do, manage the unique product challenges of AI systems (non-determinism, latency, hallucinations, cost), and translate between business needs and AI capabilities.
+Gestión de producto con fluencia profunda en AI. Entienden lo que AI puede y no puede hacer, gestionan los desafíos de producto únicos de los sistemas de AI (no determinismo, latencia, alucinaciones, costo) y traducen entre necesidades de negocio y capacidades de AI.
 
-### Responsibilities
+### Responsabilidades
 
-- Define product requirements for AI features with technical constraints in mind
-- Work with AI engineers on evaluation criteria (what does "good" look like?)
-- Manage the unique UX challenges of AI: uncertainty, latency, error handling
-- Own the cost/quality/speed tradeoffs for AI features
-- Communicate AI limitations and risks to stakeholders
-- Run A/B tests on model versions, prompt changes, feature changes
+- Definir requerimientos de producto para features de AI con restricciones técnicas en mente
+- Trabajar con AI engineers en criterios de evaluación (¿cómo se ve "bueno"?)
+- Gestionar los desafíos de UX únicos de AI: incertidumbre, latencia, manejo de errores
+- Ser dueño de los tradeoffs de costo/calidad/velocidad para features de AI
+- Comunicar limitaciones y riesgos de AI a stakeholders
+- Ejecutar pruebas A/B en versiones de modelos, cambios de prompts, cambios de features
 
-### What makes AI PM different from traditional PM
+### Qué hace diferente a un AI PM de un PM tradicional
 
-Traditional PM ships features that behave deterministically. AI PMs ship systems where outputs vary. They need to think probabilistically: not "will this work?" but "what % of the time will this work, and what happens in the other cases?" Quality measurement is continuous, not binary.
+Un PM tradicional entrega features que se comportan de forma determinística. Los AI PMs entregan sistemas donde las salidas varían. Necesitan pensar probabilísticamente: no "¿va a funcionar?" sino "¿qué % del tiempo va a funcionar, y qué pasa en los otros casos?" La medición de calidad es continua, no binaria.
 
-### Required skills
+### Habilidades requeridas
 
-Standard PM skills (roadmapping, prioritization, user research) plus: LLM API familiarity, eval design, basic Python for running experiments, understanding of model tradeoffs (accuracy vs. cost vs. latency), AI UX patterns.
+Habilidades estándar de PM (roadmapping, priorización, investigación de usuarios) más: familiaridad con APIs de LLMs, diseño de evaluaciones, Python básico para ejecutar experimentos, comprensión de tradeoffs de modelos (precisión vs. costo vs. latencia), patrones de UX para AI.
 
-### Salary context
+### Contexto salarial
 
-FAANG-level: $160K-$200K+ entry-level AI PM. Senior: $200K-$300K+ total compensation.
+Nivel FAANG: $160K-$200K+ AI PM de entrada. Senior: $200K-$300K+ compensación total.
 
 ---
 
 ## 12. AI Safety & Eval Engineer
 
-**Status**: Specialized — primarily at AI labs and companies with regulated AI deployments.
+**Estado**: Especializado — principalmente en laboratorios de AI y empresas con despliegues de AI regulados.
 
-### What they do
+### Qué hacen
 
-Ensure AI systems behave safely, reliably, and in alignment with intended values. Two related but distinct specializations: **Eval Engineers** (build systems to measure model behavior) and **AI Safety Engineers** (identify and mitigate risks in AI systems).
+Aseguran que los sistemas de AI se comporten de forma segura, confiable y alineada con los valores previstos. Dos especializaciones relacionadas pero distintas: **Eval Engineers** (construyen sistemas para medir el comportamiento del modelo) y **AI Safety Engineers** (identifican y mitigan riesgos en sistemas de AI).
 
-### Eval Engineer responsibilities
+### Responsabilidades del Eval Engineer
 
-- Design evaluation frameworks (evals) to measure model quality, safety, and capabilities
-- Build automated eval pipelines that run on every model version change
-- Define metrics that capture real-world performance (not just benchmark gaming)
-- Implement human evaluation workflows for subjective quality dimensions
-- Detect regressions before they reach production
+- Diseñar frameworks de evaluación (evals) para medir calidad, seguridad y capacidades del modelo
+- Construir pipelines de evaluación automatizados que se ejecutan con cada cambio de versión del modelo
+- Definir métricas que capturen rendimiento del mundo real (no solo gaming de benchmarks)
+- Implementar flujos de evaluación humana para dimensiones subjetivas de calidad
+- Detectar regresiones antes de que lleguen a producción
 
-### AI Safety Engineer responsibilities
+### Responsabilidades del AI Safety Engineer
 
-- Red-team AI systems to find failure modes, jailbreaks, and harmful outputs
-- Implement content filtering, output validation, and guardrail systems
-- Design human-in-the-loop checkpoints for high-risk decisions
-- Monitor production systems for harmful outputs or unexpected behavior
-- Work with legal/compliance on AI governance
+- Red-team de sistemas de AI para encontrar modos de falla, jailbreaks y salidas dañinas
+- Implementar filtrado de contenido, validación de salidas y sistemas de guardrails
+- Diseñar checkpoints human-in-the-loop para decisiones de alto riesgo
+- Monitorear sistemas en producción para salidas dañinas o comportamiento inesperado
+- Trabajar con legal/compliance en gobernanza de AI
 
-### Required skills
+### Habilidades requeridas
 
-Rigorous experimental design, statistics, Python, strong understanding of LLM failure modes, communication skills for risk reporting.
+Diseño experimental riguroso, estadística, Python, comprensión profunda de modos de falla de LLMs, habilidades de comunicación para reportes de riesgos.
 
-### Where to find these roles
+### Dónde encontrar estos roles
 
-Primarily: Anthropic, OpenAI, Google DeepMind, Meta AI, Microsoft AI. Growing in: healthcare, finance, legal tech — regulated industries where AI errors have serious consequences.
+Principalmente: Anthropic, OpenAI, Google DeepMind, Meta AI, Microsoft AI. En crecimiento en: salud, finanzas, legal tech — industrias reguladas donde los errores de AI tienen consecuencias serias.
 
 ---
 
 ## 13. ML Engineer
 
-**Status**: Established — the most traditional of the AI engineering roles.
+**Estado**: Establecido — el más tradicional de los roles de ingeniería de AI.
 
-### What they do
+### Qué hacen
 
-Develop, train, deploy, and maintain machine learning models. In the LLM era, many ML engineers have pivoted toward fine-tuning and applied AI work rather than building models from scratch — that work is increasingly concentrated at a small number of frontier labs.
+Desarrollan, entrenan, despliegan y mantienen modelos de machine learning. En la era de los LLMs, muchos ML engineers han pivotado hacia fine-tuning y trabajo de AI aplicada en lugar de construir modelos desde cero — ese trabajo está cada vez más concentrado en un pequeño número de laboratorios de frontera.
 
-### Responsibilities
+### Responsabilidades
 
-- Data pipeline development (collection, cleaning, transformation)
-- Model training and fine-tuning
+- Desarrollo de pipelines de datos (recolección, limpieza, transformación)
+- Entrenamiento y fine-tuning de modelos
 - Feature engineering
-- Model serving and deployment (MLOps)
-- Performance optimization and model compression
-- Production monitoring for model drift
+- Serving y despliegue de modelos (MLOps)
+- Optimización de rendimiento y compresión de modelos
+- Monitoreo en producción para drift del modelo
 
-### How the role is evolving
+### Cómo está evolucionando el rol
 
-The "build a model from scratch" path is increasingly rare outside frontier labs. ML engineers in most companies now work on: fine-tuning existing models, building RAG systems, deploying and monitoring models in production, and bridging between AI engineers and data infrastructure. The practical overlap with AI engineer is large.
+La ruta de "construir un modelo desde cero" es cada vez más rara fuera de los laboratorios de frontera. Los ML engineers en la mayoría de las empresas ahora trabajan en: fine-tuning de modelos existentes, construcción de sistemas RAG, despliegue y monitoreo de modelos en producción, y hacer puente entre AI engineers e infraestructura de datos. La superposición práctica con AI engineer es grande.
 
-### Required skills
+### Habilidades requeridas
 
-Python (fluent), PyTorch or TensorFlow, distributed computing, data pipeline tools (Spark, Airflow, dbt), cloud ML platforms (SageMaker, Vertex AI, Azure ML), statistical foundations.
-
----
-
-## 14. Career Decision Matrix
-
-Which role fits your current background and goals?
-
-| Your current profile | Best next role | Timeline |
-|---------------------|---------------|----------|
-| Software engineer (3+ years) who wants to work with AI | AI Engineer | 3-6 months upskill |
-| Software engineer at early startup who wants ownership | Founding AI Engineer | Now, if opportunity exists |
-| Backend engineer interested in infra + AI | Platform Engineer (AI) | 6-12 months |
-| Senior engineer who thinks in systems | AI Architect or Harness Engineer | 1-2 years experience accumulation |
-| Engineer who likes research and rigor | LLM Engineer or AI Safety/Eval | +ML foundations needed |
-| Non-technical who works with AI daily | Prompt Engineer → Context Engineer | 6-18 months |
-| PM who wants to stay PM but be more relevant | AI Product Manager | 3-6 months upskill |
-| Engineer obsessed with reliability and architecture | Harness Engineer (emerging) | Pioneers' territory |
-
-### The fastest path to AI employment in 2025-2026
-
-1. Build something with AI APIs (Claude, OpenAI) — a real project, not a tutorial
-2. Write about what you built (blog post, GitHub README, LinkedIn)
-3. Add evaluation: measure your system's quality, show the numbers
-4. Apply for AI Engineer roles — the bar is demonstrated building, not credentials
-
-Note: 76% of candidates claiming AI expertise lack production-level deployment experience (LangChain State of Agent Engineering 2025). The bar is lower than it appears if you've actually shipped something.
+Python (fluido), PyTorch o TensorFlow, computación distribuida, herramientas de pipelines de datos (Spark, Airflow, dbt), plataformas cloud de ML (SageMaker, Vertex AI, Azure ML), fundamentos estadísticos.
 
 ---
 
-## 15. Salary Benchmarks (2025-2026)
+## 14. Matriz de decisión de carrera
 
-> **Indicative only — large variance applies.** These figures are US market base salaries (2025-2026). Europe runs 30-50% lower, other markets 40-60% lower. Total compensation (equity, bonus, RSUs) can significantly exceed base, especially at startups and FAANG. Experience level, location within a country, company stage, and negotiation all create wide variance. Use these as orientation, not negotiation anchors.
+¿Qué rol se ajusta a tu perfil y objetivos actuales?
 
-| Role | Entry | Mid | Senior | Notes |
-|------|-------|-----|--------|-------|
-| Prompt Engineer | $80K-$110K | $110K-$150K | $150K-$180K | Shrinking standalone market |
-| Context Engineer | $100K-$140K | $140K-$180K | $180K-$230K | Growing fast |
-| AI Engineer | $120K-$160K | $160K-$220K | $220K-$300K | Highest volume of open roles |
-| LLM Engineer | $130K-$170K | $170K-$250K | $250K-$350K | Lab-level roles higher |
-| AI Agent Engineer | $130K-$170K | $170K-$240K | $240K-$320K | Strong demand 2025-2026 |
-| Founding AI Engineer | $100K-$150K + equity | — | — | Equity makes total comp wide-ranging |
-| AI Architect | — | $180K-$260K | $260K-$380K | Senior/Staff only |
+| Tu perfil actual | Mejor próximo rol | Plazo |
+|------------------|-------------------|-------|
+| Software engineer (3+ años) que quiere trabajar con AI | AI Engineer | 3-6 meses de capacitación |
+| Software engineer en startup temprana que quiere ownership | Founding AI Engineer | Ahora, si existe la oportunidad |
+| Backend engineer interesado en infra + AI | Platform Engineer (AI) | 6-12 meses |
+| Ingeniero senior que piensa en sistemas | AI Architect o Harness Engineer | 1-2 años de acumulación de experiencia |
+| Ingeniero que le gusta la investigación y el rigor | LLM Engineer o AI Safety/Eval | +fundamentos de ML necesarios |
+| No técnico que trabaja con AI a diario | Prompt Engineer → Context Engineer | 6-18 meses |
+| PM que quiere seguir siendo PM pero ser más relevante | AI Product Manager | 3-6 meses de capacitación |
+| Ingeniero obsesionado con confiabilidad y arquitectura | Harness Engineer (emergente) | Territorio de pioneros |
+
+### El camino más rápido al empleo en AI en 2025-2026
+
+1. Construye algo con APIs de AI (Claude, OpenAI) — un proyecto real, no un tutorial
+2. Escribe sobre lo que construiste (blog post, README en GitHub, LinkedIn)
+3. Agrega evaluación: mide la calidad de tu sistema, muestra los números
+4. Postula a roles de AI Engineer — la barrera es haber construido algo demostrable, no credenciales
+
+Nota: El 76% de los candidatos que afirman tener experiencia en AI carecen de experiencia de despliegue a nivel de producción (LangChain State of Agent Engineering 2025). La barrera es más baja de lo que parece si realmente has desplegado algo.
+
+---
+
+## 15. Benchmarks salariales (2025-2026)
+
+> **Solo indicativo — aplica gran varianza.** Estas cifras son salarios base del mercado estadounidense (2025-2026). Europa está 30-50% por debajo, otros mercados 40-60% por debajo. La compensación total (equity, bonos, RSUs) puede exceder significativamente la base, especialmente en startups y FAANG. El nivel de experiencia, la ubicación dentro del país, la etapa de la empresa y la negociación crean gran varianza. Usa estos como orientación, no como anclas de negociación.
+
+| Rol | Entrada | Mid | Senior | Notas |
+|-----|---------|-----|--------|-------|
+| Prompt Engineer | $80K-$110K | $110K-$150K | $150K-$180K | Mercado independiente en contracción |
+| Context Engineer | $100K-$140K | $140K-$180K | $180K-$230K | Crecimiento rápido |
+| AI Engineer | $120K-$160K | $160K-$220K | $220K-$300K | Mayor volumen de roles abiertos |
+| LLM Engineer | $130K-$170K | $170K-$250K | $250K-$350K | Roles de laboratorio más altos |
+| AI Agent Engineer | $130K-$170K | $170K-$240K | $240K-$320K | Fuerte demanda 2025-2026 |
+| Founding AI Engineer | $100K-$150K + equity | — | — | Equity hace que la compensación total varíe ampliamente |
+| AI Architect | — | $180K-$260K | $260K-$380K | Solo Senior/Staff |
 | Platform Engineer (AI) | $110K-$150K | $150K-$210K | $210K-$280K | |
-| Harness Engineer | Not yet standardized | — | — | Absorbed into other roles |
-| AI Product Manager | $130K-$170K | $170K-$230K | $230K-$350K | FAANG premium significant |
-| AI Safety/Eval Engineer | $140K-$180K | $180K-$250K | $250K-$400K | Lab compensation highest |
-| ML Engineer | $100K-$140K | $140K-$200K | $200K-$280K | Lower demand outside labs |
+| Harness Engineer | Aún no estandarizado | — | — | Absorbido en otros roles |
+| AI Product Manager | $130K-$170K | $170K-$230K | $230K-$350K | Premium FAANG significativo |
+| AI Safety/Eval Engineer | $140K-$180K | $180K-$250K | $250K-$400K | Compensación de laboratorio más alta |
+| ML Engineer | $100K-$140K | $140K-$200K | $200K-$280K | Menor demanda fuera de laboratorios |
 
-> **Sources**: FinalRoundAI (2025), Alcor AI Salary Report (2025), RiseWorks AI Talent Report (2025), job postings analysis.
-
----
-
-## 16. What's Not a Role (Yet)
-
-Some terms you'll hear that describe practices or methodologies, not job titles:
-
-**Vibe coder** — A methodology (use AI coding assistants to handle implementation while you focus on design), not a job. Andrej Karpathy coined the term then himself pivoted toward "context engineering" as more precise. No serious company has "Vibe Coder" on a job description.
-
-**AI-native engineer** — Describes a quality expected of all engineers increasingly, not a specialized role. It means: you use AI tools fluently in your daily workflow. It's the bar, not the title.
-
-**Orchestration engineer** — Sometimes used for agent systems, overlaps significantly with AI Agent Engineer. Not yet a distinct category.
-
-These terms are worth knowing (you'll encounter them in job descriptions and articles) but don't represent distinct career paths — yet.
+> **Fuentes**: FinalRoundAI (2025), Alcor AI Salary Report (2025), RiseWorks AI Talent Report (2025), análisis de ofertas de empleo.
 
 ---
 
-## 17. Job Listings
+## 16. Lo que aún no es un rol
 
-> **Coming soon** — Curated listings for AI roles at companies building seriously with Claude Code and agentic AI.
+Algunos términos que escucharás que describen prácticas o metodologías, no títulos de trabajo:
 
-If you're hiring for any of the roles described in this guide, [reach out](https://florian.bruniaux.com) to discuss featuring your opportunity here.
+**Vibe coder** — Una metodología (usar asistentes de AI coding para manejar la implementación mientras tú te enfocas en el diseño), no un trabajo. Andrej Karpathy acuñó el término y luego él mismo pivotó hacia "context engineering" como más preciso. Ninguna empresa seria tiene "Vibe Coder" en una descripción de puesto.
+
+**AI-native engineer** — Describe una cualidad esperada cada vez más de todos los ingenieros, no un rol especializado. Significa: usas herramientas de AI con fluidez en tu flujo de trabajo diario. Es la barra, no el título.
+
+**Orchestration engineer** — A veces usado para sistemas de agentes, se superpone significativamente con AI Agent Engineer. Aún no es una categoría distinta.
+
+Estos términos vale la pena conocerlos (los encontrarás en descripciones de trabajo y artículos) pero no representan trayectorias profesionales distintas — aún.
 
 ---
 
-## See Also
+## 17. Ofertas de empleo
 
-- [Learning to Code with AI](./learning-with-ai.md) — skill development for developers using AI
-- [AI Ecosystem: Tools & Integrations](./ai-ecosystem.md) — which tools each role uses
-- [Methodologies](./methodologies.md) — TDD, SDD, BDD workflows relevant to AI engineers
-- [Architecture](./architecture.md) — how Claude Code works, relevant for AI agent engineers
-- [Security Hardening](./security-hardening.md) — critical reading for AI Safety engineers and Platform engineers
+> **Próximamente** — Listados curados para roles de AI en empresas que construyen seriamente con Claude Code y AI agéntica.
+
+Si estás contratando para alguno de los roles descritos en esta guía, [contáctanos](https://florian.bruniaux.com) para discutir cómo destacar tu oportunidad aquí.
+
+---
+
+## Ver también
+
+- [Aprender a programar con AI](./learning-with-ai.md) — desarrollo de habilidades para desarrolladores que usan AI
+- [Ecosistema AI: Herramientas e integraciones](./ai-ecosystem.md) — qué herramientas usa cada rol
+- [Metodologías](./methodologies.md) — Flujos de trabajo TDD, SDD, BDD relevantes para AI engineers
+- [Arquitectura](./architecture.md) — cómo funciona Claude Code, relevante para AI agent engineers
+- [Seguridad](./security-hardening.md) — lectura crítica para AI Safety engineers y Platform engineers

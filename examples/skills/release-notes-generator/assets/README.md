@@ -1,18 +1,18 @@
 # Assets
 
-This directory contains templates, images, and boilerplate code.
+Este directorio contiene plantillas, imágenes y código boilerplate.
 
-**Note**: Assets are NOT automatically loaded into context. They must be explicitly referenced.
+**Nota**: Los assets NO se cargan automáticamente en el contexto. Deben referenciarse explícitamente.
 
-## Guidelines
+## Directrices
 
-- Use descriptive filenames
-- Include usage instructions in file headers
-- Keep templates minimal and customizable
+- Usa nombres de archivo descriptivos
+- Incluye instrucciones de uso en los encabezados de los archivos
+- Mantén las plantillas mínimas y personalizables
 
-## Files
+## Archivos
 
-Add your assets here. Examples:
-- `template.md` - Output template
-- `boilerplate.ts` - Code boilerplate
-- `config.json` - Configuration template
+Agrega tus assets aquí. Ejemplos:
+- `template.md` - Plantilla de salida
+- `boilerplate.ts` - Código boilerplate
+- `config.json` - Plantilla de configuración

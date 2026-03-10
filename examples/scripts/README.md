@@ -1,39 +1,39 @@
 ---
 title: "Scripts"
-description: "Utility scripts for Claude Code power users: audits, health checks, and session management"
+description: "Scripts utilitarios para usuarios avanzados de Claude Code: auditorías, verificaciones de salud y gestión de sesiones"
 tags: [template, debugging, security, workflows]
 ---
 
 # Scripts
 
-Utility scripts for Claude Code power users.
+Scripts utilitarios para usuarios avanzados de Claude Code.
 
-## Overview
+## Resumen
 
-| Script | Description |
+| Script | Descripción |
 |--------|-------------|
-| `audit-scan.sh` | Security and quality audit of Claude Code setup |
-| `check-claude.sh/.ps1` | Health check for Claude Code installation |
-| `clean-reinstall-claude.sh/.ps1` | Clean reinstall of Claude Code |
-| `fresh-context-loop.sh` | Run Claude Code in fresh context loops |
-| `session-search.sh` | Search across Claude Code session histories |
-| `cc-sessions.py` | Advanced session search with incremental indexing (Python) |
-| `session-stats.sh` | Statistics about Claude Code sessions |
-| `bridge.py` | Bridge: Claude Code → doobidoo → LM Studio |
-| `bridge-plan-schema.json` | JSON Schema for bridge plan v1 format |
-| `migrate-arguments-syntax.sh` | Migrate v1 → v2 slash command argument syntax (bash) |
-| `migrate-arguments-syntax.ps1` | Migrate v1 → v2 slash command argument syntax (PowerShell) |
-| `rtk-benchmark.sh` | Benchmark RTK token savings vs raw commands |
-| `sync-claude-config.sh` | Sync Claude config files across machines |
-| `sonnetplan.sh` | Run Claude with Sonnet replacing Opus (cost optimization alias) |
+| `audit-scan.sh` | Auditoría de seguridad y calidad de la configuración de Claude Code |
+| `check-claude.sh/.ps1` | Verificación de salud de la instalación de Claude Code |
+| `clean-reinstall-claude.sh/.ps1` | Reinstalación limpia de Claude Code |
+| `fresh-context-loop.sh` | Ejecutar Claude Code en bucles de contexto fresco |
+| `session-search.sh` | Buscar en los historiales de sesiones de Claude Code |
+| `cc-sessions.py` | Búsqueda avanzada de sesiones con indexación incremental (Python) |
+| `session-stats.sh` | Estadísticas sobre las sesiones de Claude Code |
+| `bridge.py` | Puente: Claude Code → doobidoo → LM Studio |
+| `bridge-plan-schema.json` | JSON Schema para el formato de plan bridge v1 |
+| `migrate-arguments-syntax.sh` | Migrar sintaxis de argumentos de slash commands v1 → v2 (bash) |
+| `migrate-arguments-syntax.ps1` | Migrar sintaxis de argumentos de slash commands v1 → v2 (PowerShell) |
+| `rtk-benchmark.sh` | Benchmark de ahorro de tokens RTK vs comandos sin procesar |
+| `sync-claude-config.sh` | Sincronizar archivos de configuración de Claude entre máquinas |
+| `sonnetplan.sh` | Ejecutar Claude con Sonnet reemplazando Opus (alias de optimización de costos) |
 
 ---
 
-## Bridge Script (Claude Code → LM Studio)
+## Script Bridge (Claude Code → LM Studio)
 
-**Purpose**: Execute Claude Code plans locally via LM Studio for cost savings.
+**Propósito**: Ejecutar planes de Claude Code localmente vía LM Studio para ahorro de costos.
 
-### Architecture
+### Arquitectura
 
 ```
 ┌──────────────┐     store_memory      ┌─────────────────┐
@@ -62,39 +62,39 @@ Utility scripts for Claude Code power users.
                                        └─────────────────┘
 ```
 
-### Requirements
+### Requisitos
 
 ```bash
 pip install httpx
 ```
 
-- **doobidoo MCP server** with SQLite backend (`~/.mcp-memory-service/`)
-- **LM Studio** running on `localhost:1234` with a loaded model
+- **Servidor MCP doobidoo** con backend SQLite (`~/.mcp-memory-service/`)
+- **LM Studio** corriendo en `localhost:1234` con un modelo cargado
 
-### Usage
+### Uso
 
 ```bash
-# Check LM Studio is running
+# Verificar que LM Studio esté corriendo
 python bridge.py --health
 
-# List pending plans
+# Listar planes pendientes
 python bridge.py --list
 
-# Execute all pending plans
+# Ejecutar todos los planes pendientes
 python bridge.py
 
-# Execute specific plan
+# Ejecutar plan específico
 python bridge.py --plan plan_auth_refactor
 
-# Verbose mode
+# Modo detallado
 python bridge.py -v
 ```
 
-### Workflow
+### Flujo de Trabajo
 
-#### 1. Claude Code creates the plan
+#### 1. Claude Code crea el plan
 
-In Claude Code (Opus), store a plan via doobidoo:
+En Claude Code (Opus), almacena un plan vía doobidoo:
 
 ```
 store_memory("""
@@ -132,98 +132,98 @@ store_memory("""
 """, tags=["plan"])
 ```
 
-#### 2. Execute via bridge
+#### 2. Ejecutar vía bridge
 
 ```bash
 python bridge.py
-# Reads plan from doobidoo SQLite
-# Executes each step via LM Studio
-# Stores results back in doobidoo
+# Lee el plan desde SQLite de doobidoo
+# Ejecuta cada paso vía LM Studio
+# Almacena los resultados de vuelta en doobidoo
 ```
 
-#### 3. Retrieve results in Claude Code
+#### 3. Recuperar resultados en Claude Code
 
 ```
 search_by_tag(["result", "plan_auth_refactor"])
-# Returns all execution results
+# Devuelve todos los resultados de la ejecución
 ```
 
-### Plan Schema
+### Esquema del Plan
 
-See `bridge-plan-schema.json` for the complete JSON Schema.
+Consulta `bridge-plan-schema.json` para el JSON Schema completo.
 
-| Field | Required | Description |
-|-------|----------|-------------|
-| `$schema` | Yes | Must be `"bridge-plan-v1"` |
-| `id` | Yes | Unique plan ID (e.g., `plan_auth_refactor`) |
-| `status` | Yes | `pending`, `in_progress`, `completed`, `failed` |
-| `context.objective` | Yes | High-level goal description |
-| `context.project` | No | Absolute path to project root |
-| `context.files_context` | No | Files to inject (`LOAD`) or reference |
-| `steps` | Yes | Array of execution steps |
+| Campo | Requerido | Descripción |
+|-------|-----------|-------------|
+| `$schema` | Sí | Debe ser `"bridge-plan-v1"` |
+| `id` | Sí | ID único del plan (ej. `plan_auth_refactor`) |
+| `status` | Sí | `pending`, `in_progress`, `completed`, `failed` |
+| `context.objective` | Sí | Descripción del objetivo de alto nivel |
+| `context.project` | No | Ruta absoluta a la raíz del proyecto |
+| `context.files_context` | No | Archivos a inyectar (`LOAD`) o referenciar |
+| `steps` | Sí | Arreglo de pasos de ejecución |
 
-### Step Types
+### Tipos de Pasos
 
-| Type | Use Case |
-|------|----------|
-| `analysis` | Analyze code, identify patterns, plan changes |
-| `code_generation` | Generate new code from scratch |
-| `code_modification` | Modify existing code |
-| `decision` | Make architectural or design decisions |
-
-### Validation Types
-
-| Type | Description |
+| Tipo | Caso de Uso |
 |------|-------------|
-| `non_empty` | Output is not empty (default) |
-| `json` | Valid JSON output |
-| `syntax_check` | Valid Python syntax |
-| `contains_keys` | JSON contains specific keys |
+| `analysis` | Analizar código, identificar patrones, planificar cambios |
+| `code_generation` | Generar código nuevo desde cero |
+| `code_modification` | Modificar código existente |
+| `decision` | Tomar decisiones arquitectónicas o de diseño |
 
-### Failure Handling
+### Tipos de Validación
 
-| on_failure | Behavior |
-|------------|----------|
-| `retry_with_context` | Retry with error feedback (default) |
-| `skip` | Skip step, continue execution |
-| `halt` | Stop entire plan |
+| Tipo | Descripción |
+|------|-------------|
+| `non_empty` | La salida no está vacía (por defecto) |
+| `json` | Salida JSON válida |
+| `syntax_check` | Sintaxis Python válida |
+| `contains_keys` | El JSON contiene claves específicas |
 
-### Cost Savings
+### Manejo de Fallos
 
-- **Planning** (Opus): ~$0.50-2.00 per complex plan
-- **Execution** (LM Studio): Free (local)
-- **ROI**: 80-90% cost reduction on implementation tasks
+| on_failure | Comportamiento |
+|------------|----------------|
+| `retry_with_context` | Reintentar con feedback del error (por defecto) |
+| `skip` | Omitir paso, continuar ejecución |
+| `halt` | Detener todo el plan |
 
-### Limitations
+### Ahorro de Costos
 
-| Limitation | Mitigation |
+- **Planificación** (Opus): ~$0.50-2.00 por plan complejo
+- **Ejecución** (LM Studio): Gratis (local)
+- **ROI**: 80-90% de reducción de costos en tareas de implementación
+
+### Limitaciones
+
+| Limitación | Mitigación |
 |------------|------------|
-| Local model quality varies | Strict validation + retries |
-| No MCP tools in LM Studio | Inject file content in context |
-| Limited context window | Truncate old results |
-| No streaming | 120s timeout per step |
+| La calidad del modelo local varía | Validación estricta + reintentos |
+| Sin herramientas MCP en LM Studio | Inyectar contenido de archivos en el contexto |
+| Ventana de contexto limitada | Truncar resultados anteriores |
+| Sin streaming | Timeout de 120s por paso |
 
 ---
 
-## Audit Scan
+## Escaneo de Auditoría
 
-Security and quality audit of your Claude Code configuration.
+Auditoría de seguridad y calidad de tu configuración de Claude Code.
 
 ```bash
 ./audit-scan.sh
 ```
 
-Checks:
-- Sensitive data in CLAUDE.md files
-- Permission configurations
-- MCP server security
-- Hook script safety
+Verifica:
+- Datos sensibles en archivos CLAUDE.md
+- Configuraciones de permisos
+- Seguridad de servidores MCP
+- Seguridad de scripts de hooks
 
 ---
 
-## Health Check
+## Verificación de Salud
 
-Quick verification of Claude Code installation.
+Verificación rápida de la instalación de Claude Code.
 
 ```bash
 # macOS/Linux
@@ -235,9 +235,9 @@ Quick verification of Claude Code installation.
 
 ---
 
-## Clean Reinstall
+## Reinstalación Limpia
 
-Complete reinstall preserving configurations.
+Reinstalación completa conservando las configuraciones.
 
 ```bash
 # macOS/Linux
@@ -249,9 +249,9 @@ Complete reinstall preserving configurations.
 
 ---
 
-## Fresh Context Loop
+## Bucle de Contexto Fresco
 
-Run Claude Code with fresh context for long-running tasks.
+Ejecuta Claude Code con contexto fresco para tareas de larga duración.
 
 ```bash
 ./fresh-context-loop.sh --iterations 5 --project /path/to/project
@@ -259,9 +259,9 @@ Run Claude Code with fresh context for long-running tasks.
 
 ---
 
-## Session Search
+## Búsqueda de Sesiones
 
-Search across all Claude Code session histories.
+Busca en todos los historiales de sesiones de Claude Code.
 
 ```bash
 ./session-search.sh "authentication"
@@ -269,41 +269,41 @@ Search across all Claude Code session histories.
 
 ---
 
-## Session Manager (Advanced)
+## Gestor de Sesiones (Avanzado)
 
-Advanced CLI for session search, browse & resume with incremental indexing.
+CLI avanzada para búsqueda, navegación y reanudación de sesiones con indexación incremental.
 
-**vs session-search.sh**: Faster search (~200ms vs ~400ms), partial ID resume, branch filter, worktree support, incremental JSONL index.
+**vs session-search.sh**: Búsqueda más rápida (~200ms vs ~400ms), reanudación con ID parcial, filtro por rama, soporte de worktree, índice JSONL incremental.
 
 ```bash
-# Search in current project
+# Buscar en el proyecto actual
 cc-sessions search "notion"
 
-# Search all projects
+# Buscar en todos los proyectos
 cc-sessions --all search "stripe"
 
-# Filter by date and branch
+# Filtrar por fecha y rama
 cc-sessions search "auth" --since 7d --branch develop
 
-# Recent sessions
+# Sesiones recientes
 cc-sessions recent 10
 
-# Resume with partial ID
+# Reanudar con ID parcial
 cc-sessions resume 8d472d
 
-# JSON output for scripting
+# Salida JSON para scripting
 cc-sessions --json search "prisma" | jq -r '.[].id'
 ```
 
-**Installation**: `cp cc-sessions.py ~/bin/cc-sessions && chmod +x ~/bin/cc-sessions`
+**Instalación**: `cp cc-sessions.py ~/bin/cc-sessions && chmod +x ~/bin/cc-sessions`
 
-> [Gist source](https://gist.github.com/FlorianBruniaux/992d4d1107592d9e98ca9d89838871c6)
+> [Fuente del Gist](https://gist.github.com/FlorianBruniaux/992d4d1107592d9e98ca9d89838871c6)
 
 ---
 
-## Session Stats
+## Estadísticas de Sesiones
 
-Get statistics about your Claude Code usage.
+Obtén estadísticas sobre tu uso de Claude Code.
 
 ```bash
 ./session-stats.sh

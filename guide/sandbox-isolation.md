@@ -1,29 +1,29 @@
 ---
-title: "Sandbox Isolation for Coding Agents"
-description: "Running Claude Code safely in isolated environments with Docker, native sandbox, and cloud solutions"
+title: "Aislamiento Sandbox para Agentes de Codificación"
+description: "Ejecutar Claude Code de forma segura en entornos aislados con Docker, sandbox nativo y soluciones en la nube"
 tags: [security, sandbox, devops, guide]
 ---
 
-# Sandbox Isolation for Coding Agents
+# Aislamiento Sandbox para Agentes de Codificación
 
-> **Confidence**: Tier 2 — Official Docker docs + verified vendor documentation
-> **Reading time**: ~10 minutes
-> **Scope**: Running Claude Code safely in isolated environments
+> **Confianza**: Nivel 2 — Documentación oficial de Docker + documentación verificada de proveedores
+> **Tiempo de lectura**: ~10 minutos
+> **Alcance**: Ejecutar Claude Code de forma segura en entornos aislados
 
 ---
 
 ## TL;DR
 
-| Solution | Isolation | Local/Cloud | Best For |
-|----------|-----------|-------------|----------|
-| **Docker Sandboxes** | microVM (hypervisor) | Local | Max security, Docker-in-Docker needed |
-| **Native CC sandbox** | Process (Seatbelt/bubblewrap) | Local | Lightweight daily dev, trusted code |
-| **Fly.io Sprites** | Firecracker microVM | Cloud | API-driven agent workflows |
-| **E2B** | Firecracker microVM | Cloud | Multi-framework AI apps |
-| **Vercel Sandboxes** | Firecracker microVM | Cloud | Next.js / Vercel ecosystem |
-| **Cloudflare Sandbox SDK** | Container | Cloud | Workers-based serverless |
+| Solución | Aislamiento | Local/Nube | Mejor para |
+|----------|-------------|------------|------------|
+| **Docker Sandboxes** | microVM (hypervisor) | Local | Máxima seguridad, Docker-in-Docker necesario |
+| **Sandbox nativo CC** | Proceso (Seatbelt/bubblewrap) | Local | Desarrollo diario ligero, código confiable |
+| **Fly.io Sprites** | Firecracker microVM | Nube | Flujos de agentes impulsados por API |
+| **E2B** | Firecracker microVM | Nube | Apps de IA multi-framework |
+| **Vercel Sandboxes** | Firecracker microVM | Nube | Ecosistema Next.js / Vercel |
+| **Cloudflare Sandbox SDK** | Contenedor | Nube | Serverless basado en Workers |
 
-Quick start:
+Inicio rápido:
 
 ```bash
 docker sandbox run claude ~/my-project
@@ -31,19 +31,19 @@ docker sandbox run claude ~/my-project
 
 ---
 
-## 1. The Problem: Safe Autonomy
+## 1. El problema: autonomía segura
 
-Claude Code's permission system protects you from unintended actions. But it creates a tension:
+El sistema de permisos de Claude Code te protege de acciones no deseadas. Pero crea una tensión:
 
-- **`--dangerously-skip-permissions`** removes all guardrails — Claude can `rm -rf`, `git push --force`, or `DROP TABLE` without asking. On a bare host, this is dangerous.
-- **Permission fatigue** — approving every file edit and shell command slows down autonomous workflows. For large refactors or CI pipelines, interactive approval is impractical.
-- **The gap**: How do you run Claude Code autonomously AND safely?
+- **`--dangerously-skip-permissions`** elimina todas las barreras — Claude puede ejecutar `rm -rf`, `git push --force` o `DROP TABLE` sin preguntar. En un host sin protección, esto es peligroso.
+- **Fatiga de permisos** — aprobar cada edición de archivo y comando shell ralentiza los flujos autónomos. Para refactorizaciones grandes o pipelines de CI, la aprobación interactiva es impráctica.
+- **La brecha**: ¿Cómo ejecutas Claude Code de forma autónoma Y segura?
 
-**Answer**: Isolate the execution environment. Let the agent run free inside a sandbox where the blast radius is contained. The sandbox is the security boundary, not the permission system.
+**Respuesta**: Aísla el entorno de ejecución. Deja que el agente se ejecute libremente dentro de un sandbox donde el radio de explosión está contenido. El sandbox es el límite de seguridad, no el sistema de permisos.
 
 ---
 
-## 2. Isolation Approaches
+## 2. Enfoques de aislamiento
 
 ```mermaid
 flowchart TD
@@ -66,12 +66,12 @@ flowchart TD
 
 ## 3. Docker Sandboxes
 
-> **Source**: [docs.docker.com/ai/sandboxes/](https://docs.docker.com/ai/sandboxes/)
-> **Requires**: Docker Desktop 4.58+ (macOS or Windows)
+> **Fuente**: [docs.docker.com/ai/sandboxes/](https://docs.docker.com/ai/sandboxes/)
+> **Requiere**: Docker Desktop 4.58+ (macOS o Windows)
 
-Docker Sandboxes run AI coding agents in microVM-based isolation on your local machine. Each sandbox gets its own private Docker daemon and filesystem. Sandboxes do NOT appear in `docker ps` — they are VMs, not containers.
+Docker Sandboxes ejecuta agentes de codificación con IA en aislamiento basado en microVM en tu máquina local. Cada sandbox tiene su propio Docker daemon privado y sistema de archivos. Los sandboxes NO aparecen en `docker ps` — son VMs, no contenedores.
 
-### Quick Start
+### Inicio rápido
 
 ```bash
 # Create and run a sandbox with your project
@@ -87,44 +87,44 @@ docker sandbox run claude ~/my-project -- "Refactor auth module to use JWT"
 docker sandbox run my-sandbox -- --continue
 ```
 
-### Architecture
+### Arquitectura
 
 ```
 ┌──────────────────────────────────────────────────────────┐
-│                     HOST MACHINE                          │
+│                     MÁQUINA HOST                           │
 │                                                          │
 │  ┌────────────────────────────────────────────────────┐  │
 │  │              DOCKER SANDBOX (microVM)               │  │
 │  │                                                    │  │
 │  │  ┌──────────────┐  ┌───────────────────────────┐  │  │
-│  │  │ Claude Code   │  │ Private Docker daemon     │  │  │
-│  │  │ (--dsp mode)  │  │ (isolated from host)      │  │  │
+│  │  │ Claude Code   │  │ Docker daemon privado     │  │  │
+│  │  │ (modo --dsp)  │  │ (aislado del host)        │  │  │
 │  │  └──────────────┘  └───────────────────────────┘  │  │
 │  │                                                    │  │
 │  │  ┌──────────────────────────────────────────────┐  │  │
-│  │  │ Workspace: ~/my-project (synced with host)   │  │  │
-│  │  │ Same absolute path as host                   │  │  │
+│  │  │ Workspace: ~/my-project (sincronizado con    │  │  │
+│  │  │ host) Misma ruta absoluta que el host        │  │  │
 │  │  └──────────────────────────────────────────────┘  │  │
 │  │                                                    │  │
 │  │  Base: Ubuntu, Node.js, Python 3, Go, Git,        │  │
 │  │        Docker CLI, GitHub CLI, ripgrep, jq         │  │
-│  │  User: non-root 'agent' with sudo                 │  │
+│  │  Usuario: 'agent' sin root con sudo               │  │
 │  └────────────────────────────────────────────────────┘  │
 │                                                          │
-│  Host Docker daemon: NOT accessible from sandbox          │
-│  Host filesystem: NOT accessible (except workspace)       │
+│  Docker daemon del host: NO accesible desde el sandbox    │
+│  Filesystem del host: NO accesible (excepto workspace)    │
 └──────────────────────────────────────────────────────────┘
 ```
 
-Key properties:
-- **Workspace sync**: Host directory mounts at the same absolute path inside the sandbox
-- **Full isolation**: Agent cannot access host Docker daemon, host containers, or files outside workspace
-- **Private Docker**: Each sandbox has its own Docker daemon for building/running containers
-- **Claude runs with `--dangerously-skip-permissions`**: Intentional — the sandbox is the security boundary
+Propiedades clave:
+- **Sincronización de workspace**: El directorio del host se monta en la misma ruta absoluta dentro del sandbox
+- **Aislamiento completo**: El agente no puede acceder al Docker daemon del host, contenedores del host o archivos fuera del workspace
+- **Docker privado**: Cada sandbox tiene su propio Docker daemon para construir/ejecutar contenedores
+- **Claude se ejecuta con `--dangerously-skip-permissions`**: Intencional — el sandbox es el límite de seguridad
 
-### Network Policies
+### Políticas de red
 
-Control what the sandbox can access on the network.
+Controla a qué puede acceder el sandbox en la red.
 
 ```bash
 # View network activity
@@ -145,22 +145,22 @@ docker sandbox network proxy my-sandbox \
   --block-cidr "192.168.0.0/16"
 ```
 
-| Mode | Default behavior | Use case |
-|------|-----------------|----------|
-| **Allowlist** (default) | Permits most traffic, blocks specific destinations | General development |
-| **Denylist** | Blocks all traffic, allows only specified destinations | High-security environments |
+| Modo | Comportamiento por defecto | Caso de uso |
+|------|---------------------------|-------------|
+| **Allowlist** (por defecto) | Permite la mayoría del tráfico, bloquea destinos específicos | Desarrollo general |
+| **Denylist** | Bloquea todo el tráfico, permite solo destinos especificados | Entornos de alta seguridad |
 
-**Default blocked ranges**: Private CIDRs (`10.0.0.0/8`, `127.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`, `169.254.0.0/16`) and IPv6 equivalents.
+**Rangos bloqueados por defecto**: CIDRs privados (`10.0.0.0/8`, `127.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`, `169.254.0.0/16`) y equivalentes IPv6.
 
-**Pattern matching**: Exact (`example.com`), port-specific (`example.com:443`), wildcards (`*.example.com` matches subdomains only). Most specific pattern wins.
+**Coincidencia de patrones**: Exacta (`example.com`), por puerto específico (`example.com:443`), wildcards (`*.example.com` coincide solo con subdominios). El patrón más específico gana.
 
-**Security caveat**: Domain filtering does not inspect traffic content. Broad allowances (e.g., `github.com`) permit access to user-generated content. HTTPS inspection is not performed in bypass mode.
+**Advertencia de seguridad**: El filtrado de dominios no inspecciona el contenido del tráfico. Las allowances amplias (ej., `github.com`) permiten acceso a contenido generado por usuarios. La inspección HTTPS no se realiza en modo bypass.
 
-**Config storage**: Per-sandbox at `~/.docker/sandboxes/vm/[name]/proxy-config.json`. Policies persist across restarts.
+**Almacenamiento de configuración**: Por sandbox en `~/.docker/sandboxes/vm/[name]/proxy-config.json`. Las políticas persisten entre reinicios.
 
-### Custom Templates
+### Plantillas personalizadas
 
-For teams needing reproducible environments with specific tooling:
+Para equipos que necesitan entornos reproducibles con herramientas específicas:
 
 ```dockerfile
 FROM docker/sandbox-templates:claude-code
@@ -178,7 +178,7 @@ RUN npm install -g pnpm turbo
 USER agent
 ```
 
-Build and use:
+Construir y usar:
 
 ```bash
 # Build the template
@@ -190,110 +190,110 @@ docker sandbox create my-sandbox \
   --load-local-template ~/my-project
 ```
 
-Use custom templates when: team environments, specific tool versions, repeated setups, complex configurations. For simple one-off work, use the defaults and let the agent install what it needs.
+Usa plantillas personalizadas cuando: entornos de equipo, versiones específicas de herramientas, configuraciones repetidas, configuraciones complejas. Para trabajo simple puntual, usa los valores por defecto y deja que el agente instale lo que necesita.
 
-### Commands Reference
+### Referencia de comandos
 
-| Command | Description |
+| Comando | Descripción |
 |---------|-------------|
-| `docker sandbox run <agent> <path>` | Create and start a sandbox |
-| `docker sandbox create <name>` | Create without starting |
-| `docker sandbox ls` | List all sandboxes |
-| `docker sandbox run <name> -- "prompt"` | Pass a prompt |
-| `docker sandbox run <name> -- --continue` | Continue previous session |
-| `docker sandbox run <name> -- --dsp` | Short for --dangerously-skip-permissions |
-| `docker sandbox network proxy <name>` | Configure network policies |
-| `docker sandbox network log <name>` | View network activity |
+| `docker sandbox run <agent> <path>` | Crear e iniciar un sandbox |
+| `docker sandbox create <name>` | Crear sin iniciar |
+| `docker sandbox ls` | Listar todos los sandboxes |
+| `docker sandbox run <name> -- "prompt"` | Pasar un prompt |
+| `docker sandbox run <name> -- --continue` | Continuar sesión anterior |
+| `docker sandbox run <name> -- --dsp` | Abreviación de --dangerously-skip-permissions |
+| `docker sandbox network proxy <name>` | Configurar políticas de red |
+| `docker sandbox network log <name>` | Ver actividad de red |
 
-### Authentication
+### Autenticación
 
-**Option 1: API key (recommended for headless)**
+**Opción 1: API key (recomendada para headless)**
 
-Set `ANTHROPIC_API_KEY` in `~/.bashrc` or `~/.zshrc`. The sandbox daemon reads from these files, not the current shell session. Restart the daemon after changes. Persists across sandbox recreation.
+Establece `ANTHROPIC_API_KEY` en `~/.bashrc` o `~/.zshrc`. El daemon del sandbox lee de estos archivos, no de la sesión shell actual. Reinicia el daemon después de los cambios. Persiste entre recreaciones del sandbox.
 
-**Option 2: Interactive login (per-session)**
+**Opción 2: Login interactivo (por sesión)**
 
-Triggered automatically if no credentials found. Use `/login` inside Claude Code to trigger manually. Authentication does NOT persist when the sandbox is destroyed.
+Se activa automáticamente si no se encuentran credenciales. Usa `/login` dentro de Claude Code para activarlo manualmente. La autenticación NO persiste cuando el sandbox se destruye.
 
-### Supported Agents
+### Agentes soportados
 
-| Agent | Provider | Status |
-|-------|----------|--------|
-| Claude Code | Anthropic | Full support |
-| Codex CLI | OpenAI | Supported |
-| Gemini CLI | Google | Supported |
-| cagent | Docker | Supported |
-| Kiro | AWS | Supported |
+| Agente | Proveedor | Estado |
+|--------|-----------|--------|
+| Claude Code | Anthropic | Soporte completo |
+| Codex CLI | OpenAI | Soportado |
+| Gemini CLI | Google | Soportado |
+| cagent | Docker | Soportado |
+| Kiro | AWS | Soportado |
 
-### Limitations
+### Limitaciones
 
-- **macOS and Windows only** for microVM mode. Linux uses legacy container-based sandboxes (Docker Desktop 4.57+).
-- **Docker Desktop required** — not available with standalone Docker Engine. Community alternatives like [dclaude](https://github.com/jedi4ever/dclaude) (Patrick Debois) wrap Claude Code in standard Docker containers for Docker Engine-only environments, but use container isolation (not microVM) and mount the host Docker socket — weaker security boundary.
-- **MCP Gateway not yet supported** inside sandboxes.
-- **No GPU passthrough** — not suitable for ML training workloads.
-- **Workspace sync is one-way**: changes inside the sandbox propagate to the host, but concurrent host edits may conflict.
+- **Solo macOS y Windows** para modo microVM. Linux usa sandboxes legacy basados en contenedores (Docker Desktop 4.57+).
+- **Docker Desktop requerido** — no disponible con Docker Engine standalone. Alternativas de la comunidad como [dclaude](https://github.com/jedi4ever/dclaude) (Patrick Debois) envuelven Claude Code en contenedores Docker estándar para entornos solo con Docker Engine, pero usan aislamiento de contenedor (no microVM) y montan el socket Docker del host — límite de seguridad más débil.
+- **MCP Gateway aún no soportado** dentro de sandboxes.
+- **Sin passthrough de GPU** — no apto para cargas de trabajo de entrenamiento ML.
+- **La sincronización de workspace es unidireccional**: los cambios dentro del sandbox se propagan al host, pero ediciones concurrentes en el host pueden causar conflictos.
 
 ---
 
-## 4. Native Claude Code Sandbox
+## 4. Sandbox nativo de Claude Code
 
-> **Source**: [code.claude.com/docs/en/sandboxing](https://code.claude.com/docs/en/sandboxing)
-> **Requires**: macOS (built-in) or Linux/WSL2 (bubblewrap + socat)
+> **Fuente**: [code.claude.com/docs/en/sandboxing](https://code.claude.com/docs/en/sandboxing)
+> **Requiere**: macOS (integrado) o Linux/WSL2 (bubblewrap + socat)
 > **Feature**: Claude Code v2.1.0+
 
-Claude Code includes built-in **native sandboxing** using OS-level primitives for process-level isolation. No Docker required.
+Claude Code incluye **sandboxing nativo** integrado usando primitivas a nivel de SO para aislamiento a nivel de proceso. No requiere Docker.
 
-### Architecture
+### Arquitectura
 
 ```
 ┌──────────────────────────────────────────────────────┐
-│                    HOST MACHINE                      │
+│                    MÁQUINA HOST                      │
 │                                                      │
-│  Claude Code (main process)                          │
+│  Claude Code (proceso principal)                     │
 │       │                                              │
-│       ├─ spawn bash command                          │
-│       │                                              │
-│       ▼                                              │
-│  Sandbox wrapper (Seatbelt/bubblewrap)               │
-│       │                                              │
-│       ├─ Filesystem: read all, write CWD only        │
-│       ├─ Network: SOCKS5 proxy, domain filtering     │
-│       ├─ Process: isolated environment               │
+│       ├─ genera comando bash                         │
 │       │                                              │
 │       ▼                                              │
-│  Command executes with restrictions                  │
+│  Wrapper de sandbox (Seatbelt/bubblewrap)            │
 │       │                                              │
-│       └─ Violations blocked at OS level              │
+│       ├─ Filesystem: leer todo, escribir solo CWD    │
+│       ├─ Red: proxy SOCKS5, filtrado de dominios     │
+│       ├─ Proceso: entorno aislado                    │
+│       │                                              │
+│       ▼                                              │
+│  El comando se ejecuta con restricciones             │
+│       │                                              │
+│       └─ Las violaciones se bloquean a nivel de SO   │
 │                                                      │
 └──────────────────────────────────────────────────────┘
 ```
 
-**Key differences from Docker Sandboxes**:
+**Diferencias clave con Docker Sandboxes**:
 
-| Aspect | Native Sandbox | Docker Sandboxes |
-|--------|---------------|------------------|
-| **Isolation level** | Process (Seatbelt/bubblewrap) | microVM (hypervisor) |
-| **Kernel** | Shared with host | Separate kernel per sandbox |
-| **Setup** | 0 dependencies (macOS), 2 packages (Linux) | Docker Desktop 4.58+ |
-| **Overhead** | Minimal (~1-3% CPU) | Moderate (~5-10% CPU, +200MB RAM) |
-| **Docker-in-Docker** | ❌ Not supported | ✅ Private Docker daemon |
-| **Use case** | Daily dev, trusted code | Untrusted code, max isolation |
+| Aspecto | Sandbox nativo | Docker Sandboxes |
+|---------|---------------|------------------|
+| **Nivel de aislamiento** | Proceso (Seatbelt/bubblewrap) | microVM (hypervisor) |
+| **Kernel** | Compartido con el host | Kernel separado por sandbox |
+| **Configuración** | 0 dependencias (macOS), 2 paquetes (Linux) | Docker Desktop 4.58+ |
+| **Overhead** | Mínimo (~1-3% CPU) | Moderado (~5-10% CPU, +200MB RAM) |
+| **Docker-in-Docker** | No soportado | Docker daemon privado |
+| **Caso de uso** | Desarrollo diario, código confiable | Código no confiable, máximo aislamiento |
 
-### OS Primitives
+### Primitivas del SO
 
-**macOS**: Uses Seatbelt (TrustedBSD Mandatory Access Control)
-- Built-in, works out of the box
-- Kernel-level system call filtering
+**macOS**: Usa Seatbelt (TrustedBSD Mandatory Access Control)
+- Integrado, funciona de fábrica
+- Filtrado de llamadas al sistema a nivel de kernel
 
-**Linux/WSL2**: Uses bubblewrap (Linux namespaces + seccomp)
-- Requires installation: `sudo apt-get install bubblewrap socat`
-- Creates isolated namespace per command
+**Linux/WSL2**: Usa bubblewrap (Linux namespaces + seccomp)
+- Requiere instalación: `sudo apt-get install bubblewrap socat`
+- Crea un namespace aislado por comando
 
-**WSL1**: ❌ Not supported (bubblewrap needs kernel features unavailable)
+**WSL1**: No soportado (bubblewrap necesita features del kernel no disponibles)
 
-**Windows native**: ⏳ Planned (not yet available)
+**Windows nativo**: Planeado (aún no disponible)
 
-### Quick Start
+### Inicio rápido
 
 ```bash
 # Enable sandboxing (interactive menu)
@@ -304,12 +304,12 @@ sudo apt-get install bubblewrap socat  # Ubuntu/Debian
 sudo dnf install bubblewrap socat      # Fedora
 ```
 
-**Two modes**:
+**Dos modos**:
 
-1. **Auto-allow mode**: Bash commands auto-approved if sandboxed (recommended for daily dev)
-2. **Regular permissions mode**: All commands require approval (for high-security)
+1. **Modo auto-allow**: Comandos bash auto-aprobados si están en sandbox (recomendado para desarrollo diario)
+2. **Modo de permisos regulares**: Todos los comandos requieren aprobación (para alta seguridad)
 
-### Configuration Example
+### Ejemplo de configuración
 
 ```json
 {
@@ -333,52 +333,52 @@ sudo dnf install bubblewrap socat      # Fedora
 }
 ```
 
-### When to Use Native vs Docker
+### Cuándo usar nativo vs Docker
 
-**Use Native Sandbox when**:
-- ✅ Daily development with trusted team
-- ✅ Lightweight setup (no Docker Desktop)
-- ✅ Minimal overhead priority
-- ✅ Code is mostly trusted
-- ✅ Don't need Docker-in-Docker
+**Usa el sandbox nativo cuando**:
+- ✅ Desarrollo diario con equipo confiable
+- ✅ Configuración ligera (sin Docker Desktop)
+- ✅ Prioridad de overhead mínimo
+- ✅ El código es mayormente confiable
+- ✅ No necesitas Docker-in-Docker
 
-**Use Docker Sandboxes when**:
-- ✅ Running untrusted code
-- ✅ Maximum security isolation (kernel exploits protection)
-- ✅ Need private Docker daemon inside sandbox
-- ✅ Testing AI-generated scripts
-- ✅ Production CI/CD with sensitive workloads
+**Usa Docker Sandboxes cuando**:
+- ✅ Ejecutas código no confiable
+- ✅ Aislamiento de seguridad máximo (protección contra exploits de kernel)
+- ✅ Necesitas Docker daemon privado dentro del sandbox
+- ✅ Pruebas de scripts generados por IA
+- ✅ CI/CD en producción con cargas de trabajo sensibles
 
-**Decision tree**:
+**Árbol de decisión**:
 
 ```
-Daily development?
-├─ Trusted code + team → Native Sandbox (lightweight)
-└─ Untrusted scripts → Docker Sandboxes (max isolation)
+¿Desarrollo diario?
+├─ Código confiable + equipo → Sandbox nativo (ligero)
+└─ Scripts no confiables → Docker Sandboxes (máximo aislamiento)
 
-Need Docker inside?
-├─ Yes → Docker Sandboxes (only option)
-└─ No → Either works, prefer Native for simplicity
+¿Necesitas Docker adentro?
+├─ Sí → Docker Sandboxes (única opción)
+└─ No → Cualquiera funciona, prefiere nativo por simplicidad
 
-Maximum security?
-├─ Yes (kernel exploit protection) → Docker Sandboxes
-└─ Standard (process isolation OK) → Native Sandbox
+¿Máxima seguridad?
+├─ Sí (protección contra exploits de kernel) → Docker Sandboxes
+└─ Estándar (aislamiento de proceso OK) → Sandbox nativo
 ```
 
-### Security Limitations
+### Limitaciones de seguridad
 
-**⚠️ Native Sandbox limitations** (see [guide/sandbox-native.md](./sandbox-native.md) for details):
+**⚠️ Limitaciones del sandbox nativo** (ver [guide/sandbox-native.md](./sandbox-native.md) para detalles):
 
-1. **Shared kernel**: Vulnerable to kernel exploits (Docker microVM protects against this)
-2. **Domain fronting**: CDN-based bypass possible (Cloudflare, Akamai)
-3. **Unix sockets**: Can grant unexpected privileges if misconfigured
-4. **Filesystem**: Overly broad write permissions enable privilege escalation
+1. **Kernel compartido**: Vulnerable a exploits de kernel (Docker microVM protege contra esto)
+2. **Domain fronting**: Bypass basado en CDN posible (Cloudflare, Akamai)
+3. **Unix sockets**: Pueden otorgar privilegios inesperados si están mal configurados
+4. **Filesystem**: Permisos de escritura demasiado amplios permiten escalada de privilegios
 
-**For untrusted code**, Docker Sandboxes provide stronger isolation.
+**Para código no confiable**, Docker Sandboxes proporciona un aislamiento más fuerte.
 
-### Open-Source Runtime
+### Runtime open-source
 
-The sandbox implementation is available as an open-source npm package:
+La implementación del sandbox está disponible como un paquete npm open-source:
 
 ```bash
 # Use sandbox runtime directly
@@ -388,114 +388,114 @@ npx @anthropic-ai/sandbox-runtime <command-to-sandbox>
 npx @anthropic-ai/sandbox-runtime node mcp-server.js
 ```
 
-**Repository**: [github.com/anthropic-experimental/sandbox-runtime](https://github.com/anthropic-experimental/sandbox-runtime)
+**Repositorio**: [github.com/anthropic-experimental/sandbox-runtime](https://github.com/anthropic-experimental/sandbox-runtime)
 
-### Deep Dive
+### Profundización
 
-For complete technical details, configuration examples, troubleshooting, and security analysis:
+Para detalles técnicos completos, ejemplos de configuración, resolución de problemas y análisis de seguridad:
 
-→ **[Native Sandboxing Guide](./sandbox-native.md)**
+→ **[Guía de Sandboxing Nativo](./sandbox-native.md)**
 
-Covers: OS primitives, network proxy architecture, sandbox modes, escape hatch, security limitations, best practices.
+Cubre: primitivas del SO, arquitectura de proxy de red, modos de sandbox, escape hatch, limitaciones de seguridad, mejores prácticas.
 
 ---
 
-## 5. Cloud Sandboxes Landscape
+## 5. Panorama de sandboxes en la nube
 
 ### Fly.io Sprites
 
-> **Source**: [sprites.dev](https://sprites.dev)
+> **Fuente**: [sprites.dev](https://sprites.dev)
 
-Hardware-isolated execution environments built on Firecracker microVMs, by Fly.io.
+Entornos de ejecución con aislamiento por hardware construidos sobre Firecracker microVMs, por Fly.io.
 
-- **Isolation**: Firecracker microVMs with full hardware isolation
-- **Persistence**: Fully mutable ext4 filesystem, automatic 100GB partition
-- **Checkpoint/restore**: Live checkpoints in ~300ms (copy-on-write), restore under 1 second
-- **HTTP access**: Individual URLs per Sprite, auto-activation on requests (cold-start under 1s)
-- **Network**: Layer 3 egress policies, public/private toggles
-- **Resources**: Up to 8 CPUs, 16GB RAM per Sprite
-- **API**: CLI (`sprite` command), REST API, JavaScript and Go client libraries
-- **Pricing**: Pay-per-use ($0.07/CPU-hour, $0.04/GB-hour). $30 trial credits.
+- **Aislamiento**: Firecracker microVMs con aislamiento completo por hardware
+- **Persistencia**: Sistema de archivos ext4 completamente mutable, partición automática de 100GB
+- **Checkpoint/restore**: Checkpoints en vivo en ~300ms (copy-on-write), restauración en menos de 1 segundo
+- **Acceso HTTP**: URLs individuales por Sprite, auto-activación en solicitudes (cold-start bajo 1s)
+- **Red**: Políticas de egress Capa 3, toggles público/privado
+- **Recursos**: Hasta 8 CPUs, 16GB RAM por Sprite
+- **API**: CLI (comando `sprite`), REST API, bibliotecas cliente JavaScript y Go
+- **Precios**: Pago por uso ($0.07/CPU-hora, $0.04/GB-hora). $30 de créditos de prueba.
 
 ### Cloudflare Sandbox SDK
 
-> **Source**: [developers.cloudflare.com/sandbox/](https://developers.cloudflare.com/sandbox/)
+> **Fuente**: [developers.cloudflare.com/sandbox/](https://developers.cloudflare.com/sandbox/)
 
-Secure code execution in isolated containers, built on Cloudflare's Workers platform.
+Ejecución segura de código en contenedores aislados, construido sobre la plataforma Workers de Cloudflare.
 
-- **Isolation**: Containers (not microVMs) on Cloudflare's serverless runtime
-- **Languages**: Python, JavaScript/TypeScript, shell commands
-- **Persistence**: R2 bucket mounting as local filesystem paths
-- **API**: TypeScript SDK (`getSandbox()`, `exec()`, `runCode()`, file ops, WebSocket)
-- **Integration**: Claude generates code, Sandbox executes it, results return as text/visualizations
-- **Pricing**: Workers Paid plan required. Based on Containers platform pricing.
+- **Aislamiento**: Contenedores (no microVMs) en el runtime serverless de Cloudflare
+- **Lenguajes**: Python, JavaScript/TypeScript, comandos shell
+- **Persistencia**: Montaje de bucket R2 como rutas de filesystem local
+- **API**: SDK TypeScript (`getSandbox()`, `exec()`, `runCode()`, operaciones de archivo, WebSocket)
+- **Integración**: Claude genera código, Sandbox lo ejecuta, los resultados regresan como texto/visualizaciones
+- **Precios**: Plan Workers Paid requerido. Basado en precios de la plataforma Containers.
 - **Tutorial**: [developers.cloudflare.com/sandbox/tutorials/claude-code/](https://developers.cloudflare.com/sandbox/tutorials/claude-code/)
 
 ### Vercel Sandboxes
 
-> **Source**: [vercel.com/docs/vercel-sandbox/](https://vercel.com/docs/vercel-sandbox/)
+> **Fuente**: [vercel.com/docs/vercel-sandbox/](https://vercel.com/docs/vercel-sandbox/)
 
-Ephemeral Linux microVMs for AI agents and code generation, GA since 2026-01-30.
+MicroVMs Linux efímeras para agentes de IA y generación de código, GA desde 2026-01-30.
 
-- **Isolation**: Firecracker microVMs, isolated from env vars, DBs, and cloud resources
-- **Performance**: Sub-second initialization, automatic termination on task completion
-- **Timeouts**: Default 5 min, Hobby up to 45 min, Pro/Enterprise up to 5 hours
-- **SDK**: `Sandbox`, `Command`, `Snapshot` classes. Filesystem snapshots for faster repeated runs.
-- **Auth**: Vercel OIDC tokens (recommended) or access tokens for external CI/CD
-- **Integration**: Works with Claude's Agent SDK for autonomous agent tasks
+- **Aislamiento**: Firecracker microVMs, aisladas de variables de entorno, DBs y recursos cloud
+- **Rendimiento**: Inicialización en menos de un segundo, terminación automática al completar la tarea
+- **Timeouts**: Por defecto 5 min, Hobby hasta 45 min, Pro/Enterprise hasta 5 horas
+- **SDK**: Clases `Sandbox`, `Command`, `Snapshot`. Snapshots de filesystem para ejecuciones repetidas más rápidas.
+- **Autenticación**: Tokens OIDC de Vercel (recomendado) o tokens de acceso para CI/CD externo
+- **Integración**: Funciona con el Agent SDK de Claude para tareas de agentes autónomos
 
 ### E2B
 
-> **Source**: [e2b.dev](https://e2b.dev)
+> **Fuente**: [e2b.dev](https://e2b.dev)
 
-Open-source sandbox platform for AI agents and LLM applications.
+Plataforma sandbox open-source para agentes de IA y aplicaciones LLM.
 
-- **Isolation**: Firecracker microVMs (same technology as AWS Lambda)
-- **Performance**: ~150ms cold boot, under 25ms standby resume
-- **Custom images**: Up to 10GB, boot in under 2 seconds (Blueprints)
-- **Snapshots**: Capture and restore full VM state
-- **Languages**: Python, JavaScript, Ruby, C++, anything on Linux. LLM-agnostic.
-- **Integrations**: LangChain, LangGraph, LlamaIndex, Vercel/Next.js, Ollama
-- **Deployment**: Cloud-hosted, BYOC (AWS/GCP/Azure), self-hosted on-premises/VPC
-- **Pricing**: Free tier ($100 credits, 1h max), Pro from $150/month (24h max)
+- **Aislamiento**: Firecracker microVMs (misma tecnología que AWS Lambda)
+- **Rendimiento**: ~150ms de cold boot, menos de 25ms para reanudar desde standby
+- **Imágenes personalizadas**: Hasta 10GB, boot en menos de 2 segundos (Blueprints)
+- **Snapshots**: Captura y restaura estado completo de VM
+- **Lenguajes**: Python, JavaScript, Ruby, C++, cualquier cosa en Linux. Agnóstico de LLM.
+- **Integraciones**: LangChain, LangGraph, LlamaIndex, Vercel/Next.js, Ollama
+- **Despliegue**: Cloud-hosted, BYOC (AWS/GCP/Azure), self-hosted on-premises/VPC
+- **Precios**: Tier gratuito ($100 créditos, máx 1h), Pro desde $150/mes (máx 24h)
 
-### Native Claude Code Sandbox Mode
+### Modo Sandbox nativo de Claude Code
 
-> **Source**: [code.claude.com/docs/en/sandboxing](https://code.claude.com/docs/en/sandboxing)
+> **Fuente**: [code.claude.com/docs/en/sandboxing](https://code.claude.com/docs/en/sandboxing)
 
-Claude Code's built-in process-level sandboxing (Layer 4 in the [architecture](./architecture.md)).
+Sandboxing integrado a nivel de proceso de Claude Code (Capa 4 en la [arquitectura](./architecture.md)).
 
-- **No external dependencies**: Works out of the box
-- **Process isolation**: Restricts what commands Claude can execute
-- **Configurable**: Through `allowedTools` in settings
-- **Limitations**: Not full VM isolation — shares host kernel and filesystem
+- **Sin dependencias externas**: Funciona de fábrica
+- **Aislamiento de proceso**: Restringe qué comandos puede ejecutar Claude
+- **Configurable**: A través de `allowedTools` en la configuración
+- **Limitaciones**: No es aislamiento completo de VM — comparte kernel y filesystem del host
 
-Use this when: Docker is unavailable, lightweight isolation is sufficient, or you want defense-in-depth alongside a sandbox.
-
----
-
-## 6. Comparison Matrix
-
-| Criterion | Docker Sandboxes | Native CC | Fly.io Sprites | Cloudflare SDK | E2B | Vercel Sandboxes |
-|-----------|-----------------|-----------|----------------|----------------|-----|-----------------|
-| **Isolation level** | microVM (hypervisor) | Process (Seatbelt/bubblewrap) | Firecracker microVM | Container | Firecracker microVM | Firecracker microVM |
-| **Kernel isolation** | ✅ Separate kernel | ❌ Shared kernel | ✅ Separate kernel | Partial | ✅ Separate kernel | ✅ Separate kernel |
-| **Runs locally** | Yes | Yes | No (cloud) | No (cloud) | No (cloud) | No (cloud) |
-| **Setup** | Docker Desktop 4.58+ | 0 deps (macOS), 2 pkgs (Linux) | API key | Workers Paid | API key | SDK |
-| **Docker-in-Docker** | ✅ Private daemon | ❌ Not supported | Yes | No | Yes | Yes |
-| **Network control** | Allow/Deny lists | Allow/Deny lists (SOCKS5) | L3 egress policies | Not detailed | Not detailed | Not detailed |
-| **Platform** | macOS, Windows (WSL2) | macOS, Linux, WSL2 | Any (API) | Any (Workers) | Any (API/SDK) | Any (SDK) |
-| **Overhead** | Moderate (~5-10% CPU) | Minimal (~1-3% CPU) | Cloud | Cloud | Cloud | Cloud |
-| **Free tier** | Docker Desktop | Free | $30 credits | Workers Paid | $100 credits | Yes (limited) |
-| **Best for** | Max security, Docker needed | Daily dev, trusted code | API-driven agents | Serverless | Multi-framework | Next.js/Vercel |
+Úsalo cuando: Docker no está disponible, el aislamiento ligero es suficiente, o quieres defensa en profundidad junto con un sandbox.
 
 ---
 
-## 7. Safe Autonomy Workflows
+## 6. Matriz comparativa
 
-### Pattern: Docker Sandbox + --dangerously-skip-permissions
+| Criterio | Docker Sandboxes | CC Nativo | Fly.io Sprites | Cloudflare SDK | E2B | Vercel Sandboxes |
+|----------|-----------------|-----------|----------------|----------------|-----|-----------------|
+| **Nivel de aislamiento** | microVM (hypervisor) | Proceso (Seatbelt/bubblewrap) | Firecracker microVM | Contenedor | Firecracker microVM | Firecracker microVM |
+| **Aislamiento de kernel** | ✅ Kernel separado | ❌ Kernel compartido | ✅ Kernel separado | Parcial | ✅ Kernel separado | ✅ Kernel separado |
+| **Ejecución local** | Sí | Sí | No (nube) | No (nube) | No (nube) | No (nube) |
+| **Configuración** | Docker Desktop 4.58+ | 0 deps (macOS), 2 pkgs (Linux) | API key | Workers Paid | API key | SDK |
+| **Docker-in-Docker** | ✅ Daemon privado | ❌ No soportado | Sí | No | Sí | Sí |
+| **Control de red** | Listas Allow/Deny | Listas Allow/Deny (SOCKS5) | Políticas egress L3 | No detallado | No detallado | No detallado |
+| **Plataforma** | macOS, Windows (WSL2) | macOS, Linux, WSL2 | Cualquiera (API) | Cualquiera (Workers) | Cualquiera (API/SDK) | Cualquiera (SDK) |
+| **Overhead** | Moderado (~5-10% CPU) | Mínimo (~1-3% CPU) | Nube | Nube | Nube | Nube |
+| **Tier gratuito** | Docker Desktop | Gratis | $30 créditos | Workers Paid | $100 créditos | Sí (limitado) |
+| **Mejor para** | Máx seguridad, Docker necesario | Dev diario, código confiable | Agentes vía API | Serverless | Multi-framework | Next.js/Vercel |
 
-The recommended pattern for local autonomous development:
+---
+
+## 7. Flujos de trabajo de autonomía segura
+
+### Patrón: Docker Sandbox + --dangerously-skip-permissions
+
+El patrón recomendado para desarrollo autónomo local:
 
 ```bash
 # 1. Create a sandbox with your project
@@ -519,9 +519,9 @@ cd ~/my-project && git diff
 git add -A && git commit -m "feat: JWT auth (sandbox-generated)"
 ```
 
-### Pattern: CI/CD Pipeline with Sandbox
+### Patrón: Pipeline CI/CD con Sandbox
 
-Sketch for GitHub Actions:
+Esquema para GitHub Actions:
 
 ```yaml
 jobs:
@@ -539,26 +539,26 @@ jobs:
               -p "Run the full test suite and fix any failures"
 ```
 
-For CI/CD, cloud sandboxes (E2B, Vercel, Sprites) are typically better than Docker Sandboxes since they don't require Docker Desktop.
+Para CI/CD, los sandboxes en la nube (E2B, Vercel, Sprites) son típicamente mejores que Docker Sandboxes ya que no requieren Docker Desktop.
 
 ---
 
-## 8. Anti-Patterns
+## 8. Anti-patrones
 
-| Anti-pattern | Why it's dangerous | Do instead |
-|-------------|-------------------|------------|
-| `--dangerously-skip-permissions` without sandbox | Agent has unrestricted access to host filesystem, network, and Docker | Use a sandbox as the security boundary |
-| Assuming containers = VMs | Containers share the host kernel. A container escape exposes the host. | Use microVM-based solutions (Docker Sandboxes, E2B, Sprites) for strong isolation |
-| Mounting entire filesystem into sandbox | Defeats the purpose of isolation. Agent can access credentials, SSH keys, etc. | Mount only the project workspace directory |
-| Allowlisting `*` in network policies | Agent can exfiltrate data to any endpoint | Use denylist mode with explicit allowances |
-| Skipping `git diff` review after sandbox run | Autonomous agent may have made unintended changes | Always review diffs before committing sandbox-generated code |
-| Using sandbox as excuse to skip code review | Isolation protects the host, not code quality | Sandbox + code review are complementary, not alternatives |
+| Anti-patrón | Por qué es peligroso | Haz esto en su lugar |
+|-------------|---------------------|----------------------|
+| `--dangerously-skip-permissions` sin sandbox | El agente tiene acceso sin restricciones al filesystem, red y Docker del host | Usa un sandbox como límite de seguridad |
+| Asumir que contenedores = VMs | Los contenedores comparten el kernel del host. Un escape de contenedor expone el host. | Usa soluciones basadas en microVM (Docker Sandboxes, E2B, Sprites) para aislamiento fuerte |
+| Montar el filesystem completo en el sandbox | Anula el propósito del aislamiento. El agente puede acceder a credenciales, llaves SSH, etc. | Monta solo el directorio workspace del proyecto |
+| Permitir `*` en políticas de red | El agente puede exfiltrar datos a cualquier endpoint | Usa modo denylist con allowances explícitas |
+| Omitir revisión de `git diff` después del sandbox | El agente autónomo puede haber hecho cambios no deseados | Siempre revisa los diffs antes de hacer commit del código generado en sandbox |
+| Usar el sandbox como excusa para omitir revisión de código | El aislamiento protege al host, no la calidad del código | Sandbox + revisión de código son complementarios, no alternativos |
 
 ---
 
-## See Also
+## Ver también
 
-- [architecture.md](./architecture.md) — Layer 4 (Sub-Agent Architecture) and permission model
-- [security-hardening.md](./security-hardening.md) — MCP vetting, injection defense, CVE tracking
-- [code.claude.com/docs/en/sandboxing](https://code.claude.com/docs/en/sandboxing) — Official Claude Code sandbox docs
-- [docs.docker.com/ai/sandboxes/](https://docs.docker.com/ai/sandboxes/) — Docker Sandboxes documentation
+- [architecture.md](./architecture.md) — Capa 4 (Arquitectura de Sub-Agentes) y modelo de permisos
+- [security-hardening.md](./security-hardening.md) — Evaluación de MCP, defensa contra inyección, seguimiento de CVE
+- [code.claude.com/docs/en/sandboxing](https://code.claude.com/docs/en/sandboxing) — Documentación oficial de sandbox de Claude Code
+- [docs.docker.com/ai/sandboxes/](https://docs.docker.com/ai/sandboxes/) — Documentación de Docker Sandboxes

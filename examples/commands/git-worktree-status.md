@@ -1,24 +1,24 @@
 ---
 name: git-worktree-status
-description: "Check status of background verification tasks running in a git worktree"
+description: "Verificar el estado de las tareas de verificación en segundo plano ejecutándose en un git worktree"
 ---
 
-# Git Worktree Status
+# Estado de Git Worktree
 
-Check background verification tasks (type check, tests, build) launched by `/git-worktree`.
+Verifica las tareas de verificación en segundo plano (type check, tests, build) lanzadas por `/git-worktree`.
 
-**Core principle:** Non-blocking feedback on worktree health without interrupting development flow.
+**Principio fundamental:** Retroalimentación no bloqueante sobre la salud del worktree sin interrumpir el flujo de desarrollo.
 
-**Part of:** [Worktree Lifecycle Suite](./git-worktree.md) | [`/git-worktree`](./git-worktree.md) | [`/git-worktree-remove`](./git-worktree-remove.md) | [`/git-worktree-clean`](./git-worktree-clean.md)
+**Parte de:** [Suite de Ciclo de Vida de Worktree](./git-worktree.md) | [`/git-worktree`](./git-worktree.md) | [`/git-worktree-remove`](./git-worktree-remove.md) | [`/git-worktree-clean`](./git-worktree-clean.md)
 
-## Process
+## Proceso
 
-1. **Detect Current Worktree**: Verify we're inside a git worktree
-2. **Check Log Files**: Read `.worktree-logs/` for background task results
-3. **Parse Results**: Extract pass/fail counts, errors
-4. **Report Status**: Color-coded summary with actionable next steps
+1. **Detectar Worktree Actual**: Verificar que estamos dentro de un git worktree
+2. **Verificar Archivos de Log**: Leer `.worktree-logs/` para resultados de tareas en segundo plano
+3. **Parsear Resultados**: Extraer conteos de aprobados/fallidos, errores
+4. **Reportar Estado**: Resumen con códigos de color y próximos pasos accionables
 
-## Worktree Detection
+## Detección de Worktree
 
 ```bash
 # Check if inside a worktree (not main repo)
@@ -33,9 +33,9 @@ BRANCH=$(git rev-parse --abbrev-ref HEAD)
 MAIN_REPO=$(git rev-parse --git-common-dir | sed 's|/\.git/worktrees/.*||')
 ```
 
-## Background Task Checks
+## Verificaciones de Tareas en Segundo Plano
 
-### Type Check Status
+### Estado de Type Check
 
 ```bash
 LOG=".worktree-logs/typecheck.log"
@@ -56,7 +56,7 @@ else
 fi
 ```
 
-### Test Status
+### Estado de Tests
 
 ```bash
 LOG=".worktree-logs/tests.log"
@@ -78,7 +78,7 @@ else
 fi
 ```
 
-### Build Status
+### Estado de Build
 
 ```bash
 LOG=".worktree-logs/build.log"
@@ -97,7 +97,7 @@ else
 fi
 ```
 
-## Report Format
+## Formato del Reporte
 
 ```
 Worktree Status: .worktrees/feat/auth
@@ -114,7 +114,7 @@ Disk usage: 2.3 MB (excl. node_modules)
 Log files: .worktree-logs/
 ```
 
-**If failures detected:**
+**Si se detectan fallas:**
 
 ```
 Worktree Status: .worktrees/feat/auth
@@ -133,7 +133,7 @@ Checks:
 Action: Fix type errors before proceeding. Run `npx tsc --noEmit` for full output.
 ```
 
-## Log Management
+## Gestión de Logs
 
 ```bash
 # Clean old logs (useful for re-running checks)
@@ -144,21 +144,21 @@ npx tsc --noEmit > .worktree-logs/typecheck.log 2>&1 &
 npx vitest run --reporter=json > .worktree-logs/tests.log 2>&1 &
 ```
 
-## Quick Reference
+## Referencia Rápida
 
-| Situation | Output |
+| Situación | Salida |
 |-----------|--------|
-| All checks pass | Green status, ready to work |
-| Checks still running | "RUNNING..." with PID |
-| Type errors found | Error count + first 5 errors |
-| Test failures | Failure count + failed test names |
-| No logs found | "NOT RUN" (use `--fast` or logs deleted) |
-| Not in worktree | Error message with instructions |
+| Todas las verificaciones pasan | Estado verde, listo para trabajar |
+| Verificaciones aún ejecutándose | "RUNNING..." con PID |
+| Errores de tipo encontrados | Conteo de errores + primeros 5 errores |
+| Tests fallidos | Conteo de fallas + nombres de tests fallidos |
+| Sin logs encontrados | "NOT RUN" (se usó `--fast` o logs eliminados) |
+| No está en worktree | Mensaje de error con instrucciones |
 
-## Usage
+## Uso
 
 ```
 /git-worktree-status
 ```
 
-No arguments needed. Run from inside any worktree directory.
+No se necesitan argumentos. Ejecuta desde dentro de cualquier directorio de worktree.

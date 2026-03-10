@@ -1,156 +1,158 @@
 ---
-title: "PDF Generation with Claude Code"
-description: "Generate professional PDFs using Claude Code with Quarto and Typst stack"
+title: "Generación de PDF con Claude Code"
+description: "Genera PDFs profesionales usando Claude Code con el stack Quarto y Typst"
 tags: [workflow, guide, integration]
 ---
 
-# PDF Generation with Claude Code
+# Generación de PDF con Claude Code
 
-> **Confidence**: Tier 2 — Based on production-tested workflow with Quarto/Typst stack.
+> **Confianza**: Nivel 2 — Basado en un flujo de trabajo probado en producción con el stack Quarto/Typst.
 
-Generate professional PDFs (documentation, whitepapers, reports) using Claude Code with modern typography and design.
+Genera PDFs profesionales (documentación, whitepapers, reportes) usando Claude Code con tipografía y diseño modernos.
 
 ---
 
-## Table of Contents
+## Tabla de Contenidos
 
 1. [TL;DR](#tldr)
-2. [When to Use](#when-to-use)
-3. [Stack Overview](#stack-overview)
-4. [Setup](#setup)
-5. [Workflow](#workflow)
-6. [Integration with Claude Code](#integration-with-claude-code)
-7. [Customization](#customization)
-8. [Troubleshooting](#troubleshooting)
-9. [See Also](#see-also)
+2. [Cuándo Usar](#cuándo-usar)
+3. [Resumen del Stack](#resumen-del-stack)
+4. [Configuración](#configuración)
+5. [Flujo de Trabajo](#flujo-de-trabajo)
+6. [Integración con Claude Code](#integración-con-claude-code)
+7. [Personalización](#personalización)
+8. [Solución de Problemas](#solución-de-problemas)
+9. [Ver También](#ver-también)
 
 ---
 
 ## TL;DR
 
 ```bash
-# Install
+# Instalar
 brew install quarto  # macOS
 
-# Generate
+# Generar
 quarto render document.qmd  # → document.pdf
 
-# Preview
+# Vista previa
 quarto preview document.qmd  # Hot-reload
 ```
 
-**Stack**: Quarto (orchestration) + Typst (typography) + Pandoc (markdown)
+**Stack**: Quarto (orquestación) + Typst (tipografía) + Pandoc (markdown)
 
 ---
 
-## When to Use
+## Cuándo Usar
 
-| Use Case | Good Fit | Alternative |
-|----------|----------|-------------|
-| Technical documentation | ✅ | — |
-| Whitepapers / Reports | ✅ | — |
-| API documentation | ⚠️ | OpenAPI + Redoc |
-| Slides / Presentations | ⚠️ | Quarto Revealjs |
-| Quick notes | ❌ | Plain Markdown |
-| Collaborative editing | ❌ | Google Docs, Notion |
+| Caso de Uso | Buen Ajuste | Alternativa |
+|-------------|-------------|-------------|
+| Documentación técnica | ✅ | — |
+| Whitepapers / Reportes | ✅ | — |
+| Documentación de API | ⚠️ | OpenAPI + Redoc |
+| Diapositivas / Presentaciones | ⚠️ | Quarto Revealjs |
+| Notas rápidas | ❌ | Markdown simple |
+| Edición colaborativa | ❌ | Google Docs, Notion |
 
-**Best for**: Long-form technical content requiring professional layout, version control, and reproducibility.
+**Ideal para**: Contenido técnico extenso que requiere diseño profesional, control de versiones y reproducibilidad.
 
 ---
 
-## Stack Overview
+## Resumen del Stack
 
 ```
 ┌─────────────────────────────────────────────────┐
-│                  Your .qmd File                 │
+│                Tu archivo .qmd                  │
 │         (Markdown + YAML frontmatter)           │
 └─────────────────────────────────────────────────┘
                         │
                         ▼
 ┌─────────────────────────────────────────────────┐
 │                    Quarto                       │
-│           (Document rendering engine)           │
-│         • Processes YAML metadata               │
-│         • Handles extensions                    │
-│         • Manages output formats                │
+│         (Motor de renderizado de documentos)    │
+│         • Procesa metadatos YAML                │
+│         • Maneja extensiones                    │
+│         • Gestiona formatos de salida           │
 └─────────────────────────────────────────────────┘
                         │
           ┌─────────────┴─────────────┐
           ▼                           ▼
 ┌─────────────────────┐    ┌─────────────────────┐
 │       Pandoc        │    │       Typst         │
-│   (MD → AST → ?)    │    │  (Typography/PDF)   │
-│  • Markdown parser  │    │  • Modern engine    │
-│  • AST transforms   │    │  • Fast compilation │
-│  • Format bridges   │    │  • No LaTeX needed  │
+│   (MD → AST → ?)    │    │  (Tipografía/PDF)   │
+│  • Parser Markdown  │    │  • Motor moderno    │
+│  • Transformaciones │    │  • Compilación      │
+│    AST              │    │    rápida           │
+│  • Puentes de       │    │  • Sin necesidad    │
+│    formato          │    │    de LaTeX         │
 └─────────────────────┘    └─────────────────────┘
                         │
                         ▼
 ┌─────────────────────────────────────────────────┐
 │                  document.pdf                   │
-│        (Professional typography output)         │
+│        (Salida con tipografía profesional)      │
 └─────────────────────────────────────────────────┘
 ```
 
-### Output Formats & Commands
+### Formatos de Salida y Comandos
 
 ```
-  FORMAT                COMMANDE                      SORTIE
+  FORMATO               COMANDO                       SALIDA
   ──────                ────────                      ──────
 
-  PDF standard    →  quarto render doc.qmd            doc.pdf
-                     --to typst                       (sans template custom)
+  PDF estándar    →  quarto render doc.qmd            doc.pdf
+                     --to typst                       (sin template personalizado)
 
-  PDF stylé ✅    →  quarto render doc.qmd            doc.pdf
+  PDF con estilo ✅ →  quarto render doc.qmd          doc.pdf
                      --to whitepaper-typst            (~270K–1.7M, Bold Guy)
-                     (format custom via _extensions/)
+                     (formato personalizado vía _extensions/)
 
   EPUB            →  quarto render doc.qmd            doc.epub
                      --to epub
 
-  Preview         →  quarto preview doc.qmd           hot-reload navigateur
+  Vista previa    →  quarto preview doc.qmd           hot-reload en navegador
 ```
 
-### Extension Structure
+### Estructura de la Extensión
 
 ```
   _extensions/
   └── whitepaper/
-      ├── _extension.yml       ← déclare le format "whitepaper-typst"
-      ├── typst-template.typ   ← design system (couleurs, typo, callouts)
-      └── typst-show.typ       ← bridge Quarto → Typst
+      ├── _extension.yml       ← declara el formato "whitepaper-typst"
+      ├── typst-template.typ   ← sistema de diseño (colores, tipografía, callouts)
+      └── typst-show.typ       ← puente Quarto → Typst
 
-  ⚠️  Si tu maintiens des copies dans fr/ en/ et racine :
-      garder les 3 fichiers typst-template.typ synchronisés
+  ⚠️  Si mantienes copias en fr/ en/ y raíz:
+      mantener los 3 archivos typst-template.typ sincronizados
 ```
 
-### Troubleshooting Rapide
+### Solución Rápida de Problemas
 
 ```
-  SYMPTÔME                        CAUSE                    FIX
+  SÍNTOMA                         CAUSA                    SOLUCIÓN
   ────────                        ─────                    ───
-  PDF petit (~80-190K), non stylé  --to pdf au lieu de      Utiliser --to whitepaper-typst
-                                   --to whitepaper-typst
+  PDF pequeño (~80-190K), sin     --to pdf en lugar de     Usar --to whitepaper-typst
+  estilo                           --to whitepaper-typst
 
-  Erreur "bibliography"            @ref dans titre callout   Supprimer le @ du titre
-                                   → interprété comme cit.
+  Error "bibliography"            @ref en título callout   Eliminar el @ del título
+                                  → interpretado como cit.
 
-  Table rendue comme code          Backtick ``` non fermé    Compter les ``` (doit être pair)
+  Tabla renderizada como código   Backtick ``` sin cerrar  Contar los ``` (debe ser par)
 
-  "Extension not found"            Mauvais répertoire        Vérifier _extensions/ path
+  "Extension not found"           Directorio incorrecto    Verificar la ruta de _extensions/
 ```
 
-| Component | Version | Role |
-|-----------|---------|------|
-| **Quarto** | ≥1.4.0 | Orchestration, extensions, multi-format |
-| **Typst** | 0.13.0 | Modern typography (replaces LaTeX) |
-| **Pandoc** | 3.x | Markdown parsing (bundled with Quarto) |
+| Componente | Versión | Rol |
+|------------|---------|-----|
+| **Quarto** | ≥1.4.0 | Orquestación, extensiones, multi-formato |
+| **Typst** | 0.13.0 | Tipografía moderna (reemplaza LaTeX) |
+| **Pandoc** | 3.x | Parsing de Markdown (incluido con Quarto) |
 
 ---
 
-## Setup
+## Configuración
 
-### Installation
+### Instalación
 
 **macOS**:
 ```bash
@@ -168,30 +170,30 @@ sudo dpkg -i quarto-1.4.555-linux-amd64.deb
 winget install Posit.Quarto
 ```
 
-**Verify**:
+**Verificar**:
 ```bash
-quarto --version  # Should be ≥1.4.0
+quarto --version  # Debería ser ≥1.4.0
 ```
 
-### Project Structure
+### Estructura del Proyecto
 
 ```
 project/
-├── _extensions/           # Quarto extensions (templates)
+├── _extensions/           # Extensiones de Quarto (templates)
 │   └── custom-template/
 │       ├── _extension.yml
 │       ├── typst-template.typ
 │       └── typst-show.typ
 ├── documents/
-│   ├── guide.qmd          # Source file
-│   └── guide.pdf          # Generated output
+│   ├── guide.qmd          # Archivo fuente
+│   └── guide.pdf          # Salida generada
 └── assets/
-    └── logo.png           # Shared assets
+    └── logo.png           # Recursos compartidos
 ```
 
-### Minimal Document
+### Documento Mínimo
 
-Create `document.qmd`:
+Crea `document.qmd`:
 
 ```yaml
 ---
@@ -223,47 +225,47 @@ echo "Code blocks work!"
 | Data 1   | Data 2   |
 ```
 
-Generate:
+Generar:
 ```bash
-quarto render document.qmd  # Creates document.pdf
+quarto render document.qmd  # Crea document.pdf
 ```
 
 ---
 
-## Workflow
+## Flujo de Trabajo
 
-### 1. Content-First Approach
+### 1. Enfoque de Contenido Primero
 
 ```
-1. Write content in Markdown (.qmd)
-2. Add YAML frontmatter for metadata
-3. Preview with hot-reload
-4. Generate final PDF
-5. Version control both source and PDF
+1. Escribe contenido en Markdown (.qmd)
+2. Agrega YAML frontmatter para metadatos
+3. Vista previa con hot-reload
+4. Genera el PDF final
+5. Versiona tanto el fuente como el PDF
 ```
 
-### 2. Available YAML Parameters
+### 2. Parámetros YAML Disponibles
 
-| Parameter | Type | Description | Example |
+| Parámetro | Tipo | Descripción | Ejemplo |
 |-----------|------|-------------|---------|
-| `title` | string | Main title | `"Technical Guide"` |
-| `subtitle` | string | Secondary title | `"v2.0 Edition"` |
-| `author` | string/array | Author(s) | `"John Doe"` |
-| `date` | date | Document date | `2026-01-17` |
-| `date-format` | string | Display format | `"MMMM YYYY"` |
-| `toc` | boolean | Table of contents | `true` |
-| `toc-depth` | number | TOC levels (1-3) | `2` |
-| `lang` | string | Language | `fr` or `en` |
-| `section-numbering` | string | Number format | `"1.1"` |
+| `title` | string | Título principal | `"Technical Guide"` |
+| `subtitle` | string | Título secundario | `"v2.0 Edition"` |
+| `author` | string/array | Autor(es) | `"John Doe"` |
+| `date` | date | Fecha del documento | `2026-01-17` |
+| `date-format` | string | Formato de visualización | `"MMMM YYYY"` |
+| `toc` | boolean | Tabla de contenidos | `true` |
+| `toc-depth` | number | Niveles del TOC (1-3) | `2` |
+| `lang` | string | Idioma | `fr` o `en` |
+| `section-numbering` | string | Formato de numeración | `"1.1"` |
 
-### 3. Markdown Features
+### 3. Características de Markdown
 
-**Page Breaks**:
+**Saltos de Página**:
 ```markdown
 {{< pagebreak >}}
 ```
 
-**Code Blocks** (with syntax highlighting):
+**Bloques de Código** (con resaltado de sintaxis):
 ````markdown
 ```typescript
 function hello(): string {
@@ -272,55 +274,55 @@ function hello(): string {
 ```
 ````
 
-**Tables**:
+**Tablas**:
 ```markdown
-| Feature | Supported |
-|---------|-----------|
-| Tables  | ✅        |
-| Images  | ✅        |
-| Links   | ✅        |
+| Característica | Soportada |
+|----------------|-----------|
+| Tablas         | ✅        |
+| Imágenes       | ✅        |
+| Enlaces        | ✅        |
 ```
 
-**Images**:
+**Imágenes**:
 ```markdown
-![Alt text](path/to/image.png){width=50%}
+![Texto alternativo](path/to/image.png){width=50%}
 ```
 
 ---
 
-## Integration with Claude Code
+## Integración con Claude Code
 
-### Using the pdf-generator Skill
+### Usando el Skill pdf-generator
 
-Invoke the skill for guided PDF generation:
+Invoca el skill para generación guiada de PDF:
 
 ```
 /pdf-generator
 ```
 
-The skill provides:
-- Template with YAML frontmatter
-- Design system configuration
-- Common troubleshooting fixes
-- Generation commands
+El skill proporciona:
+- Template con YAML frontmatter
+- Configuración del sistema de diseño
+- Correcciones comunes de problemas
+- Comandos de generación
 
-### Prompt Examples
+### Ejemplos de Prompts
 
-**Generate documentation**:
+**Generar documentación**:
 ```
 Create a technical guide for our API as a Quarto document.
 Use the Typst format with a table of contents.
 Include sections for: Authentication, Endpoints, Error Codes.
 ```
 
-**Convert existing Markdown**:
+**Convertir Markdown existente**:
 ```
 Convert README.md to a professional PDF.
 Add a cover page with title and date.
 Use Quarto/Typst format.
 ```
 
-**Create template**:
+**Crear template**:
 ```
 Create a Quarto extension for our company's document style:
 - Logo in header
@@ -328,11 +330,11 @@ Create a Quarto extension for our company's document style:
 - Inter font for body, JetBrains Mono for code
 ```
 
-### With Plan Mode
+### Con Plan Mode
 
-For complex documents:
+Para documentos complejos:
 ```
-[Press Shift+Tab to enter Plan Mode]
+[Presiona Shift+Tab para entrar en Plan Mode]
 
 I need to create a series of 5 technical whitepapers.
 Plan the structure:
@@ -342,12 +344,12 @@ Plan the structure:
 4. Version management
 ```
 
-### With Hooks
+### Con Hooks
 
-Auto-generate PDF after edits using a PostToolUse hook:
+Auto-genera el PDF después de ediciones usando un hook PostToolUse:
 
 ```json
-// In .claude/settings.json
+// En .claude/settings.json
 {
   "hooks": {
     "PostToolUse": [
@@ -362,11 +364,11 @@ Auto-generate PDF after edits using a PostToolUse hook:
 
 ---
 
-## Customization
+## Personalización
 
-### Custom Template Extension
+### Extensión de Template Personalizado
 
-Create `_extensions/mytemplate/_extension.yml`:
+Crea `_extensions/mytemplate/_extension.yml`:
 
 ```yaml
 title: My Template
@@ -380,28 +382,28 @@ contributes:
         - typst-show.typ
 ```
 
-### Typst Template Variables
+### Variables del Template Typst
 
-In `typst-template.typ`:
+En `typst-template.typ`:
 
 ```typst
-// Colors
-#let primary = rgb("#0f172a")      // Dark text
-#let secondary = rgb("#334155")    // Lighter text
-#let accent = rgb("#6366f1")       // Highlights
+// Colores
+#let primary = rgb("#0f172a")      // Texto oscuro
+#let secondary = rgb("#334155")    // Texto más claro
+#let accent = rgb("#6366f1")       // Resaltados
 
-// Typography
+// Tipografía
 #set text(
   font: ("Inter", "Helvetica Neue", "Arial"),
   size: 11pt,
 )
 
 #set par(
-  leading: 0.75em,  // Line height
+  leading: 0.75em,  // Altura de línea
   justify: true,
 )
 
-// Code blocks
+// Bloques de código
 #show raw.where(block: true): it => {
   block(
     fill: rgb("#f8fafc"),
@@ -413,9 +415,9 @@ In `typst-template.typ`:
 }
 ```
 
-### Callout Boxes
+### Cajas de Callout
 
-Define in template:
+Define en el template:
 
 ```typst
 #let info(title: "Note", body) = {
@@ -433,7 +435,7 @@ Define in template:
 #let danger(title: "Danger", body) = { ... }
 ```
 
-Use in document:
+Uso en el documento:
 ```typst
 #info[This is an informational note.]
 #warning(title: "Attention")[Check your configuration.]
@@ -441,53 +443,53 @@ Use in document:
 
 ---
 
-## Troubleshooting
+## Solución de Problemas
 
-### Quick Checks
+### Verificaciones Rápidas
 
 ```bash
-# Verify Quarto
+# Verificar Quarto
 quarto --version
 
-# Check extension exists
+# Comprobar que la extensión existe
 ls _extensions/*/
 
-# Validate code block pairs (must be even)
+# Validar pares de bloques de código (debe ser par)
 grep -c '^```' document.qmd
 
-# Check encoding
-file -i document.qmd  # Should show utf-8
+# Verificar codificación
+file -i document.qmd  # Debería mostrar utf-8
 ```
 
-### Common Issues
+### Problemas Comunes
 
-| Issue | Symptom | Fix |
-|-------|---------|-----|
-| Nested code blocks | Content escapes block | Use 4+ backticks for outer block |
-| Tables as code | Grey background | Check unmatched ` ``` ` above |
-| Missing extension | "Extension not found" | Verify `_extensions/` path |
-| Font warnings | "unknown font family" | Normal; uses fallbacks |
-| Special chars broken | `?` or garbled | Convert to UTF-8 |
+| Problema | Síntoma | Solución |
+|----------|---------|----------|
+| Bloques de código anidados | El contenido escapa del bloque | Usa 4+ backticks para el bloque exterior |
+| Tablas como código | Fondo gris | Verifica ` ``` ` sin cerrar arriba |
+| Extensión faltante | "Extension not found" | Verifica la ruta de `_extensions/` |
+| Advertencias de fuentes | "unknown font family" | Normal; usa fuentes de respaldo |
+| Caracteres especiales rotos | `?` o texto ilegible | Convierte a UTF-8 |
 
-### Nested Code Blocks
+### Bloques de Código Anidados
 
-**Problem**: Inner code block closes outer block prematurely.
+**Problema**: El bloque de código interno cierra prematuramente el bloque exterior.
 
-**Solution**: Use more backticks for outer block:
+**Solución**: Usa más backticks para el bloque exterior:
 
 `````markdown
 ````markdown
-# Outer block with 4 backticks
+# Bloque exterior con 4 backticks
 
 ```bash
-echo "Inner block with 3 backticks"
+echo "Bloque interno con 3 backticks"
 ```
 
-Outer block continues...
+El bloque exterior continúa...
 ````
 `````
 
-### Validation Script
+### Script de Validación
 
 ```bash
 #!/bin/bash
@@ -496,17 +498,17 @@ Outer block continues...
 for f in *.qmd; do
   count=$(grep -c '^```' "$f")
   if [ $((count % 2)) -ne 0 ]; then
-    echo "ERROR: $f has odd code block count ($count)"
+    echo "ERROR: $f tiene un conteo impar de bloques de código ($count)"
   fi
 done
 ```
 
 ---
 
-## See Also
+## Ver También
 
-- [Quarto Documentation](https://quarto.org/docs/guide/)
-- [Typst Documentation](https://typst.app/docs/)
-- [Quarto + Typst Guide](https://quarto.org/docs/output-formats/typst.html)
-- [examples/skills/pdf-generator.md](../../examples/skills/pdf-generator.md) — Skill template
-- [whitepapers/README.md](../../whitepapers/README.md) — Production example
+- [Documentación de Quarto](https://quarto.org/docs/guide/)
+- [Documentación de Typst](https://typst.app/docs/)
+- [Guía Quarto + Typst](https://quarto.org/docs/output-formats/typst.html)
+- [examples/skills/pdf-generator.md](../../examples/skills/pdf-generator.md) — Template del skill
+- [whitepapers/README.md](../../whitepapers/README.md) — Ejemplo de producción

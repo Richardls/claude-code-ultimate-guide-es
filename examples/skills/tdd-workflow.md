@@ -1,71 +1,71 @@
 ---
 name: tdd-workflow
-description: Test-Driven Development workflow and best practices
+description: Flujo de trabajo y buenas prácticas de Desarrollo Guiado por Tests (TDD)
 ---
 
-# TDD Workflow Skill
+# Skill de Flujo de Trabajo TDD
 
-## The TDD Cycle
+## El Ciclo TDD
 
 ```
 RED → GREEN → REFACTOR
  ↑__________________|
 ```
 
-### 1. RED: Write a Failing Test
-- Write the smallest test that fails
-- Test should fail for the right reason
-- Ensure the test actually runs
+### 1. RED: Escribe un Test que Falle
+- Escribe el test más pequeño que falle
+- El test debe fallar por la razón correcta
+- Asegúrate de que el test realmente se ejecute
 
-### 2. GREEN: Make it Pass
-- Write minimal code to pass the test
-- Don't optimize yet
-- It's okay if the code is ugly
+### 2. GREEN: Haz que Pase
+- Escribe el código mínimo para pasar el test
+- No optimices todavía
+- Está bien si el código es feo
 
-### 3. REFACTOR: Clean Up
-- Improve code structure
-- Remove duplication
-- Keep tests passing
+### 3. REFACTOR: Limpia
+- Mejora la estructura del código
+- Elimina duplicación
+- Mantén los tests pasando
 
-## TDD Best Practices
+## Buenas Prácticas de TDD
 
-### Test Naming Convention
+### Convención de Nombres para Tests
 ```
 should_[expected behavior]_when_[condition]
 ```
 
-Examples:
+Ejemplos:
 - `should_return_empty_array_when_no_items`
 - `should_throw_error_when_invalid_input`
 - `should_calculate_total_when_items_present`
 
-### Test Structure (AAA)
+### Estructura del Test (AAA)
 ```typescript
 it('should calculate discount when coupon applied', () => {
-  // Arrange - Set up test data
+  // Arrange - Preparar datos de prueba
   const cart = new Cart();
   cart.addItem({ price: 100 });
   const coupon = new Coupon('10OFF', 10);
 
-  // Act - Execute the behavior
+  // Act - Ejecutar el comportamiento
   cart.applyCoupon(coupon);
 
-  // Assert - Verify the result
+  // Assert - Verificar el resultado
   expect(cart.total).toBe(90);
 });
 ```
 
-### Test Isolation
-- Each test should be independent
-- No shared state between tests
-- Use `beforeEach` for common setup
-- Clean up in `afterEach`
+### Aislamiento de Tests
+- Cada test debe ser independiente
+- Sin estado compartido entre tests
+- Usa `beforeEach` para configuración común
+- Limpia en `afterEach`
 
-## TDD Workflow Example
+## Ejemplo de Flujo de Trabajo TDD
 
-### Feature: Add item to cart
+### Funcionalidad: Agregar artículo al carrito
 
-**Step 1: RED**
+**Paso 1: RED**
 ```typescript
 describe('Cart', () => {
   it('should add item to cart', () => {
@@ -75,9 +75,9 @@ describe('Cart', () => {
   });
 });
 ```
-Run test → FAILS (Cart doesn't exist)
+Ejecutar test → FALLA (Cart no existe)
 
-**Step 2: GREEN**
+**Paso 2: GREEN**
 ```typescript
 class Cart {
   items = [];
@@ -87,9 +87,9 @@ class Cart {
   }
 }
 ```
-Run test → PASSES
+Ejecutar test → PASA
 
-**Step 3: REFACTOR**
+**Paso 3: REFACTOR**
 ```typescript
 class Cart {
   private _items: CartItem[] = [];
@@ -103,39 +103,39 @@ class Cart {
   }
 }
 ```
-Run test → Still PASSES
+Ejecutar test → Sigue PASANDO
 
-### Next iteration: Calculate total
-Repeat the cycle for each new behavior.
+### Siguiente iteración: Calcular total
+Repite el ciclo para cada nuevo comportamiento.
 
-## When to Use TDD
+## Cuándo Usar TDD
 
-### Good for TDD
-- Business logic
-- Complex algorithms
-- API endpoints
-- State management
-- Utility functions
+### Bueno para TDD
+- Lógica de negocio
+- Algoritmos complejos
+- Endpoints de API
+- Gestión de estado
+- Funciones utilitarias
 
-### Less Suitable
-- UI layout (visual testing better)
-- Database migrations
-- External integrations (use integration tests)
-- Exploratory/prototype code
+### Menos Adecuado
+- Maquetación de UI (mejor tests visuales)
+- Migraciones de base de datos
+- Integraciones externas (usa tests de integración)
+- Código exploratorio/prototipo
 
-## Common TDD Mistakes
+## Errores Comunes de TDD
 
-1. **Writing too much test** - Start with smallest failing test
-2. **Writing too much code** - Only enough to pass
-3. **Skipping refactor** - Technical debt accumulates
-4. **Testing implementation** - Test behavior, not internals
-5. **Ignoring failing tests** - Fix or delete, never skip
+1. **Escribir demasiado test** - Comienza con el test más pequeño que falle
+2. **Escribir demasiado código** - Solo lo suficiente para pasar
+3. **Saltarse el refactor** - La deuda técnica se acumula
+4. **Testear implementación** - Testea comportamiento, no detalles internos
+5. **Ignorar tests que fallan** - Corrígelos o elimínalos, nunca los saltes
 
 ## Test Doubles
 
-| Type | Purpose | Example |
+| Tipo | Propósito | Ejemplo |
 |------|---------|---------|
-| Stub | Return fixed data | `jest.fn().mockReturnValue(42)` |
-| Mock | Verify interactions | `expect(mock).toHaveBeenCalled()` |
-| Spy | Track calls | `jest.spyOn(obj, 'method')` |
-| Fake | Simplified implementation | In-memory database |
+| Stub | Devolver datos fijos | `jest.fn().mockReturnValue(42)` |
+| Mock | Verificar interacciones | `expect(mock).toHaveBeenCalled()` |
+| Spy | Rastrear llamadas | `jest.spyOn(obj, 'method')` |
+| Fake | Implementación simplificada | Base de datos en memoria |

@@ -1,122 +1,122 @@
-# Commit Categorization Rules
+# Reglas de categorización de commits
 
-This document defines how to categorize commits based on Conventional Commits format.
+Este documento define cómo categorizar commits basándose en el formato de Conventional Commits.
 
-## Primary Categories
+## Categorías primarias
 
-### Features (`feat:`)
+### Funcionalidades (`feat:`)
 **CHANGELOG**: New Features
-**Slack**: Yes - always include
-**Examples**:
+**Slack**: Sí - siempre incluir
+**Ejemplos**:
 - `feat(dashboard): add export report system`
 - `feat(search): add fuzzy matching`
 - `feat(api): add batch operations endpoint`
 
-### Bug Fixes (`fix:`)
+### Correcciones de bugs (`fix:`)
 **CHANGELOG**: Bug Fixes
-**Slack**: Yes - if user-facing; No - if internal
-**Examples**:
-- `fix(auth): correct token refresh flow` -> Include in Slack
-- `fix(test): correct mock setup` -> Do NOT include in Slack
+**Slack**: Sí - si afecta al usuario; No - si es interno
+**Ejemplos**:
+- `fix(auth): correct token refresh flow` -> Incluir en Slack
+- `fix(test): correct mock setup` -> NO incluir en Slack
 
-### Performance (`perf:`)
+### Rendimiento (`perf:`)
 **CHANGELOG**: Technical Improvements > Performance
-**Slack**: Yes - simplified ("Performance improvement")
-**Examples**:
+**Slack**: Sí - simplificado ("Mejora de rendimiento")
+**Ejemplos**:
 - `perf(api): optimize N+1 queries with batching`
 - `perf(build): reduce bundle size by 30%`
 
-### Security (`security:` or `fix(security):`)
+### Seguridad (`security:` o `fix(security):`)
 **CHANGELOG**: Security
-**Slack**: Yes - always, with appropriate detail level
-**Examples**:
+**Slack**: Sí - siempre, con nivel de detalle apropiado
+**Ejemplos**:
 - `security: fix CVE-2025-55182 dependency RCE`
 - `fix(security): prevent XSS in user input`
 
-## Secondary Categories (CHANGELOG only)
+## Categorías secundarias (solo CHANGELOG)
 
 ### Refactoring (`refactor:`)
 **CHANGELOG**: Technical Improvements > Architecture
 **Slack**: No
-**Examples**:
+**Ejemplos**:
 - `refactor(hooks): migrate to new pattern`
 - `refactor(permissions): extract to service layer`
 
-### Documentation (`docs:`)
-**CHANGELOG**: Documentation (if significant)
+### Documentación (`docs:`)
+**CHANGELOG**: Documentation (si es significativo)
 **Slack**: No
-**Examples**:
+**Ejemplos**:
 - `docs: update CLAUDE.md with new patterns`
 - `docs(api): add endpoint documentation`
 
-### Tests (`test:`)
-**CHANGELOG**: Tests (count only)
+### Pruebas (`test:`)
+**CHANGELOG**: Tests (solo conteo)
 **Slack**: No
-**Examples**:
+**Ejemplos**:
 - `test(api): add endpoint integration tests`
 - `test(e2e): add workflow tests`
 
-### Chores (`chore:`)
-**CHANGELOG**: No (unless significant)
+### Tareas (`chore:`)
+**CHANGELOG**: No (a menos que sea significativo)
 **Slack**: No
-**Examples**:
+**Ejemplos**:
 - `chore: update dependencies`
 - `chore(ci): fix workflow permissions`
 
-### Style (`style:`)
+### Estilo (`style:`)
 **CHANGELOG**: No
 **Slack**: No
-**Examples**:
+**Ejemplos**:
 - `style: apply prettier formatting`
 - `style(eslint): fix linting errors`
 
-## Scope Patterns
+## Patrones de scope
 
-Common scopes:
+Scopes comunes:
 
-| Scope | Area |
+| Scope | Área |
 |-------|------|
-| `auth` | Authentication |
-| `billing` | Billing and payments |
-| `api` | API endpoints |
-| `ui` | UI components |
-| `dashboard` | Dashboard features |
-| `notifications` | Notification system |
-| `search` | Search functionality |
-| `user` | User management |
-| `db` | Database and migrations |
-| `permissions` | Permission system |
-| `admin` | Admin panel |
+| `auth` | Autenticación |
+| `billing` | Facturación y pagos |
+| `api` | Endpoints de API |
+| `ui` | Componentes de UI |
+| `dashboard` | Funcionalidades del dashboard |
+| `notifications` | Sistema de notificaciones |
+| `search` | Funcionalidad de búsqueda |
+| `user` | Gestión de usuarios |
+| `db` | Base de datos y migraciones |
+| `permissions` | Sistema de permisos |
+| `admin` | Panel de administración |
 
-## Breaking Changes
+## Cambios incompatibles
 
-Indicated by `!` after type/scope or `BREAKING CHANGE:` in footer:
+Indicados por `!` después de type/scope o `BREAKING CHANGE:` en el footer:
 - `feat(api)!: change status enum`
 - `fix(auth)!: require new token format`
 
-**CHANGELOG**: Breaking Changes section
-**Slack**: Yes - with migration instructions
+**CHANGELOG**: Sección de Breaking Changes
+**Slack**: Sí - con instrucciones de migración
 
-## PR Number Extraction
+## Extracción de número de PR
 
-Extract PR numbers from:
-1. Commit message: `(#123)`
+Extraer números de PR de:
+1. Mensaje del commit: `(#123)`
 2. Merge commit: `Merge pull request #123`
-3. GitHub API: cross-reference with commit SHA
+3. API de GitHub: referencia cruzada con SHA del commit
 
-## Error Tracker Issue Linking
+## Vinculación con issues del rastreador de errores
 
-Match patterns:
+Patrones a buscar:
 - `[error-tracker]: PROJECT-XX`
 - `fixes PROJECT-XX`
-- `closes #XX` (GitHub issue)
+- `closes #XX` (issue de GitHub)
 
-## Statistics Calculation
+## Cálculo de estadísticas
 
-Count for release stats:
-- **PRs**: Unique PR numbers
-- **Features**: `feat:` commits
-- **Bugs**: `fix:` commits (excluding test/internal)
-- **Improvements**: `perf:` + `refactor:` + UI improvements
-- **Security**: `security:` commits
-- **Breaking**: Commits with `!` or `BREAKING CHANGE`
+Contar para las estadísticas de la release:
+- **PRs**: Números de PR únicos
+- **Features**: Commits `feat:`
+- **Bugs**: Commits `fix:` (excluyendo test/internos)
+- **Mejoras**: `perf:` + `refactor:` + mejoras de UI
+- **Seguridad**: Commits `security:`
+- **Incompatibles**: Commits con `!` o `BREAKING CHANGE`

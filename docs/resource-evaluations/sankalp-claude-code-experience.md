@@ -1,172 +1,172 @@
-# Resource Evaluation: Sankalp's "My experience with Claude Code 2.0"
+# Evaluación de recurso: "My experience with Claude Code 2.0" de Sankalp
 
 **URL**: https://sankalp.bearblog.dev/my-experience-with-claude-code-20-and-how-to-get-better-at-using-coding-agents/
-**Author**: Sankalp (@dejavucoder)
-**Date**: December 27, 2025
-**Type**: Technical deep-dive blog post with experience narrative
-**Evaluated**: 2026-02-03
-**Score**: 2/5 (Marginal)
+**Autor**: Sankalp (@dejavucoder)
+**Fecha**: 27 de diciembre de 2025
+**Tipo**: Post de blog técnico profundo con narrativa de experiencia
+**Evaluado**: 2026-02-03
+**Puntuación**: 2/5 (Marginal)
 
 ---
 
-## Executive Summary
+## Resumen ejecutivo
 
-Experience-based blog covering Claude Code 2.0 features with narrative framing. **85% overlap** with existing guide content, but guide is more precise on every shared topic. Two potentially new items fail scrutiny: 50-60% context claim conflates distinct concepts, and model comparisons are deliberately out of scope. **One correction found**: Blog correctly identifies Ctrl+R as "history search" — our guide had documented it incorrectly as "Retry" (now fixed).
+Blog basado en experiencia que cubre las funcionalidades de Claude Code 2.0 con enmarcado narrativo. **85% de superposición** con el contenido existente de la guía, pero la guía es más precisa en cada tema compartido. Dos elementos potencialmente nuevos no pasan el escrutinio: la afirmación del 50-60% de contexto mezcla conceptos distintos, y las comparaciones de modelos están deliberadamente fuera del alcance. **Se encontró una corrección**: El blog identifica correctamente Ctrl+R como "history search" — nuestra guía lo tenía documentado incorrectamente como "Retry" (ahora corregido).
 
-**Decision**: Watch-only. No integration.
-
----
-
-## Content Summary
-
-Technical blog covering:
-- Context engineering principles and effective capacity
-- Sub-agents, checkpointing, plugins, hooks, skills
-- Model comparisons (Opus 4.5 vs GPT-5.2-Codex vs Gemini 3 Pro)
-- Claims effective context windows operate at ~50-60% of stated capacity
-- Claims Ctrl+R is "history search" (similar to terminal backsearch)
-- References Anthropic's "Building Effective Agents", Chroma context rot research, Manus.im
-- No specific SWE-bench scores despite mentioning benchmark
-- No stated credentials beyond Claude Code user since June 2025
+**Decisión**: Solo monitoreo. Sin integración.
 
 ---
 
-## Gap Analysis
+## Resumen del contenido
 
-| Topic | Guide Coverage | Blog Adds? |
-|-------|---------------|------------|
-| Context engineering | **EXTENSIVE** (architecture.md:259-298, ultimate-guide.md:1550-1681) | Different framing, less precise |
-| Sub-agents | **COMPREHENSIVE** (architecture.md:395-447) | Nothing — guide more detailed |
-| Checkpointing/rewind | **COMPREHENSIVE** (ultimate-guide.md:2405-2535) | Nothing |
-| Plugins system | **COMPREHENSIVE** (ultimate-guide.md:9177-9430) | Nothing |
-| Tool call overhead | **COMPREHENSIVE** (architecture.md:166-175, ultimate-guide.md:1661-1669) | Nothing |
-| Hooks lifecycle | **COMPREHENSIVE** (775+ lines, 25+ templates) | Nothing |
-| Skills loading | **COVERED** (ultimate-guide.md:5440-5498) | Narrative framing only |
-| Model comparisons | **PARTIAL** (deliberate exclusion) | Yes, but out of scope |
-| Context window sizes | **PARTIAL** (200K only) | 400K/1M data, but stale quickly |
-| Ctrl+R / prompt history | **Guide said "Retry"** (5 locations, now corrected) | ✅ **Blog correct** — identified guide error |
-
-**Overlap**: ~85% of content already in guide, and guide is more precise on every shared topic.
+Blog técnico que cubre:
+- Principios de ingeniería de contexto y capacidad efectiva
+- Sub-agentes, checkpointing, plugins, hooks, skills
+- Comparaciones de modelos (Opus 4.5 vs GPT-5.2-Codex vs Gemini 3 Pro)
+- Afirma que las ventanas de contexto efectivas operan al ~50-60% de la capacidad declarada
+- Afirma que Ctrl+R es "history search" (similar al backsearch del terminal)
+- Referencia "Building Effective Agents" de Anthropic, investigación de Chroma sobre context rot, Manus.im
+- Sin puntuaciones específicas de SWE-bench a pesar de mencionar el benchmark
+- Sin credenciales declaradas más allá de usuario de Claude Code desde junio 2025
 
 ---
 
-## Fact-Check Results
+## Análisis de brechas
 
-| Claim | Status | Verification |
-|-------|--------|--------------|
-| Author: Sankalp (@dejavucoder) | ✅ Verified | Article byline |
-| Date: Dec 27, 2025 | ✅ Verified | Article header |
-| Opus 4.5 has 200K context window | ✅ Verified | Consistent with guide (architecture.md:37) |
-| GPT-5.2 has 400K input tokens | ⚠️ Unverified | Plausible but not independently confirmed |
-| Gemini 3 Pro has 1M context | ⚠️ Unverified | Plausible but specific version needs verification |
-| Effective context at 50-60% | ❌ **Incorrect** | Conflates usable capacity (70-75% per architecture.md:295) with quality degradation threshold. Guide's Chroma Research reference shows 20-30% performance gap but at higher fill rates |
-| ~50 tool calls average (Manus) | ⚠️ Unverified | Attributed to Manus.im blog, not independently verified |
-| Ctrl+R = history search | ✅ **Verified - Blog correct, guide error** | Official keybindings confirm `history:search` action. Our guide incorrectly documented as "Retry" in 5 locations (now corrected) |
-| Syntax highlighting in 2.0.71 | ⚠️ Unclear | Version numbering format doesn't match our releases tracking |
-| Opus 4.5 SOTA on SWE-bench | ⚠️ Incomplete | Mentioned but no specific scores provided |
-| GPT-5.2-Codex exceeds Opus 4.5 | ⚠️ Opinion | Opinion-level claim, no benchmark data cited |
+| Tema | Cobertura de la guía | ¿El blog agrega? |
+|------|---------------------|------------------|
+| Ingeniería de contexto | **EXTENSA** (architecture.md:259-298, ultimate-guide.md:1550-1681) | Enmarcado diferente, menos preciso |
+| Sub-agentes | **COMPLETA** (architecture.md:395-447) | Nada — la guía es más detallada |
+| Checkpointing/rewind | **COMPLETA** (ultimate-guide.md:2405-2535) | Nada |
+| Sistema de plugins | **COMPLETA** (ultimate-guide.md:9177-9430) | Nada |
+| Overhead de tool calls | **COMPLETO** (architecture.md:166-175, ultimate-guide.md:1661-1669) | Nada |
+| Ciclo de vida de hooks | **COMPLETO** (775+ líneas, 25+ templates) | Nada |
+| Carga de skills | **CUBIERTO** (ultimate-guide.md:5440-5498) | Solo enmarcado narrativo |
+| Comparaciones de modelos | **PARCIAL** (exclusión deliberada) | Sí, pero fuera del alcance |
+| Tamaños de ventana de contexto | **PARCIAL** (solo 200K) | Datos de 400K/1M, pero se desactualizan rápido |
+| Ctrl+R / historial de prompts | **La guía decía "Retry"** (5 ubicaciones, ahora corregido) | ✅ **Blog correcto** — identificó error en la guía |
 
-### Critical Issues
-
-**1. Context Capacity Claim**: Blog conflates two distinct concepts:
-- **Usable capacity** (70-75%): Maximum recommended fill rate for performance
-- **Quality degradation**: Performance gap that appears at high fill rates
-
-The guide handles both concepts separately and correctly. The 50-60% figure oversimplifies and risks misguiding users.
-
-### Correction Applied to Guide
-
-**Ctrl+R Keybinding**: Blog correctly identifies Ctrl+R as "history search". Our guide had incorrectly documented it as "Retry" in 5 locations. Verification against official keybindings (`history:search` action) confirms the blog was right. Guide has been corrected (cheatsheet.md + ultimate-guide.md).
+**Superposición**: ~85% del contenido ya está en la guía, y la guía es más precisa en cada tema compartido.
 
 ---
 
-## Technical Writer Challenge Summary
+## Resultados de verificación de hechos
 
-The technical-writer agent evaluated the blog and confirmed the 2/5 score, noting it's "possibly generous":
+| Afirmación | Estado | Verificación |
+|------------|--------|-------------|
+| Autor: Sankalp (@dejavucoder) | ✅ Verificado | Firma del artículo |
+| Fecha: 27 Dic 2025 | ✅ Verificado | Encabezado del artículo |
+| Opus 4.5 tiene ventana de contexto de 200K | ✅ Verificado | Consistente con la guía (architecture.md:37) |
+| GPT-5.2 tiene 400K tokens de entrada | ⚠️ Sin verificar | Plausible pero no confirmado independientemente |
+| Gemini 3 Pro tiene 1M de contexto | ⚠️ Sin verificar | Plausible pero la versión específica necesita verificación |
+| Contexto efectivo al 50-60% | ❌ **Incorrecto** | Mezcla capacidad utilizable (70-75% según architecture.md:295) con umbral de degradación de calidad. La referencia de Chroma Research de la guía muestra brecha de rendimiento del 20-30% pero en tasas de llenado más altas |
+| ~50 tool calls promedio (Manus) | ⚠️ Sin verificar | Atribuido al blog de Manus.im, no verificado independientemente |
+| Ctrl+R = history search | ✅ **Verificado - Blog correcto, error de la guía** | Los keybindings oficiales confirman la acción `history:search`. Nuestra guía lo documentaba incorrectamente como "Retry" en 5 ubicaciones (ahora corregido) |
+| Resaltado de sintaxis en 2.0.71 | ⚠️ Poco claro | El formato de numeración de versión no coincide con nuestro tracking de releases |
+| Opus 4.5 SOTA en SWE-bench | ⚠️ Incompleto | Mencionado pero sin puntuaciones específicas |
+| GPT-5.2-Codex supera a Opus 4.5 | ⚠️ Opinión | Afirmación a nivel de opinión, sin datos de benchmark citados |
 
-### Key Findings
+### Problemas críticos
 
-- **Ctrl+R claim**: ✅ **Blog was correct** — identified an error in our guide (now fixed)
-- **50-60% effective capacity**: Blog conflates two distinct concepts the guide handles separately
-- **Narrative format**: Does not clear the Practitioner Insights bar:
-  - No production-scale validation
-  - No novel patterns demonstrated
-  - No credentials stated beyond "Claude Code user since June 2025"
-- **Temporal decay risk**: Model comparisons will be stale quickly
-- **Source credibility**: Blog lacks authoritative backing
+**1. Afirmación de capacidad de contexto**: El blog mezcla dos conceptos distintos:
+- **Capacidad utilizable** (70-75%): Tasa máxima de llenado recomendada para rendimiento
+- **Degradación de calidad**: Brecha de rendimiento que aparece en tasas de llenado altas
 
-### Verdict
+La guía maneja ambos conceptos por separado y correctamente. La cifra del 50-60% simplifica excesivamente y arriesga desorientar a los usuarios.
 
-Watch-only. Minimal integration (Ctrl+R correction applied). The blog provides a user narrative and identified one guide error, but adds no other verified information beyond what's already covered.
+### Corrección aplicada a la guía
 
----
-
-## Scoring Justification
-
-**Score: 2/5 (Marginal)**
-
-| Criterion | Assessment |
-|-----------|------------|
-| **Accuracy** | Mixed — 1 error (context capacity), 1 correction provided (Ctrl+R), several unverified claims |
-| **Novelty** | Low — 85% overlap with existing guide content |
-| **Depth** | Moderate — Narrative format, less precise than guide |
-| **Credibility** | Low — No credentials, several unverified claims |
-| **Actionability** | Low — No novel patterns or techniques |
-
-### Why Not Lower?
-
-The blog isn't fundamentally misleading — most content aligns with known Claude Code features. It simply doesn't add value beyond what the guide already covers more thoroughly.
-
-### Why Not Higher?
-
-- 7/10 topics already covered comprehensively
-- 2/3 potentially new items fail scrutiny, 1 correct (Ctrl+R) but minor impact
-- No production-scale validation
-- Temporal decay risk for model comparisons
-- Source credibility concerns
+**Keybinding Ctrl+R**: El blog identifica correctamente Ctrl+R como "history search". Nuestra guía lo tenía documentado incorrectamente como "Retry" en 5 ubicaciones. La verificación contra los keybindings oficiales (acción `history:search`) confirma que el blog tenía razón. La guía ha sido corregida (cheatsheet.md + ultimate-guide.md).
 
 ---
 
-## Decision
+## Resumen del desafío del Technical Writer
 
-**Action**: Watch-only. Minimal integration (Ctrl+R correction applied).
+El agente technical-writer evaluó el blog y confirmó la puntuación de 2/5, señalando que es "posiblemente generosa":
 
-**Rationale**:
-1. One correction applied (Ctrl+R keybinding now accurate in guide)
-2. All other topics already covered more thoroughly in guide
-3. One error remaining (context capacity oversimplification)
-4. No credentials or production-scale validation
+### Hallazgos clave
 
-**Confidence**: High (fact-check confirms no actionable gaps)
+- **Afirmación de Ctrl+R**: ✅ **El blog tenía razón** — identificó un error en nuestra guía (ahora corregido)
+- **Capacidad efectiva 50-60%**: El blog mezcla dos conceptos distintos que la guía maneja por separado
+- **Formato narrativo**: No supera el umbral de Practitioner Insights:
+  - Sin validación a escala de producción
+  - Sin patrones novedosos demostrados
+  - Sin credenciales declaradas más allá de "usuario de Claude Code desde junio 2025"
+- **Riesgo de obsolescencia temporal**: Las comparaciones de modelos se desactualizarán rápido
+- **Credibilidad de la fuente**: El blog carece de respaldo autoritativo
 
----
+### Veredicto
 
-## Follow-up Completed
-
-### CLI Test Results
-
-**Action completed**: Tested Ctrl+R in Claude Code CLI and verified against official keybindings.
-
-**Result**: ✅ Blog was **correct** — Ctrl+R triggers `history:search` action (Global context) and `historySearch:next` (HistorySearch context).
-
-**Guide corrections applied**:
-- `guide/cheatsheet.md:39` — Updated from "Retry last operation" to "Search command history"
-- `guide/ultimate-guide.md:358` — Updated from "Retry last operation" to "Search command history"
-- `guide/ultimate-guide.md:15508` — Updated from "Retry last" to "Search history"
-- `guide/ultimate-guide.md:15521` — Updated from "Retry last operation" to "Search command history"
-- `guide/ultimate-guide.md:16032` — Updated from "Retry" to "Search" in ASCII art box
+Solo monitoreo. Integración mínima (corrección de Ctrl+R aplicada). El blog proporciona una narrativa de usuario e identificó un error de la guía, pero no agrega otra información verificada más allá de lo que ya está cubierto.
 
 ---
 
-## Archive Notes
+## Justificación de la puntuación
 
-- **Watch status**: Monitor for future updates or corrections from author
-- **Temporal sensitivity**: Model comparison data will decay quickly
-- **Community value**: May be useful as user narrative, not as technical reference
-- **Guide impact**: Minor — Ctrl+R keybinding corrected in 5 locations (cheatsheet + ultimate-guide)
+**Puntuación: 2/5 (Marginal)**
+
+| Criterio | Evaluación |
+|----------|-----------|
+| **Precisión** | Mixta — 1 error (capacidad de contexto), 1 corrección proporcionada (Ctrl+R), varias afirmaciones sin verificar |
+| **Novedad** | Baja — 85% de superposición con contenido existente de la guía |
+| **Profundidad** | Moderada — Formato narrativo, menos preciso que la guía |
+| **Credibilidad** | Baja — Sin credenciales, varias afirmaciones sin verificar |
+| **Accionabilidad** | Baja — Sin patrones o técnicas novedosas |
+
+### ¿Por qué no más bajo?
+
+El blog no es fundamentalmente engañoso — la mayoría del contenido se alinea con funcionalidades conocidas de Claude Code. Simplemente no agrega valor más allá de lo que la guía ya cubre de manera más completa.
+
+### ¿Por qué no más alto?
+
+- 7/10 temas ya cubiertos de forma completa
+- 2/3 elementos potencialmente nuevos no pasan el escrutinio, 1 correcto (Ctrl+R) pero de impacto menor
+- Sin validación a escala de producción
+- Riesgo de obsolescencia temporal para comparaciones de modelos
+- Preocupaciones de credibilidad de la fuente
 
 ---
 
-**Evaluation completed**: 2026-02-03
-**Corrections applied**: 2026-02-03 (Ctrl+R keybinding)
-**Next review**: Not scheduled (watch-only status)
+## Decisión
+
+**Acción**: Solo monitoreo. Integración mínima (corrección de Ctrl+R aplicada).
+
+**Justificación**:
+1. Una corrección aplicada (keybinding Ctrl+R ahora preciso en la guía)
+2. Todos los demás temas ya cubiertos más completamente en la guía
+3. Un error restante (simplificación excesiva de capacidad de contexto)
+4. Sin credenciales ni validación a escala de producción
+
+**Confianza**: Alta (la verificación de hechos confirma que no hay brechas accionables)
+
+---
+
+## Seguimiento completado
+
+### Resultados de prueba CLI
+
+**Acción completada**: Se probó Ctrl+R en el CLI de Claude Code y se verificó contra keybindings oficiales.
+
+**Resultado**: ✅ El blog tenía **razón** — Ctrl+R activa la acción `history:search` (contexto Global) y `historySearch:next` (contexto HistorySearch).
+
+**Correcciones aplicadas a la guía**:
+- `guide/cheatsheet.md:39` — Actualizado de "Retry last operation" a "Search command history"
+- `guide/ultimate-guide.md:358` — Actualizado de "Retry last operation" a "Search command history"
+- `guide/ultimate-guide.md:15508` — Actualizado de "Retry last" a "Search history"
+- `guide/ultimate-guide.md:15521` — Actualizado de "Retry last operation" a "Search command history"
+- `guide/ultimate-guide.md:16032` — Actualizado de "Retry" a "Search" en caja ASCII art
+
+---
+
+## Notas de archivo
+
+- **Estado de monitoreo**: Monitorear para futuras actualizaciones o correcciones del autor
+- **Sensibilidad temporal**: Los datos de comparación de modelos se desactualizarán rápido
+- **Valor comunitario**: Puede ser útil como narrativa de usuario, no como referencia técnica
+- **Impacto en la guía**: Menor — Keybinding Ctrl+R corregido en 5 ubicaciones (cheatsheet + ultimate-guide)
+
+---
+
+**Evaluación completada**: 2026-02-03
+**Correcciones aplicadas**: 2026-02-03 (keybinding Ctrl+R)
+**Próxima revisión**: No programada (estado de solo monitoreo)

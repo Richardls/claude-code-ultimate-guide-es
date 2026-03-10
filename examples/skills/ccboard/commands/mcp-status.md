@@ -1,68 +1,68 @@
 ---
 name: mcp-status
-description: Open ccboard MCP servers tab
+description: Abrir pestaña de servidores MCP de ccboard
 category: monitoring
 ---
 
-# MCP Status Command
+# Comando de Estado MCP
 
-Launch ccboard and jump directly to the MCP servers management tab.
+Inicia ccboard y salta directamente a la pestaña de gestión de servidores MCP.
 
-## Features
+## Características
 
-- **Server List**: All configured MCP servers from `claude_desktop_config.json`
-- **Status Detection**: Live status (● Running, ○ Stopped, ? Unknown)
-- **Server Details**: Full command, arguments, environment variables
-- **Quick Actions**:
-  - `e` : Edit MCP configuration
-  - `o` : Reveal config in finder
-  - `r` : Refresh server status
+- **Lista de Servidores**: Todos los servidores MCP configurados desde `claude_desktop_config.json`
+- **Detección de Estado**: Estado en vivo (● Ejecutándose, ○ Detenido, ? Desconocido)
+- **Detalles del Servidor**: Comando completo, argumentos, variables de entorno
+- **Acciones Rápidas**:
+  - `e` : Editar configuración MCP
+  - `o` : Revelar configuración en el explorador
+  - `r` : Refrescar estado del servidor
 
-## Usage
+## Uso
 
 ```bash
-# Open MCP tab directly
+# Abrir pestaña MCP directamente
 /mcp-status
 
-# Alternative: run with tab argument
+# Alternativa: ejecutar con argumento de pestaña
 ccboard --tab mcp
 ```
 
-## MCP Tab Navigation
+## Navegación de la Pestaña MCP
 
-- `h/j/k/l` or `←/→/↑/↓` : Navigate
-- `Enter` : Focus detail pane
-- `e` : Edit `~/.claude/claude_desktop_config.json`
-- `o` : Reveal config file
-- `r` : Refresh server status
+- `h/j/k/l` o `←/→/↑/↓` : Navegar
+- `Enter` : Enfocar panel de detalles
+- `e` : Editar `~/.claude/claude_desktop_config.json`
+- `o` : Revelar archivo de configuración
+- `r` : Refrescar estado del servidor
 
-## Server Status
+## Estado del Servidor
 
-- **● Green** : Server process is running
-- **○ Red** : Server process is stopped
-- **? Gray** : Status unknown (Windows or detection failed)
+- **● Verde** : El proceso del servidor está ejecutándose
+- **○ Rojo** : El proceso del servidor está detenido
+- **? Gris** : Estado desconocido (Windows o detección fallida)
 
-## Requirements
+## Requisitos
 
-ccboard must be installed. Run `/ccboard-install` if needed.
+ccboard debe estar instalado. Ejecuta `/ccboard-install` si es necesario.
 
-## Implementation
+## Implementación
 
 ```bash
 #!/bin/bash
 
-# Check if ccboard is installed
+# Verificar si ccboard está instalado
 if ! command -v ccboard &> /dev/null; then
-    echo "❌ ccboard is not installed"
-    echo "Run: /ccboard-install"
+    echo "❌ ccboard no está instalado"
+    echo "Ejecuta: /ccboard-install"
     exit 1
 fi
 
-# Launch ccboard with MCP tab (tab index 7, accessible with '8' key)
-# For now, launch and user presses '8'
-# TODO: Add --tab flag to ccboard CLI in future version
+# Iniciar ccboard con pestaña MCP (índice de pestaña 7, accesible con tecla '8')
+# Por ahora, se inicia y el usuario presiona '8'
+# TODO: Agregar flag --tab al CLI de ccboard en versión futura
 exec ccboard
 ```
 
-**Note**: Currently launches ccboard in dashboard view. Press `8` to access MCP tab.
-Future version will support `ccboard --tab mcp` for direct access.
+**Nota**: Actualmente inicia ccboard en la vista de dashboard. Presiona `8` para acceder a la pestaña MCP.
+Una versión futura soportará `ccboard --tab mcp` para acceso directo.

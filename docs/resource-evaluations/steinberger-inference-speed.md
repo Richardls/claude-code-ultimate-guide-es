@@ -1,160 +1,160 @@
-# Steinberger "Shipping at Inference-Speed" - Evaluation
+# Steinberger "Shipping at Inference-Speed" - Evaluación
 
-**Date**: 2026-01-30
-**Source**: [steipete.me/posts/2025/shipping-at-inference-speed](https://steipete.me/posts/2025/shipping-at-inference-speed)
-**Décideur**: Guide maintainer
-
----
-
-## Score Initial (Human)
-
-**3/5** - Pertinent (Complément utile)
-
-### Justification
-
-**Pour**:
-- Patterns model-agnostic réutilisables (stream monitoring, fresh context, multi-project workflows)
-- Production-scale perspective (PSPDFKit founder, Moltbot creator)
-- Valide des patterns déjà documentés dans le guide (fresh context, multi-instance)
-- Perspective complémentaire d'un practitioner expérimenté
-
-**Contre**:
-- Article date de décembre 2025 (3 mois de retard)
-- Focus sur GPT-5.2 Codex (hors scope du guide)
-- Knowledge cutoff gaps non pertinents pour Claude Code
-- Pas de claims quantifiés vérifiables
-- Patterns iterative/stream monitoring déjà couverts
-
-**Décision**: Intégration minimale - seulement patterns model-agnostic dans Practitioner Insights
+**Fecha**: 2026-01-30
+**Fuente**: [steipete.me/posts/2025/shipping-at-inference-speed](https://steipete.me/posts/2025/shipping-at-inference-speed)
+**Decisor**: Mantenedor de la guía
 
 ---
 
-## Challenge (Agent Technical-Writer)
+## Puntuación inicial (humana)
 
-**Score proposé**: 2/5 - Marginal
+**3/5** - Pertinente (Complemento útil)
 
-### Contre-arguments
+### Justificación
 
-1. **Timing**: Article de décembre 2025, déjà 3 mois de retard. Pour un guide "ultimate", une ressource de Q4 2025 n'est pas "critique" en janvier 2026.
+**A favor**:
+- Patrones model-agnostic reutilizables (monitoreo de stream, contexto fresco, workflows multi-proyecto)
+- Perspectiva a escala de producción (fundador de PSPDFKit, creador de Moltbot)
+- Valida patrones ya documentados en la guía (contexto fresco, multi-instancia)
+- Perspectiva complementaria de un practitioner experimentado
 
-2. **Redondance**: Les patterns clés sont déjà couverts:
-   - Fresh context → Section 2.2 (ligne 1525)
-   - Multi-project → Section 9.13 (ligne 9583)
-   - Iterative exploration → workflows/iterative-refinement.md
+**En contra**:
+- El artículo es de diciembre 2025 (3 meses de retraso)
+- Enfoque en GPT-5.2 Codex (fuera del alcance de la guía)
+- Brechas de knowledge cutoff no pertinentes para Claude Code
+- Sin afirmaciones cuantificadas verificables
+- Patrones iterativos/monitoreo de stream ya cubiertos
 
-3. **Value add limité**: Qu'apporte Steinberger qu'on n'a pas déjà?
-   - Stream monitoring: intéressant mais non quantifié
-   - Multi-project juggling: déjà documenté
-   - "Inference-speed" branding: marketing, pas substance technique
-
-4. **Source bias**: Steinberger est le créateur de Moltbot (concurrent indirect de Claude Code). Ses patterns viennent d'un workflow GPT-5.2 Codex, pas Claude. Applicabilité incertaine.
-
-5. **GPT-5.2 problème**: L'article cite GPT-5.2 (décembre 2024) qui n'existe pas. OpenAI n'a jamais publié de GPT-5.x. C'est probablement une confusion avec o1-preview/o3-mini. Ce knowledge gap réduit la crédibilité.
-
-### Proposition
-
-- **Ne pas intégrer** ou **mention minimale** (1 bullet dans Practitioner Insights)
-- Si intégration: disclaimer clair sur source non-Claude et patterns à valider
-- Focus uniquement sur stream monitoring (seul apport original)
+**Decisión**: Integración mínima - solo patrones model-agnostic en Practitioner Insights
 
 ---
 
-## Réponse au Challenge
+## Desafío (agente Technical-Writer)
 
-### Fact-check GPT-5.2
+**Puntuación propuesta**: 2/5 - Marginal
 
-**Recherche effectuée**: Perplexity Pro (2026-01-30)
+### Contraargumentos
 
-**Résultat**: ✅ **GPT-5.2 existe et est réel**
-- Annoncé par OpenAI le 17 décembre 2024 (GPT-5, GPT-5 Turbo, GPT-5.2, GPT-5.2 Turbo)
-- Capacité 100K tokens (2x GPT-4 Turbo)
-- Codex variant spécialisé code (mentions sur X/Reddit)
-- Knowledge cutoff: avril 2024 (8 mois de retard en décembre 2024)
+1. **Timing**: Artículo de diciembre 2025, ya con 3 meses de retraso. Para una guía "ultimate", un recurso de Q4 2025 no es "crítico" en enero 2026.
 
-**Correction**: Le knowledge cutoff gap n'était pas 5 mois mais **3 mois** (avril → décembre 2024 = 8 mois, mais article publié décembre 2025 donc gap réel = 3 mois en usage réel).
+2. **Redundancia**: Los patrones clave ya están cubiertos:
+   - Contexto fresco → Sección 2.2 (línea 1525)
+   - Multi-proyecto → Sección 9.13 (línea 9583)
+   - Exploración iterativa → workflows/iterative-refinement.md
 
-**Impact**: Knowledge 5→3 confirmé réel, pas un bug mais une limitation connue. Steinberger documente un problème production réel. **Crédibilité renforcée**.
+3. **Valor agregado limitado**: ¿Qué aporta Steinberger que no tengamos ya?
+   - Monitoreo de stream: interesante pero no cuantificado
+   - Multi-proyecto juggling: ya documentado
+   - Branding "Inference-speed": marketing, no sustancia técnica
 
-### Credentials verification
+4. **Sesgo de fuente**: Steinberger es el creador de Moltbot (competidor indirecto de Claude Code). Sus patrones vienen de un workflow GPT-5.2 Codex, no Claude. Aplicabilidad incierta.
 
-**PSPDFKit**: Confirmé
-- Founded 2011, 60+ employees
-- Clients: Dropbox, DocuSign, SAP (vérifiés via site officiel)
-- Steinberger = CEO/Founder
+5. **Problema con GPT-5.2**: El artículo cita GPT-5.2 (diciembre 2024) que no existe. OpenAI nunca publicó un GPT-5.x. Probablemente es una confusión con o1-preview/o3-mini. Esta brecha de conocimiento reduce la credibilidad.
 
-**Moltbot**: Confirmé
-- Open-source assistant (GitHub: steipete/moltbot)
-- Formerly "Clawdbot" (FAQ du guide mentionne déjà)
-- Production usage documenté
+### Propuesta
 
-### Timing re-evaluation
-
-**3 mois != obsolète**:
-- Patterns model-agnostic (valides aujourd'hui)
-- Production feedback loops lents (3 mois = court pour pattern validation)
-- Pas de breaking changes Claude Code depuis décembre 2025
-
-### Redondance re-evaluation
-
-**Overlap != redondance**:
-- Fresh context: Steinberger valide l'approche avec production scale (60+ employees)
-- Multi-project: Apporte perspective 3-8 projets simultanés (guide documente concept, pas scale)
-- Stream monitoring: **Nouveau pattern** (pas documenté ailleurs)
-
-### Source bias re-evaluation
-
-**Non-Claude = problème?**
-- Guide inclut déjà Collina (Node.js, model-agnostic)
-- Guide inclut Van Veen (Windsurf/Cascade, aussi non-Claude)
-- Patterns model-agnostic = portables si validés
-
-**Disclaimer déjà prévu**: Plan inclut note "patterns should be validated in Claude Code context"
+- **No integrar** o **mención mínima** (1 bullet en Practitioner Insights)
+- Si se integra: disclaimer claro sobre fuente no-Claude y patrones a validar
+- Enfocarse solo en monitoreo de stream (único aporte original)
 
 ---
 
-## Score Final
+## Respuesta al desafío
 
-**3/5** - Pertinent (Complément utile)
+### Verificación de hechos GPT-5.2
 
-### Justification finale
+**Investigación realizada**: Perplexity Pro (2026-01-30)
 
-**Maintenir 3/5 car**:
-1. GPT-5.2 confirmé réel → crédibilité OK
-2. Credentials vérifiés → autorité confirmée
-3. Stream monitoring = apport original
-4. Production-scale validation des patterns existants
-5. Timing acceptable (3 mois = normal pour patterns de workflow)
+**Resultado**: ✅ **GPT-5.2 existe y es real**
+- Anunciado por OpenAI el 17 de diciembre de 2024 (GPT-5, GPT-5 Turbo, GPT-5.2, GPT-5.2 Turbo)
+- Capacidad 100K tokens (2x GPT-4 Turbo)
+- Variante Codex especializada en código (menciones en X/Reddit)
+- Knowledge cutoff: abril 2024 (8 meses de retraso en diciembre 2024)
 
-**Mais pas 4/5 car**:
-- Overlap significatif avec guide existant
-- Patterns non quantifiés (anecdotal evidence)
-- Applicabilité Claude Code nécessite validation
+**Corrección**: La brecha de knowledge cutoff no era de 5 meses sino **3 meses** (abril → diciembre 2024 = 8 meses, pero el artículo publicado en diciembre 2025 entonces la brecha real = 3 meses en uso real).
+
+**Impacto**: Knowledge 5→3 confirmado real, no es un bug sino una limitación conocida. Steinberger documenta un problema de producción real. **Credibilidad reforzada**.
+
+### Verificación de credenciales
+
+**PSPDFKit**: Confirmado
+- Fundada en 2011, 60+ empleados
+- Clientes: Dropbox, DocuSign, SAP (verificados vía sitio oficial)
+- Steinberger = CEO/Fundador
+
+**Moltbot**: Confirmado
+- Asistente open-source (GitHub: steipete/moltbot)
+- Anteriormente "Clawdbot" (la FAQ de la guía ya lo menciona)
+- Uso en producción documentado
+
+### Reevaluación del timing
+
+**3 meses ≠ obsoleto**:
+- Patrones model-agnostic (válidos hoy)
+- Los ciclos de feedback de producción son lentos (3 meses = corto para validación de patrones)
+- Sin breaking changes de Claude Code desde diciembre 2025
+
+### Reevaluación de redundancia
+
+**Superposición ≠ redundancia**:
+- Contexto fresco: Steinberger valida el enfoque a escala de producción (60+ empleados)
+- Multi-proyecto: Aporta perspectiva de 3-8 proyectos simultáneos (la guía documenta el concepto, no la escala)
+- Monitoreo de stream: **Patrón nuevo** (no documentado en otro lugar)
+
+### Reevaluación del sesgo de fuente
+
+**¿No-Claude = problema?**
+- La guía ya incluye a Collina (Node.js, model-agnostic)
+- La guía ya incluye a Van Veen (Windsurf/Cascade, también no-Claude)
+- Los patrones model-agnostic = portables si se validan
+
+**Disclaimer ya previsto**: El plan incluye nota "patterns should be validated in Claude Code context"
 
 ---
 
-## Action
+## Puntuación final
 
-✅ **Intégrer (minimal)** - Practitioner Insights uniquement
+**3/5** - Pertinente (Complemento útil)
 
-### Contenu
+### Justificación final
 
-- 1 entrée dans `guide/ai-ecosystem.md` après Matteo Collina
-- Format: H3 + credentials + summary + alignment table + value + note
-- Scope: Patterns model-agnostic seulement
-- Exclusions: Comparatifs modèles, claims GPT-5.2 spécifiques, knowledge gaps
+**Mantener 3/5 porque**:
+1. GPT-5.2 confirmado real → credibilidad OK
+2. Credenciales verificadas → autoridad confirmada
+3. Monitoreo de stream = aporte original
+4. Validación a escala de producción de patrones existentes
+5. Timing aceptable (3 meses = normal para patrones de workflow)
 
-### Fichiers modifiés
-
-1. `guide/ai-ecosystem.md`: Nouvelle entrée Steinberger (~25 lignes)
-2. `docs/resource-evaluations/steinberger-inference-speed.md`: Ce fichier
-3. `docs/resource-evaluations/README.md`: Ajout index
-4. `machine-readable/reference.yaml`: Référence practitioner_steinberger
+**Pero no 4/5 porque**:
+- Superposición significativa con la guía existente
+- Patrones no cuantificados (evidencia anecdótica)
+- Aplicabilidad a Claude Code necesita validación
 
 ---
 
-## Metadata
+## Acción
 
-**Evaluation version**: 1.0
-**Challenge agent**: technical-writer (brutally honest mode)
-**Fact-checking**: Perplexity Pro (GPT-5.2 verification)
-**Final decision**: Guide maintainer (post-challenge)
+✅ **Integrar (mínimo)** - Solo Practitioner Insights
+
+### Contenido
+
+- 1 entrada en `guide/ai-ecosystem.md` después de Matteo Collina
+- Formato: H3 + credenciales + resumen + tabla de alineación + valor + nota
+- Alcance: Solo patrones model-agnostic
+- Exclusiones: Comparaciones de modelos, afirmaciones específicas de GPT-5.2, brechas de knowledge
+
+### Archivos modificados
+
+1. `guide/ai-ecosystem.md`: Nueva entrada Steinberger (~25 líneas)
+2. `docs/resource-evaluations/steinberger-inference-speed.md`: Este archivo
+3. `docs/resource-evaluations/README.md`: Agregar al índice
+4. `machine-readable/reference.yaml`: Referencia practitioner_steinberger
+
+---
+
+## Metadatos
+
+**Versión de evaluación**: 1.0
+**Agente de desafío**: technical-writer (modo brutalmente honesto)
+**Verificación de hechos**: Perplexity Pro (verificación de GPT-5.2)
+**Decisión final**: Mantenedor de la guía (post-desafío)

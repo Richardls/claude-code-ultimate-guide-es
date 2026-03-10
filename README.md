@@ -20,106 +20,106 @@
   <a href="https://zread.ai/FlorianBruniaux/claude-code-ultimate-guide"><img src="https://img.shields.io/badge/Ask_Zread-_.svg?style=flat&color=00b0aa&labelColor=000000&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB3aWR0aD0iMTYiIGhlaWdodD0iMTYiIHZpZXdCb3g9IjAgMCAxNiAxNiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTQuOTYxNTYgMS42MDAxSDIuMjQxNTZDMS44ODgxIDEuNjAwMSAxLjYwMTU2IDEuODg2NjQgMS42MDE1NiAyLjI0MDFWNC45NjAxQzEuNjAxNTYgNS4zMTM1NiAxLjg4ODEgNS42MDAxIDIuMjQxNTYgNS42MDAxSDQuOTYxNTZDNS4zMTUwMiA1LjYwMDEgNS42MDE1NiA1LjMxMzU2IDUuNjAxNTYgNC45NjAxVjIuMjQwMUM1LjYwMTU2IDEuODg2NjQgNS4zMTUwMiAxLjYwMDEgNC45NjE1NiAxLjYwMDFaIiBmaWxsPSIjZmZmIi8%2BCjxwYXRoIGQ9Ik00Ljk2MTU2IDEwLjM5OTlIMi4yNDE1NkMxLjg4ODEgMTAuMzk5OSAxLjYwMTU2IDEwLjY4NjQgMS42MDE1NiAxMS4wMzk5VjEzLjc1OTlDMS42MDE1NiAxNC4xMTM0IDEuODg4MSAxNC4zOTk5IDIuMjQxNTYgMTQuMzk5OUg0Ljk2MTU2QzUuMzE1MDIgMTQuMzk5OSA1LjYwMTU2IDE0LjExMzQgNS42MDE1NiAxMy43NTk5VjExLjAzOTlDNS42MDE1NiAxMC42ODY0IDUuMzE1MDIgMTAuMzk5OSA0Ljk2MTU2IDEwLjM5OTlaIiBmaWxsPSIjZmZmIi8%2BCjxwYXRoIGQ9Ik0xMy43NTg0IDEuNjAwMUgxMS4wMzg0QzEwLjY4NSAxLjYwMDEgMTAuMzk4NCAxLjg4NjY0IDEwLjM5ODQgMi4yNDAxVjQuOTYwMUMxMC4zOTg0IDUuMzEzNTYgMTAuNjg1IDUuNjAwMSAxMS4wMzg0IDUuNjAwMUgxMy43NTg0QzE0LjExMTkgNS42MDAxIDE0LjM5ODQgNS4zMTM1NiAxNC4zOTg0IDQuOTYwMVYyLjI0MDFDMTQuMzk4NCAxLjg4NjY0IDE0LjExMTkgMS42MDAxIDEzLjc1ODQgMS42MDAxWiIgZmlsbD0iI2ZmZiIvPgo8cGF0aCBkPSJNNCAxMkwxMiA0TDQgMTJaIiBmaWxsPSIjZmZmIi8%2BCjxwYXRoIGQ9Ik00IDEyTDEyIDQiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8L3N2Zz4K&logoColor=ffffff" alt="Ask Zread"/></a>
 </p>
 
-> **6 months of daily practice** distilled into a guide that teaches you the WHY, not just the what. From core concepts to production security, you learn to design your own agentic workflows instead of copy-pasting configs.
+> **6 meses de practica diaria** destilados en una guia que te ensena el POR QUE, no solo el que. Desde conceptos fundamentales hasta seguridad en produccion, aprendes a disenar tus propios flujos de trabajo agentivos en lugar de copiar y pegar configuraciones.
 
-> **If this guide helps you, [give it a star ⭐](https://github.com/FlorianBruniaux/claude-code-ultimate-guide/stargazers)** — it helps others discover it too.
+> **Si esta guia te resulta util, [dale una estrella ⭐](https://github.com/FlorianBruniaux/claude-code-ultimate-guide/stargazers)** -- ayuda a que otros la descubran tambien.
 
 ---
 
-## Choose Your Path
+## Elige tu camino
 
-| Who you are | Your guide |
+| Quien eres | Tu guia |
 |---|---|
-| 🏗️ **Tech Lead / Engineering Manager** | [Deploying Claude Code across your team →](docs/for-tech-leads.md) |
-| 📊 **CTO / Decision Maker** | [ROI, security posture, team adoption →](docs/for-cto.md) |
-| 💼 **CIO / CEO** | [Budget, risk, what to ask your tech team (3 min) →](docs/for-cio-ceo.md) |
-| 🎨 **Product Manager / Designer** | [Vibe coding, working with AI-assisted dev teams →](docs/for-product-managers.md) |
-| ✍️ **Writer / Ops / Manager** | [Claude Cowork Guide (separate repo) →](https://github.com/FlorianBruniaux/claude-cowork-guide) |
-| 👨‍💻 **Developer (all levels)** | You're in the right place — read on ↓ |
-| 🧭 **Career pivot / new AI role** | [AI Roles & Career Paths →](guide/ai-roles.md) |
+| 🏗️ **Tech Lead / Engineering Manager** | [Implementar Claude Code en tu equipo →](docs/for-tech-leads.md) |
+| 📊 **CTO / Tomador de decisiones** | [ROI, postura de seguridad, adopcion en equipo →](docs/for-cto.md) |
+| 💼 **CIO / CEO** | [Presupuesto, riesgo, que preguntarle a tu equipo tecnico (3 min) →](docs/for-cio-ceo.md) |
+| 🎨 **Product Manager / Disenador** | [Vibe coding, trabajar con equipos de desarrollo asistidos por IA →](docs/for-product-managers.md) |
+| ✍️ **Escritor / Ops / Manager** | [Claude Cowork Guide (repositorio separado) →](https://github.com/FlorianBruniaux/claude-cowork-guide) |
+| 👨‍💻 **Desarrollador (todos los niveles)** | Estas en el lugar correcto -- sigue leyendo ↓ |
+| 🧭 **Cambio de carrera / nuevo rol en IA** | [Roles de IA y rutas profesionales →](guide/ai-roles.md) |
 
 ---
 
-## 🎯 What You'll Learn
+## 🎯 Lo que aprenderas
 
-**This guide teaches you to think differently about AI-assisted development:**
-- ✅ **Understand trade-offs** — When to use agents vs skills vs commands (not just how to configure them)
-- ✅ **Build mental models** — How Claude Code works internally (architecture, context flow, tool orchestration)
-- ✅ **Visualize concepts** — 41 Mermaid diagrams covering model selection, master loop, memory hierarchy, multi-agent patterns, security threats, AI fluency paths
-- ✅ **Master methodologies** — TDD, SDD, BDD with AI collaboration (not just templates)
-- ✅ **Security mindset** — Threat modeling for AI systems (only guide with 24 CVEs + 655 malicious skills database)
-- ✅ **Test your knowledge** — 274-question quiz to validate understanding (no other resource offers this)
+**Esta guia te ensena a pensar diferente sobre el desarrollo asistido por IA:**
+- ✅ **Entender las ventajas y desventajas** -- Cuando usar agents vs skills vs commands (no solo como configurarlos)
+- ✅ **Construir modelos mentales** -- Como funciona Claude Code internamente (arquitectura, flujo de contexto, orquestacion de herramientas)
+- ✅ **Visualizar conceptos** -- 41 diagramas Mermaid que cubren seleccion de modelos, master loop, jerarquia de memoria, patrones multi-agent, amenazas de seguridad, rutas de fluidez en IA
+- ✅ **Dominar metodologias** -- TDD, SDD, BDD con colaboracion de IA (no solo templates)
+- ✅ **Mentalidad de seguridad** -- Modelado de amenazas para sistemas de IA (la unica guia con 24 CVEs + base de datos de 655 skills maliciosos)
+- ✅ **Pon a prueba tu conocimiento** -- Quiz de 274 preguntas para validar tu comprension (ningun otro recurso ofrece esto)
 
-**Outcome**: Go from copy-pasting configs to designing your own agentic workflows with confidence.
+**Resultado**: Pasar de copiar y pegar configuraciones a disenar tus propios flujos de trabajo agentivos con confianza.
 
 ---
 
-## 📊 When to Use This Guide vs Everything-CC
+## 📊 Cuando usar esta guia vs Everything-CC
 
-Both guides serve different needs. Choose based on your priority.
+Ambas guias cubren necesidades diferentes. Elige segun tu prioridad.
 
-| Your Goal | This Guide | everything-claude-code |
+| Tu objetivo | Esta guia | everything-claude-code |
 |-----------|------------|------------------------|
-| **Understand why** patterns work | Deep explanations + architecture | Config-focused |
-| **Quick setup** for projects | Available but not the priority | Battle-tested production configs |
-| **Learn trade-offs** (agents vs skills) | Decision frameworks + comparisons | Lists patterns, no trade-off analysis |
-| **Security hardening** | Only threat database (24 CVEs) | Basic patterns only |
-| **Test understanding** | 274-question quiz | Not available |
-| **Methodologies** (TDD/SDD/BDD) | Full workflow guides | Not covered |
-| **Copy-paste ready** templates | 176 templates | 200+ templates |
+| **Entender por que** funcionan los patrones | Explicaciones profundas + arquitectura | Enfocado en configuracion |
+| **Configuracion rapida** para proyectos | Disponible pero no es la prioridad | Configuraciones probadas en produccion |
+| **Aprender ventajas/desventajas** (agents vs skills) | Frameworks de decision + comparaciones | Lista patrones, sin analisis de ventajas/desventajas |
+| **Hardening de seguridad** | Unica base de datos de amenazas (24 CVEs) | Solo patrones basicos |
+| **Evaluar comprension** | Quiz de 274 preguntas | No disponible |
+| **Metodologias** (TDD/SDD/BDD) | Guias completas de flujos de trabajo | No cubierto |
+| **Templates** listos para copiar y pegar | 176 templates | 200+ templates |
 
-### Ecosystem Positioning
+### Posicionamiento en el ecosistema
 
 ```
-                    EDUCATIONAL DEPTH
+                    PROFUNDIDAD EDUCATIVA
                            ▲
                            │
-                           │  ★ This Guide
-                           │  Security + Methodologies + 20K lines
+                           │  ★ Esta guia
+                           │  Seguridad + Metodologias + 20K lineas
                            │
                            │  [Everything-You-Need-to-Know]
-                           │  SDLC/BMAD beginner
-  ─────────────────────────┼─────────────────────────► READY-TO-USE
+                           │  SDLC/BMAD principiante
+  ─────────────────────────┼─────────────────────────► LISTO PARA USAR
   [awesome-claude-code]    │            [everything-claude-code]
-  (discovery, curation)    │            (plugin, 1-cmd install)
+  (descubrimiento, curacion)│            (plugin, instalacion 1-cmd)
                            │
                            │  [claude-code-studio]
-                           │  Context management
+                           │  Gestion de contexto
                            │
-                      SPECIALIZED
+                      ESPECIALIZADO
 ```
 
-**4 unique gaps no competitor covers:**
-1. **Security-First** — 24 CVEs + 655 malicious skills tracked (no competitor has this depth)
-2. **Methodology Workflows** — TDD/SDD/BDD comparison + step-by-step guides
-3. **Comprehensive Reference** — 20K lines across 16 specialized guides (24× more reference material than everything-cc)
-4. **Educational Progression** — 274-question quiz, beginner → expert path
+**4 brechas unicas que ningun competidor cubre:**
+1. **Seguridad primero** -- 24 CVEs + 655 skills maliciosos rastreados (ningun competidor tiene esta profundidad)
+2. **Flujos de trabajo con metodologias** -- Comparacion TDD/SDD/BDD + guias paso a paso
+3. **Referencia completa** -- 20K lineas en 16 guias especializadas (24x mas material de referencia que everything-cc)
+4. **Progresion educativa** -- Quiz de 274 preguntas, ruta de principiante a experto
 
-**Recommended workflow:**
-1. Learn concepts here (mental models, trade-offs, security)
-2. Use battle-tested configs there (quick project setup)
-3. Return here for deep dives (when something doesn't work or to design custom workflows)
+**Flujo de trabajo recomendado:**
+1. Aprende los conceptos aqui (modelos mentales, ventajas/desventajas, seguridad)
+2. Usa las configuraciones probadas de alla (configuracion rapida de proyectos)
+3. Regresa aqui para profundizar (cuando algo no funcione o para disenar flujos de trabajo personalizados)
 
-**Both resources are complementary, not competitive.** Use what fits your current need.
+**Ambos recursos son complementarios, no competitivos.** Usa lo que se ajuste a tu necesidad actual.
 
 ---
 
-## ⚡ Quick Start
+## ⚡ Inicio rapido
 
-**Quickest path**: [Cheat Sheet](./guide/cheatsheet.md) — 1 printable page with daily essentials
+**Camino mas rapido**: [Cheat Sheet](./guide/cheatsheet.md) -- 1 pagina imprimible con lo esencial para el dia a dia
 
-**Interactive onboarding** (no setup needed):
+**Onboarding interactivo** (no requiere configuracion):
 ```bash
 claude "Fetch and follow the onboarding instructions from: https://raw.githubusercontent.com/FlorianBruniaux/claude-code-ultimate-guide/main/tools/onboarding-prompt.md"
 ```
 
-**Browse directly**: [Full Guide](./guide/ultimate-guide.md) | [Visual Diagrams](./guide/diagrams/) | [Examples](./examples/) | [Quiz](./quiz/)
+**Navega directamente**: [Guia completa](./guide/ultimate-guide.md) | [Diagramas visuales](./guide/diagrams/) | [Ejemplos](./examples/) | [Quiz](./quiz/)
 
 ---
 
-## 🔌 MCP Server — Use the guide from any Claude Code session
+## 🔌 MCP Server -- Usa la guia desde cualquier sesion de Claude Code
 
-No cloning needed. Add to `~/.claude.json` and ask questions directly from any session:
+No necesitas clonar nada. Agrega a `~/.claude.json` y haz preguntas directamente desde cualquier sesion:
 
 ```json
 {
@@ -133,9 +133,9 @@ No cloning needed. Add to `~/.claude.json` and ask questions directly from any s
 }
 ```
 
-12 tools: `search_guide`, `read_section`, `get_cheatsheet`, `get_digest`, `get_example`, `list_examples`, `get_release`, `get_changelog`, `list_topics`, `compare_versions`, `get_threat`, `list_threats`, `search_examples` — plus 8 slash commands `/ccguide:*` and a Haiku agent.
+12 herramientas: `search_guide`, `read_section`, `get_cheatsheet`, `get_digest`, `get_example`, `list_examples`, `get_release`, `get_changelog`, `list_topics`, `compare_versions`, `get_threat`, `list_threats`, `search_examples` -- mas 8 slash commands `/ccguide:*` y un agente Haiku.
 
-**Onboarding one-liner** (once MCP is configured):
+**Onboarding en una linea** (una vez configurado el MCP):
 ```bash
 claude "Use the claude-code-guide MCP server. Activate the claude-code-expert prompt, then run a personalized onboarding: ask me 3 questions about my goal, experience level, and preferred tone — then build a custom learning path using search_guide and read_section to navigate the guide with live source links."
 ```
@@ -144,7 +144,7 @@ claude "Use the claude-code-guide MCP server. Activate the claude-code-expert pr
 
 ---
 
-## 📁 Repository Structure
+## 📁 Estructura del repositorio
 
 ```mermaid
 graph LR
@@ -167,712 +167,712 @@ graph LR
 ```
 
 <details>
-<summary><strong>Detailed Structure (Text View)</strong></summary>
+<summary><strong>Estructura detallada (vista de texto)</strong></summary>
 
 ```
 📦 claude-code-ultimate-guide/
 │
-├─ 📖 guide/              Core Documentation (20K+ lines)
-│  ├─ ultimate-guide.md   Complete reference, 10 sections
-│  ├─ cheatsheet.md       1-page printable
-│  ├─ architecture.md     How Claude Code works internally
-│  ├─ methodologies.md    TDD, SDD, BDD workflows
-│  ├─ diagrams/           41 Mermaid diagrams (10 thematic files)
-│  ├─ third-party-tools.md  Community tools (RTK, ccusage, Entire CLI)
-│  ├─ mcp-servers-ecosystem.md  Official & community MCP servers
-│  └─ workflows/          Step-by-step guides
+├─ 📖 guide/              Documentacion principal (20K+ lineas)
+│  ├─ ultimate-guide.md   Referencia completa, 10 secciones
+│  ├─ cheatsheet.md       1 pagina imprimible
+│  ├─ architecture.md     Como funciona Claude Code internamente
+│  ├─ methodologies.md    Flujos de trabajo TDD, SDD, BDD
+│  ├─ diagrams/           41 diagramas Mermaid (10 archivos tematicos)
+│  ├─ third-party-tools.md  Herramientas de la comunidad (RTK, ccusage, Entire CLI)
+│  ├─ mcp-servers-ecosystem.md  Servidores MCP oficiales y de la comunidad
+│  └─ workflows/          Guias paso a paso
 │
-├─ 📋 examples/           176 Production Templates
-│  ├─ agents/             9 custom AI personas
+├─ 📋 examples/           176 templates de produccion
+│  ├─ agents/             9 personas de IA personalizadas
 │  ├─ commands/           26 slash commands
 │  ├─ hooks/              31 hooks (bash + PowerShell)
-│  ├─ skills/             14 skills (9 on SkillHub)
-│  └─ scripts/            Utility scripts (audit, search)
+│  ├─ skills/             14 skills (9 en SkillHub)
+│  └─ scripts/            Scripts utilitarios (auditoria, busqueda)
 │
-├─ 🧠 quiz/               274 Questions
-│  ├─ 9 categories        Setup, Agents, MCP, Trust, Advanced...
-│  ├─ 4 profiles          Junior, Senior, Power User, PM
-│  └─ Instant feedback    Doc links + score tracking
+├─ 🧠 quiz/               274 preguntas
+│  ├─ 9 categorias        Setup, Agents, MCP, Trust, Advanced...
+│  ├─ 4 perfiles          Junior, Senior, Power User, PM
+│  └─ Feedback inmediato  Links a docs + seguimiento de puntaje
 │
-├─ 🔧 tools/              Interactive Utilities
-│  ├─ onboarding-prompt   Personalized guided tour
-│  └─ audit-prompt        Setup audit & recommendations
+├─ 🔧 tools/              Utilidades interactivas
+│  ├─ onboarding-prompt   Tour guiado personalizado
+│  └─ audit-prompt        Auditoria de configuracion y recomendaciones
 │
-├─ 🤖 machine-readable/   AI-Optimized Index
-│  ├─ reference.yaml      Structured index (~2K tokens) — powers landing site CMD+K search
-│  ├─ claude-code-releases.yaml  Structured releases changelog
-│  └─ llms.txt            Standard LLM context file
+├─ 🤖 machine-readable/   Indice optimizado para IA
+│  ├─ reference.yaml      Indice estructurado (~2K tokens) -- alimenta la busqueda CMD+K del sitio
+│  ├─ claude-code-releases.yaml  Changelog estructurado de releases
+│  └─ llms.txt            Archivo de contexto estandar para LLM
 │
-└─ 📚 docs/               115 Resource Evaluations
-   └─ resource-evaluations/  5-point scoring, source attribution
+└─ 📚 docs/               115 evaluaciones de recursos
+   └─ resource-evaluations/  Puntuacion de 5 puntos, atribucion de fuentes
 ```
 
 </details>
 
 ---
 
-## 🎯 What Makes This Guide Unique
+## 🎯 Lo que hace unica a esta guia
 
-### 🎓 Deep Understanding Over Configuration
+### 🎓 Comprension profunda por encima de la configuracion
 
-**Outcome**: Design your own workflows instead of copy-pasting blindly.
+**Resultado**: Disena tus propios flujos de trabajo en lugar de copiar y pegar a ciegas.
 
-**We teach how Claude Code works and why patterns matter**:
-- [Architecture](./guide/architecture.md) — Internal mechanics (context flow, tool orchestration, memory management)
-- [Trade-offs](./guide/ultimate-guide.md#when-to-use-what) — Decision frameworks for agents vs skills vs commands
-- [Configuration Decision Guide](./guide/ultimate-guide.md#27-configuration-decision-guide) — Unified "which mechanism for what?" map across all 7 config layers
-- [Pitfalls](./guide/ultimate-guide.md#common-mistakes) — Common failure modes + prevention strategies
+**Ensenamos como funciona Claude Code y por que importan los patrones**:
+- [Arquitectura](./guide/architecture.md) -- Mecanica interna (flujo de contexto, orquestacion de herramientas, gestion de memoria)
+- [Ventajas y desventajas](./guide/ultimate-guide.md#when-to-use-what) -- Frameworks de decision para agents vs skills vs commands
+- [Guia de decisiones de configuracion](./guide/ultimate-guide.md#27-configuration-decision-guide) -- Mapa unificado de "que mecanismo usar para que" a traves de las 7 capas de configuracion
+- [Errores comunes](./guide/ultimate-guide.md#common-mistakes) -- Modos de fallo comunes + estrategias de prevencion
 
-**What this means for you**: Troubleshoot issues independently, optimize for your specific use case, know when to deviate from patterns.
-
----
-
-### 🖼️ Visual Diagrams Series (41 Mermaid Diagrams)
-
-**Outcome**: Grasp complex concepts instantly through visual mental models.
-
-**41 interactive diagrams** across 10 thematic files — GitHub-native Mermaid rendering + ASCII fallback for every diagram:
-- [Foundations](./guide/diagrams/01-foundations.md) — 4-layer context model, 9-step pipeline, permission modes
-- [Architecture](./guide/diagrams/04-architecture-internals.md) — Master loop, tool categories, system prompt assembly
-- [Multi-Agent](./guide/diagrams/07-multi-agent-patterns.md) — 3 topologies, worktrees, dual-instance, horizontal scaling
-- [Security](./guide/diagrams/08-security-and-production.md) — 3-layer defense, MCP rug pull attack chain, verification paradox
-- [Cost & Models](./guide/diagrams/09-cost-and-optimization.md) — Model selection tree, token reduction pipeline
-
-[Browse all 41 diagrams →](./guide/diagrams/)
-
-**What this means for you**: Understand the master loop before reading 20K lines, see multi-agent topologies at a glance, share visual security threat models with your team.
+**Lo que esto significa para ti**: Resuelve problemas de forma independiente, optimiza para tu caso de uso especifico, sabe cuando desviarte de los patrones.
 
 ---
 
-### 🛡️ Security Threat Intelligence (Only Comprehensive Database)
+### 🖼️ Serie de diagramas visuales (41 diagramas Mermaid)
 
-**Outcome**: Protect production systems from AI-specific attacks.
+**Resultado**: Comprende conceptos complejos al instante a traves de modelos mentales visuales.
 
-**Only guide with systematic threat tracking**:
-- **24 CVE-mapped vulnerabilities** — Prompt injection, data exfiltration, code injection
-- **655 malicious skills catalogued** — Unicode injection, hidden instructions, auto-execute patterns
-- **Production hardening workflows** — MCP vetting, injection defense, audit automation
+**41 diagramas interactivos** en 10 archivos tematicos -- renderizado nativo de Mermaid en GitHub + respaldo en ASCII para cada diagrama:
+- [Fundamentos](./guide/diagrams/01-foundations.md) -- Modelo de contexto de 4 capas, pipeline de 9 pasos, modos de permisos
+- [Arquitectura](./guide/diagrams/04-architecture-internals.md) -- Master loop, categorias de herramientas, ensamblaje de system prompt
+- [Multi-Agent](./guide/diagrams/07-multi-agent-patterns.md) -- 3 topologias, worktrees, dual-instance, escalado horizontal
+- [Seguridad](./guide/diagrams/08-security-and-production.md) -- Defensa de 3 capas, cadena de ataque MCP rug pull, paradoja de verificacion
+- [Costos y modelos](./guide/diagrams/09-cost-and-optimization.md) -- Arbol de seleccion de modelos, pipeline de reduccion de tokens
 
-[Threat Database →](./machine-readable/threat-db.yaml) | [Security Guide →](./guide/security-hardening.md)
+[Explora los 41 diagramas →](./guide/diagrams/)
 
-**What this means for you**: Vet MCP servers before trusting them, detect attack patterns in configs, comply with security audits.
-
----
-
-### 📝 274-Question Knowledge Validation (Unique in Ecosystem)
-
-**Outcome**: Verify your understanding + identify knowledge gaps.
-
-**Only comprehensive assessment available** — test across 9 categories:
-- Setup & Configuration, Agents & Sub-Agents, MCP Servers, Trust & Verification, Advanced Patterns
-
-**Features**: 4 skill profiles (Junior/Senior/Power User/PM), instant feedback with doc links, weak area identification
-
-[Try Quiz Online →](https://florianbruniaux.github.io/claude-code-ultimate-guide-landing/quiz/) | [Run Locally](./quiz/)
-
-**What this means for you**: Know what you don't know, track learning progress, prepare for team adoption discussions.
+**Lo que esto significa para ti**: Entiende el master loop antes de leer 20K lineas, visualiza topologias multi-agent de un vistazo, comparte modelos visuales de amenazas de seguridad con tu equipo.
 
 ---
 
-### 🤖 Agent Teams Coverage (v2.1.32+ Experimental)
+### 🛡️ Inteligencia de amenazas de seguridad (la unica base de datos completa)
 
-**Outcome**: Parallelize work on large codebases (Fountain: 50% faster, CRED: 2x speed).
+**Resultado**: Protege sistemas en produccion contra ataques especificos de IA.
 
-**Only comprehensive guide to Anthropic's multi-agent coordination**:
-- Production metrics from real companies (autonomous C compiler, 500K hours saved)
-- 5 validated workflows (multi-layer review, parallel debugging, large-scale refactoring)
-- Decision framework: Teams vs Multi-Instance vs Dual-Instance vs Beads
+**La unica guia con rastreo sistematico de amenazas**:
+- **24 vulnerabilidades mapeadas a CVEs** -- Inyeccion de prompts, exfiltracion de datos, inyeccion de codigo
+- **655 skills maliciosos catalogados** -- Inyeccion Unicode, instrucciones ocultas, patrones de auto-ejecucion
+- **Flujos de trabajo de hardening en produccion** -- Evaluacion de MCP, defensa contra inyecciones, automatizacion de auditorias
 
-[Agent Teams Workflow →](./guide/workflows/agent-teams.md) | [Section 9.20 →](./guide/ultimate-guide.md#920-agent-teams-multi-agent-coordination)
+[Base de datos de amenazas →](./machine-readable/threat-db.yaml) | [Guia de seguridad →](./guide/security-hardening.md)
 
-**What this means for you**: Break monolithic tasks into parallelizable work, coordinate multi-file refactors, review your own AI-generated code.
-
----
-
-### 🔬 Methodologies (Structured Development Workflows)
-
-**Outcome**: Maintain code quality while working with AI.
-
-Complete guides with rationale and examples:
-- [TDD](./guide/methodologies.md#1-tdd-test-driven-development-with-claude) — Test-Driven Development (Red-Green-Refactor with AI)
-- [SDD](./guide/methodologies.md#2-sdd-specification-driven-development) — Specification-Driven Development (Design before code)
-- [BDD](./guide/methodologies.md#3-bdd-behavior-driven-development) — Behavior-Driven Development (User stories → tests)
-- [GSD](./guide/methodologies.md#gsd-get-shit-done) — Get Shit Done (Pragmatic delivery)
-
-**What this means for you**: Choose the right workflow for your team culture, integrate AI into existing processes, avoid technical debt from AI over-reliance.
+**Lo que esto significa para ti**: Evalua servidores MCP antes de confiar en ellos, detecta patrones de ataque en configuraciones, cumple con auditorias de seguridad.
 
 ---
 
-### 📚 176 Annotated Templates
+### 📝 Validacion de conocimiento con 274 preguntas (unico en el ecosistema)
 
-**Outcome**: Learn patterns, not just configs.
+**Resultado**: Verifica tu comprension e identifica lagunas de conocimiento.
 
-Educational templates with explanations:
+**La unica evaluacion completa disponible** -- prueba en 9 categorias:
+- Setup y configuracion, Agents y Sub-Agents, MCP Servers, Trust y verificacion, Patrones avanzados
+
+**Caracteristicas**: 4 perfiles de habilidad (Junior/Senior/Power User/PM), feedback inmediato con links a la documentacion, identificacion de areas debiles
+
+[Prueba el quiz en linea →](https://florianbruniaux.github.io/claude-code-ultimate-guide-landing/quiz/) | [Ejecutar localmente](./quiz/)
+
+**Lo que esto significa para ti**: Conoce lo que no sabes, rastrea tu progreso de aprendizaje, preparate para discusiones de adopcion en equipo.
+
+---
+
+### 🤖 Cobertura de Agent Teams (v2.1.32+ experimental)
+
+**Resultado**: Paraleliza el trabajo en bases de codigo grandes (Fountain: 50% mas rapido, CRED: 2x velocidad).
+
+**La unica guia completa sobre coordinacion multi-agent de Anthropic**:
+- Metricas de produccion de empresas reales (compilador C autonomo, 500K horas ahorradas)
+- 5 flujos de trabajo validados (revision multi-capa, depuracion en paralelo, refactorizacion a gran escala)
+- Framework de decision: Teams vs Multi-Instance vs Dual-Instance vs Beads
+
+[Flujo de trabajo de Agent Teams →](./guide/workflows/agent-teams.md) | [Seccion 9.20 →](./guide/ultimate-guide.md#920-agent-teams-multi-agent-coordination)
+
+**Lo que esto significa para ti**: Divide tareas monoliticas en trabajo paralelizable, coordina refactorizaciones multi-archivo, revisa tu propio codigo generado por IA.
+
+---
+
+### 🔬 Metodologias (flujos de trabajo de desarrollo estructurado)
+
+**Resultado**: Mantener la calidad del codigo mientras trabajas con IA.
+
+Guias completas con justificacion y ejemplos:
+- [TDD](./guide/methodologies.md#1-tdd-test-driven-development-with-claude) -- Test-Driven Development (Red-Green-Refactor con IA)
+- [SDD](./guide/methodologies.md#2-sdd-specification-driven-development) -- Specification-Driven Development (Disenar antes de codificar)
+- [BDD](./guide/methodologies.md#3-bdd-behavior-driven-development) -- Behavior-Driven Development (Historias de usuario → tests)
+- [GSD](./guide/methodologies.md#gsd-get-shit-done) -- Get Shit Done (Entrega pragmatica)
+
+**Lo que esto significa para ti**: Elige el flujo de trabajo adecuado para la cultura de tu equipo, integra IA en procesos existentes, evita deuda tecnica por dependencia excesiva de IA.
+
+---
+
+### 📚 176 templates anotados
+
+**Resultado**: Aprende patrones, no solo configuraciones.
+
+Templates educativos con explicaciones:
 - Agents (6), Commands (26), Hooks (31), Skills
-- Comments explaining **why** each pattern works (not just what it does)
-- Gradual complexity progression (simple → advanced)
+- Comentarios que explican **por que** funciona cada patron (no solo que hace)
+- Progresion gradual de complejidad (simple → avanzado)
 
-[Browse Catalog →](./examples/)
+[Explorar catalogo →](./examples/)
 
-**What this means for you**: Understand the reasoning behind patterns, adapt templates to your context, create your own custom patterns.
-
----
-
-### 🔍 115 Resource Evaluations
-
-**Outcome**: Trust our recommendations are evidence-based.
-
-Systematic assessment of external resources (5-point scoring):
-- Articles, videos, tools, frameworks
-- Honest assessments with source attribution (no marketing fluff)
-- Integration recommendations with trade-offs
-
-[See Evaluations →](./docs/resource-evaluations/)
-
-**What this means for you**: Save time vetting resources, understand limitations before adopting tools, make informed decisions.
+**Lo que esto significa para ti**: Entiende el razonamiento detras de los patrones, adapta los templates a tu contexto, crea tus propios patrones personalizados.
 
 ---
 
-## 🎯 Learning Paths
+### 🔍 115 evaluaciones de recursos
 
-<details>
-<summary><strong>Junior Developer</strong> — Foundation path (7 steps)</summary>
+**Resultado**: Confia en que nuestras recomendaciones estan basadas en evidencia.
 
-1. [Quick Start](./guide/ultimate-guide.md#1-quick-start-day-1) — Install & first workflow
-2. [Essential Commands](./guide/ultimate-guide.md#13-essential-commands) — The 7 commands
-3. [Context Management](./guide/ultimate-guide.md#22-context-management) — Critical concept
-4. [Memory Files](./guide/ultimate-guide.md#31-memory-files-claudemd) — Your first CLAUDE.md
-5. [Learning with AI](./guide/learning-with-ai.md) — Use AI without becoming dependent ⭐
-6. [TDD Workflow](./guide/workflows/tdd-with-claude.md) — Test-first development
-7. [Cheat Sheet](./guide/cheatsheet.md) — Print this
+Evaluacion sistematica de recursos externos (puntuacion de 5 puntos):
+- Articulos, videos, herramientas, frameworks
+- Evaluaciones honestas con atribucion de fuentes (sin marketing inflado)
+- Recomendaciones de integracion con ventajas y desventajas
 
-</details>
+[Ver evaluaciones →](./docs/resource-evaluations/)
 
-<details>
-<summary><strong>Senior Developer</strong> — Intermediate path (6 steps)</summary>
-
-1. [Core Concepts](./guide/ultimate-guide.md#2-core-concepts) — Mental model
-2. [Plan Mode](./guide/ultimate-guide.md#23-plan-mode) — Safe exploration
-3. [Methodologies](./guide/methodologies.md) — TDD, SDD, BDD reference
-4. [Agents](./guide/ultimate-guide.md#4-agents) — Custom AI personas
-5. [Hooks](./guide/ultimate-guide.md#7-hooks) — Event automation
-6. [CI/CD Integration](./guide/ultimate-guide.md#93-cicd-integration) — Pipelines
-
-</details>
-
-<details>
-<summary><strong>Power User</strong> — Comprehensive path (8 steps)</summary>
-
-1. [Complete Guide](./guide/ultimate-guide.md) — End-to-end
-2. [Architecture](./guide/architecture.md) — How Claude Code works
-3. [Security Hardening](./guide/security-hardening.md) — MCP vetting, injection defense
-4. [MCP Servers](./guide/ultimate-guide.md#8-mcp-servers) — Extended capabilities
-5. [Trinity Pattern](./guide/ultimate-guide.md#91-the-trinity) — Advanced workflows
-6. [Observability](./guide/observability.md) — Monitor costs & sessions
-7. [Agent Teams](./guide/workflows/agent-teams.md) — Multi-agent coordination (Opus 4.6 experimental)
-8. [Examples](./examples/) — Production templates
-
-</details>
-
-<details>
-<summary><strong>Product Manager / DevOps / Designer</strong></summary>
-
-**Product Manager** (5 steps):
-1. [What's Inside](#-whats-inside) — Scope overview
-2. [Golden Rules](#-golden-rules) — Key principles
-3. [Data Privacy](./guide/data-privacy.md) — Retention & compliance
-4. [Adoption Approaches](./guide/adoption-approaches.md) — Team strategies
-5. [PM FAQ](./guide/ultimate-guide.md#can-product-managers-use-claude-code) — Code-adjacent vs non-coding PMs
-
-**Note**: Non-coding PMs should consider [Claude Cowork Guide](https://github.com/FlorianBruniaux/claude-cowork-guide) instead.
-
-**DevOps / SRE** (5 steps):
-1. [DevOps & SRE Guide](./guide/devops-sre.md) — FIRE framework
-2. [K8s Troubleshooting](./guide/devops-sre.md#kubernetes-troubleshooting) — Symptom-based prompts
-3. [Incident Response](./guide/devops-sre.md#pattern-incident-response) — Workflows
-4. [IaC Patterns](./guide/devops-sre.md#pattern-infrastructure-as-code) — Terraform, Ansible
-5. [Guardrails](./guide/devops-sre.md#guardrails--adoption) — Security boundaries
-
-**Product Designer** (5 steps):
-1. [Working with Images](./guide/ultimate-guide.md#24-working-with-images) — Image analysis
-2. [Wireframing Tools](./guide/ultimate-guide.md#wireframing-tools) — ASCII/Excalidraw
-3. [Figma MCP](./guide/ultimate-guide.md#figma-mcp) — Design file access
-4. [Design-to-Code Workflow](./guide/workflows/design-to-code.md) — Figma → Claude
-5. [Cheat Sheet](./guide/cheatsheet.md) — Print this
-
-</details>
-
-### Progressive Journey
-
-- **Week 1**: Foundations (install, CLAUDE.md, first agent)
-- **Week 2**: Core Features (skills, hooks, trust calibration)
-- **Week 3**: Advanced (MCP servers, methodologies)
-- **Month 2+**: Production mastery (CI/CD, observability)
+**Lo que esto significa para ti**: Ahorra tiempo evaluando recursos, entiende las limitaciones antes de adoptar herramientas, toma decisiones informadas.
 
 ---
 
-## 🔧 Rate Limits & Cost Savings
+## 🎯 Rutas de aprendizaje
 
-**cc-copilot-bridge** routes Claude Code through GitHub Copilot Pro+ for flat-rate access ($10/month instead of per-token billing).
+<details>
+<summary><strong>Desarrollador Junior</strong> -- Ruta de fundamentos (7 pasos)</summary>
+
+1. [Inicio rapido](./guide/ultimate-guide.md#1-quick-start-day-1) -- Instalacion y primer flujo de trabajo
+2. [Comandos esenciales](./guide/ultimate-guide.md#13-essential-commands) -- Los 7 comandos
+3. [Gestion de contexto](./guide/ultimate-guide.md#22-context-management) -- Concepto critico
+4. [Archivos de memoria](./guide/ultimate-guide.md#31-memory-files-claudemd) -- Tu primer CLAUDE.md
+5. [Aprender con IA](./guide/learning-with-ai.md) -- Usa IA sin volverte dependiente ⭐
+6. [Flujo de trabajo TDD](./guide/workflows/tdd-with-claude.md) -- Desarrollo guiado por tests
+7. [Cheat Sheet](./guide/cheatsheet.md) -- Imprime esto
+
+</details>
+
+<details>
+<summary><strong>Desarrollador Senior</strong> -- Ruta intermedia (6 pasos)</summary>
+
+1. [Conceptos fundamentales](./guide/ultimate-guide.md#2-core-concepts) -- Modelo mental
+2. [Plan Mode](./guide/ultimate-guide.md#23-plan-mode) -- Exploracion segura
+3. [Metodologias](./guide/methodologies.md) -- Referencia TDD, SDD, BDD
+4. [Agents](./guide/ultimate-guide.md#4-agents) -- Personas de IA personalizadas
+5. [Hooks](./guide/ultimate-guide.md#7-hooks) -- Automatizacion de eventos
+6. [Integracion CI/CD](./guide/ultimate-guide.md#93-cicd-integration) -- Pipelines
+
+</details>
+
+<details>
+<summary><strong>Power User</strong> -- Ruta completa (8 pasos)</summary>
+
+1. [Guia completa](./guide/ultimate-guide.md) -- De principio a fin
+2. [Arquitectura](./guide/architecture.md) -- Como funciona Claude Code
+3. [Hardening de seguridad](./guide/security-hardening.md) -- Evaluacion de MCP, defensa contra inyecciones
+4. [MCP Servers](./guide/ultimate-guide.md#8-mcp-servers) -- Capacidades extendidas
+5. [Patron Trinity](./guide/ultimate-guide.md#91-the-trinity) -- Flujos de trabajo avanzados
+6. [Observabilidad](./guide/observability.md) -- Monitorea costos y sesiones
+7. [Agent Teams](./guide/workflows/agent-teams.md) -- Coordinacion multi-agent (Opus 4.6 experimental)
+8. [Ejemplos](./examples/) -- Templates de produccion
+
+</details>
+
+<details>
+<summary><strong>Product Manager / DevOps / Disenador</strong></summary>
+
+**Product Manager** (5 pasos):
+1. [Que incluye](#-que-incluye) -- Resumen del alcance
+2. [Reglas de oro](#-reglas-de-oro) -- Principios clave
+3. [Privacidad de datos](./guide/data-privacy.md) -- Retencion y cumplimiento
+4. [Enfoques de adopcion](./guide/adoption-approaches.md) -- Estrategias de equipo
+5. [FAQ para PM](./guide/ultimate-guide.md#can-product-managers-use-claude-code) -- PMs adyacentes al codigo vs PMs no tecnicos
+
+**Nota**: Los PMs que no programan deberian considerar la [Claude Cowork Guide](https://github.com/FlorianBruniaux/claude-cowork-guide) en su lugar.
+
+**DevOps / SRE** (5 pasos):
+1. [Guia DevOps & SRE](./guide/devops-sre.md) -- Framework FIRE
+2. [Troubleshooting de K8s](./guide/devops-sre.md#kubernetes-troubleshooting) -- Prompts basados en sintomas
+3. [Respuesta a incidentes](./guide/devops-sre.md#pattern-incident-response) -- Flujos de trabajo
+4. [Patrones IaC](./guide/devops-sre.md#pattern-infrastructure-as-code) -- Terraform, Ansible
+5. [Guardrails](./guide/devops-sre.md#guardrails--adoption) -- Limites de seguridad
+
+**Disenador de producto** (5 pasos):
+1. [Trabajo con imagenes](./guide/ultimate-guide.md#24-working-with-images) -- Analisis de imagenes
+2. [Herramientas de wireframing](./guide/ultimate-guide.md#wireframing-tools) -- ASCII/Excalidraw
+3. [Figma MCP](./guide/ultimate-guide.md#figma-mcp) -- Acceso a archivos de diseno
+4. [Flujo de trabajo diseno a codigo](./guide/workflows/design-to-code.md) -- Figma → Claude
+5. [Cheat Sheet](./guide/cheatsheet.md) -- Imprime esto
+
+</details>
+
+### Progresion gradual
+
+- **Semana 1**: Fundamentos (instalacion, CLAUDE.md, primer agent)
+- **Semana 2**: Funciones principales (skills, hooks, calibracion de confianza)
+- **Semana 3**: Avanzado (MCP servers, metodologias)
+- **Mes 2+**: Dominio en produccion (CI/CD, observabilidad)
+
+---
+
+## 🔧 Limites de uso y ahorro de costos
+
+**cc-copilot-bridge** enruta Claude Code a traves de GitHub Copilot Pro+ para acceso con tarifa plana ($10/mes en lugar de facturacion por token).
 
 ```bash
-# Install
+# Instalar
 git clone https://github.com/FlorianBruniaux/cc-copilot-bridge.git && cd cc-copilot-bridge && ./install.sh
 
-# Use
-ccc   # Copilot mode (flat $10/month)
-ccd   # Direct Anthropic mode (per-token)
-cco   # Offline mode (Ollama, 100% local)
+# Usar
+ccc   # Modo Copilot (tarifa plana $10/mes)
+ccd   # Modo directo Anthropic (por token)
+cco   # Modo offline (Ollama, 100% local)
 ```
 
-**Benefits**: Multi-provider switching, rate limit bypass, 99%+ cost savings on heavy usage.
+**Beneficios**: Cambio entre multiples proveedores, bypass de limites de uso, 99%+ de ahorro en costos con uso intensivo.
 
 → **[cc-copilot-bridge](https://github.com/FlorianBruniaux/cc-copilot-bridge)**
 
 ---
 
-## 🔑 Golden Rules
+## 🔑 Reglas de oro
 
-### 1. Verify Trust Before Use
+### 1. Verifica la confianza antes de usar
 
-Claude Code can generate 1.75x more logic errors than human-written code ([ACM 2025](https://dl.acm.org/doi/10.1145/3716848)). Every output must be verified. Use `/insights` commands and verify patterns through tests.
+Claude Code puede generar 1.75x mas errores logicos que el codigo escrito por humanos ([ACM 2025](https://dl.acm.org/doi/10.1145/3716848)). Cada salida debe ser verificada. Usa los comandos `/insights` y verifica patrones a traves de tests.
 
-**Strategy:** Solo dev (verify logic + edge cases). Team (systematic peer review). Production (mandatory gating tests).
-
----
-
-### 2. Never Approve MCPs from Unknown Sources
-
-24 CVEs identified in Claude Code ecosystem. 655 malicious skills in supply chain. MCP servers can read/write your codebase.
-
-**Strategy:** Systematic audit (5-min checklist). Community-vetted MCP Safe List. Vetting workflow documented in guide.
+**Estrategia:** Desarrollador individual (verifica logica + casos limite). Equipo (revision de pares sistematica). Produccion (tests de validacion obligatorios).
 
 ---
 
-### 3. Context Pressure Changes Behavior
+### 2. Nunca apruebes MCPs de fuentes desconocidas
 
-At 70% context, Claude starts losing precision. At 85%, hallucinations increase. At 90%+, responses become erratic.
+24 CVEs identificados en el ecosistema de Claude Code. 655 skills maliciosos en la cadena de suministro. Los MCP servers pueden leer/escribir en tu base de codigo.
 
-**Strategy:** 0-50% (work freely). 50-70% (attention). 70-90% (`/compact`). 90%+ (`/clear` mandatory).
-
----
-
-### 4. Start Simple, Scale Smart
-
-Start with basic CLAUDE.md + a few commands. Test in production for 2 weeks. Add agents/skills only if need is proven.
-
-**Strategy:** Phase 1 (basic). Phase 2 (commands + hooks if needed). Phase 3 (agents if multi-context). Phase 4 (MCP servers if truly required).
+**Estrategia:** Auditoria sistematica (checklist de 5 minutos). Lista segura de MCPs verificados por la comunidad. Flujo de trabajo de evaluacion documentado en la guia.
 
 ---
 
-### 5. Methodologies Matter More with AI
+### 3. La presion de contexto cambia el comportamiento
 
-TDD/SDD/BDD are not optional with Claude Code. AI accelerates bad code as much as good code.
+Al 70% de contexto, Claude empieza a perder precision. Al 85%, las alucinaciones aumentan. Al 90%+, las respuestas se vuelven erraticas.
 
-**Strategy:** TDD (critical logic). SDD (architecture upfront). BDD (PM/dev collaboration). GSD (throwaway prototypes).
+**Estrategia:** 0-50% (trabaja libremente). 50-70% (atencion). 70-90% (`/compact`). 90%+ (`/clear` obligatorio).
 
 ---
 
-### Quick Reference
+### 4. Empieza simple, escala inteligentemente
 
-| # | Rule | Key Metric | Action |
+Comienza con un CLAUDE.md basico + algunos commands. Prueba en produccion por 2 semanas. Agrega agents/skills solo si la necesidad esta comprobada.
+
+**Estrategia:** Fase 1 (basico). Fase 2 (commands + hooks si es necesario). Fase 3 (agents si requieres multi-contexto). Fase 4 (MCP servers si realmente se necesitan).
+
+---
+
+### 5. Las metodologias importan mas con IA
+
+TDD/SDD/BDD no son opcionales con Claude Code. La IA acelera tanto el codigo malo como el bueno.
+
+**Estrategia:** TDD (logica critica). SDD (arquitectura por adelantado). BDD (colaboracion PM/dev). GSD (prototipos desechables).
+
+---
+
+### Referencia rapida
+
+| # | Regla | Metrica clave | Accion |
 |---|------|------------|--------|
-| 1 | Verify Trust | 1.75x more logic errors | Test everything, peer review |
-| 2 | Vet MCPs | 24 CVEs, 655 malicious skills | 5-min audit checklist |
-| 3 | Manage Context | 70% = precision loss | `/compact` at 70%, `/clear` at 90% |
-| 4 | Start Simple | 2-week test period | Phase 1→4 progressive adoption |
-| 5 | Use Methodologies | AI amplifies good AND bad | TDD/SDD/BDD by context |
+| 1 | Verifica la confianza | 1.75x mas errores logicos | Prueba todo, revision de pares |
+| 2 | Evalua los MCPs | 24 CVEs, 655 skills maliciosos | Checklist de auditoria de 5 min |
+| 3 | Gestiona el contexto | 70% = perdida de precision | `/compact` al 70%, `/clear` al 90% |
+| 4 | Empieza simple | Periodo de prueba de 2 semanas | Adopcion progresiva Fase 1→4 |
+| 5 | Usa metodologias | La IA amplifica lo bueno Y lo malo | TDD/SDD/BDD segun el contexto |
 
-> Context management is critical. See the [Cheat Sheet](./guide/cheatsheet.md#context-management-critical) for thresholds and actions.
+> La gestion de contexto es critica. Consulta el [Cheat Sheet](./guide/cheatsheet.md#context-management-critical) para umbrales y acciones.
 
 ---
 
-## 🤖 For AI Assistants
+## 🤖 Para asistentes de IA
 
-| Resource | Purpose | Tokens |
+| Recurso | Proposito | Tokens |
 |----------|---------|--------|
-| **[llms.txt](./machine-readable/llms.txt)** | Standard context file | ~1K |
-| **[reference.yaml](./machine-readable/reference.yaml)** | Structured index with line numbers | ~2K |
+| **[llms.txt](./machine-readable/llms.txt)** | Archivo de contexto estandar | ~1K |
+| **[reference.yaml](./machine-readable/reference.yaml)** | Indice estructurado con numeros de linea | ~2K |
 
-**Quick load**: `curl -sL https://raw.githubusercontent.com/FlorianBruniaux/claude-code-ultimate-guide/main/machine-readable/reference.yaml`
+**Carga rapida**: `curl -sL https://raw.githubusercontent.com/FlorianBruniaux/claude-code-ultimate-guide/main/machine-readable/reference.yaml`
 
-### reference.yaml — Structure & Landing Site Search
+### reference.yaml -- Estructura y busqueda del sitio
 
-`reference.yaml` is organized into several top-level sections:
+`reference.yaml` esta organizado en varias secciones de nivel superior:
 
-| Section | Content |
+| Seccion | Contenido |
 |---------|---------|
-| `lines` | Line number references for key sections in `ultimate-guide.md` |
-| `deep_dive` | Key → file path mappings for all guides, examples, hooks, agents, commands |
-| `decide` | Decision tree (when to use what) |
-| `stats` | Counters (templates, questions, CVEs…) |
+| `lines` | Referencias de numeros de linea para secciones clave en `ultimate-guide.md` |
+| `deep_dive` | Mapeos clave → ruta de archivo para todas las guias, ejemplos, hooks, agents, commands |
+| `decide` | Arbol de decisiones (cuando usar que) |
+| `stats` | Contadores (templates, preguntas, CVEs...) |
 
-**The `deep_dive` section powers the [landing site](https://cc.bruniaux.com) CMD+K search.** The build script (`scripts/build-guide-index.mjs`) parses it to generate 160 search entries.
+**La seccion `deep_dive` alimenta la busqueda CMD+K del [sitio](https://cc.bruniaux.com).** El script de build (`scripts/build-guide-index.mjs`) la parsea para generar 160 entradas de busqueda.
 
-#### How the search index works
+#### Como funciona el indice de busqueda
 
-The CMD+K search on the landing site is an **explicit index** — not a full-text search. Only entries listed in `deep_dive` are indexed. Keywords are derived mechanically from the key name and file path, not from the file content.
+La busqueda CMD+K en el sitio es un **indice explicito** -- no es busqueda de texto completo. Solo las entradas listadas en `deep_dive` se indexan. Las palabras clave se derivan mecanicamente del nombre de la clave y la ruta del archivo, no del contenido del archivo.
 
-**Consequence**: adding a new guide section requires explicitly adding an entry to `deep_dive`, then running `pnpm build:search` in the landing repo.
+**Consecuencia**: agregar una nueva seccion de la guia requiere agregar explicitamente una entrada a `deep_dive`, luego ejecutar `pnpm build:search` en el repositorio del sitio.
 
-#### Maintaining reference.yaml
+#### Mantener reference.yaml
 
-**Adding a new entry** to `deep_dive`:
+**Agregar una nueva entrada** a `deep_dive`:
 ```yaml
 deep_dive:
-  # existing entries...
-  my_new_section: "guide/my-new-file.md"          # local guide file
-  my_hook_example: "examples/hooks/bash/foo.sh"   # example file
-  my_section_ref: "guide/ultimate-guide.md:1234"  # with line number anchor
+  # entradas existentes...
+  my_new_section: "guide/my-new-file.md"          # archivo de guia local
+  my_hook_example: "examples/hooks/bash/foo.sh"   # archivo de ejemplo
+  my_section_ref: "guide/ultimate-guide.md:1234"  # con ancla de numero de linea
 ```
 
-**Critical: avoid duplicate keys.** If a key appears twice in `deep_dive`, the YAML parser fails and the landing site search index becomes empty (0 entries). The build exits with a warning but no hard error:
+**Critico: evita claves duplicadas.** Si una clave aparece dos veces en `deep_dive`, el parser YAML falla y el indice de busqueda del sitio queda vacio (0 entradas). El build sale con una advertencia pero sin error fatal:
 
 ```
 [build-guide-index] ERROR: Failed to parse YAML: duplicated mapping key
 [build-guide-index] Generating empty guide-search-entries.ts
 ```
 
-Use distinct names — e.g. if you need both a line-number reference and a file path for the same concept, suffix the line-number key with `_line`:
+Usa nombres distintos -- por ejemplo, si necesitas tanto una referencia de numero de linea como una ruta de archivo para el mismo concepto, agrega el sufijo `_line` a la clave del numero de linea:
 ```yaml
-security_gate_hook_line: 6907                              # line number ref
-security_gate_hook: "examples/hooks/bash/security-gate.sh" # file path ref
+security_gate_hook_line: 6907                              # referencia de numero de linea
+security_gate_hook: "examples/hooks/bash/security-gate.sh" # referencia de ruta de archivo
 ```
 
 ---
 
 ## 📄 Whitepapers (FR + EN)
 
-A series of 11 focused whitepapers covering Claude Code in depth. Each covers a specific topic and is available in both **French and English**.
+Una serie de 11 whitepapers enfocados que cubren Claude Code en profundidad. Cada uno cubre un tema especifico y esta disponible en **frances e ingles**.
 
-> **Coming soon** — currently in private access. Public release planned.
+> **Proximamente** -- actualmente en acceso privado. Publicacion publica planificada.
 
-- **00** — *De Zéro à Productif / From Zero to Productive* — Foundations, first steps
-- **01** — *Prompts qui Marchent / Prompts That Work* — Prompting method, context, hooks
-- **02** — *Personnaliser Claude / Customizing Claude* — CLAUDE.md, custom agents, skills
-- **03** — *Sécurité en Production / Security in Production* — 17 security hooks, threat DB, permissions
-- **04** — *L'Architecture Démystifiée / Architecture Demystified* — Agent loop, context, token pricing
-- **05** — *Déployer en Équipe / Team Deployment* — CI/CD, observability, 50+ devs adoption
-- **06** — *Privacy & Compliance* — Anthropic data, ZDR, retention policies
-- **07** — *Guide de Référence / Reference Guide* — Complete synthesis + advanced workflows
-- **08** — *Agent Teams* — Multi-agent orchestration and coordination
-- **09** — *Apprendre avec l'IA / Learning with AI* — UVAL protocol, comprehension debt, 30-day plan
-- **10** — *Budget IA / AI Budget* — Token costs, model selection, cost optimization
+- **00** -- *De Zéro à Productif / From Zero to Productive* -- Fundamentos, primeros pasos
+- **01** -- *Prompts qui Marchent / Prompts That Work* -- Metodo de prompting, contexto, hooks
+- **02** -- *Personnaliser Claude / Customizing Claude* -- CLAUDE.md, agents personalizados, skills
+- **03** -- *Sécurité en Production / Security in Production* -- 17 hooks de seguridad, base de datos de amenazas, permisos
+- **04** -- *L'Architecture Démystifiée / Architecture Demystified* -- Agent loop, contexto, precios de tokens
+- **05** -- *Déployer en Équipe / Team Deployment* -- CI/CD, observabilidad, adopcion con 50+ desarrolladores
+- **06** -- *Privacy & Compliance* -- Datos de Anthropic, ZDR, politicas de retencion
+- **07** -- *Guide de Référence / Reference Guide* -- Sintesis completa + flujos de trabajo avanzados
+- **08** -- *Agent Teams* -- Orquestacion y coordinacion multi-agent
+- **09** -- *Apprendre avec l'IA / Learning with AI* -- Protocolo UVAL, deuda de comprension, plan de 30 dias
+- **10** -- *Budget IA / AI Budget* -- Costos de tokens, seleccion de modelos, optimizacion de costos
 
 ## 🗂️ Recap Cards (FR + EN)
 
-57 single-page A4 reference cards — printable, one concept per card. Organized in 3 series:
+57 tarjetas de referencia de una pagina A4 -- imprimibles, un concepto por tarjeta. Organizadas en 3 series:
 
-> **Coming soon** — currently in private access. Public release planned alongside the whitepapers. Available in French and English.
+> **Proximamente** -- actualmente en acceso privado. Publicacion publica planificada junto con los whitepapers. Disponibles en frances e ingles.
 
-- **Technique (22 cards)** — Commands, permissions, configuration, MCP, models, context window
-- **Méthodologie / Methodology (22 cards)** — Daily workflow, agents, hooks, CI/CD, multi-agent, debug
-- **Conception / Design (13 cards)** — Mental models, prompting, security by design, cost patterns
+- **Tecnica (22 tarjetas)** -- Comandos, permisos, configuracion, MCP, modelos, ventana de contexto
+- **Metodologia (22 tarjetas)** -- Flujo de trabajo diario, agents, hooks, CI/CD, multi-agent, debug
+- **Diseno (13 tarjetas)** -- Modelos mentales, prompting, seguridad por diseno, patrones de costos
 
 ---
 
-## 🌍 Ecosystem
+## 🌍 Ecosistema
 
-### Claude Cowork (Non-Developers)
+### Claude Cowork (para no desarrolladores)
 
-**Claude Cowork** is the companion guide for non-technical users (knowledge workers, assistants, managers).
+**Claude Cowork** es la guia complementaria para usuarios no tecnicos (knowledge workers, asistentes, managers).
 
-Same agentic capabilities as Claude Code, but through a visual interface with no coding required.
+Las mismas capacidades agentivas que Claude Code, pero a traves de una interfaz visual sin necesidad de programar.
 
-→ **[Claude Cowork Guide](https://github.com/FlorianBruniaux/claude-cowork-guide)** — File organization, document generation, automated workflows
+→ **[Claude Cowork Guide](https://github.com/FlorianBruniaux/claude-cowork-guide)** -- Organizacion de archivos, generacion de documentos, flujos de trabajo automatizados
 
-**Status**: Research preview (Pro $20/mo or Max $100-200/mo, macOS only, **VPN incompatible**)
+**Estado**: Research preview (Pro $20/mes o Max $100-200/mes, solo macOS, **incompatible con VPN**)
 
 ### Claude Code Plugins (Marketplace)
 
-Production-ready plugins from this guide, installable in one command:
+Plugins listos para produccion de esta guia, instalables con un solo comando:
 
 ```bash
 claude plugin marketplace add FlorianBruniaux/claude-code-plugins
 claude plugin install session-summary@florian-claude-tools
 ```
 
-> **[FlorianBruniaux/claude-code-plugins](https://github.com/FlorianBruniaux/claude-code-plugins)** — Session analytics, more plugins coming
+> **[FlorianBruniaux/claude-code-plugins](https://github.com/FlorianBruniaux/claude-code-plugins)** -- Analitica de sesiones, mas plugins proximamente
 
-### Complementary Resources
+### Recursos complementarios
 
-| Project | Focus | Best For |
+| Proyecto | Enfoque | Mejor para |
 |---------|-------|----------|
-| [everything-claude-code](https://github.com/affaan-m/everything-claude-code) | Production configs (45k+ stars) | Quick setup, battle-tested patterns |
-| [claude-code-templates](https://github.com/davila7/claude-code-templates) | Distribution (200+ templates) | CLI installation (17k stars) |
-| [anthropics/skills](https://github.com/anthropics/skills) | Official Anthropic skills (60K+ stars) | Documents, design, dev templates |
-| [anthropics/claude-plugins-official](https://skills.sh/anthropics/claude-plugins-official) | Plugin dev tools (3.1K installs) | CLAUDE.md audit, automation discovery |
-| [skills.sh](https://skills.sh/) | Skills marketplace | One-command install (Vercel Labs) |
-| [awesome-claude-code](https://github.com/hesreallyhim/awesome-claude-code) | Curation | Resource discovery |
-| [awesome-claude-skills](https://github.com/BehiSecc/awesome-claude-skills) | Skills taxonomy | 62 skills across 12 categories |
-| [awesome-claude-md](https://github.com/josix/awesome-claude-md) | CLAUDE.md examples | Annotated configs with scoring |
-| [AI Coding Agents Matrix](https://coding-agents-matrix.dev) | Technical comparison | Comparing 23+ alternatives |
+| [everything-claude-code](https://github.com/affaan-m/everything-claude-code) | Configuraciones de produccion (45k+ estrellas) | Configuracion rapida, patrones probados |
+| [claude-code-templates](https://github.com/davila7/claude-code-templates) | Distribucion (200+ templates) | Instalacion por CLI (17k estrellas) |
+| [anthropics/skills](https://github.com/anthropics/skills) | Skills oficiales de Anthropic (60K+ estrellas) | Documentos, diseno, templates de desarrollo |
+| [anthropics/claude-plugins-official](https://skills.sh/anthropics/claude-plugins-official) | Herramientas de desarrollo de plugins (3.1K instalaciones) | Auditoria de CLAUDE.md, descubrimiento de automatizacion |
+| [skills.sh](https://skills.sh/) | Marketplace de skills | Instalacion con un comando (Vercel Labs) |
+| [awesome-claude-code](https://github.com/hesreallyhim/awesome-claude-code) | Curacion | Descubrimiento de recursos |
+| [awesome-claude-skills](https://github.com/BehiSecc/awesome-claude-skills) | Taxonomia de skills | 62 skills en 12 categorias |
+| [awesome-claude-md](https://github.com/josix/awesome-claude-md) | Ejemplos de CLAUDE.md | Configuraciones anotadas con puntuacion |
+| [AI Coding Agents Matrix](https://coding-agents-matrix.dev) | Comparacion tecnica | Comparar 23+ alternativas |
 
-**Community**: 🇫🇷 [Dev With AI](https://www.devw.ai/) — 1500+ devs on Slack, meetups in Paris, Bordeaux, Lyon
+**Comunidad**: 🇫🇷 [Dev With AI](https://www.devw.ai/) -- 1500+ desarrolladores en Slack, meetups en Paris, Bordeaux, Lyon
 
-→ **[AI Ecosystem Guide](./guide/ai-ecosystem.md)** — Complete integration patterns with complementary AI tools
+→ **[Guia del ecosistema de IA](./guide/ai-ecosystem.md)** -- Patrones de integracion completos con herramientas de IA complementarias
 
 ---
 
-## 🛡️ Security
+## 🛡️ Seguridad
 
-**Comprehensive MCP security coverage** — the only guide with a threat intelligence database and production hardening workflows.
+**Cobertura de seguridad MCP completa** -- la unica guia con una base de datos de inteligencia de amenazas y flujos de trabajo de hardening en produccion.
 
-### Official Security Tools
+### Herramientas de seguridad oficiales
 
-| Tool | Purpose | Maintained By |
+| Herramienta | Proposito | Mantenida por |
 |------|---------|---------------|
-| [claude-code-security-review](https://github.com/anthropics/claude-code-security-review) | GitHub Action for automated security scanning | Anthropic (official) |
-| This Guide's Threat DB | Intelligence layer (24 CVEs, 655 malicious skills) | Community |
+| [claude-code-security-review](https://github.com/anthropics/claude-code-security-review) | GitHub Action para escaneo de seguridad automatizado | Anthropic (oficial) |
+| Base de datos de amenazas de esta guia | Capa de inteligencia (24 CVEs, 655 skills maliciosos) | Comunidad |
 
-**Workflow**: Use GitHub Action for automation → Consult Threat DB for threat intelligence.
+**Flujo de trabajo**: Usa la GitHub Action para automatizacion → Consulta la base de datos de amenazas para inteligencia de amenazas.
 
-### Threat Database
+### Base de datos de amenazas
 
-**24 CVE-mapped vulnerabilities** and **655 malicious skills** tracked in [`machine-readable/threat-db.yaml`](./machine-readable/threat-db.yaml):
+**24 vulnerabilidades mapeadas a CVEs** y **655 skills maliciosos** rastreados en [`machine-readable/threat-db.yaml`](./machine-readable/threat-db.yaml):
 
-| Threat Category | Count | Examples |
+| Categoria de amenaza | Cantidad | Ejemplos |
 |----------------|-------|----------|
-| **Code/Command Injection** | 5 CVEs | CLI bypass (CVE-2025-66032), child_process exec |
-| **Path Traversal & Access** | 4 CVEs | Symlink escape (CVE-2025-53109), prefix bypass |
-| **RCE & Prompt Hijacking** | 4 CVEs | MCP Inspector RCE (CVE-2025-49596), session hijack |
-| **SSRF & DNS Rebinding** | 4 CVEs | WebFetch SSRF (CVE-2026-24052), DNS rebinding |
-| **Data Leakage** | 1 CVE | Cross-client response leak (CVE-2026-25536) |
-| **Malicious Skills** | 341 patterns | Unicode injection, hidden instructions, auto-execute |
+| **Inyeccion de codigo/comandos** | 5 CVEs | Bypass de CLI (CVE-2025-66032), ejecucion de child_process |
+| **Travesia de rutas y acceso** | 4 CVEs | Escape por symlink (CVE-2025-53109), bypass de prefijo |
+| **RCE y secuestro de prompts** | 4 CVEs | RCE en MCP Inspector (CVE-2025-49596), secuestro de sesion |
+| **SSRF y DNS Rebinding** | 4 CVEs | SSRF en WebFetch (CVE-2026-24052), DNS rebinding |
+| **Fuga de datos** | 1 CVE | Fuga de respuesta cross-client (CVE-2026-25536) |
+| **Skills maliciosos** | 341 patrones | Inyeccion Unicode, instrucciones ocultas, auto-ejecucion |
 
-**Taxonomies**: 10 attack surfaces × 11 threat types × 8 impact levels
+**Taxonomias**: 10 superficies de ataque x 11 tipos de amenaza x 8 niveles de impacto
 
-### Hardening Resources
+### Recursos de hardening
 
-| Resource | Purpose | Time |
+| Recurso | Proposito | Tiempo |
 |----------|---------|------|
-| **[Security Hardening Guide](./guide/security-hardening.md)** | MCP vetting, injection defense, audit workflow | 25 min |
-| **[Data Privacy Guide](./guide/data-privacy.md)** | Retention policies (5yr → 30d → 0), GDPR compliance | 10 min |
-| **[Sandbox Isolation](./guide/sandbox-isolation.md)** | Docker sandboxes for untrusted MCP servers | 10 min |
-| **[Production Safety](./guide/production-safety.md)** | Infrastructure locks, port stability, DB safety | 20 min |
+| **[Guia de hardening de seguridad](./guide/security-hardening.md)** | Evaluacion de MCP, defensa contra inyecciones, flujo de trabajo de auditoria | 25 min |
+| **[Guia de privacidad de datos](./guide/data-privacy.md)** | Politicas de retencion (5 anos → 30 dias → 0), cumplimiento GDPR | 10 min |
+| **[Aislamiento en sandbox](./guide/sandbox-isolation.md)** | Sandboxes Docker para servidores MCP no confiables | 10 min |
+| **[Seguridad en produccion](./guide/production-safety.md)** | Bloqueos de infraestructura, estabilidad de puertos, seguridad de BD | 20 min |
 
-### Security Commands
+### Comandos de seguridad
 
 ```bash
-/security-check      # Quick scan config vs known threats (~30s)
-/security-audit      # Full 6-phase audit with score /100 (2-5min)
-/update-threat-db    # Research & update threat intelligence
-/audit-agents-skills # Quality audit with security checks
+/security-check      # Escaneo rapido de configuracion vs amenazas conocidas (~30s)
+/security-audit      # Auditoria completa de 6 fases con puntaje /100 (2-5min)
+/update-threat-db    # Investigar y actualizar inteligencia de amenazas
+/audit-agents-skills # Auditoria de calidad con verificaciones de seguridad
 ```
 
-### Security Hooks
+### Hooks de seguridad
 
-**30 production hooks** (bash + PowerShell) in [`examples/hooks/`](./examples/hooks/):
+**30 hooks de produccion** (bash + PowerShell) en [`examples/hooks/`](./examples/hooks/):
 
-| Hook | Purpose |
+| Hook | Proposito |
 |------|---------|
-| [dangerous-actions-blocker](./examples/hooks/bash/dangerous-actions-blocker.sh) | Block `rm -rf`, force-push, production ops |
-| [prompt-injection-detector](./examples/hooks/bash/prompt-injection-detector.sh) | Detect injection patterns in CLAUDE.md/prompts |
-| [unicode-injection-scanner](./examples/hooks/bash/unicode-injection-scanner.sh) | Detect hidden Unicode (zero-width, RTL override) |
-| [output-secrets-scanner](./examples/hooks/bash/output-secrets-scanner.sh) | Prevent API keys/tokens in Claude responses |
+| [dangerous-actions-blocker](./examples/hooks/bash/dangerous-actions-blocker.sh) | Bloquear `rm -rf`, force-push, operaciones en produccion |
+| [prompt-injection-detector](./examples/hooks/bash/prompt-injection-detector.sh) | Detectar patrones de inyeccion en CLAUDE.md/prompts |
+| [unicode-injection-scanner](./examples/hooks/bash/unicode-injection-scanner.sh) | Detectar Unicode oculto (zero-width, RTL override) |
+| [output-secrets-scanner](./examples/hooks/bash/output-secrets-scanner.sh) | Prevenir API keys/tokens en respuestas de Claude |
 
-**[Browse All Security Hooks →](./examples/hooks/)**
+**[Explorar todos los hooks de seguridad →](./examples/hooks/)**
 
-### MCP Vetting Workflow
+### Flujo de trabajo de evaluacion de MCP
 
-**Systematic evaluation before trusting MCP servers:**
+**Evaluacion sistematica antes de confiar en servidores MCP:**
 
-1. **Provenance**: GitHub verified, 100+ stars, active maintenance
-2. **Code Review**: Minimal privileges, no obfuscation, open-source
-3. **Permissions**: Whitelist-only filesystem access, network restrictions
-4. **Testing**: Isolated Docker sandbox first, monitor tool calls
-5. **Monitoring**: Session logs, error tracking, regular re-audits
+1. **Procedencia**: GitHub verificado, 100+ estrellas, mantenimiento activo
+2. **Revision de codigo**: Privilegios minimos, sin ofuscacion, codigo abierto
+3. **Permisos**: Acceso al sistema de archivos solo por whitelist, restricciones de red
+4. **Pruebas**: Sandbox Docker aislado primero, monitorear llamadas a herramientas
+5. **Monitoreo**: Logs de sesion, rastreo de errores, re-auditorias regulares
 
-**[Full MCP Security Workflow →](./guide/security-hardening.md#vetting-mcp-servers)**
+**[Flujo de trabajo completo de seguridad MCP →](./guide/security-hardening.md#vetting-mcp-servers)**
 
 ---
 
-## 📖 About
+## 📖 Acerca de
 
-This guide is the result of **6 months of daily practice** with Claude Code. The goal isn't to be exhaustive (the tool evolves too fast), but to share what works in production.
+Esta guia es el resultado de **6 meses de practica diaria** con Claude Code. El objetivo no es ser exhaustivo (la herramienta evoluciona demasiado rapido), sino compartir lo que funciona en produccion.
 
-**What you'll find:**
-- Patterns verified in production (not theory)
-- Trade-off explanations (not just "here's how to do it")
-- Security first (24 CVEs tracked)
-- Transparency on limitations (Claude Code isn't magic)
+**Lo que encontraras:**
+- Patrones verificados en produccion (no teoria)
+- Explicaciones de ventajas y desventajas (no solo "asi se hace")
+- Seguridad primero (24 CVEs rastreados)
+- Transparencia sobre limitaciones (Claude Code no es magia)
 
-**What you won't find:**
-- Definitive answers (tool is too new)
-- Universal configs (every project is different)
-- Marketing promises (zero bullshit)
+**Lo que no encontraras:**
+- Respuestas definitivas (la herramienta es demasiado nueva)
+- Configuraciones universales (cada proyecto es diferente)
+- Promesas de marketing (cero mentiras)
 
-Use this guide critically. Experiment. Share what works for you.
+Usa esta guia de forma critica. Experimenta. Comparte lo que funcione para ti.
 
-**Feedback welcome:** [GitHub Issues](https://github.com/FlorianBruniaux/claude-code-ultimate-guide/issues)
+**Comentarios bienvenidos:** [GitHub Issues](https://github.com/FlorianBruniaux/claude-code-ultimate-guide/issues)
 
-### About the Author
+### Acerca del autor
 
-**Florian Bruniaux** — Founding Engineer @ [Méthode Aristote](https://methode-aristote.fr) (EdTech + AI). 12 years in tech (Dev → Lead → EM → VP Eng → CTO). Current focus: Rust CLI tools, MCP servers, AI developer tooling.
+**Florian Bruniaux** -- Founding Engineer @ [Méthode Aristote](https://methode-aristote.fr) (EdTech + IA). 12 anos en tecnologia (Dev → Lead → EM → VP Eng → CTO). Enfoque actual: herramientas CLI en Rust, MCP servers, herramientas de desarrollo con IA.
 
-| Project | Description | Links |
+| Proyecto | Descripcion | Enlaces |
 |---------|-------------|-------|
-| **RTK** | CLI proxy — 60-90% LLM token reduction | [GitHub](https://github.com/rtk-ai/rtk) · [Site](https://www.rtk-ai.app/) |
-| **ccboard** | Real-time TUI/Web dashboard for Claude Code | [GitHub](https://github.com/FlorianBruniaux/ccboard) · [Demo](https://ccboard.bruniaux.com/) |
-| **Claude Cowork Guide** | 26 business workflows for non-coders | [GitHub](https://github.com/FlorianBruniaux/claude-cowork-guide) · [Site](https://cowork.bruniaux.com/) |
-| **cc-copilot-bridge** | Bridge between Claude Code & GitHub Copilot | [GitHub](https://github.com/FlorianBruniaux/cc-copilot-bridge) · [Site](https://ccbridge.bruniaux.com/) |
-| **Agent Academy** | MCP server for AI agent learning | [GitHub](https://github.com/FlorianBruniaux/agent-academy) |
-| **techmapper** | Tech stack mapping & visualization | [GitHub](https://github.com/FlorianBruniaux/techmapper) |
+| **RTK** | Proxy CLI -- 60-90% reduccion de tokens LLM | [GitHub](https://github.com/rtk-ai/rtk) · [Sitio](https://www.rtk-ai.app/) |
+| **ccboard** | Dashboard TUI/Web en tiempo real para Claude Code | [GitHub](https://github.com/FlorianBruniaux/ccboard) · [Demo](https://ccboard.bruniaux.com/) |
+| **Claude Cowork Guide** | 26 flujos de trabajo de negocios para no programadores | [GitHub](https://github.com/FlorianBruniaux/claude-cowork-guide) · [Sitio](https://cowork.bruniaux.com/) |
+| **cc-copilot-bridge** | Puente entre Claude Code y GitHub Copilot | [GitHub](https://github.com/FlorianBruniaux/cc-copilot-bridge) · [Sitio](https://ccbridge.bruniaux.com/) |
+| **Agent Academy** | MCP server para aprendizaje de agentes de IA | [GitHub](https://github.com/FlorianBruniaux/agent-academy) |
+| **techmapper** | Mapeo y visualizacion de stack tecnologico | [GitHub](https://github.com/FlorianBruniaux/techmapper) |
 
 [GitHub](https://github.com/FlorianBruniaux) · [LinkedIn](https://www.linkedin.com/in/florian-bruniaux-43408b83/) · [Portfolio](https://florian.bruniaux.com/)
 
 ---
 
-## 📚 What's Inside
+## 📚 Que incluye
 
-### Core Documentation
+### Documentacion principal
 
-| File | Purpose | Time |
+| Archivo | Proposito | Tiempo |
 |------|---------|------|
-| **[Ultimate Guide](./guide/ultimate-guide.md)** | Complete reference (20K+ lines), 10 sections | 30-40h (full) • Most consult sections |
-| **[Cheat Sheet](./guide/cheatsheet.md)** | 1-page printable reference | 5 min |
-| **[Visual Reference](./guide/visual-reference.md)** | 20 ASCII diagrams for key concepts | 5 min |
-| **[Architecture](./guide/architecture.md)** | How Claude Code works internally | 25 min |
-| **[Methodologies](./guide/methodologies.md)** | TDD, SDD, BDD reference | 20 min |
-| **[Workflows](./guide/workflows/)** | Practical guides (TDD, Plan-Driven, Task Management) | 30 min |
-| **[Data Privacy](./guide/data-privacy.md)** | Retention & compliance | 10 min |
-| **[Security Hardening](./guide/security-hardening.md)** | MCP vetting, injection defense | 25 min |
-| **[Sandbox Isolation](./guide/sandbox-isolation.md)** | Docker Sandboxes, cloud alternatives, safe autonomy | 10 min |
-| **[Production Safety](./guide/production-safety.md)** | Port stability, DB safety, infrastructure lock | 20 min |
-| **[DevOps & SRE](./guide/devops-sre.md)** | FIRE framework, K8s troubleshooting, incident response | 30 min |
-| **[AI Ecosystem](./guide/ai-ecosystem.md)** | Complementary AI tools & integration patterns | 20 min |
-| **[AI Traceability](./guide/ai-traceability.md)** | Code attribution & provenance tracking | 15 min |
-| **[Search Tools Cheatsheet](./guide/search-tools-cheatsheet.md)** | Grep, Serena, ast-grep, grepai comparison | 5 min |
-| **[Learning with AI](./guide/learning-with-ai.md)** | Use AI without becoming dependent | 15 min |
-| **[Claude Code Releases](./guide/claude-code-releases.md)** | Official release history | 10 min |
+| **[Ultimate Guide](./guide/ultimate-guide.md)** | Referencia completa (20K+ lineas), 10 secciones | 30-40h (completa) · La mayoria consulta secciones |
+| **[Cheat Sheet](./guide/cheatsheet.md)** | Referencia imprimible de 1 pagina | 5 min |
+| **[Referencia visual](./guide/visual-reference.md)** | 20 diagramas ASCII para conceptos clave | 5 min |
+| **[Arquitectura](./guide/architecture.md)** | Como funciona Claude Code internamente | 25 min |
+| **[Metodologias](./guide/methodologies.md)** | Referencia TDD, SDD, BDD | 20 min |
+| **[Flujos de trabajo](./guide/workflows/)** | Guias practicas (TDD, Plan-Driven, gestion de tareas) | 30 min |
+| **[Privacidad de datos](./guide/data-privacy.md)** | Retencion y cumplimiento | 10 min |
+| **[Hardening de seguridad](./guide/security-hardening.md)** | Evaluacion de MCP, defensa contra inyecciones | 25 min |
+| **[Aislamiento en sandbox](./guide/sandbox-isolation.md)** | Docker Sandboxes, alternativas en la nube, autonomia segura | 10 min |
+| **[Seguridad en produccion](./guide/production-safety.md)** | Estabilidad de puertos, seguridad de BD, bloqueo de infraestructura | 20 min |
+| **[DevOps & SRE](./guide/devops-sre.md)** | Framework FIRE, troubleshooting de K8s, respuesta a incidentes | 30 min |
+| **[Ecosistema de IA](./guide/ai-ecosystem.md)** | Herramientas de IA complementarias y patrones de integracion | 20 min |
+| **[Trazabilidad de IA](./guide/ai-traceability.md)** | Atribucion de codigo y rastreo de procedencia | 15 min |
+| **[Cheatsheet de herramientas de busqueda](./guide/search-tools-cheatsheet.md)** | Comparacion de Grep, Serena, ast-grep, grepai | 5 min |
+| **[Aprender con IA](./guide/learning-with-ai.md)** | Usa IA sin volverte dependiente | 15 min |
+| **[Releases de Claude Code](./guide/claude-code-releases.md)** | Historial oficial de releases | 10 min |
 
 <details>
-<summary><strong>Examples Library</strong> (176 templates)</summary>
+<summary><strong>Biblioteca de ejemplos</strong> (176 templates)</summary>
 
 **Agents** (6): [code-reviewer](./examples/agents/code-reviewer.md), [test-writer](./examples/agents/test-writer.md), [security-auditor](./examples/agents/security-auditor.md), [refactoring-specialist](./examples/agents/refactoring-specialist.md), [output-evaluator](./examples/agents/output-evaluator.md), [devops-sre](./examples/agents/devops-sre.md) ⭐
 
 **Slash Commands** (26): [/pr](./examples/commands/pr.md), [/commit](./examples/commands/commit.md), [/release-notes](./examples/commands/release-notes.md), [/diagnose](./examples/commands/diagnose.md), [/security](./examples/commands/security.md), [/security-check](./examples/commands/security-check.md) **, [/security-audit](./examples/commands/security-audit.md) **, [/update-threat-db](./examples/commands/update-threat-db.md) **, [/refactor](./examples/commands/refactor.md), [/explain](./examples/commands/explain.md), [/optimize](./examples/commands/optimize.md), [/ship](./examples/commands/ship.md)...
 
-**Security Hooks** (31): [dangerous-actions-blocker](./examples/hooks/bash/dangerous-actions-blocker.sh), [prompt-injection-detector](./examples/hooks/bash/prompt-injection-detector.sh), [unicode-injection-scanner](./examples/hooks/bash/unicode-injection-scanner.sh), [output-secrets-scanner](./examples/hooks/bash/output-secrets-scanner.sh)...
+**Hooks de seguridad** (31): [dangerous-actions-blocker](./examples/hooks/bash/dangerous-actions-blocker.sh), [prompt-injection-detector](./examples/hooks/bash/prompt-injection-detector.sh), [unicode-injection-scanner](./examples/hooks/bash/unicode-injection-scanner.sh), [output-secrets-scanner](./examples/hooks/bash/output-secrets-scanner.sh)...
 
-**Skills** (1): [Claudeception](https://github.com/blader/Claudeception) — Meta-skill that auto-generates skills from session discoveries ⭐
+**Skills** (1): [Claudeception](https://github.com/blader/Claudeception) -- Meta-skill que auto-genera skills a partir de descubrimientos de sesion ⭐
 
-**Plugins** (1): [SE-CoVe](./examples/plugins/se-cove.md) — Chain-of-Verification for independent code review (Meta AI, ACL 2024)
+**Plugins** (1): [SE-CoVe](./examples/plugins/se-cove.md) -- Chain-of-Verification para revision de codigo independiente (Meta AI, ACL 2024)
 
-**Utility Scripts**: [session-search.sh](./examples/scripts/session-search.sh), [audit-scan.sh](./examples/scripts/audit-scan.sh)
+**Scripts utilitarios**: [session-search.sh](./examples/scripts/session-search.sh), [audit-scan.sh](./examples/scripts/audit-scan.sh)
 
 **GitHub Actions**: [claude-pr-auto-review.yml](./examples/github-actions/claude-pr-auto-review.yml), [claude-security-review.yml](./examples/github-actions/claude-security-review.yml), [claude-issue-triage.yml](./examples/github-actions/claude-issue-triage.yml)
 
-**Integrations** (1): [Agent Vibes TTS](./examples/integrations/agent-vibes/) - Text-to-speech narration for Claude Code responses
+**Integraciones** (1): [Agent Vibes TTS](./examples/integrations/agent-vibes/) - Narracion texto a voz para respuestas de Claude Code
 
-**[Browse Complete Catalog](./examples/README.md)** | **[Interactive Catalog](./examples/index.html)**
+**[Explorar catalogo completo](./examples/README.md)** | **[Catalogo interactivo](./examples/index.html)**
 
 </details>
 
 <details>
-<summary><strong>Knowledge Quiz</strong> (274 questions)</summary>
+<summary><strong>Quiz de conocimiento</strong> (274 preguntas)</summary>
 
-Test your Claude Code knowledge with an interactive CLI quiz covering all guide sections.
+Pon a prueba tu conocimiento de Claude Code con un quiz interactivo por CLI que cubre todas las secciones de la guia.
 
 ```bash
 cd quiz && npm install && npm start
 ```
 
-**Features**: 4 profiles (Junior/Senior/Power User/PM), 10 topic categories, immediate feedback with doc links, score tracking with weak area identification.
+**Caracteristicas**: 4 perfiles (Junior/Senior/Power User/PM), 10 categorias de temas, feedback inmediato con links a la documentacion, seguimiento de puntaje con identificacion de areas debiles.
 
-**[Quiz Documentation](./quiz/README.md)** | **[Contribute Questions](./quiz/templates/question-template.yaml)**
+**[Documentacion del quiz](./quiz/README.md)** | **[Contribuir preguntas](./quiz/templates/question-template.yaml)**
 
 </details>
 
 <details>
-<summary><strong>Resource Evaluations</strong> (115 assessments)</summary>
+<summary><strong>Evaluaciones de recursos</strong> (115 evaluaciones)</summary>
 
-Systematic evaluation of external resources (tools, methodologies, articles) before integration into the guide.
+Evaluacion sistematica de recursos externos (herramientas, metodologias, articulos) antes de su integracion en la guia.
 
-**Methodology**: 5-point scoring system (Critical → Low) with technical review and challenge phase for objectivity.
+**Metodologia**: Sistema de puntuacion de 5 puntos (Critico → Bajo) con revision tecnica y fase de desafio para objetividad.
 
-**Evaluations**: GSD methodology, Worktrunk, Boris Cowork video, AST-grep, ClawdBot analysis, and more.
+**Evaluaciones**: Metodologia GSD, Worktrunk, video de Boris Cowork, AST-grep, analisis de ClawdBot, y mas.
 
-**[Browse Evaluations](./docs/resource-evaluations/)** | **[Evaluation Methodology](./docs/resource-evaluations/README.md)**
+**[Explorar evaluaciones](./docs/resource-evaluations/)** | **[Metodologia de evaluacion](./docs/resource-evaluations/README.md)**
 
 </details>
 
 ---
 
-## 🤝 Contributing
+## 🤝 Contribuir
 
-We welcome:
-- ✅ Corrections and clarifications
-- ✅ New quiz questions
-- ✅ Methodologies and workflows
-- ✅ Resource evaluations (see [process](./docs/resource-evaluations/README.md))
-- ✅ Educational content improvements
+Damos la bienvenida a:
+- ✅ Correcciones y aclaraciones
+- ✅ Nuevas preguntas para el quiz
+- ✅ Metodologias y flujos de trabajo
+- ✅ Evaluaciones de recursos (consulta el [proceso](./docs/resource-evaluations/README.md))
+- ✅ Mejoras en el contenido educativo
 
-See [CONTRIBUTING.md](./CONTRIBUTING.md) for guidelines.
+Consulta [CONTRIBUTING.md](./CONTRIBUTING.md) para las pautas.
 
-**Ways to Help**: Star the repo • Report issues • Submit PRs • Share workflows in [Discussions](../../discussions)
-
----
-
-## 📄 License & Support
-
-**Guide**: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) — Educational content is open for reuse with attribution.
-
-**Templates**: [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) — Copy-paste freely, no attribution needed.
-
-**Author**: [Florian BRUNIAUX](https://github.com/FlorianBruniaux) | Founding Engineer [@Méthode Aristote](https://methode-aristote.fr)
-
-**Stay Updated**: [Watch releases](../../releases) | [Discussions](../../discussions) | [Connect on LinkedIn](https://www.linkedin.com/in/florian-bruniaux-43408b83/)
+**Formas de ayudar**: Dale estrella al repo · Reporta problemas · Envia PRs · Comparte flujos de trabajo en las [Discusiones](../../discussions)
 
 ---
 
-## 📚 Further Reading
+## 📄 Licencia y soporte
 
-### This Guide
-- **[CHANGELOG](./CHANGELOG.md)** — Guide version history (what's new in each release)
-- [Claude Code Releases](./guide/claude-code-releases.md) — Official Claude Code release tracking
+**Guia**: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) -- El contenido educativo esta abierto para reutilizacion con atribucion.
 
-### Official Resources
-- [Claude Code CLI](https://code.claude.com) — Official website
-- [Documentation](https://code.claude.com/docs) — Official docs
-- [Anthropic CHANGELOG](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md) — Official Claude Code changelog
-- [GitHub Issues](https://github.com/anthropics/claude-code/issues) — Bug reports & feature requests
+**Templates**: [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) -- Copia y pega libremente, sin necesidad de atribucion.
 
-### Research & Industry Reports
+**Autor**: [Florian BRUNIAUX](https://github.com/FlorianBruniaux) | Founding Engineer [@Méthode Aristote](https://methode-aristote.fr)
+
+**Mantente actualizado**: [Sigue los releases](../../releases) | [Discusiones](../../discussions) | [Conecta en LinkedIn](https://www.linkedin.com/in/florian-bruniaux-43408b83/)
+
+---
+
+## 📚 Lectura adicional
+
+### Esta guia
+- **[CHANGELOG](./CHANGELOG.md)** -- Historial de versiones de la guia (que hay de nuevo en cada release)
+- [Releases de Claude Code](./guide/claude-code-releases.md) -- Rastreo de releases oficiales de Claude Code
+
+### Recursos oficiales
+- [Claude Code CLI](https://code.claude.com) -- Sitio web oficial
+- [Documentacion](https://code.claude.com/docs) -- Documentacion oficial
+- [CHANGELOG de Anthropic](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md) -- Changelog oficial de Claude Code
+- [GitHub Issues](https://github.com/anthropics/claude-code/issues) -- Reportes de bugs y solicitudes de funciones
+
+### Investigacion e informes de la industria
 
 - **[2026 Agentic Coding Trends Report](https://resources.anthropic.com/hubfs/2026%20Agentic%20Coding%20Trends%20Report.pdf)** (Anthropic, Feb 2026)
-  - 8 trends prospectifs (foundation/capability/impact)
-  - Case studies: Fountain (50% faster), Rakuten (7h autonomous), CRED (2x speed), TELUS (500K hours saved)
-  - Research data: 60% AI usage, 0-20% full delegation, 67% more PRs merged/day
-  - **Evaluation**: [`docs/resource-evaluations/anthropic-2026-agentic-coding-trends.md`](docs/resource-evaluations/anthropic-2026-agentic-coding-trends.md) (score 4/5)
-  - **Integration**: Diffused across sections 9.17 (Multi-Instance ROI), 9.20 (Agent Teams adoption), 9.11 (Enterprise Anti-Patterns), Section 9 intro
+  - 8 tendencias prospectivas (foundation/capability/impact)
+  - Casos de estudio: Fountain (50% mas rapido), Rakuten (7h autonomo), CRED (2x velocidad), TELUS (500K horas ahorradas)
+  - Datos de investigacion: 60% uso de IA, 0-20% delegacion completa, 67% mas PRs fusionados/dia
+  - **Evaluacion**: [`docs/resource-evaluations/anthropic-2026-agentic-coding-trends.md`](docs/resource-evaluations/anthropic-2026-agentic-coding-trends.md) (puntaje 4/5)
+  - **Integracion**: Difundido en las secciones 9.17 (Multi-Instance ROI), 9.20 (adopcion de Agent Teams), 9.11 (Enterprise Anti-Patterns), introduccion de la Seccion 9
 
 - **[AI Fluency Index](https://www.anthropic.com/research/AI-fluency-index)** (Anthropic, Feb 23, 2026)
-  - Research on 9,830 Claude.ai conversations: iteration multiplies fluency behaviors 2× (2.67 vs 1.33)
-  - **Artifact Paradox**: polished outputs (code, files) reduce critical evaluation — −5.2pp missing context, −3.7pp fact-checking, −3.1pp reasoning challenge
-  - Only 30% of users set collaboration terms explicitly — CLAUDE.md addresses this structurally
-  - **Evaluation**: [`docs/resource-evaluations/2026-02-23-anthropic-ai-fluency-index.md`](docs/resource-evaluations/2026-02-23-anthropic-ai-fluency-index.md) (score 4/5)
-  - **Integration**: 3 callouts in §2.3 (plan review), §3.1 (CLAUDE.md), §9.11 (Artifact Paradox) + [diagram](./guide/diagrams/06-development-workflows.md#ai-fluency--high-vs-low-fluency-paths)
+  - Investigacion sobre 9,830 conversaciones de Claude.ai: la iteracion multiplica los comportamientos de fluidez 2x (2.67 vs 1.33)
+  - **Paradoja del artefacto**: las salidas pulidas (codigo, archivos) reducen la evaluacion critica -- -5.2pp contexto faltante, -3.7pp verificacion de hechos, -3.1pp cuestionamiento del razonamiento
+  - Solo el 30% de los usuarios establecen terminos de colaboracion explicitamente -- CLAUDE.md aborda esto estructuralmente
+  - **Evaluacion**: [`docs/resource-evaluations/2026-02-23-anthropic-ai-fluency-index.md`](docs/resource-evaluations/2026-02-23-anthropic-ai-fluency-index.md) (puntaje 4/5)
+  - **Integracion**: 3 callouts en §2.3 (revision de plan), §3.1 (CLAUDE.md), §9.11 (Paradoja del artefacto) + [diagrama](./guide/diagrams/06-development-workflows.md#ai-fluency--high-vs-low-fluency-paths)
 
-- **[Outcome Engineering — o16g Manifesto](https://o16g.com/)** (Cory Ondrejka, Feb 2026)
-  - 16 principles for shifting from "software engineering" to "outcome engineering"
-  - Author: CTO Onebrief, co-creator Second Life, ex-VP Google/Meta
-  - Cultural positioning: numeronym naming (o16g like i18n, k8s), Honeycomb endorsement
-  - **Status**: Emerging — on [watch list](./docs/resource-evaluations/watch-list.md) for community adoption tracking
+- **[Outcome Engineering -- o16g Manifesto](https://o16g.com/)** (Cory Ondrejka, Feb 2026)
+  - 16 principios para pasar de "ingenieria de software" a "ingenieria de resultados"
+  - Autor: CTO Onebrief, co-creador de Second Life, ex-VP Google/Meta
+  - Posicionamiento cultural: nomenclatura con numeronimo (o16g como i18n, k8s), respaldo de Honeycomb
+  - **Estado**: Emergente -- en la [lista de seguimiento](./docs/resource-evaluations/watch-list.md) para rastreo de adopcion comunitaria
 
-### Community Resources
-- [everything-claude-code](https://github.com/affaan-m/everything-claude-code) — Production configs (45k+⭐)
-- [awesome-claude-code](https://github.com/hesreallyhim/awesome-claude-code) — Curated links
-- [SuperClaude Framework](https://github.com/SuperClaude-Org/SuperClaude_Framework) — Behavioral modes
+### Recursos de la comunidad
+- [everything-claude-code](https://github.com/affaan-m/everything-claude-code) -- Configuraciones de produccion (45k+⭐)
+- [awesome-claude-code](https://github.com/hesreallyhim/awesome-claude-code) -- Links curados
+- [SuperClaude Framework](https://github.com/SuperClaude-Org/SuperClaude_Framework) -- Modos de comportamiento
 
-### Tools
-- [Ask Zread](https://zread.ai/FlorianBruniaux/claude-code-ultimate-guide) — Ask questions about this guide
-- [Interactive Quiz](./quiz/) — 274 questions
-- [Landing Site](https://florianbruniaux.github.io/claude-code-ultimate-guide-landing/) — Visual navigation
+### Herramientas
+- [Ask Zread](https://zread.ai/FlorianBruniaux/claude-code-ultimate-guide) -- Haz preguntas sobre esta guia
+- [Quiz interactivo](./quiz/) -- 274 preguntas
+- [Sitio de navegacion](https://florianbruniaux.github.io/claude-code-ultimate-guide-landing/) -- Navegacion visual
 
 ---
 
-*Version 3.32.2 | Updated daily · Mar 9, 2026 | Crafted with Claude*
+*Version 3.32.2 | Actualizada diariamente · Mar 9, 2026 | Creada con Claude*
 
 <!-- SEO Keywords -->
 <!-- claude code, claude code tutorial, anthropic cli, ai coding assistant, claude code mcp,

@@ -1,73 +1,73 @@
-# Resource Evaluation: dclaude — Dockerized Claude Code Wrapper
+# Evaluación de Recurso: dclaude — Wrapper Dockerizado de Claude Code
 
-| Field | Value |
+| Campo | Valor |
 |-------|-------|
-| **Resource** | [github.com/jedi4ever/dclaude](https://github.com/jedi4ever/dclaude) + [LinkedIn post](https://www.linkedin.com/posts/patrickdebois_github-jedi4everdclaude-activity-7423577213188562944-jUE_) |
-| **Type** | Open-source tool (bash script) |
-| **Author** | Patrick Debois ("father of DevOps", creator of DevOpsDays 2009, co-author DevOps Handbook) |
-| **Published** | 2026-02-01 |
-| **Score** | **2/5** (Marginal) |
-| **Action** | Footnote in `guide/sandbox-isolation.md` (Limitations subsection) |
+| **Recurso** | [github.com/jedi4ever/dclaude](https://github.com/jedi4ever/dclaude) + [Publicación en LinkedIn](https://www.linkedin.com/posts/patrickdebois_github-jedi4everdclaude-activity-7423577213188562944-jUE_) |
+| **Tipo** | Herramienta open-source (script bash) |
+| **Autor** | Patrick Debois ("padre de DevOps", creador de DevOpsDays 2009, coautor de DevOps Handbook) |
+| **Publicado** | 2026-02-01 |
+| **Puntuación** | **2/5** (Marginal) |
+| **Acción** | Nota al pie en `guide/sandbox-isolation.md` (subsección de Limitaciones) |
 
 ---
 
-## Summary
+## Resumen
 
-1. **dclaude** is a single-file bash script wrapping Claude Code CLI inside a standard Docker container for filesystem isolation. Drop-in replacement: all Claude CLI flags forwarded.
-2. **Primary motivation**: Claude Code can navigate entire filesystems, including other git worktree branches, risking accidental edits to production code. dclaude restricts visibility to mounted directories only.
-3. **Features**: SSH agent forwarding, GPG signing, Docker-in-Docker (via host socket), automatic port mapping with URL rewriting, persistent named containers, GitHub token forwarding, `.env` auto-loading.
-4. **Installation**: Single `curl` download, auto-builds Docker image on first run. Requires Docker Engine only (no Docker Desktop).
-5. **Security model**: Standard container isolation (not microVM). Mounts host Docker socket (`/var/run/docker.sock`), `~/.ssh`, `~/.gnupg` into container — expands attack surface vs. Docker Sandboxes' private daemon approach.
+1. **dclaude** es un script bash de un solo archivo que envuelve el CLI de Claude Code dentro de un contenedor Docker estándar para aislamiento del sistema de archivos. Reemplazo directo: todas las opciones del CLI de Claude se reenvían.
+2. **Motivación principal**: Claude Code puede navegar por sistemas de archivos completos, incluyendo otras ramas de git worktree, arriesgando ediciones accidentales al código de producción. dclaude restringe la visibilidad únicamente a los directorios montados.
+3. **Características**: Reenvío de SSH agent, firma GPG, Docker-in-Docker (vía socket del host), mapeo automático de puertos con reescritura de URLs, contenedores con nombre persistentes, reenvío de tokens de GitHub, carga automática de `.env`.
+4. **Instalación**: Descarga única con `curl`, construye la imagen Docker automáticamente en la primera ejecución. Requiere solo Docker Engine (no Docker Desktop).
+5. **Modelo de seguridad**: Aislamiento por contenedor estándar (no microVM). Monta el socket Docker del host (`/var/run/docker.sock`), `~/.ssh`, `~/.gnupg` dentro del contenedor — amplía la superficie de ataque en comparación con el enfoque de daemon privado de Docker Sandboxes.
 
-## Gap Analysis
+## Análisis de Brechas
 
-| Topic | Guide status | dclaude adds |
-|-------|-------------|--------------|
-| Sandbox isolation | ✅ Comprehensive (`sandbox-isolation.md`, 6 solutions) | Nothing new |
-| Linux + Docker Engine | ⚠️ Gap documented (line 224) but no workaround | ✅ Fills gap |
-| Worktree isolation use case | ❌ Not explicitly motivated | ✅ Explicit motivation |
-| SSH/GPG forwarding in sandbox | ❌ Not covered | ✅ Built-in (but ⚠️ security tradeoff) |
+| Tema | Estado en la guía | Lo que agrega dclaude |
+|------|-------------------|----------------------|
+| Aislamiento en sandbox | ✅ Completo (`sandbox-isolation.md`, 6 soluciones) | Nada nuevo |
+| Linux + Docker Engine | ⚠️ Brecha documentada (línea 224) pero sin solución alternativa | ✅ Cubre la brecha |
+| Caso de uso de aislamiento de worktree | ❌ No motivado explícitamente | ✅ Motivación explícita |
+| Reenvío de SSH/GPG en sandbox | ❌ No cubierto | ✅ Integrado (pero ⚠️ compromiso de seguridad) |
 
-## Score Justification
+## Justificación de la Puntuación
 
-**2/5 (Marginal)** because:
+**2/5 (Marginal)** porque:
 
-- The guide already covers Docker Sandboxes (official, microVM isolation) plus 5 alternatives — no material gap
-- dclaude uses standard containers, not microVMs — weaker isolation than Docker Sandboxes. The guide's own anti-patterns (line 377) warn: "Assuming containers = VMs"
-- Host Docker socket mount means containerized Claude can control the host Docker daemon — opposite of Docker Sandboxes' private daemon
-- Single-maintainer bash script with no lifecycle guarantees
-- However: works on Linux with Docker Engine (real gap), and Patrick Debois's standing in the DevOps community gives credibility
+- La guía ya cubre Docker Sandboxes (oficial, aislamiento con microVM) más 5 alternativas — sin brecha material
+- dclaude usa contenedores estándar, no microVMs — aislamiento más débil que Docker Sandboxes. Los propios anti-patrones de la guía (línea 377) advierten: "Asumir que contenedores = VMs"
+- El montaje del socket Docker del host significa que Claude dentro del contenedor puede controlar el daemon Docker del host — lo opuesto al daemon privado de Docker Sandboxes
+- Script bash de un solo mantenedor sin garantías de ciclo de vida
+- Sin embargo: funciona en Linux con Docker Engine (brecha real), y la posición de Patrick Debois en la comunidad DevOps le da credibilidad
 
-**Why not 3/5**: Weaker security model and narrow differentiator (Linux-only gap) don't warrant a dedicated section. The guide documents the Linux limitation already.
+**¿Por qué no 3/5?**: El modelo de seguridad más débil y el diferenciador limitado (brecha solo para Linux) no justifican una sección dedicada. La guía ya documenta la limitación de Linux.
 
-**Why not 1/5**: Fills a legitimate gap for Linux Docker Engine users. Debois's contribution merits acknowledgment.
+**¿Por qué no 1/5?**: Cubre una brecha legítima para usuarios de Linux con Docker Engine. La contribución de Debois merece reconocimiento.
 
-## Challenge (technical-writer)
+## Cuestionamiento (technical-writer)
 
-The technical-writer agent confirmed the 2/5 score with additional analysis:
+El agente technical-writer confirmó la puntuación de 2/5 con análisis adicional:
 
-- **Security under-analyzed**: Host Docker socket mount is a material concern, not just "weaker isolation"
-- **Debois credibility understated**: He coined "DevOps" — not just "a known figure"
-- **Drop-in claim unverified**: Edge cases (MCP servers, `--resume`, session persistence) likely have friction
-- **Placement recommendation refined**: Footnote in Limitations subsection (line 225), NOT in comparison matrix
-- **Risk of non-integration**: Minimal — no reader fails to find a sandbox solution without dclaude
+- **Seguridad sub-analizada**: El montaje del socket Docker del host es una preocupación material, no solo "aislamiento más débil"
+- **Credibilidad de Debois subestimada**: Él acuñó el término "DevOps" — no es solo "una figura conocida"
+- **Afirmación de reemplazo directo no verificada**: Los casos límite (servidores MCP, `--resume`, persistencia de sesión) probablemente tienen fricción
+- **Recomendación de ubicación refinada**: Nota al pie en la subsección de Limitaciones (línea 225), NO en la matriz comparativa
+- **Riesgo de no integración**: Mínimo — ningún lector deja de encontrar una solución de sandbox sin dclaude
 
-## Fact-Check
+## Verificación de Datos
 
-| Claim | Status | Source |
-|-------|--------|--------|
-| Author: Patrick Debois | ✅ | LinkedIn profile (17.5K followers) |
-| Debois = "father of DevOps" | ✅ | Multiple sources (New Relic, DEV Community, jedi.be) |
-| GitHub: jedi4ever | ✅ | Matches jedi.be domain |
-| Drop-in replacement for claude CLI | ⚠️ | Claimed by README, not independently tested |
-| Single-file install via curl | ✅ | GitHub README |
-| SSH/GPG/Docker-in-Docker support | ✅ | GitHub README |
-| Auto-builds Docker image | ✅ | GitHub README |
-| Persistent container mode | ✅ | GitHub README |
-| 60 likes, 7 comments (LinkedIn) | ✅ | LinkedIn post (snapshot at fetch time) |
+| Afirmación | Estado | Fuente |
+|------------|--------|--------|
+| Autor: Patrick Debois | ✅ | Perfil de LinkedIn (17.5K seguidores) |
+| Debois = "padre de DevOps" | ✅ | Múltiples fuentes (New Relic, DEV Community, jedi.be) |
+| GitHub: jedi4ever | ✅ | Coincide con el dominio jedi.be |
+| Reemplazo directo del CLI de claude | ⚠️ | Afirmado por el README, no probado independientemente |
+| Instalación de un solo archivo vía curl | ✅ | README de GitHub |
+| Soporte para SSH/GPG/Docker-in-Docker | ✅ | README de GitHub |
+| Construcción automática de imagen Docker | ✅ | README de GitHub |
+| Modo de contenedor persistente | ✅ | README de GitHub |
+| 60 likes, 7 comentarios (LinkedIn) | ✅ | Publicación de LinkedIn (captura al momento de obtención) |
 
-## Integration Applied
+## Integración Aplicada
 
-- `guide/sandbox-isolation.md` line 225 — Footnote mention in Limitations subsection with security tradeoff note
-- `docs/resource-evaluations/dclaude-docker-wrapper.md` — This file
-- `docs/resource-evaluations/README.md` — Index entry added
+- `guide/sandbox-isolation.md` línea 225 — Mención en nota al pie en la subsección de Limitaciones con nota sobre el compromiso de seguridad
+- `docs/resource-evaluations/dclaude-docker-wrapper.md` — Este archivo
+- `docs/resource-evaluations/README.md` — Entrada de índice agregada

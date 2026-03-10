@@ -1,75 +1,75 @@
 ---
-title: "Design-to-Code Workflow with Figma MCP"
-description: "Automated design system implementation using Figma MCP Server for 1:1 design-code parity"
+title: "Flujo de Trabajo Design-to-Code con Figma MCP"
+description: "Implementación automatizada de sistemas de diseño usando Figma MCP Server para paridad 1:1 entre diseño y código"
 tags: [workflow, mcp, integration]
 ---
 
-# Design-to-Code Workflow with Figma MCP
+# Flujo de Trabajo Design-to-Code con Figma MCP
 
-> **Confidence**: Tier 2 — Based on documented production case studies (Parallel HQ, builder.io), MCP server specifications, and community workflows.
+> **Confianza**: Nivel 2 — Basado en casos de estudio documentados en producción (Parallel HQ, builder.io), especificaciones de servidores MCP y flujos de trabajo de la comunidad.
 
-Automated design system implementation using Figma MCP Server enables Product Designers to hand off production-ready specifications to Claude Code, which implements components maintaining 1:1 design-code parity.
+La implementación automatizada de sistemas de diseño usando Figma MCP Server permite a los Product Designers entregar especificaciones listas para producción a Claude Code, que implementa componentes manteniendo paridad 1:1 entre diseño y código.
 
 ---
 
-## Table of Contents
+## Tabla de Contenidos
 
 1. [TL;DR](#tldr)
-2. [Documented Impact](#documented-impact)
-3. [Architecture Overview](#architecture-overview)
-4. [3-Tier Token Hierarchy](#3-tier-token-hierarchy)
-5. [Prerequisites](#prerequisites)
-6. [Core Workflows](#core-workflows)
-7. [Code Connect Setup](#code-connect-setup)
-8. [Example Prompts](#example-prompts)
-9. [Team Adoption Patterns](#team-adoption-patterns)
-10. [Anti-Patterns](#anti-patterns)
-11. [Implementation Roadmap](#implementation-roadmap)
-12. [Resources](#resources)
+2. [Impacto Documentado](#impacto-documentado)
+3. [Visión General de la Arquitectura](#visión-general-de-la-arquitectura)
+4. [Jerarquía de Tokens en 3 Niveles](#jerarquía-de-tokens-en-3-niveles)
+5. [Prerrequisitos](#prerrequisitos)
+6. [Flujos de Trabajo Principales](#flujos-de-trabajo-principales)
+7. [Configuración de Code Connect](#configuración-de-code-connect)
+8. [Prompts de Ejemplo](#prompts-de-ejemplo)
+9. [Patrones de Adopción en Equipos](#patrones-de-adopción-en-equipos)
+10. [Anti-Patrones](#anti-patrones)
+11. [Hoja de Ruta de Implementación](#hoja-de-ruta-de-implementación)
+12. [Recursos](#recursos)
 
 ---
 
 ## TL;DR
 
 ```
-Designer (Figma Make) → Export (Figma Design) → Claude (Figma MCP) → Production Code
+Designer (Figma Make) → Exportar (Figma Design) → Claude (Figma MCP) → Código de Producción
 
-Key insight: Design system = source of truth
-Claude consumes tokens/components directly from Figma
-Implementation maintains design parity automatically
+Idea clave: Sistema de diseño = fuente de verdad
+Claude consume tokens/componentes directamente desde Figma
+La implementación mantiene la paridad de diseño automáticamente
 ```
 
 ---
 
-## Documented Impact
+## Impacto Documentado
 
-Based on production case studies from January 2026:
+Basado en casos de estudio en producción de enero 2026:
 
-| Metric | Improvement | Source |
-|--------|-------------|--------|
-| Design inconsistencies | 62% reduction | Parallel HQ study |
-| Workflow efficiency | 78% improvement | builder.io case study |
-| Engineering time saved | 75 days (6 months) | Parallel HQ production data |
-| Time-to-market | 56% reduction | Multi-org composite |
-| Design technical debt | 82% reduction | Post-implementation audit |
+| Métrica | Mejora | Fuente |
+|---------|--------|--------|
+| Inconsistencias de diseño | 62% de reducción | Estudio Parallel HQ |
+| Eficiencia del flujo de trabajo | 78% de mejora | Caso de estudio builder.io |
+| Tiempo de ingeniería ahorrado | 75 días (6 meses) | Datos de producción Parallel HQ |
+| Time-to-market | 56% de reducción | Compuesto multi-organización |
+| Deuda técnica de diseño | 82% de reducción | Auditoría post-implementación |
 
-**Typical workflow timing**:
-- Single frame → Production component: 2-3 minutes
-- Design system drift audit: 3 weeks → 3 minutes
-- Token update propagation: Manual hours → Automated seconds
+**Tiempos típicos del flujo de trabajo**:
+- Frame individual → Componente de producción: 2-3 minutos
+- Auditoría de desfase del sistema de diseño: 3 semanas → 3 minutos
+- Propagación de actualización de tokens: Horas manuales → Segundos automatizados
 
-*Sources: builder.io/blog/claude-code-figma-mcp-server, parallelhq.com/blog/automating-design-systems-with-ai, composio.dev/blog/how-to-use-figma-mcp-with-claude-code*
+*Fuentes: builder.io/blog/claude-code-figma-mcp-server, parallelhq.com/blog/automating-design-systems-with-ai, composio.dev/blog/how-to-use-figma-mcp-with-claude-code*
 
 ---
 
-## Architecture Overview
+## Visión General de la Arquitectura
 
-### Full Stack
+### Stack Completo
 
 ```
 [Figma Design File]
     ↓ (Variables & Styles)
-[Tokens Studio Plugin] (optional but recommended)
+[Tokens Studio Plugin] (opcional pero recomendado)
     ↓ (JSON export)
 [GitHub Repository]
     ↓ (CI/CD)
@@ -82,9 +82,9 @@ Based on production case studies from January 2026:
 [Claude Code + Figma MCP]
 ```
 
-### MCP Integration Point
+### Punto de Integración MCP
 
-Claude Code accesses Figma through the Figma MCP Server:
+Claude Code accede a Figma a través del Figma MCP Server:
 
 ```
 Claude Code
@@ -96,33 +96,33 @@ Figma Personal Access Token
 Figma File (Dev Mode data)
 ```
 
-**What Claude can access**:
-- File structure and frames
-- Color/text/effect styles
-- Component properties
+**Lo que Claude puede acceder**:
+- Estructura de archivos y frames
+- Estilos de color/texto/efectos
+- Propiedades de componentes
 - Variables (tokens)
-- Dev Mode annotations
-- Code Connect snippets (if configured)
+- Anotaciones de Dev Mode
+- Snippets de Code Connect (si están configurados)
 
-**What Claude cannot access**:
-- Private files without token permissions
-- Edit capabilities (read-only)
-- Real-time collaboration data
-- Version history (only current state)
+**Lo que Claude no puede acceder**:
+- Archivos privados sin permisos de token
+- Capacidades de edición (solo lectura)
+- Datos de colaboración en tiempo real
+- Historial de versiones (solo estado actual)
 
 ---
 
-## 3-Tier Token Hierarchy
+## Jerarquía de Tokens en 3 Niveles
 
-Modern design systems use a hierarchical token structure. Claude Code understands this hierarchy when consuming Figma data.
+Los sistemas de diseño modernos usan una estructura jerárquica de tokens. Claude Code entiende esta jerarquía al consumir datos de Figma.
 
-| Tier | Definition | Figma Implementation | Code Output |
-|------|------------|----------------------|-------------|
-| **Base** | Primitive values | Figma Variables (e.g., `blue-600: #0066CC`, `spacing-2: 8px`) | CSS custom properties (`--blue-600`, `--spacing-2`) |
-| **Composite** | Combined primitives | Component fills referencing variables | Tailwind config or CSS classes |
-| **Semantic** | Contextual meaning | Contextual variable aliases (e.g., `color-interactive-primary` → `blue-600`) | Component props or theme tokens |
+| Nivel | Definición | Implementación en Figma | Salida de Código |
+|-------|------------|------------------------|------------------|
+| **Base** | Valores primitivos | Figma Variables (ej., `blue-600: #0066CC`, `spacing-2: 8px`) | CSS custom properties (`--blue-600`, `--spacing-2`) |
+| **Compuesto** | Primitivos combinados | Rellenos de componentes referenciando variables | Tailwind config o clases CSS |
+| **Semántico** | Significado contextual | Alias de variables contextuales (ej., `color-interactive-primary` → `blue-600`) | Props de componentes o tokens de tema |
 
-### Example Hierarchy
+### Ejemplo de Jerarquía
 
 ```
 Base:
@@ -139,37 +139,37 @@ Semantic:
   --interactive-primary-hover: var(--color-blue-700)
 ```
 
-**Claude Code behavior**: When given a Figma component, Claude:
-1. Extracts referenced variables (base tier)
-2. Identifies composite patterns (spacing, sizing)
-3. Applies semantic naming from your token conventions
-4. Generates code matching this hierarchy
+**Comportamiento de Claude Code**: Cuando recibe un componente de Figma, Claude:
+1. Extrae las variables referenciadas (nivel base)
+2. Identifica patrones compuestos (spacing, sizing)
+3. Aplica nomenclatura semántica de tus convenciones de tokens
+4. Genera código que coincide con esta jerarquía
 
 ---
 
-## Prerequisites
+## Prerrequisitos
 
-### For Designers
+### Para Designers
 
-| Requirement | Details |
-|-------------|---------|
-| **Figma License** | Dev Mode seat (enables variable inspection, code snippets) |
-| **Organized Variables** | Use Figma Variables or Tokens Studio plugin for token management |
-| **Component Structure** | Auto Layout, named layers, consistent naming conventions |
-| **Frame Naming** | Descriptive frame names (Claude uses these for component names) |
+| Requisito | Detalles |
+|-----------|---------|
+| **Licencia de Figma** | Asiento de Dev Mode (habilita inspección de variables, snippets de código) |
+| **Variables Organizadas** | Usar Figma Variables o el plugin Tokens Studio para gestión de tokens |
+| **Estructura de Componentes** | Auto Layout, capas con nombres, convenciones de nomenclatura consistentes |
+| **Nombres de Frames** | Nombres descriptivos de frames (Claude los usa para nombres de componentes) |
 
-### For Developers
+### Para Desarrolladores
 
-| Requirement | Details |
-|-------------|---------|
-| **Claude Code** | Version 1.5.0+ (MCP support) |
+| Requisito | Detalles |
+|-----------|---------|
+| **Claude Code** | Versión 1.5.0+ (soporte MCP) |
 | **Figma MCP Server** | `npm install -g @modelcontextprotocol/server-figma` |
-| **Personal Access Token** | Generated from Figma account settings → Tokens |
-| **MCP Configuration** | Token configured in Claude Code settings |
+| **Personal Access Token** | Generado desde configuración de cuenta Figma → Tokens |
+| **Configuración MCP** | Token configurado en los ajustes de Claude Code |
 
-### MCP Configuration
+### Configuración MCP
 
-Add to your Claude Code MCP settings (`.claude/mcp.json` or settings UI):
+Agrega a tus ajustes MCP de Claude Code (`.claude/mcp.json` o la interfaz de configuración):
 
 ```json
 {
@@ -185,7 +185,7 @@ Add to your Claude Code MCP settings (`.claude/mcp.json` or settings UI):
 }
 ```
 
-**Security note**: Use environment variables for production:
+**Nota de seguridad**: Usa variables de entorno para producción:
 ```json
 {
   "env": {
@@ -194,21 +194,21 @@ Add to your Claude Code MCP settings (`.claude/mcp.json` or settings UI):
 }
 ```
 
-Then export in your shell: `export FIGMA_TOKEN="figd_..."`
+Luego exporta en tu shell: `export FIGMA_TOKEN="figd_..."`
 
 ---
 
-## Core Workflows
+## Flujos de Trabajo Principales
 
-### Workflow A: Single Frame → Production Component
+### Flujo A: Frame Individual → Componente de Producción
 
-**Timing**: 2-3 minutes per component
+**Tiempo**: 2-3 minutos por componente
 
-**Steps**:
+**Pasos**:
 
-1. **Designer**: Create component in Figma with proper variables/styles
-2. **Designer**: Share Figma file URL with dev/Claude
-3. **Developer**: Prompt Claude Code:
+1. **Designer**: Crear componente en Figma con variables/estilos apropiados
+2. **Designer**: Compartir URL del archivo Figma con el desarrollador/Claude
+3. **Desarrollador**: Dar prompt a Claude Code:
 
 ```
 Read the "Button/Primary" component from Figma file:
@@ -220,14 +220,14 @@ Ensure responsive behavior matches Figma's Auto Layout constraints.
 ```
 
 4. **Claude**:
-   - Fetches component via Figma MCP
-   - Extracts styles, dimensions, spacing
-   - Maps variables to code tokens
-   - Generates component with props matching Figma variants
+   - Obtiene el componente via Figma MCP
+   - Extrae estilos, dimensiones, espaciado
+   - Mapea variables a tokens de código
+   - Genera componente con props que coinciden con las variantes de Figma
 
-5. **Verification**: `npm run dev` → Visual comparison against Figma
+5. **Verificación**: `npm run dev` → Comparación visual contra Figma
 
-**Example output**:
+**Ejemplo de salida**:
 ```tsx
 // components/Button/Primary.tsx
 interface ButtonProps {
@@ -260,13 +260,13 @@ export function PrimaryButton({ size = 'md', disabled, children }: ButtonProps) 
 
 ---
 
-### Workflow B: Design System Drift Audit
+### Flujo B: Auditoría de Desfase del Sistema de Diseño
 
-**Timing**: 3 weeks manual review → 3 minutes automated
+**Tiempo**: 3 semanas de revisión manual → 3 minutos automatizados
 
-**Problem**: Over time, code diverges from design system (magic numbers, hardcoded colors, inconsistent spacing).
+**Problema**: Con el tiempo, el código diverge del sistema de diseño (números mágicos, colores hardcodeados, espaciado inconsistente).
 
-**Solution**: Claude audits codebase against Figma source of truth.
+**Solución**: Claude audita el codebase contra la fuente de verdad de Figma.
 
 **Prompt**:
 ```
@@ -283,7 +283,7 @@ Report:
 Then propose fixes with token replacements.
 ```
 
-**Claude output**:
+**Salida de Claude**:
 ```markdown
 ## Design System Audit Results
 
@@ -305,11 +305,11 @@ Then propose fixes with token replacements.
 
 ---
 
-### Workflow C: Token Automation Pipeline
+### Flujo C: Pipeline de Automatización de Tokens
 
-**Goal**: Figma variable changes automatically propagate to code.
+**Objetivo**: Los cambios en variables de Figma se propagan automáticamente al código.
 
-**Architecture**:
+**Arquitectura**:
 
 ```
 Figma Variables
@@ -323,21 +323,21 @@ CSS / Tailwind / Platform-specific tokens
 Production
 ```
 
-**Setup** (one-time):
+**Configuración** (una sola vez):
 
-1. **Tokens Studio Plugin**: Connect to GitHub repo
-2. **Style Dictionary Config**: Define transform rules
-3. **GitHub Actions**: Auto-run on token updates
-4. **Claude Role**: Review and validate generated tokens
+1. **Tokens Studio Plugin**: Conectar al repo de GitHub
+2. **Style Dictionary Config**: Definir reglas de transformación
+3. **GitHub Actions**: Ejecutar automáticamente al actualizar tokens
+4. **Rol de Claude**: Revisar y validar tokens generados
 
-**Developer Prompt** (after CI runs):
+**Prompt del desarrollador** (después de que CI ejecute):
 ```
 Review the token update from commit abc1234.
 Check if any components need updates to consume new tokens.
 Generate migration guide if breaking changes exist.
 ```
 
-**Claude output**:
+**Salida de Claude**:
 ```markdown
 ## Token Update Review (v2.3.0 → v2.4.0)
 
@@ -361,13 +361,13 @@ Generate migration guide if breaking changes exist.
 
 ---
 
-### Workflow D: Visual Iteration Loop (Figma + Playwright)
+### Flujo D: Bucle de Iteración Visual (Figma + Playwright)
 
-**Goal**: Automated visual regression testing against Figma designs.
+**Objetivo**: Pruebas automatizadas de regresión visual contra diseños de Figma.
 
-**MCP Stack**: Figma MCP + Playwright MCP
+**Stack MCP**: Figma MCP + Playwright MCP
 
-**Setup**:
+**Configuración**:
 ```
 Claude Code accesses:
 - Figma (design source of truth)
@@ -383,51 +383,51 @@ https://www.figma.com/design/FILE_KEY → "Button Tests" page
 Report any visual differences (color, spacing, typography).
 ```
 
-**Workflow**:
-1. Claude reads Figma frames (expected state)
-2. Claude uses Playwright to screenshot live components (actual state)
-3. Claude compares (pixel diff or visual inspection)
-4. Reports discrepancies with fix suggestions
+**Flujo de trabajo**:
+1. Claude lee los frames de Figma (estado esperado)
+2. Claude usa Playwright para capturar screenshots de los componentes en vivo (estado actual)
+3. Claude compara (diff de pixeles o inspección visual)
+4. Reporta discrepancias con sugerencias de corrección
 
-**Example output**:
+**Ejemplo de salida**:
 ```markdown
 ## Visual Regression Report
 
-### ✅ Matching (5/7)
+### ✅ Coinciden (5/7)
 - Button/Primary/Default
 - Button/Primary/Hover
 - Button/Secondary/Default
 ...
 
-### ❌ Mismatches (2/7)
+### ❌ Diferencias (2/7)
 
 #### Button/Primary/Disabled
-- **Issue**: Text opacity 0.4 in code, 0.5 in Figma
-- **Fix**: Update `disabled:opacity-50` → `disabled:opacity-40`
-- **File**: `src/components/Button.tsx:23`
+- **Problema**: Opacidad del texto 0.4 en código, 0.5 en Figma
+- **Corrección**: Actualizar `disabled:opacity-50` → `disabled:opacity-40`
+- **Archivo**: `src/components/Button.tsx:23`
 
 #### Button/Large
-- **Issue**: Padding 12px in code, 16px in Figma
-- **Fix**: Update `py-3` → `py-4` (16px)
-- **File**: `src/components/Button.tsx:18`
+- **Problema**: Padding 12px en código, 16px en Figma
+- **Corrección**: Actualizar `py-3` → `py-4` (16px)
+- **Archivo**: `src/components/Button.tsx:18`
 ```
 
 ---
 
-## Code Connect Setup
+## Configuración de Code Connect
 
-**Code Connect** is Figma's no-code tool for linking design components to code snippets. This enhances Claude's ability to generate correct code.
+**Code Connect** es la herramienta no-code de Figma para vincular componentes de diseño con snippets de código. Esto mejora la capacidad de Claude para generar código correcto.
 
-### What It Does
+### Qué Hace
 
-- Designers annotate Figma components with code examples
-- Claude reads these annotations via MCP
-- Generated code matches team conventions automatically
+- Los designers anotan componentes de Figma con ejemplos de código
+- Claude lee estas anotaciones via MCP
+- El código generado coincide con las convenciones del equipo automáticamente
 
-### Setup (for Designers)
+### Configuración (para Designers)
 
-1. In Figma Dev Mode → Select component → Code Connect panel
-2. Add code snippet showing how component is used:
+1. En Figma Dev Mode → Seleccionar componente → Panel de Code Connect
+2. Agregar snippet de código mostrando cómo se usa el componente:
 
 ```tsx
 // Example Code Connect annotation in Figma
@@ -436,27 +436,27 @@ Report any visual differences (color, spacing, typography).
 </Button>
 ```
 
-3. Claude sees this when asked to implement, uses team's exact patterns
+3. Claude ve esto cuando se le pide implementar, y usa los patrones exactos del equipo
 
-### Benefits
+### Beneficios
 
-| Without Code Connect | With Code Connect |
-|---------------------|-------------------|
-| Claude generates generic code | Claude uses team conventions |
-| Prop naming inconsistent | Props match Figma variants exactly |
-| Requires manual correction | Production-ready first pass |
+| Sin Code Connect | Con Code Connect |
+|-----------------|-----------------|
+| Claude genera código genérico | Claude usa las convenciones del equipo |
+| Nombres de props inconsistentes | Props coinciden exactamente con las variantes de Figma |
+| Requiere corrección manual | Listo para producción en el primer intento |
 
-**Reference**: Read more at parallelhq.com/blog (Code Connect UI article)
+**Referencia**: Lee más en parallelhq.com/blog (artículo de Code Connect UI)
 
 ---
 
-## Alternative: Pencil (IDE-Native Canvas)
+## Alternativa: Pencil (Canvas Nativo en IDE)
 
-**Overview**: [Pencil](https://pencil.dev) brings infinite design canvas directly into Claude Code/Cursor/VSCode, eliminating external tool switching and enabling design-as-code workflows.
+**Resumen**: [Pencil](https://pencil.dev) trae un canvas de diseño infinito directamente a Claude Code/Cursor/VSCode, eliminando el cambio entre herramientas externas y habilitando flujos de trabajo design-as-code.
 
-### Architecture
+### Arquitectura
 
-**Core Innovation**: Unlike Figma (cloud-based) or Excalidraw (standalone), Pencil embeds the design canvas directly in your IDE where Claude and your code live.
+**Innovación Principal**: A diferencia de Figma (basado en la nube) o Excalidraw (standalone), Pencil integra el canvas de diseño directamente en tu IDE donde Claude y tu código viven.
 
 ```
 Traditional Workflow:
@@ -466,70 +466,70 @@ Pencil Workflow:
 IDE Canvas (design + AI agents + code) → Git commit → Continuous alignment
 ```
 
-**Key Features**:
-- **WebGL Canvas**: Infinite, performant, fully editable
-- **AI Multiplayer Agents**: Parallel agents process design collaboratively
-- **Git-Native**: `.pen` files (JSON format) version-controlled alongside code
-- **MCP Bi-Directional**: Full read+write access (not just read like Figma MCP)
-- **Figma Import**: Copy-paste directly from Figma preserving vectors and styles
+**Características Clave**:
+- **WebGL Canvas**: Infinito, performante, totalmente editable
+- **AI Multiplayer Agents**: Agentes paralelos procesan el diseño colaborativamente
+- **Git-Native**: Archivos `.pen` (formato JSON) versionados junto al código
+- **MCP Bidireccional**: Acceso completo de lectura+escritura (no solo lectura como Figma MCP)
+- **Importación de Figma**: Copiar-pegar directamente desde Figma preservando vectores y estilos
 
 ### Pencil vs. Figma MCP
 
-| Aspect | Pencil | Figma MCP |
-|--------|--------|-----------|
-| **Location** | IDE-native (Cursor/VSCode/Claude Code) | External cloud |
-| **Format** | `.pen` JSON (open) | Proprietary binary |
-| **Versioning** | Git-native (branch/merge/history) | Figma cloud versions |
-| **AI Agents** | Multiplayer parallel | Single-threaded via MCP |
-| **Collaboration** | Code-first (developers + designers) | Design-first (designers + devs) |
-| **MCP Access** | Bi-directional (read+write) | Read-only |
-| **Workflow** | Design → Commit → Code in same env | Design → Export → Handoff → Code |
-| **Best For** | Engineer-designers, code-centric teams | Traditional design-dev separation |
-| **Maturity** | Emerging (launched Jan 2026) | Mature (2024+) |
-| **Pricing** | Currently free, TBD future | Freemium (free tier available) |
+| Aspecto | Pencil | Figma MCP |
+|---------|--------|-----------|
+| **Ubicación** | Nativo del IDE (Cursor/VSCode/Claude Code) | Nube externa |
+| **Formato** | `.pen` JSON (abierto) | Binario propietario |
+| **Versionado** | Git-native (branch/merge/historial) | Versiones en la nube de Figma |
+| **AI Agents** | Multiplayer paralelo | Single-threaded via MCP |
+| **Colaboración** | Code-first (desarrolladores + designers) | Design-first (designers + devs) |
+| **Acceso MCP** | Bidireccional (lectura+escritura) | Solo lectura |
+| **Flujo de trabajo** | Diseño → Commit → Código en el mismo entorno | Diseño → Exportar → Handoff → Código |
+| **Ideal Para** | Ingenieros-designers, equipos centrados en código | Separación tradicional diseño-desarrollo |
+| **Madurez** | Emergente (lanzado en enero 2026) | Maduro (2024+) |
+| **Precio** | Actualmente gratis, precio futuro por definir | Freemium (tier gratuito disponible) |
 
-### When to Use Pencil
+### Cuándo Usar Pencil
 
-✅ **Good Fit**:
-- Team uses Cursor or VSCode + Claude Code as primary environment
-- Engineer-designers comfortable with terminal/IDE workflows
-- Projects requiring tight design-code alignment (design-as-code paradigm)
-- Desire for git-native design versioning (branch protection, rollback, etc.)
-- Want to leverage parallel AI agents for design automation
+**Buena Opción**:
+- El equipo usa Cursor o VSCode + Claude Code como entorno principal
+- Ingenieros-designers cómodos con flujos de trabajo de terminal/IDE
+- Proyectos que requieren alineación estrecha diseño-código (paradigma design-as-code)
+- Deseo de versionado de diseño git-native (protección de ramas, rollback, etc.)
+- Quieres aprovechar agentes de IA paralelos para automatización de diseño
 
-⚠️ **Consider Carefully**:
-- Traditional design team (non-technical) → Figma may be better
-- Need enterprise SLA/support → Pencil still maturing
-- Complex design system with 50+ components → Figma ecosystem more mature
-- Team not using Cursor/VSCode → Limited compatibility
+**Considerar con Cuidado**:
+- Equipo de diseño tradicional (no técnico) → Figma puede ser mejor
+- Necesidad de SLA/soporte empresarial → Pencil aún está madurando
+- Sistema de diseño complejo con 50+ componentes → Ecosistema de Figma más maduro
+- Equipo que no usa Cursor/VSCode → Compatibilidad limitada
 
-### Setup
+### Configuración
 
-1. **Install Pencil extension**:
-   - Visit [pencil.dev](https://pencil.dev)
-   - Follow installation for Cursor/VSCode/Claude Code
-   - Create account (currently free)
+1. **Instalar la extensión Pencil**:
+   - Visita [pencil.dev](https://pencil.dev)
+   - Sigue la instalación para Cursor/VSCode/Claude Code
+   - Crea una cuenta (actualmente gratis)
 
-2. **Create first canvas**:
+2. **Crear el primer canvas**:
    ```bash
    # Open IDE, launch Pencil extension
    # Create new .pen file in your repo
    # Design on infinite canvas
    ```
 
-3. **Git workflow**:
+3. **Flujo de trabajo con Git**:
    ```bash
    git add design/homepage.pen
    git commit -m "feat(design): add homepage hero section"
    git push
    ```
 
-4. **Claude integration**:
-   - Claude can read .pen files via MCP
+4. **Integración con Claude**:
+   - Claude puede leer archivos .pen via MCP
    - Prompt: "Implement the Button component from design/components.pen"
-   - Claude extracts design specs and generates code
+   - Claude extrae las especificaciones de diseño y genera código
 
-### Example Prompt
+### Prompt de Ejemplo
 
 ```
 Read the "Hero Section" from design/homepage.pen.
@@ -543,33 +543,33 @@ Implement as React component with:
 Ensure pixel-perfect match with design specs.
 ```
 
-### Founder & Backing
+### Fundador y Respaldo
 
 **Tom Krcha** (CEO, Pencil):
-- Co-founder Adobe XD (2014-2018), 10 years at Adobe
-- Prior exits: Alter Avatars (acquired by Google), Around (acquired by Miro)
-- 14+ years development experience
+- Cofundador de Adobe XD (2014-2018), 10 años en Adobe
+- Salidas anteriores: Alter Avatars (adquirido por Google), Around (adquirido por Miro)
+- 14+ años de experiencia en desarrollo
 
-**Funding**: a16z Speedrun (~$1M) + KAYA VC
+**Financiamiento**: a16z Speedrun (~$1M) + KAYA VC
 
-**Traction**: 1M+ views on launch, thousands of signups including Microsoft, Shopify, Uber executives.
+**Tracción**: 1M+ de vistas en el lanzamiento, miles de registros incluyendo ejecutivos de Microsoft, Shopify, Uber.
 
-### Maturity Note
+### Nota de Madurez
 
-**⚠️ Status**: Launched January 2026 (very recent). Strong early signals but documentation and ecosystem still maturing.
+**Estado**: Lanzado en enero 2026 (muy reciente). Señales tempranas fuertes pero la documentación y el ecosistema aún están madurando.
 
-**Recommendations**:
-- **Production projects**: Pilot with 1-2 non-critical features first
-- **New projects**: Safe to adopt for teams on Cursor/Claude Code
-- **Traditional workflows**: Stick with Figma MCP until Pencil matures (3-6 months)
+**Recomendaciones**:
+- **Proyectos en producción**: Pilotear con 1-2 funcionalidades no críticas primero
+- **Proyectos nuevos**: Seguro para adoptar en equipos con Cursor/Claude Code
+- **Flujos de trabajo tradicionales**: Quedarse con Figma MCP hasta que Pencil madure (3-6 meses)
 
-**Monitor**: Pricing announcement, public GitHub repo, mature documentation expected Q2 2026.
+**Monitorear**: Anuncio de precios, repositorio público en GitHub, documentación madura esperada para Q2 2026.
 
 ---
 
-## Example Prompts
+## Prompts de Ejemplo
 
-### Component Implementation
+### Implementación de Componentes
 ```
 Implement the "Card/Product" component from our Figma design system:
 [Figma URL]
@@ -581,7 +581,7 @@ Requirements:
 - Add TypeScript types for all props
 ```
 
-### Design System Expansion
+### Expansión del Sistema de Diseño
 ```
 Our design team added a new "Badge" component to Figma:
 [Figma URL → Badge frame]
@@ -593,7 +593,7 @@ Generate:
 4. Update design system docs
 ```
 
-### Token Validation
+### Validación de Tokens
 ```
 Compare the color tokens in our Tailwind config against
 Figma variables from: [Figma URL]
@@ -601,7 +601,7 @@ Figma variables from: [Figma URL]
 Report any mismatches and generate update script.
 ```
 
-### Responsive Implementation
+### Implementación Responsive
 ```
 Implement the "Hero" section from Figma with exact responsive behavior:
 [Figma URL → Hero/Responsive frame]
@@ -609,7 +609,7 @@ Implement the "Hero" section from Figma with exact responsive behavior:
 Figma has 3 breakpoints configured. Match these precisely.
 ```
 
-### Accessibility Audit
+### Auditoría de Accesibilidad
 ```
 Review the "Modal" component implementation against Figma specs:
 [Figma URL]
@@ -620,7 +620,7 @@ Check:
 - Keyboard navigation (Figma annotations specify tab order)
 ```
 
-### Design QA Before Handoff
+### QA de Diseño Antes del Handoff
 ```
 Review the "Checkout Flow" frames for implementation readiness:
 [Figma URL → Checkout Flow page]
@@ -632,7 +632,7 @@ Check:
 - Missing anything needed for production code?
 ```
 
-### Multi-Component Atomic Implementation
+### Implementación Atómica Multi-Componente
 ```
 Implement the atomic design system components in order:
 
@@ -651,36 +651,36 @@ Ensure each level only imports from lower levels.
 
 ---
 
-## Team Adoption Patterns
+## Patrones de Adopción en Equipos
 
-### For Product Designers
+### Para Product Designers
 
-**New workflow**:
-1. Design in Figma with proper variable structure
-2. Use Figma Make for rapid prototyping
-3. Export to Figma Design with Dev Mode enabled
-4. Share file URL + specific frames with dev team
-5. Claude consumes design → Generates implementation
-6. Designer reviews code output visually (not reading code)
+**Nuevo flujo de trabajo**:
+1. Diseñar en Figma con estructura de variables adecuada
+2. Usar Figma Make para prototipado rápido
+3. Exportar a Figma Design con Dev Mode habilitado
+4. Compartir URL del archivo + frames específicos con el equipo de desarrollo
+5. Claude consume el diseño → Genera la implementación
+6. El designer revisa la salida del código visualmente (sin leer código)
 
-**Key insight**: Designers don't need to learn code. They review implementation by visual comparison against Figma.
+**Idea clave**: Los designers no necesitan aprender código. Revisan la implementación por comparación visual contra Figma.
 
-### For Developers
+### Para Desarrolladores
 
-**New workflow**:
-1. Receive Figma URL from designer
-2. Prompt Claude to implement from Figma source
-3. Review generated code for architecture fit
-4. Run visual comparison (Playwright or manual)
-5. Commit production-ready component
+**Nuevo flujo de trabajo**:
+1. Recibir URL de Figma del designer
+2. Dar prompt a Claude para implementar desde la fuente de Figma
+3. Revisar el código generado para ajuste arquitectónico
+4. Ejecutar comparación visual (Playwright o manual)
+5. Hacer commit del componente listo para producción
 
-**Time saved**: Skip manual pixel-perfect implementation. Focus on logic, not layout matching.
+**Tiempo ahorrado**: Saltarse la implementación manual pixel-perfect. Enfocarse en la lógica, no en replicar el layout.
 
-### For Product Managers
+### Para Product Managers
 
-**New capability**: Request design implementation estimates based on Figma frames.
+**Nueva capacidad**: Solicitar estimaciones de implementación de diseño basadas en frames de Figma.
 
-**Prompt for PMs**:
+**Prompt para PMs**:
 ```
 Review the "Dashboard Redesign" Figma file:
 [Figma URL]
@@ -693,7 +693,7 @@ Estimate implementation complexity:
 Provide rough timeline for dev implementation.
 ```
 
-Claude output:
+Salida de Claude:
 ```markdown
 ## Implementation Analysis
 
@@ -721,122 +721,122 @@ Claude output:
 
 ---
 
-## Anti-Patterns
+## Anti-Patrones
 
-| ❌ Anti-Pattern | Why It Fails | ✅ Correct Approach |
-|----------------|-------------|-------------------|
-| **Manual design transcription** | Error-prone, time-consuming, drift inevitable | Let Claude read Figma directly via MCP |
-| **Screenshots as specs** | No token data, no interactivity, ambiguous | Share Figma URLs, let Claude access structured data |
-| **Hardcoded values** | Breaks when design system updates | Use design tokens from Figma variables |
-| **Designer codes** | Inefficient use of designer skills | Designer designs → Claude codes → Dev reviews |
-| **Developer guesses spacing** | Inconsistent with design system | Claude extracts exact values from Figma |
-| **No Code Connect annotations** | Generic code output | Annotate once → Claude uses team conventions |
-| **Skipping visual comparison** | Implementation drift | Always verify against Figma source |
-| **Token naming mismatch** | Figma variables ≠ code tokens | Establish naming convention, use Style Dictionary |
-| **Missing responsive specs** | Developer guesses breakpoints | Figma has responsive frames → Claude reads exact specs |
-| **Single-tier tokens** | Inflexible, hard to theme | Use 3-tier hierarchy (base/composite/semantic) |
-
----
-
-## Implementation Roadmap
-
-### Phase 1: Foundation (Week 1-2)
-
-**Goal**: Basic Figma → Claude → Code pipeline
-
-- [ ] Install Figma MCP Server
-- [ ] Configure personal access token
-- [ ] Test connection: Claude reads public Figma file
-- [ ] Create project CLAUDE.md with design system conventions
-- [ ] Implement 3-5 simple components (Button, Input, Badge)
-- [ ] Establish visual QA process (manual comparison)
-
-**Success criteria**:
-- Claude generates component from Figma URL
-- Output matches design visually
-- Dev team understands workflow
+| Anti-Patrón | Por Qué Falla | Enfoque Correcto |
+|-------------|---------------|-----------------|
+| **Transcripción manual de diseño** | Propenso a errores, consume tiempo, desfase inevitable | Dejar que Claude lea Figma directamente via MCP |
+| **Screenshots como especificaciones** | Sin datos de tokens, sin interactividad, ambiguo | Compartir URLs de Figma, dejar que Claude acceda a datos estructurados |
+| **Valores hardcodeados** | Se rompe cuando el sistema de diseño se actualiza | Usar design tokens desde Figma variables |
+| **El designer programa** | Uso ineficiente de las habilidades del designer | Designer diseña → Claude programa → Dev revisa |
+| **El desarrollador adivina el espaciado** | Inconsistente con el sistema de diseño | Claude extrae valores exactos de Figma |
+| **Sin anotaciones de Code Connect** | Salida de código genérica | Anotar una vez → Claude usa las convenciones del equipo |
+| **Saltarse la comparación visual** | Desfase de implementación | Siempre verificar contra la fuente de Figma |
+| **Desajuste en nombres de tokens** | Variables de Figma ≠ tokens de código | Establecer convención de nombres, usar Style Dictionary |
+| **Especificaciones responsive faltantes** | El desarrollador adivina breakpoints | Figma tiene frames responsive → Claude lee las especificaciones exactas |
+| **Tokens de un solo nivel** | Inflexible, difícil de tematizar | Usar jerarquía de 3 niveles (base/compuesto/semántico) |
 
 ---
 
-### Phase 2: Scaling (Week 3-4)
+## Hoja de Ruta de Implementación
 
-**Goal**: Full design system implementation + automation
+### Fase 1: Fundamentos (Semana 1-2)
 
-- [ ] Implement 20+ components from Figma library
-- [ ] Set up token automation (Tokens Studio + Style Dictionary)
-- [ ] Create component testing suite (Storybook + visual regression)
-- [ ] Train designers on variable hygiene
-- [ ] Document team conventions in CLAUDE.md
-- [ ] Run first design system drift audit
+**Objetivo**: Pipeline básico Figma → Claude → Código
 
-**Success criteria**:
-- 80%+ of UI components auto-generated
-- Token updates propagate automatically
-- Designers confident in handoff process
+- [ ] Instalar Figma MCP Server
+- [ ] Configurar personal access token
+- [ ] Probar conexión: Claude lee archivo público de Figma
+- [ ] Crear CLAUDE.md del proyecto con convenciones del sistema de diseño
+- [ ] Implementar 3-5 componentes simples (Button, Input, Badge)
+- [ ] Establecer proceso de QA visual (comparación manual)
 
----
-
-### Phase 3: Orchestration (Week 5+)
-
-**Goal**: Multi-MCP workflows + continuous sync
-
-- [ ] Integrate Playwright MCP for automated visual testing
-- [ ] Set up CI/CD for design-code parity checks
-- [ ] Create Figma → GitHub → Production pipeline
-- [ ] Implement design system governance (linting, audits)
-- [ ] Enable non-devs to trigger Claude implementations (tickets, Slack)
-- [ ] Measure metrics (TTM, inconsistency rate, dev time saved)
-
-**Success criteria**:
-- Design updates → Production in <1 day
-- Zero manual design transcription
-- Measurable team velocity increase
+**Criterios de éxito**:
+- Claude genera componente desde URL de Figma
+- La salida coincide visualmente con el diseño
+- El equipo de desarrollo entiende el flujo de trabajo
 
 ---
 
-## Resources
+### Fase 2: Escalamiento (Semana 3-4)
 
-### Official Documentation
+**Objetivo**: Implementación completa del sistema de diseño + automatización
+
+- [ ] Implementar 20+ componentes desde la biblioteca de Figma
+- [ ] Configurar automatización de tokens (Tokens Studio + Style Dictionary)
+- [ ] Crear suite de pruebas de componentes (Storybook + regresión visual)
+- [ ] Capacitar a los designers en higiene de variables
+- [ ] Documentar convenciones del equipo en CLAUDE.md
+- [ ] Ejecutar primera auditoría de desfase del sistema de diseño
+
+**Criterios de éxito**:
+- 80%+ de componentes de UI auto-generados
+- Las actualizaciones de tokens se propagan automáticamente
+- Los designers están confiados en el proceso de handoff
+
+---
+
+### Fase 3: Orquestación (Semana 5+)
+
+**Objetivo**: Flujos de trabajo multi-MCP + sincronización continua
+
+- [ ] Integrar Playwright MCP para pruebas visuales automatizadas
+- [ ] Configurar CI/CD para verificaciones de paridad diseño-código
+- [ ] Crear pipeline Figma → GitHub → Producción
+- [ ] Implementar gobernanza del sistema de diseño (linting, auditorías)
+- [ ] Habilitar a no-devs para activar implementaciones de Claude (tickets, Slack)
+- [ ] Medir métricas (TTM, tasa de inconsistencia, tiempo de desarrollo ahorrado)
+
+**Criterios de éxito**:
+- Actualizaciones de diseño → Producción en <1 día
+- Cero transcripción manual de diseño
+- Aumento medible en la velocidad del equipo
+
+---
+
+## Recursos
+
+### Documentación Oficial
 
 - **Figma MCP Server**: [@modelcontextprotocol/server-figma](https://github.com/modelcontextprotocol/servers/tree/main/src/figma) (GitHub)
 - **Figma Developer Docs**: [figma.com/developers](https://www.figma.com/developers)
 - **Style Dictionary**: [amzn.github.io/style-dictionary](https://amzn.github.io/style-dictionary/)
 - **Tokens Studio Plugin**: [tokens.studio](https://tokens.studio/)
 
-### Case Studies & Tutorials
+### Casos de Estudio y Tutoriales
 
-- **builder.io**: "Claude Code + Figma MCP Server: AI Design-to-Code Workflow" (January 2026)
+- **builder.io**: "Claude Code + Figma MCP Server: AI Design-to-Code Workflow" (Enero 2026)
   - [builder.io/blog/claude-code-figma-mcp-server](https://www.builder.io/blog/claude-code-figma-mcp-server)
-  - Production metrics, workflow examples
+  - Métricas de producción, ejemplos de flujo de trabajo
 
 - **Vladimir Siedykh**: "Multi-MCP Orchestration with Claude Code"
   - [vladimirsiedykh.com/blog/claude-code-mcp-workflow](https://vladimirsiedykh.com/)
-  - Figma + Playwright + Linear integration
+  - Integración Figma + Playwright + Linear
 
 - **Parallel HQ**: "Automating Design Systems with AI"
   - [parallelhq.com/blog/automating-design-systems-with-ai](https://parallelhq.com/)
-  - 75 days saved, Code Connect UI guide
+  - 75 días ahorrados, guía de Code Connect UI
 
 - **Composio**: "How to Use Figma MCP with Claude Code"
   - [composio.dev/blog/how-to-use-figma-mcp-with-claude-code](https://composio.dev/)
-  - Token hierarchy patterns, setup guide
+  - Patrones de jerarquía de tokens, guía de configuración
 
-### Community Resources
+### Recursos de la Comunidad
 
-- **Figma Community**: Search "Design System Tokens" for starter templates
-- **MCP Registry**: [mcp.run](https://mcp.run/) → Figma server examples
-- **Discord**: Anthropic Discord → #mcp-servers channel
+- **Figma Community**: Buscar "Design System Tokens" para templates iniciales
+- **MCP Registry**: [mcp.run](https://mcp.run/) → Ejemplos de servidor Figma
+- **Discord**: Discord de Anthropic → canal #mcp-servers
 
-### Related Workflows
+### Flujos de Trabajo Relacionados
 
-- [Working with Images](../ultimate-guide.md#24-working-with-images) — Claude Code image analysis
-- [ASCII Art & Wireframing](../ultimate-guide.md#wireframing-tools) — Low-fidelity design iteration
-- [Playwright MCP](../ultimate-guide.md#playwright-mcp) — Visual regression testing
+- [Trabajar con Imágenes](../ultimate-guide.md#24-working-with-images) — Análisis de imágenes con Claude Code
+- [ASCII Art y Wireframing](../ultimate-guide.md#wireframing-tools) — Iteración de diseño de baja fidelidad
+- [Playwright MCP](../ultimate-guide.md#playwright-mcp) — Pruebas de regresión visual
 
 ---
 
-## See Also
+## Ver También
 
-- [../ultimate-guide.md#figma-mcp](../ultimate-guide.md) — Main guide Figma MCP section
-- [examples/claude-md/product-designer.md](../../examples/claude-md/product-designer.md) — Product Designer CLAUDE.md template
-- [../cheatsheet.md](../cheatsheet.md) — Quick reference
+- [../ultimate-guide.md#figma-mcp](../ultimate-guide.md) — Sección de Figma MCP en la guía principal
+- [examples/claude-md/product-designer.md](../../examples/claude-md/product-designer.md) — Template de CLAUDE.md para Product Designer
+- [../cheatsheet.md](../cheatsheet.md) — Referencia rápida

@@ -1,18 +1,18 @@
 ---
-description: "Session invariant template - hard constraints, quality thresholds, and anti-patterns that Claude must respect throughout a session"
+description: "Plantilla de invariantes de sesión - restricciones duras, umbrales de calidad y anti-patrones que Claude debe respetar durante toda una sesión"
 ---
 
-# First Principles: Session Invariants
+# Primeros Principios: Invariantes de Sesión
 
-This is a template for the "Contract" layer of your Claude Code rules. These are constraints that must hold true for the entire session, regardless of which task is active or how much context has accumulated.
+Esta es una plantilla para la capa "Contrato" de tus reglas de Claude Code. Son restricciones que deben cumplirse durante toda la sesión, sin importar qué tarea esté activa o cuánto contexto se haya acumulado.
 
-Customize the sections below to match your team's standards. Replace the example values with your own thresholds.
+Personaliza las secciones a continuación para que coincidan con los estándares de tu equipo. Reemplaza los valores de ejemplo con tus propios umbrales.
 
-> **Why this matters**: As conversation context grows, earlier instructions lose influence on Claude's behavior. This is called "context decay." Session invariants placed in CLAUDE.md or rules files act as compression anchors that resist this decay, because they're injected at the start of every context window.
+> **Por qué esto importa**: A medida que el contexto de la conversación crece, las instrucciones anteriores pierden influencia sobre el comportamiento de Claude. Esto se llama "decaimiento de contexto". Las invariantes de sesión colocadas en CLAUDE.md o archivos de reglas actúan como anclas de compresión que resisten este decaimiento, porque se inyectan al inicio de cada ventana de contexto.
 
-## Hard Constraints
+## Restricciones Duras
 
-These rules never have exceptions. If Claude is about to violate one, it must stop and flag the conflict rather than proceeding.
+Estas reglas nunca tienen excepciones. Si Claude está a punto de violar una, debe detenerse y señalar el conflicto en lugar de continuar.
 
 ```markdown
 # Hard Constraints (never-break rules)
@@ -38,9 +38,9 @@ These rules never have exceptions. If Claude is about to violate one, it must st
 - Never refactor code that isn't part of the current task (note it for later instead)
 ```
 
-## Quality Thresholds
+## Umbrales de Calidad
 
-Thresholds beat vague adjectives. "Good coverage" means different things to different people; "80% line coverage" is unambiguous. Define your numbers here.
+Los umbrales superan a los adjetivos vagos. "Buena cobertura" significa cosas diferentes para diferentes personas; "80% de cobertura de líneas" es inequívoco. Define tus números aquí.
 
 ```markdown
 # Quality Thresholds
@@ -69,9 +69,9 @@ Thresholds beat vague adjectives. "Good coverage" means different things to diff
 - Maximum 3 direct dependencies per feature module
 ```
 
-## Workflow Invariants
+## Invariantes de Flujo de Trabajo
 
-Process constraints that ensure consistency across the session, especially when switching between tasks or when sub-agents are involved.
+Restricciones de proceso que aseguran consistencia durante la sesión, especialmente al cambiar entre tareas o cuando hay sub-agentes involucrados.
 
 ```markdown
 # Workflow Invariants
@@ -92,9 +92,9 @@ Process constraints that ensure consistency across the session, especially when 
 - When hitting an unexpected error, diagnose before retrying
 ```
 
-## Anti-Patterns to Detect
+## Anti-Patrones a Detectar
 
-Patterns Claude should flag when it encounters them in the codebase or in its own output. These work like automated code review rules, but for the AI's behavior during a session.
+Patrones que Claude debería señalar cuando los encuentra en el codebase o en su propia salida. Funcionan como reglas automatizadas de revisión de código, pero para el comportamiento de la IA durante una sesión.
 
 ```markdown
 # Anti-Patterns to Detect
@@ -118,15 +118,15 @@ Patterns Claude should flag when it encounters them in the codebase or in its ow
 - Premature optimization: adding caching, lazy loading, or memoization without evidence of a perf problem
 ```
 
-## Mitigating Context Decay
+## Mitigación del Decaimiento de Contexto
 
-Three practical strategies to keep these invariants effective across long sessions:
+Tres estrategias prácticas para mantener estas invariantes efectivas durante sesiones largas:
 
-1. **Place in CLAUDE.md**: Rules in CLAUDE.md are injected at the start of every context window, surviving auto-compaction. This is the strongest position for invariants.
+1. **Colocar en CLAUDE.md**: Las reglas en CLAUDE.md se inyectan al inicio de cada ventana de contexto, sobreviviendo a la auto-compactación. Esta es la posición más fuerte para las invariantes.
 
-2. **Use rules files for domain-specific constraints**: Put testing thresholds in `.claude/rules/testing.md`, security rules in `.claude/rules/security.md`. They load with CLAUDE.md but keep each file focused.
+2. **Usar archivos de reglas para restricciones específicas del dominio**: Coloca los umbrales de testing en `.claude/rules/testing.md`, las reglas de seguridad en `.claude/rules/security.md`. Se cargan con CLAUDE.md pero mantienen cada archivo enfocado.
 
-3. **LEARNINGS.md hook pattern**: Configure a hook that injects accumulated session learnings into sub-agents, so constraints discovered mid-session propagate to delegated work:
+3. **Patrón de hook LEARNINGS.md**: Configura un hook que inyecte los aprendizajes acumulados de la sesión en los sub-agentes, para que las restricciones descubiertas a mitad de sesión se propaguen al trabajo delegado:
 
 ```json
 // .claude/settings.json (hooks section)
@@ -140,12 +140,12 @@ Three practical strategies to keep these invariants effective across long sessio
 }
 ```
 
-This ensures that when Claude spawns sub-agents via the Task tool, they receive the same session-specific learnings and constraints.
+Esto asegura que cuando Claude genera sub-agentes a través de la herramienta Task, estos reciban los mismos aprendizajes y restricciones específicos de la sesión.
 
 ---
 
-**Sources**:
-- 3-layer context model (Contract / Working Set / Noise): codeaholicguy.com (Feb 2026)
-- CLAUDE.md as "context compression anchors": Craig Johnston (imti.co)
-- "Thresholds, not vibes" pattern: specific numbers over vague adjectives
-- LEARNINGS.md hook pattern: community practice for propagating context to sub-agents
+**Fuentes**:
+- Modelo de contexto de 3 capas (Contrato / Working Set / Ruido): codeaholicguy.com (Feb 2026)
+- CLAUDE.md como "anclas de compresión de contexto": Craig Johnston (imti.co)
+- Patrón "Umbrales, no vibraciones": números específicos sobre adjetivos vagos
+- Patrón de hook LEARNINGS.md: práctica de la comunidad para propagar contexto a sub-agentes

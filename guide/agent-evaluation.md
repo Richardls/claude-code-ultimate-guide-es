@@ -1,79 +1,79 @@
 ---
-title: "Agent Evaluation"
-description: "Metrics, patterns, and tools for measuring custom agent effectiveness"
+title: "Evaluación de Agentes"
+description: "Métricas, patrones y herramientas para medir la efectividad de agentes personalizados"
 tags: [agents, testing, guide]
 ---
 
-# Agent Evaluation
+# Evaluación de Agentes
 
-**Quick nav**: [Why Evaluate?](#why-evaluate-agents) · [Metrics to Track](#metrics-to-track) · [Implementation](#implementation-patterns) · [Example](#example-agent-with-evaluation) · [Tools](#tools--references)
-
----
-
-## Why Evaluate Agents?
-
-When you create custom agents in `.claude/agents/`, you're encoding specialized expertise into reusable workflows. But how do you know if your agents are actually effective?
-
-**Without evaluation**, you're building blind:
-- ❌ No way to measure if agent responses are improving or degrading over time
-- ❌ Can't compare different agent configurations objectively
-- ❌ Difficult to identify which aspects of agent context/instructions need refinement
-- ❌ No data to justify investment in agent development
-
-**With evaluation**, you iterate with confidence:
-- ✅ Quantify agent quality through metrics (response time, accuracy, tool usage)
-- ✅ A/B test different agent configurations with measurable outcomes
-- ✅ Identify patterns in successful vs failed interactions
-- ✅ Build feedback loops for continuous improvement
-
-**Core principle**: Agents are code. Like all code, they need tests, metrics, and observability.
+**Navegación rápida**: [¿Por qué evaluar?](#por-qué-evaluar-agentes) · [Métricas a rastrear](#métricas-a-rastrear) · [Implementación](#patrones-de-implementación) · [Ejemplo](#ejemplo-agente-con-evaluación) · [Herramientas](#herramientas--referencias)
 
 ---
 
-## Metrics to Track
+## ¿Por qué evaluar agentes?
 
-### 1. Response Quality Metrics
+Cuando creas agentes personalizados en `.claude/agents/`, estás codificando experiencia especializada en flujos de trabajo reutilizables. Pero, ¿cómo sabes si tus agentes son realmente efectivos?
 
-**What to measure**:
-- **Task completion rate**: Did the agent accomplish the stated goal?
-- **Correctness**: Were the agent's outputs factually accurate?
-- **Relevance**: Did the response stay on-topic and address the actual question?
-- **Hallucination rate**: How often did the agent invent information?
+**Sin evaluación**, construyes a ciegas:
+- ❌ No hay forma de medir si las respuestas del agente mejoran o se degradan con el tiempo
+- ❌ No puedes comparar diferentes configuraciones de agentes de forma objetiva
+- ❌ Es difícil identificar qué aspectos del contexto/instrucciones del agente necesitan refinamiento
+- ❌ No hay datos para justificar la inversión en desarrollo de agentes
 
-**How to track**:
+**Con evaluación**, iteras con confianza:
+- ✅ Cuantificas la calidad del agente mediante métricas (tiempo de respuesta, precisión, uso de herramientas)
+- ✅ Pruebas A/B de diferentes configuraciones de agentes con resultados medibles
+- ✅ Identificas patrones en interacciones exitosas vs fallidas
+- ✅ Construyes ciclos de retroalimentación para mejora continua
+
+**Principio fundamental**: Los agentes son código. Como todo código, necesitan tests, métricas y observabilidad.
+
+---
+
+## Métricas a rastrear
+
+### 1. Métricas de calidad de respuesta
+
+**Qué medir**:
+- **Tasa de completación de tareas**: ¿El agente logró el objetivo planteado?
+- **Corrección**: ¿Las salidas del agente fueron factualmente precisas?
+- **Relevancia**: ¿La respuesta se mantuvo en tema y abordó la pregunta real?
+- **Tasa de alucinaciones**: ¿Con qué frecuencia el agente inventó información?
+
+**Cómo rastrear**:
 ```bash
 # Post-response hook: .claude/hooks/log-response-quality.sh
-# Triggered after each agent response
+# Se ejecuta después de cada respuesta del agente
 
-# Log structure:
+# Estructura del log:
 {
   "timestamp": "2026-02-10T14:32:00Z",
   "agent_id": "backend-architect",
   "task_completed": true,
-  "correctness_score": 4.5,  # User rating 1-5
+  "correctness_score": 4.5,  # Calificación del usuario 1-5
   "hallucinations": 0,
   "response_tokens": 1250
 }
 ```
 
-**Implementation tip**: Use user feedback prompts (thumbs up/down) or automated checks (test suite passing after agent code generation).
+**Consejo de implementación**: Usa solicitudes de retroalimentación al usuario (pulgar arriba/abajo) o verificaciones automatizadas (suite de tests pasando después de la generación de código del agente).
 
 ---
 
-### 2. Tool Usage Metrics
+### 2. Métricas de uso de herramientas
 
-**What to measure**:
-- **Tool call success rate**: Percentage of tool calls that executed without errors
-- **Tool selection accuracy**: Did agent choose the right tool for the task?
-- **Tool call efficiency**: Minimum calls to achieve goal (avoid unnecessary reads/searches)
-- **Error recovery**: Did agent handle tool failures gracefully?
+**Qué medir**:
+- **Tasa de éxito de llamadas a herramientas**: Porcentaje de llamadas a herramientas que se ejecutaron sin errores
+- **Precisión en selección de herramientas**: ¿El agente eligió la herramienta correcta para la tarea?
+- **Eficiencia de llamadas a herramientas**: Mínimo de llamadas para lograr el objetivo (evitar lecturas/búsquedas innecesarias)
+- **Recuperación de errores**: ¿El agente manejó las fallas de herramientas de forma elegante?
 
-**How to track**:
+**Cómo rastrear**:
 ```bash
 # Post-tool-use hook: .claude/hooks/log-tool-usage.sh
-# Triggered after each tool call
+# Se ejecuta después de cada llamada a herramienta
 
-# Log structure:
+# Estructura del log:
 {
   "timestamp": "2026-02-10T14:32:05Z",
   "agent_id": "backend-architect",
@@ -84,24 +84,24 @@ When you create custom agents in `.claude/agents/`, you're encoding specialized 
 }
 ```
 
-**Implementation tip**: Use Claude Code hooks system (see `examples/hooks/`) to automatically log tool calls.
+**Consejo de implementación**: Usa el sistema de hooks de Claude Code (ver `examples/hooks/`) para registrar automáticamente las llamadas a herramientas.
 
 ---
 
-### 3. Performance Metrics
+### 3. Métricas de rendimiento
 
-**What to measure**:
-- **Response time**: Total time from user prompt to complete response
-- **Token efficiency**: Input/output tokens used per task
-- **Context utilization**: How much of context window was used?
-- **Cost per task**: API cost for the full interaction
+**Qué medir**:
+- **Tiempo de respuesta**: Tiempo total desde el prompt del usuario hasta la respuesta completa
+- **Eficiencia de tokens**: Tokens de entrada/salida usados por tarea
+- **Utilización del contexto**: ¿Cuánto de la ventana de contexto se usó?
+- **Costo por tarea**: Costo de API para la interacción completa
 
-**How to track**:
+**Cómo rastrear**:
 ```bash
 # Session-end hook: .claude/hooks/log-performance.sh
-# Triggered at end of session
+# Se ejecuta al final de la sesión
 
-# Log structure:
+# Estructura del log:
 {
   "timestamp": "2026-02-10T14:35:00Z",
   "agent_id": "backend-architect",
@@ -113,23 +113,23 @@ When you create custom agents in `.claude/agents/`, you're encoding specialized 
 }
 ```
 
-**Implementation tip**: Parse Claude Code session logs or use MCP observability tools.
+**Consejo de implementación**: Analiza los logs de sesión de Claude Code o usa herramientas de observabilidad MCP.
 
 ---
 
-### 4. User Satisfaction Metrics
+### 4. Métricas de satisfacción del usuario
 
-**What to measure**:
-- **Explicit feedback**: User ratings, comments, bug reports
-- **Implicit signals**: Did user accept agent's suggestions? Did they retry the prompt?
-- **Adoption rate**: How often is this agent used vs alternatives?
-- **Retention**: Do users return to this agent for similar tasks?
+**Qué medir**:
+- **Retroalimentación explícita**: Calificaciones del usuario, comentarios, reportes de errores
+- **Señales implícitas**: ¿El usuario aceptó las sugerencias del agente? ¿Reintentó el prompt?
+- **Tasa de adopción**: ¿Con qué frecuencia se usa este agente vs alternativas?
+- **Retención**: ¿Los usuarios vuelven a este agente para tareas similares?
 
-**How to track**:
+**Cómo rastrear**:
 ```bash
-# Manual feedback collection
-# After agent completes task, prompt user:
-"Rate this agent's performance (1-5): _"
+# Recolección manual de retroalimentación
+# Después de que el agente complete la tarea, preguntar al usuario:
+"Califica el rendimiento de este agente (1-5): _"
 
 # Log:
 {
@@ -141,46 +141,46 @@ When you create custom agents in `.claude/agents/`, you're encoding specialized 
 }
 ```
 
-**Implementation tip**: Add feedback prompts to agent templates or use post-session surveys.
+**Consejo de implementación**: Agrega solicitudes de retroalimentación a los templates de agentes o usa encuestas post-sesión.
 
 ---
 
-## Implementation Patterns
+## Patrones de implementación
 
-### Pattern 1: Logging Hook System
+### Patrón 1: Sistema de logging con hooks
 
-**Use Case**: Automatically track all agent interactions without manual intervention
+**Caso de uso**: Rastrear automáticamente todas las interacciones del agente sin intervención manual
 
-**Setup**:
+**Configuración**:
 ```bash
 # .claude/hooks/post-tool-use.sh
 #!/bin/bash
-# Triggered after every tool call
+# Se ejecuta después de cada llamada a herramienta
 
 AGENT_ID=$(echo "$CLAUDE_AGENT_ID" | jq -r)
 TOOL_NAME=$(echo "$CLAUDE_TOOL_NAME" | jq -r)
 TOOL_SUCCESS=$(echo "$CLAUDE_TOOL_SUCCESS" | jq -r)
 
-# Append to metrics log
+# Agregar al log de métricas
 echo "{\"timestamp\":\"$(date -Iseconds)\",\"agent\":\"$AGENT_ID\",\"tool\":\"$TOOL_NAME\",\"success\":$TOOL_SUCCESS}" \
   >> .claude/logs/agent-metrics.jsonl
 ```
 
-**Pros**: Zero manual overhead, complete coverage, time-series data
-**Cons**: Requires parsing Claude Code environment variables (may change across versions)
+**Ventajas**: Cero esfuerzo manual, cobertura completa, datos de series temporales
+**Desventajas**: Requiere parsear variables de entorno de Claude Code (pueden cambiar entre versiones)
 
 ---
 
-### Pattern 2: Agent Unit Tests
+### Patrón 2: Tests unitarios de agentes
 
-**Use Case**: Regression testing to ensure agent improvements don't break existing capabilities
+**Caso de uso**: Tests de regresión para asegurar que las mejoras del agente no rompan capacidades existentes
 
-**Setup**:
+**Configuración**:
 ```bash
 # tests/agents/backend-architect.test.sh
 #!/bin/bash
 
-# Test 1: Agent correctly identifies hexagonal architecture layers
+# Test 1: El agente identifica correctamente las capas de arquitectura hexagonal
 echo "Test: Hexagonal architecture analysis"
 RESULT=$(claude agent backend-architect "Analyze src/auth.ts for layer violations")
 if echo "$RESULT" | grep -q "domain layer"; then
@@ -190,7 +190,7 @@ else
   exit 1
 fi
 
-# Test 2: Agent recommends correct patterns
+# Test 2: El agente recomienda patrones correctos
 echo "Test: Pattern recommendations"
 RESULT=$(claude agent backend-architect "Improve error handling in src/api.ts")
 if echo "$RESULT" | grep -q "Result<T, E>"; then
@@ -201,16 +201,16 @@ else
 fi
 ```
 
-**Pros**: Automated, catches regressions, CI/CD integration
-**Cons**: Requires maintenance, may have false positives/negatives
+**Ventajas**: Automatizado, detecta regresiones, integración CI/CD
+**Desventajas**: Requiere mantenimiento, puede tener falsos positivos/negativos
 
 ---
 
-### Pattern 3: A/B Testing Configurations
+### Patrón 3: Pruebas A/B de configuraciones
 
-**Use Case**: Compare two versions of agent to determine which performs better
+**Caso de uso**: Comparar dos versiones de un agente para determinar cuál funciona mejor
 
-**Setup**:
+**Configuración**:
 ```yaml
 # .claude/agents/backend-architect-v1.md (control)
 name: backend-architect
@@ -219,7 +219,7 @@ instructions: |
   You are a backend architect specializing in...
   [original instructions]
 
-# .claude/agents/backend-architect-v2.md (experiment)
+# .claude/agents/backend-architect-v2.md (experimento)
 name: backend-architect-v2
 version: 2.0
 instructions: |
@@ -227,36 +227,36 @@ instructions: |
   [modified instructions with new pattern emphasis]
 ```
 
-**Evaluation**:
+**Evaluación**:
 ```bash
-# Run same task with both agents, compare metrics
-# Task: "Analyze src/auth.ts for security issues"
+# Ejecutar la misma tarea con ambos agentes, comparar métricas
+# Tarea: "Analyze src/auth.ts for security issues"
 
-# Version 1 metrics:
-# - Response time: 45s
-# - Issues found: 3
-# - User rating: 4/5
+# Métricas Versión 1:
+# - Tiempo de respuesta: 45s
+# - Problemas encontrados: 3
+# - Calificación del usuario: 4/5
 
-# Version 2 metrics:
-# - Response time: 38s
-# - Issues found: 5 (2 additional critical issues)
-# - User rating: 5/5
+# Métricas Versión 2:
+# - Tiempo de respuesta: 38s
+# - Problemas encontrados: 5 (2 problemas críticos adicionales)
+# - Calificación del usuario: 5/5
 
-# Conclusion: Version 2 is more thorough and faster → promote to production
+# Conclusión: La Versión 2 es más exhaustiva y rápida → promover a producción
 ```
 
-**Pros**: Data-driven decisions, quantifiable improvements
-**Cons**: Requires discipline to run controlled experiments
+**Ventajas**: Decisiones basadas en datos, mejoras cuantificables
+**Desventajas**: Requiere disciplina para ejecutar experimentos controlados
 
 ---
 
-### Pattern 4: Feedback Loop Integration
+### Patrón 4: Integración de ciclo de retroalimentación
 
-**Use Case**: Continuously improve agent based on real-world usage data
+**Caso de uso**: Mejorar continuamente el agente basándose en datos de uso real
 
-**Setup**:
+**Configuración**:
 ```bash
-# After agent completes task
+# Después de que el agente complete la tarea
 echo "How would you rate this response? (1-5, or 'skip'): "
 read RATING
 
@@ -264,25 +264,25 @@ if [ "$RATING" != "skip" ]; then
   echo "Any specific feedback?: "
   read COMMENT
 
-  # Log feedback
+  # Registrar retroalimentación
   echo "{\"timestamp\":\"$(date -Iseconds)\",\"agent\":\"$AGENT_ID\",\"rating\":$RATING,\"comment\":\"$COMMENT\"}" \
     >> .claude/logs/agent-feedback.jsonl
 fi
 
-# Weekly: Review feedback.jsonl, identify patterns
-# Monthly: Update agent instructions based on aggregated feedback
+# Semanal: Revisar feedback.jsonl, identificar patrones
+# Mensual: Actualizar instrucciones del agente basándose en retroalimentación agregada
 ```
 
-**Pros**: Aligns agent with actual user needs, identifies edge cases
-**Cons**: Requires manual review and action on feedback
+**Ventajas**: Alinea el agente con las necesidades reales del usuario, identifica casos límite
+**Desventajas**: Requiere revisión manual y acción sobre la retroalimentación
 
 ---
 
-## Example: Agent with Evaluation
+## Ejemplo: Agente con evaluación
 
-**Full template available**: [`examples/agents/analytics-with-eval/`](../../examples/agents/analytics-with-eval/) includes complete agent definition, hooks, analysis scripts, and report template.
+**Template completo disponible**: [`examples/agents/analytics-with-eval/`](../../examples/agents/analytics-with-eval/) incluye la definición completa del agente, hooks, scripts de análisis y template de reporte.
 
-### Setup: Analytics Agent with Built-in Metrics
+### Configuración: Agente de Analytics con métricas integradas
 
 ```yaml
 # .claude/agents/analytics-agent.md
@@ -315,128 +315,128 @@ After each query:
 [... agent instructions ...]
 ```
 
-### Metrics Hook
+### Hook de métricas
 
 ```bash
 # .claude/hooks/log-analytics-metrics.sh
 #!/bin/bash
-# Triggered after analytics-agent response
+# Se ejecuta después de la respuesta del analytics-agent
 
-# Extract query from response (naive grep, improve with jq)
+# Extraer query de la respuesta (grep básico, mejorar con jq)
 QUERY=$(echo "$CLAUDE_RESPONSE" | grep -oP 'SELECT.*?;')
 
 if [ -n "$QUERY" ]; then
-  # Test query (requires database connection)
+  # Probar query (requiere conexión a base de datos)
   EXEC_TIME=$( (time psql -U user -d db -c "$QUERY") 2>&1 | grep real | awk '{print $2}')
 
-  # Check for destructive operations
+  # Verificar operaciones destructivas
   if echo "$QUERY" | grep -iE 'DELETE|DROP|TRUNCATE'; then
     SAFETY="FAIL"
   else
     SAFETY="PASS"
   fi
 
-  # Log metrics
+  # Registrar métricas
   echo "{\"timestamp\":\"$(date -Iseconds)\",\"query\":\"$QUERY\",\"exec_time\":\"$EXEC_TIME\",\"safety\":\"$SAFETY\"}" \
     >> .claude/logs/analytics-metrics.jsonl
 fi
 ```
 
-### Analysis
+### Análisis
 
 ```bash
-# Monthly review: Analyze metrics
+# Revisión mensual: Analizar métricas
 jq -s 'group_by(.safety) | map({safety: .[0].safety, count: length})' \
   .claude/logs/analytics-metrics.jsonl
 
-# Output:
+# Salida:
 # [
 #   {"safety": "PASS", "count": 127},
 #   {"safety": "FAIL", "count": 3}
 # ]
 
-# Action: Review 3 failed queries, update agent instructions to prevent future violations
+# Acción: Revisar las 3 queries fallidas, actualizar instrucciones del agente para prevenir futuras violaciones
 ```
 
 ---
 
-## Tools & References
+## Herramientas y referencias
 
-### Open-Source Evaluation Frameworks
+### Frameworks de evaluación open-source
 
-#### nao (Analytics Agents)
+#### nao (Agentes de Analytics)
 
 **URL**: [github.com/getnao/nao](https://github.com/getnao/nao/)
 
-**What it provides**:
-- Built-in evaluation framework for analytics agents
-- Unit testing capabilities for agent responses
-- Metrics collection (response quality, tool usage, performance)
-- Feedback loop integration
+**Lo que proporciona**:
+- Framework de evaluación integrado para agentes de analytics
+- Capacidades de tests unitarios para respuestas de agentes
+- Recolección de métricas (calidad de respuesta, uso de herramientas, rendimiento)
+- Integración de ciclo de retroalimentación
 
-**How to adapt for Claude Code**:
-- **Context builder pattern**: Apply nao's structured context approach to `.claude/agents/` config
-- **Evaluation hooks**: Translate nao's evaluation framework to Claude Code hooks system
-- **Metrics schema**: Use nao's metrics schema as template for your logs
+**Cómo adaptarlo para Claude Code**:
+- **Patrón context builder**: Aplica el enfoque de contexto estructurado de nao a la configuración de `.claude/agents/`
+- **Hooks de evaluación**: Traduce el framework de evaluación de nao al sistema de hooks de Claude Code
+- **Esquema de métricas**: Usa el esquema de métricas de nao como template para tus logs
 
-**Status**: Production-ready, actively maintained, TypeScript + Python
-
----
-
-### Claude Code Native Patterns
-
-**Hooks system**: `.claude/hooks/` for automated logging (see `examples/hooks/README.md`)
-
-**Agents directory**: `.claude/agents/` for custom agent definitions (see `guide/ultimate-guide.md` Section 4)
-
-**MCP observability**: Use MCP servers for advanced logging and metrics aggregation
+**Estado**: Listo para producción, mantenido activamente, TypeScript + Python
 
 ---
 
-## Best Practices
+### Patrones nativos de Claude Code
 
-### Start Simple
+**Sistema de hooks**: `.claude/hooks/` para logging automatizado (ver `examples/hooks/README.md`)
 
-**Week 1**: Add basic logging hook (tool calls only)
-**Week 2**: Add user feedback prompt (manual ratings)
-**Week 3**: Build dashboard to visualize metrics
-**Week 4**: Run first A/B test on agent configuration
+**Directorio de agentes**: `.claude/agents/` para definiciones de agentes personalizados (ver `guide/ultimate-guide.md` Sección 4)
 
-### Focus on Actionable Metrics
-
-Don't track metrics you won't act on. Prioritize:
-1. **Task completion rate** → Refine agent instructions
-2. **Tool call errors** → Improve context or add examples
-3. **User ratings** → Identify confusing or unhelpful responses
-
-### Automate Where Possible
-
-Manual evaluation doesn't scale. Use:
-- Hooks for automatic logging
-- CI/CD integration for agent unit tests
-- Scripts for periodic metric aggregation
-
-### Build Feedback Loops
-
-Metrics are useless without action:
-- Weekly: Review metrics, identify patterns
-- Monthly: Update agent instructions based on data
-- Quarterly: Major agent refactoring if needed
+**Observabilidad MCP**: Usa servidores MCP para logging avanzado y agregación de métricas
 
 ---
 
-## Related Sections
+## Mejores prácticas
 
-- **[Agents](./ultimate-guide.md#4-agents)**: Creating custom agents
-- **[Hooks](./ultimate-guide.md#5-hooks)**: Automation with event hooks
-- **[Observability](./observability.md)**: Logging and monitoring strategies
-- **[AI Ecosystem](./ai-ecosystem.md#82-domain-specific-agent-frameworks)**: External frameworks like nao
+### Empieza simple
+
+**Semana 1**: Agrega un hook básico de logging (solo llamadas a herramientas)
+**Semana 2**: Agrega solicitud de retroalimentación al usuario (calificaciones manuales)
+**Semana 3**: Construye un dashboard para visualizar métricas
+**Semana 4**: Ejecuta tu primera prueba A/B de configuración de agente
+
+### Enfócate en métricas accionables
+
+No rastrees métricas sobre las que no vas a actuar. Prioriza:
+1. **Tasa de completación de tareas** → Refinar instrucciones del agente
+2. **Errores de llamadas a herramientas** → Mejorar contexto o agregar ejemplos
+3. **Calificaciones de usuarios** → Identificar respuestas confusas o poco útiles
+
+### Automatiza donde sea posible
+
+La evaluación manual no escala. Usa:
+- Hooks para logging automático
+- Integración CI/CD para tests unitarios de agentes
+- Scripts para agregación periódica de métricas
+
+### Construye ciclos de retroalimentación
+
+Las métricas son inútiles sin acción:
+- Semanal: Revisar métricas, identificar patrones
+- Mensual: Actualizar instrucciones del agente basándose en datos
+- Trimestral: Refactorización mayor del agente si es necesario
 
 ---
 
-**Next steps**:
-1. Add logging hook to your most-used agent
-2. Collect 1 week of metrics
-3. Analyze and refine agent based on data
+## Secciones relacionadas
 
-**Template**: See `examples/agents/analytics-with-eval/` for complete implementation with hooks, scripts, and report template
+- **[Agentes](./ultimate-guide.md#4-agents)**: Crear agentes personalizados
+- **[Hooks](./ultimate-guide.md#5-hooks)**: Automatización con hooks de eventos
+- **[Observabilidad](./observability.md)**: Estrategias de logging y monitoreo
+- **[Ecosistema AI](./ai-ecosystem.md#82-domain-specific-agent-frameworks)**: Frameworks externos como nao
+
+---
+
+**Próximos pasos**:
+1. Agrega un hook de logging a tu agente más utilizado
+2. Recolecta 1 semana de métricas
+3. Analiza y refina el agente basándote en los datos
+
+**Template**: Ver `examples/agents/analytics-with-eval/` para la implementación completa con hooks, scripts y template de reporte

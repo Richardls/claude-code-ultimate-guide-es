@@ -1,135 +1,135 @@
-# Resource Evaluation: "Beyond Vibe Coding" - Addy Osmani
+# Evaluación de Recurso: "Beyond Vibe Coding" - Addy Osmani
 
-**Date**: 2026-02-01
-**Evaluator**: Claude (Sonnet 4.5)
+**Fecha**: 2026-02-01
+**Evaluador**: Claude (Sonnet 4.5)
 **URL**: https://beyond.addy.ie
-**Author**: Addy Osmani (Engineering Leader, Google)
-**Publisher**: O'Reilly Media
-**Publication Date**: 2025
-**Format**: Paid book ($B0F6S5425Y Amazon) + freemium web content
-**External References**:
-- Perplexity Deep Research: "Beyond Vibe Coding" book analysis
-- Simon Willison blog post (Sept 4, 2025) on title change from "Vibe Coding"
-- Gergely Orosz (Pragmatic Engineer) podcast interview (Oct 29, 2025)
+**Autor**: Addy Osmani (Engineering Leader, Google)
+**Editorial**: O'Reilly Media
+**Fecha de publicación**: 2025
+**Formato**: Libro de pago ($B0F6S5425Y Amazon) + contenido web freemium
+**Referencias externas**:
+- Perplexity Deep Research: análisis del libro "Beyond Vibe Coding"
+- Post de Simon Willison (4 sept 2025) sobre el cambio de título desde "Vibe Coding"
+- Entrevista en podcast de Gergely Orosz (Pragmatic Engineer) (29 oct 2025)
 
 ---
 
-## Summary
+## Resumen
 
-Comprehensive book guiding developers from "vibe coding" (rapid AI-assisted prototyping without deep understanding) to professional AI-aided engineering practices. Published by O'Reilly, covers multiple AI coding tools (Claude Code, Cursor, GitHub Copilot, Gemini CLI) with practical strategies for production-ready development.
+Libro exhaustivo que guía a los desarrolladores desde el "vibe coding" (prototipado rápido asistido por IA sin comprensión profunda) hacia prácticas profesionales de ingeniería asistida por IA. Publicado por O'Reilly, cubre múltiples herramientas de codificación con IA (Claude Code, Cursor, GitHub Copilot, Gemini CLI) con estrategias prácticas para desarrollo listo para producción.
 
-**Six-chapter structure**:
-1. **Intro & Spectrum** — Defining vibe coding vs AI-assisted engineering
-2. **Principles & Best Practices** — Context, trust, planning, documentation
-3. **Advanced Techniques** — Prompt engineering, context engineering, MCP
-4. **CLI Agents & Orchestrators** — Terminal-based tools and multi-agent systems
-5. **Production-Ready Development** — Security, testing, SDLC integration
-6. **Future Trends** — Autonomous agents, visual development, reasoning models
+**Estructura de seis capítulos**:
+1. **Intro y Espectro** — Definición de vibe coding vs ingeniería asistida por IA
+2. **Principios y Buenas Prácticas** — Contexto, confianza, planificación, documentación
+3. **Técnicas Avanzadas** — Prompt engineering, context engineering, MCP
+4. **CLI Agents y Orquestadores** — Herramientas basadas en terminal y sistemas multi-agente
+5. **Desarrollo Listo para Producción** — Seguridad, testing, integración SDLC
+6. **Tendencias Futuras** — Agentes autónomos, desarrollo visual, modelos de razonamiento
 
-**Key frameworks**:
-- **The 70% Problem**: AI accelerates 70% of development, final 30% requires engineering rigor
-- **Context Engineering as OS Metaphor**: Context window = CPU RAM (dynamic loading/memory management)
-- **Critique-Driven Development**: Convert code review feedback into AI prompts
-- **MCP as "USB-C for AI"**: Standardized protocol for tool integration
-- **Two-Dimensional Framework**: Technical proficiency × AI abstraction levels
-
----
-
-## Evaluation Scoring
-
-| Criterion | Score | Notes |
-|-----------|-------|-------|
-| **Relevance** | 3/5 | Pertinent but 90% overlap with existing guide content |
-| **Originality** | 2/5 | Synthesis/expansion of author's previous articles |
-| **Authority** | 5/5 | Addy Osmani (Google, O'Reilly author), well-respected |
-| **Comprehensiveness** | 4/5 | Thorough coverage across 6 chapters |
-| **Actionability** | 4/5 | Practical patterns and templates |
-| **Accessibility** | 2/5 | Paid book (vs open-source guide) |
-
-**Overall Score**: **3/5 (Pertinent - Minimal integration)**
+**Frameworks clave**:
+- **The 70% Problem**: La IA acelera el 70% del desarrollo, el 30% final requiere rigor de ingeniería
+- **Context Engineering as OS Metaphor**: Ventana de contexto = RAM del CPU (carga dinámica/gestión de memoria)
+- **Critique-Driven Development**: Convertir feedback de code review en prompts para IA
+- **MCP as "USB-C for AI"**: Protocolo estandarizado para integración de herramientas
+- **Two-Dimensional Framework**: Competencia técnica × niveles de abstracción de IA
 
 ---
 
-## Comparative Analysis
+## Puntuación de la Evaluación
 
-### Overlap with Guide (14 Aspects Analyzed)
+| Criterio | Puntuación | Notas |
+|----------|-----------|-------|
+| **Relevancia** | 3/5 | Pertinente pero 90% de solapamiento con contenido existente de la guía |
+| **Originalidad** | 2/5 | Síntesis/expansión de artículos anteriores del autor |
+| **Autoridad** | 5/5 | Addy Osmani (Google, autor O'Reilly), muy respetado |
+| **Exhaustividad** | 4/5 | Cobertura completa en 6 capítulos |
+| **Accionabilidad** | 4/5 | Patrones y plantillas prácticos |
+| **Accesibilidad** | 2/5 | Libro de pago (vs guía de código abierto) |
 
-| Aspect | Beyond Vibe Coding | Claude Code Ultimate Guide |
-|--------|-------------------|----------------------------|
-| **Vibe Coding** | ✅ Definition + framework | ✅ 100% covered (Karpathy source, UVAL antidote) - learning-with-ai.md:81 |
-| **70/80% Problem** | ✅ Framework (70%) | ✅ 90% covered (80% article evaluated 3/5) - ai-ecosystem.md:2024 |
-| **Context Engineering** | ✅ "RAM CPU" metaphor | ✅ 100% covered (Anthropic sources, patterns) - methodologies.md:192 |
-| **MCP** | ✅ "USB-C for AI" | ✅ 100% covered (506+ line architecture docs) - architecture.md:506 |
-| **Multi-Agent Orchestration** | ✅ Patterns | ✅ 100% covered (Gas Town, multiclaude, agent-chat) - ai-ecosystem.md:1412 |
-| **Plan Mode** | ✅ Plan first principle | ✅ 100% covered (comprehensive workflow) - ultimate-guide.md:2100 |
-| **TDD** | ✅ Mentioned | ✅ 100% covered (complete methodology + workflows) - methodologies.md |
-| **Spec-First** | ✅ Mini-PRD, Spec.md | ✅ 100% covered (Osmani spec article integrated 4/5) - workflows/spec-first.md |
-| **Production Safety** | ✅ Security, testing | ✅ 100% covered (550-line dedicated guide) - production-safety.md |
-| **Visual Context** | ✅ Screenshots for bugs | ✅ 80% covered (wireframing tools) - ultimate-guide.md:422 |
-| **Critique-Driven Dev** | ➕ **NEW** Framework | ❌ Not explicitly documented (conceptually via code review) |
-| **Few-Shot Prompting** | ➕ **NEW** Technique | ⚠️ Mentioned but not developed |
-| **Cost-Benefit Framework** | ➕ **NEW** Decision matrix | ❌ Not documented |
-| **"Context as RAM" metaphor** | ➕ Pedagogical framing | ⚠️ Concept present, metaphor absent |
-
-**Overlap quantified**: 10/14 topics = 100% covered, 2/14 = 80-90%, 2/14 = novel gaps
+**Puntuación General**: **3/5 (Pertinente - Integración mínima)**
 
 ---
 
-## Gap Analysis
+## Análisis Comparativo
 
-### Net-New Content (Potentially Valuable)
+### Solapamiento con la Guía (14 Aspectos Analizados)
 
-| Gap | Priority | Action Recommended |
-|-----|----------|-------------------|
-| **Critique-Driven Development** | Medium | Research primary sources (Anthropic, research papers) instead of book |
-| **Few-Shot Prompting** | High | Document via Anthropic prompt engineering guides (open-access) |
-| **Cost-Benefit Framework** | Low | Interesting but needs research validation |
-| **"Context as RAM" metaphor** | Low | Add pedagogical note in methodologies.md:192 |
+| Aspecto | Beyond Vibe Coding | Claude Code Ultimate Guide |
+|---------|-------------------|----------------------------|
+| **Vibe Coding** | ✅ Definición + framework | ✅ 100% cubierto (fuente Karpathy, antídoto UVAL) - learning-with-ai.md:81 |
+| **70/80% Problem** | ✅ Framework (70%) | ✅ 90% cubierto (artículo del 80% evaluado 3/5) - ai-ecosystem.md:2024 |
+| **Context Engineering** | ✅ Metáfora "RAM CPU" | ✅ 100% cubierto (fuentes Anthropic, patrones) - methodologies.md:192 |
+| **MCP** | ✅ "USB-C for AI" | ✅ 100% cubierto (documentación de arquitectura de 506+ líneas) - architecture.md:506 |
+| **Orquestación Multi-Agente** | ✅ Patrones | ✅ 100% cubierto (Gas Town, multiclaude, agent-chat) - ai-ecosystem.md:1412 |
+| **Plan Mode** | ✅ Principio de planificar primero | ✅ 100% cubierto (flujo de trabajo completo) - ultimate-guide.md:2100 |
+| **TDD** | ✅ Mencionado | ✅ 100% cubierto (metodología completa + workflows) - methodologies.md |
+| **Spec-First** | ✅ Mini-PRD, Spec.md | ✅ 100% cubierto (artículo spec de Osmani integrado 4/5) - workflows/spec-first.md |
+| **Seguridad en Producción** | ✅ Seguridad, testing | ✅ 100% cubierto (guía dedicada de 550 líneas) - production-safety.md |
+| **Contexto Visual** | ✅ Capturas para bugs | ✅ 80% cubierto (herramientas de wireframing) - ultimate-guide.md:422 |
+| **Critique-Driven Dev** | ➕ **NUEVO** Framework | ❌ No documentado explícitamente (conceptualmente vía code review) |
+| **Few-Shot Prompting** | ➕ **NUEVA** Técnica | ⚠️ Mencionado pero no desarrollado |
+| **Framework Costo-Beneficio** | ➕ **NUEVA** Matriz de decisión | ❌ No documentado |
+| **Metáfora "Context as RAM"** | ➕ Encuadre pedagógico | ⚠️ Concepto presente, metáfora ausente |
 
-### Already Documented (No Action Needed)
-
-- Vibe coding (Karpathy 2025 source)
-- 70/80% Problem (Osmani Substack article evaluated)
-- Context Engineering (Anthropic sources)
-- MCP architecture (comprehensive coverage)
-- Multi-agent orchestration (Gas Town, multiclaude, etc.)
-- TDD, Spec-First, Production Safety (complete guides)
-
----
-
-## Cross-Validation with Existing Osmani Evaluations
-
-### Previous Evaluations
-
-1. **"How to write a good spec for AI agents"** (Jan 13, 2026)
-   - **Score**: 4/5 (High Value - Integrated)
-   - **Integration**: 4 sections added to workflows/spec-first.md (+180 lines)
-   - **Status**: ✅ COMPLETED (2026-02-01)
-
-2. **"The 80% Problem in Agentic Coding"** (Jan 28, 2026)
-   - **Score**: 3/5 (Pertinent - Minimal integration)
-   - **Integration**: 30 lines in ai-ecosystem.md:2024
-   - **Status**: ✅ COMPLETED
-
-### Book vs Articles Comparison
-
-| Source | Format | Score | Integration |
-|--------|--------|-------|-------------|
-| **Book** (Beyond Vibe Coding) | Paid, comprehensive | 3/5 | Minimal (tracking mention) |
-| **Article** (Good Spec) | Free blog | 4/5 | Full (180 lines) |
-| **Article** (80% Problem) | Free Substack | 3/5 | Minimal (30 lines) |
-
-**Pattern**: Book = consolidation of articles + expansion, but guide already integrated primary articles. Book adds pedagogical coherence but not new technical content beyond what articles provided.
+**Solapamiento cuantificado**: 10/14 temas = 100% cubiertos, 2/14 = 80-90%, 2/14 = brechas novedosas
 
 ---
 
-## Integration Decision
+## Análisis de Brechas
 
-**Action**: **Minimal integration** (tracking mention + cross-ref citations)
+### Contenido Neto Nuevo (Potencialmente Valioso)
 
-### Primary Integration: ai-ecosystem.md:2024
+| Brecha | Prioridad | Acción Recomendada |
+|--------|----------|-------------------|
+| **Critique-Driven Development** | Media | Investigar fuentes primarias (Anthropic, papers de investigación) en lugar del libro |
+| **Few-Shot Prompting** | Alta | Documentar vía guías de prompt engineering de Anthropic (acceso abierto) |
+| **Framework Costo-Beneficio** | Baja | Interesante pero necesita validación por investigación |
+| **Metáfora "Context as RAM"** | Baja | Agregar nota pedagógica en methodologies.md:192 |
 
-**Add after "80% Problem" section** (3-5 lines):
+### Ya Documentado (No Requiere Acción)
+
+- Vibe coding (fuente Karpathy 2025)
+- 70/80% Problem (artículo de Osmani en Substack evaluado)
+- Context Engineering (fuentes Anthropic)
+- Arquitectura MCP (cobertura exhaustiva)
+- Orquestación multi-agente (Gas Town, multiclaude, etc.)
+- TDD, Spec-First, Seguridad en Producción (guías completas)
+
+---
+
+## Validación Cruzada con Evaluaciones Existentes de Osmani
+
+### Evaluaciones Anteriores
+
+1. **"How to write a good spec for AI agents"** (13 ene 2026)
+   - **Puntuación**: 4/5 (Alto Valor - Integrado)
+   - **Integración**: 4 secciones agregadas a workflows/spec-first.md (+180 líneas)
+   - **Estado**: ✅ COMPLETADO (2026-02-01)
+
+2. **"The 80% Problem in Agentic Coding"** (28 ene 2026)
+   - **Puntuación**: 3/5 (Pertinente - Integración mínima)
+   - **Integración**: 30 líneas en ai-ecosystem.md:2024
+   - **Estado**: ✅ COMPLETADO
+
+### Libro vs Artículos Comparación
+
+| Fuente | Formato | Puntuación | Integración |
+|--------|---------|-----------|-------------|
+| **Libro** (Beyond Vibe Coding) | Pago, exhaustivo | 3/5 | Mínima (mención de seguimiento) |
+| **Artículo** (Good Spec) | Blog gratuito | 4/5 | Completa (180 líneas) |
+| **Artículo** (80% Problem) | Substack gratuito | 3/5 | Mínima (30 líneas) |
+
+**Patrón**: Libro = consolidación de artículos + expansión, pero la guía ya integró los artículos primarios. El libro agrega coherencia pedagógica pero no contenido técnico nuevo más allá de lo que proporcionaron los artículos.
+
+---
+
+## Decisión de Integración
+
+**Acción**: **Integración mínima** (mención de seguimiento + citas de referencia cruzada)
+
+### Integración Principal: ai-ecosystem.md:2024
+
+**Agregar después de la sección "80% Problem"** (3-5 líneas):
 
 ```markdown
 ### Addy Osmani (Google Chrome DX Lead)
@@ -139,131 +139,131 @@ Comprehensive book guiding developers from "vibe coding" (rapid AI-assisted prot
 **"Beyond Vibe Coding"** (O'Reilly, 2025) — Comprehensive book expanding on 70% problem framework, context engineering, and AI-assisted workflows. Covers Claude Code, Cursor, Copilot. Significant overlap with this guide's methodologies (TDD, spec-first, context management). External reference for cross-validation. [Book site](https://beyond.addy.ie)
 ```
 
-### Secondary: Cross-Reference Citations
+### Secundario: Citas de Referencia Cruzada
 
-**Add brief notes in overlapping sections** (1-2 lines each, 4-5 locations):
+**Agregar notas breves en secciones solapadas** (1-2 líneas cada una, 4-5 ubicaciones):
 
 1. **methodologies.md:192** (Context Engineering):
    ```markdown
    > Also covered in: Osmani's "Beyond Vibe Coding" (O'Reilly, 2025) — uses "Context as RAM" metaphor for similar concepts.
    ```
 
-2. **workflows/spec-first.md** (already references Osmani's spec article):
+2. **workflows/spec-first.md** (ya referencia el artículo spec de Osmani):
    ```markdown
    > Osmani's book "Beyond Vibe Coding" expands these spec-first principles across multiple AI coding tools.
    ```
 
-3. **learning-with-ai.md:81** (Vibe Coding section):
+3. **learning-with-ai.md:81** (Sección Vibe Coding):
    ```markdown
    > Term coined by Karpathy (2025). See also: Osmani's "Beyond Vibe Coding" (O'Reilly, 2025) for framework transitioning to production-ready practices.
    ```
 
-4. **ai-ecosystem.md:1412** (Multi-Agent Orchestration):
+4. **ai-ecosystem.md:1412** (Orquestación Multi-Agente):
    ```markdown
    > External references: Gas Town, multiclaude, agent-chat. See also: Osmani's "Beyond Vibe Coding" Ch. 4 (CLI Agents & Orchestrators).
    ```
 
-**Total addition**: ~10-15 lines across 5 files
+**Total agregado**: ~10-15 líneas en 5 archivos
 
 ---
 
-## Rationale for Minimal Integration
+## Justificación de la Integración Mínima
 
-### Why NOT Full Integration
+### Por Qué NO Integración Completa
 
-1. **Paid resource** — Guide is open-source, privilege free/open-access sources
-2. **90% overlap** — 10/14 topics already covered 100% with primary sources
-3. **2 Osmani articles already integrated**:
-   - Spec-First (4/5, 180 lines added)
-   - 80% Problem (3/5, 30 lines added)
-4. **Guide already more comprehensive** — 11K lines vs book's generalist approach (multi-tool coverage)
-5. **Book = consolidation** — Synthesis of existing articles + moderate expansion, not fundamentally new research
+1. **Recurso de pago** — La guía es de código abierto, se priorizan fuentes gratuitas/de acceso abierto
+2. **90% de solapamiento** — 10/14 temas ya cubiertos al 100% con fuentes primarias
+3. **2 artículos de Osmani ya integrados**:
+   - Spec-First (4/5, 180 líneas agregadas)
+   - 80% Problem (3/5, 30 líneas agregadas)
+4. **La guía ya es más exhaustiva** — 11K líneas vs el enfoque generalista del libro (cobertura multi-herramienta)
+5. **Libro = consolidación** — Síntesis de artículos existentes + expansión moderada, no investigación fundamentalmente nueva
 
-### Why Tracking Mention IS Valuable
+### Por Qué la Mención de Seguimiento SÍ es Valiosa
 
-1. **External validation** — O'Reilly publication = practitioner credibility for guide's patterns
-2. **Cross-reference utility** — Users familiar with book can map to guide sections
-3. **Ecosystem awareness** — Documents major resources in AI-assisted dev space
-4. **Pedagogical framing** — "Context as RAM", "MCP as USB-C" = memorable metaphors (note-worthy even if concepts covered)
-
----
-
-## Risks of NOT Integrating
-
-**Low Impact**:
-1. No unique technical content lost (90% already documented)
-2. Gaps (Critique-Driven Dev, Few-Shot Prompting) better addressed via primary sources
-3. Book = synthesis, guide already has more detailed primary coverage
-
-**Medium Impact**:
-1. Missing external validation (O'Reilly = authority signal)
-2. Users familiar with book may not find cross-references
-3. Pedagogical metaphors ("Context as RAM") have teaching value
-
-**Decision**: Minimal integration (tracking mention + cross-refs) = preserves value without duplication
+1. **Validación externa** — Publicación O'Reilly = credibilidad profesional para los patrones de la guía
+2. **Utilidad de referencia cruzada** — Usuarios familiarizados con el libro pueden mapear a las secciones de la guía
+3. **Conciencia del ecosistema** — Documenta recursos importantes en el espacio de desarrollo asistido por IA
+4. **Encuadre pedagógico** — "Context as RAM", "MCP as USB-C" = metáforas memorables (dignas de mención incluso si los conceptos están cubiertos)
 
 ---
 
-## New Gaps to Address (Separate from Book)
+## Riesgos de NO Integrar
 
-Based on book analysis, these topics warrant research via **primary sources** (not book):
+**Impacto Bajo**:
+1. No se pierde contenido técnico único (90% ya documentado)
+2. Las brechas (Critique-Driven Dev, Few-Shot Prompting) se abordan mejor vía fuentes primarias
+3. Libro = síntesis, la guía ya tiene cobertura primaria más detallada
 
-| Topic | Action | Priority |
-|-------|--------|----------|
-| **Few-Shot Prompting** | Document via Anthropic prompt engineering guides | High |
-| **Critique-Driven Development** | Research if framework exists in Anthropic/research papers | Medium |
-| **Cost-Benefit Framework** | Validate if research-backed or just author opinion | Low |
+**Impacto Medio**:
+1. Se pierde validación externa (O'Reilly = señal de autoridad)
+2. Usuarios familiarizados con el libro podrían no encontrar referencias cruzadas
+3. Las metáforas pedagógicas ("Context as RAM") tienen valor educativo
 
-**Rationale**: Book identifies gaps, but guide should cite primary research (Anthropic, arXiv) not secondary synthesis (book).
-
----
-
-## Fact-Check Results
-
-| Claim | Verified | Source/Notes |
-|-------|----------|--------------|
-| **Published O'Reilly** | ✅ | Perplexity search + Goodreads confirmed |
-| **Price $B0F6S5425Y** | ✅ | WebFetch beyond.addy.ie |
-| **Site beyond.addy.ie** | ✅ | WebFetch successful |
-| **70% Problem framework** | ✅ | WebFetch book + Perplexity |
-| **Podcast Gergely Orosz** | ✅ | Perplexity (Pragmatic Engineer, Oct 29, 2025) |
-| **Simon Willison blog** | ✅ | Perplexity (Sept 4, 2025, title change documented) |
-| **Context as RAM metaphor** | ✅ | WebFetch book content |
-| **MCP "USB-C for AI"** | ✅ | WebFetch book content |
-| **6 chapters structure** | ✅ | WebFetch table of contents |
-| **Multi-tool coverage** | ✅ | Claude Code, Cursor, Copilot confirmed in book |
-
-**Confidence**: High (all major claims verified via multiple sources)
+**Decisión**: Integración mínima (mención de seguimiento + refs cruzadas) = preserva el valor sin duplicación
 
 ---
 
-## Decision
+## Nuevas Brechas a Abordar (Separadas del Libro)
 
-**Final Score**: **3/5 (Pertinent - Minimal integration)**
+Basado en el análisis del libro, estos temas justifican investigación vía **fuentes primarias** (no el libro):
 
-**Breakdown**:
-- **Content originality**: 2/5 (synthesis of articles + moderate expansion)
-- **Pedagogical value**: 4/5 (strong framing, memorable metaphors)
-- **Authority**: 5/5 (Osmani Google + O'Reilly)
-- **Accessibility**: 2/5 (paid vs open guide)
-- **Overlap**: 90% (10/14 topics 100% covered)
-- **Overall**: 3/5 (useful external reference, not integration target)
+| Tema | Acción | Prioridad |
+|------|--------|----------|
+| **Few-Shot Prompting** | Documentar vía guías de prompt engineering de Anthropic | Alta |
+| **Critique-Driven Development** | Investigar si existe framework en papers de Anthropic/investigación | Media |
+| **Framework Costo-Beneficio** | Validar si está respaldado por investigación o es solo opinión del autor | Baja |
 
-**Action**: **MINIMAL INTEGRATION**
-- Tracking mention (3-5 lines in ai-ecosystem.md:2024)
-- Cross-ref citations (1-2 lines in 4-5 overlapping sections)
-- Total: ~10-15 lines across 5 files
-
-**Priority**: **Low** (opportunistic, next batch of updates)
-
-**Rationale**: Book = valuable external validation and pedagogical resource, but 90% content overlap + paid format + 2 Osmani articles already integrated = tracking mention sufficient. Guide already more comprehensive on Claude Code specifics. Cross-refs provide user navigation without duplication.
+**Justificación**: El libro identifica brechas, pero la guía debería citar investigación primaria (Anthropic, arXiv) no síntesis secundaria (libro).
 
 ---
 
-**Integration Status**: ⏳ **PENDING**
-**Files to Modify**:
-- ai-ecosystem.md (+3-5 lines)
-- methodologies.md (+1-2 lines)
-- workflows/spec-first.md (+1-2 lines)
-- learning-with-ai.md (+1-2 lines)
-- ai-ecosystem.md orchestration section (+1-2 lines)
+## Resultados del Fact-Check
+
+| Afirmación | Verificada | Fuente/Notas |
+|------------|-----------|--------------|
+| **Publicado por O'Reilly** | ✅ | Búsqueda en Perplexity + Goodreads confirmado |
+| **Precio $B0F6S5425Y** | ✅ | WebFetch beyond.addy.ie |
+| **Sitio beyond.addy.ie** | ✅ | WebFetch exitoso |
+| **Framework 70% Problem** | ✅ | WebFetch del libro + Perplexity |
+| **Podcast Gergely Orosz** | ✅ | Perplexity (Pragmatic Engineer, 29 oct 2025) |
+| **Blog de Simon Willison** | ✅ | Perplexity (4 sept 2025, cambio de título documentado) |
+| **Metáfora Context as RAM** | ✅ | WebFetch del contenido del libro |
+| **MCP "USB-C for AI"** | ✅ | WebFetch del contenido del libro |
+| **Estructura de 6 capítulos** | ✅ | WebFetch de la tabla de contenidos |
+| **Cobertura multi-herramienta** | ✅ | Claude Code, Cursor, Copilot confirmados en el libro |
+
+**Confianza**: Alta (todas las afirmaciones principales verificadas vía múltiples fuentes)
+
+---
+
+## Decisión
+
+**Puntuación Final**: **3/5 (Pertinente - Integración mínima)**
+
+**Desglose**:
+- **Originalidad del contenido**: 2/5 (síntesis de artículos + expansión moderada)
+- **Valor pedagógico**: 4/5 (encuadre sólido, metáforas memorables)
+- **Autoridad**: 5/5 (Osmani Google + O'Reilly)
+- **Accesibilidad**: 2/5 (pago vs guía abierta)
+- **Solapamiento**: 90% (10/14 temas 100% cubiertos)
+- **General**: 3/5 (referencia externa útil, no objetivo de integración)
+
+**Acción**: **INTEGRACIÓN MÍNIMA**
+- Mención de seguimiento (3-5 líneas en ai-ecosystem.md:2024)
+- Citas de referencia cruzada (1-2 líneas en 4-5 secciones solapadas)
+- Total: ~10-15 líneas en 5 archivos
+
+**Prioridad**: **Baja** (oportunista, próximo lote de actualizaciones)
+
+**Justificación**: Libro = validación externa valiosa y recurso pedagógico, pero 90% de solapamiento de contenido + formato de pago + 2 artículos de Osmani ya integrados = mención de seguimiento suficiente. La guía ya es más exhaustiva en los detalles específicos de Claude Code. Las referencias cruzadas proporcionan navegación al usuario sin duplicación.
+
+---
+
+**Estado de Integración**: ⏳ **PENDIENTE**
+**Archivos a Modificar**:
+- ai-ecosystem.md (+3-5 líneas)
+- methodologies.md (+1-2 líneas)
+- workflows/spec-first.md (+1-2 líneas)
+- learning-with-ai.md (+1-2 líneas)
+- ai-ecosystem.md sección de orquestación (+1-2 líneas)

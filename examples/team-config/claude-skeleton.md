@@ -1,18 +1,18 @@
-# AI Instructions — {{DEVELOPER_NAME}}
-<!-- Generated: {{GENERATED_DATE}} | OS: {{OS}} | Tool: {{TOOL}} -->
-<!-- DO NOT EDIT MANUALLY — auto-generated from profile + modules -->
-<!-- To update: edit profiles/{{DEVELOPER_SLUG}}.yaml or modules/, then run: -->
+# Instrucciones de IA — {{DEVELOPER_NAME}}
+<!-- Generado: {{GENERATED_DATE}} | SO: {{OS}} | Herramienta: {{TOOL}} -->
+<!-- NO EDITAR MANUALMENTE — auto-generado desde perfil + módulos -->
+<!-- Para actualizar: edita profiles/{{DEVELOPER_SLUG}}.yaml o modules/, luego ejecuta: -->
 <!-- npx ts-node sync-ai-instructions.ts {{DEVELOPER_SLUG}} -->
 
 ---
 
-## Project Context
+## Contexto del Proyecto
 
 {{MODULE:core-standards}}
 
 ---
 
-## Git Workflow
+## Flujo de Trabajo Git
 
 {{MODULE:git-workflow}}
 
@@ -25,7 +25,7 @@
 ---
 
 {{#if typescript}}
-## TypeScript Rules
+## Reglas de TypeScript
 
 {{MODULE:typescript-rules}}
 
@@ -33,21 +33,21 @@
 {{/if}}
 
 {{#if python}}
-## Python Rules
+## Reglas de Python
 
 {{MODULE:python-rules}}
 
 ---
 {{/if}}
 
-## Environment & Paths
+## Entorno y Rutas
 
 {{MODULE:{{OS}}-paths}}
 
 ---
 
 {{#if cursor}}
-## Cursor-Specific Instructions
+## Instrucciones Específicas de Cursor
 
 {{MODULE:cursor-rules}}
 
@@ -55,21 +55,21 @@
 {{/if}}
 
 {{#if windsurf}}
-## Windsurf-Specific Instructions
+## Instrucciones Específicas de Windsurf
 
 {{MODULE:windsurf-rules}}
 
 ---
 {{/if}}
 
-## Communication Style
+## Estilo de Comunicación
 
 {{#if verbose}}
-Provide detailed explanations for each decision. Show alternatives considered. Include reasoning.
+Proporciona explicaciones detalladas para cada decisión. Muestra las alternativas consideradas. Incluye el razonamiento.
 {{/if}}
 {{#if concise}}
-Be concise. One sentence per point. Skip obvious details.
+Sé conciso. Una oración por punto. Omite los detalles obvios.
 {{/if}}
 {{#if terse}}
-Minimal output. Code only when possible. No explanations unless asked.
+Salida mínima. Solo código cuando sea posible. Sin explicaciones a menos que se solicite.
 {{/if}}

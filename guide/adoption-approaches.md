@@ -1,86 +1,86 @@
 ---
-title: "Choosing Your Adoption Approach"
-description: "Starting points for team adoption patterns and CLAUDE.md configuration strategies"
+title: "Eligiendo tu Enfoque de Adopción"
+description: "Puntos de partida para patrones de adopción en equipos y estrategias de configuración de CLAUDE.md"
 tags: [guide, config, workflows]
 ---
 
-# Choosing Your Adoption Approach
+# Eligiendo tu Enfoque de Adopción
 
-> **Disclaimer**: Claude Code is young (~1 year). Nobody has definitive answers yet — including this guide. These are starting points based on observed patterns, not proven best practices. Adapt heavily to your context.
-
----
-
-## What We Don't Know Yet
-
-Before diving in, here's what remains genuinely uncertain:
-
-- **Optimal CLAUDE.md size** — Some teams thrive with 10 lines, others with 100. No clear winner.
-- **Team adoption patterns** — Whether top-down standardization beats organic adoption is unproven.
-- **Context management thresholds** — The 70%/90% numbers are heuristics, not science.
-- **ROI of advanced features** — MCP servers, hooks, agents — unclear when the setup cost pays off.
-
-If anyone tells you they've figured this out, they're ahead of the field or overconfident.
+> **Descargo de responsabilidad**: Claude Code es joven (~1 año). Nadie tiene respuestas definitivas aún — incluyendo esta guía. Estos son puntos de partida basados en patrones observados, no mejores prácticas comprobadas. Adapta significativamente a tu contexto.
 
 ---
 
-## What We Do Know (Empirical Data)
+## Lo Que Aún No Sabemos
 
-Some patterns have emerged from practitioner studies and team retrospectives:
+Antes de comenzar, esto es lo que sigue siendo genuinamente incierto:
 
-| Finding | Data | Implication |
-|---------|------|-------------|
-| **Scope matters most** | 1-3 files: ~85% success, 8+ files: ~40% | Start small, expand gradually |
-| **CLAUDE.md sweet spot** | 4-8KB optimal, >16K degrades coherence | Concise > comprehensive |
-| **Session limits** | 15-25 turns before constraint drift | Reset for new tasks |
-| **Script generation ROI** | 70-90% time savings reported | Best first use case |
-| **Exploration before implementation** | +20-30% decision quality | Ask for alternatives first |
+- **Tamaño óptimo de CLAUDE.md** — Algunos equipos prosperan con 10 líneas, otros con 100. No hay un ganador claro.
+- **Patrones de adopción en equipos** — Si la estandarización top-down supera a la adopción orgánica no está comprobado.
+- **Umbrales de gestión de contexto** — Los números 70%/90% son heurísticas, no ciencia.
+- **ROI de funcionalidades avanzadas** — Servidores MCP, hooks, agentes — no está claro cuándo el costo de configuración se amortiza.
 
-**Source**: MetalBear engineering blog, arXiv practitioner studies, Reddit engineering threads (2024-2025).
+Si alguien te dice que ya tiene esto resuelto, está adelantado al campo o tiene exceso de confianza.
 
 ---
 
-## Starting Points (Not Prescriptions)
+## Lo Que Sí Sabemos (Datos Empíricos)
 
-| Your Context | One Approach to Try |
-|--------------|---------------------|
-| Limited setup time | **Turnkey** — minimal config, iterate based on friction |
-| Solo developer | **Autonomous** — learn concepts first, configure when needed |
-| Small team (4-10) | **Hybrid** — shared basics + room for personal preferences |
-| Larger team (10+) | **Turnkey + docs** — consistency matters more at scale |
+Algunos patrones han surgido de estudios de practicantes y retrospectivas de equipos:
 
-These are hypotheses. Your mileage will vary.
+| Hallazgo | Datos | Implicación |
+|----------|-------|-------------|
+| **El alcance importa más** | 1-3 archivos: ~85% éxito, 8+ archivos: ~40% | Comienza pequeño, expande gradualmente |
+| **Punto óptimo de CLAUDE.md** | 4-8KB óptimo, >16K degrada coherencia | Conciso > exhaustivo |
+| **Límites de sesión** | 15-25 turnos antes de desvío de restricciones | Reinicia para nuevas tareas |
+| **ROI de generación de scripts** | 70-90% ahorro de tiempo reportado | Mejor primer caso de uso |
+| **Exploración antes de implementación** | +20-30% calidad de decisión | Pide alternativas primero |
+
+**Fuente**: Blog de ingeniería MetalBear, estudios de practicantes de arXiv, hilos de ingeniería en Reddit (2024-2025).
 
 ---
 
-## Decision Tree
+## Puntos de Partida (No Prescripciones)
+
+| Tu Contexto | Un Enfoque a Probar |
+|-------------|---------------------|
+| Tiempo de configuración limitado | **Turnkey** — configuración mínima, itera según la fricción |
+| Desarrollador solo | **Autónomo** — aprende los conceptos primero, configura cuando sea necesario |
+| Equipo pequeño (4-10) | **Híbrido** — bases compartidas + espacio para preferencias personales |
+| Equipo más grande (10+) | **Turnkey + docs** — la consistencia importa más a escala |
+
+Estas son hipótesis. Tu experiencia puede variar.
+
+---
+
+## Árbol de Decisión
 
 ```
-Starting Claude Code?
+¿Comenzando con Claude Code?
 │
-├─ Need to ship today?
-│   └─ YES → Turnkey Quickstart
+├─ ¿Necesitas entregar hoy?
+│   └─ SÍ → Turnkey Quickstart
 │   └─ NO ↓
 │
-├─ Team needs shared conventions?
-│   └─ YES → Turnkey + document what matters to you
+├─ ¿El equipo necesita convenciones compartidas?
+│   └─ SÍ → Turnkey + documenta lo que te importa
 │   └─ NO ↓
 │
-├─ Want to understand before configuring?
-│   └─ YES → Autonomous Learning Path
-│   └─ NO → Turnkey, adjust as you go
+├─ ¿Quieres entender antes de configurar?
+│   └─ SÍ → Ruta de Aprendizaje Autónomo
+│   └─ NO → Turnkey, ajusta sobre la marcha
 ```
 
 ---
 
 ## Turnkey Quickstart
 
-### Step 1: Create Minimal Config
+### Paso 1: Crear Configuración Mínima
 
 ```bash
 mkdir -p .claude
 ```
 
-Create `.claude/CLAUDE.md`:
+Crea `.claude/CLAUDE.md`:
 
 ```markdown
 # Project: [your-project-name]
@@ -90,306 +90,306 @@ Create `.claude/CLAUDE.md`:
 - Framework: [Next.js / FastAPI / etc.]
 
 ## Commands
-- Test: `npm test` or `pytest`
-- Lint: `npm run lint` or `ruff check`
+- Test: `npm test` o `pytest`
+- Lint: `npm run lint` o `ruff check`
 
 ## Convention
-- [One rule you care most about, e.g., "TypeScript strict mode required"]
+- [Una regla que te importe más, ej., "TypeScript strict mode required"]
 ```
 
-### Step 2: Verify Setup
+### Paso 2: Verificar Configuración
 
 ```bash
 claude
 ```
 
-Then ask:
+Luego pregunta:
 ```
 What's this project's test command?
 ```
 
-**Pass**: Returns your configured command.
-**Fail**: CLAUDE.md not loaded — check path is `.claude/CLAUDE.md` or `./CLAUDE.md`
+**Pasa**: Devuelve tu comando configurado.
+**Falla**: CLAUDE.md no se cargó — verifica que la ruta sea `.claude/CLAUDE.md` o `./CLAUDE.md`
 
-### Step 3: First Real Task
+### Paso 3: Primera Tarea Real
 
 ```bash
 claude "Review the README and suggest improvements"
 ```
 
-Claude should reference your stack and conventions automatically.
+Claude debería referenciar tu stack y convenciones automáticamente.
 
-**Done.** Add more config only when you hit friction.
-
----
-
-## Autonomous Learning Path
-
-If you prefer understanding before configuring, here's a progressive approach. No time estimates — speed depends on your familiarity with AI tools.
-
-### Phase 1: Mental Model
-
-**Goal**: Understand how Claude Code operates before adding config.
-
-1. Read [Section 5: Mental Model](./ultimate-guide.md) (line 1675)
-2. Core concept: Claude works in a loop — prompt → plan → execute → verify
-3. **Try it**: Complete a few real tasks with zero config. Notice where friction appears.
-
-### Phase 2: Context Management
-
-**Goal**: Understand the main constraint of the tool.
-
-1. Read [Context Management](./ultimate-guide.md) (line 944)
-2. The general idea (exact thresholds vary by use case):
-   - Low usage: work freely
-   - Medium usage: be more selective
-   - High usage: consider `/compact`
-   - Near limit: `/clear` to reset
-3. **Try it**: Check `/status` periodically. See how your usage patterns develop.
-
-### Phase 3: Memory Files
-
-**Goal**: Give Claude project context.
-
-1. Read [Memory Files](./ultimate-guide.md) (line 2218)
-2. Precedence: project `.claude/CLAUDE.md` > global `~/.claude/CLAUDE.md`
-3. **Try it**: Create a minimal CLAUDE.md, test if Claude picks it up.
-
-### Phase 4: Extensions (when friction appears)
-
-Add complexity only when you hit real problems:
-
-| Friction | Possible Solution | Reference |
-|----------|-------------------|-----------|
-| Repeating same task often | Consider an agent | [Agent Template](./ultimate-guide.md) line 2793 |
-| Security concern | Consider a hook | [Hook Templates](./ultimate-guide.md) line 4172 |
-| Need external tool access | Consider MCP | [MCP Config](./ultimate-guide.md) line 4771 |
-| AI repeats same mistake | Add a specific rule | Start with one line, not ten |
-
-Whether these solutions are worth the setup cost depends on your context.
+**Listo.** Agrega más configuración solo cuando encuentres fricción.
 
 ---
 
-## Sanity Checks
+## Ruta de Aprendizaje Autónomo
 
-These are signals that things are working, not rigid milestones.
+Si prefieres entender antes de configurar, aquí hay un enfoque progresivo. Sin estimaciones de tiempo — la velocidad depende de tu familiaridad con herramientas de IA.
 
-### Basic Setup Works
+### Fase 1: Modelo Mental
+
+**Objetivo**: Entender cómo opera Claude Code antes de agregar configuración.
+
+1. Lee la [Sección 5: Modelo Mental](./ultimate-guide.md) (línea 1675)
+2. Concepto central: Claude trabaja en un bucle — prompt -> plan -> ejecutar -> verificar
+3. **Pruébalo**: Completa algunas tareas reales con cero configuración. Nota dónde aparece la fricción.
+
+### Fase 2: Gestión de Contexto
+
+**Objetivo**: Entender la restricción principal de la herramienta.
+
+1. Lee [Gestión de Contexto](./ultimate-guide.md) (línea 944)
+2. La idea general (los umbrales exactos varían según el caso de uso):
+   - Uso bajo: trabaja libremente
+   - Uso medio: sé más selectivo
+   - Uso alto: considera `/compact`
+   - Cerca del límite: `/clear` para reiniciar
+3. **Pruébalo**: Revisa `/status` periódicamente. Observa cómo se desarrollan tus patrones de uso.
+
+### Fase 3: Archivos de Memoria
+
+**Objetivo**: Darle a Claude contexto del proyecto.
+
+1. Lee [Archivos de Memoria](./ultimate-guide.md) (línea 2218)
+2. Precedencia: `.claude/CLAUDE.md` del proyecto > `~/.claude/CLAUDE.md` global
+3. **Pruébalo**: Crea un CLAUDE.md mínimo, verifica si Claude lo reconoce.
+
+### Fase 4: Extensiones (cuando aparezca fricción)
+
+Agrega complejidad solo cuando encuentres problemas reales:
+
+| Fricción | Posible Solución | Referencia |
+|----------|------------------|-----------|
+| Repitiendo la misma tarea frecuentemente | Considera un agente | [Plantilla de Agente](./ultimate-guide.md) línea 2793 |
+| Preocupación de seguridad | Considera un hook | [Plantillas de Hooks](./ultimate-guide.md) línea 4172 |
+| Necesitas acceso a herramienta externa | Considera MCP | [Configuración MCP](./ultimate-guide.md) línea 4771 |
+| La IA repite el mismo error | Agrega una regla específica | Comienza con una línea, no diez |
+
+Si estas soluciones valen el costo de configuración depende de tu contexto.
+
+---
+
+## Verificaciones de Cordura
+
+Estas son señales de que las cosas funcionan, no hitos rígidos.
+
+### La Configuración Básica Funciona
 
 ```bash
-claude --version          # Responds with version
-claude /status            # Shows context info
-claude /mcp               # Lists MCP servers (may be empty)
+claude --version          # Responde con la versión
+claude /status            # Muestra información de contexto
+claude /mcp               # Lista servidores MCP (puede estar vacío)
 ```
 
-If these fail: installation issue — try `claude doctor`.
+Si estos fallan: problema de instalación — prueba `claude doctor`.
 
-### Config Is Being Read
+### La Configuración se Está Leyendo
 
-**Test**: Ask Claude "What's the test command for this project?"
+**Prueba**: Pregúntale a Claude "What's the test command for this project?"
 
-If it returns your configured command, CLAUDE.md is loaded. If not, check the path.
+Si devuelve tu comando configurado, CLAUDE.md está cargado. Si no, verifica la ruta.
 
-### You're Managing Context
+### Estás Gestionando el Contexto
 
-**Signal**: You've noticed when context gets high and acted on it.
+**Señal**: Has notado cuando el contexto se pone alto y actuaste al respecto.
 
-This develops naturally with use. If you never think about context, either you're not using Claude intensively, or you're ignoring signals that might matter.
+Esto se desarrolla naturalmente con el uso. Si nunca piensas en el contexto, o no estás usando Claude intensivamente, o estás ignorando señales que podrían importar.
 
-### Extensions Feel Useful (or not needed)
+### Las Extensiones Se Sienten Útiles (o no son necesarias)
 
-**Signal**: You've either created something (agent, hook, command) that helps, or you haven't needed to.
+**Señal**: Has creado algo (agente, hook, comando) que ayuda, o no has necesitado hacerlo.
 
-Both are fine. Extensions are optional — don't add them just to have them.
+Ambas situaciones están bien. Las extensiones son opcionales — no las agregues solo por tenerlas.
 
 ---
 
-## Common Pitfalls
+## Errores Comunes
 
-These patterns seem problematic based on observations, though individual experiences vary.
+Estos patrones parecen problemáticos basándose en observaciones, aunque las experiencias individuales varían.
 
-| Pattern | What happens | Alternative |
-|---------|--------------|-------------|
-| **Large copied config** | Rules get ignored, unclear what matters | Start small, add based on friction |
-| **Over-engineering setup** | Time spent configuring instead of coding | Use templates as starting point |
-| **No shared conventions** | Team members diverge, onboarding confusion | Document a few essentials |
-| **Everything enabled immediately** | Complexity without clear benefit | Enable features when you need them |
+| Patrón | Qué pasa | Alternativa |
+|--------|----------|-------------|
+| **Configuración grande copiada** | Las reglas se ignoran, no está claro qué importa | Comienza pequeño, agrega según la fricción |
+| **Sobre-ingeniería del setup** | Tiempo gastado configurando en vez de programando | Usa plantillas como punto de partida |
+| **Sin convenciones compartidas** | Los miembros del equipo divergen, confusión en onboarding | Documenta algunos elementos esenciales |
+| **Todo habilitado de inmediato** | Complejidad sin beneficio claro | Habilita funcionalidades cuando las necesites |
 
-These aren't universal truths — some teams thrive with large configs or full feature sets.
-
----
-
-## Team Size Considerations
-
-These are starting points, not rules. Team dynamics matter more than headcount.
-
-### Solo / Small Team (2-3)
-
-**Typical structure**:
-```
-./CLAUDE.md                    # Project basics, committed
-~/.claude/CLAUDE.md            # Personal preferences
-```
-
-**What might work**:
-- Short project CLAUDE.md with stack and main commands
-- Personal config for model preferences, flags
-- Extensions only if you find yourself repeating tasks often
-
-**Watch for**: Over-engineering. If you're spending more time on config than coding, step back.
-
-### Medium Team (4-10)
-
-**Typical structure**:
-```
-./CLAUDE.md                    # Team conventions (committed)
-./.claude/settings.json        # Shared hooks (committed)
-~/.claude/CLAUDE.md            # Individual preferences (not committed)
-```
-
-**What might work**:
-- Shared conventions that the team actually follows
-- Security hooks if relevant to your context
-- Room for personal preferences
-
-**One way to split things**:
-
-| Shared (repo) | Personal (~/.claude) |
-|---------------|----------------------|
-| Test/lint commands | Model preferences |
-| Project conventions | Custom agents |
-| Commit format | Flag defaults |
-
-**Production teams**: Implement [Production Safety Rules](production-safety.md) for port/DB/infrastructure protection via hooks and permission deny rules.
-
-**Watch for**: Conventions that exist on paper but aren't followed.
-
-### Larger Team (10+)
-
-**Typical structure**:
-```
-./CLAUDE.md                    # Documented, committed
-./.claude/settings.json        # Standard hooks, committed
-./.claude/agents/              # Shared agents, committed
-~/.claude/CLAUDE.md            # Personal additions
-```
-
-**What might work**:
-- Documented conventions with rationale
-- Standardized hooks across the team
-- Onboarding that covers basics like `/status`
-- **Production teams**: Enforce [Production Safety Rules](production-safety.md) via hooks and permission deny rules
-
-**Watch for**: Config drift. Without some coordination, setups diverge over time. Whether that matters depends on your team.
-
-> **Emerging approach**: Some organizations explore "corporate AI marketplaces" to pool AI skills, agents, and rules at the organizational level rather than individual teams (Hugo/Writizzy 2026[^hugo2026]). Few documented production implementations yet, but the concept addresses governance at scale.
-
-[^hugo2026]: Hugo, ["AI's Impact on State of the Art in Software Engineering in 2026"](https://eventuallymaking.io/p/ai-s-impact-on-the-state-of-the-art-in-software-engineering-in-2026), Feb 6, 2026. Based on interviews with Doctolib, Malt, Alan, Google Cloud, Brevo, ManoMano, Ilek, Clever Cloud engineering teams.
+Estas no son verdades universales — algunos equipos prosperan con configuraciones grandes o con el conjunto completo de funcionalidades.
 
 ---
 
-## Common Situations
+## Consideraciones según Tamaño del Equipo
 
-### "I'm evaluating Claude Code for my team"
+Estos son puntos de partida, no reglas. La dinámica del equipo importa más que la cantidad de personas.
 
-**Quick test approach**:
-1. Install: `npm i -g @anthropic-ai/claude-code`
-2. Run in an existing project: `claude`
-3. Try a real task: `claude "Analyze this codebase architecture"`
-4. Check `/status` to understand token usage
+### Solo / Equipo Pequeño (2-3)
 
-**Questions to answer**:
-- Does Claude understand your stack without config?
-- Does a minimal CLAUDE.md improve results?
-- Can your team learn context management basics?
+**Estructura típica**:
+```
+./CLAUDE.md                    # Básicos del proyecto, committed
+~/.claude/CLAUDE.md            # Preferencias personales
+```
 
-Consider skipping advanced features (MCP, hooks, agents) during initial evaluation.
+**Lo que podría funcionar**:
+- CLAUDE.md corto del proyecto con stack y comandos principales
+- Configuración personal para preferencias de modelo, flags
+- Extensiones solo si te encuentras repitiendo tareas frecuentemente
 
-### "My team disagrees on configuration"
+**Cuidado con**: Sobre-ingeniería. Si estás gastando más tiempo en configuración que programando, da un paso atrás.
 
-**One way to think about it**:
+### Equipo Mediano (4-10)
 
-| Layer | Typical owner | Typical content |
-|-------|---------------|-----------------|
-| Repo CLAUDE.md | Team decision | Stack, commands, core conventions |
-| Repo hooks | Security-minded team members | Guardrails if needed |
-| Personal ~/.claude | Individual | Preferences, personal agents |
+**Estructura típica**:
+```
+./CLAUDE.md                    # Convenciones del equipo (committed)
+./.claude/settings.json        # Hooks compartidos (committed)
+~/.claude/CLAUDE.md            # Preferencias individuales (no committed)
+```
 
-How you resolve conflicts depends on your team culture. Some teams vote, some defer to tech leads, some let individuals diverge.
+**Lo que podría funcionar**:
+- Convenciones compartidas que el equipo realmente sigue
+- Hooks de seguridad si son relevantes para tu contexto
+- Espacio para preferencias personales
 
-### "Claude keeps making the same mistake"
+**Una forma de dividir las cosas**:
 
-**Tempting**: Add many rules to prevent it.
+| Compartido (repo) | Personal (~/.claude) |
+|--------------------|----------------------|
+| Comandos de test/lint | Preferencias de modelo |
+| Convenciones del proyecto | Agentes personalizados |
+| Formato de commits | Flags por defecto |
 
-**Often better**: Add one specific rule, test if it works, iterate.
+**Equipos de producción**: Implementa [Reglas de Seguridad para Producción](production-safety.md) para protección de puertos/BD/infraestructura via hooks y reglas de permission deny.
+
+**Cuidado con**: Convenciones que existen en papel pero no se siguen.
+
+### Equipo Más Grande (10+)
+
+**Estructura típica**:
+```
+./CLAUDE.md                    # Documentado, committed
+./.claude/settings.json        # Hooks estándar, committed
+./.claude/agents/              # Agentes compartidos, committed
+~/.claude/CLAUDE.md            # Adiciones personales
+```
+
+**Lo que podría funcionar**:
+- Convenciones documentadas con justificación
+- Hooks estandarizados en todo el equipo
+- Onboarding que cubre lo básico como `/status`
+- **Equipos de producción**: Aplica [Reglas de Seguridad para Producción](production-safety.md) via hooks y reglas de permission deny
+
+**Cuidado con**: Desvío de configuración. Sin cierta coordinación, los setups divergen con el tiempo. Si eso importa depende de tu equipo.
+
+> **Enfoque emergente**: Algunas organizaciones exploran "marketplaces corporativos de IA" para agrupar skills, agentes y reglas de IA a nivel organizacional en lugar de equipos individuales (Hugo/Writizzy 2026[^hugo2026]). Pocas implementaciones documentadas en producción aún, pero el concepto aborda la gobernanza a escala.
+
+[^hugo2026]: Hugo, ["AI's Impact on State of the Art in Software Engineering in 2026"](https://eventuallymaking.io/p/ai-s-impact-on-the-state-of-the-art-in-software-engineering-in-2026), Feb 6, 2026. Basado en entrevistas con equipos de ingeniería de Doctolib, Malt, Alan, Google Cloud, Brevo, ManoMano, Ilek, Clever Cloud.
+
+---
+
+## Situaciones Comunes
+
+### "Estoy evaluando Claude Code para mi equipo"
+
+**Enfoque de prueba rápida**:
+1. Instala: `npm i -g @anthropic-ai/claude-code`
+2. Ejecuta en un proyecto existente: `claude`
+3. Prueba una tarea real: `claude "Analyze this codebase architecture"`
+4. Revisa `/status` para entender el uso de tokens
+
+**Preguntas a responder**:
+- ¿Claude entiende tu stack sin configuración?
+- ¿Un CLAUDE.md mínimo mejora los resultados?
+- ¿Tu equipo puede aprender los básicos de gestión de contexto?
+
+Considera omitir las funcionalidades avanzadas (MCP, hooks, agentes) durante la evaluación inicial.
+
+### "Mi equipo no se pone de acuerdo en la configuración"
+
+**Una forma de pensarlo**:
+
+| Capa | Responsable típico | Contenido típico |
+|------|--------------------|--------------------|
+| CLAUDE.md del repo | Decisión del equipo | Stack, comandos, convenciones principales |
+| Hooks del repo | Miembros del equipo con enfoque en seguridad | Guardrails si son necesarios |
+| Personal ~/.claude | Individual | Preferencias, agentes personales |
+
+Cómo resuelves conflictos depende de la cultura de tu equipo. Algunos equipos votan, otros delegan al tech lead, algunos dejan que los individuos diverjan.
+
+### "Claude sigue cometiendo el mismo error"
+
+**Tentador**: Agregar muchas reglas para prevenirlo.
+
+**Frecuentemente mejor**: Agrega una regla específica, prueba si funciona, itera.
 
 ```markdown
-## [Specific issue]
+## [Problema específico]
 When doing [X], avoid [specific mistake].
 Instead: [correct approach]
 ```
 
-If the rule doesn't help, it might be too vague. Make it more specific or reconsider if rules are the right solution.
+Si la regla no ayuda, podría ser demasiado vaga. Hazla más específica o reconsidera si las reglas son la solución correcta.
 
-### "I inherited a large CLAUDE.md"
+### "Heredé un CLAUDE.md grande"
 
-**One approach**:
-1. Ask Claude to summarize what the CLAUDE.md says
-2. Compare to what the team actually does
-3. Remove rules that aren't followed or referenced
-4. Keep what's genuinely useful
+**Un enfoque**:
+1. Pídele a Claude que resuma lo que dice el CLAUDE.md
+2. Compara con lo que el equipo realmente hace
+3. Elimina reglas que no se siguen ni se referencian
+4. Conserva lo que es genuinamente útil
 
-**Heuristic**: If you can't explain why a rule exists, consider removing it.
+**Heurística**: Si no puedes explicar por qué existe una regla, considera eliminarla.
 
-### "When should I add more complexity?"
+### "¿Cuándo debería agregar más complejidad?"
 
-There's no universal answer. Some signals that might suggest it:
+No hay respuesta universal. Algunas señales que podrían sugerirlo:
 
-| Signal | Possible response |
-|--------|-------------------|
-| Repeating the same prompt often | Consider a command |
-| Security concern | Consider a hook |
-| Need external tool access | Consider MCP |
-| Same questions from team | Consider documentation |
+| Señal | Posible respuesta |
+|-------|-------------------|
+| Repitiendo el mismo prompt frecuentemente | Considera un comando |
+| Preocupación de seguridad | Considera un hook |
+| Necesitas acceso a herramienta externa | Considera MCP |
+| Mismas preguntas del equipo | Considera documentación |
 
-But also: maybe you don't need more complexity. Simple setups work for many teams.
-
----
-
-## Quick Reference
-
-### Useful Commands
-
-| Command    | Purpose                          |
-|------------|----------------------------------|
-| `/status`  | Check context usage              |
-| `/compact` | Compress context when it's high  |
-| `/clear`   | Reset context entirely           |
-| `/plan`    | Enter planning mode              |
-| `/model`   | Switch between models            |
-
-How often you use these depends on your workflow.
-
-### Model Costs (Relative)
-
-| Model  | Cost | Typical use cases              |
-|--------|------|--------------------------------|
-| Haiku  | $    | Simple tasks, quick responses  |
-| Sonnet | $$   | General development            |
-| Opus   | $$$  | Complex analysis, architecture |
-
-Most people start with Sonnet. Adjust based on your experience.
+Pero también: quizás no necesitas más complejidad. Los setups simples funcionan para muchos equipos.
 
 ---
 
-## Related Resources
+## Referencia Rápida
 
-- [Personalized Onboarding](../tools/onboarding-prompt.md) — Interactive setup
-- [Setup Audit](../tools/audit-prompt.md) — Diagnose configuration issues
-- [Examples Library](../examples/README.md) — Templates to adapt
-- [Main Guide](./ultimate-guide.md) — Full reference
-- [Reference YAML](../machine-readable/reference.yaml) — Condensed lookup
+### Comandos Útiles
+
+| Comando    | Propósito                             |
+|------------|---------------------------------------|
+| `/status`  | Verificar uso de contexto             |
+| `/compact` | Comprimir contexto cuando está alto   |
+| `/clear`   | Reiniciar contexto completamente      |
+| `/plan`    | Entrar en modo de planificación       |
+| `/model`   | Cambiar entre modelos                 |
+
+La frecuencia con que los uses depende de tu flujo de trabajo.
+
+### Costos de Modelo (Relativos)
+
+| Modelo | Costo | Casos de uso típicos             |
+|--------|-------|----------------------------------|
+| Haiku  | $     | Tareas simples, respuestas rápidas |
+| Sonnet | $$    | Desarrollo general               |
+| Opus   | $$$   | Análisis complejo, arquitectura  |
+
+La mayoría de las personas comienzan con Sonnet. Ajusta según tu experiencia.
 
 ---
 
-*This guide reflects current observations, not proven best practices. The field is young — adapt heavily to your context. Feedback welcome: [CONTRIBUTING.md](../CONTRIBUTING.md)*
+## Recursos Relacionados
+
+- [Onboarding Personalizado](../tools/onboarding-prompt.md) — Configuración interactiva
+- [Auditoría de Setup](../tools/audit-prompt.md) — Diagnosticar problemas de configuración
+- [Biblioteca de Ejemplos](../examples/README.md) — Plantillas para adaptar
+- [Guía Principal](./ultimate-guide.md) — Referencia completa
+- [YAML de Referencia](../machine-readable/reference.yaml) — Consulta condensada
+
+---
+
+*Esta guía refleja observaciones actuales, no mejores prácticas comprobadas. El campo es joven — adapta significativamente a tu contexto. Comentarios bienvenidos: [CONTRIBUTING.md](../CONTRIBUTING.md)*

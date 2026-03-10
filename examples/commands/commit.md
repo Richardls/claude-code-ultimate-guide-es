@@ -1,19 +1,19 @@
 ---
 name: commit
-description: "Generate a conventional commit message for staged changes"
+description: "Generar un mensaje de commit convencional para cambios en staging"
 ---
 
-# Conventional Commit
+# Commit Convencional
 
-Generate a conventional commit message for staged changes.
+Genera un mensaje de commit convencional para cambios en staging.
 
-## Instructions
+## Instrucciones
 
-1. Run `git diff --cached` to see staged changes
-2. Analyze the nature of changes
-3. Generate a commit message following the format below
+1. Ejecuta `git diff --cached` para ver los cambios en staging
+2. Analiza la naturaleza de los cambios
+3. Genera un mensaje de commit siguiendo el formato a continuación
 
-## Commit Format
+## Formato de Commit
 
 ```
 <type>(<scope>): <subject>
@@ -23,22 +23,22 @@ Generate a conventional commit message for staged changes.
 [optional footer]
 ```
 
-### Types
-- `feat`: New feature
-- `fix`: Bug fix
-- `docs`: Documentation only
-- `style`: Formatting, missing semicolons, etc.
-- `refactor`: Code change that neither fixes nor adds feature
-- `perf`: Performance improvement
-- `test`: Adding missing tests
-- `chore`: Maintenance tasks
+### Tipos
+- `feat`: Nueva funcionalidad
+- `fix`: Corrección de bug
+- `docs`: Solo documentación
+- `style`: Formato, punto y coma faltantes, etc.
+- `refactor`: Cambio de código que no corrige ni agrega funcionalidad
+- `perf`: Mejora de rendimiento
+- `test`: Agregar tests faltantes
+- `chore`: Tareas de mantenimiento
 
-### Rules
-- Subject: imperative mood, no period, max 50 chars
-- Body: explain WHAT and WHY, not HOW
-- Footer: breaking changes, issue references
+### Reglas
+- Subject: modo imperativo, sin punto final, máximo 50 caracteres
+- Body: explica QUÉ y POR QUÉ, no CÓMO
+- Footer: breaking changes, referencias a issues
 
-## Examples
+## Ejemplos
 
 ```
 feat(auth): add password reset functionality
@@ -65,9 +65,9 @@ No functional changes. Improves testability and
 separates concerns for future discount feature.
 ```
 
-## Execution
+## Ejecución
 
-After analyzing staged changes, suggest a commit message.
-Ask for confirmation before executing `git commit -m "..."`.
+Después de analizar los cambios en staging, sugiere un mensaje de commit.
+Pide confirmación antes de ejecutar `git commit -m "..."`.
 
 $ARGUMENTS

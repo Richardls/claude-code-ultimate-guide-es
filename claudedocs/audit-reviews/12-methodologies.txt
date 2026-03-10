@@ -1,15 +1,15 @@
-PASS: Q12-001
-PASS: Q12-002
-PASS: Q12-003
-PASS: Q12-004
-PASS: Q12-005
-PASS: Q12-006
-PASS: Q12-007
-PASS: Q12-008
-PASS: Q12-009
-PASS: Q12-010
-PASS: Q12-011
-ISSUE: Q12-012 - [critical] CORRECT_ANSWER - Guide shows 3 sub-agent types (Explore, Plan, general-purpose) but option b incorrectly lists 4 types including Bash as a sub-agent type. Bash is a TOOL not a sub-agent type.
-PASS: Q12-013
-PASS: Q12-014
-PASS: Q12-015
+APROBADO: Q12-001
+APROBADO: Q12-002
+APROBADO: Q12-003
+APROBADO: Q12-004
+APROBADO: Q12-005
+APROBADO: Q12-006
+APROBADO: Q12-007
+APROBADO: Q12-008
+APROBADO: Q12-009
+APROBADO: Q12-010
+APROBADO: Q12-011
+PROBLEMA: Q12-012 - [crítico] RESPUESTA_CORRECTA - La guía muestra 3 tipos de sub-agentes (Explore, Plan, propósito general) pero la opción b lista incorrectamente 4 tipos incluyendo Bash como tipo de sub-agente. Bash es una HERRAMIENTA, no un tipo de sub-agente.
+APROBADO: Q12-013
+APROBADO: Q12-014
+APROBADO: Q12-015

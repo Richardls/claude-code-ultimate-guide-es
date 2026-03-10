@@ -1,39 +1,39 @@
 ---
-title: "Behavioral Modes"
-description: "Ready-to-use behavioral mode files for customizing Claude Code behavior"
+title: "Modos de Comportamiento"
+description: "Archivos de modos de comportamiento listos para usar para personalizar el comportamiento de Claude Code"
 tags: [config, template, workflows]
 ---
 
-# Behavioral Modes
+# Modos de Comportamiento
 
-Ready-to-use behavioral mode files for Claude Code. Copy to `~/.claude/` and reference in your `CLAUDE.md`.
+Archivos de modos de comportamiento listos para usar para Claude Code. Copia a `~/.claude/` y referencia en tu `CLAUDE.md`.
 
-## Available Modes
+## Modos Disponibles
 
-| Mode | File | Purpose |
-|------|------|---------|
-| **Learning** | [MODE_Learning.md](./MODE_Learning.md) | Just-in-time explanations when techniques are first used |
+| Modo | Archivo | Propósito |
+|------|---------|-----------|
+| **Aprendizaje** | [MODE_Learning.md](./MODE_Learning.md) | Explicaciones justo a tiempo cuando se usan técnicas por primera vez |
 
-## Installation
+## Instalación
 
-### 1. Copy the mode file
+### 1. Copia el archivo de modo
 
 ```bash
 cp MODE_Learning.md ~/.claude/
 ```
 
-### 2. Reference in your CLAUDE.md
+### 2. Referencia en tu CLAUDE.md
 
-Add to `~/.claude/CLAUDE.md`:
+Agrega a `~/.claude/CLAUDE.md`:
 
 ```markdown
 # Behavioral Modes
 @MODE_Learning.md
 ```
 
-### 3. Add flags (optional)
+### 3. Agrega flags (opcional)
 
-Add to `~/.claude/FLAGS.md` for flag-based activation:
+Agrega a `~/.claude/FLAGS.md` para activación basada en flags:
 
 ```markdown
 **--learn**
@@ -45,38 +45,38 @@ Add to `~/.claude/FLAGS.md` for flag-based activation:
 - Behavior: Suppress all learning mode offers
 ```
 
-## Usage
+## Uso
 
 ```bash
-# Activate for entire session
+# Activar para toda la sesión
 claude --learn
 
-# Focus on specific domain
+# Enfocarse en un dominio específico
 claude --learn focus:git
 claude --learn focus:architecture
 
-# Batch explanations at task end
+# Agrupar explicaciones al final de la tarea
 claude --learn batch
 ```
 
-## More Modes: SuperClaude Framework
+## Más Modos: Framework SuperClaude
 
-This guide includes only **Learning Mode**. For a complete behavioral framework with additional modes, check out [SuperClaude](https://github.com/SuperClaude-Org/SuperClaude_Framework):
+Esta guía incluye solo el **Modo Aprendizaje**. Para un framework de comportamiento completo con modos adicionales, consulta [SuperClaude](https://github.com/SuperClaude-Org/SuperClaude_Framework):
 
-| Mode | Purpose |
-|------|---------|
-| **Orchestration** | Smart tool selection, parallel execution optimization |
-| **Task Management** | Hierarchical task tracking with persistent memory |
-| **Token Efficiency** | Symbol-enhanced compression (30-50% token reduction) |
-| **Learning** | Just-in-time skill development (included here) |
+| Modo | Propósito |
+|------|-----------|
+| **Orquestación** | Selección inteligente de herramientas, optimización de ejecución paralela |
+| **Gestión de Tareas** | Seguimiento jerárquico de tareas con memoria persistente |
+| **Eficiencia de Tokens** | Compresión mejorada con símbolos (30-50% de reducción de tokens) |
+| **Aprendizaje** | Desarrollo de habilidades justo a tiempo (incluido aquí) |
 
-SuperClaude also includes:
-- `FLAGS.md` — Behavioral flags (`--delegate`, `--learn`, etc.) *Note: `--think`/`--ultrathink` are cosmetic only since v2.0.67 — thinking is now on by default with Opus 4.5*
-- `PRINCIPLES.md` — Engineering principles (SOLID, DRY, evidence-based)
-- `RULES.md` — Actionable rules with priority system
-- MCP server documentation (Context7, Sequential, Serena)
+SuperClaude también incluye:
+- `FLAGS.md` — Flags de comportamiento (`--delegate`, `--learn`, etc.) *Nota: `--think`/`--ultrathink` son solo cosméticos desde v2.0.67 — el pensamiento está activado por defecto con Opus 4.5*
+- `PRINCIPLES.md` — Principios de ingeniería (SOLID, DRY, basado en evidencia)
+- `RULES.md` — Reglas accionables con sistema de prioridades
+- Documentación de servidores MCP (Context7, Sequential, Serena)
 
-## See Also
+## Ver También
 
-- [Guide Section 10.5: SuperClaude Framework](../../guide/ultimate-guide.md#105-superclaude-framework) — Full documentation
-- [SuperClaude Repository](https://github.com/SuperClaude-Org/SuperClaude_Framework) — Complete framework
+- [Sección 10.5 de la Guía: Framework SuperClaude](../../guide/ultimate-guide.md#105-superclaude-framework) — Documentación completa
+- [Repositorio SuperClaude](https://github.com/SuperClaude-Org/SuperClaude_Framework) — Framework completo

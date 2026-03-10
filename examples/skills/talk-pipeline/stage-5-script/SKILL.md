@@ -1,49 +1,49 @@
 ---
 name: talk-stage5-script
-description: Stage 5 — 5-act pitch with speaker notes, slide spec, and Kimi prompt for AI slide generation. Requires validated angle + title from Stage 4.
+description: Etapa 5 — Pitch de 5 actos con notas del ponente, especificación de diapositivas y prompt de Kimi para generación de diapositivas con IA. Requiere ángulo + título validados de la Etapa 4.
 tags: [talk, pipeline, presentation, stage-5, kimi]
 allowed-tools:
   - Write
   - Read
 ---
 
-# Talk Stage 5: Script
+# Etapa 5 de la charla: Script
 
-Produces the complete talk in 3 deliverables: the 5-act narrative with speaker notes, the slide specification, and the Kimi prompt ready to copy-paste.
+Produce la charla completa en 3 entregables: la narrativa de 5 actos con notas del ponente, la especificación de diapositivas y el prompt de Kimi listo para copiar y pegar.
 
-**Prerequisite**: The user has validated angle + title at the Stage 4 CHECKPOINT. Do not run this stage without that confirmation.
+**Prerrequisito**: El usuario ha validado el ángulo + título en el CHECKPOINT de la Etapa 4. No ejecutar esta etapa sin esa confirmación.
 
-## When to Use This Skill
+## Cuándo usar este skill
 
-- After Stage 4 CHECKPOINT is confirmed
-- When you have a validated angle + title
-- To produce the complete script and slide spec
+- Después de que se confirme el CHECKPOINT de la Etapa 4
+- Cuando tienes un ángulo + título validados
+- Para producir el script completo y la especificación de diapositivas
 
-## What This Skill Does
+## Qué hace este skill
 
-1. **Verifies inputs** — all upstream files + angle/title confirmation
-2. **Loads the Kimi template** — from `templates/kimi-prompt-template.md`
-3. **Builds the pitch** — 5-act structure with speaker notes and timing
-4. **Builds the slide spec** — slide by slide with visual, text, notes
-5. **Generates the Kimi prompt** — fills the template with talk content
-6. **Saves 3 files**
+1. **Verifica las entradas** -- todos los archivos de etapas anteriores + confirmación de ángulo/título
+2. **Carga la plantilla de Kimi** -- desde `templates/kimi-prompt-template.md`
+3. **Construye el pitch** -- estructura de 5 actos con notas del ponente y cronometraje
+4. **Construye la especificación de diapositivas** -- diapositiva por diapositiva con visual, texto, notas
+5. **Genera el prompt de Kimi** -- completa la plantilla con el contenido de la charla
+6. **Guarda 3 archivos**
 
-## Input
+## Entrada
 
 - `talks/{YYYY}-{slug}-summary.md`
 - `talks/{YYYY}-{slug}-concepts.md`
 - `talks/{YYYY}-{slug}-angles.md`
 - `talks/{YYYY}-{slug}-titre.md`
-- `talks/{YYYY}-{slug}-timeline.md` (optional — enriches speaker notes)
-- **Chosen angle + chosen title** (explicit user confirmation from Stage 4)
+- `talks/{YYYY}-{slug}-timeline.md` (opcional -- enriquece las notas del ponente)
+- **Ángulo elegido + título elegido** (confirmación explícita del usuario de la Etapa 4)
 
-## Output
+## Salida
 
 - `talks/{YYYY}-{slug}-pitch.md`
 - `talks/{YYYY}-{slug}-slides.md`
 - `talks/{YYYY}-{slug}-kimi-prompt.md`
 
-## pitch.md Format
+## Formato de pitch.md
 
 ```markdown
 # Pitch — {title}
@@ -65,24 +65,24 @@ Produces the complete talk in 3 deliverables: the 5-act narrative with speaker n
 
 ## ACT 1: {TITLE} (Slides 1-{n}, ~{n} min)
 
-{Narrative description of the act in 2-3 sentences — what happens, the emotion targeted}
+{Descripción narrativa del acto en 2-3 oraciones — qué sucede, la emoción que se busca}
 
 ---
 
 **Slide {n} — {Slide title}**
-- Visual: {visual description — simple, precise}
-- Key text: {what appears on screen — max 10 words}
-- Speaker notes: "{exact text to say — conversational, natural}"
+- Visual: {descripción visual — simple, precisa}
+- Key text: {lo que aparece en pantalla — máx 10 palabras}
+- Speaker notes: "{texto exacto para decir — conversacional, natural}"
 - Duration: {n} min
-- Pause: yes/no | {if yes: why, intended effect}
+- Pause: yes/no | {si sí: por qué, efecto buscado}
 
 ---
 
-[Repeat for each slide in the act]
+[Repetir para cada diapositiva del acto]
 
 ---
 
-[Acts 2, 3, 4, 5 — same structure]
+[Actos 2, 3, 4, 5 — misma estructura]
 
 ---
 
@@ -90,7 +90,7 @@ Produces the complete talk in 3 deliverables: the 5-act narrative with speaker n
 
 | Moment | Slide | What happens | Technique |
 |--------|-------|-------------|-----------|
-| {moment} | {n} | {description} | Pause / Number / Anecdote |
+| {moment} | {n} | {descripción} | Pause / Number / Anecdote |
 
 ---
 
@@ -105,9 +105,9 @@ Produces the complete talk in 3 deliverables: the 5-act narrative with speaker n
 Q&A planned: {n} min
 ```
 
-## slides.md Format
+## Formato de slides.md
 
-Slide-by-slide spec, ready to hand to a designer or pass to Kimi.
+Especificación diapositiva por diapositiva, lista para entregar a un diseñador o pasar a Kimi.
 
 ```markdown
 # Slides Spec — {title}
@@ -122,7 +122,7 @@ Slide-by-slide spec, ready to hand to a designer or pass to Kimi.
 - **Subtitle**: {subtitle or tagline}
 - **Speaker**: {name}
 - **Event**: {event} — {date}
-- **Visual**: {background description — texture, image, mood}
+- **Visual**: {descripción del fondo — textura, imagen, ambiente}
 - **Speaker notes**: "{text}"
 - **Duration**: {n} sec
 
@@ -131,18 +131,18 @@ Slide-by-slide spec, ready to hand to a designer or pass to Kimi.
 ### SLIDE {n} — {Slide title}
 
 - **Title**: {title}
-- **Visual**: {precise visual description}
+- **Visual**: {descripción visual precisa}
   - Type: {bar chart / timeline / diagram / big number / comparison table / screenshot placeholder}
-  - Data: {specific values if chart}
-- **Key text**: {what appears — max 30 words total}
-- **Metrics displayed**: {numbers if metrics slide}
-- **Speaker notes**: "{exact text}"
+  - Data: {valores específicos si es gráfico}
+- **Key text**: {lo que aparece — máx 30 palabras en total}
+- **Metrics displayed**: {números si es diapositiva de métricas}
+- **Speaker notes**: "{texto exacto}"
 - **Duration**: {n} min
-- **Act**: {act number}
+- **Act**: {número de acto}
 
 ---
 
-[Repeat for each slide]
+[Repetir para cada diapositiva]
 
 ---
 
@@ -150,74 +150,74 @@ Slide-by-slide spec, ready to hand to a designer or pass to Kimi.
 
 | Slide | Screenshot | Source | Status |
 |-------|-----------|--------|--------|
-| {n} | {description} | {tool/URL} | To capture / Available |
+| {n} | {descripción} | {tool/URL} | To capture / Available |
 ```
 
 ## kimi-prompt.md
 
-Fill the template at `templates/kimi-prompt-template.md` with the talk's content.
+Completa la plantilla en `templates/kimi-prompt-template.md` con el contenido de la charla.
 
-Required sections to complete:
-- Full title and subtitle
-- Speaker name + event + date + duration + language + slide count
-- Design requirements (adjust color palette if different from default)
-- Slide Content Structure (section by section, all 5 acts)
-- Screenshot placeholders (slides awaiting real captures)
-- Tone reference (adapt to the talk's style)
+Secciones requeridas para completar:
+- Título completo y subtítulo
+- Nombre del ponente + evento + fecha + duración + idioma + cantidad de diapositivas
+- Requisitos de diseño (ajustar paleta de colores si es diferente al predeterminado)
+- Estructura del contenido de diapositivas (sección por sección, los 5 actos)
+- Placeholders de capturas de pantalla (diapositivas que esperan capturas reales)
+- Referencia de tono (adaptar al estilo de la charla)
 
-**Verify no `{PLACEHOLDER}` remains in the final file** before handing to the user.
+**Verificar que no quede ningún `{PLACEHOLDER}` en el archivo final** antes de entregarlo al usuario.
 
-## Script Construction Rules
+## Reglas de construcción del script
 
-- **1 idea per slide** — never more, never less
-- **Speaker notes = what you say, not what you read** — minimal slides, conversational notes
-- **Numbers are heroes** — metrics appear large and alone on their slide
-- **Anecdotes > explanations** — "one Tuesday morning, 3 bugs..." > "git worktrees enable parallelism"
-- **Explicit transitions** — note the link between each act in the notes
-- **Realistic timing** — add 10% buffer total (slides always run long)
+- **1 idea por diapositiva** -- nunca más, nunca menos
+- **Notas del ponente = lo que dices, no lo que lees** -- diapositivas mínimas, notas conversacionales
+- **Los números son los protagonistas** -- las métricas aparecen grandes y solas en su diapositiva
+- **Anécdotas > explicaciones** -- "un martes por la mañana, 3 bugs..." > "git worktrees permiten el paralelismo"
+- **Transiciones explícitas** -- anotar el vínculo entre cada acto en las notas
+- **Cronometraje realista** -- agregar 10% de buffer total (las diapositivas siempre se extienden)
 
-## Anti-patterns
+## Anti-patrones
 
-- Slides loaded with bullets (never more than 5 words per line)
-- Speaker notes in technical jargon (read them aloud to validate)
-- Vague Kimi prompt ("make it look nice") — each slide must be precise
-- Omitting screenshot placeholders from the Kimi prompt
-- Generating more slides than the duration allows (2-3 min/slide for REX)
+- Diapositivas cargadas de viñetas (nunca más de 5 palabras por línea)
+- Notas del ponente en jerga técnica (léelas en voz alta para validar)
+- Prompt de Kimi vago ("haz que se vea bonito") -- cada diapositiva debe ser precisa
+- Omitir placeholders de capturas del prompt de Kimi
+- Generar más diapositivas de las que la duración permite (2-3 min/diapositiva para REX)
 
-## Validation Checklist
+## Lista de verificación de validación
 
-- [ ] Pitch covers 5 acts with coherent timing (±10% of target duration)
-- [ ] Each slide has visual + text + speaker notes
-- [ ] Key moments identified (pauses, punchlines, transitions)
-- [ ] Slides spec ready to hand to a designer
-- [ ] Kimi prompt complete (all template sections filled)
-- [ ] Screenshots to capture listed with source
-- [ ] No `{PLACEHOLDER}` remaining in kimi-prompt.md
-- [ ] 3 files saved
+- [ ] El pitch cubre 5 actos con cronometraje coherente (+/-10% de la duración objetivo)
+- [ ] Cada diapositiva tiene visual + texto + notas del ponente
+- [ ] Momentos clave identificados (pausas, punchlines, transiciones)
+- [ ] Especificación de diapositivas lista para entregar a un diseñador
+- [ ] Prompt de Kimi completo (todas las secciones de la plantilla completadas)
+- [ ] Capturas de pantalla a tomar listadas con su fuente
+- [ ] Ningún `{PLACEHOLDER}` restante en kimi-prompt.md
+- [ ] 3 archivos guardados
 
-## Using the Kimi Prompt
+## Uso del prompt de Kimi
 
-1. Open `{slug}-kimi-prompt.md`
-2. Verify no `{PLACEHOLDER}` remains (search the file)
-3. Go to [kimi.com](https://kimi.com) — free account, no API needed
-4. Start a new conversation
-5. Copy-paste the entire prompt
-6. Kimi generates the presentation
+1. Abre `{slug}-kimi-prompt.md`
+2. Verifica que no quede ningún `{PLACEHOLDER}` (busca en el archivo)
+3. Ve a [kimi.com](https://kimi.com) -- cuenta gratuita, no necesita API
+4. Inicia una nueva conversación
+5. Copia y pega el prompt completo
+6. Kimi genera la presentación
 
-For iterative refinement: add follow-up messages targeting specific slides. "Slide 7: make the number larger, remove the bullet list."
+Para refinamiento iterativo: agrega mensajes de seguimiento dirigidos a diapositivas específicas. "Slide 7: haz el número más grande, elimina la lista de viñetas."
 
-## Tips
+## Consejos
 
-- Speaker notes are the heart of this stage — they're what distinguishes a good talk from a good slide deck
-- The Kimi template includes a dark design system with orange accent colors. Adapt `Color Palette` in the template if your brand has different colors
-- Generate more slides than needed in the first pass, then cut — easier than writing from scratch
+- Las notas del ponente son el corazón de esta etapa -- son lo que distingue una buena charla de un buen deck de diapositivas
+- La plantilla de Kimi incluye un sistema de diseño oscuro con colores de acento naranja. Adapta `Color Palette` en la plantilla si tu marca tiene colores diferentes
+- Genera más diapositivas de las necesarias en la primera pasada, luego recorta -- es más fácil que escribir desde cero
 
-## Templates
+## Plantillas
 
-- Kimi prompt: [`templates/kimi-prompt-template.md`](templates/kimi-prompt-template.md)
+- Prompt de Kimi: [`templates/kimi-prompt-template.md`](templates/kimi-prompt-template.md)
 
-## Related
+## Relacionados
 
-- [Stage 4: Position](../stage-4-position/SKILL.md) — prerequisite (CHECKPOINT required)
-- [Stage 6: Revision](../stage-6-revision/SKILL.md) — reads pitch + slides
-- [Orchestrator](../orchestrator/SKILL.md)
+- [Etapa 4: Position](../stage-4-position/SKILL.md) -- prerrequisito (CHECKPOINT requerido)
+- [Etapa 6: Revision](../stage-6-revision/SKILL.md) -- lee pitch + slides
+- [Orquestador](../orchestrator/SKILL.md)

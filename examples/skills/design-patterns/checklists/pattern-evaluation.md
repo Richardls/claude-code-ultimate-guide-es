@@ -1,132 +1,132 @@
 ---
-title: "Design Pattern Quality Evaluation Checklist"
-description: "Systematic scoring criteria for evaluating design pattern implementation quality"
+title: "Lista de Evaluación de Calidad de Patrones de Diseño"
+description: "Criterios sistemáticos de puntuación para evaluar la calidad de implementación de patrones de diseño"
 tags: [cheatsheet, design-patterns, code-review]
 ---
 
-# Design Pattern Quality Evaluation Checklist
+# Lista de Evaluación de Calidad de Patrones de Diseño
 
-Systematic criteria for evaluating the quality of design pattern implementations.
+Criterios sistemáticos para evaluar la calidad de las implementaciones de patrones de diseño.
 
-## Evaluation Criteria
+## Criterios de Evaluación
 
-Each criterion is scored **0-10**, where:
-- **9-10**: Exemplary, reference-quality implementation
-- **7-8**: Good, minor improvements possible
-- **5-6**: Acceptable, notable issues to address
-- **3-4**: Problematic, significant refactoring needed
-- **0-2**: Incorrect or severely flawed
+Cada criterio se puntúa de **0-10**, donde:
+- **9-10**: Ejemplar, implementación de referencia
+- **7-8**: Bueno, mejoras menores posibles
+- **5-6**: Aceptable, problemas notables a resolver
+- **3-4**: Problemático, refactorización significativa necesaria
+- **0-2**: Incorrecto o severamente defectuoso
 
-**Overall Score** = Average of all criteria scores
+**Puntaje General** = Promedio de todos los puntajes de criterios
 
 ---
 
-## 1. Correctness (0-10)
+## 1. Corrección (0-10)
 
-**Question**: Does the implementation correctly follow the canonical pattern structure?
+**Pregunta**: ¿La implementación sigue correctamente la estructura canónica del patrón?
 
-### Scoring Guidelines
+### Guías de Puntuación
 
-| Score | Description |
-|-------|-------------|
-| 9-10  | Perfect adherence to pattern structure, all roles present and correctly implemented |
-| 7-8   | Minor deviations that don't compromise pattern intent |
-| 5-6   | Some structural issues but pattern is recognizable and functional |
-| 3-4   | Significant structural problems, pattern only partially implemented |
-| 0-2   | Incorrect implementation, doesn't match pattern at all |
+| Puntaje | Descripción |
+|---------|-------------|
+| 9-10  | Adherencia perfecta a la estructura del patrón, todos los roles presentes y correctamente implementados |
+| 7-8   | Desviaciones menores que no comprometen la intención del patrón |
+| 5-6   | Algunos problemas estructurales pero el patrón es reconocible y funcional |
+| 3-4   | Problemas estructurales significativos, patrón solo parcialmente implementado |
+| 0-2   | Implementación incorrecta, no coincide con el patrón en absoluto |
 
-### Checklist
+### Lista de Verificación
 
 **Singleton**:
-- [ ] Private constructor
-- [ ] Static getInstance() method
-- [ ] Private static instance field
-- [ ] Thread-safe (if relevant)
-- [ ] Returns same instance every time
+- [ ] Constructor privado
+- [ ] Método static getInstance()
+- [ ] Campo private static instance
+- [ ] Thread-safe (si es relevante)
+- [ ] Retorna la misma instancia cada vez
 
 **Observer**:
-- [ ] Subject interface with attach/detach/notify
-- [ ] Observer interface with update method
-- [ ] Subject maintains list of observers
-- [ ] Notify calls update on all observers
-- [ ] Observers can be added/removed dynamically
+- [ ] Interfaz Subject con attach/detach/notify
+- [ ] Interfaz Observer con método update
+- [ ] Subject mantiene lista de observers
+- [ ] Notify llama update en todos los observers
+- [ ] Los observers pueden agregarse/eliminarse dinámicamente
 
 **Strategy**:
-- [ ] Strategy interface defining algorithm
-- [ ] Context holds strategy reference
-- [ ] Context delegates to strategy
-- [ ] Strategies are interchangeable
-- [ ] Client can set strategy at runtime
+- [ ] Interfaz Strategy que define el algoritmo
+- [ ] Context mantiene referencia a strategy
+- [ ] Context delega al strategy
+- [ ] Los strategies son intercambiables
+- [ ] El cliente puede establecer el strategy en tiempo de ejecución
 
 **Factory Method**:
-- [ ] Factory method returns interface/abstract class
-- [ ] Subclasses override factory method
-- [ ] Client code depends on interface, not concrete classes
-- [ ] Creation logic is encapsulated
+- [ ] El factory method retorna interfaz/clase abstracta
+- [ ] Las subclases sobreescriben el factory method
+- [ ] El código cliente depende de la interfaz, no de clases concretas
+- [ ] La lógica de creación está encapsulada
 
 **Decorator**:
-- [ ] Decorator implements same interface as wrapped object
-- [ ] Decorator holds reference to wrapped object
-- [ ] Decorator delegates to wrapped object
-- [ ] Can stack multiple decorators
-- [ ] Maintains interface contract
+- [ ] El Decorator implementa la misma interfaz que el objeto envuelto
+- [ ] El Decorator mantiene referencia al objeto envuelto
+- [ ] El Decorator delega al objeto envuelto
+- [ ] Se pueden apilar múltiples decoradores
+- [ ] Mantiene el contrato de la interfaz
 
-### Common Mistakes (Deductions)
+### Errores Comunes (Deducciones)
 
-- **-2**: Missing key component (e.g., Singleton without private constructor)
-- **-3**: Incorrect delegation (e.g., Decorator not calling wrapped object)
-- **-4**: Breaking pattern invariants (e.g., Singleton returning different instances)
+- **-2**: Falta componente clave (ej., Singleton sin constructor privado)
+- **-3**: Delegación incorrecta (ej., Decorator no llama al objeto envuelto)
+- **-4**: Rompe invariantes del patrón (ej., Singleton retornando diferentes instancias)
 
 ---
 
-## 2. Testability (0-10)
+## 2. Testeabilidad (0-10)
 
-**Question**: How easy is it to write unit tests for this implementation?
+**Pregunta**: ¿Qué tan fácil es escribir tests unitarios para esta implementación?
 
-### Scoring Guidelines
+### Guías de Puntuación
 
-| Score | Description |
-|-------|-------------|
-| 9-10  | Easily mockable, injectable dependencies, no global state |
-| 7-8   | Testable with minor setup, some coupling exists |
-| 5-6   | Requires significant test setup, moderate coupling |
-| 3-4   | Hard to test, tight coupling, global state |
-| 0-2   | Nearly impossible to test, static dependencies, no injection points |
+| Puntaje | Descripción |
+|---------|-------------|
+| 9-10  | Fácilmente mockeable, dependencias inyectables, sin estado global |
+| 7-8   | Testeable con setup menor, algo de acoplamiento existe |
+| 5-6   | Requiere setup significativo de tests, acoplamiento moderado |
+| 3-4   | Difícil de testear, acoplamiento fuerte, estado global |
+| 0-2   | Casi imposible de testear, dependencias estáticas, sin puntos de inyección |
 
-### Checklist
+### Lista de Verificación
 
-- [ ] Dependencies are injected (not created internally)
-- [ ] Interfaces are used (can be mocked)
-- [ ] No hard-coded dependencies
-- [ ] No global state access (or minimal)
-- [ ] Test isolation is possible (tests don't affect each other)
-- [ ] No static methods that can't be mocked
-- [ ] Side effects are minimized or controllable
+- [ ] Las dependencias se inyectan (no se crean internamente)
+- [ ] Se usan interfaces (se pueden mockear)
+- [ ] Sin dependencias hardcodeadas
+- [ ] Sin acceso a estado global (o mínimo)
+- [ ] El aislamiento de tests es posible (los tests no se afectan entre sí)
+- [ ] Sin métodos estáticos que no se puedan mockear
+- [ ] Los efectos secundarios están minimizados o son controlables
 
-### Red Flags (Deductions)
+### Señales de Alerta (Deducciones)
 
-- **-2**: Using `getInstance()` instead of dependency injection
-- **-2**: Hard-coded concrete class instantiation
-- **-3**: Accessing global state (window, global, process.env in business logic)
-- **-3**: Static methods with side effects
-- **-4**: No way to inject test doubles
+- **-2**: Usar `getInstance()` en lugar de inyección de dependencias
+- **-2**: Instanciación hardcodeada de clases concretas
+- **-3**: Acceder a estado global (window, global, process.env en lógica de negocio)
+- **-3**: Métodos estáticos con efectos secundarios
+- **-4**: Sin forma de inyectar test doubles
 
-### Examples
+### Ejemplos
 
-**Bad Testability (Score: 2/10)**:
+**Mala Testeabilidad (Puntaje: 2/10)**:
 ```typescript
 class PaymentService {
   processPayment(amount: number) {
-    // Hard to test: creates dependency internally
+    // Difícil de testear: crea dependencia internamente
     const gateway = PaymentGateway.getInstance();
-    // Hard to test: accesses global config
+    // Difícil de testear: accede a configuración global
     const apiKey = process.env.PAYMENT_API_KEY;
     return gateway.charge(amount, apiKey);
   }
 }
 ```
 
-**Good Testability (Score: 9/10)**:
+**Buena Testeabilidad (Puntaje: 9/10)**:
 ```typescript
 class PaymentService {
   constructor(
@@ -140,7 +140,7 @@ class PaymentService {
   }
 }
 
-// Easy to test with mocks
+// Fácil de testear con mocks
 const mockGateway = { charge: jest.fn() };
 const mockConfig = { getPaymentApiKey: () => 'test-key' };
 const service = new PaymentService(mockGateway, mockConfig);
@@ -148,38 +148,38 @@ const service = new PaymentService(mockGateway, mockConfig);
 
 ---
 
-## 3. Single Responsibility Principle (0-10)
+## 3. Principio de Responsabilidad Única (0-10)
 
-**Question**: Does the component have one, clearly defined responsibility?
+**Pregunta**: ¿El componente tiene una responsabilidad única y claramente definida?
 
-### Scoring Guidelines
+### Guías de Puntuación
 
-| Score | Description |
-|-------|-------------|
-| 9-10  | Single, focused responsibility; class has one reason to change |
-| 7-8   | Mostly focused, minor secondary concerns |
-| 5-6   | Multiple related responsibilities |
-| 3-4   | Several unrelated responsibilities |
-| 0-2   | God class with many responsibilities |
+| Puntaje | Descripción |
+|---------|-------------|
+| 9-10  | Responsabilidad única y enfocada; la clase tiene una sola razón para cambiar |
+| 7-8   | Mayormente enfocada, preocupaciones secundarias menores |
+| 5-6   | Múltiples responsabilidades relacionadas |
+| 3-4   | Varias responsabilidades no relacionadas |
+| 0-2   | Clase dios con muchas responsabilidades |
 
-### Checklist
+### Lista de Verificación
 
-- [ ] Class/module has one clear purpose
-- [ ] All methods relate to the primary responsibility
-- [ ] Changing one requirement doesn't necessitate changing this class
-- [ ] Class name clearly reflects its responsibility
-- [ ] No "and" in class name or description (e.g., "UserManagerAndLogger" is bad)
+- [ ] La clase/módulo tiene un propósito claro
+- [ ] Todos los métodos se relacionan con la responsabilidad principal
+- [ ] Cambiar un requisito no requiere cambiar esta clase
+- [ ] El nombre de la clase refleja claramente su responsabilidad
+- [ ] Sin "y" en el nombre o descripción de la clase (ej., "UserManagerAndLogger" es malo)
 
-### Red Flags (Deductions)
+### Señales de Alerta (Deducciones)
 
-- **-2**: Class handles 2 distinct concerns
-- **-3**: Class handles 3+ concerns
-- **-4**: God class (>20 methods, >300 lines)
-- **-1**: Methods unrelated to primary responsibility
+- **-2**: La clase maneja 2 preocupaciones distintas
+- **-3**: La clase maneja 3+ preocupaciones
+- **-4**: Clase dios (>20 métodos, >300 líneas)
+- **-1**: Métodos no relacionados con la responsabilidad principal
 
-### Examples
+### Ejemplos
 
-**Poor SRP (Score: 3/10)**:
+**SRP Pobre (Puntaje: 3/10)**:
 ```typescript
 class UserService {
   createUser(data: UserData) { /* ... */ }
@@ -187,11 +187,11 @@ class UserService {
   sendWelcomeEmail(user: User) { /* ... */ }
   logUserActivity(activity: string) { /* ... */ }
   generateReport(userId: string) { /* ... */ }
-  // Too many responsibilities: creation, validation, email, logging, reporting
+  // Demasiadas responsabilidades: creación, validación, email, logging, reportes
 }
 ```
 
-**Good SRP (Score: 9/10)**:
+**Buen SRP (Puntaje: 9/10)**:
 ```typescript
 class UserService {
   constructor(
@@ -201,7 +201,7 @@ class UserService {
   ) {}
 
   createUser(data: UserData): User {
-    // Focuses only on user creation orchestration
+    // Se enfoca solo en la orquestación de creación de usuario
     this.validator.validate(data);
     const user = new User(data);
     this.emailService.sendWelcomeEmail(user);
@@ -213,51 +213,51 @@ class UserService {
 
 ---
 
-## 4. Open/Closed Principle (0-10)
+## 4. Principio Abierto/Cerrado (0-10)
 
-**Question**: Can the component be extended without modifying its source code?
+**Pregunta**: ¿Se puede extender el componente sin modificar su código fuente?
 
-### Scoring Guidelines
+### Guías de Puntuación
 
-| Score | Description |
-|-------|-------------|
-| 9-10  | Fully extensible via inheritance or composition, no modification needed |
-| 7-8   | Mostly extensible, minor modifications might be needed |
-| 5-6   | Some extension points exist but limited |
-| 3-4   | Hard to extend, requires modification in multiple places |
-| 0-2   | Closed for extension, must modify source code |
+| Puntaje | Descripción |
+|---------|-------------|
+| 9-10  | Completamente extensible vía herencia o composición, sin necesidad de modificación |
+| 7-8   | Mayormente extensible, podrían necesitarse modificaciones menores |
+| 5-6   | Existen algunos puntos de extensión pero limitados |
+| 3-4   | Difícil de extender, requiere modificación en múltiples lugares |
+| 0-2   | Cerrado para extensión, debe modificarse el código fuente |
 
-### Checklist
+### Lista de Verificación
 
-- [ ] Uses interfaces or abstract classes
-- [ ] New behavior can be added via new classes, not modifications
-- [ ] Configuration or strategy pattern for varying behavior
-- [ ] No switch statements on types (if adding new type requires modification)
-- [ ] Dependency inversion (depends on abstractions)
+- [ ] Usa interfaces o clases abstractas
+- [ ] Se puede agregar nuevo comportamiento vía nuevas clases, no modificaciones
+- [ ] Configuración o patrón Strategy para comportamiento variable
+- [ ] Sin sentencias switch sobre tipos (si agregar un nuevo tipo requiere modificación)
+- [ ] Inversión de dependencias (depende de abstracciones)
 
-### Red Flags (Deductions)
+### Señales de Alerta (Deducciones)
 
-- **-2**: Switch on type (adding new type requires modification)
-- **-3**: No interfaces (concrete dependencies everywhere)
-- **-3**: Hard-coded behavior (no extension points)
-- **-4**: Modifying existing methods is the only way to add features
+- **-2**: Switch sobre tipo (agregar nuevo tipo requiere modificación)
+- **-3**: Sin interfaces (dependencias concretas en todas partes)
+- **-3**: Comportamiento hardcodeado (sin puntos de extensión)
+- **-4**: Modificar métodos existentes es la única forma de agregar funcionalidades
 
-### Examples
+### Ejemplos
 
-**Closed for Extension (Score: 2/10)**:
+**Cerrado para Extensión (Puntaje: 2/10)**:
 ```typescript
 class PaymentProcessor {
   process(type: string, amount: number) {
     switch (type) {
       case 'credit': return this.processCreditCard(amount);
       case 'paypal': return this.processPaypal(amount);
-      // Adding crypto payment requires modifying this class
+      // Agregar pago crypto requiere modificar esta clase
     }
   }
 }
 ```
 
-**Open for Extension (Score: 9/10)**:
+**Abierto para Extensión (Puntaje: 9/10)**:
 ```typescript
 interface PaymentStrategy {
   process(amount: number): Promise<Receipt>;
@@ -273,7 +273,7 @@ class PaymentProcessor {
   }
 }
 
-// Add new payment method without modifying PaymentProcessor
+// Agregar nuevo método de pago sin modificar PaymentProcessor
 class CryptoPaymentStrategy implements PaymentStrategy {
   process(amount: number) { /* ... */ }
 }
@@ -281,40 +281,40 @@ class CryptoPaymentStrategy implements PaymentStrategy {
 
 ---
 
-## 5. Documentation (0-10)
+## 5. Documentación (0-10)
 
-**Question**: Is the implementation well-documented with clear intent and usage?
+**Pregunta**: ¿La implementación está bien documentada con intención clara y uso?
 
-### Scoring Guidelines
+### Guías de Puntuación
 
-| Score | Description |
-|-------|-------------|
-| 9-10  | Comprehensive documentation: intent, usage, examples, edge cases |
-| 7-8   | Good documentation, covers main use cases |
-| 5-6   | Basic documentation, minimal but present |
-| 3-4   | Sparse documentation, unclear intent |
-| 0-2   | No documentation or misleading documentation |
+| Puntaje | Descripción |
+|---------|-------------|
+| 9-10  | Documentación completa: intención, uso, ejemplos, casos límite |
+| 7-8   | Buena documentación, cubre casos de uso principales |
+| 5-6   | Documentación básica, mínima pero presente |
+| 3-4   | Documentación escasa, intención poco clara |
+| 0-2   | Sin documentación o documentación engañosa |
 
-### Checklist
+### Lista de Verificación
 
-- [ ] Class/interface has JSDoc/TSDoc comment explaining purpose
-- [ ] Pattern intent is documented ("This is a Singleton because...")
-- [ ] Public methods have documentation
-- [ ] Complex logic has inline comments
-- [ ] Usage examples are provided (in README or comments)
-- [ ] Invariants and constraints are documented
-- [ ] Naming is self-documenting (clear, descriptive names)
+- [ ] La clase/interfaz tiene comentario JSDoc/TSDoc explicando el propósito
+- [ ] La intención del patrón está documentada ("Esto es un Singleton porque...")
+- [ ] Los métodos públicos tienen documentación
+- [ ] La lógica compleja tiene comentarios inline
+- [ ] Se proporcionan ejemplos de uso (en README o comentarios)
+- [ ] Las invariantes y restricciones están documentadas
+- [ ] Los nombres son auto-documentados (claros, descriptivos)
 
-### Red Flags (Deductions)
+### Señales de Alerta (Deducciones)
 
-- **-2**: No class-level documentation
-- **-2**: Public API methods undocumented
-- **-3**: Cryptic naming (x, foo, temp, data)
-- **-1**: Complex logic without explanation
+- **-2**: Sin documentación a nivel de clase
+- **-2**: Métodos de API pública sin documentar
+- **-3**: Nombres crípticos (x, foo, temp, data)
+- **-1**: Lógica compleja sin explicación
 
-### Examples
+### Ejemplos
 
-**Poor Documentation (Score: 2/10)**:
+**Documentación Pobre (Puntaje: 2/10)**:
 ```typescript
 class S {
   private static i: S;
@@ -327,13 +327,13 @@ class S {
 }
 ```
 
-**Good Documentation (Score: 9/10)**:
+**Buena Documentación (Puntaje: 9/10)**:
 ```typescript
 /**
- * Configuration service implemented as a Singleton to ensure
- * all components share the same configuration state.
+ * Servicio de configuración implementado como Singleton para asegurar
+ * que todos los componentes compartan el mismo estado de configuración.
  *
- * Use `ConfigService.getInstance()` to access the singleton instance.
+ * Usa `ConfigService.getInstance()` para acceder a la instancia singleton.
  *
  * @example
  * const config = ConfigService.getInstance();
@@ -343,18 +343,18 @@ class ConfigService {
   private static instance: ConfigService;
 
   /**
-   * Private constructor prevents direct instantiation.
-   * Use `getInstance()` instead.
+   * El constructor privado previene la instanciación directa.
+   * Usa `getInstance()` en su lugar.
    */
   private constructor() {
-    // Load configuration from environment
+    // Cargar configuración del entorno
   }
 
   /**
-   * Returns the singleton instance of ConfigService.
-   * Creates the instance on first call (lazy initialization).
+   * Retorna la instancia singleton de ConfigService.
+   * Crea la instancia en la primera llamada (inicialización lazy).
    *
-   * @returns The singleton ConfigService instance
+   * @returns La instancia singleton de ConfigService
    */
   public static getInstance(): ConfigService {
     if (!ConfigService.instance) {
@@ -364,10 +364,10 @@ class ConfigService {
   }
 
   /**
-   * Retrieves a configuration value by key.
+   * Obtiene un valor de configuración por clave.
    *
-   * @param key - Configuration key
-   * @returns Configuration value or undefined if not found
+   * @param key - Clave de configuración
+   * @returns Valor de configuración o undefined si no se encuentra
    */
   public get(key: string): string | undefined {
     return process.env[key];
@@ -377,151 +377,151 @@ class ConfigService {
 
 ---
 
-## Pattern-Specific Evaluation
+## Evaluación Específica por Patrón
 
-### Singleton Specific
+### Específico de Singleton
 
-**Additional Checklist**:
-- [ ] Lazy initialization (if appropriate)
-- [ ] Thread-safety considered (less critical in JS)
-- [ ] Subclassing is prevented or controlled
-- [ ] No public constructor
-- [ ] Reset mechanism for tests (or DI alternative mentioned)
+**Lista de Verificación Adicional**:
+- [ ] Inicialización lazy (si es apropiada)
+- [ ] Thread-safety considerado (menos crítico en JS)
+- [ ] Subclasificación prevenida o controlada
+- [ ] Sin constructor público
+- [ ] Mecanismo de reset para tests (o alternativa DI mencionada)
 
-**Deductions**:
-- **-3**: Public constructor (defeats purpose)
-- **-2**: Multiple getInstance() methods returning different instances
-- **-2**: No consideration of test isolation
+**Deducciones**:
+- **-3**: Constructor público (anula el propósito)
+- **-2**: Múltiples métodos getInstance() retornando diferentes instancias
+- **-2**: Sin consideración de aislamiento de tests
 
-### Observer Specific
+### Específico de Observer
 
-**Additional Checklist**:
-- [ ] Observers can unsubscribe
-- [ ] No memory leaks (observers are properly removed)
-- [ ] Notification order is deterministic (if it matters)
-- [ ] Observers don't depend on notification order
-- [ ] Subject doesn't know concrete observer types
+**Lista de Verificación Adicional**:
+- [ ] Los observers pueden desuscribirse
+- [ ] Sin memory leaks (los observers se eliminan correctamente)
+- [ ] El orden de notificación es determinístico (si importa)
+- [ ] Los observers no dependen del orden de notificación
+- [ ] El Subject no conoce tipos concretos de observer
 
-**Deductions**:
-- **-3**: No unsubscribe mechanism (memory leak risk)
-- **-2**: Subject depends on concrete observer types
-- **-2**: Notification order matters but isn't guaranteed
+**Deducciones**:
+- **-3**: Sin mecanismo de desuscripción (riesgo de memory leak)
+- **-2**: Subject depende de tipos concretos de observer
+- **-2**: El orden de notificación importa pero no está garantizado
 
-### Strategy Specific
+### Específico de Strategy
 
-**Additional Checklist**:
-- [ ] Strategies implement common interface
-- [ ] Context doesn't depend on concrete strategies
-- [ ] Strategies are interchangeable
-- [ ] Strategy can be set at runtime
-- [ ] Strategies don't share state (unless explicitly designed to)
+**Lista de Verificación Adicional**:
+- [ ] Los strategies implementan interfaz común
+- [ ] El Context no depende de strategies concretos
+- [ ] Los strategies son intercambiables
+- [ ] El strategy puede establecerse en tiempo de ejecución
+- [ ] Los strategies no comparten estado (a menos que sea por diseño)
 
-**Deductions**:
-- **-3**: Context depends on concrete strategies
-- **-2**: Strategies are not truly interchangeable
-- **-2**: No way to change strategy at runtime
+**Deducciones**:
+- **-3**: El Context depende de strategies concretos
+- **-2**: Los strategies no son realmente intercambiables
+- **-2**: Sin forma de cambiar el strategy en tiempo de ejecución
 
 ---
 
-## Overall Assessment Formula
+## Fórmula de Evaluación General
 
 ```
-Overall Score = (
-  Correctness × 0.30 +
-  Testability × 0.25 +
-  Single Responsibility × 0.20 +
-  Open/Closed × 0.15 +
-  Documentation × 0.10
+Puntaje General = (
+  Corrección × 0.30 +
+  Testeabilidad × 0.25 +
+  Responsabilidad Única × 0.20 +
+  Abierto/Cerrado × 0.15 +
+  Documentación × 0.10
 ) / 5
 ```
 
-**Weighted** because correctness is most important, followed by testability.
+**Ponderado** porque la corrección es lo más importante, seguida de la testeabilidad.
 
 ---
 
-## Interpretation Guide
+## Guía de Interpretación
 
-| Overall Score | Interpretation | Action |
-|--------------|----------------|--------|
-| 9.0 - 10.0   | Excellent | Reference-quality, minimal changes needed |
-| 7.0 - 8.9    | Good | Minor improvements, production-ready |
-| 5.0 - 6.9    | Acceptable | Notable issues, refactoring recommended |
-| 3.0 - 4.9    | Poor | Significant problems, refactoring required |
-| 0.0 - 2.9    | Critical | Fundamentally flawed, redesign needed |
+| Puntaje General | Interpretación | Acción |
+|----------------|----------------|--------|
+| 9.0 - 10.0   | Excelente | Calidad de referencia, cambios mínimos necesarios |
+| 7.0 - 8.9    | Bueno | Mejoras menores, listo para producción |
+| 5.0 - 6.9    | Aceptable | Problemas notables, refactorización recomendada |
+| 3.0 - 4.9    | Pobre | Problemas significativos, refactorización requerida |
+| 0.0 - 2.9    | Crítico | Fundamentalmente defectuoso, requiere rediseño |
 
 ---
 
-## Example Evaluation Report
+## Ejemplo de Reporte de Evaluación
 
-### Pattern: Singleton
-**File**: `src/services/config-singleton.ts`
-**Lines**: 5-34
+### Patrón: Singleton
+**Archivo**: `src/services/config-singleton.ts`
+**Líneas**: 5-34
 
-#### Scores
+#### Puntajes
 
-| Criterion | Score | Rationale |
-|-----------|-------|-----------|
-| Correctness | 8/10 | Implements singleton correctly, minor: no thread-safety (not critical in JS) |
-| Testability | 4/10 | Hard to mock, no reset mechanism, global state makes tests interdependent |
-| Single Responsibility | 9/10 | Focuses solely on configuration management |
-| Open/Closed | 7/10 | Can add new config keys, but config sources are hard-coded |
-| Documentation | 6/10 | Has JSDoc but missing rationale for singleton choice |
+| Criterio | Puntaje | Justificación |
+|----------|---------|---------------|
+| Corrección | 8/10 | Implementa singleton correctamente, detalle menor: sin thread-safety (no crítico en JS) |
+| Testeabilidad | 4/10 | Difícil de mockear, sin mecanismo de reset, estado global hace tests interdependientes |
+| Responsabilidad Única | 9/10 | Se enfoca únicamente en gestión de configuración |
+| Abierto/Cerrado | 7/10 | Se pueden agregar nuevas claves de config, pero las fuentes de config están hardcodeadas |
+| Documentación | 6/10 | Tiene JSDoc pero falta justificación de la elección de Singleton |
 
-**Overall Score**: **6.8/10** (Acceptable)
+**Puntaje General**: **6.8/10** (Aceptable)
 
-#### Issues Identified
+#### Problemas Identificados
 
-1. **High Priority**: Add `resetInstance()` method for test isolation
-   - Current: Tests must run in specific order
-   - Fix: Add `public static resetInstance()` guarded by environment check
+1. **Alta Prioridad**: Agregar método `resetInstance()` para aislamiento de tests
+   - Actual: Los tests deben ejecutarse en orden específico
+   - Solución: Agregar `public static resetInstance()` protegido por verificación de entorno
 
-2. **Medium Priority**: Document singleton rationale
-   - Current: Unclear why global state is necessary
-   - Fix: Add JSDoc explaining choice (e.g., "Singleton ensures consistent config across all services")
+2. **Prioridad Media**: Documentar justificación del Singleton
+   - Actual: No está claro por qué el estado global es necesario
+   - Solución: Agregar JSDoc explicando la elección (ej., "Singleton asegura configuración consistente en todos los servicios")
 
-3. **Low Priority**: Consider dependency injection alternative
-   - Current: Hard to test, tight coupling
-   - Recommendation: Evaluate using DI container or React Context
+3. **Baja Prioridad**: Considerar alternativa de inyección de dependencias
+   - Actual: Difícil de testear, acoplamiento fuerte
+   - Recomendación: Evaluar usar contenedor DI o React Context
 
-#### Recommendations
+#### Recomendaciones
 
 ```typescript
-// Add test-friendly reset
+// Agregar reset amigable con tests
 public static resetInstance(): void {
   if (process.env.NODE_ENV === 'test') {
     ConfigService.instance = null!;
   }
 }
 
-// Better yet: refactor to DI
+// Mejor aún: refactorizar a DI
 class ConfigService {
   constructor(private envVars: EnvVars) {}
 }
 
-// Inject in DI container or provider
+// Inyectar en contenedor DI o provider
 const config = new ConfigService(process.env);
 ```
 
 ---
 
-## Usage in Skill
+## Uso en el Skill
 
-When the design-patterns skill runs in **Evaluation Mode**, it:
+Cuando el skill design-patterns se ejecuta en **Modo de Evaluación**, realiza:
 
-1. Identifies which pattern is implemented
-2. Applies relevant checklist items
-3. Scores each criterion (0-10)
-4. Calculates weighted overall score
-5. Generates detailed report with:
-   - Scores table
-   - Issues found (priority-ranked)
-   - Specific recommendations with code examples
-   - Stack-native alternatives if applicable
+1. Identifica qué patrón está implementado
+2. Aplica los ítems relevantes de la lista de verificación
+3. Puntúa cada criterio (0-10)
+4. Calcula el puntaje general ponderado
+5. Genera reporte detallado con:
+   - Tabla de puntajes
+   - Problemas encontrados (ordenados por prioridad)
+   - Recomendaciones específicas con ejemplos de código
+   - Alternativas nativas del stack si aplican
 
 ---
 
-## References
+## Referencias
 
-- *Clean Code* by Robert C. Martin (SOLID principles)
-- *Refactoring: Improving the Design of Existing Code* by Martin Fowler
+- *Clean Code* de Robert C. Martin (principios SOLID)
+- *Refactoring: Improving the Design of Existing Code* de Martin Fowler
 - *Design Patterns: Elements of Reusable Object-Oriented Software* (Gang of Four)

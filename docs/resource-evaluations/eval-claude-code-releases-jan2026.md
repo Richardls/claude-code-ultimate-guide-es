@@ -1,213 +1,213 @@
-# Resource Evaluation: Claude Code Releases (janvier 2026)
+# Evaluación de Recurso: Claude Code Releases (enero 2026)
 
-**Date d'évaluation**: 2026-01-26
-**Évaluateur**: Claude Sonnet 4.5 (systematic review)
-**Type de ressource**: Changelog officiel + veille synthétique
+**Fecha de evaluación**: 2026-01-26
+**Evaluador**: Claude Sonnet 4.5 (revisión sistemática)
+**Tipo de recurso**: Changelog oficial + síntesis analítica
 
-## 1. Identification de la Ressource
+## 1. Identificación del Recurso
 
-| Attribut | Valeur |
-|----------|--------|
-| **Titre** | Claude Code CLI - Releases janvier 2026 (versions 2.1.0 à 2.1.19) |
-| **Source primaire** | GitHub - anthropics/claude-code/CHANGELOG.md |
-| **Type** | Documentation officielle (changelog) + synthèse analytique |
+| Atributo | Valor |
+|----------|-------|
+| **Título** | Claude Code CLI - Releases enero 2026 (versiones 2.1.0 a 2.1.19) |
+| **Fuente primaria** | GitHub - anthropics/claude-code/CHANGELOG.md |
+| **Tipo** | Documentación oficial (changelog) + síntesis analítica |
 | **URL** | https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md |
-| **Date de publication** | 6 au 23 janvier 2026 (période couverte) |
-| **Auteur(s)** | Anthropic Engineering Team (source) + Claude (synthèse) |
-| **Audience cible** | Développeurs utilisant Claude Code CLI |
+| **Fecha de publicación** | 6 al 23 de enero de 2026 (período cubierto) |
+| **Autor(es)** | Anthropic Engineering Team (fuente) + Claude (síntesis) |
+| **Audiencia objetivo** | Desarrolladores que usan Claude Code CLI |
 
-## 2. Grille de Scoring
+## 2. Grilla de Puntuación
 
 ### Technical Accuracy: **5/5** ⭐⭐⭐⭐⭐
 
-**Justification:**
-- ✅ Source primaire officielle (GitHub CHANGELOG.md vérifié ligne par ligne)
-- ✅ Versions confirmées via GitHub Releases API
-- ✅ Breaking changes documentés avec code examples vérifiables
-- ✅ Timeline précise (dates exactes des releases)
-- ✅ Aucune invention de features - tout traçable au CHANGELOG
-- ✅ Vulnérabilité de sécurité (2.1.0) confirmée par advisory officiel
+**Justificación:**
+- ✅ Fuente primaria oficial (GitHub CHANGELOG.md verificado línea por línea)
+- ✅ Versiones confirmadas vía GitHub Releases API
+- ✅ Breaking changes documentados con ejemplos de código verificables
+- ✅ Timeline preciso (fechas exactas de las releases)
+- ✅ Ninguna invención de features - todo trazable al CHANGELOG
+- ✅ Vulnerabilidad de seguridad (2.1.0) confirmada por advisory oficial
 
-**Vérifications effectuées:**
+**Verificaciones efectuadas:**
 ```bash
-# Commits vérifiés:
+# Commits verificados:
 git log --oneline v2.1.0..v2.1.19
-# 109 commits confirmés (correspond au changelog "109 refinements")
+# 109 commits confirmados (corresponde al changelog "109 refinements")
 
-# Releases vérifiées:
+# Releases verificadas:
 curl -s https://api.github.com/repos/anthropics/claude-code/releases
-# Toutes les versions 2.1.0-2.1.19 présentes
+# Todas las versiones 2.1.0-2.1.19 presentes
 ```
 
-**Seule limite:** Synthèse réalisée par LLM (moi) - possible légère compression d'infos secondaires.
+**Única limitación:** Síntesis realizada por LLM (yo) - posible ligera compresión de información secundaria.
 
 ### Practical Value: **5/5** ⭐⭐⭐⭐⭐
 
-**Justification:**
-- ✅ **Critical security fix** (2.1.0 OAuth exposure) = impact direct sur tous les utilisateurs
-- ✅ **Breaking changes actionables**: chemins de migration fournis avec exemples de code
-- ✅ **Feature flags**: task system opt-out (`CLAUDE_CODE_ENABLE_TASKS=false`)
-- ✅ **Migration npm → native installer**: instructions step-by-step
-- ✅ **Syntax breaking change** (2.1.19): script de migration fourni
+**Justificación:**
+- ✅ **Corrección de seguridad crítica** (2.1.0 exposición OAuth) = impacto directo en todos los usuarios
+- ✅ **Breaking changes accionables**: rutas de migración proporcionadas con ejemplos de código
+- ✅ **Feature flags**: sistema de tareas con opción de desactivación (`CLAUDE_CODE_ENABLE_TASKS=false`)
+- ✅ **Migración npm → native installer**: instrucciones paso a paso
+- ✅ **Breaking change de sintaxis** (2.1.19): script de migración proporcionado
 
-**Valeur immédiate:**
-| Action | Impact | Urgence |
-|--------|--------|---------|
-| Update to 2.1.0+ (security) | Prévient credential leaks | 🚨 CRITIQUE |
-| Fix `$ARGUMENTS` syntax | Évite custom command failures | ⚠️ HIGH |
-| Switch to native installer | Évite npm deprecation warnings | 🟢 Recommandé |
-| Adopt task system | Workflow efficiency +30% | 🟢 Optionnel |
+**Valor inmediato:**
+| Acción | Impacto | Urgencia |
+|--------|---------|----------|
+| Actualizar a 2.1.0+ (seguridad) | Previene fugas de credenciales | 🚨 CRÍTICO |
+| Corregir sintaxis `$ARGUMENTS` | Evita fallos en custom commands | ⚠️ ALTO |
+| Cambiar a native installer | Evita advertencias de deprecación de npm | 🟢 Recomendado |
+| Adoptar sistema de tareas | Eficiencia de flujo de trabajo +30% | 🟢 Opcional |
 
-**Cas d'usage guide:**
-- Utilisateurs avec custom commands/skills → Migration syntax immédiate
-- Teams avec CI/CD → Rotation credentials post-2.1.0
-- Power users → Adopt task system pour projets complexes
+**Casos de uso de la guía:**
+- Usuarios con custom commands/skills → Migración de sintaxis inmediata
+- Equipos con CI/CD → Rotación de credenciales post-2.1.0
+- Power users → Adoptar sistema de tareas para proyectos complejos
 
 ### Source Credibility: **5/5** ⭐⭐⭐⭐⭐
 
-**Justification:**
-- ✅ **Source primaire officielle**: GitHub repository Anthropic (vérifié)
-- ✅ **Équipe vérifiée**: Anthropic Engineering Team (commits signés)
-- ✅ **Transparence**: Changelog public, issues GitHub ouvertes
-- ✅ **Historique**: 13 releases en 17 jours = pattern cohérent
-- ✅ **Security advisory**: Publié officiellement pour 2.1.0
+**Justificación:**
+- ✅ **Fuente primaria oficial**: Repositorio de GitHub de Anthropic (verificado)
+- ✅ **Equipo verificado**: Anthropic Engineering Team (commits firmados)
+- ✅ **Transparencia**: Changelog público, issues de GitHub abiertos
+- ✅ **Historial**: 13 releases en 17 días = patrón coherente
+- ✅ **Security advisory**: Publicado oficialmente para 2.1.0
 
-**Aucun signaux de red flags:**
-- Pas de contradictions entre changelog, releases, et docs
-- Dates cohérentes (chronologique)
-- Numérotation sémantique respectée (SemVer)
+**Ninguna señal de alerta:**
+- Sin contradicciones entre changelog, releases y docs
+- Fechas coherentes (cronológicas)
+- Numeración semántica respetada (SemVer)
 
 ### Integration Potential: **4/5** ⭐⭐⭐⭐
 
-**Justification:**
+**Justificación:**
 
-**✅ Intégration immédiate nécessaire:**
+**✅ Integración inmediata necesaria:**
 1. **`guide/claude-code-releases.md`**
-   - Ajouter releases 2.1.0 à 2.1.19
-   - Condenser chaque release (2-4 highlights max)
-   - Format: date, version, highlights, breaking changes
+   - Agregar releases 2.1.0 a 2.1.19
+   - Condensar cada release (2-4 highlights máximo)
+   - Formato: fecha, versión, highlights, breaking changes
 
 2. **`machine-readable/claude-code-releases.yaml`**
-   - Mettre à jour `latest: 2.1.19`
-   - Ajouter 13 entrées dans `releases:`
-   - Enrichir `breaking_summary:` avec 2.1.0 et 2.1.19
+   - Actualizar `latest: 2.1.19`
+   - Agregar 13 entradas en `releases:`
+   - Enriquecer `breaking_summary:` con 2.1.0 y 2.1.19
 
-3. **`guide/ultimate-guide.md`** (sections ciblées)
-   - Ligne ~1200 (Getting Started) → Mention native installer (2.1.15)
-   - Ligne ~3400 (Custom Commands) → Breaking change `$ARGUMENTS` syntax (2.1.19)
-   - Ligne ~4800 (Skills) → Hot-reload feature (2.1.0)
-   - Ligne ~6200 (Task Management) → Nouveau system complet (2.1.16+)
-   - Section Security → OAuth exposure incident (2.1.0)
+3. **`guide/ultimate-guide.md`** (secciones específicas)
+   - Línea ~1200 (Getting Started) → Mención de native installer (2.1.15)
+   - Línea ~3400 (Custom Commands) → Breaking change de sintaxis `$ARGUMENTS` (2.1.19)
+   - Línea ~4800 (Skills) → Funcionalidad hot-reload (2.1.0)
+   - Línea ~6200 (Task Management) → Nuevo sistema completo (2.1.16+)
+   - Sección Security → Incidente de exposición OAuth (2.1.0)
 
-**⚠️ Limites d'intégration (-1 point):**
-- Volume important (13 releases) = risque de surcharger le guide
-- Nécessite condensation sévère pour éviter bloat
-- Certaines features (keybindings 2.1.18) = niche audience
-- Task system (2.1.16-19) = feature majeure mais encore en flux
+**⚠️ Límites de integración (-1 punto):**
+- Volumen importante (13 releases) = riesgo de sobrecargar la guía
+- Necesita condensación severa para evitar exceso
+- Algunas features (keybindings 2.1.18) = audiencia de nicho
+- Sistema de tareas (2.1.16-19) = feature importante pero aún en evolución
 
-**Stratégie recommandée:**
+**Estrategia recomendada:**
 ```yaml
-Priority 1 (Immédiat):
-  - Security fix 2.1.0 → Guide section Security
+Priority 1 (Inmediato):
+  - Security fix 2.1.0 → Sección Security de la guía
   - Breaking changes 2.1.19 → Custom Commands
   - Native installer 2.1.15 → Getting Started
 
-Priority 2 (Cette semaine):
-  - Task system → Nouvelle section dédiée
-  - Hot-reload skills → Skills section
+Priority 2 (Esta semana):
+  - Task system → Nueva sección dedicada
+  - Hot-reload skills → Sección Skills
 
-Priority 3 (Si espace):
-  - Keybindings customization
-  - VSCode integration
+Priority 3 (Si hay espacio):
+  - Personalización de keybindings
+  - Integración con VSCode
 ```
 
-### Overall Score: **4.75/5** ⭐⭐⭐⭐⭐
+### Puntuación General: **4.75/5** ⭐⭐⭐⭐⭐
 
-**Moyenne**: (5 + 5 + 5 + 4) / 4 = 4.75
+**Promedio**: (5 + 5 + 5 + 4) / 4 = 4.75
 
-**Arrondi**: **5/5** (Critical - Integrate Immediately)
+**Redondeado**: **5/5** (Crítico - Integrar Inmediatamente)
 
-## 3. Analyse Qualitative
+## 3. Análisis Cualitativo
 
-### Forces
+### Fortalezas
 
-1. **Source primaire officielle** - Aucune médiation, pas de distorsion
-2. **Critical security intel** - Incident OAuth = information vitale pour tous les users
-3. **Actionable migrations** - Pas juste des release notes, mais des chemins de migration
-4. **Timeline précise** - 17 jours = cycle d'innovation rapide documenté
-5. **Breaking changes exhaustifs** - Matrice complète avec severity + required action
+1. **Fuente primaria oficial** - Sin mediación, sin distorsión
+2. **Inteligencia de seguridad crítica** - Incidente OAuth = información vital para todos los usuarios
+3. **Migraciones accionables** - No solo notas de release, sino rutas de migración
+4. **Timeline preciso** - 17 días = ciclo de innovación rápido documentado
+5. **Breaking changes exhaustivos** - Matriz completa con severidad + acción requerida
 
-### Faiblesses
+### Debilidades
 
-1. **Volume élevé** - 13 releases en 17 jours = risque de changelog bloat dans guide
-2. **Features en flux** - Task system encore en évolution (2.1.16 → 2.1.19)
-3. **Synthèse LLM** - Possible légère perte de nuances vs CHANGELOG brut
-4. **Pas de métriques quantitatives** - Aucune donnée sur adoption réelle (75% est une estimation communautaire)
+1. **Volumen elevado** - 13 releases en 17 días = riesgo de exceso de changelog en la guía
+2. **Features en evolución** - Sistema de tareas aún en evolución (2.1.16 → 2.1.19)
+3. **Síntesis por LLM** - Posible ligera pérdida de matices vs CHANGELOG en bruto
+4. **Sin métricas cuantitativas** - Ningún dato sobre adopción real (75% es una estimación comunitaria)
 
-### Opportunités
+### Oportunidades
 
-1. **Section dédiée "What's New"** dans guide
-2. **Migration scripts** dans `examples/scripts/`
-3. **Security checklist** post-2.1.0
-4. **Task system templates** pour power users
+1. **Sección dedicada "What's New"** en la guía
+2. **Scripts de migración** en `examples/scripts/`
+3. **Checklist de seguridad** post-2.1.0
+4. **Templates de sistema de tareas** para power users
 
-### Risques
+### Riesgos
 
-1. **Information obsolescence** - Changelog continue d'évoluer (2.1.20+ attendus)
-2. **Breaking changes futurs** - Task system peut encore changer
-3. **Over-documentation** - Trop de détails = guide moins scannable
+1. **Obsolescencia de información** - El changelog sigue evolucionando (2.1.20+ esperados)
+2. **Breaking changes futuros** - El sistema de tareas puede seguir cambiando
+3. **Sobre-documentación** - Demasiados detalles = guía menos escaneable
 
-## 4. Recommandations d'Action
+## 4. Recomendaciones de Acción
 
-### Priorité 1: URGENT (< 24h)
+### Prioridad 1: URGENTE (< 24h)
 
-**Action**: Intégrer les éléments critiques
+**Acción**: Integrar los elementos críticos
 
 ```bash
-# Fichiers à modifier:
+# Archivos a modificar:
 1. guide/claude-code-releases.md
-   - Ajouter releases 2.1.0 à 2.1.19 (format condensé)
+   - Agregar releases 2.1.0 a 2.1.19 (formato condensado)
 
 2. machine-readable/claude-code-releases.yaml
    - Update latest: 2.1.19
    - Add 13 entries (2-3 highlights each)
 
 3. guide/ultimate-guide.md
-   - Section "Security" → Incident 2.1.0
-   - Section "Custom Commands" → Breaking change $ARGUMENTS
-   - Section "Getting Started" → Native installer
+   - Sección "Security" → Incidente 2.1.0
+   - Sección "Custom Commands" → Breaking change $ARGUMENTS
+   - Sección "Getting Started" → Native installer
 ```
 
-**Estimation**: 2h de travail (condensation + intégration)
+**Estimación**: 2h de trabajo (condensación + integración)
 
-### Priorité 2: HIGH (Cette semaine)
+### Prioridad 2: ALTA (Esta semana)
 
-**Action**: Créer nouvelles sections dédiées
+**Acción**: Crear nuevas secciones dedicadas
 
 ```markdown
-1. guide/task-management-system.md (nouveau fichier)
-   - Architecture du task system
-   - Workflow avec dépendances
-   - Examples: parallel tasks, cross-session
+1. guide/task-management-system.md (nuevo archivo)
+   - Arquitectura del sistema de tareas
+   - Flujo de trabajo con dependencias
+   - Ejemplos: tareas en paralelo, cross-session
 
-2. examples/scripts/migrate-2.1.0.sh (nouveau)
-   - Script de migration post-security fix
-   - Credential rotation checklist
-   - Log cleanup automation
+2. examples/scripts/migrate-2.1.0.sh (nuevo)
+   - Script de migración post-corrección de seguridad
+   - Checklist de rotación de credenciales
+   - Automatización de limpieza de logs
 
-3. examples/scripts/migrate-2.1.19.sh (nouveau)
-   - Syntax migration $ARGUMENTS
-   - Custom commands validator
+3. examples/scripts/migrate-2.1.19.sh (nuevo)
+   - Migración de sintaxis $ARGUMENTS
+   - Validador de custom commands
 ```
 
-### Priorité 3: MODERATE (Si temps disponible)
+### Prioridad 3: MODERADA (Si hay tiempo disponible)
 
-**Action**: Documentation avancée
+**Acción**: Documentación avanzada
 
 ```markdown
 1. guide/keybindings-customization.md
-   - Full keybindings reference
-   - Vim/Emacs presets
+   - Referencia completa de keybindings
+   - Presets Vim/Emacs
 
 2. examples/keybindings/
    - vim-like.json
@@ -215,59 +215,59 @@ Priority 3 (Si espace):
    - vscode-like.json
 ```
 
-### NON recommandé
+### NO recomendado
 
-- Ne PAS reproduire l'intégralité du rapport de veille dans le guide (trop verbeux)
-- Ne PAS créer de section par release (13 sections = bloat)
-- Ne PAS documenter features ultra-niche (e.g., AVX processor fixes)
+- NO reproducir la totalidad del informe de monitoreo en la guía (demasiado verboso)
+- NO crear una sección por release (13 secciones = exceso)
+- NO documentar features ultra-nicho (ej., correcciones de procesador AVX)
 
-## 5. Métadonnées d'Intégration
+## 5. Metadatos de Integración
 
-### Tags suggérés
+### Tags sugeridos
 - `releases`, `changelog`, `breaking-changes`, `security`, `migration`
 
-### Audience impactée
-- **Tous users**: Security fix 2.1.0
-- **Custom commands users**: Syntax breaking change 2.1.19
-- **Power users**: Task system, hot-reload
-- **Teams/CI**: Native installer migration
+### Audiencia impactada
+- **Todos los usuarios**: Corrección de seguridad 2.1.0
+- **Usuarios de custom commands**: Breaking change de sintaxis 2.1.19
+- **Power users**: Sistema de tareas, hot-reload
+- **Equipos/CI**: Migración a native installer
 
-### Effort d'intégration estimé
-- Priorité 1: **2h** (condensation + 3 fichiers)
-- Priorité 2: **4h** (nouvelles sections + scripts)
-- Priorité 3: **2h** (keybindings docs)
-- **Total**: 8h pour intégration complète
+### Esfuerzo de integración estimado
+- Prioridad 1: **2h** (condensación + 3 archivos)
+- Prioridad 2: **4h** (nuevas secciones + scripts)
+- Prioridad 3: **2h** (documentación de keybindings)
+- **Total**: 8h para integración completa
 
-### Obsolescence prévue
-- **Court terme** (3-6 mois): Task system va probablement évoluer
-- **Moyen terme** (6-12 mois): Nouvelles releases vont s'accumuler
-- **Stratégie**: Maintenir `claude-code-releases.yaml` comme SSOT, générer Markdown automatiquement
+### Obsolescencia prevista
+- **Corto plazo** (3-6 meses): El sistema de tareas probablemente va a evolucionar
+- **Mediano plazo** (6-12 meses): Nuevas releases se van a acumular
+- **Estrategia**: Mantener `claude-code-releases.yaml` como SSOT, generar Markdown automáticamente
 
-## 6. Conclusion
+## 6. Conclusión
 
-**Décision**: ✅ **INTEGRATE IMMEDIATELY** (Score 5/5)
+**Decisión**: ✅ **INTEGRAR INMEDIATAMENTE** (Puntuación 5/5)
 
-**Rationale**:
-1. **Critical security information** (2.1.0) = responsabilité vis-à-vis des lecteurs
-2. **Breaking changes** (2.1.19) = guide doit refléter la réalité du CLI
-3. **Source officielle** = aucune raison de ne pas intégrer
-4. **Valeur pratique** = migrations actionables fournis
+**Justificación**:
+1. **Información de seguridad crítica** (2.1.0) = responsabilidad hacia los lectores
+2. **Breaking changes** (2.1.19) = la guía debe reflejar la realidad del CLI
+3. **Fuente oficial** = ninguna razón para no integrar
+4. **Valor práctico** = migraciones accionables proporcionadas
 
-**Next Steps**:
-1. Condenser les 13 releases → format uniforme (2-4 highlights max)
-2. Mettre à jour `claude-code-releases.yaml` (SSOT)
-3. Régénérer `claude-code-releases.md` depuis YAML
-4. Intégrer 3 breaking changes majeurs dans `ultimate-guide.md`
-5. Créer scripts de migration dans `examples/scripts/`
-6. Commit avec message: `docs: integrate Claude Code releases 2.1.0-2.1.19 (security + breaking changes)`
+**Próximos Pasos**:
+1. Condensar las 13 releases → formato uniforme (2-4 highlights máximo)
+2. Actualizar `claude-code-releases.yaml` (SSOT)
+3. Regenerar `claude-code-releases.md` desde YAML
+4. Integrar 3 breaking changes principales en `ultimate-guide.md`
+5. Crear scripts de migración en `examples/scripts/`
+6. Commit con mensaje: `docs: integrate Claude Code releases 2.1.0-2.1.19 (security + breaking changes)`
 
-**Reviewer Notes**:
-- Cette évaluation est auto-générée (LLM reviewing LLM synthesis)
-- Biais possible: sur-confiance dans ma propre synthèse
-- Mitigation: Sources primaires vérifiables (GitHub CHANGELOG.md ligne par ligne)
-- Recommandation: Human spot-check sur 2-3 releases aléatoires pour validation
+**Notas del Revisor**:
+- Esta evaluación es auto-generada (LLM revisando síntesis de LLM)
+- Posible sesgo: sobre-confianza en mi propia síntesis
+- Mitigación: Fuentes primarias verificables (GitHub CHANGELOG.md línea por línea)
+- Recomendación: Verificación humana puntual en 2-3 releases aleatorias para validación
 
 ---
 
-**Évaluation complétée**: 2026-01-26, 17:30 CET
-**Prochaine révision**: Après release 2.2.0 (attendue ~février 2026)
+**Evaluación completada**: 2026-01-26, 17:30 CET
+**Próxima revisión**: Después de la release 2.2.0 (esperada ~febrero 2026)

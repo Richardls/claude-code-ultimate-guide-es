@@ -1,115 +1,115 @@
 ---
-title: "TTS-Enabled Project Template"
-description: "CLAUDE.md configuration for projects using Agent Vibes text-to-speech"
+title: "Plantilla de Proyecto con TTS Habilitado"
+description: "Configuración de CLAUDE.md para proyectos que usan texto a voz de Agent Vibes"
 tags: [claude-md, template, tts]
 ---
 
-# Project with TTS Enabled
+# Proyecto con TTS Habilitado
 
-This is a template `CLAUDE.md` file for projects using Agent Vibes TTS.
+Esta es una plantilla de archivo `CLAUDE.md` para proyectos que usan Agent Vibes TTS.
 
-## TTS Configuration
+## Configuración de TTS
 
-**Provider**: Piper TTS
-**Voice**: fr_FR-tom-medium (French male)
-**Verbosity**: Low (recommended)
-**Effects**: Light reverb
-**Background Music**: Disabled
+**Proveedor**: Piper TTS
+**Voz**: fr_FR-tom-medium (francés masculino)
+**Verbosidad**: Baja (recomendado)
+**Efectos**: Reverberación ligera
+**Música de fondo**: Deshabilitada
 
-## Project-Specific TTS Settings
+## Configuración de TTS Específica del Proyecto
 
-### Mute During Focus Work
+### Silenciar Durante Trabajo de Concentración
 
-When working on tasks requiring deep concentration, mute TTS:
+Cuando trabajes en tareas que requieren concentración profunda, silencia el TTS:
 
 ```bash
-# Mute for this session
+# Silenciar para esta sesión
 /agent-vibes:mute
 
-# Unmute when done
+# Reactivar cuando termines
 /agent-vibes:unmute
 ```
 
-### Selective TTS (Errors Only)
+### TTS Selectivo (Solo Errores)
 
-For this project, TTS speaks only error messages:
+Para este proyecto, el TTS reproduce solo mensajes de error:
 
-- ✅ Errors, failures, exceptions
-- ❌ Regular responses, confirmations
-- ❌ Informational messages
+- Errores, fallas, excepciones
+- Respuestas regulares, confirmaciones
+- Mensajes informativos
 
-**Reason**: This is a critical production system where audio alerts for errors are valuable, but constant narration is distracting.
+**Razón**: Este es un sistema de producción crítico donde las alertas de audio para errores son valiosas, pero la narración constante es una distracción.
 
-## Voice Preferences
+## Preferencias de Voz
 
-| Task Type | Recommended Voice | Reason |
-|-----------|-------------------|--------|
-| Code reviews | fr_FR-tom-medium | Professional, clear |
-| Documentation | fr_FR-siwis-medium | Warm, educational tone |
-| Debugging | fr_FR-tom-medium (low verbosity) | Critical alerts only |
+| Tipo de Tarea | Voz Recomendada | Razón |
+|---------------|-----------------|-------|
+| Revisiones de código | fr_FR-tom-medium | Profesional, clara |
+| Documentación | fr_FR-siwis-medium | Tono cálido, educativo |
+| Depuración | fr_FR-tom-medium (verbosidad baja) | Solo alertas críticas |
 
-## Commands Reference
+## Referencia de Comandos
 
-Quick reference for team members:
+Referencia rápida para miembros del equipo:
 
 ```bash
-# Check current voice
+# Verificar voz actual
 /agent-vibes:whoami
 
-# Switch voice
+# Cambiar voz
 /agent-vibes:switch fr_FR-tom-medium
 
-# Mute/unmute
+# Silenciar/reactivar
 /agent-vibes:mute
 /agent-vibes:unmute
 
-# Adjust verbosity
+# Ajustar verbosidad
 /agent-vibes:verbosity low
 
-# Disable effects (faster)
+# Desactivar efectos (más rápido)
 /agent-vibes:effects off
 ```
 
-## Team Guidelines
+## Lineamientos del Equipo
 
-### When to Mute
+### Cuándo Silenciar
 
-- Pair programming sessions (speaker explains, TTS distracts)
-- Video meetings (avoid audio conflicts)
-- Deep focus work (flow state priority)
-- Public spaces (avoid disturbing others)
+- Sesiones de programación en pareja (el interlocutor explica, el TTS distrae)
+- Reuniones de video (evitar conflictos de audio)
+- Trabajo de concentración profunda (prioridad al estado de flujo)
+- Espacios públicos (evitar molestar a otros)
 
-### When to Enable
+### Cuándo Habilitar
 
-- Solo code reviews (listen while reviewing diffs)
-- Long-running tasks (audio completion notifications)
-- Background monitoring (alerts for errors)
-- Learning mode (dual-language practice)
+- Revisiones de código en solitario (escuchar mientras revisas diffs)
+- Tareas de larga duración (notificaciones de audio al completarse)
+- Monitoreo en segundo plano (alertas de errores)
+- Modo de aprendizaje (práctica bilingüe)
 
-## Installation for Team Members
+## Instalación para Miembros del Equipo
 
-New team members should follow:
+Los nuevos miembros del equipo deben seguir:
 
-1. **Installation Guide**: [Agent Vibes Installation](../../integrations/agent-vibes/installation.md)
-2. **Voice Selection**: Use `fr_FR-tom-medium` for consistency
-3. **Configuration**: Copy settings from this file
+1. **Guía de instalación**: [Instalación de Agent Vibes](../../integrations/agent-vibes/installation.md)
+2. **Selección de voz**: Usa `fr_FR-tom-medium` para consistencia
+3. **Configuración**: Copia la configuración de este archivo
 
-## Troubleshooting
+## Solución de Problemas
 
-Common issues:
+Problemas comunes:
 
-- **No audio**: Check `cat .claude/tts-provider.txt` → should be `piper`
-- **Wrong voice**: Run `/agent-vibes:switch fr_FR-tom-medium`
-- **Too verbose**: Run `/agent-vibes:verbosity low`
+- **Sin audio**: Verifica `cat .claude/tts-provider.txt` → debería ser `piper`
+- **Voz incorrecta**: Ejecuta `/agent-vibes:switch fr_FR-tom-medium`
+- **Demasiado verboso**: Ejecuta `/agent-vibes:verbosity low`
 
-**Full troubleshooting**: [Agent Vibes Troubleshooting](../../integrations/agent-vibes/troubleshooting.md)
+**Solución completa de problemas**: [Solución de Problemas de Agent Vibes](../../integrations/agent-vibes/troubleshooting.md)
 
-## Notes
+## Notas
 
-- TTS is **optional** - not required for project contribution
-- Mute status is **project-specific** (`.claude/agentvibes-muted`)
-- Voice models are **shared globally** (`~/.claude/piper-voices/`)
+- TTS es **opcional** - no es necesario para contribuir al proyecto
+- El estado de silencio es **específico del proyecto** (`.claude/agentvibes-muted`)
+- Los modelos de voz se **comparten globalmente** (`~/.claude/piper-voices/`)
 
 ---
 
-*For more information about Agent Vibes TTS, see [Integration Guide](../../integrations/agent-vibes/README.md)*
+*Para más información sobre Agent Vibes TTS, consulta la [Guía de Integración](../../integrations/agent-vibes/README.md)*

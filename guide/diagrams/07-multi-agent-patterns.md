@@ -1,39 +1,39 @@
 ---
-title: "Claude Code — Multi-Agent Patterns Diagrams"
-description: "Agent topologies, worktrees, dual-instance planning, horizontal scaling, decision matrix"
-tags: [multi-agent, patterns, worktrees, orchestration, scaling]
+title: "Claude Code — Diagramas de Patrones Multi-Agente"
+description: "Topologías de agentes, worktrees, planificación de instancia dual, escalado horizontal, matriz de decisión"
+tags: [multi-agente, patrones, worktrees, orquestación, escalado]
 ---
 
-# Multi-Agent Patterns
+# Patrones Multi-Agente
 
-Patterns for coordinating multiple Claude instances for parallel and complex work.
+Patrones para coordinar múltiples instancias de Claude en trabajo paralelo y complejo.
 
 ---
 
-### Agent Teams — 3 Orchestration Topologies
+### Equipos de Agentes — 3 Topologías de Orquestación
 
-Three proven topologies for multi-agent coordination. Choose based on task independence, ordering requirements, and specialization needs.
+Tres topologías probadas para coordinación multi-agente. Elige según la independencia de las tareas, los requisitos de orden y las necesidades de especialización.
 
 ```mermaid
 flowchart TD
-    subgraph ORCH["Pattern 1: Orchestrator + Workers"]
-        OL[Lead Orchestrator] --> OW1[Worker 1<br/>Frontend]
-        OL --> OW2[Worker 2<br/>Backend]
-        OL --> OW3[Worker 3<br/>Tests]
-        OW1 & OW2 & OW3 --> OR([Results aggregated])
+    subgraph ORCH["Patrón 1: Orquestador + Trabajadores"]
+        OL[Orquestador Líder] --> OW1[Trabajador 1<br/>Frontend]
+        OL --> OW2[Trabajador 2<br/>Backend]
+        OL --> OW3[Trabajador 3<br/>Tests]
+        OW1 & OW2 & OW3 --> OR([Resultados agregados])
     end
 
-    subgraph PIPE["Pattern 2: Pipeline"]
-        PA[Agent A<br/>Requirements] --> PB[Agent B<br/>Implementation]
-        PB --> PC[Agent C<br/>Review]
-        PC --> PD([Final output])
+    subgraph PIPE["Patrón 2: Pipeline"]
+        PA[Agente A<br/>Requerimientos] --> PB[Agente B<br/>Implementación]
+        PB --> PC[Agente C<br/>Revisión]
+        PC --> PD([Resultado final])
     end
 
-    subgraph ROUTE["Pattern 3: Specialist Router"]
-        RR{Router Agent<br/>analyzes task} --> RC[Code Agent]
-        RR --> RT[Test Agent]
-        RR --> RD[Docs Agent]
-        RC & RT & RD --> RO([Specialized result])
+    subgraph ROUTE["Patrón 3: Router Especialista"]
+        RR{Agente Router<br/>analiza la tarea} --> RC[Agente de Código]
+        RR --> RT[Agente de Tests]
+        RR --> RD[Agente de Docs]
+        RC & RT & RD --> RO([Resultado especializado])
     end
 
     style OL fill:#E87E2F,color:#fff
@@ -68,45 +68,45 @@ flowchart TD
 ```
 
 <details>
-<summary>ASCII version</summary>
+<summary>Versión ASCII</summary>
 
 ```
-ORCHESTRATOR + WORKERS:      PIPELINE:               ROUTER:
+ORQUESTADOR + TRABAJADORES:  PIPELINE:               ROUTER:
 
-   Lead Agent                Agent A (requirements)   Router
+   Agente Líder              Agente A (requerimientos) Router
   /    |     \                    │                  /  |  \
-W1    W2     W3              Agent B (implement)   Code Test Docs
+T1    T2     T3              Agente B (implementar) Cód Test Docs
   \   |     /                    │                  \  |  /
-   Aggregate                Agent C (review)        Result
+   Agregar                   Agente C (revisar)     Resultado
                                  │
-                             Final output
+                             Resultado final
 ```
 
 </details>
 
-> **Source**: [Agent Teams](../workflows/agent-teams.md) — Line ~59
+> **Fuente**: [Equipos de Agentes](../workflows/agent-teams.md) — Línea ~59
 
 ---
 
-### Git Worktree Multi-Instance Pattern
+### Patrón Multi-Instancia con Git Worktree
 
-Git worktrees enable true parallel development: each Claude instance works in an isolated branch with its own working tree. No conflicts, no context mixing.
+Los git worktrees permiten desarrollo verdaderamente paralelo: cada instancia de Claude trabaja en una rama aislada con su propio árbol de trabajo. Sin conflictos, sin mezcla de contexto.
 
 ```mermaid
 flowchart LR
-    MB[(Main Branch<br/>git repository)] --> WA[git worktree add<br/>feature-A]
+    MB[(Rama Principal<br/>repositorio git)] --> WA[git worktree add<br/>feature-A]
     MB --> WB[git worktree add<br/>feature-B]
     MB --> WC[git worktree add<br/>bugfix-C]
 
-    WA --> CA[Claude Instance 1<br/>/worktrees/feature-A]
-    WB --> CB[Claude Instance 2<br/>/worktrees/feature-B]
-    WC --> CC[Claude Instance 3<br/>/worktrees/bugfix-C]
+    WA --> CA[Instancia de Claude 1<br/>/worktrees/feature-A]
+    WB --> CB[Instancia de Claude 2<br/>/worktrees/feature-B]
+    WC --> CC[Instancia de Claude 3<br/>/worktrees/bugfix-C]
 
-    CA --> CA1([Commits to feature-A])
-    CB --> CB1([Commits to feature-B])
-    CC --> CC1([Commits to bugfix-C])
+    CA --> CA1([Commits a feature-A])
+    CB --> CB1([Commits a feature-B])
+    CC --> CC1([Commits a bugfix-C])
 
-    CA1 & CB1 & CC1 --> MERGE([Merge to main<br/>when ready])
+    CA1 & CB1 & CC1 --> MERGE([Merge a main<br/>cuando esté listo])
 
     style MB fill:#E87E2F,color:#fff
     style CA fill:#6DB3F2,color:#fff
@@ -134,94 +134,94 @@ flowchart LR
 ```
 
 <details>
-<summary>ASCII version</summary>
+<summary>Versión ASCII</summary>
 
 ```
-Main repo
-├── git worktree add feature-A → Claude 1 → commits to feature-A
-├── git worktree add feature-B → Claude 2 → commits to feature-B
-└── git worktree add bugfix-C  → Claude 3 → commits to bugfix-C
+Repo principal
+├── git worktree add feature-A → Claude 1 → commits a feature-A
+├── git worktree add feature-B → Claude 2 → commits a feature-B
+└── git worktree add bugfix-C  → Claude 3 → commits a bugfix-C
 
-No conflicts: separate working trees, separate branches
-All merge back to main when done
+Sin conflictos: árboles de trabajo separados, ramas separadas
+Todos hacen merge a main cuando están listos
 ```
 
 </details>
 
-> **Source**: [Git Worktrees](../ultimate-guide.md#git-worktrees) — Line ~10634
+> **Fuente**: [Git Worktrees](../ultimate-guide.md#git-worktrees) — Línea ~10634
 
 ---
 
-### Dual-Instance Planning Pattern (Jon Williams)
+### Patrón de Planificación con Instancia Dual (Jon Williams)
 
-Separating planning from execution using two Claude instances prevents costly mistakes: the planner Claude has no tools, so it can't accidentally execute anything during analysis.
+Separar la planificación de la ejecución usando dos instancias de Claude previene errores costosos: el Claude planificador no tiene herramientas, así que no puede ejecutar nada accidentalmente durante el análisis.
 
 ```mermaid
 sequenceDiagram
-    participant U as User
-    participant PL as Planner Claude<br/>(no tools)
-    participant EX as Executor Claude<br/>(full tools)
+    participant U as Usuario
+    participant PL as Claude Planificador<br/>(sin herramientas)
+    participant EX as Claude Ejecutor<br/>(herramientas completas)
 
-    U->>PL: "Plan how to refactor auth module"
-    Note over PL: Reads docs, analyzes requirements<br/>No execution risk — no tools
+    U->>PL: "Planifica cómo refactorizar el módulo de auth"
+    Note over PL: Lee docs, analiza requerimientos<br/>Sin riesgo de ejecución — sin herramientas
 
-    PL->>U: Detailed plan:<br/>1. Files to change<br/>2. Order of operations<br/>3. Risk points<br/>4. Rollback strategy
+    PL->>U: Plan detallado:<br/>1. Archivos a cambiar<br/>2. Orden de operaciones<br/>3. Puntos de riesgo<br/>4. Estrategia de rollback
 
-    U->>U: Review plan carefully
-    Note over U: Human checkpoint:<br/>approve or adjust
+    U->>U: Revisar plan cuidadosamente
+    Note over U: Punto de control humano:<br/>aprobar o ajustar
 
-    U->>EX: "Execute this plan: [plan text]"
-    EX->>EX: Implements step by step
-    EX->>U: Progress updates + results
+    U->>EX: "Ejecuta este plan: [texto del plan]"
+    EX->>EX: Implementa paso a paso
+    EX->>U: Actualizaciones de progreso + resultados
 
-    Note over PL,EX: Key insight: planner can be<br/>more thorough without execution anxiety
+    Note over PL,EX: Idea clave: el planificador puede ser<br/>más exhaustivo sin ansiedad de ejecución
 ```
 
 <details>
-<summary>ASCII version</summary>
+<summary>Versión ASCII</summary>
 
 ```
-User → Planner (no tools): "Plan X"
-         │
-    [safe analysis, no execution risk]
-         │
-Planner → User: detailed plan
-         │
-User reviews + approves
-         │
-User → Executor (full tools): "Execute: [plan]"
-         │
-    [implements with full context]
-         │
-Executor → User: results
+Usuario → Planificador (sin herramientas): "Planifica X"
+             │
+        [análisis seguro, sin riesgo de ejecución]
+             │
+Planificador → Usuario: plan detallado
+             │
+El usuario revisa + aprueba
+             │
+Usuario → Ejecutor (herramientas completas): "Ejecuta: [plan]"
+             │
+        [implementa con contexto completo]
+             │
+Ejecutor → Usuario: resultados
 ```
 
 </details>
 
-> **Source**: [Dual-Instance Planning](../workflows/dual-instance-planning.md)
+> **Fuente**: [Planificación con Instancia Dual](../workflows/dual-instance-planning.md)
 
 ---
 
-### Boris Cherny Horizontal Scaling Pattern
+### Patrón de Escalado Horizontal de Boris Cherny
 
-When tasks can be parallelized, spawn N Claude instances simultaneously instead of running them sequentially. The speedup is proportional to task independence.
+Cuando las tareas se pueden paralelizar, lanza N instancias de Claude simultáneamente en lugar de ejecutarlas secuencialmente. La aceleración es proporcional a la independencia de las tareas.
 
 ```mermaid
 flowchart LR
-    BT([Large Task:<br/>Refactor 50 files]) --> DEC{Decompose<br/>into N subtasks}
+    BT([Tarea Grande:<br/>Refactorizar 50 archivos]) --> DEC{Descomponer<br/>en N sub-tareas}
 
-    DEC --> T1["Subtask 1<br/>Files 1-10"]
-    DEC --> T2["Subtask 2<br/>Files 11-20"]
-    DEC --> T3["Subtask 3<br/>Files 21-30"]
-    DEC --> TN["Subtask N<br/>..."]
+    DEC --> T1["Sub-tarea 1<br/>Archivos 1-10"]
+    DEC --> T2["Sub-tarea 2<br/>Archivos 11-20"]
+    DEC --> T3["Sub-tarea 3<br/>Archivos 21-30"]
+    DEC --> TN["Sub-tarea N<br/>..."]
 
-    T1 --> CI1[Claude<br/>Instance 1]
-    T2 --> CI2[Claude<br/>Instance 2]
-    T3 --> CI3[Claude<br/>Instance 3]
-    TN --> CIN[Claude<br/>Instance N]
+    T1 --> CI1[Claude<br/>Instancia 1]
+    T2 --> CI2[Claude<br/>Instancia 2]
+    T3 --> CI3[Claude<br/>Instancia 3]
+    TN --> CIN[Claude<br/>Instancia N]
 
-    CI1 & CI2 & CI3 & CIN --> AGG(Aggregate<br/>results)
-    AGG --> REV([Integration review<br/>~10x faster than sequential])
+    CI1 & CI2 & CI3 & CIN --> AGG(Agregar<br/>resultados)
+    AGG --> REV([Revisión de integración<br/>~10x más rápido que secuencial])
 
     style BT fill:#F5E6D3,color:#333
     style DEC fill:#E87E2F,color:#fff
@@ -247,49 +247,49 @@ flowchart LR
 ```
 
 <details>
-<summary>ASCII version</summary>
+<summary>Versión ASCII</summary>
 
 ```
-Large task
+Tarea grande
      │
-Decompose into N independent subtasks
+Descomponer en N sub-tareas independientes
      │
 ┌────┼────┐
 │    │    │
-I1  I2  I3... (parallel)
+I1  I2  I3... (paralelo)
 │    │    │
 └────┼────┘
      │
-Aggregate → Integration review
-(~10x faster than sequential)
+Agregar → Revisión de integración
+(~10x más rápido que secuencial)
 ```
 
 </details>
 
-> **Source**: [Horizontal Scaling](../ultimate-guide.md#horizontal-scaling) — Line ~9617
+> **Fuente**: [Escalado Horizontal](../ultimate-guide.md#horizontal-scaling) — Línea ~9617
 
 ---
 
-### Multi-Instance Decision Matrix
+### Matriz de Decisión Multi-Instancia
 
-Not every task needs multiple instances. This decision tree guides you to the right pattern based on task characteristics.
+No todas las tareas necesitan múltiples instancias. Este árbol de decisión te guía al patrón correcto según las características de la tarea.
 
 ```mermaid
 flowchart TD
-    A([Task to complete]) --> B{Need multiple<br/>Claude instances?}
-    B -->|No| C([Single session<br/>Standard usage])
-    B -->|Yes| D{How many<br/>instances?}
+    A([Tarea a completar]) --> B{¿Necesitas múltiples<br/>instancias de Claude?}
+    B -->|No| C([Sesión única<br/>Uso estándar])
+    B -->|Sí| D{¿Cuántas<br/>instancias?}
 
-    D -->|2-3| E{Need branch<br/>isolation?}
-    E -->|Yes| F([Git worktrees<br/>Separate branches])
-    E -->|No| G([Multiple terminals<br/>Same repo])
+    D -->|2-3| E{¿Necesitas aislamiento<br/>de ramas?}
+    E -->|Sí| F([Git worktrees<br/>Ramas separadas])
+    E -->|No| G([Múltiples terminales<br/>Mismo repo])
 
-    D -->|4+| H{Task structure?}
-    H -->|Independent tasks| I([Task tool<br/>Sub-agents in parallel])
-    H -->|Sequential pipeline| J([Agent pipeline<br/>A → B → C])
-    H -->|Mixed expertise| K([Specialist router<br/>Route by task type])
+    D -->|4+| H{¿Estructura de la tarea?}
+    H -->|Tareas independientes| I([Herramienta Task<br/>Sub-agentes en paralelo])
+    H -->|Pipeline secuencial| J([Pipeline de agentes<br/>A → B → C])
+    H -->|Experiencia mixta| K([Router especialista<br/>Rutear por tipo de tarea])
 
-    B2{Need planning<br/>separation?} --> L([Dual-instance<br/>Planner + Executor])
+    B2{¿Necesitas separar<br/>planificación?} --> L([Instancia dual<br/>Planificador + Ejecutor])
 
     style A fill:#F5E6D3,color:#333
     style B fill:#E87E2F,color:#fff
@@ -321,23 +321,23 @@ flowchart TD
 ```
 
 <details>
-<summary>ASCII version</summary>
+<summary>Versión ASCII</summary>
 
 ```
-Need multiple instances?
-├─ No → Single session
-└─ Yes → How many?
-         ├─ 2-3 → Need branch isolation?
-         │        ├─ Yes → Git worktrees
-         │        └─ No  → Multiple terminals
-         └─ 4+  → Task structure?
-                  ├─ Independent → Task tool (parallel sub-agents)
-                  ├─ Sequential  → Agent pipeline A→B→C
-                  └─ Mixed       → Specialist router
+¿Necesitas múltiples instancias?
+├─ No → Sesión única
+└─ Sí → ¿Cuántas?
+         ├─ 2-3 → ¿Necesitas aislamiento de ramas?
+         │        ├─ Sí → Git worktrees
+         │        └─ No  → Múltiples terminales
+         └─ 4+  → ¿Estructura de la tarea?
+                  ├─ Independientes → Herramienta Task (sub-agentes paralelos)
+                  ├─ Secuencial    → Pipeline de agentes A→B→C
+                  └─ Mixta         → Router especialista
 
-Special case: Need planning separation? → Dual-instance (Planner + Executor)
+Caso especial: ¿Necesitas separar la planificación? → Instancia dual (Planificador + Ejecutor)
 ```
 
 </details>
 
-> **Source**: [Multi-Instance Patterns](../ultimate-guide.md#multi-instance-patterns) — Line ~11176
+> **Fuente**: [Patrones Multi-Instancia](../ultimate-guide.md#multi-instance-patterns) — Línea ~11176

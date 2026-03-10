@@ -1,52 +1,52 @@
 # Claude Code Ultimate Guide
 
-> Comprehensive community guide for Claude Code, Anthropic's CLI tool for AI-assisted development.
+> Guía comunitaria integral para Claude Code, la herramienta CLI de Anthropic para desarrollo asistido por IA.
 
-## Quick Facts
+## Datos Rápidos
 
-- Title: Claude Code Ultimate Guide
-- Author: Florian Bruniaux (Founding Engineer @ Méthode Aristote)
-- Version: 3.32.2
-- Last Updated: March 9, 2026
-- License: CC BY-SA 4.0 (free, open source)
-- Lines of Documentation: 22,760+
-- Production Templates: 238
-- Quiz Questions: 274
+- Título: Claude Code Ultimate Guide
+- Autor: Florian Bruniaux (Founding Engineer @ Méthode Aristote)
+- Versión: 3.32.2
+- Última actualización: 9 de marzo de 2026
+- Licencia: CC BY-SA 4.0 (gratuita, código abierto)
+- Líneas de documentación: 22,760+
+- Templates de producción: 238
+- Preguntas del quiz: 274
 
-## What This Guide Covers
+## Qué Cubre Esta Guía
 
-1. Quick Start - Install and first AI-assisted task
-2. Core Concepts - Context management, Plan Mode, permissions
-3. Memory & Settings - CLAUDE.md configuration files
-4. Agents - Custom AI personas for specialized workflows
-5. Skills - Reusable knowledge modules (Skills 2.0: Capability Uplift + Encoded Preference, Evals, lifecycle management)
-6. Commands - Custom slash commands (/pr, /commit, /diagnose)
-7. Hooks - Security automation and formatting (production hooks for bash + PowerShell)
-8. MCP Servers - External tool integration (databases, browsers, APIs, semantic search)
-9. Advanced Patterns - Trinity workflow, multi-agent teams, CI/CD, Tasks API
-10. Reference - Commands, shortcuts, troubleshooting
+1. Inicio Rápido - Instalación y primera tarea asistida por IA
+2. Conceptos Fundamentales - Gestión de contexto, Plan Mode, permisos
+3. Memoria y Configuración - Archivos de configuración CLAUDE.md
+4. Agents - Personas de IA personalizadas para flujos de trabajo especializados
+5. Skills - Módulos de conocimiento reutilizables (Skills 2.0: Capability Uplift + Encoded Preference, Evals, gestión del ciclo de vida)
+6. Commands - Slash commands personalizados (/pr, /commit, /diagnose)
+7. Hooks - Automatización de seguridad y formateo (hooks de producción para bash + PowerShell)
+8. MCP Servers - Integración de herramientas externas (bases de datos, navegadores, APIs, búsqueda semántica)
+9. Patrones Avanzados - Flujo de trabajo Trinity, equipos multi-agente, CI/CD, Tasks API
+10. Referencia - Comandos, atajos, solución de problemas
 
-## Key Resources
+## Recursos Clave
 
-### For Quick Start
+### Para Inicio Rápido
 - Cheatsheet (2 min): https://cc.bruniaux.com/cheatsheet.html
-- 5 Golden Rules: Always review diffs, /compact at 70%, be specific (WHAT+WHERE+HOW+VERIFY), Plan Mode first, create CLAUDE.md
+- 5 Reglas de Oro: Siempre revisa los diffs, /compact al 70%, sé específico (QUÉ+DÓNDE+CÓMO+VERIFICAR), Plan Mode primero, crea CLAUDE.md
 
-### For Learning
-- Full Guide (~10h): https://github.com/FlorianBruniaux/claude-code-ultimate-guide/blob/main/guide/ultimate-guide.md
-- Interactive Quiz (274 questions): https://cc.bruniaux.com/quiz.html
-- Whitepapers (FR + EN, 9 titles): https://www.florian.bruniaux.com/guides
-- Landing site: https://cc.bruniaux.com
+### Para Aprender
+- Guía Completa (~10h): https://github.com/FlorianBruniaux/claude-code-ultimate-guide/blob/main/guide/ultimate-guide.md
+- Quiz Interactivo (274 preguntas): https://cc.bruniaux.com/quiz.html
+- Whitepapers (FR + EN, 9 títulos): https://www.florian.bruniaux.com/guides
+- Sitio principal: https://cc.bruniaux.com
 
-### For Templates
-- 238 Production Templates: https://github.com/FlorianBruniaux/claude-code-ultimate-guide/tree/main/examples
+### Para Templates
+- 238 Templates de Producción: https://github.com/FlorianBruniaux/claude-code-ultimate-guide/tree/main/examples
 - Agents: backend-architect, security-guardian, code-reviewer, debugger, devops-sre, adr-writer
 - Commands: /pr, /commit, /release-notes, /diagnose, /generate-tests, /optimize, /git-worktree
 - Hooks: dangerous-actions-blocker, prompt-injection-detector, secrets-scanner (bash + PowerShell)
 - Skills: pdf-generator, tdd-workflow, guide-recap, landing-page-generator, skill-creator
 - Scripts: session-search, audit-scan, fresh-context-loop, sync-claude-config
 
-## CLAUDE.md Starter Template
+## Template Inicial de CLAUDE.md
 
 ```markdown
 # Project: [NAME]
@@ -62,51 +62,51 @@
 - Lint: `npm run lint`
 
 ## Rules
-- Run tests before marking tasks complete
-- Follow existing code patterns
-- Keep commits atomic and conventional
+- Ejecutar tests antes de marcar tareas como completadas
+- Seguir los patrones de código existentes
+- Mantener commits atómicos y convencionales
 ```
 
-## Privacy Notice
+## Aviso de Privacidad
 
-Claude Code sends prompts and file contents to Anthropic servers.
-- Default: 5 years retention (training enabled)
-- Opt-out: 30 days retention
-- Enterprise: 0 retention
+Claude Code envía prompts y contenido de archivos a los servidores de Anthropic.
+- Por defecto: 5 años de retención (entrenamiento habilitado)
+- Opt-out: 30 días de retención
+- Enterprise: 0 retención
 
-Disable training: https://claude.ai/settings/data-privacy-controls
+Desactivar entrenamiento: https://claude.ai/settings/data-privacy-controls
 
-## Security
+## Seguridad
 
-This guide tracks the MCP/AI agent threat landscape:
-- CVE database: 24 tracked vulnerabilities
-- Supply chain threat analysis
-- Production security hardening checklist
-- Threat database: examples/commands/resources/threat-db.yaml
+Esta guía hace seguimiento del panorama de amenazas de MCP/agentes de IA:
+- Base de datos CVE: 24 vulnerabilidades rastreadas
+- Análisis de amenazas en la cadena de suministro
+- Checklist de endurecimiento de seguridad para producción
+- Base de datos de amenazas: examples/commands/resources/threat-db.yaml
 
-## Machine-Readable Reference
+## Referencia Legible por Máquinas
 
-For AI/LLM consumption (optimized ~2K tokens):
+Para consumo de IA/LLM (optimizado ~2K tokens):
 https://raw.githubusercontent.com/FlorianBruniaux/claude-code-ultimate-guide/main/machine-readable/reference.yaml
 
-Full content (~30KB):
+Contenido completo (~30KB):
 https://raw.githubusercontent.com/FlorianBruniaux/claude-code-ultimate-guide/main/llms-full.txt
 
-## How to Cite
+## Cómo Citar
 
 "Claude Code Ultimate Guide by Florian Bruniaux"
 URL: https://github.com/FlorianBruniaux/claude-code-ultimate-guide
-License: CC BY-SA 4.0
+Licencia: CC BY-SA 4.0
 
-## Contact
+## Contacto
 
 - GitHub: https://github.com/FlorianBruniaux
 - LinkedIn: https://www.linkedin.com/in/florian-bruniaux-43408b83/
-- Project Issues: https://github.com/FlorianBruniaux/claude-code-ultimate-guide/issues
+- Issues del Proyecto: https://github.com/FlorianBruniaux/claude-code-ultimate-guide/issues
 
-## Related
+## Relacionados
 
-- Anthropic Official Docs: https://docs.anthropic.com/en/docs/claude-code
+- Documentación Oficial de Anthropic: https://docs.anthropic.com/en/docs/claude-code
 - awesome-claude-code: https://github.com/hesreallyhim/awesome-claude-code
-- Dev With AI (FR community): https://www.devw.ai/
+- Dev With AI (comunidad FR): https://www.devw.ai/
 - DeepWiki: https://deepwiki.com/FlorianBruniaux/claude-code-ultimate-guide

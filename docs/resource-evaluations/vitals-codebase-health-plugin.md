@@ -1,87 +1,87 @@
-# Resource Evaluation: Vitals — Codebase Health Plugin
+# Evaluación de recurso: Vitals — Plugin de salud del codebase
 
-**Date**: 2026-03-06
-**Evaluator**: Claude (Sonnet 4.6) via /eval-resource
-**Source**: LinkedIn post (text) + GitHub repo
+**Fecha**: 2026-03-06
+**Evaluador**: Claude (Sonnet 4.6) vía /eval-resource
+**Fuente**: Post de LinkedIn (texto) + repo de GitHub
 **GitHub**: https://github.com/chopratejas/vitals
-**Author**: Tejas Chopra
-**Score**: 3/5 (Pertinent)
-**Decision**: Integrated into guide/ultimate-guide.md §8.5
+**Autor**: Tejas Chopra
+**Puntuación**: 3/5 (Pertinente)
+**Decisión**: Integrado en guide/ultimate-guide.md §8.5
 
 ---
 
-## Summary
+## Resumen
 
-Vitals is a Claude Code plugin (v0.1 alpha, MIT, Python stdlib + git) that identifies code hotspots using a composite metric: `git churn × structural complexity × coupling centrality`. Claude then reads the flagged files and provides semantic diagnosis rather than raw metrics.
+Vitals es un plugin de Claude Code (v0.1 alpha, MIT, Python stdlib + git) que identifica hotspots de código usando una métrica compuesta: `git churn × complejidad estructural × centralidad de acoplamiento`. Luego Claude lee los archivos marcados y proporciona un diagnóstico semántico en lugar de métricas brutas.
 
-**Key points**:
-1. Computes churn × complexity × coupling centrality — no linter does this combination
-2. Claude reads top-flagged files: diagnosis says "this class handles routing, caching, rate limiting, AND metrics in 7,137 lines" not just "high complexity"
-3. Background tracking of AI-generated edits via PostToolUse hooks
-4. Zero dependencies, zero API keys — Python stdlib + git only
-5. v0.1 alpha: core detection works, trend tracking planned for v0.2+
-
----
-
-## Evaluation Scoring
-
-| Criterion | Score | Notes |
-|-----------|-------|-------|
-| **Relevance** | 3/5 | Addresses real AI code quality problem, original approach |
-| **Originality** | 4/5 | churn×complexity×centrality not covered elsewhere in guide |
-| **Authority** | 2/5 | New author, v0.1 alpha, limited community validation |
-| **Accuracy** | 4/5 | Methodology sound; post had one misquoted stat (see fact-check) |
-| **Actionability** | 4/5 | Install + use in 2 commands |
-
-**Overall Score**: **3/5 (Pertinent)**
+**Puntos clave**:
+1. Calcula churn × complejidad × centralidad de acoplamiento — ningún linter hace esta combinación
+2. Claude lee los archivos más marcados: el diagnóstico dice "esta clase maneja routing, caching, rate limiting Y métricas en 7,137 líneas" en lugar de solo "alta complejidad"
+3. Tracking en segundo plano de ediciones generadas por IA vía hooks PostToolUse
+4. Cero dependencias, cero claves API — solo Python stdlib + git
+5. v0.1 alpha: la detección core funciona, tracking de tendencias planificado para v0.2+
 
 ---
 
-## Gap Analysis
+## Puntuación de evaluación
 
-### Already Covered in Guide
+| Criterio | Puntuación | Notas |
+|----------|-----------|-------|
+| **Relevancia** | 3/5 | Aborda un problema real de calidad de código IA, enfoque original |
+| **Originalidad** | 4/5 | churn×complejidad×centralidad no cubierto en otro lugar de la guía |
+| **Autoridad** | 2/5 | Autor nuevo, v0.1 alpha, validación comunitaria limitada |
+| **Precisión** | 4/5 | Metodología sólida; el post tenía una estadística mal citada (ver fact-check) |
+| **Accionabilidad** | 4/5 | Instalar + usar en 2 comandos |
 
-| Concept | Guide Coverage | Location |
-|---------|----------------|----------|
-| AI code quality degradation | GitClear stats, comprehension debt | quiz/questions, learning-with-ai.md |
-| Plugin system | Full section 8.5 | ultimate-guide.md:12015 |
-| SE-CoVe plugin example | Full documentation | examples/plugins/se-cove.md |
-
-### What's New
-
-- **Hotspot identification methodology**: `churn × complexity × coupling centrality` as a composite metric — not in guide
-- **Concrete tool** that maps the "AI code debt" problem to actionable file-level output
-- **Bus factor / knowledge risk** metric — unique angle not documented
-- **PostToolUse hook for AI provenance tracking** — interesting hook usage pattern
+**Puntuación general**: **3/5 (Pertinente)**
 
 ---
 
-## Fact-Check Results
+## Análisis de brechas
 
-| Claim | Verified | Note |
-|-------|----------|------|
-| "41% of code is now AI-generated" | ❌ INCORRECT | GitClear actual stat: AI code has **41% higher churn**, not 41% of code volume. Post misquotes the stat. |
-| "Refactoring collapsed from 25% to under 10%" | ✅ | GitClear 211M lines, 2021–2025, confirmed via Perplexity |
-| "GitClear's research on 211M lines" | ✅ | Confirmed |
-| "METR's RCT showed 20% faster perception, 19% slower reality" | ✅ | METR RCT (Jul 2025, 16 devs, 246 tasks): estimated +20-24%, actual -19% |
-| "Zero dependencies, Python stdlib + git" | ✅ | README confirms |
-| v0.1 alpha status | ✅ | README confirms |
+### Ya cubierto en la guía
 
-**Key correction**: The post's "41% of code is now AI-generated" is a misquote. The guide documents this correctly as "AI-generated code has 41% higher churn."
+| Concepto | Cobertura de la guía | Ubicación |
+|----------|---------------------|-----------|
+| Degradación de calidad de código IA | Estadísticas GitClear, deuda de comprensión | quiz/questions, learning-with-ai.md |
+| Sistema de plugins | Sección completa 8.5 | ultimate-guide.md:12015 |
+| Ejemplo de plugin SE-CoVe | Documentación completa | examples/plugins/se-cove.md |
 
----
+### Lo que es nuevo
 
-## Integration Actions
-
-1. ✅ Added "Featured Community Plugins" subsection to `guide/ultimate-guide.md` §8.5 (~line 12385)
-   - Vitals section with install commands, use cases
-   - SE-CoVe section (updated from existing coverage)
-   - Vitals vs. SE-CoVe comparison table
-2. ✅ Updated `machine-readable/reference.yaml` with Vitals entry (install, command, purpose, status)
+- **Metodología de identificación de hotspots**: `churn × complejidad × centralidad de acoplamiento` como métrica compuesta — no está en la guía
+- **Herramienta concreta** que mapea el problema de "deuda de código IA" a un output accionable a nivel de archivo
+- **Métrica de bus factor / riesgo de conocimiento** — ángulo único no documentado
+- **Hook PostToolUse para tracking de proveniencia IA** — patrón interesante de uso de hooks
 
 ---
 
-## Metadata
+## Resultados del Fact-Check
+
+| Afirmación | Verificada | Nota |
+|------------|-----------|------|
+| "El 41% del código ahora es generado por IA" | ❌ INCORRECTO | Estadística real de GitClear: el código IA tiene un **41% más de churn**, no el 41% del volumen de código. El post cita incorrectamente la estadística. |
+| "El refactoring colapsó del 25% a menos del 10%" | ✅ | GitClear 211M líneas, 2021-2025, confirmado vía Perplexity |
+| "La investigación de GitClear sobre 211M líneas" | ✅ | Confirmado |
+| "El RCT de METR mostró percepción 20% más rápida, realidad 19% más lenta" | ✅ | RCT de METR (Jul 2025, 16 devs, 246 tareas): estimado +20-24%, real -19% |
+| "Cero dependencias, Python stdlib + git" | ✅ | README confirma |
+| Estado v0.1 alpha | ✅ | README confirma |
+
+**Corrección clave**: El "41% del código ahora es generado por IA" del post es una cita errónea. La guía documenta esto correctamente como "el código generado por IA tiene un 41% más de churn."
+
+---
+
+## Acciones de integración
+
+1. ✅ Agregada subsección "Featured Community Plugins" en `guide/ultimate-guide.md` §8.5 (~línea 12385)
+   - Sección de Vitals con comandos de instalación, casos de uso
+   - Sección de SE-CoVe (actualizada desde cobertura existente)
+   - Tabla comparativa Vitals vs. SE-CoVe
+2. ✅ Actualizado `machine-readable/reference.yaml` con entrada de Vitals (install, command, purpose, status)
+
+---
+
+## Metadatos
 
 ```yaml
 evaluated_by: Claude (Sonnet 4.6)
@@ -90,6 +90,6 @@ perplexity_used: Yes (fact-check GitClear + METR stats)
 changes_made:
   - guide/ultimate-guide.md (§8.5 Featured Community Plugins)
   - machine-readable/reference.yaml (plugins_vitals, plugins_se_cove_detail)
-  - docs/resource-evaluations/vitals-codebase-health-plugin.md (this file)
+  - docs/resource-evaluations/vitals-codebase-health-plugin.md (este archivo)
 integration_decision: Integrated (score 3/5)
 ```

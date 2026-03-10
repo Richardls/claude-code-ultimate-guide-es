@@ -1,80 +1,80 @@
 ---
 name: review-pr
-description: "Perform a comprehensive code review of a pull request"
+description: "Realizar una revisión de código integral de un pull request"
 ---
 
-# Review Pull Request
+# Revisar Pull Request
 
-Perform a comprehensive code review of a pull request.
+Realiza una revisión de código integral de un pull request.
 
-## Instructions
+## Instrucciones
 
-1. Get PR information: `gh pr view $ARGUMENTS --json title,body,files,additions,deletions`
-2. Review each changed file
-3. Provide structured feedback
+1. Obtener información del PR: `gh pr view $ARGUMENTS --json title,body,files,additions,deletions`
+2. Revisar cada archivo modificado
+3. Proporcionar retroalimentación estructurada
 
-## Review Checklist
+## Checklist de Revisión
 
-### Code Quality
-- [ ] Code is readable and well-organized
-- [ ] Functions are appropriately sized
-- [ ] No code duplication
-- [ ] Meaningful variable/function names
+### Calidad de Código
+- [ ] El código es legible y está bien organizado
+- [ ] Las funciones tienen un tamaño apropiado
+- [ ] Sin duplicación de código
+- [ ] Nombres significativos de variables/funciones
 
-### Functionality
-- [ ] Logic is correct
-- [ ] Edge cases handled
-- [ ] Error handling is comprehensive
-- [ ] No obvious bugs
+### Funcionalidad
+- [ ] La lógica es correcta
+- [ ] Casos límite manejados
+- [ ] El manejo de errores es completo
+- [ ] Sin bugs obvios
 
-### Security
-- [ ] No hardcoded secrets
-- [ ] Input validation present
-- [ ] No injection vulnerabilities
-- [ ] Authorization checks in place
+### Seguridad
+- [ ] Sin secretos hardcodeados
+- [ ] Validación de entrada presente
+- [ ] Sin vulnerabilidades de inyección
+- [ ] Verificaciones de autorización implementadas
 
 ### Testing
-- [ ] Tests added for new code
-- [ ] Existing tests still pass
-- [ ] Edge cases tested
+- [ ] Tests agregados para código nuevo
+- [ ] Tests existentes siguen pasando
+- [ ] Casos límite testeados
 
-### Documentation
-- [ ] Code is self-documenting or commented
-- [ ] README updated if needed
-- [ ] API changes documented
+### Documentación
+- [ ] El código es auto-documentado o tiene comentarios
+- [ ] README actualizado si es necesario
+- [ ] Cambios de API documentados
 
-## Output Format
+## Formato de Salida
 
 ```markdown
 ## PR Review: #[number] - [title]
 
-### Summary
-[1-2 sentence overview]
+### Resumen
+[Descripción general de 1-2 oraciones]
 
-### Approval Status
-[ ] Approved
-[ ] Approved with suggestions
-[ ] Changes requested
+### Estado de Aprobación
+[ ] Aprobado
+[ ] Aprobado con sugerencias
+[ ] Cambios solicitados
 
-### Findings
+### Hallazgos
 
-#### Critical (Must Fix)
-- [ ] [Issue description] - `file:line`
+#### Críticos (Deben Corregirse)
+- [ ] [Descripción del problema] - `file:line`
 
-#### Suggestions (Should Consider)
-- [ ] [Improvement] - `file:line`
+#### Sugerencias (Deberían Considerarse)
+- [ ] [Mejora] - `file:line`
 
-#### Nitpicks (Optional)
-- [ ] [Minor suggestion] - `file:line`
+#### Detalles Menores (Opcionales)
+- [ ] [Sugerencia menor] - `file:line`
 
-### Positive Highlights
-- [What's done well]
+### Aspectos Positivos
+- [Qué está bien hecho]
 
-### Questions
-- [Clarifications needed]
+### Preguntas
+- [Aclaraciones necesarias]
 ```
 
-## Usage
+## Uso
 
 ```
 /review-pr 123
@@ -83,26 +83,26 @@ Perform a comprehensive code review of a pull request.
 
 ---
 
-## Advanced: Multi-Agent Review
+## Avanzado: Revisión Multi-Agente
 
-For production-grade reviews requiring specialized perspectives and anti-hallucination safeguards.
+Para revisiones de grado producción que requieren perspectivas especializadas y salvaguardas contra alucinaciones.
 
-### Pre-flight Check
+### Verificación Previa
 
-Before reviewing, check if this is a follow-up pass to avoid repeating suggestions:
+Antes de revisar, verifica si esta es una pasada de seguimiento para evitar repetir sugerencias:
 
 ```bash
 # Detect if Claude already reviewed this PR
 git log --oneline -10 | grep "Co-Authored-By: Claude"
 ```
 
-If detected, note: "This appears to be a follow-up pass. I'll focus on new issues and avoid repeating previous suggestions."
+Si se detecta, nota: "Esto parece ser una pasada de seguimiento. Me enfocaré en problemas nuevos y evitaré repetir sugerencias anteriores."
 
-### Multi-Agent Specialization
+### Especialización Multi-Agente
 
-Launch 3 parallel specialized agents (see [Split Role Sub-Agents](../../guide/ultimate-guide.md#split-role-sub-agents)):
+Lanza 3 agentes especializados en paralelo (ver [Sub-Agentes de Rol Dividido](../../guide/ultimate-guide.md#split-role-sub-agents)):
 
-**Agent 1: Consistency Auditor**
+**Agente 1: Auditor de Consistencia**
 ```
 Focus: DRY violations, duplicate logic, pattern inconsistencies
 Check for:
@@ -111,7 +111,7 @@ Check for:
 - Pattern violations (if project uses X pattern, enforce it)
 ```
 
-**Agent 2: SOLID Principles Analyst**
+**Agente 2: Analista de Principios SOLID**
 ```
 Focus: Single Responsibility Principle violations, complexity
 Check for:
@@ -121,7 +121,7 @@ Check for:
 - Mixed concerns in single component
 ```
 
-**Agent 3: Defensive Code Auditor**
+**Agente 3: Auditor de Código Defensivo**
 ```
 Focus: Silent failures, masked bugs, hidden fallbacks
 Check for:
@@ -131,68 +131,68 @@ Check for:
 - Ignored promise rejections: async fn without .catch()
 ```
 
-### Anti-Hallucination Rules
+### Reglas Anti-Alucinación
 
-**Verify before asserting**:
-- Use `Grep` or `Glob` to verify patterns before recommending them
-- If suggesting "use existing UserService pattern", confirm UserService exists first
-- Never claim "project uses X" without checking actual codebase
+**Verifica antes de afirmar**:
+- Usa `Grep` o `Glob` para verificar patrones antes de recomendarlos
+- Si sugieres "usar el patrón existente de UserService", confirma que UserService existe primero
+- Nunca afirmes "el proyecto usa X" sin verificar el codebase real
 
-**Occurrence rule**:
-- Pattern with >10 occurrences = established (Suggestion level)
-- Pattern with <3 occurrences = not established (Can Skip or ask maintainer)
-- Read full file context, not just diff lines
+**Regla de ocurrencias**:
+- Patrón con >10 ocurrencias = establecido (nivel Sugerencia)
+- Patrón con <3 ocurrencias = no establecido (Puede Omitirse o preguntar al mantenedor)
+- Lee el contexto completo del archivo, no solo las líneas del diff
 
-**Uncertainty markers**:
-- Use "❓ To verify:" when unsure about project conventions
-- Use "💡 Consider:" for optional improvements
-- Use "🔴 Must fix:" only for critical bugs/security
+**Marcadores de incertidumbre**:
+- Usa "❓ Para verificar:" cuando no estés seguro de las convenciones del proyecto
+- Usa "💡 Considera:" para mejoras opcionales
+- Usa "🔴 Debe corregirse:" solo para bugs críticos/seguridad
 
-### Reconciliation
+### Reconciliación
 
-After agents report findings:
+Después de que los agentes reporten hallazgos:
 
-1. **Deduplicate**: Remove overlapping suggestions across agents
-2. **Prioritize existing patterns**: If codebase uses pattern X, recommend X (not ideal pattern Y)
-3. **Mark skipped suggestions**: "Skipping [suggestion] because project uses [alternative pattern]"
-4. **Track reasoning**: Document why suggestion was kept or skipped
+1. **Deduplicar**: Eliminar sugerencias superpuestas entre agentes
+2. **Priorizar patrones existentes**: Si el codebase usa el patrón X, recomienda X (no el patrón ideal Y)
+3. **Marcar sugerencias omitidas**: "Omitiendo [sugerencia] porque el proyecto usa [patrón alternativo]"
+4. **Rastrear razonamiento**: Documentar por qué la sugerencia fue mantenida u omitida
 
-### Severity Classification
-
-```
-🔴 Must Fix (Blockers)
-- Security vulnerabilities
-- Data loss risks
-- Breaking changes without migration
-- Silent failures masking bugs
-
-🟡 Should Fix (Improvements)
-- SOLID violations causing maintenance issues
-- DRY violations (>3 duplicates)
-- Performance bottlenecks (N+1 queries)
-- Missing error handling for critical paths
-
-🟢 Can Skip (Nice-to-haves)
-- Style inconsistencies (if no linter)
-- Minor naming improvements
-- Overly nested code (if <3 levels)
-- Documentation gaps (if code self-documenting)
-```
-
-### Auto-Fix Loop (Optional)
-
-For automated convergence:
+### Clasificación de Severidad
 
 ```
-Review → Identify issues → Fix → Re-review → Repeat until minimal changes
+🔴 Debe Corregirse (Bloqueadores)
+- Vulnerabilidades de seguridad
+- Riesgos de pérdida de datos
+- Cambios que rompen compatibilidad sin migración
+- Fallas silenciosas que enmascaran bugs
 
-Safeguards:
-- Max 3 iterations to prevent infinite loops
-- Run tsc/lint check before each iteration
-- Skip auto-fix for protected files (package.json, migrations, etc.)
+🟡 Debería Corregirse (Mejoras)
+- Violaciones SOLID que causan problemas de mantenimiento
+- Violaciones DRY (>3 duplicados)
+- Cuellos de botella de rendimiento (consultas N+1)
+- Manejo de errores faltante para rutas críticas
+
+🟢 Puede Omitirse (Opcionales)
+- Inconsistencias de estilo (si no hay linter)
+- Mejoras menores de nombres
+- Código excesivamente anidado (si <3 niveles)
+- Brechas de documentación (si el código es auto-documentado)
 ```
 
-**Example prompt**:
+### Bucle de Auto-Corrección (Opcional)
+
+Para convergencia automatizada:
+
+```
+Revisar → Identificar problemas → Corregir → Re-revisar → Repetir hasta cambios mínimos
+
+Salvaguardas:
+- Máximo 3 iteraciones para prevenir bucles infinitos
+- Ejecutar tsc/lint check antes de cada iteración
+- Omitir auto-corrección para archivos protegidos (package.json, migrations, etc.)
+```
+
+**Ejemplo de prompt**:
 ```
 Review this PR with auto-fix enabled:
 1. Review using 3 agents above
@@ -202,34 +202,34 @@ Review this PR with auto-fix enabled:
 5. Stop when only 🟢 Can Skip remain
 ```
 
-### Conditional Context Loading
+### Carga Condicional de Contexto
 
-Load additional context based on diff content (stack-agnostic):
+Cargar contexto adicional basado en el contenido del diff (agnóstico al stack):
 
-| If diff contains... | Then check... |
-|---------------------|---------------|
-| Database queries | Indexes, N+1 patterns, query optimization |
-| API endpoints | Auth middleware, input validation, rate limiting |
-| Authentication logic | Password hashing, session management, CSRF tokens |
-| File uploads | Size limits, MIME validation, storage security |
-| Date/time operations | Timezone handling, DST edge cases |
-| External API calls | Timeout configs, retry logic, error handling |
-| Environment variables | Presence in .env.example, validation at startup |
+| Si el diff contiene... | Entonces verificar... |
+|------------------------|----------------------|
+| Consultas de base de datos | Índices, patrones N+1, optimización de consultas |
+| Endpoints de API | Middleware de auth, validación de entrada, rate limiting |
+| Lógica de autenticación | Hashing de contraseñas, gestión de sesiones, tokens CSRF |
+| Carga de archivos | Límites de tamaño, validación de MIME, seguridad de almacenamiento |
+| Operaciones de fecha/hora | Manejo de zonas horarias, casos límite de horario de verano |
+| Llamadas a APIs externas | Configuración de timeouts, lógica de reintentos, manejo de errores |
+| Variables de entorno | Presencia en .env.example, validación al inicio |
 
-### Integration with Existing Tools
+### Integración con Herramientas Existentes
 
-**SE-CoVe Plugin**: Use for general fact-checking of review claims (complementary to anti-hallucination rules above)
+**SE-CoVe Plugin**: Usar para verificación general de hechos en las afirmaciones de la revisión (complementario a las reglas anti-alucinación anteriores)
 
-**Worktrunk**: For codebase-wide pattern analysis before suggesting changes
+**Worktrunk**: Para análisis de patrones a nivel de codebase antes de sugerir cambios
 
-**AST-grep**: For structural pattern matching (e.g., find all similar try/catch blocks)
+**AST-grep**: Para coincidencia estructural de patrones (ej., encontrar todos los bloques try/catch similares)
 
 ---
 
-## Sources
+## Fuentes
 
-- Base template: Claude Code Ultimate Guide
-- Multi-agent review: [Pat Cullen](https://gist.github.com/patyearone/c9a091b97e756f5ed361f7514d88ef0b) (Jan 2026)
-- Anti-hallucination patterns: [Méthode Aristote](https://github.com/FlorianBruniaux) code review system
+- Plantilla base: Claude Code Ultimate Guide
+- Revisión multi-agente: [Pat Cullen](https://gist.github.com/patyearone/c9a091b97e756f5ed361f7514d88ef0b) (Ene 2026)
+- Patrones anti-alucinación: Sistema de revisión de código [Méthode Aristote](https://github.com/FlorianBruniaux)
 
 $ARGUMENTS

@@ -1,31 +1,31 @@
 ---
 name: git-worktree-remove
-description: "Safely remove a git worktree with branch cleanup and safety checks"
+description: "Eliminar de forma segura un git worktree con limpieza de branch y verificaciones de seguridad"
 ---
 
-# Git Worktree Remove
+# Eliminar Git Worktree
 
-Safely remove a single git worktree with branch cleanup, merge verification, and database branch teardown.
+Elimina de forma segura un solo git worktree con limpieza de branch, verificación de merge y teardown de branch de base de datos.
 
-**Core principle:** Safety checks first, then clean removal of worktree + branch + DB resources.
+**Principio fundamental:** Verificaciones de seguridad primero, luego eliminación limpia de worktree + branch + recursos de BD.
 
-**Part of:** [Worktree Lifecycle Suite](./git-worktree.md) | [`/git-worktree`](./git-worktree.md) | [`/git-worktree-status`](./git-worktree-status.md) | [`/git-worktree-clean`](./git-worktree-clean.md)
+**Parte de:** [Suite de Ciclo de Vida de Worktree](./git-worktree.md) | [`/git-worktree`](./git-worktree.md) | [`/git-worktree-status`](./git-worktree-status.md) | [`/git-worktree-clean`](./git-worktree-clean.md)
 
-## Process
+## Proceso
 
-1. **Validate Target**: Identify worktree to remove
-2. **Safety Check**: Protect main/develop branches
-3. **Check Merge Status**: Warn if branch has unmerged changes
-4. **Check Uncommitted Changes**: Warn if worktree has dirty state
-5. **Remove Worktree**: `git worktree remove`
-6. **Delete Local Branch**: `git branch -d` (or `-D` with confirmation)
-7. **Delete Remote Branch**: `git push origin --delete` (with confirmation)
-8. **Database Cleanup Reminder**: Suggest DB branch deletion if applicable
-9. **Prune References**: `git worktree prune`
+1. **Validar Objetivo**: Identificar el worktree a eliminar
+2. **Verificación de Seguridad**: Proteger branches main/develop
+3. **Verificar Estado de Merge**: Advertir si el branch tiene cambios no fusionados
+4. **Verificar Cambios Sin Commitear**: Advertir si el worktree tiene estado sucio
+5. **Eliminar Worktree**: `git worktree remove`
+6. **Eliminar Branch Local**: `git branch -d` (o `-D` con confirmación)
+7. **Eliminar Branch Remoto**: `git push origin --delete` (con confirmación)
+8. **Recordatorio de Limpieza de BD**: Sugerir eliminación de branch de BD si aplica
+9. **Podar Referencias**: `git worktree prune`
 
-## Safety Checks
+## Verificaciones de Seguridad
 
-### Protected Branches
+### Branches Protegidos
 
 ```bash
 # Never remove worktrees for these branches (configurable)
@@ -38,7 +38,7 @@ if echo "$PROTECTED_BRANCHES" | grep -qw "$BRANCH"; then
 fi
 ```
 
-### Uncommitted Changes
+### Cambios Sin Commitear
 
 ```bash
 cd "$WORKTREE_PATH"
@@ -54,7 +54,7 @@ if [ -n "$(git status --porcelain)" ]; then
 fi
 ```
 
-### Merge Status
+### Estado de Merge
 
 ```bash
 # Check if branch is merged into main
@@ -70,7 +70,7 @@ else
 fi
 ```
 
-## Removal Steps
+## Pasos de Eliminación
 
 ```bash
 # 1. Remove the worktree
@@ -98,9 +98,9 @@ fi
 git worktree prune
 ```
 
-## Database Branch Cleanup
+## Limpieza de Branch de Base de Datos
 
-**After worktree removal, remind about associated database branches:**
+**Después de eliminar el worktree, recordar sobre branches de base de datos asociados:**
 
 ```bash
 # Detect database provider (same logic as /git-worktree)
@@ -117,9 +117,9 @@ elif [ -f ".env" ] && grep -q "postgresql" ".env"; then
 fi
 ```
 
-## Report Format
+## Formato del Reporte
 
-**Successful removal (merged branch):**
+**Eliminación exitosa (branch fusionado):**
 
 ```
 Removed worktree: .worktrees/feat/auth
@@ -131,7 +131,7 @@ Removed worktree: .worktrees/feat/auth
 DB reminder: neonctl branches delete feat-auth
 ```
 
-**Removal with warnings (unmerged branch):**
+**Eliminación con advertencias (branch no fusionado):**
 
 ```
 Removed worktree: .worktrees/feat/experimental
@@ -146,39 +146,39 @@ Last commit: a1b2c3d "WIP: experimental auth flow"
 
 ## Flags
 
-| Flag | Effect |
+| Flag | Efecto |
 |------|--------|
-| `--force` | Skip uncommitted changes warning |
-| `--keep-branch` | Remove worktree but keep the branch |
-| `--keep-remote` | Don't delete remote branch |
+| `--force` | Omitir advertencia de cambios sin commitear |
+| `--keep-branch` | Eliminar worktree pero mantener el branch |
+| `--keep-remote` | No eliminar branch remoto |
 
-## Quick Reference
+## Referencia Rápida
 
-| Situation | Action |
+| Situación | Acción |
 |-----------|--------|
-| Branch is merged | Safe delete (branch -d) |
-| Branch is unmerged | Warn + require confirmation (branch -D) |
-| Uncommitted changes | Warn + offer force/cancel |
-| Protected branch (main/develop) | Block removal |
-| Remote branch exists | Ask to delete remote |
-| DB branch detected | Remind with exact command |
-| Stale references | Auto-prune |
+| Branch está fusionado | Eliminación segura (branch -d) |
+| Branch no está fusionado | Advertir + requerir confirmación (branch -D) |
+| Cambios sin commitear | Advertir + ofrecer force/cancelar |
+| Branch protegido (main/develop) | Bloquear eliminación |
+| Branch remoto existe | Preguntar si eliminar remoto |
+| Branch de BD detectado | Recordar con comando exacto |
+| Referencias obsoletas | Auto-podar |
 
-## Common Mistakes
+## Errores Comunes
 
-**Removing worktree for main/develop**
-- Always blocked by safety check. Reconfigure protected branches if needed.
+**Eliminar worktree de main/develop**
+- Siempre bloqueado por la verificación de seguridad. Reconfigura los branches protegidos si es necesario.
 
-**Deleting unmerged branch without checking**
-- Always verify merge status. Unmerged branches require explicit `--force` or `-D`.
+**Eliminar branch no fusionado sin verificar**
+- Siempre verifica el estado de merge. Los branches no fusionados requieren `--force` o `-D` explícito.
 
-**Forgetting database branch cleanup**
-- Leaves orphaned DB branches consuming resources. Command reminds automatically.
+**Olvidar limpieza de branch de base de datos**
+- Deja branches de BD huérfanos consumiendo recursos. El comando recuerda automáticamente.
 
-**Using `rm -rf` instead of `git worktree remove`**
-- Leaves stale worktree references in `.git/worktrees/`. Always use git commands.
+**Usar `rm -rf` en lugar de `git worktree remove`**
+- Deja referencias de worktree obsoletas en `.git/worktrees/`. Siempre usa comandos git.
 
-## Usage
+## Uso
 
 ```
 /git-worktree-remove feat/auth

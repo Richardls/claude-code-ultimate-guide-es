@@ -1,76 +1,76 @@
-# Resource Evaluation: Boris Paillard — "Son site custom en 2h avec Claude Code"
+# Evaluación de Recurso: Boris Paillard — "Son site custom en 2h avec Claude Code"
 
-**Date**: 2026-03-05
-**Source**: [LinkedIn Pulse](https://www.linkedin.com/pulse/son-site-custom-en-2h-avec-claude-code-m%C3%A9thodes-et-prompts-paillard-7q8je/)
-**Type**: Tutorial / Workflow walkthrough
-**Author**: Boris Paillard — ex-Le Wagon instructor, co-founder mixt.care
-**Score**: 3/5
-
----
-
-## Summary
-
-Workflow for building a custom website in ~2h using Claude Code, centered on a "design-first" approach. Core thesis: Claude Code executes your design taste — it doesn't replace it. You must define a design system before prompting, or every generated page drifts.
-
-Four-step method with concrete prompts published in the article:
-1. **brand-book.html** — color palette with semantic roles, fonts, CSS variables
-2. **ui-kit.html** — base components documented with Tailwind CSS
-3. **Full site development** — scroll animations, sticky images, statement footers
-4. **Conditional forms** (bonus) — JSON-driven multi-step forms with Google Apps Script
-
-Concrete project: mixt.care (personalized dermatology). Stack: Tailwind CSS + vanilla JS (Intersection Observer).
+**Fecha**: 2026-03-05
+**Fuente**: [LinkedIn Pulse](https://www.linkedin.com/pulse/son-site-custom-en-2h-avec-claude-code-m%C3%A9thodes-et-prompts-paillard-7q8je/)
+**Tipo**: Tutorial / Recorrido de workflow
+**Autor**: Boris Paillard — ex instructor de Le Wagon, co-fundador de mixt.care
+**Puntuación**: 3/5
 
 ---
 
-## Score Justification
+## Resumen
 
-**3/5 — Relevant, integrate as field example.**
+Workflow para construir un sitio web personalizado en ~2h usando Claude Code, centrado en un enfoque "design-first". Tesis central: Claude Code ejecuta tu gusto de diseño — no lo reemplaza. Debes definir un sistema de diseño antes de hacer prompts, o cada página generada se desvía.
 
-The four-step methodology is structurally sound and the 4 prompts are specific and usable. The core insight (HTML reference files as persistent Claude Code context) is not documented in the guide and is genuinely reusable.
+Método de cuatro pasos con prompts concretos publicados en el artículo:
+1. **brand-book.html** — paleta de colores con roles semánticos, fuentes, variables CSS
+2. **ui-kit.html** — componentes base documentados con Tailwind CSS
+3. **Desarrollo completo del sitio** — animaciones de scroll, imágenes sticky, footers con declaraciones
+4. **Formularios condicionales** (bonus) — formularios multi-paso basados en JSON con Google Apps Script
 
-However: no WCAG/accessibility coverage, no differentiation from Cursor/Copilot, no GitHub repo to verify results, and no discussion of maintainability past the MVP. The guide's technical sections need more rigorous sources.
-
----
-
-## Gap Identified → Action Taken
-
-**Gap**: The guide had no documentation of the "Design Reference File" pattern — keeping `brand-book.html` and `ui-kit.html` at the project root as permanent context files for Claude Code. This pattern ensures design coherence across all generated pages without re-prompting.
-
-**Action**: Added `examples/claude-md/design-reference-file.md` — a standalone template for the pattern, with:
-- Recommended project structure
-- CLAUDE.md snippet to activate automatic design system reference
-- Prompt for brand-book.html with WCAG audit embedded
-- Prompt for ui-kit.html documentation
-- Color audit prompt (WCAG 2.1 compliance, color blindness simulation, fix suggestions)
-
-No changes to `ultimate-guide.md` — the pattern is documented as an example, not promoted to a guide section. Score does not justify central placement.
+Proyecto concreto: mixt.care (dermatología personalizada). Stack: Tailwind CSS + vanilla JS (Intersection Observer).
 
 ---
 
-## What the Article Does NOT Cover
+## Justificación de la puntuación
 
-- WCAG accessibility / contrast ratios for the generated palette
-- Maintainability after the 2h MVP (technical debt, component evolution)
-- Why Claude Code specifically vs. Cursor or Copilot
-- No GitHub repo or live code to verify the claimed output
+**3/5 — Pertinente, integrar como ejemplo de campo.**
+
+La metodología de cuatro pasos es estructuralmente sólida y los 4 prompts son específicos y utilizables. El insight central (archivos HTML de referencia como contexto persistente de Claude Code) no está documentado en la guía y es genuinamente reutilizable.
+
+Sin embargo: sin cobertura WCAG/accesibilidad, sin diferenciación respecto a Cursor/Copilot, sin repositorio GitHub para verificar resultados, y sin discusión de mantenibilidad más allá del MVP. Las secciones técnicas de la guía necesitan fuentes más rigurosas.
 
 ---
 
-## Fact-Check
+## Brecha identificada → Acción tomada
 
-| Claim | Status |
+**Brecha**: La guía no tenía documentación del patrón "Design Reference File" — mantener `brand-book.html` y `ui-kit.html` en la raíz del proyecto como archivos de contexto permanentes para Claude Code. Este patrón asegura coherencia de diseño en todas las páginas generadas sin necesidad de re-prompting.
+
+**Acción**: Se agregó `examples/claude-md/design-reference-file.md` — un template independiente para el patrón, con:
+- Estructura de proyecto recomendada
+- Fragmento de CLAUDE.md para activar referencia automática al sistema de diseño
+- Prompt para brand-book.html con auditoría WCAG integrada
+- Prompt para documentación de ui-kit.html
+- Prompt de auditoría de color (conformidad WCAG 2.1, simulación de daltonismo, sugerencias de corrección)
+
+Sin cambios en `ultimate-guide.md` — el patrón se documenta como ejemplo, no se promueve a sección de la guía. La puntuación no justifica una ubicación central.
+
+---
+
+## Lo que el artículo NO cubre
+
+- Accesibilidad WCAG / ratios de contraste para la paleta generada
+- Mantenibilidad después del MVP de 2h (deuda técnica, evolución de componentes)
+- Por qué Claude Code específicamente vs. Cursor o Copilot
+- Sin repositorio GitHub ni código en vivo para verificar el output declarado
+
+---
+
+## Verificación de hechos
+
+| Claim | Estado |
 |-------|--------|
-| Author: Boris Paillard | Confirmed — LinkedIn byline |
-| Date: March 5, 2026 | Confirmed — `datePublished: 2026-03-05T08:14:35Z` |
-| Project: mixt.care (dermatology) | Confirmed — mentioned explicitly |
-| 2h timeframe | Confirmed — title + body |
-| Font sizes: 6rem desktop / 3rem mobile | Confirmed — in footer prompt |
-| Animations: 0.6s + 100ms stagger | Confirmed — in Intersection Observer prompt |
-| 4 prompts published in article | Confirmed — verified on second fetch |
-| "Co-founder Le Wagon" | Correction — article says "launched a workshop 10 years ago", not co-founder |
+| Autor: Boris Paillard | Confirmado — firma en LinkedIn |
+| Fecha: 5 de marzo de 2026 | Confirmado — `datePublished: 2026-03-05T08:14:35Z` |
+| Proyecto: mixt.care (dermatología) | Confirmado — mencionado explícitamente |
+| Plazo de 2h | Confirmado — título + cuerpo |
+| Tamaños de fuente: 6rem escritorio / 3rem móvil | Confirmado — en el prompt de footer |
+| Animaciones: 0.6s + 100ms stagger | Confirmado — en el prompt de Intersection Observer |
+| 4 prompts publicados en el artículo | Confirmado — verificado en segunda obtención |
+| "Co-fundador de Le Wagon" | Corrección — el artículo dice "lanzó un taller hace 10 años", no co-fundador |
 
 ---
 
-## Decision
+## Decisión
 
-**Integrate as field example.** The "Design Reference File" pattern (brand-book.html + ui-kit.html as permanent project context) is the one novel, reusable insight. Extract as a standalone example template. Do not cite as a primary technical source.
+**Integrar como ejemplo de campo.** El patrón "Design Reference File" (brand-book.html + ui-kit.html como contexto permanente del proyecto) es el único insight novel y reutilizable. Extraer como template de ejemplo independiente. No citar como fuente técnica primaria.

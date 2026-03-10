@@ -1,95 +1,95 @@
 ---
 name: security-checklist
-description: Comprehensive security checklist for web applications
+description: Checklist integral de seguridad para aplicaciones web
 ---
 
-# Security Checklist Skill
+# Skill de Checklist de Seguridad
 
-## Quick Security Audit
+## Auditoría Rápida de Seguridad
 
-### Authentication
-- [ ] Passwords hashed with bcrypt/argon2 (cost factor >= 10)
-- [ ] Session tokens are cryptographically random
-- [ ] JWT tokens have short expiry (15min access, 7d refresh)
-- [ ] Rate limiting on login endpoints
-- [ ] Account lockout after failed attempts
+### Autenticación
+- [ ] Contraseñas hasheadas con bcrypt/argon2 (factor de costo >= 10)
+- [ ] Tokens de sesión son criptográficamente aleatorios
+- [ ] Tokens JWT tienen expiración corta (15min acceso, 7d refresco)
+- [ ] Límite de intentos en endpoints de login
+- [ ] Bloqueo de cuenta tras intentos fallidos
 
-### Authorization
-- [ ] Every API endpoint checks permissions
-- [ ] No IDOR (Insecure Direct Object References)
-- [ ] Role-based access control implemented
-- [ ] Sensitive operations require re-authentication
+### Autorización
+- [ ] Cada endpoint de API verifica permisos
+- [ ] Sin IDOR (Referencias Directas Inseguras a Objetos)
+- [ ] Control de acceso basado en roles implementado
+- [ ] Operaciones sensibles requieren re-autenticación
 
-### Input Validation
-- [ ] All user input validated server-side
-- [ ] File uploads restricted by type and size
-- [ ] SQL queries use parameterized statements
-- [ ] HTML output encoded to prevent XSS
+### Validación de Entrada
+- [ ] Toda la entrada del usuario validada del lado del servidor
+- [ ] Subida de archivos restringida por tipo y tamaño
+- [ ] Consultas SQL usan sentencias parametrizadas
+- [ ] Salida HTML codificada para prevenir XSS
 
-### Data Protection
-- [ ] Sensitive data encrypted at rest
-- [ ] HTTPS enforced everywhere
-- [ ] Secure cookies (HttpOnly, Secure, SameSite)
-- [ ] No sensitive data in URLs or logs
+### Protección de Datos
+- [ ] Datos sensibles cifrados en reposo
+- [ ] HTTPS aplicado en todas partes
+- [ ] Cookies seguras (HttpOnly, Secure, SameSite)
+- [ ] Sin datos sensibles en URLs o logs
 
-### Headers & CORS
-- [ ] Content-Security-Policy header set
+### Headers y CORS
+- [ ] Header Content-Security-Policy configurado
 - [ ] X-Content-Type-Options: nosniff
-- [ ] X-Frame-Options: DENY (or SAMEORIGIN)
-- [ ] Strict-Transport-Security enabled
-- [ ] CORS properly restricted
+- [ ] X-Frame-Options: DENY (o SAMEORIGIN)
+- [ ] Strict-Transport-Security habilitado
+- [ ] CORS correctamente restringido
 
-## Code Patterns
+## Patrones de Código
 
-### SQL Injection Prevention
+### Prevención de Inyección SQL
 ```javascript
 // VULNERABLE
 db.query(`SELECT * FROM users WHERE id = ${userId}`);
 
-// SECURE
+// SEGURO
 db.query('SELECT * FROM users WHERE id = $1', [userId]);
 ```
 
-### XSS Prevention
+### Prevención de XSS
 ```javascript
 // VULNERABLE
 element.innerHTML = userInput;
 
-// SECURE
+// SEGURO
 element.textContent = userInput;
 
-// SECURE (with sanitization)
+// SEGURO (con sanitización)
 element.innerHTML = DOMPurify.sanitize(userInput);
 ```
 
-### CSRF Protection
+### Protección CSRF
 ```javascript
-// Generate token
+// Generar token
 const csrfToken = crypto.randomBytes(32).toString('hex');
 session.csrfToken = csrfToken;
 
-// Validate on POST
+// Validar en POST
 if (req.body.csrf !== session.csrfToken) {
   throw new ForbiddenError('Invalid CSRF token');
 }
 ```
 
-### Secrets Management
+### Gestión de Secretos
 ```javascript
-// NEVER in code
+// NUNCA en el código
 const API_KEY = 'sk-abc123...';
 
-// Environment variables
+// Variables de entorno
 const API_KEY = process.env.API_KEY;
 
-// Secrets manager (production)
+// Gestor de secretos (producción)
 const secret = await secretsManager.getSecret('api-key');
 ```
 
-## Security Headers Example
+## Ejemplo de Headers de Seguridad
 
 ```javascript
-// Express middleware
+// Middleware de Express
 app.use((req, res, next) => {
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('X-Frame-Options', 'DENY');
@@ -100,26 +100,26 @@ app.use((req, res, next) => {
 });
 ```
 
-## Dependency Security
+## Seguridad de Dependencias
 
 ```bash
-# Check for vulnerabilities
+# Verificar vulnerabilidades
 npm audit
 
-# Auto-fix what's possible
+# Auto-corregir lo posible
 npm audit fix
 
-# Check outdated packages
+# Verificar paquetes desactualizados
 npm outdated
 
-# Update dependencies
+# Actualizar dependencias
 npm update
 ```
 
-## Logging Security Events
+## Registro de Eventos de Seguridad
 
 ```javascript
-// Events to log
+// Eventos a registrar
 logger.security({
   event: 'login_failed',
   ip: req.ip,
@@ -128,20 +128,20 @@ logger.security({
   timestamp: new Date().toISOString()
 });
 
-// Never log
-// - Passwords
-// - Full credit card numbers
-// - Session tokens
-// - Personal data (in production)
+// Nunca registrar
+// - Contraseñas
+// - Números completos de tarjetas de crédito
+// - Tokens de sesión
+// - Datos personales (en producción)
 ```
 
-## Pre-Deployment Checklist
+## Checklist Pre-Despliegue
 
-1. [ ] Run `npm audit` - no critical vulnerabilities
-2. [ ] All secrets in environment variables
-3. [ ] Debug mode disabled
-4. [ ] Error messages don't expose internals
-5. [ ] HTTPS only (HTTP redirects to HTTPS)
-6. [ ] Database credentials rotated
-7. [ ] Logging configured (no sensitive data)
-8. [ ] Backup strategy tested
+1. [ ] Ejecutar `npm audit` - sin vulnerabilidades críticas
+2. [ ] Todos los secretos en variables de entorno
+3. [ ] Modo debug deshabilitado
+4. [ ] Los mensajes de error no exponen información interna
+5. [ ] Solo HTTPS (HTTP redirige a HTTPS)
+6. [ ] Credenciales de base de datos rotadas
+7. [ ] Logging configurado (sin datos sensibles)
+8. [ ] Estrategia de respaldo probada

@@ -1,45 +1,45 @@
 ---
-title: "Design Reference File"
-description: "Keep brand-book.html and ui-kit.html at project root as permanent Claude Code context for consistent UI generation"
+title: "Archivo de Referencia de Diseño"
+description: "Mantén brand-book.html y ui-kit.html en la raíz del proyecto como contexto permanente de Claude Code para generación consistente de UI"
 tags: [design-system, frontend, web, ui, consistency, brand, color-palette, tailwind]
 ---
 
-# Design Reference File — CLAUDE.md Pattern
+# Archivo de Referencia de Diseño — Patrón CLAUDE.md
 
-Keep `brand-book.html` and `ui-kit.html` at the project root as permanent context files. Claude Code reads them before generating any UI — every new page inherits your design system automatically.
+Mantén `brand-book.html` y `ui-kit.html` en la raíz del proyecto como archivos de contexto permanente. Claude Code los lee antes de generar cualquier UI — cada nueva página hereda tu sistema de diseño automáticamente.
 
-Inspired by Boris Paillard's workflow (mixt.care, March 2026): once the design system is in place, new pages take 5 minutes instead of 30.
+Inspirado por el flujo de trabajo de Boris Paillard (mixt.care, marzo 2026): una vez que el sistema de diseño está en su lugar, las nuevas páginas toman 5 minutos en lugar de 30.
 
-## The Problem
+## El Problema
 
-When building a website with Claude Code across multiple sessions, every new page risks drifting from the design — wrong colors, inconsistent typography, new component variants. Re-stating design constraints in each prompt is repetitive and unreliable.
+Al construir un sitio web con Claude Code a lo largo de múltiples sesiones, cada nueva página corre el riesgo de desviarse del diseño — colores incorrectos, tipografía inconsistente, nuevas variantes de componentes. Repetir las restricciones de diseño en cada prompt es repetitivo y poco confiable.
 
-## The Solution
+## La Solución
 
-Two HTML files at the project root act as a design memory Claude can read at any time:
+Dos archivos HTML en la raíz del proyecto actúan como una memoria de diseño que Claude puede leer en cualquier momento:
 
-- `brand-book.html` — color palette with semantic roles, fonts, CSS variables, WCAG contrast ratios
-- `ui-kit.html` — documented components (buttons, forms, trust bars, section labels)
+- `brand-book.html` — paleta de colores con roles semánticos, fuentes, variables CSS, ratios de contraste WCAG
+- `ui-kit.html` — componentes documentados (botones, formularios, barras de confianza, etiquetas de sección)
 
-One CLAUDE.md instruction makes Claude reference them before every UI task.
+Una instrucción en CLAUDE.md hace que Claude los consulte antes de cada tarea de UI.
 
-## Project Structure
+## Estructura del Proyecto
 
 ```
 project/
-├── brand-book.html     # Color palette + typography + CSS variables (permanent reference)
-├── ui-kit.html         # Component library documented with Tailwind
-├── CLAUDE.md           # Design system instruction below
+├── brand-book.html     # Paleta de colores + tipografía + variables CSS (referencia permanente)
+├── ui-kit.html         # Biblioteca de componentes documentada con Tailwind
+├── CLAUDE.md           # Instrucción del sistema de diseño abajo
 ├── src/
 │   ├── styles/
-│   │   └── tokens.css  # CSS variables extracted from brand-book.html
+│   │   └── tokens.css  # Variables CSS extraídas de brand-book.html
 │   └── components/
 └── ...
 ```
 
-## CLAUDE.md Snippet
+## Fragmento de CLAUDE.md
 
-Add this to your project-level `CLAUDE.md`:
+Agrega esto a tu `CLAUDE.md` a nivel de proyecto:
 
 ```markdown
 ## Design System
@@ -53,7 +53,7 @@ Rules:
 - If a requested design element is not in the UI kit, document it in ui-kit.html after creating it
 ```
 
-## Step 1 — Generate brand-book.html
+## Paso 1 — Generar brand-book.html
 
 ```
 Create a brand-book.html file at the project root.
@@ -80,7 +80,7 @@ At the bottom, output a copyable <style> block with all CSS variables (:root { .
 Style brand-book.html itself using these variables — it should demonstrate the design system.
 ```
 
-## Step 2 — Generate ui-kit.html
+## Paso 2 — Generar ui-kit.html
 
 ```
 Build ui-kit.html documenting my base components using Tailwind and the CSS variables from brand-book.html.
@@ -97,9 +97,9 @@ Each component should show: component name, usage notes, and the Tailwind classe
 Reference CSS variables from brand-book.html — no hardcoded values.
 ```
 
-## Step 3 — WCAG Color Audit (optional but recommended)
+## Paso 3 — Auditoría de Color WCAG (opcional pero recomendado)
 
-Run this after generating the brand book to catch accessibility issues before building:
+Ejecuta esto después de generar el brand book para detectar problemas de accesibilidad antes de construir:
 
 ```
 Audit the color palette in brand-book.html for WCAG 2.1 compliance:
@@ -115,7 +115,7 @@ External references:
 - ColorOracle (color blindness simulator): https://colororacle.org/
 ```
 
-## Step 4 — Scroll Animations (optional)
+## Paso 4 — Animaciones de Scroll (opcional)
 
 ```
 Add scroll animations to all cards and section titles using vanilla JS Intersection Observer.
@@ -124,9 +124,9 @@ Apply only to elements with [data-animate] attribute — opt-in, not global.
 Do not use any animation library — vanilla JS only.
 ```
 
-## Example — mixt.care Color Palette
+## Ejemplo — Paleta de Colores de mixt.care
 
-Well-structured palette with semantic roles and CSS variables:
+Paleta bien estructurada con roles semánticos y variables CSS:
 
 ```css
 :root {
@@ -155,22 +155,22 @@ Well-structured palette with semantic roles and CSS variables:
 }
 ```
 
-**WCAG notes for this palette** (estimated):
-- Bordeaux on cream: ~8.2:1 — AA PASS
-- Brown on cream: ~9.1:1 — AA PASS
-- White on bordeaux: ~8.2:1 — AA PASS
-- Copper on white: ~3.1:1 — AA FAIL for normal text (use only for UI components or darken to #9B5F20)
-- Violet on cream: ~4.8:1 — AA PASS
+**Notas WCAG para esta paleta** (estimadas):
+- Bordeaux sobre crema: ~8.2:1 — AA APROBADO
+- Marrón sobre crema: ~9.1:1 — AA APROBADO
+- Blanco sobre bordeaux: ~8.2:1 — AA APROBADO
+- Cobre sobre blanco: ~3.1:1 — AA FALLA para texto normal (usar solo para componentes de UI u oscurecer a #9B5F20)
+- Violeta sobre crema: ~4.8:1 — AA APROBADO
 
-## When to Use This Pattern
+## Cuándo Usar Este Patrón
 
-- Building a marketing site, landing page, or product website with Claude Code
-- When you need consistent design across multiple pages generated in different sessions
-- Before starting UI work on any project with established brand guidelines
-- Replacing manual design system documentation with an interactive, self-demonstrating reference
+- Al construir un sitio de marketing, landing page o sitio web de producto con Claude Code
+- Cuando necesitas diseño consistente a través de múltiples páginas generadas en diferentes sesiones
+- Antes de comenzar trabajo de UI en cualquier proyecto con lineamientos de marca establecidos
+- Para reemplazar documentación manual del sistema de diseño con una referencia interactiva y auto-demostrativa
 
-## Limitations
+## Limitaciones
 
-- Effective for static/marketing sites and MVPs — complex component libraries need a proper design system tool (Storybook, Figma)
-- The 2h timeframe assumes you know your design intent before prompting (colors, fonts, layout direction)
-- WCAG audit from Claude is estimated — verify critical pairs with WebAIM or a dedicated tool
+- Efectivo para sitios estáticos/marketing y MVPs — bibliotecas de componentes complejas necesitan una herramienta de sistema de diseño apropiada (Storybook, Figma)
+- El marco de tiempo de 2h asume que conoces tu intención de diseño antes de hacer prompts (colores, fuentes, dirección del layout)
+- La auditoría WCAG de Claude es estimada — verifica pares críticos con WebAIM o una herramienta dedicada

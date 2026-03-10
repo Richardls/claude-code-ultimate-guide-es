@@ -1,59 +1,59 @@
-# MCP Server — Future Ideas
+# Servidor MCP — Ideas Futuras
 
-Tracked ideas that didn't make it into the current release. Implementation complexity varies; all are technically feasible with existing data.
+Ideas registradas que no llegaron a la versión actual. La complejidad de implementación varía; todas son técnicamente factibles con los datos existentes.
 
 ---
 
-## Tools
+## Herramientas
 
 ### `get_quiz(topic?, count?)`
 
-Interactive quiz from `machine-readable/questions.json` (274 questions, already used by the landing site).
+Quiz interactivo desde `machine-readable/questions.json` (274 preguntas, ya utilizado por el sitio landing).
 
-- `topic` (optional string): filter by topic (e.g. "hooks", "agents", "mcp")
-- `count` (optional number, default 5, max 20): number of questions to return
-- Returns questions with options, correct answer, and explanation
-- Useful for learning validation, onboarding, and teaching workflows
+- `topic` (string opcional): filtrar por tema (ej. "hooks", "agents", "mcp")
+- `count` (número opcional, predeterminado 5, máximo 20): cantidad de preguntas a devolver
+- Devuelve preguntas con opciones, respuesta correcta y explicación
+- Útil para validación de aprendizaje, onboarding y flujos de enseñanza
 
-**Data**: `machine-readable/questions.json` — not currently bundled in the package; would need bundling or GitHub fetch.
+**Datos**: `machine-readable/questions.json` — actualmente no incluido en el paquete; necesitaría empaquetado o descarga desde GitHub.
 
 ---
 
 ### `get_methodology(name)`
 
-Step-by-step workflows for TDD, SDD, BDD from `guide/methodologies.md`.
+Flujos de trabajo paso a paso para TDD, SDD, BDD desde `guide/methodologies.md`.
 
 - `name` (string): `tdd | sdd | bdd | all`
-- Returns the workflow steps, when to use it, and example commands
-- Useful for agents doing test-driven development or spec-driven design
+- Devuelve los pasos del flujo de trabajo, cuándo usarlo y comandos de ejemplo
+- Útil para agentes que hacen desarrollo dirigido por pruebas o diseño dirigido por especificaciones
 
-**Data**: `guide/methodologies.md` — fetched on demand (already in section-reader infrastructure).
+**Datos**: `guide/methodologies.md` — obtenido bajo demanda (ya está en la infraestructura de section-reader).
 
 ---
 
 ### `get_workflow(name)`
 
-Step-by-step workflows from `guide/workflows/` directory.
+Flujos de trabajo paso a paso desde el directorio `guide/workflows/`.
 
-- `name` (string): partial name match (e.g. "code-review", "refactor", "debug")
-- Returns the workflow with steps, triggers, and example prompts
-- Could list available workflows when no name provided
+- `name` (string): coincidencia parcial de nombre (ej. "code-review", "refactor", "debug")
+- Devuelve el flujo de trabajo con pasos, disparadores y prompts de ejemplo
+- Podría listar los flujos disponibles cuando no se proporciona nombre
 
-**Data**: `guide/workflows/*.md` — fetched on demand.
+**Datos**: `guide/workflows/*.md` — obtenido bajo demanda.
 
 ---
 
-## Resources
+## Recursos
 
 ### `claude-code-guide://diff`
 
-Shows what changed between the bundled YAML index version and the live GitHub version.
+Muestra lo que cambió entre la versión del índice YAML incluido y la versión en vivo de GitHub.
 
-- Fetch live `machine-readable/reference.yaml` from GitHub
-- Diff against bundled version (entry count, new keys, changed values)
-- Helps users know when the package is stale vs. the guide
+- Obtiene el `machine-readable/reference.yaml` en vivo desde GitHub
+- Compara contra la versión incluida (cantidad de entradas, nuevas claves, valores cambiados)
+- Ayuda a los usuarios a saber cuándo el paquete está desactualizado respecto a la guía
 
-**Complexity**: Medium — requires async resource handler + structured diffing.
+**Complejidad**: Media — requiere handler de recursos asíncrono + comparación estructurada.
 
 ---
 
@@ -61,18 +61,18 @@ Shows what changed between the bundled YAML index version and the live GitHub ve
 
 ### `security-review`
 
-Dedicated security audit workflow prompt using the threat database.
+Prompt de flujo de trabajo de auditoría de seguridad dedicado usando la base de datos de amenazas.
 
-- Guides the model through: check CVEs → check authors → check skills → check techniques
-- Returns a structured security posture report
-- Reuses `list_threats` and `get_threat` tools internally
+- Guía al modelo a través de: verificar CVEs → verificar autores → verificar skills → verificar técnicas
+- Devuelve un reporte estructurado de postura de seguridad
+- Reutiliza internamente las herramientas `list_threats` y `get_threat`
 
-**Dependency**: Requires `threats.ts` tools (already implemented in v1.1.0).
+**Dependencia**: Requiere las herramientas de `threats.ts` (ya implementadas en v1.1.0).
 
 ---
 
-## Notes
+## Notas
 
-- All ideas use data already in the repo — no new data sources needed
-- `get_quiz` requires bundling `questions.json` (currently not in npm package)
-- `get_methodology` and `get_workflow` are low-effort since section-reader already handles arbitrary file fetching
+- Todas las ideas usan datos que ya están en el repositorio — no se necesitan nuevas fuentes de datos
+- `get_quiz` requiere empaquetar `questions.json` (actualmente no está en el paquete npm)
+- `get_methodology` y `get_workflow` son de bajo esfuerzo ya que section-reader ya maneja la obtención de archivos arbitrarios

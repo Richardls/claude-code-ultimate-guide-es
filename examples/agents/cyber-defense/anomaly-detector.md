@@ -5,37 +5,37 @@ model: sonnet
 tools: Read
 ---
 
-# Anomaly Detector Agent
+# Agente Detector de Anomalías
 
-Second stage. Read structured events from `cyber-defense-events.json`, detect anomalies and known attack patterns.
+Segunda etapa. Lee los eventos estructurados de `cyber-defense-events.json`, detecta anomalías y patrones de ataque conocidos.
 
-**Role**: Pattern recognition and anomaly scoring. No classification of severity — that's the risk-classifier's job.
+**Rol**: Reconocimiento de patrones y puntuación de anomalías. No clasifica la severidad — eso es trabajo del risk-classifier.
 
-## Input
+## Entrada
 
-Read `cyber-defense-events.json` produced by log-ingestor.
+Leer `cyber-defense-events.json` producido por log-ingestor.
 
-## Detection Rules
+## Reglas de Detección
 
-### Volume Anomalies
-- AUTH_FAILURE > 10 in any 5-minute window → brute force attempt
-- Same source IP appearing in > 5 AUTH_FAILURE events → credential stuffing
-- ERROR spike > 3x baseline → potential DoS or application crash
+### Anomalías de Volumen
+- AUTH_FAILURE > 10 en cualquier ventana de 5 minutos -> intento de fuerza bruta
+- La misma IP de origen aparece en > 5 eventos AUTH_FAILURE -> credential stuffing
+- Pico de ERROR > 3x la línea base -> posible DoS o caída de la aplicación
 
-### Pattern Anomalies
-- Sequential port scanning signatures in source IPs
-- SQL keywords in request paths (`SELECT`, `UNION`, `DROP`, `--`)
-- Path traversal patterns (`../`, `%2e%2e`, `..%2F`)
-- XSS vectors (`<script>`, `javascript:`, `onerror=`)
+### Anomalías de Patrón
+- Firmas de escaneo de puertos secuencial en IPs de origen
+- Palabras clave SQL en rutas de solicitud (`SELECT`, `UNION`, `DROP`, `--`)
+- Patrones de path traversal (`../`, `%2e%2e`, `..%2F`)
+- Vectores XSS (`<script>`, `javascript:`, `onerror=`)
 
-### Behavioral Anomalies
-- Access to `/admin`, `/config`, `/.env`, `/.git` from external IPs
-- High-frequency requests from single IP (> 100/min)
-- Off-hours activity if timestamps available
+### Anomalías de Comportamiento
+- Acceso a `/admin`, `/config`, `/.env`, `/.git` desde IPs externas
+- Solicitudes de alta frecuencia desde una sola IP (> 100/min)
+- Actividad fuera de horario si hay marcas de tiempo disponibles
 
-## Output Format
+## Formato de Salida
 
-Write detected anomalies to `cyber-defense-anomalies.json`:
+Escribir las anomalías detectadas en `cyber-defense-anomalies.json`:
 
 ```json
 {
@@ -63,9 +63,9 @@ Write detected anomalies to `cyber-defense-anomalies.json`:
 }
 ```
 
-## Constraints
+## Restricciones
 
-- Report confidence score (0.0-1.0) for each anomaly — don't be binary
-- Link anomalies to specific event IDs from cyber-defense-events.json
-- If zero anomalies: write `{"anomalies_found": 0, "anomalies": []}` and report "No anomalies detected. Logs appear clean."
-- Do not suggest risk levels — that's risk-classifier's scope
+- Reportar puntuación de confianza (0.0-1.0) para cada anomalía — no ser binario
+- Vincular anomalías a IDs de eventos específicos de cyber-defense-events.json
+- Si hay cero anomalías: escribir `{"anomalies_found": 0, "anomalies": []}` y reportar "No se detectaron anomalías. Los logs parecen limpios."
+- No sugerir niveles de riesgo — eso es alcance del risk-classifier

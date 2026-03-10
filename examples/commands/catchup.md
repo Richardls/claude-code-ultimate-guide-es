@@ -1,23 +1,23 @@
 ---
 name: catchup
-description: "Restore context after /clear by summarizing recent work and project state"
+description: "Restaurar contexto después de /clear resumiendo el trabajo reciente y el estado del proyecto"
 ---
 
-# Context Catchup
+# Restauración de Contexto
 
-Restore context after `/clear` - summarize recent work and project state.
+Restaura el contexto después de `/clear` - resume el trabajo reciente y el estado del proyecto.
 
-## Purpose
+## Propósito
 
-After clearing context with `/clear`, use this command to quickly rebuild understanding of:
-- What was recently modified
-- Current project state
-- Outstanding TODOs and issues
-- Where to resume work
+Después de limpiar el contexto con `/clear`, usa este comando para reconstruir rápidamente el entendimiento de:
+- Qué se modificó recientemente
+- Estado actual del proyecto
+- TODOs e issues pendientes
+- Dónde retomar el trabajo
 
-## Instructions
+## Instrucciones
 
-### Step 1: Git History Analysis
+### Paso 1: Análisis del Historial Git
 
 ```bash
 # Recent commits (last 10)
@@ -31,7 +31,7 @@ git branch --show-current
 git status --short
 ```
 
-### Step 2: Recent Changes Summary
+### Paso 2: Resumen de Cambios Recientes
 
 ```bash
 # What changed today
@@ -42,14 +42,14 @@ git diff --name-only
 git diff --cached --name-only
 ```
 
-### Step 3: TODO/FIXME Scan
+### Paso 3: Escaneo de TODO/FIXME
 
 ```bash
 # Find outstanding work markers in recently modified files
 git diff --name-only HEAD~5 2>/dev/null | head -20 | xargs grep -n "TODO\|FIXME\|XXX\|HACK" 2>/dev/null | head -30
 ```
 
-### Step 4: Project State Check
+### Paso 4: Verificación del Estado del Proyecto
 
 ```bash
 # Check for common state indicators
@@ -63,65 +63,65 @@ BRANCH=$(git branch --show-current)
 echo "🌿 Branch: $BRANCH"
 ```
 
-## Output Format
+## Formato de Salida
 
-Provide a structured summary:
+Proporciona un resumen estructurado:
 
 ---
 
-### 📍 Context Restored
+### 📍 Contexto Restaurado
 
-**Project**: [name from package.json/Cargo.toml/etc]
-**Branch**: [current branch]
-**Last Activity**: [time of last commit]
+**Proyecto**: [nombre de package.json/Cargo.toml/etc]
+**Branch**: [branch actual]
+**Última Actividad**: [hora del último commit]
 
-### 🔄 Recent Work (Last 5 Commits)
+### 🔄 Trabajo Reciente (Últimos 5 Commits)
 
-1. [commit message 1] - [files affected]
-2. [commit message 2] - [files affected]
+1. [mensaje de commit 1] - [archivos afectados]
+2. [mensaje de commit 2] - [archivos afectados]
 ...
 
-### 📝 Uncommitted Changes
+### 📝 Cambios Sin Commitear
 
-- [list of modified files with brief description of changes]
+- [lista de archivos modificados con breve descripción de los cambios]
 
-### ⚠️ Outstanding TODOs
+### ⚠️ TODOs Pendientes
 
-- [file:line] TODO: [description]
-- [file:line] FIXME: [description]
+- [archivo:línea] TODO: [descripción]
+- [archivo:línea] FIXME: [descripción]
 
-### 🎯 Suggested Next Steps
+### 🎯 Próximos Pasos Sugeridos
 
-Based on recent activity:
-1. [Most likely next action based on patterns]
-2. [Alternative focus area]
+Basado en la actividad reciente:
+1. [Acción más probable siguiente basada en patrones]
+2. [Área de enfoque alternativa]
 
 ---
 
-## Usage Examples
+## Ejemplos de Uso
 
-**After a long break:**
+**Después de una pausa larga:**
 ```
 /catchup
 ```
-→ Full context restoration
+→ Restauración completa de contexto
 
-**Quick status check:**
+**Verificación rápida de estado:**
 ```
 /catchup --brief
 ```
-→ Just commits and uncommitted changes
+→ Solo commits y cambios sin commitear
 
-**Focus on specific area:**
+**Enfocarse en un área específica:**
 ```
 /catchup auth
 ```
-→ Filter to auth-related changes
+→ Filtrar a cambios relacionados con auth
 
-## Pro Tips
+## Consejos Pro
 
-1. **Document before `/clear`**: Write a brief note in a commit message or CLAUDE.md before clearing context
-2. **Use with Memory Bank**: Combine with `.claude/memory/` files for persistent state
-3. **Branch naming**: Use descriptive branch names (e.g., `feat/user-auth`) to aid context restoration
+1. **Documenta antes de `/clear`**: Escribe una nota breve en un mensaje de commit o CLAUDE.md antes de limpiar el contexto
+2. **Usa con Memory Bank**: Combina con archivos `.claude/memory/` para estado persistente
+3. **Nombres de branches**: Usa nombres descriptivos de branches (ej., `feat/user-auth`) para facilitar la restauración de contexto
 
 $ARGUMENTS

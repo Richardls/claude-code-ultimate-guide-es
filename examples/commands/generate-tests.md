@@ -1,59 +1,59 @@
 ---
 name: generate-tests
-description: "Generate comprehensive tests for specified code"
+description: "Generar tests completos para el código especificado"
 ---
 
-# Generate Tests
+# Generar Tests
 
-Generate comprehensive tests for specified code.
+Genera tests completos para el código especificado.
 
-## Instructions
+## Instrucciones
 
-1. Read the target file(s)
-2. Identify testable units (functions, classes, methods)
-3. Generate tests following project conventions
-4. Ensure high coverage of edge cases
+1. Lee los archivos objetivo
+2. Identifica las unidades testeables (funciones, clases, métodos)
+3. Genera tests siguiendo las convenciones del proyecto
+4. Asegura alta cobertura de casos límite
 
-## Test Generation Process
+## Proceso de Generación de Tests
 
-### 1. Analyze Target
-- Identify public interfaces
-- Understand dependencies
-- Note edge cases and boundaries
+### 1. Analizar el Objetivo
+- Identificar interfaces públicas
+- Entender dependencias
+- Notar casos límite y condiciones de frontera
 
-### 2. Detect Test Framework
-Check for:
+### 2. Detectar el Framework de Tests
+Busca:
 - `jest.config.js` → Jest
 - `vitest.config.ts` → Vitest
 - `pytest.ini` → pytest
-- `mocha` in package.json → Mocha
+- `mocha` en package.json → Mocha
 
-### 3. Generate Tests
-Follow the detected framework conventions.
+### 3. Generar Tests
+Sigue las convenciones del framework detectado.
 
-## Test Categories
+## Categorías de Tests
 
-### Happy Path
-Normal expected behavior with valid input.
+### Camino Feliz
+Comportamiento normal esperado con entrada válida.
 
-### Edge Cases
-- Empty inputs
-- Null/undefined values
-- Boundary values (0, -1, MAX_INT)
-- Single item vs multiple items
+### Casos Límite
+- Entradas vacías
+- Valores null/undefined
+- Valores de frontera (0, -1, MAX_INT)
+- Un solo elemento vs múltiples elementos
 
-### Error Cases
-- Invalid input types
-- Missing required parameters
-- Network/IO failures
-- Timeout scenarios
+### Casos de Error
+- Tipos de entrada inválidos
+- Parámetros requeridos faltantes
+- Fallas de red/IO
+- Escenarios de timeout
 
-### Integration Points
-- Database interactions
-- External API calls
-- File system operations
+### Puntos de Integración
+- Interacciones con base de datos
+- Llamadas a APIs externas
+- Operaciones del sistema de archivos
 
-## Output Format
+## Formato de Salida
 
 ```typescript
 describe('[ComponentName]', () => {
@@ -75,15 +75,15 @@ describe('[ComponentName]', () => {
 });
 ```
 
-## Conventions
+## Convenciones
 
-- One assertion per test (when practical)
-- Descriptive test names
-- AAA pattern (Arrange-Act-Assert)
-- No test interdependence
-- Mock external dependencies
+- Una aserción por test (cuando sea práctico)
+- Nombres de test descriptivos
+- Patrón AAA (Arrange-Act-Assert)
+- Sin interdependencia entre tests
+- Mockear dependencias externas
 
-## Usage
+## Uso
 
 ```
 /generate-tests src/utils/calculator.ts

@@ -1,169 +1,169 @@
 ---
-title: "Agent Vibes TTS - Complete Installation Guide"
-description: "Step-by-step installation guide for Agent Vibes text-to-speech integration on macOS"
+title: "Agent Vibes TTS - Guía de Instalación Completa"
+description: "Guía de instalación paso a paso para la integración de Agent Vibes con texto a voz en macOS"
 tags: [guide, tts, integration]
 ---
 
-# Agent Vibes TTS - Complete Installation Guide
+# Agent Vibes TTS - Guía de Instalación Completa
 
-**Time Required**: ~18 minutes
-**Difficulty**: Intermediate
-**System**: macOS (Apple Silicon or Intel)
+**Tiempo Requerido**: ~18 minutos
+**Dificultad**: Intermedia
+**Sistema**: macOS (Apple Silicon o Intel)
 
 ---
 
-## Prerequisites Check
+## Verificación de Prerrequisitos
 
-Before starting, verify you have:
+Antes de comenzar, verifica que tengas:
 
-| Requirement | Check Command | Min Version |
-|-------------|---------------|-------------|
+| Requisito | Comando de Verificación | Versión Mínima |
+|-----------|-------------------------|----------------|
 | **macOS** | `sw_vers` | 10.15+ |
-| **Homebrew** | `brew --version` | Any recent |
+| **Homebrew** | `brew --version` | Cualquier versión reciente |
 | **Node.js** | `node --version` | 16.0.0+ |
 | **Python** | `python3 --version` | 3.10.0+ |
-| **Git** | `git --version` | Any recent |
+| **Git** | `git --version` | Cualquier versión reciente |
 
 ---
 
-## Installation Overview (5 Phases)
+## Resumen de Instalación (5 Fases)
 
 ```
-Phase 1: System Dependencies     (~5 min)
+Fase 1: Dependencias del Sistema    (~5 min)
     ├─ Bash 5.x
     ├─ sox, ffmpeg, util-linux
     └─ espeak-ng
 
-Phase 2: Agent Vibes Install     (~5 min)
-    ├─ Interactive installer
-    ├─ Provider selection (Piper)
-    ├─ Voice selection
-    └─ Configuration
+Fase 2: Instalación de Agent Vibes  (~5 min)
+    ├─ Instalador interactivo
+    ├─ Selección de proveedor (Piper)
+    ├─ Selección de voz
+    └─ Configuración
 
-Phase 3: Piper TTS + Voices       (~5 min)
-    ├─ Piper via pipx
-    ├─ Download FR voices (4)
-    └─ Download EN voices (12)
+Fase 3: Piper TTS + Voces           (~5 min)
+    ├─ Piper vía pipx
+    ├─ Descargar voces FR (4)
+    └─ Descargar voces EN (12)
 
-Phase 4: Configuration            (~2 min)
-    ├─ Set provider: piper
-    ├─ Set voice: fr_FR-tom-medium
-    └─ Test audio
+Fase 4: Configuración               (~2 min)
+    ├─ Establecer proveedor: piper
+    ├─ Establecer voz: fr_FR-tom-medium
+    └─ Probar audio
 
-Phase 5: Verification             (~1 min)
-    ├─ Test in Claude Code
-    └─ Verify hooks active
+Fase 5: Verificación                 (~1 min)
+    ├─ Probar en Claude Code
+    └─ Verificar que los hooks estén activos
 ```
 
 ---
 
-## Phase 1: System Dependencies
+## Fase 1: Dependencias del Sistema
 
-### Step 1.1: Install Bash 5.x
+### Paso 1.1: Instalar Bash 5.x
 
-Agent Vibes requires Bash 5.x (macOS ships with 3.2).
+Agent Vibes requiere Bash 5.x (macOS incluye la versión 3.2).
 
 ```bash
-# Install Bash 5.x
+# Instalar Bash 5.x
 brew install bash
 
-# Verify installation
+# Verificar instalación
 /opt/homebrew/bin/bash --version
-# Expected: GNU bash, version 5.x
+# Esperado: GNU bash, version 5.x
 ```
 
-**Why**: Agent Vibes scripts use Bash 5.x features (associative arrays, etc.)
+**Por qué**: Los scripts de Agent Vibes usan funcionalidades de Bash 5.x (arreglos asociativos, etc.)
 
-### Step 1.2: Install Audio Tools
+### Paso 1.2: Instalar Herramientas de Audio
 
 ```bash
-# Install audio processing tools
+# Instalar herramientas de procesamiento de audio
 brew install sox ffmpeg util-linux
 
-# Verify sox
+# Verificar sox
 sox --version
 
-# Verify ffmpeg
+# Verificar ffmpeg
 ffmpeg -version
 
-# Verify flock (from util-linux)
+# Verificar flock (de util-linux)
 /opt/homebrew/opt/util-linux/bin/flock --version
 ```
 
-**Note**: `util-linux` is "keg-only" (not symlinked), but Agent Vibes finds it automatically.
+**Nota**: `util-linux` es "keg-only" (no se vincula con symlink), pero Agent Vibes lo encuentra automáticamente.
 
-### Step 1.3: Install espeak-ng (Piper Dependency)
+### Paso 1.3: Instalar espeak-ng (Dependencia de Piper)
 
 ```bash
-# Install espeak-ng
+# Instalar espeak-ng
 brew install espeak-ng
 
-# Verify installation
+# Verificar instalación
 espeak-ng --version
 ```
 
-**Why**: Piper TTS requires `libespeak-ng` library for phoneme processing.
+**Por qué**: Piper TTS requiere la biblioteca `libespeak-ng` para el procesamiento de fonemas.
 
-### Checkpoint 1: Dependencies Installed ✅
+### Punto de Control 1: Dependencias Instaladas ✅
 
 ```bash
-# Verify all dependencies
+# Verificar todas las dependencias
 command -v /opt/homebrew/bin/bash && \
 command -v sox && \
 command -v ffmpeg && \
 command -v espeak-ng && \
-echo "✅ All dependencies installed"
+echo "✅ Todas las dependencias instaladas"
 ```
 
 ---
 
-## Phase 2: Agent Vibes Installation
+## Fase 2: Instalación de Agent Vibes
 
-### Step 2.1: Launch Interactive Installer
+### Paso 2.1: Ejecutar el Instalador Interactivo
 
 ```bash
-# Navigate to your Claude Code project
+# Navega a tu proyecto de Claude Code
 cd /path/to/your/project
 
-# Launch installer (interactive, 4 pages)
+# Ejecutar el instalador (interactivo, 4 páginas)
 npx agentvibes install
 ```
 
-**Expected**: ASCII art banner + welcome screen
+**Esperado**: Banner ASCII art + pantalla de bienvenida
 
-### Step 2.2: Navigate Installation Pages
+### Paso 2.2: Navegar por las Páginas de Instalación
 
-**Page 1/4: System Dependencies**
-- Review detected dependencies
-- All should show `✓` (green checkmark)
-- Click **"Next →"**
+**Página 1/4: Dependencias del Sistema**
+- Revisa las dependencias detectadas
+- Todas deberían mostrar `✓` (marca verde)
+- Haz clic en **"Next →"**
 
-**Page 2/4: Provider Selection**
-- Options: `macOS Say`, `Piper TTS`, `Termux SSH`
-- **Select**: `Piper TTS` (best quality, offline)
-- Click **"Next →"**
+**Página 2/4: Selección de Proveedor**
+- Opciones: `macOS Say`, `Piper TTS`, `Termux SSH`
+- **Selecciona**: `Piper TTS` (mejor calidad, offline)
+- Haz clic en **"Next →"**
 
-**Page 3/4: Voice Selection**
-- **For French**: Select `fr_FR-tom-medium` (male) or `fr_FR-siwis-medium` (female)
-- **For English**: Select `en_US-ryan-high` (best quality)
-- Click **"Next →"**
+**Página 3/4: Selección de Voz**
+- **Para francés**: Selecciona `fr_FR-tom-medium` (masculino) o `fr_FR-siwis-medium` (femenino)
+- **Para inglés**: Selecciona `en_US-ryan-high` (mejor calidad)
+- Haz clic en **"Next →"**
 
-**Page 4/4: Audio Settings**
-- **Reverb**: Select `Light` (recommended)
-- **Background Music**: Select `Disabled` (avoid distraction)
-- **Verbosity**: Select `Low` (less chatty)
-- Click **"Start Installation"**
+**Página 4/4: Configuración de Audio**
+- **Reverberación**: Selecciona `Light` (recomendado)
+- **Música de Fondo**: Selecciona `Disabled` (evitar distracción)
+- **Verbosidad**: Selecciona `Low` (menos conversador)
+- Haz clic en **"Start Installation"**
 
-### Step 2.3: Installation Progress
+### Paso 2.3: Progreso de Instalación
 
-Agent Vibes will install:
+Agent Vibes instalará:
 - 34 slash commands
-- TTS scripts (40 bash scripts)
-- Personality templates
-- 16 background music tracks
-- 7 config files
+- Scripts TTS (40 scripts bash)
+- Plantillas de personalidad
+- 16 pistas de música de fondo
+- 7 archivos de configuración
 
-**Expected output**:
+**Salida esperada**:
 ```
 ✔ Installed 34 slash commands!
 ✔ Installed TTS scripts!
@@ -174,46 +174,46 @@ Agent Vibes will install:
 ✅ AgentVibes is Ready!
 ```
 
-### Checkpoint 2: Agent Vibes Installed ✅
+### Punto de Control 2: Agent Vibes Instalado ✅
 
 ```bash
-# Verify installation
+# Verificar instalación
 ls -la .claude/hooks/play-tts.sh
 ls -la .claude/commands/agent-vibes/
 ls -la .claude/audio/tracks/
 
-# Check provider config
+# Verificar configuración del proveedor
 cat .claude/tts-provider.txt
-# Expected: "macos" or "piper"
+# Esperado: "macos" o "piper"
 ```
 
 ---
 
-## Phase 3: Piper TTS + Voice Models
+## Fase 3: Piper TTS + Modelos de Voz
 
-### Step 3.1: Install Piper TTS via pipx
+### Paso 3.1: Instalar Piper TTS vía pipx
 
-If you chose Piper provider, Agent Vibes will attempt to install it. If it fails, manual installation:
+Si elegiste el proveedor Piper, Agent Vibes intentará instalarlo. Si falla, instalación manual:
 
 ```bash
-# Install Piper via pipx (Python package manager)
+# Instalar Piper vía pipx (gestor de paquetes Python)
 pipx install piper-tts
 
-# Verify installation
+# Verificar instalación
 piper --help
 ```
 
-**Common Issue**: Precompiled binary fails with `libespeak-ng.1.dylib` error.
+**Problema Común**: El binario precompilado falla con el error `libespeak-ng.1.dylib`.
 
-**Solution**: `pipx install piper-tts` works reliably (Python version, not binary).
+**Solución**: `pipx install piper-tts` funciona de manera confiable (versión Python, no binario).
 
-### Step 3.2: Download French Voices
+### Paso 3.2: Descargar Voces en Francés
 
 ```bash
-# Navigate to voice storage
+# Navegar al almacenamiento de voces
 cd ~/.claude/piper-voices
 
-# Download 4 French voice models
+# Descargar 4 modelos de voz francesa
 curl -L -o fr_FR-tom-medium.onnx \
   "https://huggingface.co/rhasspy/piper-voices/resolve/main/fr/fr_FR/tom/medium/fr_FR-tom-medium.onnx"
 curl -L -o fr_FR-tom-medium.onnx.json \
@@ -235,26 +235,26 @@ curl -L -o fr_FR-mls-medium.onnx.json \
   "https://huggingface.co/rhasspy/piper-voices/resolve/main/fr/fr_FR/mls/medium/fr_FR-mls-medium.onnx.json"
 ```
 
-**Size**: ~60-73MB per voice (4 voices = ~260MB total)
+**Tamaño**: ~60-73MB por voz (4 voces = ~260MB total)
 
-### Step 3.3: Download English Voices (Optional)
+### Paso 3.3: Descargar Voces en Inglés (Opcional)
 
-Agent Vibes auto-downloads 12 English voices during installation. Verify:
+Agent Vibes descarga automáticamente 12 voces en inglés durante la instalación. Verifica:
 
 ```bash
 ls ~/.claude/piper-voices/en_US-*.onnx
 ```
 
-**Expected**: 12 files (ryan, amy, lessac, bryce, etc.)
+**Esperado**: 12 archivos (ryan, amy, lessac, bryce, etc.)
 
-### Checkpoint 3: Voices Downloaded ✅
+### Punto de Control 3: Voces Descargadas ✅
 
 ```bash
-# Count voices
+# Contar voces
 ls ~/.claude/piper-voices/*.onnx | wc -l
-# Expected: 15+ files (12 EN + 4 FR minimum)
+# Esperado: 15+ archivos (12 EN + 4 FR mínimo)
 
-# Test French voice manually
+# Probar voz francesa manualmente
 echo "Bonjour, je suis Claude et je parle français" | \
   piper -m ~/.claude/piper-voices/fr_FR-tom-medium.onnx \
   --output-file /tmp/test-fr.wav && afplay /tmp/test-fr.wav
@@ -262,197 +262,197 @@ echo "Bonjour, je suis Claude et je parle français" | \
 
 ---
 
-## Phase 4: Configuration
+## Fase 4: Configuración
 
-### Step 4.1: Set Piper as Provider
+### Paso 4.1: Establecer Piper como Proveedor
 
 ```bash
-# Switch to Piper TTS (if not already set)
+# Cambiar a Piper TTS (si no está configurado)
 echo "piper" > .claude/tts-provider.txt
 
-# Verify
+# Verificar
 cat .claude/tts-provider.txt
-# Expected: "piper"
+# Esperado: "piper"
 ```
 
-### Step 4.2: Set French Male Voice
+### Paso 4.2: Establecer Voz Masculina Francesa
 
 ```bash
-# Set default voice
+# Establecer voz por defecto
 echo "fr_FR-tom-medium" > .claude/tts-voice.txt
 
-# Verify
+# Verificar
 cat .claude/tts-voice.txt
-# Expected: "fr_FR-tom-medium"
+# Esperado: "fr_FR-tom-medium"
 ```
 
-### Step 4.3: Test Audio Generation
+### Paso 4.3: Probar Generación de Audio
 
 ```bash
-# Test TTS pipeline manually
+# Probar pipeline TTS manualmente
 ~/.claude/hooks/play-tts.sh "Ceci est un test audio"
 ```
 
-**Expected**: Audio plays with French male voice.
+**Esperado**: Se reproduce audio con voz masculina francesa.
 
-**Troubleshooting**: If no audio, see [Troubleshooting Guide](./troubleshooting.md#no-audio).
+**Solución de problemas**: Si no hay audio, consulta la [Guía de Solución de Problemas](./troubleshooting.md#no-audio).
 
-### Checkpoint 4: Configuration Complete ✅
+### Punto de Control 4: Configuración Completa ✅
 
 ```bash
-# Verify config files
+# Verificar archivos de configuración
 test -f .claude/tts-provider.txt && \
 test -f .claude/tts-voice.txt && \
 test -f .claude/hooks/play-tts.sh && \
-echo "✅ Configuration complete"
+echo "✅ Configuración completa"
 ```
 
 ---
 
-## Phase 5: Verification in Claude Code
+## Fase 5: Verificación en Claude Code
 
-### Step 5.1: Launch Claude Code
+### Paso 5.1: Iniciar Claude Code
 
 ```bash
-# Start Claude Code session
+# Iniciar sesión de Claude Code
 claude
 ```
 
-### Step 5.2: Test TTS Commands
+### Paso 5.2: Probar Comandos TTS
 
 ```bash
-# In Claude, run:
+# En Claude, ejecuta:
 /agent-vibes:whoami
-# Expected: Shows current voice and provider
+# Esperado: Muestra la voz y proveedor actuales
 
 /agent-vibes:list
-# Expected: Lists all 15+ voices
+# Esperado: Lista las 15+ voces
 
-# Test TTS with simple request
+# Probar TTS con solicitud simple
 > "Dis-moi bonjour en français"
-# Expected: Audio response in French
+# Esperado: Respuesta de audio en francés
 ```
 
-### Step 5.3: Verify Hooks Active
+### Paso 5.3: Verificar que los Hooks Estén Activos
 
 ```bash
-# Exit Claude, check hook was triggered
+# Sal de Claude, verifica que el hook se ejecutó
 ls -la /tmp/tts-*.wav
-# Expected: Temporary audio files
+# Esperado: Archivos de audio temporales
 
-# Check last played audio
+# Verificar último audio reproducido
 ls -la ~/.claude/tts-last-played.wav
-# Expected: File exists
+# Esperado: El archivo existe
 ```
 
-### Checkpoint 5: Verification Complete ✅
+### Punto de Control 5: Verificación Completa ✅
 
 ```bash
-# Final verification
+# Verificación final
 cat .claude/tts-provider.txt && \
 cat .claude/tts-voice.txt && \
 piper --help > /dev/null 2>&1 && \
 ls ~/.claude/piper-voices/*.onnx | wc -l && \
-echo "✅ Installation successful!"
+echo "✅ ¡Instalación exitosa!"
 ```
 
 ---
 
-## Post-Installation Configuration
+## Configuración Post-Instalación
 
-### Reduce Verbosity (Recommended)
+### Reducir Verbosidad (Recomendado)
 
 ```bash
-# In Claude Code
+# En Claude Code
 /agent-vibes:verbosity low
 ```
 
-**Why**: Reduces audio narration frequency, less distracting.
+**Por qué**: Reduce la frecuencia de narración de audio, menos distracción.
 
-### Hide 34 Commands (Optional)
+### Ocultar los 34 Comandos (Opcional)
 
 ```bash
-# In Claude Code
+# En Claude Code
 /agent-vibes:hide
 ```
 
-**Why**: Declutters command palette. Use `/agent-vibes:show` to unhide.
+**Por qué**: Limpia la paleta de comandos. Usa `/agent-vibes:show` para mostrarlos de nuevo.
 
-### Disable Background Music
+### Deshabilitar Música de Fondo
 
 ```bash
-# In Claude Code
+# En Claude Code
 /agent-vibes:background-music off
 ```
 
-**Why**: Background music can be distracting during focus work.
+**Por qué**: La música de fondo puede distraer durante trabajo de concentración.
 
-### Set Project Mute (Optional)
+### Silenciar Proyecto (Opcional)
 
 ```bash
-# Mute TTS for this project only
+# Silenciar TTS solo para este proyecto
 touch .claude/agentvibes-muted
 ```
 
-**Why**: Some projects don't need audio (e.g., documentation-only repos).
+**Por qué**: Algunos proyectos no necesitan audio (ej. repositorios solo de documentación).
 
 ---
 
-## Performance Benchmarks
+## Benchmarks de Rendimiento
 
-**System**: M1 MacBook Pro, 16GB RAM, macOS Sequoia 24.6.0
+**Sistema**: M1 MacBook Pro, 16GB RAM, macOS Sequoia 24.6.0
 
-| Metric | Piper Medium | Piper High | macOS Say |
-|--------|--------------|------------|-----------|
-| **Audio Generation** | ~200ms | ~400ms | Instant |
-| **Total Latency** | ~280ms | ~480ms | ~50ms |
-| **RAM Usage** | ~50MB | ~70MB | ~10MB |
-| **CPU Burst** | 80% (200ms) | 90% (400ms) | 5% (50ms) |
-| **Voice Quality** | ⭐️⭐️⭐️⭐️ | ⭐️⭐️⭐️⭐️⭐️ | ⭐️⭐️⭐️ |
+| Métrica | Piper Medium | Piper High | macOS Say |
+|---------|--------------|------------|-----------|
+| **Generación de Audio** | ~200ms | ~400ms | Instantáneo |
+| **Latencia Total** | ~280ms | ~480ms | ~50ms |
+| **Uso de RAM** | ~50MB | ~70MB | ~10MB |
+| **Pico de CPU** | 80% (200ms) | 90% (400ms) | 5% (50ms) |
+| **Calidad de Voz** | ⭐️⭐️⭐️⭐️ | ⭐️⭐️⭐️⭐️⭐️ | ⭐️⭐️⭐️ |
 | **Offline** | ✅ | ✅ | ✅ |
 
-**Recommendation**: Piper Medium = best quality/speed trade-off.
+**Recomendación**: Piper Medium = mejor balance calidad/velocidad.
 
 ---
 
-## Disk Usage
+## Uso de Disco
 
-| Component | Size | Location |
-|-----------|------|----------|
+| Componente | Tamaño | Ubicación |
+|------------|--------|-----------|
 | **Piper TTS** | ~5MB | `~/.local/pipx/venvs/piper-tts/` |
-| **Voice Models** | ~1GB | `~/.claude/piper-voices/` (15 voices × 60MB) |
-| **Background Music** | ~300MB | `.claude/audio/tracks/` (16 tracks) |
-| **Scripts** | ~2MB | `.claude/hooks/` (40 bash scripts) |
+| **Modelos de Voz** | ~1GB | `~/.claude/piper-voices/` (15 voces × 60MB) |
+| **Música de Fondo** | ~300MB | `.claude/audio/tracks/` (16 pistas) |
+| **Scripts** | ~2MB | `.claude/hooks/` (40 scripts bash) |
 | **Total** | **~1.3GB** | - |
 
-**Cleanup Tip**: Delete unused voices to save space.
+**Tip de Limpieza**: Elimina las voces que no uses para ahorrar espacio.
 
 ---
 
-## Uninstall Instructions
+## Instrucciones de Desinstalación
 
-### Automated Uninstall
+### Desinstalación Automática
 
 ```bash
-# Uninstall Agent Vibes completely
+# Desinstalar Agent Vibes completamente
 npx agentvibes uninstall --yes
 ```
 
-### Manual Cleanup
+### Limpieza Manual
 
 ```bash
-# Remove Agent Vibes files
+# Eliminar archivos de Agent Vibes
 rm -rf .claude/hooks/*vibes*
 rm -rf .claude/commands/agent-vibes/
 rm -rf .claude/audio/
 
-# Remove Piper TTS
+# Eliminar Piper TTS
 pipx uninstall piper-tts
 
-# Remove voice models
+# Eliminar modelos de voz
 rm -rf ~/.claude/piper-voices/
 
-# Remove config files
+# Eliminar archivos de configuración
 rm .claude/tts-provider.txt
 rm .claude/tts-voice.txt
 rm .claude/agentvibes-muted 2>/dev/null
@@ -461,90 +461,90 @@ rm ~/.agentvibes-muted 2>/dev/null
 
 ---
 
-## Common Installation Issues
+## Problemas Comunes de Instalación
 
-### Issue 1: `libespeak-ng.1.dylib` Not Found
+### Problema 1: `libespeak-ng.1.dylib` No Encontrado
 
-**Symptom**:
+**Síntoma**:
 ```
 dyld[xxx]: Library not loaded: @rpath/libespeak-ng.1.dylib
 ```
 
-**Solution**:
+**Solución**:
 ```bash
-# Install espeak-ng
+# Instalar espeak-ng
 brew install espeak-ng
 
-# Reinstall Piper via pipx (not binary)
+# Reinstalar Piper vía pipx (no el binario)
 pipx uninstall piper-tts
 pipx install piper-tts
 ```
 
-### Issue 2: `flock` Warning (Optional Tool)
+### Problema 2: Advertencia de `flock` (Herramienta Opcional)
 
-**Symptom**:
+**Síntoma**:
 ```
 ⚠ flock - TTS queue locking
 ```
 
-**Impact**: Minor. TTS works without `flock`, may have audio collision with rapid messages.
+**Impacto**: Menor. TTS funciona sin `flock`, pero puede haber colisión de audio con mensajes rápidos.
 
-**Solution** (optional):
+**Solución** (opcional):
 ```bash
-# flock is in util-linux, already installed
-# Add to PATH if needed
+# flock está en util-linux, ya instalado
+# Agregar al PATH si es necesario
 export PATH="/opt/homebrew/opt/util-linux/bin:$PATH"
 ```
 
-### Issue 3: Agent Vibes Installer Exits
+### Problema 3: El Instalador de Agent Vibes Se Cierra
 
-**Symptom**:
+**Síntoma**:
 ```
 ExitPromptError: User force closed the prompt
 ```
 
-**Cause**: Interactive installer requires user input (can't be automated).
+**Causa**: El instalador interactivo requiere entrada del usuario (no se puede automatizar).
 
-**Solution**: Run `npx agentvibes install` in interactive terminal (not via script).
+**Solución**: Ejecuta `npx agentvibes install` en una terminal interactiva (no vía script).
 
-### Issue 4: No Audio After Installation
+### Problema 4: Sin Audio Después de la Instalación
 
-**Diagnostic**:
+**Diagnóstico**:
 ```bash
-# 1. Check mute status
+# 1. Verificar estado de silenciamiento
 ls .claude/agentvibes-muted ~/.agentvibes-muted
 
-# 2. Check provider
+# 2. Verificar proveedor
 cat .claude/tts-provider.txt
 
-# 3. Test Piper manually
+# 3. Probar Piper manualmente
 echo "Test" | piper -m ~/.claude/piper-voices/fr_FR-tom-medium.onnx \
   --output-file /tmp/test.wav && afplay /tmp/test.wav
 ```
 
-**Solutions**: See [Troubleshooting Guide](./troubleshooting.md).
+**Soluciones**: Consulta la [Guía de Solución de Problemas](./troubleshooting.md).
 
 ---
 
-## Next Steps
+## Próximos Pasos
 
-After installation:
+Después de la instalación:
 
-1. **[Voice Catalog](./voice-catalog.md)** - Explore 15 voices and choose your favorite
-2. **[README](./README.md)** - Learn essential commands and use cases
-3. **[Troubleshooting](./troubleshooting.md)** - Solve common issues
-4. **[AI Ecosystem](../../../guide/ai-ecosystem.md#47-voice-interfaces)** - TTS in broader AI context
-
----
-
-## Resources
-
-- **Agent Vibes GitHub**: https://github.com/paulpreibisch/AgentVibes
-- **Piper Voices Repository**: https://huggingface.co/rhasspy/piper-voices
-- **Piper Voice Samples**: https://rhasspy.github.io/piper-samples/
-- **Agent Vibes Website**: https://agentvibes.org
+1. **[Catálogo de Voces](./voice-catalog.md)** - Explora las 15 voces y elige tu favorita
+2. **[README](./README.md)** - Aprende los comandos esenciales y casos de uso
+3. **[Solución de Problemas](./troubleshooting.md)** - Resuelve problemas comunes
+4. **[Ecosistema de IA](../../../guide/ai-ecosystem.md#47-voice-interfaces)** - TTS en el contexto más amplio de IA
 
 ---
 
-*Installation guide maintained by [Claude Code Ultimate Guide](https://github.com/FlorianBruniaux/claude-code-ultimate-guide)*
-*Last updated: 2026-01-22 | Tested on: macOS Sequoia 24.6.0 (Apple Silicon)*
+## Recursos
+
+- **GitHub de Agent Vibes**: https://github.com/paulpreibisch/AgentVibes
+- **Repositorio de Voces Piper**: https://huggingface.co/rhasspy/piper-voices
+- **Muestras de Voces Piper**: https://rhasspy.github.io/piper-samples/
+- **Sitio Web de Agent Vibes**: https://agentvibes.org
+
+---
+
+*Guía de instalación mantenida por [Claude Code Ultimate Guide](https://github.com/FlorianBruniaux/claude-code-ultimate-guide)*
+*Última actualización: 2026-01-22 | Probado en: macOS Sequoia 24.6.0 (Apple Silicon)*

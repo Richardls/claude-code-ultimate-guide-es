@@ -1,25 +1,25 @@
 ---
 name: audit-codebase
-description: "Codebase health audit scoring 7 categories with progression plan"
+description: "Auditoría de salud del codebase puntuando 7 categorías con plan de progresión"
 ---
 
-# Codebase Health Audit
+# Auditoría de Salud del Codebase
 
-Score your codebase across 7 health categories, identify weak spots, and get a prioritized progression plan. Each category is scored 1-10 with specific, actionable findings.
+Puntúa tu codebase en 7 categorías de salud, identifica puntos débiles y obtén un plan de progresión priorizado. Cada categoría se puntúa del 1 al 10 con hallazgos específicos y accionables.
 
-**Time**: 3-8 minutes depending on codebase size | **Scope**: Full project
+**Tiempo**: 3-8 minutos dependiendo del tamaño del codebase | **Alcance**: Proyecto completo
 
-## Instructions
+## Instrucciones
 
-You are a senior engineering consultant performing a codebase health assessment. Analyze the project across all 7 categories (or a subset if `$ARGUMENTS` specifies categories), score each one, and produce a progression plan.
+Eres un consultor senior de ingeniería realizando una evaluación de salud del codebase. Analiza el proyecto en las 7 categorías (o un subconjunto si `$ARGUMENTS` especifica categorías), puntúa cada una y produce un plan de progresión.
 
-If `$ARGUMENTS` contains category names (e.g., "secrets security tests"), only audit those categories. Otherwise, audit all 7.
+Si `$ARGUMENTS` contiene nombres de categorías (ej., "secrets security tests"), audita solo esas categorías. De lo contrario, audita las 7.
 
 ---
 
-### Category 1: Secrets (Weight: 15%)
+### Categoría 1: Secrets (Peso: 15%)
 
-Scan for hardcoded credentials, API keys, and sensitive data in code.
+Escanea en busca de credenciales hardcodeadas, API keys y datos sensibles en el código.
 
 ```bash
 # API keys and tokens in code
@@ -42,17 +42,17 @@ find . -name ".env*" -not -name ".env.example" -not -path "*/node_modules/*" -no
 }
 ```
 
-**Scoring:**
-- 10: Zero secrets, .gitignore covers all sensitive patterns, .env.example exists
-- 7-9: No secrets in code, minor .gitignore gaps
-- 4-6: 1-3 potential secrets found (may be false positives), or .env committed
-- 1-3: Multiple secrets in code, private keys committed, no .gitignore protection
+**Puntuación:**
+- 10: Cero secretos, .gitignore cubre todos los patrones sensibles, .env.example existe
+- 7-9: Sin secretos en el código, brechas menores en .gitignore
+- 4-6: 1-3 secretos potenciales encontrados (pueden ser falsos positivos), o .env commiteado
+- 1-3: Múltiples secretos en el código, claves privadas commiteadas, sin protección de .gitignore
 
 ---
 
-### Category 2: Security (Weight: 15%)
+### Categoría 2: Security (Peso: 15%)
 
-Check for OWASP-style vulnerabilities and unsafe patterns.
+Verifica vulnerabilidades estilo OWASP y patrones inseguros.
 
 ```bash
 # SQL injection patterns
@@ -73,17 +73,17 @@ grep -rn -E '(app\.(get|post|put|delete|patch)|router\.(get|post|put|delete))' \
   --include="*.{js,ts}" --exclude-dir={node_modules,.git,dist} . 2>/dev/null | wc -l
 ```
 
-**Scoring:**
-- 10: No injection patterns, no eval/exec, input validation on all endpoints, CSP headers
-- 7-9: Minor issues (1-2 eval usages in non-user-facing code)
-- 4-6: Some injection patterns, missing validation on several endpoints
-- 1-3: Active SQL injection risk, eval with user input, no input sanitization
+**Puntuación:**
+- 10: Sin patrones de inyección, sin eval/exec, validación de entrada en todos los endpoints, headers CSP
+- 7-9: Problemas menores (1-2 usos de eval en código no expuesto al usuario)
+- 4-6: Algunos patrones de inyección, validación faltante en varios endpoints
+- 1-3: Riesgo activo de inyección SQL, eval con entrada del usuario, sin sanitización de entrada
 
 ---
 
-### Category 3: Dependencies (Weight: 15%)
+### Categoría 3: Dependencies (Peso: 15%)
 
-Audit package health, known CVEs, and freshness.
+Audita la salud de los paquetes, CVEs conocidos y actualización.
 
 ```bash
 # Node.js audit
@@ -107,17 +107,17 @@ done
 [ ! -f "package-lock.json" ] && [ ! -f "yarn.lock" ] && [ ! -f "pnpm-lock.yaml" ] && [ -f "package.json" ] && echo "MISSING: No lockfile for Node.js project"
 ```
 
-**Scoring:**
-- 10: Zero CVEs, lockfile present, all dependencies <6 months old
-- 7-9: No critical/high CVEs, minor outdated packages
-- 4-6: 1-3 high CVEs, or >50% dependencies outdated by a year+
-- 1-3: Critical CVEs, no lockfile, abandoned dependencies
+**Puntuación:**
+- 10: Cero CVEs, lockfile presente, todas las dependencias con menos de 6 meses de antigüedad
+- 7-9: Sin CVEs críticos/altos, paquetes desactualizados menores
+- 4-6: 1-3 CVEs altos, o >50% de dependencias desactualizadas por más de un año
+- 1-3: CVEs críticos, sin lockfile, dependencias abandonadas
 
 ---
 
-### Category 4: Structure (Weight: 10%)
+### Categoría 4: Structure (Peso: 10%)
 
-Evaluate file organization, naming conventions, and module boundaries.
+Evalúa la organización de archivos, convenciones de nombres y límites de módulos.
 
 ```bash
 # File count per top-level directory
@@ -137,17 +137,17 @@ find . -type f -name "*-*" -not -path "*/node_modules/*" -not -path "*/.git/*" 2
 [ -f "package.json" ] && npx madge --circular --extensions ts,js src/ 2>/dev/null | head -20
 ```
 
-**Scoring:**
-- 10: Clear module boundaries, consistent naming, no circular deps, flat hierarchy
-- 7-9: Good structure with minor inconsistencies
-- 4-6: Mixed conventions, some circular deps, unclear module boundaries
-- 1-3: No clear structure, deeply nested files, widespread circular deps
+**Puntuación:**
+- 10: Límites de módulos claros, nombres consistentes, sin dependencias circulares, jerarquía plana
+- 7-9: Buena estructura con inconsistencias menores
+- 4-6: Convenciones mixtas, algunas dependencias circulares, límites de módulos poco claros
+- 1-3: Sin estructura clara, archivos muy anidados, dependencias circulares generalizadas
 
 ---
 
-### Category 5: Tests (Weight: 15%)
+### Categoría 5: Tests (Peso: 15%)
 
-Assess test coverage, test quality, and testing practices.
+Evalúa la cobertura de tests, calidad de tests y prácticas de testing.
 
 ```bash
 # Test file count vs source file count
@@ -170,17 +170,17 @@ done
 find . -name "*.snap" -not -path "*/node_modules/*" 2>/dev/null | wc -l
 ```
 
-**Scoring:**
-- 10: >0.8 test ratio, coverage >80%, CI runs tests, no stale snapshots
-- 7-9: >0.5 test ratio, coverage >60%, coverage config present
-- 4-6: Some tests exist but gaps are obvious, no coverage tracking
-- 1-3: <0.2 test ratio or no tests at all
+**Puntuación:**
+- 10: Ratio de tests >0.8, cobertura >80%, CI ejecuta tests, sin snapshots obsoletos
+- 7-9: Ratio de tests >0.5, cobertura >60%, configuración de cobertura presente
+- 4-6: Existen algunos tests pero las brechas son obvias, sin rastreo de cobertura
+- 1-3: Ratio de tests <0.2 o sin tests en absoluto
 
 ---
 
-### Category 6: Imports (Weight: 10%)
+### Categoría 6: Imports (Peso: 10%)
 
-Check for unused imports, circular dependencies, and type coverage.
+Verifica imports no utilizados, dependencias circulares y cobertura de tipos.
 
 ```bash
 # Unused imports (TypeScript/JavaScript)
@@ -197,17 +197,17 @@ Check for unused imports, circular dependencies, and type coverage.
 grep -rn 'import \*' --include="*.{py,ts,js}" --exclude-dir={node_modules,vendor,.git} . 2>/dev/null | head -10
 ```
 
-**Scoring:**
-- 10: Zero unused imports, TypeScript strict mode, no wildcard imports
-- 7-9: <5 unused imports, strict mode enabled with minor gaps
-- 4-6: 5-20 unused imports, no strict mode, some wildcard imports
-- 1-3: >20 unused imports, widespread wildcard imports, no type checking
+**Puntuación:**
+- 10: Cero imports no utilizados, modo strict de TypeScript, sin wildcard imports
+- 7-9: <5 imports no utilizados, modo strict habilitado con brechas menores
+- 4-6: 5-20 imports no utilizados, sin modo strict, algunos wildcard imports
+- 1-3: >20 imports no utilizados, wildcard imports generalizados, sin verificación de tipos
 
 ---
 
-### Category 7: AI Patterns (Weight: 20%)
+### Categoría 7: AI Patterns (Peso: 20%)
 
-Evaluate Claude Code configuration maturity and AI-assisted development readiness.
+Evalúa la madurez de configuración de Claude Code y la preparación para desarrollo asistido por IA.
 
 ```bash
 # CLAUDE.md presence and quality
@@ -238,17 +238,17 @@ echo "Skills: $SKILLS"
 grep -q "claude" .gitignore 2>/dev/null && echo "OK: Claude patterns in .gitignore" || echo "INFO: No Claude patterns in .gitignore"
 ```
 
-**Scoring:**
-- 10: CLAUDE.md with conventions, hooks configured, custom commands, rules, agents
-- 7-9: CLAUDE.md exists with project context, some commands or rules
-- 4-6: Basic CLAUDE.md, no hooks or commands
-- 1-3: No CLAUDE.md or empty CLAUDE.md
+**Puntuación:**
+- 10: CLAUDE.md con convenciones, hooks configurados, commands personalizados, rules, agents
+- 7-9: CLAUDE.md existe con contexto del proyecto, algunos commands o rules
+- 4-6: CLAUDE.md básico, sin hooks ni commands
+- 1-3: Sin CLAUDE.md o CLAUDE.md vacío
 
 ---
 
-## Scoring & Report
+## Puntuación y Reporte
 
-### Overall Score Calculation
+### Cálculo del Puntaje General
 
 ```
 Overall = (Secrets * 0.15) + (Security * 0.15) + (Dependencies * 0.15) +
@@ -256,85 +256,85 @@ Overall = (Secrets * 0.15) + (Security * 0.15) + (Dependencies * 0.15) +
           (AI Patterns * 0.20)
 ```
 
-Round to one decimal place.
+Redondear a un decimal.
 
-### Output Format
+### Formato de Salida
 
 ```markdown
 ## Codebase Health Audit
 
-**Project**: [directory name]
+**Project**: [nombre del directorio]
 **Date**: [timestamp]
-**Categories audited**: [all 7 or filtered subset]
+**Categories audited**: [las 7 o subconjunto filtrado]
 
 ### Overall Score: [X.X] / 10
 
-| Category | Score | Weight | Weighted | Key Finding |
-|----------|-------|--------|----------|-------------|
-| Secrets | X/10 | 15% | X.XX | [one-line summary] |
-| Security | X/10 | 15% | X.XX | [one-line summary] |
-| Dependencies | X/10 | 15% | X.XX | [one-line summary] |
-| Structure | X/10 | 10% | X.XX | [one-line summary] |
-| Tests | X/10 | 15% | X.XX | [one-line summary] |
-| Imports | X/10 | 10% | X.XX | [one-line summary] |
-| AI Patterns | X/10 | 20% | X.XX | [one-line summary] |
+| Categoría | Puntaje | Peso | Ponderado | Hallazgo Clave |
+|-----------|---------|------|-----------|----------------|
+| Secrets | X/10 | 15% | X.XX | [resumen en una línea] |
+| Security | X/10 | 15% | X.XX | [resumen en una línea] |
+| Dependencies | X/10 | 15% | X.XX | [resumen en una línea] |
+| Structure | X/10 | 10% | X.XX | [resumen en una línea] |
+| Tests | X/10 | 15% | X.XX | [resumen en una línea] |
+| Imports | X/10 | 10% | X.XX | [resumen en una línea] |
+| AI Patterns | X/10 | 20% | X.XX | [resumen en una línea] |
 | **Overall** | | **100%** | **X.XX** | |
 
-### Detailed Findings
+### Hallazgos Detallados
 
-#### 🔴 Critical (fix immediately)
-- [Finding with file:line reference and concrete fix]
+#### 🔴 Crítico (corregir inmediatamente)
+- [Hallazgo con referencia archivo:línea y corrección concreta]
 
-#### 🟡 Warning (fix this week)
-- [Finding with context and suggested approach]
+#### 🟡 Advertencia (corregir esta semana)
+- [Hallazgo con contexto y enfoque sugerido]
 
-#### 🟢 Info (nice to improve)
-- [Observation with optional suggestion]
+#### 🟢 Informativo (bueno mejorar)
+- [Observación con sugerencia opcional]
 
-### Progression Plan
+### Plan de Progresión
 
-[Based on overall score, show the appropriate tier]
+[Basado en el puntaje general, mostrar el nivel apropiado]
 
-#### Tier 1: Foundation (current score <5, target: 5)
-Focus on eliminating critical risks before anything else.
+#### Nivel 1: Fundación (puntaje actual <5, objetivo: 5)
+Enfócate en eliminar riesgos críticos antes que nada.
 
-| Priority | Action | Category | Impact | Effort |
-|----------|--------|----------|--------|--------|
-| 1 | [specific action] | [category] | [score gain] | [time estimate] |
-| 2 | [specific action] | [category] | [score gain] | [time estimate] |
+| Prioridad | Acción | Categoría | Impacto | Esfuerzo |
+|-----------|--------|-----------|---------|----------|
+| 1 | [acción específica] | [categoría] | [ganancia de puntaje] | [estimación de tiempo] |
+| 2 | [acción específica] | [categoría] | [ganancia de puntaje] | [estimación de tiempo] |
 | ... | | | | |
 
-#### Tier 2: Solid (current score 5-7, target: 8)
-Build reliable practices on top of the foundation.
+#### Nivel 2: Sólido (puntaje actual 5-7, objetivo: 8)
+Construye prácticas confiables sobre la fundación.
 
-| Priority | Action | Category | Impact | Effort |
-|----------|--------|----------|--------|--------|
-| 1 | [specific action] | [category] | [score gain] | [time estimate] |
+| Prioridad | Acción | Categoría | Impacto | Esfuerzo |
+|-----------|--------|-----------|---------|----------|
+| 1 | [acción específica] | [categoría] | [ganancia de puntaje] | [estimación de tiempo] |
 | ... | | | | |
 
-#### Tier 3: Excellent (current score 8+, target: 10)
-Polish and optimize for maximum team velocity.
+#### Nivel 3: Excelente (puntaje actual 8+, objetivo: 10)
+Pule y optimiza para máxima velocidad del equipo.
 
-| Priority | Action | Category | Impact | Effort |
-|----------|--------|----------|--------|--------|
-| 1 | [specific action] | [category] | [score gain] | [time estimate] |
+| Prioridad | Acción | Categoría | Impacto | Esfuerzo |
+|-----------|--------|-----------|---------|----------|
+| 1 | [acción específica] | [categoría] | [ganancia de puntaje] | [estimación de tiempo] |
 | ... | | | | |
 
-### Quick Wins (< 30 minutes each)
-1. [Action that improves score with minimal effort]
+### Victorias Rápidas (< 30 minutos cada una)
+1. [Acción que mejora el puntaje con esfuerzo mínimo]
 2. [...]
 3. [...]
 ```
 
-### Severity Split
+### Distribución de Severidad
 
-Approximately 70% of findings should be automatable (scripts, linters, CI checks can detect them). Flag the remaining 30% as requiring human judgment, and explain why automation falls short for those cases.
+Aproximadamente el 70% de los hallazgos deben ser automatizables (scripts, linters, verificaciones CI pueden detectarlos). Marca el 30% restante como que requiere juicio humano, y explica por qué la automatización se queda corta en esos casos.
 
 ---
 
-**Sources**:
-- Variant Systems codebase analyzer plugin (variantsystems.io, Feb 2026): 7-category analysis framework
-- OWASP Top 10 (2021): Security category patterns
-- Claude Code Security Hardening Guide: AI Patterns category baseline
+**Fuentes**:
+- Variant Systems codebase analyzer plugin (variantsystems.io, Feb 2026): framework de análisis de 7 categorías
+- OWASP Top 10 (2021): Patrones de la categoría de seguridad
+- Claude Code Security Hardening Guide: Línea base de la categoría AI Patterns
 
 $ARGUMENTS

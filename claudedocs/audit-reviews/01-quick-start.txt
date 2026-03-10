@@ -1,18 +1,18 @@
-ISSUE: Q01-001 - [critical] CORRECT_ANSWER - Guide shows npm as Universal Method, not curl
-PASS: Q01-002
-PASS: Q01-003
-PASS: Q01-004
-PASS: Q01-005
-PASS: Q01-006
-PASS: Q01-007
-PASS: Q01-008
-PASS: Q01-009
-PASS: Q01-010
-PASS: Q01-011
-PASS: Q01-012
-PASS: Q01-013
-ISSUE: Q01-014 - [warning] AMBIGUITY - Guide context doesn't clearly list what's preserved vs not preserved
-PASS: Q01-015
-PASS: Q01-016
-PASS: Q01-017
-PASS: Q01-018
+PROBLEMA: Q01-001 - [crítico] RESPUESTA_CORRECTA - La guía muestra npm como Método Universal, no curl
+APROBADO: Q01-002
+APROBADO: Q01-003
+APROBADO: Q01-004
+APROBADO: Q01-005
+APROBADO: Q01-006
+APROBADO: Q01-007
+APROBADO: Q01-008
+APROBADO: Q01-009
+APROBADO: Q01-010
+APROBADO: Q01-011
+APROBADO: Q01-012
+APROBADO: Q01-013
+PROBLEMA: Q01-014 - [advertencia] AMBIGÜEDAD - El contexto de la guía no lista claramente qué se preserva vs qué no se preserva
+APROBADO: Q01-015
+APROBADO: Q01-016
+APROBADO: Q01-017
+APROBADO: Q01-018

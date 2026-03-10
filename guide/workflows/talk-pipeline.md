@@ -1,46 +1,46 @@
 ---
-title: "Talk Preparation Pipeline: From Idea to Slides with AI"
-description: "6-stage skill pipeline that transforms raw material into a conference talk with AI-generated slides"
+title: "Pipeline de Preparación de Charlas: De la Idea a las Diapositivas con IA"
+description: "Pipeline de 6 etapas con skills que transforma material en bruto en una charla de conferencia con diapositivas generadas por IA"
 tags: [workflow, skills, pipeline, presentation, ai-handoff]
 ---
 
-# Talk Preparation Pipeline: From Idea to Slides with AI
+# Pipeline de Preparación de Charlas: De la Idea a las Diapositivas con IA
 
-> **Confidence**: Tier 2 — Validated in production on real conference talks (DevWithAI Lyon, 2026).
+> **Confianza**: Nivel 2 — Validado en producción con charlas reales de conferencia (DevWithAI Lyon, 2026).
 
-Transform a raw article, transcript, or notes into a complete conference talk — including a Kimi-ready prompt for AI-generated slides. Six stages, two modes, one human-in-the-loop checkpoint.
+Transforma un artículo en bruto, una transcripción o notas en una charla de conferencia completa — incluyendo un prompt listo para Kimi para generar diapositivas con IA. Seis etapas, dos modos, un checkpoint humano en el flujo.
 
 ---
 
-## Table of Contents
+## Tabla de Contenidos
 
 1. [TL;DR](#tldr)
-2. [When to Use](#when-to-use)
-3. [Prerequisites](#prerequisites)
-4. [Pipeline Overview](#pipeline-overview)
-5. [Stage-by-Stage Guide](#stage-by-stage-guide)
-6. [The Kimi Handoff](#the-kimi-handoff)
-7. [Human-in-the-Loop Checkpoints](#human-in-the-loop-checkpoints)
-8. [Adapting the Pipeline](#adapting-the-pipeline)
-9. [Real-World Example](#real-world-example)
-10. [Common Pitfalls](#common-pitfalls)
-11. [Design Patterns Showcased](#design-patterns-showcased)
-12. [See Also](#see-also)
+2. [Cuándo Usar](#cuándo-usar)
+3. [Prerrequisitos](#prerrequisitos)
+4. [Resumen del Pipeline](#resumen-del-pipeline)
+5. [Guía Etapa por Etapa](#guía-etapa-por-etapa)
+6. [La Transferencia a Kimi](#la-transferencia-a-kimi)
+7. [Checkpoints Humanos en el Flujo](#checkpoints-humanos-en-el-flujo)
+8. [Adaptando el Pipeline](#adaptando-el-pipeline)
+9. [Ejemplo del Mundo Real](#ejemplo-del-mundo-real)
+10. [Errores Comunes](#errores-comunes)
+11. [Patrones de Diseño Demostrados](#patrones-de-diseño-demostrados)
+12. [Ver También](#ver-también)
 
 ---
 
 ## TL;DR
 
 ```
-Source Material (article / transcript / notes)
+Material Fuente (artículo / transcripción / notas)
         │
         ▼
-[Stage 1] EXTRACT ─────────────── {slug}-summary.md
+[Etapa 1] EXTRACT ─────────────── {slug}-summary.md
         │
         ├──────────────────────────────────────┐
         │                                      │
-        ▼ (--rex only)                         ▼
-[Stage 2] RESEARCH               [Stage 3] CONCEPTS
+        ▼ (solo --rex)                         ▼
+[Etapa 2] RESEARCH               [Etapa 3] CONCEPTS
   git-archaeology.md              concepts.md
   changelog-analysis.md           concepts-enriched.md
   timeline.md                         │
@@ -48,79 +48,79 @@ Source Material (article / transcript / notes)
         └──────────────┬──────────────┘
                        │
                        ▼
-              [Stage 4] POSITION
+              [Etapa 4] POSITION
                 angles.md
                 titre.md
                 descriptions.md
                 feedback-draft.md
                        │
                   [CHECKPOINT]
-             User selects angle + title
+             El usuario selecciona ángulo + título
                        │
                        ▼
-              [Stage 5] SCRIPT
+              [Etapa 5] SCRIPT
                 pitch.md
                 slides.md
-                kimi-prompt.md ──► Copy-paste into Kimi.com
+                kimi-prompt.md ──► Copiar y pegar en Kimi.com
                        │
                        ▼
-             [Stage 6] REVISION
+             [Etapa 6] REVISION
               revision-sheets.md
 ```
 
-Two modes: **REX** (talk with real-world proof — git history, metrics) and **Concept** (idea/thesis-based — skips Stage 2).
+Dos modos: **REX** (charla con prueba del mundo real — historial git, métricas) y **Concept** (basado en idea/tesis — omite la Etapa 2).
 
 ---
 
-## When to Use
+## Cuándo Usar
 
-This pipeline fits when you have a talk to prepare and either:
+Este pipeline es adecuado cuando tienes una charla que preparar y:
 
-- **A REX to tell**: You built something, shipped it, have real metrics — and want to turn that into a structured conference talk
-- **A concept to develop**: You have an article, notes, or ideas you want to turn into a structured presentation
+- **Un REX que contar**: Construiste algo, lo pusiste en producción, tienes métricas reales — y quieres convertir eso en una charla de conferencia estructurada
+- **Un concepto que desarrollar**: Tienes un artículo, notas o ideas que quieres convertir en una presentación estructurada
 
-Suitable formats:
-- Conference talks (20-45 min)
-- Meetup presentations (15-30 min)
-- Internal tech talks
-- Workshop openings
+Formatos adecuados:
+- Charlas de conferencia (20-45 min)
+- Presentaciones de meetup (15-30 min)
+- Charlas técnicas internas
+- Aperturas de workshops
 
-Not suited for: slide-deck updates for recurring meetings, short lightning talks under 10 min, or situations where you have no existing material to work from.
-
----
-
-## Prerequisites
-
-**Required**:
-- Claude Code with skills installed (see [examples/skills/talk-pipeline/](../../examples/skills/talk-pipeline/))
-- Source material: article `.mdx`, transcript `.md`, notes, or mix
-- Talk metadata: slug, event name, date, duration, audience description
-
-**For REX mode only**:
-- Access to the git repository you want to analyze
-- Optional: `CHANGELOG.md` path if different from repo root
-
-**For Kimi slide generation (Stage 5 output)**:
-- Free account at [kimi.com](https://kimi.com) (no API needed — just copy-paste)
-
-**Optional but recommended**:
-- `talks/` directory in your project root for output files
-- 1-2 trusted peers available for the feedback draft (Stage 4)
+No es adecuado para: actualizaciones de diapositivas para reuniones recurrentes, lightning talks cortos de menos de 10 min, o situaciones donde no tienes material existente con el que trabajar.
 
 ---
 
-## Pipeline Overview
+## Prerrequisitos
 
-### Output files per mode
+**Requeridos**:
+- Claude Code con skills instalados (ver [examples/skills/talk-pipeline/](../../examples/skills/talk-pipeline/))
+- Material fuente: artículo `.mdx`, transcripción `.md`, notas, o una combinación
+- Metadatos de la charla: slug, nombre del evento, fecha, duración, descripción de la audiencia
 
-| File | Stage | REX | Concept |
-|------|-------|-----|---------|
+**Solo para modo REX**:
+- Acceso al repositorio git que quieres analizar
+- Opcional: ruta de `CHANGELOG.md` si es diferente a la raíz del repo
+
+**Para generación de diapositivas con Kimi (salida de la Etapa 5)**:
+- Cuenta gratuita en [kimi.com](https://kimi.com) (no se necesita API — solo copiar y pegar)
+
+**Opcional pero recomendado**:
+- Directorio `talks/` en la raíz de tu proyecto para los archivos de salida
+- 1-2 compañeros de confianza disponibles para el borrador de feedback (Etapa 4)
+
+---
+
+## Resumen del Pipeline
+
+### Archivos de salida por modo
+
+| Archivo | Etapa | REX | Concept |
+|---------|-------|-----|---------|
 | `{slug}-summary.md` | 1 | ✓ | ✓ |
 | `{slug}-git-archaeology.md` | 2 | ✓ | — |
 | `{slug}-changelog-analysis.md` | 2 | ✓ | — |
 | `{slug}-timeline.md` | 2 | ✓ | — |
 | `{slug}-concepts.md` | 3 | ✓ | ✓ |
-| `{slug}-concepts-enriched.md` | 3 | ✓ (if repo) | — |
+| `{slug}-concepts-enriched.md` | 3 | ✓ (si hay repo) | — |
 | `{slug}-angles.md` | 4 | ✓ | ✓ |
 | `{slug}-titre.md` | 4 | ✓ | ✓ |
 | `{slug}-descriptions.md` | 4 | ✓ | ✓ |
@@ -130,11 +130,11 @@ Not suited for: slide-deck updates for recurring meetings, short lightning talks
 | `{slug}-kimi-prompt.md` | 5 | ✓ | ✓ |
 | `{slug}-revision-sheets.md` | 6 | ✓ | ✓ |
 
-REX mode: 13-14 files. Concept mode: 10 files.
+Modo REX: 13-14 archivos. Modo Concept: 10 archivos.
 
-### Naming convention
+### Convención de nombres
 
-All outputs follow `talks/{YYYY}-{slug}-{stage-label}.md`. Example for slug `devwithai` in 2026:
+Todas las salidas siguen `talks/{YYYY}-{slug}-{stage-label}.md`. Ejemplo para slug `devwithai` en 2026:
 
 ```
 talks/2026-devwithai-summary.md
@@ -146,394 +146,394 @@ talks/2026-devwithai-angles.md
 
 ---
 
-## Stage-by-Stage Guide
+## Guía Etapa por Etapa
 
-### Stage 1: Extract
+### Etapa 1: Extract
 
-**What it does**: Reads the source material and produces a structured summary — narrative arc, key metrics, main themes, gaps.
+**Qué hace**: Lee el material fuente y produce un resumen estructurado — arco narrativo, métricas clave, temas principales, brechas.
 
 | | |
 |--|--|
-| **Input** | Source file + metadata (slug, event, date, duration, audience, mode) |
-| **Output** | `{slug}-summary.md` |
-| **Tools used** | Read, Write, AskUserQuestion |
-| **Mode** | REX + Concept |
+| **Entrada** | Archivo fuente + metadatos (slug, evento, fecha, duración, audiencia, modo) |
+| **Salida** | `{slug}-summary.md` |
+| **Herramientas usadas** | Read, Write, AskUserQuestion |
+| **Modo** | REX + Concept |
 
-**Key rules**:
-- Auto-detects source type (REX vs Concept) based on signals (dates, metrics, "I shipped" vs "I think")
-- Extracts every measurable metric with its source — no invented numbers
-- Flags gaps explicitly rather than hiding them
+**Reglas clave**:
+- Auto-detecta el tipo de fuente (REX vs Concept) basándose en señales (fechas, métricas, "lo lancé" vs "creo que")
+- Extrae cada métrica medible con su fuente — no inventa números
+- Señala brechas explícitamente en lugar de ocultarlas
 
-**Invocation**:
+**Invocación**:
 ```
 /talk-stage1-extract
 ```
 
-Or via the orchestrator:
+O a través del orquestador:
 ```
 /talk-pipeline --stage=extract --slug=my-talk --event="Conf 2026" --date=2026-06-15 --duration=30 --audience="senior devs"
 ```
 
-**Review before moving on**:
-- Arc narrative is coherent (not generic: "this talk is about AI...")
-- All metrics have an explicit source
-- Gaps are listed (even if it's "no major gaps")
-- Type detection is correct (REX / Concept / Hybrid)
+**Revisa antes de continuar**:
+- El arco narrativo es coherente (no genérico: "esta charla trata sobre IA...")
+- Todas las métricas tienen una fuente explícita
+- Las brechas están listadas (incluso si es "sin brechas importantes")
+- La detección de tipo es correcta (REX / Concept / Hybrid)
 
 ---
 
-### Stage 2: Research (REX mode only)
+### Etapa 2: Research (solo modo REX)
 
-**What it does**: Git archaeology — extracts velocity metrics, cross-references CHANGELOG, builds a factual timeline verified by git (not estimated).
+**Qué hace**: Arqueología git — extrae métricas de velocidad, cruza referencias con el CHANGELOG, construye una línea de tiempo factual verificada por git (no estimada).
 
 | | |
 |--|--|
-| **Input** | `{slug}-summary.md` + repo path |
-| **Output** | `git-archaeology.md`, `changelog-analysis.md`, `timeline.md` |
-| **Tools used** | Bash (read-only git commands), Read, Write |
-| **Mode** | REX only — **automatically skipped in Concept mode** |
+| **Entrada** | `{slug}-summary.md` + ruta del repo |
+| **Salida** | `git-archaeology.md`, `changelog-analysis.md`, `timeline.md` |
+| **Herramientas usadas** | Bash (comandos git de solo lectura), Read, Write |
+| **Modo** | Solo REX — **se omite automáticamente en modo Concept** |
 
-**Key rules**:
-- Read-only git commands only — never modifies the repository
-- Dates not found in git are marked "unverified" — never estimated
-- Contradictions between sources are flagged, not silently resolved
+**Reglas clave**:
+- Solo comandos git de lectura — nunca modifica el repositorio
+- Las fechas no encontradas en git se marcan como "no verificadas" — nunca se estiman
+- Las contradicciones entre fuentes se señalan, no se resuelven silenciosamente
 
-**Git commands used** (read-only):
+**Comandos git usados** (solo lectura):
 ```bash
-git log --pretty=format:"%Y-%m" | sort | uniq -c   # velocity by month
-git shortlog -sn --no-merges                         # contributors
+git log --pretty=format:"%Y-%m" | sort | uniq -c   # velocidad por mes
+git shortlog -sn --no-merges                         # contribuidores
 git tag --sort=version:refname                       # releases
-git log --merges --oneline | wc -l                   # PRs merged
+git log --merges --oneline | wc -l                   # PRs mergeados
 ```
 
-**Review before moving on**:
-- Timeline covers the full period from summary
-- No estimated dates — all verified
-- Velocity peaks have contextual notes
+**Revisa antes de continuar**:
+- La línea de tiempo cubre el período completo del resumen
+- No hay fechas estimadas — todas verificadas
+- Los picos de velocidad tienen notas contextuales
 
 ---
 
-### Stage 3: Concepts
+### Etapa 3: Concepts
 
-**What it does**: Builds a numbered, scored catalogue of all concepts in the material. Each concept gets a talk-potential score (HIGH / MEDIUM / LOW).
+**Qué hace**: Construye un catálogo numerado y puntuado de todos los conceptos del material. Cada concepto recibe una puntuación de potencial para la charla (HIGH / MEDIUM / LOW).
 
 | | |
 |--|--|
-| **Input** | `{slug}-summary.md` + `{slug}-timeline.md` (optional) |
-| **Output** | `{slug}-concepts.md`, `{slug}-concepts-enriched.md` (if repo available) |
-| **Tools used** | Read, Write |
-| **Mode** | REX + Concept |
+| **Entrada** | `{slug}-summary.md` + `{slug}-timeline.md` (opcional) |
+| **Salida** | `{slug}-concepts.md`, `{slug}-concepts-enriched.md` (si hay repo disponible) |
+| **Herramientas usadas** | Read, Write |
+| **Modo** | REX + Concept |
 
-**Score criteria**:
-- **HIGH**: Demonstrable, counter-intuitive, has verified numbers, actionable in 30 seconds
-- **MEDIUM**: Useful but expected, missing proof or numbers
-- **LOW**: Too abstract, over-covered, hard to illustrate in a slide
+**Criterios de puntuación**:
+- **HIGH**: Demostrable, contra-intuitivo, tiene números verificados, accionable en 30 segundos
+- **MEDIUM**: Útil pero esperado, falta prueba o números
+- **LOW**: Demasiado abstracto, muy cubierto, difícil de ilustrar en una diapositiva
 
-**Scoring discipline**: Maximum 30% HIGH — being selective is the point.
+**Disciplina de puntuación**: Máximo 30% HIGH — ser selectivo es el objetivo.
 
-**Review before moving on**:
-- 15+ concepts identified (20+ for REX with repo access)
-- Scores are calibrated (not all HIGH, not all LOW)
-- Each concept has a 1-2 sentence concrete description
+**Revisa antes de continuar**:
+- 15+ conceptos identificados (20+ para REX con acceso al repo)
+- Las puntuaciones están calibradas (no todo HIGH, no todo LOW)
+- Cada concepto tiene una descripción concreta de 1-2 oraciones
 
 ---
 
-### Stage 4: Position + CHECKPOINT
+### Etapa 4: Position + CHECKPOINT
 
-**What it does**: Generates strategic angles, titles, descriptions, and a peer-feedback draft. Then **stops and waits** for your angle + title choice.
+**Qué hace**: Genera ángulos estratégicos, títulos, descripciones y un borrador de feedback para pares. Luego **se detiene y espera** tu elección de ángulo + título.
 
 | | |
 |--|--|
-| **Input** | `{slug}-summary.md` + `{slug}-concepts.md` + event constraints |
-| **Output** | `angles.md`, `titre.md`, `descriptions.md`, `feedback-draft.md` |
-| **Tools used** | Read, Write, AskUserQuestion |
-| **Mode** | REX + Concept |
+| **Entrada** | `{slug}-summary.md` + `{slug}-concepts.md` + restricciones del evento |
+| **Salida** | `angles.md`, `titre.md`, `descriptions.md`, `feedback-draft.md` |
+| **Herramientas usadas** | Read, Write, AskUserQuestion |
+| **Modo** | REX + Concept |
 
-**What gets generated**:
-- **3-4 angles**: each with forces, weaknesses, audience fit, verdict (scored /5)
-- **Recommendation**: one clear choice with structured justification
-- **3-5 titles** per angle
-- **Description short** (~100 words abstract) + **description long** (~250 words CFP)
-- **Feedback draft**: ready-to-send message for peer validation (3 formats: Slack DM, email, LinkedIn post)
+**Qué se genera**:
+- **3-4 ángulos**: cada uno con fortalezas, debilidades, ajuste a la audiencia, veredicto (puntuado /5)
+- **Recomendación**: una elección clara con justificación estructurada
+- **3-5 títulos** por ángulo
+- **Descripción corta** (~100 palabras, abstract) + **descripción larga** (~250 palabras, CFP)
+- **Borrador de feedback**: mensaje listo para enviar para validación de pares (3 formatos: Slack DM, email, publicación en LinkedIn)
 
-**CHECKPOINT display** (mandatory before Stage 5):
+**Visualización del CHECKPOINT** (obligatorio antes de la Etapa 5):
 
 ```
 ---
-CHECKPOINT : Choix angle + titre
+CHECKPOINT : Elección de ángulo + título
 
-J'ai généré 4 fichiers :
-- talks/{YYYY}-{slug}-angles.md    → {n} angles analysés
-- talks/{YYYY}-{slug}-titre.md     → {n} options de titre
+Generé 4 archivos:
+- talks/{YYYY}-{slug}-angles.md    → {n} ángulos analizados
+- talks/{YYYY}-{slug}-titre.md     → {n} opciones de título
 - talks/{YYYY}-{slug}-descriptions.md
 - talks/{YYYY}-{slug}-feedback-draft.md
 
-Avant de lancer le script (Stage 5), j'ai besoin de ton choix :
+Antes de lanzar el script (Etapa 5), necesito tu elección:
 
-1. Quel angle tu retiens ? (recommandé : Angle {X} — {nom})
-2. Quel titre tu préfères ? (recommandé : "{titre}")
+1. ¿Qué ángulo eliges? (recomendado: Ángulo {X} — {nombre})
+2. ¿Qué título prefieres? (recomendado: "{título}")
 
-Tu peux aussi modifier, mixer, ou proposer quelque chose d'autre.
+También puedes modificar, mezclar o proponer algo diferente.
 ---
 ```
 
-**Stage 5 cannot start without explicit user confirmation.**
+**La Etapa 5 no puede comenzar sin confirmación explícita del usuario.**
 
-**Review before confirming**:
-- You've read the feedback draft and optionally sent it to a peer
-- The recommended angle can sustain the full duration without repetition
-- The title is concrete (no jargon, no click-bait)
+**Revisa antes de confirmar**:
+- Leíste el borrador de feedback y opcionalmente lo enviaste a un par
+- El ángulo recomendado puede sostener toda la duración sin repetición
+- El título es concreto (sin jerga, sin clickbait)
 
 ---
 
-### Stage 5: Script
+### Etapa 5: Script
 
-**What it does**: Builds the complete talk in 5 acts with speaker notes, the slide specification, and the Kimi prompt.
+**Qué hace**: Construye la charla completa en 5 actos con notas del orador, la especificación de diapositivas y el prompt para Kimi.
 
 | | |
 |--|--|
-| **Input** | summary + concepts + timeline (optional) + **validated angle + title** |
-| **Output** | `{slug}-pitch.md`, `{slug}-slides.md`, `{slug}-kimi-prompt.md` |
-| **Tools used** | Read, Write |
-| **Mode** | REX + Concept |
+| **Entrada** | summary + concepts + timeline (opcional) + **ángulo + título validados** |
+| **Salida** | `{slug}-pitch.md`, `{slug}-slides.md`, `{slug}-kimi-prompt.md` |
+| **Herramientas usadas** | Read, Write |
+| **Modo** | REX + Concept |
 
-**Three deliverables**:
+**Tres entregables**:
 
-1. **`pitch.md`**: The 5-act narrative with speaker notes, timing, key moments. What you say — not what you read from slides.
+1. **`pitch.md`**: La narrativa en 5 actos con notas del orador, tiempos, momentos clave. Lo que dices — no lo que lees de las diapositivas.
 
-2. **`slides.md`**: Slide-by-slide spec: title, visual description, key text (≤30 words), speaker notes, duration, act number. Ready to hand to a designer or pass to Kimi.
+2. **`slides.md`**: Especificación diapositiva por diapositiva: título, descripción visual, texto clave (≤30 palabras), notas del orador, duración, número de acto. Listo para entregar a un diseñador o pasar a Kimi.
 
-3. **`kimi-prompt.md`**: Complete prompt for [kimi.com](https://kimi.com) — includes design system, color palette, typography specs, full slide content, and screenshot placeholders. Copy-paste ready.
+3. **`kimi-prompt.md`**: Prompt completo para [kimi.com](https://kimi.com) — incluye sistema de diseño, paleta de colores, especificaciones de tipografía, contenido completo de diapositivas y marcadores de posición para capturas de pantalla. Listo para copiar y pegar.
 
-**1-idea-per-slide rule**: If a slide needs an "and" to describe it, split it.
+**Regla de 1 idea por diapositiva**: Si una diapositiva necesita un "y" para describirse, divídela.
 
-**Review before moving on**:
-- Timing check: total ≤ duration + 10% buffer
-- Speaker notes read naturally out loud (test this)
-- Kimi prompt has no `{PLACEHOLDER}` left unfilled
+**Revisa antes de continuar**:
+- Verificación de tiempos: total ≤ duración + 10% de margen
+- Las notas del orador suenan naturales al leerlas en voz alta (prueba esto)
+- El prompt de Kimi no tiene ningún `{PLACEHOLDER}` sin completar
 
 ---
 
-### Stage 6: Revision
+### Etapa 6: Revision
 
-**What it does**: Produces revision sheets for during and after the talk — quick navigation by act, master concept table, Q&A cheat-sheet, glossary.
+**Qué hace**: Produce fichas de revisión para durante y después de la charla — navegación rápida por acto, tabla maestra de conceptos, guía de preguntas y respuestas, glosario.
 
 | | |
 |--|--|
-| **Input** | `pitch.md` + `slides.md` + `concepts.md` |
-| **Output** | `{slug}-revision-sheets.md` |
-| **Tools used** | Read, Write |
-| **Mode** | REX + Concept |
+| **Entrada** | `pitch.md` + `slides.md` + `concepts.md` |
+| **Salida** | `{slug}-revision-sheets.md` |
+| **Herramientas usadas** | Read, Write |
+| **Modo** | REX + Concept |
 
-**What's in the revision sheets**:
-- **Navigation** with anchor links by act
-- **Per-act breakdown**: key concepts + metrics + anecdotes + probable Q&A
-- **Master table**: concept → 1-2 sentence definition → URL to share
-- **Q&A cheat-sheet**: 6-10 probable questions with short answers (≤20 sec to say)
-- **Metrics block**: all numbers in one place
-- **External resources**: links mentioned in the talk
-- **Glossary**: technical terms, max 10 words each
+**Qué contienen las fichas de revisión**:
+- **Navegación** con enlaces ancla por acto
+- **Desglose por acto**: conceptos clave + métricas + anécdotas + preguntas probables
+- **Tabla maestra**: concepto → definición de 1-2 oraciones → URL para compartir
+- **Guía de preguntas y respuestas**: 6-10 preguntas probables con respuestas cortas (≤20 seg para decir)
+- **Bloque de métricas**: todos los números en un solo lugar
+- **Recursos externos**: enlaces mencionados en la charla
+- **Glosario**: términos técnicos, máximo 10 palabras cada uno
 
-**Purpose**: Someone asks a question → find the section → share the URL in 5 seconds.
-
----
-
-## The Kimi Handoff
-
-Stage 5 generates `{slug}-kimi-prompt.md` — a complete prompt for [kimi.com](https://kimi.com).
-
-**What to do with it**:
-1. Open the generated file
-2. Verify no `{PLACEHOLDER}` remains (search the file)
-3. Go to [kimi.com](https://kimi.com) — free account, no API needed
-4. Start a new conversation
-5. Copy-paste the entire prompt
-6. Kimi generates the presentation (PowerPoint or PDF)
-
-**Iterating with Kimi**:
-- After the first generation, review slides against your `slides.md` spec
-- Add follow-up messages for individual adjustments: "Slide 7: make the number larger, remove the bullet list"
-- For screenshots: replace `SCREENSHOT AREA` placeholders manually after export
-
-**The design system** embedded in the template:
-- Dark theme (#0a0a0a background)
-- Orange accent (#f97316) for key numbers and CTAs
-- Inter/SF Pro typography
-- Max 30 words per slide, numbers as heroes
-- WCAG AA contrast ratio (projector-safe)
-
-**Why Kimi?** At the time of writing, Kimi produces higher-quality conference presentations from detailed prompts than most alternatives. The template is Kimi-tuned but the design system and slide structure work with any AI presentation tool.
+**Propósito**: Alguien hace una pregunta → encuentra la sección → comparte la URL en 5 segundos.
 
 ---
 
-## Human-in-the-Loop Checkpoints
+## La Transferencia a Kimi
 
-The pipeline has two human checkpoints:
+La Etapa 5 genera `{slug}-kimi-prompt.md` — un prompt completo para [kimi.com](https://kimi.com).
 
-### Checkpoint 1: Stage 1 metadata collection
+**Qué hacer con él**:
+1. Abre el archivo generado
+2. Verifica que no quede ningún `{PLACEHOLDER}` (busca en el archivo)
+3. Ve a [kimi.com](https://kimi.com) — cuenta gratuita, no se necesita API
+4. Inicia una nueva conversación
+5. Copia y pega el prompt completo
+6. Kimi genera la presentación (PowerPoint o PDF)
 
-If talk metadata (slug, event, date, duration, audience, mode) isn't provided upfront, Stage 1 uses `AskUserQuestion` to collect them before proceeding. This avoids generating a summary you'd discard.
+**Iterando con Kimi**:
+- Después de la primera generación, revisa las diapositivas contra tu especificación en `slides.md`
+- Agrega mensajes de seguimiento para ajustes individuales: "Diapositiva 7: hacer el número más grande, eliminar la lista de viñetas"
+- Para capturas de pantalla: reemplaza los marcadores `SCREENSHOT AREA` manualmente después de exportar
 
-### Checkpoint 2: Stage 4 — Angle + Title selection (mandatory)
+**El sistema de diseño** incluido en el template:
+- Tema oscuro (#0a0a0a de fondo)
+- Acento naranja (#f97316) para números clave y CTAs
+- Tipografía Inter/SF Pro
+- Máximo 30 palabras por diapositiva, números como protagonistas
+- Ratio de contraste WCAG AA (seguro para proyector)
 
-This is the pipeline's critical gate. Stage 5 cannot start without an explicit human choice.
-
-**Why this matters**: The angle and title determine everything that follows — the 5-act structure, which concepts surface, the Kimi prompt tone. An automated choice here would produce a generic talk. This is the one decision that must be yours.
-
-**What to do at the checkpoint**:
-1. Read `angles.md` — don't skip it, the recommendation may be wrong for your context
-2. Optionally send `feedback-draft.md` to a trusted peer (takes 10 minutes, saves 2 hours of rework)
-3. Reply with your choice (can be the recommendation, a modification, or something entirely different)
+**¿Por qué Kimi?** Al momento de escribir esto, Kimi produce presentaciones de conferencia de mayor calidad a partir de prompts detallados que la mayoría de alternativas. El template está optimizado para Kimi pero el sistema de diseño y la estructura de diapositivas funcionan con cualquier herramienta de presentación con IA.
 
 ---
 
-## Adapting the Pipeline
+## Checkpoints Humanos en el Flujo
+
+El pipeline tiene dos checkpoints humanos:
+
+### Checkpoint 1: Recolección de metadatos en la Etapa 1
+
+Si los metadatos de la charla (slug, evento, fecha, duración, audiencia, modo) no se proporcionan de entrada, la Etapa 1 usa `AskUserQuestion` para recopilarlos antes de proceder. Esto evita generar un resumen que descartarías.
+
+### Checkpoint 2: Etapa 4 — Selección de Ángulo + Título (obligatorio)
+
+Esta es la puerta crítica del pipeline. La Etapa 5 no puede comenzar sin una elección humana explícita.
+
+**Por qué importa**: El ángulo y el título determinan todo lo que sigue — la estructura en 5 actos, qué conceptos se destacan, el tono del prompt de Kimi. Una elección automatizada aquí produciría una charla genérica. Esta es la única decisión que debe ser tuya.
+
+**Qué hacer en el checkpoint**:
+1. Lee `angles.md` — no te lo saltes, la recomendación puede estar equivocada para tu contexto
+2. Opcionalmente envía `feedback-draft.md` a un par de confianza (toma 10 minutos, ahorra 2 horas de retrabajo)
+3. Responde con tu elección (puede ser la recomendación, una modificación, o algo completamente diferente)
+
+---
+
+## Adaptando el Pipeline
 
 ### Lightning talk (10-15 min)
 
-- Keep Stages 1, 3, 4, 5 — skip Stage 2 even in REX mode
-- In Stage 3: limit to 8-10 concepts (filter ruthlessly to HIGH only)
-- In Stage 4: generate 2 angles maximum
-- In Stage 5: target ~8-10 slides, ~2 min/slide
-- Skip Stage 6 (not needed for short format)
+- Mantén las Etapas 1, 3, 4, 5 — omite la Etapa 2 incluso en modo REX
+- En la Etapa 3: limita a 8-10 conceptos (filtra despiadadamente solo HIGH)
+- En la Etapa 4: genera máximo 2 ángulos
+- En la Etapa 5: apunta a ~8-10 diapositivas, ~2 min/diapositiva
+- Omite la Etapa 6 (no es necesaria para formato corto)
 
-### 45-minute talk
+### Charla de 45 minutos
 
-- Full pipeline, all stages
-- In Stage 3: target 25-35 concepts (gives you enough to fill 5 solid acts)
-- In Stage 5: 20-25 slides, allow 3 min/slide average
-- Stage 6 becomes critical (Q&A lasts 10-15 min)
+- Pipeline completo, todas las etapas
+- En la Etapa 3: apunta a 25-35 conceptos (te da suficiente para llenar 5 actos sólidos)
+- En la Etapa 5: 20-25 diapositivas, permite un promedio de 3 min/diapositiva
+- La Etapa 6 se vuelve crítica (las preguntas y respuestas duran 10-15 min)
 
 ### Workshop (90+ min)
 
-- Run the pipeline up to Stage 4
-- In Stage 5: replace slides.md with an activities spec (exercises, timing, breakout groups)
-- The Kimi prompt section becomes optional (less relevant for workshop materials)
+- Ejecuta el pipeline hasta la Etapa 4
+- En la Etapa 5: reemplaza slides.md con una especificación de actividades (ejercicios, tiempos, grupos de trabajo)
+- La sección del prompt de Kimi se vuelve opcional (menos relevante para materiales de workshop)
 
-### No git repo available (REX without code)
+### Sin repositorio git disponible (REX sin código)
 
-- Use `--rex` mode if you have metrics from other sources (analytics, dashboards, incident reports)
-- In Stage 2: replace git commands with manual data collection from those sources
-- Be stricter about sourcing — "unverified" metrics don't survive the talk
-
----
-
-## Real-World Example
-
-**Talk**: "Dev with AI" REX — How we shipped a complex project in 7 months with AI tooling
-
-**Mode**: REX
-**Event**: DevWithAI Lyon, February 2026
-**Duration**: 30 minutes
-**Source material**: 12,000-word article in `.mdx`
-
-**Files generated (16 total)**:
-
-```
-talks/2026-devwithai-summary.md              (Stage 1)
-talks/2026-devwithai-git-archaeology.md      (Stage 2)
-talks/2026-devwithai-changelog-analysis.md   (Stage 2)
-talks/2026-devwithai-timeline.md             (Stage 2)
-talks/2026-devwithai-concepts.md             (Stage 3)
-talks/2026-devwithai-concepts-enriched.md    (Stage 3)
-talks/2026-devwithai-angles.md               (Stage 4)
-talks/2026-devwithai-titre.md                (Stage 4)
-talks/2026-devwithai-descriptions.md         (Stage 4)
-talks/2026-devwithai-feedback-draft.md       (Stage 4)
-talks/2026-devwithai-pitch.md                (Stage 5)
-talks/2026-devwithai-slides.md               (Stage 5)
-talks/2026-devwithai-kimi-prompt.md          (Stage 5)
-talks/2026-devwithai-revision-sheets.md      (Stage 6)
-```
-
-**Key metrics surfaced by Stage 2**:
-- 1,200 commits over 7 months (verified by `git log`)
-- 3 main contributors
-- 97% traffic reduction after a specific migration (sourced from CHANGELOG v1.1.0)
-- Velocity peak in month 4 (2x normal pace)
-
-**Angle chosen** (from 3 generated): "The builder's journey" — REX angle showing what it's actually like to build with AI tooling over months, not a feature demo
-
-**Kimi output**: Dark-theme deck, 20 slides, numbers-as-heroes design, generated in ~90 seconds
+- Usa el modo `--rex` si tienes métricas de otras fuentes (analytics, dashboards, reportes de incidentes)
+- En la Etapa 2: reemplaza los comandos git con recolección manual de datos de esas fuentes
+- Sé más estricto con las fuentes — las métricas "no verificadas" no sobreviven a la charla
 
 ---
 
-## Common Pitfalls
+## Ejemplo del Mundo Real
 
-### Metrics without sources
+**Charla**: "Dev with AI" REX — Cómo enviamos un proyecto complejo en 7 meses con herramientas de IA
 
-Stage 1 extracts metrics but doesn't verify them. Stage 2 verifies. If you're in Concept mode, any metric you mention in the talk must be sourced explicitly in your summary — or removed. Audiences ask "where did that number come from?" and "I looked it up" is not an answer.
+**Modo**: REX
+**Evento**: DevWithAI Lyon, Febrero 2026
+**Duración**: 30 minutos
+**Material fuente**: artículo de 12,000 palabras en `.mdx`
 
-### Overloaded slides
+**Archivos generados (16 en total)**:
 
-The Kimi prompt enforces 30 words per slide, but the pitch.md you write in Stage 5 may drift toward bullet lists. Test the 1-idea-per-slide rule: if you need "and" to describe the slide's content, split it.
+```
+talks/2026-devwithai-summary.md              (Etapa 1)
+talks/2026-devwithai-git-archaeology.md      (Etapa 2)
+talks/2026-devwithai-changelog-analysis.md   (Etapa 2)
+talks/2026-devwithai-timeline.md             (Etapa 2)
+talks/2026-devwithai-concepts.md             (Etapa 3)
+talks/2026-devwithai-concepts-enriched.md    (Etapa 3)
+talks/2026-devwithai-angles.md               (Etapa 4)
+talks/2026-devwithai-titre.md                (Etapa 4)
+talks/2026-devwithai-descriptions.md         (Etapa 4)
+talks/2026-devwithai-feedback-draft.md       (Etapa 4)
+talks/2026-devwithai-pitch.md                (Etapa 5)
+talks/2026-devwithai-slides.md               (Etapa 5)
+talks/2026-devwithai-kimi-prompt.md          (Etapa 5)
+talks/2026-devwithai-revision-sheets.md      (Etapa 6)
+```
 
-### Skipping the CHECKPOINT
+**Métricas clave descubiertas en la Etapa 2**:
+- 1,200 commits en 7 meses (verificados por `git log`)
+- 3 contribuidores principales
+- 97% de reducción de tráfico después de una migración específica (obtenido del CHANGELOG v1.1.0)
+- Pico de velocidad en el mes 4 (2x el ritmo normal)
 
-Running Stage 5 without a validated angle + title produces a technically correct script for the wrong talk. Stage 4's recommendation is a good starting point, not a final answer — your audience knowledge matters.
+**Ángulo elegido** (de 3 generados): "El viaje del constructor" — ángulo REX que muestra cómo es realmente construir con herramientas de IA durante meses, no una demo de características
 
-### Sending the feedback draft too late
-
-The feedback draft is generated in Stage 4, before the script exists. That's intentional — peer feedback at the angle/title stage is actionable. Feedback on a finished script mostly generates regret.
-
-### Generic speaker notes
-
-Speaker notes in `pitch.md` should read as natural speech. If you catch yourself writing "in this slide, we discuss...", rewrite it as what you'd actually say to the room. The Kimi prompt copies these notes — they need to be conversational.
+**Salida de Kimi**: Presentación con tema oscuro, 20 diapositivas, diseño con números como protagonistas, generada en ~90 segundos
 
 ---
 
-## Design Patterns Showcased
+## Errores Comunes
 
-This pipeline is interesting from a Claude Code perspective because it demonstrates several advanced patterns in one coherent system.
+### Métricas sin fuentes
 
-### Skill chaining with file-based state
+La Etapa 1 extrae métricas pero no las verifica. La Etapa 2 verifica. Si estás en modo Concept, cualquier métrica que menciones en la charla debe tener fuente explícita en tu resumen — o eliminarla. Las audiencias preguntan "¿de dónde sacaste ese número?" y "lo busqué" no es una respuesta.
 
-Each stage writes files that the next stage reads. State persists between skill invocations through the filesystem — no in-memory coupling. You can run Stage 3 a week after Stage 2 without losing context.
+### Diapositivas sobrecargadas
+
+El prompt de Kimi aplica 30 palabras por diapositiva, pero el pitch.md que escribes en la Etapa 5 puede desviarse hacia listas de viñetas. Prueba la regla de 1 idea por diapositiva: si necesitas "y" para describir el contenido de la diapositiva, divídela.
+
+### Saltarse el CHECKPOINT
+
+Ejecutar la Etapa 5 sin un ángulo + título validados produce un guión técnicamente correcto para la charla equivocada. La recomendación de la Etapa 4 es un buen punto de partida, no una respuesta final — tu conocimiento de la audiencia importa.
+
+### Enviar el borrador de feedback demasiado tarde
+
+El borrador de feedback se genera en la Etapa 4, antes de que exista el guión. Eso es intencional — el feedback de pares en la etapa de ángulo/título es accionable. El feedback sobre un guión terminado mayormente genera arrepentimiento.
+
+### Notas del orador genéricas
+
+Las notas del orador en `pitch.md` deberían leerse como habla natural. Si te descubres escribiendo "en esta diapositiva, discutimos...", reescríbelo como lo que realmente dirías al salón. El prompt de Kimi copia estas notas — necesitan ser conversacionales.
+
+---
+
+## Patrones de Diseño Demostrados
+
+Este pipeline es interesante desde la perspectiva de Claude Code porque demuestra varios patrones avanzados en un sistema coherente.
+
+### Encadenamiento de skills con estado basado en archivos
+
+Cada etapa escribe archivos que la siguiente etapa lee. El estado persiste entre invocaciones de skills a través del sistema de archivos — sin acoplamiento en memoria. Puedes ejecutar la Etapa 3 una semana después de la Etapa 2 sin perder contexto.
 
 ```
-Stage 1 → writes {slug}-summary.md
-Stage 2 → reads {slug}-summary.md → writes 3 new files
-Stage 3 → reads summary + timeline → writes 2 new files
+Etapa 1 → escribe {slug}-summary.md
+Etapa 2 → lee {slug}-summary.md → escribe 3 archivos nuevos
+Etapa 3 → lee summary + timeline → escribe 2 archivos nuevos
 ...
 ```
 
-### Tool permission scoping
+### Alcance de permisos de herramientas
 
-Stage 2 is the only stage that needs Bash (for git commands). Every other stage is Read + Write only. This is intentional — the minimal footprint for each stage means less surface for mistakes.
+La Etapa 2 es la única que necesita Bash (para comandos git). Todas las demás etapas son solo Read + Write. Esto es intencional — la huella mínima para cada etapa significa menos superficie para errores.
 
 ```yaml
-# Stage 2 only
+# Solo Etapa 2
 allowed-tools:
   - Write
   - Read
   - Bash
 ```
 
-### Human-in-the-loop gates
+### Puertas humanas en el flujo
 
-Stage 4 uses `AskUserQuestion` to surface the CHECKPOINT — not as a convenience, but as a structural requirement. The skill won't proceed to Stage 5 without an explicit human response. This is the pattern for "Claude proposes, human decides."
+La Etapa 4 usa `AskUserQuestion` para presentar el CHECKPOINT — no como conveniencia, sino como requisito estructural. El skill no procede a la Etapa 5 sin una respuesta humana explícita. Este es el patrón de "Claude propone, el humano decide."
 
-### AI-to-AI handoff
+### Transferencia de IA a IA
 
-Stage 5 generates a prompt for a second AI system (Kimi). Claude doesn't generate slides directly — it generates the specification that another AI executes. This pattern lets you combine strengths: Claude for structured narrative reasoning, Kimi for visual presentation generation.
+La Etapa 5 genera un prompt para un segundo sistema de IA (Kimi). Claude no genera diapositivas directamente — genera la especificación que otra IA ejecuta. Este patrón te permite combinar fortalezas: Claude para razonamiento narrativo estructurado, Kimi para generación visual de presentaciones.
 
 ```
-Claude (Stage 5) → kimi-prompt.md → Kimi.com → slides.pptx
+Claude (Etapa 5) → kimi-prompt.md → Kimi.com → slides.pptx
 ```
 
-### Two execution modes with conditional stage skip
+### Dos modos de ejecución con omisión condicional de etapas
 
-The `--rex` / `--concept` flag controls which stages run. Stage 2 skips automatically in Concept mode. The orchestrator (`/talk-pipeline`) handles routing — individual stage skills are mode-agnostic.
+La bandera `--rex` / `--concept` controla qué etapas se ejecutan. La Etapa 2 se omite automáticamente en modo Concept. El orquestador (`/talk-pipeline`) maneja el enrutamiento — los skills individuales de cada etapa son agnósticos al modo.
 
 ---
 
-## See Also
+## Ver También
 
-- **Skill templates**: [`examples/skills/talk-pipeline/`](../../examples/skills/talk-pipeline/)
-- **PDF Generation workflow**: [`guide/workflows/pdf-generation.md`](./pdf-generation.md) — for generating handouts from the talk content
-- **Spec-First workflow**: [`guide/workflows/spec-first.md`](./spec-first.md) — complementary pattern for structured work with Claude
-- **Skill structure reference**: [`examples/skills/skill-creator/SKILL.md`](../../examples/skills/skill-creator/SKILL.md)
+- **Templates de skills**: [`examples/skills/talk-pipeline/`](../../examples/skills/talk-pipeline/)
+- **Flujo de trabajo de generación de PDF**: [`guide/workflows/pdf-generation.md`](./pdf-generation.md) — para generar materiales impresos del contenido de la charla
+- **Flujo de trabajo Spec-First**: [`guide/workflows/spec-first.md`](./spec-first.md) — patrón complementario para trabajo estructurado con Claude
+- **Referencia de estructura de skills**: [`examples/skills/skill-creator/SKILL.md`](../../examples/skills/skill-creator/SKILL.md)
 
 ---
 
-**Last updated**: February 2026
+**Última actualización**: Febrero 2026

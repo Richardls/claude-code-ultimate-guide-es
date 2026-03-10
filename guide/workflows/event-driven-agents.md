@@ -1,136 +1,136 @@
 ---
-title: "Event-Driven Agent Automation"
-description: "Trigger Claude Code agents from external events like Kanban card moves, GitHub issues, and Jira transitions"
+title: "Automatización de Agentes Dirigidos por Eventos"
+description: "Dispara agentes de Claude Code desde eventos externos como movimientos de tarjetas Kanban, issues de GitHub y transiciones de Jira"
 tags: [workflow, agents, automation, event-driven, kanban]
 ---
 
-# Event-Driven Agent Automation
+# Automatización de Agentes Dirigidos por Eventos
 
-> **Confidence**: Tier 3 — Emerging pattern, early adopters report positive results but tooling is still maturing.
+> **Confianza**: Tier 3 — Patrón emergente, los early adopters reportan resultados positivos pero las herramientas aún están madurando.
 
-Instead of manually invoking Claude Code for each task, let external events drive the work. A card moves to "In Progress" in Linear, and Claude picks it up automatically. A GitHub issue gets labeled `claude-fix`, and an agent starts working on it within seconds.
+En lugar de invocar manualmente Claude Code para cada tarea, deja que los eventos externos impulsen el trabajo. Una tarjeta se mueve a "In Progress" en Linear, y Claude la toma automáticamente. Un issue de GitHub recibe la etiqueta `claude-fix`, y un agente comienza a trabajar en él en segundos.
 
-This is the shift from pull-based ("hey Claude, do this") to push-based ("events trigger agents").
-
----
-
-## Table of Contents
-
-1. [Core Concept](#core-concept)
-2. [The Linear-Driven Agent Loop](#the-linear-driven-agent-loop)
-3. [Generic Event-to-Agent Pattern](#generic-event-to-agent-pattern)
-4. [Implementation Example](#implementation-example)
-5. [Event Source Compatibility](#event-source-compatibility)
-6. [Guardrails](#guardrails)
-7. [Anti-Patterns](#anti-patterns)
-8. [Tools & Resources](#tools--resources)
-9. [See Also](#see-also)
+Este es el cambio de pull-based ("hey Claude, haz esto") a push-based ("los eventos disparan agentes").
 
 ---
 
-## Core Concept
+## Tabla de Contenidos
 
-Traditional Claude Code usage is interactive: you open a terminal, type a prompt, iterate. Event-driven automation removes the human from the trigger step. The human still reviews output (PRs, code changes), but initiation happens through your existing project management workflow.
+1. [Concepto Central](#concepto-central)
+2. [El Bucle de Agente Dirigido por Linear](#el-bucle-de-agente-dirigido-por-linear)
+3. [Patrón Genérico de Evento-a-Agente](#patrón-genérico-de-evento-a-agente)
+4. [Ejemplo de Implementación](#ejemplo-de-implementación)
+5. [Compatibilidad de Fuentes de Eventos](#compatibilidad-de-fuentes-de-eventos)
+6. [Barreras de Protección](#barreras-de-protección)
+7. [Anti-Patrones](#anti-patrones)
+8. [Herramientas y Recursos](#herramientas-y-recursos)
+9. [Ver También](#ver-también)
+
+---
+
+## Concepto Central
+
+El uso tradicional de Claude Code es interactivo: abres una terminal, escribes un prompt, iteras. La automatización dirigida por eventos elimina al humano del paso de activación. El humano sigue revisando la salida (PRs, cambios de código), pero la iniciación ocurre a través de tu flujo de trabajo existente de gestión de proyectos.
 
 ```mermaid
 flowchart LR
-    A[Event Source] -->|webhook/poll| B[Event Filter]
-    B -->|matches rules| C[Context Extraction]
-    C -->|task data| D[Agent Selection]
-    D -->|spawn| E[Claude Code Agent]
-    E -->|results| F[Output Routing]
-    F -->|PR, comment, card update| A
+    A[Fuente de Evento] -->|webhook/poll| B[Filtro de Evento]
+    B -->|coincide con reglas| C[Extracción de Contexto]
+    C -->|datos de tarea| D[Selección de Agente]
+    D -->|spawn| E[Agente Claude Code]
+    E -->|resultados| F[Enrutamiento de Salida]
+    F -->|PR, comentario, actualización de tarjeta| A
 
     style A fill:#f9f,stroke:#333
     style E fill:#bbf,stroke:#333
     style F fill:#bfb,stroke:#333
 ```
 
-The loop is self-reinforcing: the agent's output (a PR, a status update) feeds back into the event source, which can trigger the next step.
+El bucle se auto-refuerza: la salida del agente (un PR, una actualización de estado) retroalimenta la fuente de eventos, que puede disparar el siguiente paso.
 
 ---
 
-## The Linear-Driven Agent Loop
+## El Bucle de Agente Dirigido por Linear
 
-The most documented pattern comes from Damian Galarza's workflow (damiangalarza.com, February 2026). Linear serves as the single source of truth for what needs doing, and Claude Code handles implementation end to end.
+El patrón más documentado proviene del flujo de trabajo de Damian Galarza (damiangalarza.com, febrero 2026). Linear sirve como fuente única de verdad para lo que necesita hacerse, y Claude Code maneja la implementación de principio a fin.
 
-### Flow
+### Flujo
 
 ```mermaid
 flowchart TD
-    A[Developer moves card to 'In Progress'] -->|Linear webhook| B[Agent picks up card]
-    B --> C[Read card description + acceptance criteria]
-    C --> D[Claude Code implements feature]
-    D --> E[Run tests + lint]
-    E -->|pass| F[Open PR automatically]
-    E -->|fail| D
-    F --> G[Move card to 'In Review']
-    G --> H[Human reviews PR]
-    H -->|approve + merge| I[Move card to 'Done']
-    H -->|request changes| D
+    A[El desarrollador mueve la tarjeta a 'In Progress'] -->|Linear webhook| B[El agente toma la tarjeta]
+    B --> C[Lee descripción + criterios de aceptación]
+    C --> D[Claude Code implementa la funcionalidad]
+    D --> E[Ejecuta tests + lint]
+    E -->|pasa| F[Abre PR automáticamente]
+    E -->|falla| D
+    F --> G[Mueve tarjeta a 'In Review']
+    G --> H[El humano revisa el PR]
+    H -->|aprueba + merge| I[Mueve tarjeta a 'Done']
+    H -->|solicita cambios| D
 ```
 
-### What makes it work
+### Qué lo hace funcionar
 
-The card description acts as the prompt. Good cards with clear acceptance criteria produce good code. Vague cards produce vague code, same as with human developers. The quality of your tickets directly determines the quality of the automation.
+La descripción de la tarjeta actúa como el prompt. Las buenas tarjetas con criterios de aceptación claros producen buen código. Las tarjetas vagas producen código vago, igual que con desarrolladores humanos. La calidad de tus tickets determina directamente la calidad de la automatización.
 
-Linear's structured fields (description, acceptance criteria, labels, priority) map naturally to Claude Code's needs: what to build, how to verify it, and what constraints apply.
+Los campos estructurados de Linear (descripción, criterios de aceptación, etiquetas, prioridad) se mapean naturalmente a las necesidades de Claude Code: qué construir, cómo verificarlo y qué restricciones aplican.
 
-### Key requirements
+### Requisitos clave
 
-- Cards must have clear acceptance criteria (not just a title)
-- The repo needs a solid test suite for automated verification
-- Branch naming conventions should be deterministic (e.g., `feat/LINEAR-123-card-title`)
-- PR templates help standardize the agent's output
+- Las tarjetas deben tener criterios de aceptación claros (no solo un título)
+- El repo necesita una suite de tests sólida para verificación automatizada
+- Las convenciones de nombres de ramas deben ser determinísticas (ej., `feat/LINEAR-123-card-title`)
+- Los templates de PR ayudan a estandarizar la salida del agente
 
 ---
 
-## Generic Event-to-Agent Pattern
+## Patrón Genérico de Evento-a-Agente
 
-The Linear example is specific, but the pattern generalizes to any event source. Five components make up the pipeline:
+El ejemplo de Linear es específico, pero el patrón se generaliza a cualquier fuente de eventos. Cinco componentes conforman el pipeline:
 
-### 1. Event Source
+### 1. Fuente de Evento
 
-Where the trigger originates. Could be a project management tool, a CI system, a monitoring alert, or a custom webhook.
+Donde se origina el disparador. Puede ser una herramienta de gestión de proyectos, un sistema de CI, una alerta de monitoreo o un webhook personalizado.
 
-### 2. Event Filter
+### 2. Filtro de Evento
 
-Not every event should spawn an agent. Filters determine which events are actionable:
+No todos los eventos deben generar un agente. Los filtros determinan qué eventos son accionables:
 
 ```bash
-# Example: only process cards with the "claude-auto" label
+# Ejemplo: solo procesar tarjetas con la etiqueta "claude-auto"
 if [[ "$CARD_LABELS" != *"claude-auto"* ]]; then
-    echo "Skipping: no claude-auto label"
+    echo "Omitiendo: no tiene etiqueta claude-auto"
     exit 0
 fi
 ```
 
-### 3. Context Extraction
+### 3. Extracción de Contexto
 
-Pull the relevant data from the event payload and format it as a Claude Code prompt. This is where you translate from your tool's schema to natural language instructions.
+Extrae los datos relevantes del payload del evento y formátalos como un prompt de Claude Code. Aquí es donde traduces del esquema de tu herramienta a instrucciones en lenguaje natural.
 
-### 4. Agent Selection
+### 4. Selección de Agente
 
-Different event types might need different agent configurations. A bug report needs a different CLAUDE.md context than a feature request. You might use different allowed tools, different models, or different safety constraints.
+Diferentes tipos de eventos pueden necesitar diferentes configuraciones de agente. Un reporte de bug necesita un contexto de CLAUDE.md diferente al de una solicitud de funcionalidad. Podrías usar diferentes herramientas permitidas, diferentes modelos o diferentes restricciones de seguridad.
 
-### 5. Output Routing
+### 5. Enrutamiento de Salida
 
-Where do the results go? Typically a combination of:
-- Git branch + PR (code changes)
-- Comment on the original issue/card (status updates)
-- State transition on the card (moving to next column)
-- Slack notification (human awareness)
+¿A dónde van los resultados? Típicamente una combinación de:
+- Rama Git + PR (cambios de código)
+- Comentario en el issue/tarjeta original (actualizaciones de estado)
+- Transición de estado en la tarjeta (mover a la siguiente columna)
+- Notificación de Slack (conciencia humana)
 
 ---
 
-## Implementation Example
+## Ejemplo de Implementación
 
-A minimal bash loop that polls Linear for "In Progress" cards and spawns Claude Code agents:
+Un bucle bash mínimo que consulta Linear por tarjetas "In Progress" y genera agentes de Claude Code:
 
 ```bash
 #!/bin/bash
 # linear-agent-loop.sh
-# Polls Linear for cards in "In Progress" state and spawns Claude agents
+# Consulta Linear por tarjetas en estado "In Progress" y genera agentes de Claude
 
 LINEAR_API_KEY="${LINEAR_API_KEY:?Missing LINEAR_API_KEY}"
 TEAM_ID="${LINEAR_TEAM_ID:?Missing LINEAR_TEAM_ID}"
@@ -180,114 +180,114 @@ while true; do
 
     poll_linear | while IFS='|' read -r id title description; do
         if grep -q "$id" "$PROCESSED_FILE"; then
-            continue  # Already processed
+            continue  # Ya procesado
         fi
         spawn_agent "$id" "$title" "$description" &
     done
 
-    sleep 60  # Poll interval
+    sleep 60  # Intervalo de consulta
 done
 ```
 
-This is a starting point, not production code. Real deployments need proper error handling, a persistent state store (not a text file), and webhook-based triggers instead of polling.
+Este es un punto de partida, no código de producción. Los despliegues reales necesitan manejo de errores apropiado, un almacén de estado persistente (no un archivo de texto) y disparadores basados en webhooks en lugar de polling.
 
 ---
 
-## Event Source Compatibility
+## Compatibilidad de Fuentes de Eventos
 
-| Event Source | Trigger Events | Agent Use Case | Integration Method |
-|-------------|----------------|----------------|-------------------|
-| **Linear** | Card state change, label added | Feature implementation, bug fix | GraphQL API / MCP server |
-| **GitHub Issues** | Issue created, labeled | Bug triage, investigation, fix PR | GitHub Actions / webhooks |
-| **GitHub PR** | PR opened, review requested | Code review, automated fixes | GitHub Actions |
-| **Jira** | Transition, sprint assignment | Feature work, tech debt cleanup | REST API / webhooks |
-| **Slack** | Message in channel, emoji reaction | Quick fixes, investigations | Slack API / bot |
-| **PagerDuty** | Incident created | Diagnostic scripts, initial triage | Webhooks |
-| **Custom webhook** | Any HTTP POST | Anything | Direct HTTP endpoint |
+| Fuente de Evento | Eventos Disparadores | Caso de Uso del Agente | Método de Integración |
+|-------------------|---------------------|------------------------|----------------------|
+| **Linear** | Cambio de estado de tarjeta, etiqueta agregada | Implementación de funcionalidad, corrección de bug | GraphQL API / MCP server |
+| **GitHub Issues** | Issue creado, etiquetado | Triaje de bugs, investigación, PR de corrección | GitHub Actions / webhooks |
+| **GitHub PR** | PR abierto, revisión solicitada | Code review, correcciones automatizadas | GitHub Actions |
+| **Jira** | Transición, asignación de sprint | Trabajo de funcionalidades, limpieza de deuda técnica | REST API / webhooks |
+| **Slack** | Mensaje en canal, reacción con emoji | Correcciones rápidas, investigaciones | Slack API / bot |
+| **PagerDuty** | Incidente creado | Scripts de diagnóstico, triaje inicial | Webhooks |
+| **Webhook personalizado** | Cualquier HTTP POST | Lo que sea | Endpoint HTTP directo |
 
 ---
 
-## Guardrails
+## Barreras de Protección
 
-Event-driven agents run with less human oversight by design, so guardrails become critical.
+Los agentes dirigidos por eventos corren con menos supervisión humana por diseño, así que las barreras de protección se vuelven críticas.
 
-### Idempotency
+### Idempotencia
 
-An agent might process the same event twice (network retry, duplicate webhook). The agent must check if work already exists before starting:
+Un agente podría procesar el mismo evento dos veces (reintento de red, webhook duplicado). El agente debe verificar si el trabajo ya existe antes de comenzar:
 
 ```bash
-# Check if branch already exists for this card
+# Verificar si la rama ya existe para esta tarjeta
 if git ls-remote --heads origin "feat/$ISSUE_ID" | grep -q "feat/$ISSUE_ID"; then
-    echo "Branch already exists, skipping"
+    echo "La rama ya existe, omitiendo"
     exit 0
 fi
 ```
 
-### Rate Limiting
+### Limitación de Frecuencia
 
-Don't let a burst of events spawn 50 agents simultaneously. Set hard limits:
+No dejes que una ráfaga de eventos genere 50 agentes simultáneamente. Establece límites estrictos:
 
-- **Max concurrent agents**: 3-5 for most teams
-- **Cooldown period**: Minimum 30 seconds between agent spawns
-- **Daily budget cap**: Set a maximum token spend per day
+- **Máximo de agentes concurrentes**: 3-5 para la mayoría de los equipos
+- **Período de enfriamiento**: Mínimo 30 segundos entre generaciones de agentes
+- **Tope diario de presupuesto**: Establece un gasto máximo de tokens por día
 
 ### Circuit Breaker
 
-If agents keep failing on a particular type of task, stop trying:
+Si los agentes siguen fallando en un tipo particular de tarea, deja de intentar:
 
 ```bash
 FAILURE_COUNT=$(grep -c "FAILED" "/tmp/agent-failures.log" 2>/dev/null || echo 0)
 if [ "$FAILURE_COUNT" -gt 5 ]; then
-    echo "Circuit breaker triggered: too many failures"
-    # Notify human, pause automation
+    echo "Circuit breaker activado: demasiados fallos"
+    # Notificar al humano, pausar automatización
     exit 1
 fi
 ```
 
-### Human-in-the-Loop Checkpoints
+### Puntos de Control Humano
 
-Even in fully automated flows, keep humans in the loop at critical points:
+Incluso en flujos totalmente automatizados, mantén humanos en el loop en puntos críticos:
 
-- PR review remains manual (agents create PRs, humans approve them)
-- Database migrations never auto-apply
-- Deployment is a separate, human-triggered step
-- Any card touching auth, billing, or PII requires explicit human approval
-
----
-
-## Anti-Patterns
-
-| Anti-Pattern | Problem | Solution |
-|-------------|---------|----------|
-| **Aggressive polling** | Hammering the API every 5 seconds wastes resources, gets you rate-limited | Use webhooks when available, poll no faster than every 60 seconds |
-| **No circuit breaker** | Agent fails repeatedly on same task, burning tokens indefinitely | Track failures per task, stop after 3 attempts, alert human |
-| **No dead letter queue** | Failed events disappear, nobody knows work was missed | Log failed events to a persistent store for manual review |
-| **Unbounded concurrency** | 20 cards move at once, 20 agents spawn, machine melts | Hard cap on concurrent agents (3-5 is reasonable) |
-| **Vague cards as prompts** | "Fix the thing" produces garbage code | Enforce card quality standards, skip cards without acceptance criteria |
-| **No state persistence** | Script restarts, re-processes everything from scratch | Store processed event IDs in a database, not in-memory |
-| **Skipping PR review** | Agent pushes directly to main | Always go through PR flow, humans review the output |
+- La revisión de PR sigue siendo manual (los agentes crean PRs, los humanos los aprueban)
+- Las migraciones de base de datos nunca se aplican automáticamente
+- El despliegue es un paso separado, activado por humanos
+- Cualquier tarjeta que toque auth, facturación o PII requiere aprobación humana explícita
 
 ---
 
-## Tools & Resources
+## Anti-Patrones
+
+| Anti-Patrón | Problema | Solución |
+|-------------|----------|----------|
+| **Polling agresivo** | Bombardear la API cada 5 segundos desperdicia recursos, te limitan la tasa | Usa webhooks cuando estén disponibles, no consultes más rápido que cada 60 segundos |
+| **Sin circuit breaker** | El agente falla repetidamente en la misma tarea, quemando tokens indefinidamente | Registra fallos por tarea, detente después de 3 intentos, alerta al humano |
+| **Sin dead letter queue** | Los eventos fallidos desaparecen, nadie sabe que se perdió trabajo | Registra eventos fallidos en un almacén persistente para revisión manual |
+| **Concurrencia sin límite** | 20 tarjetas se mueven a la vez, 20 agentes se generan, la máquina colapsa | Tope estricto en agentes concurrentes (3-5 es razonable) |
+| **Tarjetas vagas como prompts** | "Arregla la cosa" produce código basura | Impón estándares de calidad de tarjetas, omite tarjetas sin criterios de aceptación |
+| **Sin persistencia de estado** | El script se reinicia, reprocesa todo desde cero | Almacena IDs de eventos procesados en una base de datos, no en memoria |
+| **Omitir revisión de PR** | El agente hace push directamente a main | Siempre pasa por el flujo de PR, los humanos revisan la salida |
+
+---
+
+## Herramientas y Recursos
 
 ### MCP Servers
 
-- **linear-kanban-mcp** (0xikarus on GitHub): Exposes the Linear API for kanban board management directly from Claude Code. Enables reading cards, updating states, and managing labels without leaving the agent context.
+- **linear-kanban-mcp** (0xikarus en GitHub): Expone la API de Linear para gestión de tableros kanban directamente desde Claude Code. Permite leer tarjetas, actualizar estados y gestionar etiquetas sin salir del contexto del agente.
 
-### Skills & Platforms
+### Skills y Plataformas
 
-- **skillsllm.com**: Offers a skill that orchestrates the full planning, validation, and execution cycle starting from a Linear card. Handles the translation from card metadata to structured Claude Code prompts.
+- **skillsllm.com**: Ofrece un skill que orquesta el ciclo completo de planificación, validación y ejecución comenzando desde una tarjeta de Linear. Maneja la traducción de metadatos de la tarjeta a prompts estructurados de Claude Code.
 
-### Agent Templates
+### Templates de Agentes
 
-- **Scrum Master Agent** (lobehub.com): Auto-detects whether it is running inside Claude Desktop or Claude Code and adapts its behavior accordingly. Useful as a starting point for context-aware agent design.
+- **Scrum Master Agent** (lobehub.com): Auto-detecta si está corriendo dentro de Claude Desktop o Claude Code y adapta su comportamiento en consecuencia. Útil como punto de partida para diseño de agentes conscientes del contexto.
 
 ---
 
-## See Also
+## Ver También
 
-- [agent-teams.md](./agent-teams.md) — Multi-agent parallel coordination
-- [iterative-refinement.md](./iterative-refinement.md) — The core prompt-observe-reprompt loop
-- [plan-driven.md](./plan-driven.md) — Plan before executing
-- [../../examples/agents/](../../examples/agents/) — Ready-to-use agent templates
+- [agent-teams.md](./agent-teams.md) — Coordinación paralela multi-agente
+- [iterative-refinement.md](./iterative-refinement.md) — El bucle central prompt-observar-repromptear
+- [plan-driven.md](./plan-driven.md) — Planifica antes de ejecutar
+- [../../examples/agents/](../../examples/agents/) — Templates de agentes listos para usar

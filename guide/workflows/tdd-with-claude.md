@@ -1,27 +1,27 @@
 ---
-title: "TDD with Claude Code"
-description: "Test-Driven Development workflow with explicit prompting for red-green-refactor cycles"
+title: "TDD con Claude Code"
+description: "Flujo de trabajo de Test-Driven Development con prompts explícitos para ciclos red-green-refactor"
 tags: [workflow, tdd, testing]
 ---
 
-# TDD with Claude Code
+# TDD con Claude Code
 
-> **Confidence**: Tier 1 — Based on official Anthropic best practices and extensive community validation.
+> **Confianza**: Tier 1 — Basado en mejores prácticas oficiales de Anthropic y amplia validación de la comunidad.
 
-Test-Driven Development with Claude requires explicit prompting. Claude naturally writes implementation first, then tests. TDD requires the inverse.
+El Test-Driven Development con Claude requiere prompts explícitos. Claude naturalmente escribe la implementación primero y luego los tests. TDD requiere lo inverso.
 
 ---
 
-## Table of Contents
+## Tabla de Contenidos
 
 1. [TL;DR](#tldr)
-2. [The Problem](#the-problem)
-3. [Setup](#setup)
-4. [The Red-Green-Refactor Cycle](#the-red-green-refactor-cycle)
-5. [Integration with Claude Code Features](#integration-with-claude-code-features)
-6. [Anti-Patterns](#anti-patterns)
-7. [Advanced Patterns](#advanced-patterns)
-8. [See Also](#see-also)
+2. [El Problema](#el-problema)
+3. [Configuración](#configuración)
+4. [El Ciclo Red-Green-Refactor](#el-ciclo-red-green-refactor)
+5. [Integración con Funcionalidades de Claude Code](#integración-con-funcionalidades-de-claude-code)
+6. [Anti-Patrones](#anti-patrones)
+7. [Patrones Avanzados](#patrones-avanzados)
+8. [Ver También](#ver-también)
 
 ---
 
@@ -30,50 +30,50 @@ Test-Driven Development with Claude requires explicit prompting. Claude naturall
 ```
 Red → Green → Refactor
 
-But you MUST prompt Claude explicitly:
-"Write a FAILING test for [feature]. Do NOT write implementation yet."
+Pero DEBES indicarle a Claude explícitamente:
+"Escribe un test que FALLE para [funcionalidad]. NO escribas la implementación todavía."
 ```
 
 ---
 
-## The Problem
+## El Problema
 
-Without explicit instruction, Claude will:
-1. Write implementation code
-2. Then write tests that pass against that implementation
+Sin instrucciones explícitas, Claude:
+1. Escribe el código de implementación
+2. Luego escribe tests que pasan contra esa implementación
 
-This defeats TDD's purpose: tests should drive design, not validate existing code.
+Esto anula el propósito del TDD: los tests deben guiar el diseño, no validar código existente.
 
 ---
 
-## Setup
+## Configuración
 
-### CLAUDE.md Configuration
+### Configuración de CLAUDE.md
 
-Add to your project's CLAUDE.md:
+Agrega a tu CLAUDE.md del proyecto:
 
 ```markdown
-## Testing Conventions
+## Convenciones de Testing
 
-### TDD Workflow
-- Always write failing tests BEFORE implementation
-- Use AAA pattern: Arrange-Act-Assert
-- One assertion per test when possible
-- Test names describe behavior: "should_return_empty_when_no_items"
+### Flujo de Trabajo TDD
+- Siempre escribir tests que fallen ANTES de la implementación
+- Usar el patrón AAA: Arrange-Act-Assert
+- Una aserción por test cuando sea posible
+- Los nombres de tests describen comportamiento: "should_return_empty_when_no_items"
 
-### Test-First Rules
-- When I ask for a feature, write tests first
-- Tests should FAIL initially (no implementation exists)
-- Only after tests are written, implement minimal code to pass
+### Reglas Test-First
+- Cuando pido una funcionalidad, escribe los tests primero
+- Los tests deben FALLAR inicialmente (no existe implementación)
+- Solo después de escribir los tests, implementa el código mínimo para que pasen
 ```
 
-### Hook for Auto-Run Tests (Optional)
+### Hook para Ejecutar Tests Automáticamente (Opcional)
 
-Create `.claude/hooks/test-on-save.sh`:
+Crea `.claude/hooks/test-on-save.sh`:
 
 ```bash
 #!/bin/bash
-# Auto-run tests when test files change
+# Auto-ejecutar tests cuando cambian archivos de test
 if [[ "$1" == *test* ]] || [[ "$1" == *spec* ]]; then
   npm test --watchAll=false 2>&1 | head -20
 fi
@@ -81,105 +81,106 @@ fi
 
 ---
 
-## The Red-Green-Refactor Cycle
+## El Ciclo Red-Green-Refactor
 
-### Phase 1: Red (Write Failing Test)
+### Fase 1: Red (Escribir Test que Falle)
 
 **Prompt**:
 ```
-Write a failing test for [feature description].
-Do NOT write the implementation yet.
-The test should fail because the function/method doesn't exist.
+Escribe un test que falle para [descripción de la funcionalidad].
+NO escribas la implementación todavía.
+El test debe fallar porque la función/método no existe.
 ```
 
-**Example**:
+**Ejemplo**:
 ```
-Write a failing test for a function that calculates the total price
-of items in a cart, applying a 10% discount if total exceeds $100.
-Do NOT implement the function yet.
+Escribe un test que falle para una función que calcule el precio total
+de los artículos en un carrito, aplicando un 10% de descuento si el total
+supera $100.
+NO implementes la función todavía.
 ```
 
-**Expected Claude behavior**:
-- Creates test file with test cases
-- Tests reference function that doesn't exist
-- Running tests would fail with "function not defined" or similar
+**Comportamiento esperado de Claude**:
+- Crea un archivo de test con casos de prueba
+- Los tests hacen referencia a una función que no existe
+- Ejecutar los tests fallaría con "function not defined" o similar
 
-**Verification**:
+**Verificación**:
 ```bash
-npm test  # Should fail with "calculateCartTotal is not defined"
+npm test  # Debería fallar con "calculateCartTotal is not defined"
 ```
 
-### Phase 2: Green (Minimal Implementation)
+### Fase 2: Green (Implementación Mínima)
 
 **Prompt**:
 ```
-Now implement the minimum code to make these tests pass.
-Only write enough code to pass the current tests, nothing more.
+Ahora implementa el código mínimo para que estos tests pasen.
+Solo escribe el código suficiente para pasar los tests actuales, nada más.
 ```
 
-**Expected Claude behavior**:
-- Creates implementation file
-- Writes minimal code to satisfy tests
-- Avoids over-engineering
+**Comportamiento esperado de Claude**:
+- Crea el archivo de implementación
+- Escribe código mínimo para satisfacer los tests
+- Evita sobre-ingeniería
 
-**Verification**:
+**Verificación**:
 ```bash
-npm test  # Should pass
+npm test  # Debería pasar
 ```
 
-### Phase 3: Refactor (Clean Up)
+### Fase 3: Refactor (Limpieza)
 
 **Prompt**:
 ```
-Refactor the implementation to improve code quality.
-Tests must stay green after refactoring.
-Focus on: [readability / performance / removing duplication]
+Refactoriza la implementación para mejorar la calidad del código.
+Los tests deben seguir en verde después del refactoreo.
+Enfócate en: [legibilidad / rendimiento / eliminar duplicación]
 ```
 
-**Expected Claude behavior**:
-- Improves code without changing behavior
-- Runs tests to verify they still pass
-- Documents any significant changes
+**Comportamiento esperado de Claude**:
+- Mejora el código sin cambiar el comportamiento
+- Ejecuta los tests para verificar que siguen pasando
+- Documenta cualquier cambio significativo
 
 ---
 
-## Integration with Claude Code Features
+## Integración con Funcionalidades de Claude Code
 
-### With TodoWrite
+### Con TodoWrite
 
-Track TDD phases in your task list:
-
-```
-User: "Implement user authentication with TDD"
-
-Claude creates todos:
-- [ ] RED: Write failing tests for login
-- [ ] GREEN: Implement login to pass tests
-- [ ] REFACTOR: Clean up login implementation
-- [ ] RED: Write failing tests for logout
-- [ ] GREEN: Implement logout
-- [ ] REFACTOR: Clean up
-```
-
-### With Plan Mode
-
-Use planning for test strategy:
+Registra las fases de TDD en tu lista de tareas:
 
 ```
-[Press Shift+Tab to enter Plan Mode]
+Usuario: "Implementa autenticación de usuarios con TDD"
 
-I need to implement a shopping cart with TDD.
-Plan the test cases before we start writing any code.
+Claude crea tareas:
+- [ ] RED: Escribir tests que fallen para login
+- [ ] GREEN: Implementar login para que pasen los tests
+- [ ] REFACTOR: Limpiar la implementación de login
+- [ ] RED: Escribir tests que fallen para logout
+- [ ] GREEN: Implementar logout
+- [ ] REFACTOR: Limpiar
 ```
 
-Claude will explore codebase in read-only mode, then propose test plan before any implementation.
+### Con Plan Mode
 
-### With Hooks
+Usa planificación para la estrategia de tests:
 
-Auto-run tests after edits using a PostToolUse hook:
+```
+[Presiona Shift+Tab para entrar en Plan Mode]
+
+Necesito implementar un carrito de compras con TDD.
+Planifica los casos de prueba antes de empezar a escribir código.
+```
+
+Claude explorará el codebase en modo solo lectura, luego propondrá un plan de tests antes de cualquier implementación.
+
+### Con Hooks
+
+Ejecuta tests automáticamente después de ediciones usando un hook PostToolUse:
 
 ```json
-// In .claude/settings.json
+// En .claude/settings.json
 {
   "hooks": {
     "PostToolUse": [
@@ -192,125 +193,125 @@ Auto-run tests after edits using a PostToolUse hook:
 }
 ```
 
-### With Sub-Agents
+### Con Sub-Agentes
 
-Delegate test writing to scope-focused agent:
+Delega la escritura de tests a un agente enfocado en alcance:
 
 ```
-Use the test-writer agent to create comprehensive tests for
-the UserService class, covering all edge cases.
-Then I'll implement to pass those tests.
-```
-
----
-
-## Anti-Patterns
-
-### What NOT to do
-
-| Anti-Pattern | Why It's Wrong | Correct Approach |
-|--------------|----------------|------------------|
-| "Write tests for this feature" | Claude implements first | "Write FAILING tests that don't exist yet" |
-| "Add tests and implementation" | Loses test-first benefit | Separate into two prompts |
-| "Make sure tests pass" | Encourages implementation-first | "Write tests, then implement minimally" |
-| Skipping refactor phase | Accumulates technical debt | Always refactor after green |
-| Multiple features at once | Loses focus | One feature per TDD cycle |
-
-### Common Mistakes
-
-**Mistake**: Asking Claude to "test" existing code.
-```
-# Wrong
-"Write tests for the existing calculateTotal function"
-
-# Right
-"Write tests for calculateTotal behavior, assuming function doesn't exist.
-Then we'll verify the existing implementation passes."
-```
-
-**Mistake**: Combining red and green phases.
-```
-# Wrong
-"Implement calculateTotal with tests"
-
-# Right
-"Write failing tests for calculateTotal. Stop there."
-[After tests written]
-"Now implement to pass those tests."
+Usa el agente test-writer para crear tests completos para
+la clase UserService, cubriendo todos los casos límite.
+Luego implementaré para que pasen esos tests.
 ```
 
 ---
 
-## Advanced Patterns
+## Anti-Patrones
 
-### Property-Based Testing
+### Qué NO hacer
+
+| Anti-Patrón | Por Qué Está Mal | Enfoque Correcto |
+|-------------|-------------------|------------------|
+| "Escribe tests para esta funcionalidad" | Claude implementa primero | "Escribe tests que FALLEN y que aún no existan" |
+| "Agrega tests e implementación" | Pierde el beneficio test-first | Separa en dos prompts |
+| "Asegúrate de que los tests pasen" | Incentiva implementación primero | "Escribe tests, luego implementa mínimamente" |
+| Saltarse la fase de refactor | Acumula deuda técnica | Siempre refactoriza después del green |
+| Múltiples funcionalidades a la vez | Pierde el enfoque | Una funcionalidad por ciclo TDD |
+
+### Errores Comunes
+
+**Error**: Pedir a Claude que "pruebe" código existente.
+```
+# Incorrecto
+"Escribe tests para la función calculateTotal existente"
+
+# Correcto
+"Escribe tests para el comportamiento de calculateTotal, asumiendo que la función no existe.
+Luego verificaremos que la implementación existente pase."
+```
+
+**Error**: Combinar las fases red y green.
+```
+# Incorrecto
+"Implementa calculateTotal con tests"
+
+# Correcto
+"Escribe tests que fallen para calculateTotal. Detente ahí."
+[Después de escribir los tests]
+"Ahora implementa para que pasen esos tests."
+```
+
+---
+
+## Patrones Avanzados
+
+### Testing Basado en Propiedades
 
 ```
-Write property-based tests for the sort function.
-Properties to test:
-- Output length equals input length
-- All input elements exist in output
-- Output is ordered
-Use fast-check or similar library.
+Escribe tests basados en propiedades para la función sort.
+Propiedades a probar:
+- La longitud del output es igual a la longitud del input
+- Todos los elementos del input existen en el output
+- El output está ordenado
+Usa fast-check o una librería similar.
 ```
 
 ### Mutation Testing
 
 ```
-After tests pass, run mutation testing to find weak spots.
-Identify tests that don't catch mutations.
+Después de que los tests pasen, ejecuta mutation testing para encontrar puntos débiles.
+Identifica tests que no capturan mutaciones.
 ```
 
-### TDD with Legacy Code
+### TDD con Código Legado
 
 ```
-I need to refactor legacyFunction.
-First, write characterization tests that capture current behavior.
-Then we'll refactor with confidence.
-```
-
----
-
-## Example Session
-
-### User Request
-```
-Implement a URL shortener service with TDD.
-```
-
-### Phase 1: Red
-```
-Let's use TDD. First, write failing tests for:
-1. Shortening a URL returns a short code
-2. Retrieving a short code returns original URL
-3. Invalid URLs are rejected
-4. Expired links return error
-
-Do NOT implement anything yet.
-```
-
-### Phase 2: Green
-```
-Tests are written and failing. Now implement the minimum
-code to make them pass. Use an in-memory store for now.
-```
-
-### Phase 3: Refactor
-```
-Tests pass. Now refactor:
-- Extract URL validation to separate function
-- Add proper error types
-- Improve variable names
-
-Run tests after each change to ensure they stay green.
+Necesito refactorizar legacyFunction.
+Primero, escribe tests de caracterización que capturen el comportamiento actual.
+Luego refactorizaremos con confianza.
 ```
 
 ---
 
-## See Also
+## Ejemplo de Sesión
 
-- [../methodologies.md](../methodologies.md) — Full methodology reference
-- [Tight Feedback Loops](../ultimate-guide.md) — Section 9.5
-- [examples/skills/tdd-workflow.md](../../examples/skills/tdd-workflow.md) — TDD skill template
-- [Anthropic Best Practices](https://www.anthropic.com/engineering/claude-code-best-practices)
-- [task-management.md](./task-management.md) — Track TDD cycles across sessions with Tasks API
+### Solicitud del Usuario
+```
+Implementa un servicio de acortamiento de URLs con TDD.
+```
+
+### Fase 1: Red
+```
+Usemos TDD. Primero, escribe tests que fallen para:
+1. Acortar una URL retorna un código corto
+2. Recuperar un código corto retorna la URL original
+3. URLs inválidas son rechazadas
+4. Links expirados retornan error
+
+NO implementes nada todavía.
+```
+
+### Fase 2: Green
+```
+Los tests están escritos y fallando. Ahora implementa el código mínimo
+para que pasen. Usa un almacenamiento en memoria por ahora.
+```
+
+### Fase 3: Refactor
+```
+Los tests pasan. Ahora refactoriza:
+- Extrae la validación de URLs a una función separada
+- Agrega tipos de error apropiados
+- Mejora los nombres de variables
+
+Ejecuta los tests después de cada cambio para asegurar que sigan en verde.
+```
+
+---
+
+## Ver También
+
+- [../methodologies.md](../methodologies.md) — Referencia completa de metodologías
+- [Ciclos de Retroalimentación Rápidos](../ultimate-guide.md) — Sección 9.5
+- [examples/skills/tdd-workflow.md](../../examples/skills/tdd-workflow.md) — Template de skill TDD
+- [Mejores Prácticas de Anthropic](https://www.anthropic.com/engineering/claude-code-best-practices)
+- [task-management.md](./task-management.md) — Registra ciclos TDD entre sesiones con Tasks API

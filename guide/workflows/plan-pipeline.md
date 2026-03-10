@@ -1,371 +1,371 @@
 ---
-title: "Plan-Validate-Execute Pipeline"
-description: "Production-grade 3-command workflow with dynamic agent teams, ADR learning loop, and automated execution from PRD to merged PR"
+title: "Pipeline Plan-Validate-Execute"
+description: "Flujo de trabajo de producción de 3 comandos con equipos de agentes dinámicos, bucle de aprendizaje ADR y ejecución automatizada desde PRD hasta PR fusionado"
 tags: [workflow, agents, architecture, advanced]
 ---
 
-# Plan-Validate-Execute Pipeline
+# Pipeline Plan-Validate-Execute
 
-> **Confidence**: Tier 2 — Battle-tested by production teams shipping AI-first products at scale. Extends native `/plan` mode with structured agent orchestration and institutional memory.
+> **Confianza**: Tier 2 — Probado en batalla por equipos de producción enviando productos AI-first a escala. Extiende el modo nativo `/plan` con orquestación estructurada de agentes y memoria institucional.
 
-A complete development workflow in 3 commands: plan with a dynamic research team, validate with independent specialist reviewers, execute with parallel agents. Each run improves the next through an ADR learning loop that progressively reduces human interruptions.
+Un flujo de trabajo de desarrollo completo en 3 comandos: planifica con un equipo de investigación dinámico, valida con revisores especialistas independientes, ejecuta con agentes en paralelo. Cada ejecución mejora la siguiente a través de un bucle de aprendizaje ADR que reduce progresivamente las interrupciones humanas.
 
-**Reading time**: ~25 min
-**Prerequisites**: Sub-agents, Task tool, worktrees, basic ADR concepts
-**Related**: [Plan-Driven Development](./plan-driven.md), [Agent Teams](./agent-teams.md), [Spec-First](./spec-first.md)
+**Tiempo de lectura**: ~25 min
+**Prerrequisitos**: Sub-agentes, Task tool, worktrees, conceptos básicos de ADR
+**Relacionado**: [Desarrollo Guiado por Plan](./plan-driven.md), [Equipos de Agentes](./agent-teams.md), [Spec-First](./spec-first.md)
 
 ---
 
-## Table of Contents
+## Tabla de Contenidos
 
 1. [TL;DR](#tldr)
-2. [Philosophy](#philosophy)
-3. [The Three Commands](#the-three-commands)
-4. [Dynamic Agent Pool](#dynamic-agent-pool)
-5. [ADR Learning Loop](#adr-learning-loop)
-6. [CLAUDE.md Discipline](#claudemd-discipline)
-7. [Context Management](#context-management)
-8. [When to Use](#when-to-use)
-9. [Cost Profile](#cost-profile)
-10. [See Also](#see-also)
+2. [Filosofía](#filosofía)
+3. [Los Tres Comandos](#los-tres-comandos)
+4. [Pool Dinámico de Agentes](#pool-dinámico-de-agentes)
+5. [Bucle de Aprendizaje ADR](#bucle-de-aprendizaje-adr)
+6. [Disciplina de CLAUDE.md](#disciplina-de-claudemd)
+7. [Gestión de Contexto](#gestión-de-contexto)
+8. [Cuándo Usar](#cuándo-usar)
+9. [Perfil de Costos](#perfil-de-costos)
+10. [Ver También](#ver-también)
 
 ---
 
 ## TL;DR
 
 ```
-/plan-start    → 5-phase planning: PRD analysis + dynamic research team + ADRs
-/plan-validate → 2-layer review: structural checks + trigger-based specialist agents
-/plan-execute  → worktree + TDD + parallel execution + PR + merge + cleanup
+/plan-start    → Planificación en 5 fases: análisis de PRD + equipo de investigación dinámico + ADRs
+/plan-validate → Revisión en 2 capas: verificaciones estructurales + agentes especialistas por disparadores
+/plan-execute  → worktree + TDD + ejecución paralela + PR + merge + limpieza
 ```
 
-**What makes this different from `/plan` mode**:
-- Research is done by specialized agents in parallel, not one agent sequentially
-- Validation is independent from planning (no confirmation bias)
-- Every significant decision generates an ADR that auto-resolves future decisions
-- Execution spawns per-task agents in a git worktree, commits per task, handles everything through to merged PR
+**Qué hace diferente a esto del modo `/plan`**:
+- La investigación la hacen agentes especializados en paralelo, no un agente secuencialmente
+- La validación es independiente de la planificación (sin sesgo de confirmación)
+- Cada decisión significativa genera un ADR que auto-resuelve decisiones futuras
+- La ejecución genera agentes por tarea en un git worktree, hace commit por tarea, maneja todo hasta el PR fusionado
 
-**Run `/clear` between each command** to reset context and avoid compacting overhead.
+**Ejecuta `/clear` entre cada comando** para reiniciar el contexto y evitar sobrecarga de compactación.
 
 ---
 
-## Philosophy
+## Filosofía
 
-### Non-Prescriptive AI-First
+### AI-First No Prescriptivo
 
-Tell Claude **what** to achieve, never **how** to implement it. The moment you prescribe implementation details, you're using your knowledge as a ceiling instead of Claude's as a floor.
+Dile a Claude **qué** lograr, nunca **cómo** implementarlo. En el momento en que prescribes detalles de implementación, estás usando tu conocimiento como techo en lugar del de Claude como piso.
 
-A good opening prompt for a new project:
+Un buen prompt de apertura para un nuevo proyecto:
 ```
-How should I use you most effectively to build this platform?
+¿Cómo debería usarte de la forma más efectiva para construir esta plataforma?
 ```
 
-Let Claude propose the architecture. Your job is to validate decisions, not dictate them.
+Deja que Claude proponga la arquitectura. Tu trabajo es validar decisiones, no dictarlas.
 
-### No Bandaids, No Workarounds
+### Sin Parches, Sin Soluciones Temporales
 
-Hard rule for every agent in the pipeline:
+Regla estricta para cada agente en el pipeline:
 
-> We build state-of-the-art software. Always choose the best-in-class architecture, the most robust pattern, and the industry-standard approach.
+> Construimos software de vanguardia. Siempre elige la arquitectura de mejor clase, el patrón más robusto y el enfoque estándar de la industria.
 
-Build time and effort are irrelevant to architectural decisions. Never factor implementation complexity into option assessments. The right solution is always the best solution.
+El tiempo y esfuerzo de construcción son irrelevantes para las decisiones arquitectónicas. Nunca consideres la complejidad de implementación en las evaluaciones de opciones. La solución correcta es siempre la mejor solución.
 
-**Enforcement checklist** (apply before implementing):
-- [ ] Am I using a backward-compatibility flag, shim, or legacy mode?
-- [ ] Would a new project following current official docs do it this way?
-- [ ] Am I porting old patterns instead of learning the new ones?
-- [ ] Am I patching one component when the fix belongs at the system level?
+**Checklist de cumplimiento** (aplica antes de implementar):
+- [ ] ¿Estoy usando un flag de retrocompatibilidad, shim o modo legado?
+- [ ] ¿Un proyecto nuevo siguiendo la documentación oficial actual lo haría así?
+- [ ] ¿Estoy portando patrones viejos en lugar de aprender los nuevos?
+- [ ] ¿Estoy parcheando un componente cuando la corrección pertenece al nivel del sistema?
 
-If any answer is yes: stop, fix at the correct level.
+Si alguna respuesta es sí: detente, corrige al nivel correcto.
 
-### Why Independent Validation?
+### ¿Por Qué Validación Independiente?
 
-Validators that didn't write the plan are not anchored to its assumptions. Research shows multi-agent review with adversarial framing catches significantly more issues than self-review. The average plan produces ~18 issues when challenged by an independent team — ~95% auto-resolve from existing ADRs and first principles.
+Los validadores que no escribieron el plan no están anclados a sus supuestos. La investigación muestra que la revisión multi-agente con encuadre adversarial detecta significativamente más problemas que la auto-revisión. El plan promedio produce ~18 problemas cuando es desafiado por un equipo independiente — ~95% se auto-resuelven a partir de ADRs existentes y primeros principios.
 
 ---
 
-## The Three Commands
+## Los Tres Comandos
 
-### `/plan-start` — 5-Phase Planning
+### `/plan-start` — Planificación en 5 Fases
 
-**Phase 1: PRD & Design Analysis** *(interactive, no agents)*
+**Fase 1: Análisis de PRD y Diseño** *(interactivo, sin agentes)*
 
-Read the PRD and surface issues in 3 buckets before any agent work:
-- Missing requirements (unclear acceptance criteria, unspecified edge cases)
-- Ambiguous requirements (multiple valid interpretations)
-- Compliance concerns (security, data privacy, API contracts)
+Lee el PRD y detecta problemas en 3 categorías antes de cualquier trabajo con agentes:
+- Requisitos faltantes (criterios de aceptación poco claros, casos límite no especificados)
+- Requisitos ambiguos (múltiples interpretaciones válidas)
+- Preocupaciones de cumplimiento (seguridad, privacidad de datos, contratos de API)
 
-Present options with pros/cons, record decisions. Skip for non-PRD work (refactors, infra, bug fixes).
+Presenta opciones con pros/contras, registra decisiones. Omite para trabajo que no es PRD (refactors, infraestructura, corrección de bugs).
 
-If UI changes are in scope, extend to design analysis: screen inventory, state catalog (empty/loading/populated/error), interaction specs, animation patterns, accessibility (ARIA), design token updates.
+Si hay cambios de UI en el alcance, extiende al análisis de diseño: inventario de pantallas, catálogo de estados (vacío/cargando/poblado/error), especificaciones de interacción, patrones de animación, accesibilidad (ARIA), actualizaciones de design tokens.
 
-**Phase 2: Technical Analysis** *(1-2 Explore agents + interactive)*
+**Fase 2: Análisis Técnico** *(1-2 agentes Explore + interactivo)*
 
-Check existing ADRs and PATTERNS.md first. If 3+ confirmed ADRs match the decision → auto-resolve without asking. Otherwise:
-- Spawn Explore agents for targeted codebase research
-- Present architecture decisions with options and recommendations
-- Create ADR documents for significant decisions (see [ADR Learning Loop](#adr-learning-loop))
-- Update PATTERNS.md
+Verifica ADRs existentes y PATTERNS.md primero. Si 3+ ADRs confirmados coinciden con la decisión → auto-resolver sin preguntar. De lo contrario:
+- Genera agentes Explore para investigación dirigida del codebase
+- Presenta decisiones de arquitectura con opciones y recomendaciones
+- Crea documentos ADR para decisiones significativas (ver [Bucle de Aprendizaje ADR](#bucle-de-aprendizaje-adr))
+- Actualiza PATTERNS.md
 
-**Phase 3: Scope Assessment** *(automatic + user approval)*
+**Fase 3: Evaluación de Alcance** *(automática + aprobación del usuario)*
 
-Apply trigger rules against the agent pool (see [Dynamic Agent Pool](#dynamic-agent-pool)). Present the proposed team with justification for each agent. User can add or remove agents before research starts.
+Aplica reglas de disparadores contra el pool de agentes (ver [Pool Dinámico de Agentes](#pool-dinámico-de-agentes)). Presenta el equipo propuesto con justificación para cada agente. El usuario puede agregar o eliminar agentes antes de que comience la investigación.
 
-| Tier | Agent Count | Label |
-|------|-------------|-------|
-| 0 | 0 | Solo (inline research) |
-| 1 | 1-3 | Focused |
-| 2 | 4-6 | Standard |
-| 3 | 7-9 | Comprehensive |
-| 4 | 10+ | Full Spectrum |
+| Tier | Cantidad de Agentes | Etiqueta |
+|------|---------------------|----------|
+| 0 | 0 | Solo (investigación inline) |
+| 1 | 1-3 | Enfocado |
+| 2 | 4-6 | Estándar |
+| 3 | 7-9 | Completo |
+| 4 | 10+ | Espectro Completo |
 
-**Phase 4: Research & Plan Creation** *(dynamic team)*
+**Fase 4: Investigación y Creación del Plan** *(equipo dinámico)*
 
-- Tier 0: inline research, no agents
-- Tier 1+: spawn approved agents in parallel (background), lead monitors via TaskOutput loop
-- `planning-coordinator` (Opus) synthesizes all reports into final plan
-- Commit plan file, ADRs, and creation artifacts
+- Tier 0: investigación inline, sin agentes
+- Tier 1+: genera agentes aprobados en paralelo (background), el líder monitorea vía bucle TaskOutput
+- `planning-coordinator` (Opus) sintetiza todos los reportes en el plan final
+- Hace commit del archivo de plan, ADRs y artefactos de creación
 
-Output: `docs/plans/plan-{name}.md` + `docs/adr/ADR-XXXX.md` + `docs/plans/metrics/{name}.json`
+Salida: `docs/plans/plan-{name}.md` + `docs/adr/ADR-XXXX.md` + `docs/plans/metrics/{name}.json`
 
-**Auto-transition**: no unresolved ambiguity → auto-start `/plan-validate`
-
----
-
-### `/plan-validate` — 2-Layer Validation
-
-**Layer 1: Structural** *(inline, instant)*
-
-Mechanical checks that don't need agents:
-- Plan format and completeness (all required sections present)
-- Task ordering and dependency chain (no circular deps)
-- File existence checks (files listed for modification actually exist)
-- ADR consistency (plan aligns with its ADRs)
-- CLAUDE.md rule compliance
-
-**Layer 2: Specialist Review** *(trigger-based, 0-8 agents)*
-
-| Agent | Trigger | Model |
-|-------|---------|-------|
-| `security-reviewer` | Auth, payments, PII, RBAC, new APIs | Opus |
-| `db-migration-reviewer` | New tables, columns, indexes, migrations | Opus |
-| `performance-reviewer` | New resolvers, queries, routes, new deps | Sonnet |
-| `design-system-reviewer` | New UI components, visual styling | Sonnet |
-| `ux-reviewer` | New pages, forms, interactions | Sonnet |
-| `cross-platform-reviewer` | Web + mobile, or shared packages | Sonnet |
-| `native-app-reviewer` | Mobile screens, native UI packages | Sonnet |
-| `integration-reviewer` | New services, libraries, OTEL config | Opus |
-
-No agents selected automatically for trivial plans. A payments feature might trigger 4+.
-
-**Auto-Fix Phase**
-
-Every issue must be resolved — no skipping. Triage:
-1. Issues matching existing ADR decisions → auto-resolve
-2. Issues matching confirmed PATTERNS.md entries → auto-resolve
-3. Issues resolvable from first principles → auto-resolve
-4. Residual → human decision → new rule → auto-resolved next time
-
-**Auto-transition**: all issues resolved → auto-start `/plan-execute`
+**Auto-transición**: sin ambigüedad no resuelta → auto-inicia `/plan-validate`
 
 ---
 
-### `/plan-execute` — Execution to Merged PR
+### `/plan-validate` — Validación en 2 Capas
 
-Single command handles everything:
+**Capa 1: Estructural** *(inline, instantánea)*
 
-1. **Worktree creation** — isolated branch from current branch
-2. **TDD scaffolding** — write failing tests first for TDD-marked tasks
-3. **Level-based parallel execution** — detect independent tasks, spawn per-task agents, commit per task
-4. **Drift detection** — flag if implementation diverges from plan
-5. **Quality gate** — parallel tests + integration smoke test (GraphQL probe, container log scan, plan-defined smoke commands)
-6. **Pre-PR docs update** — PRD reconciliation + plan archival (in worktree)
-7. **PR creation and merge** — squash merge, clean commit message
-8. **Post-merge metrics** — execution data committed to metrics file
-9. **Worktree cleanup** — remove branch and worktree
+Verificaciones mecánicas que no necesitan agentes:
+- Formato y completitud del plan (todas las secciones requeridas presentes)
+- Orden de tareas y cadena de dependencias (sin dependencias circulares)
+- Verificación de existencia de archivos (los archivos listados para modificación realmente existen)
+- Consistencia de ADR (el plan se alinea con sus ADRs)
+- Cumplimiento de reglas de CLAUDE.md
 
-If quality gate fails: up to 3 auto-fix attempts by dedicated debug agents. Still failing → notify human.
+**Capa 2: Revisión de Especialistas** *(basada en disparadores, 0-8 agentes)*
 
----
+| Agente | Disparador | Modelo |
+|--------|-----------|--------|
+| `security-reviewer` | Auth, pagos, PII, RBAC, nuevas APIs | Opus |
+| `db-migration-reviewer` | Nuevas tablas, columnas, índices, migraciones | Opus |
+| `performance-reviewer` | Nuevos resolvers, queries, rutas, nuevas dependencias | Sonnet |
+| `design-system-reviewer` | Nuevos componentes de UI, estilos visuales | Sonnet |
+| `ux-reviewer` | Nuevas páginas, formularios, interacciones | Sonnet |
+| `cross-platform-reviewer` | Web + mobile, o paquetes compartidos | Sonnet |
+| `native-app-reviewer` | Pantallas mobile, paquetes de UI nativa | Sonnet |
+| `integration-reviewer` | Nuevos servicios, librerías, configuración OTEL | Opus |
 
-## Dynamic Agent Pool
+No se seleccionan agentes automáticamente para planes triviales. Una funcionalidad de pagos podría disparar 4+.
 
-Agents are **not** hardcoded in CLAUDE.md. They are defined at invocation time — description, trigger criteria, and model selection embedded in the plan phase where they're spawned. This keeps CLAUDE.md lightweight while giving each agent full context for its role.
+**Fase de Auto-Corrección**
 
-### Research Pool (`/plan-start`)
+Cada problema debe ser resuelto — no se permite omitir. Triaje:
+1. Problemas que coinciden con decisiones ADR existentes → auto-resolver
+2. Problemas que coinciden con entradas confirmadas de PATTERNS.md → auto-resolver
+3. Problemas resolvibles desde primeros principios → auto-resolver
+4. Residuales → decisión humana → nueva regla → auto-resuelto la próxima vez
 
-| Agent | Trigger | Model |
-|-------|---------|-------|
-| `code-explorer` | Always | Sonnet |
-| `arch-researcher` | Multi-layer changes (2+ layers) | Sonnet |
-| `database-analyst` | Any DB schema changes | Sonnet |
-| `security-analyst` | Auth, payments, PII, RBAC | Opus |
-| `test-analyzer` | Non-trivial feature | Sonnet |
-| `cross-platform-specialist` | Mobile parity needed | Sonnet |
-| `native-app-specialist` | Tasks touch mobile/UI | Sonnet |
-| `design-system-researcher` | UI changes in scope | Sonnet |
-| `dependency-researcher` | New packages being added | Sonnet |
-| `devops-specialist` | Docker, env vars, CI/CD | Sonnet |
-| `integration-researcher` | New services, libraries, OTEL | Opus |
-| `planning-coordinator` | Always (when 2+ agents) | Opus |
-
-**Key design choices**:
-- Opus only for high-stakes roles (security, integration, coordination)
-- Sonnet for standard research (good quality, lower cost)
-- `planning-coordinator` only spawned when 2+ agents are selected — it synthesizes, it doesn't research
-
-### Validation Pool (`/plan-validate`)
-
-See Layer 2 table above. These are different agents from the research pool — validators are not biased by the creation process.
+**Auto-transición**: todos los problemas resueltos → auto-inicia `/plan-execute`
 
 ---
 
-## ADR Learning Loop
+### `/plan-execute` — Ejecución hasta PR Fusionado
 
-Every significant architectural decision generates an ADR. Over time, ADRs compound into institutional memory that reduces human interruptions.
+Un solo comando maneja todo:
 
-### What Triggers an ADR
+1. **Creación de worktree** — rama aislada desde la rama actual
+2. **Scaffolding TDD** — escribe tests que fallen primero para tareas marcadas con TDD
+3. **Ejecución paralela por niveles** — detecta tareas independientes, genera agentes por tarea, commit por tarea
+4. **Detección de drift** — señala si la implementación diverge del plan
+5. **Puerta de calidad** — tests en paralelo + smoke test de integración (prueba GraphQL, escaneo de logs de contenedores, comandos de smoke definidos en el plan)
+6. **Actualización de docs pre-PR** — reconciliación de PRD + archivado del plan (en el worktree)
+7. **Creación y merge del PR** — squash merge, mensaje de commit limpio
+8. **Métricas post-merge** — datos de ejecución commiteados al archivo de métricas
+9. **Limpieza del worktree** — elimina rama y worktree
 
-**Always create an ADR for:**
-- Choice between multiple valid interaction patterns (overlay vs page, drawer vs modal)
-- New animation or transition patterns not in existing conventions
-- Platform divergence decisions (web vs mobile behavior)
-- Loading state strategy that introduces a new pattern
-- Auth strategy, DB schema approach, service boundary decisions
-- New dependency selections with architectural implications
+Si la puerta de calidad falla: hasta 3 intentos de auto-corrección por agentes de debug dedicados. Si sigue fallando → notifica al humano.
 
-**Do NOT create an ADR for:**
-- Decisions dictated by an approved source or existing convention
-- Minor layout choices within established patterns
-- Obvious state catalog entries (standard empty/loading/error states)
+---
 
-### Maturity Levels
+## Pool Dinámico de Agentes
+
+Los agentes **no** están hardcodeados en CLAUDE.md. Se definen al momento de la invocación — descripción, criterios de disparo y selección de modelo están embebidos en la fase del plan donde se generan. Esto mantiene CLAUDE.md ligero mientras da a cada agente contexto completo para su rol.
+
+### Pool de Investigación (`/plan-start`)
+
+| Agente | Disparador | Modelo |
+|--------|-----------|--------|
+| `code-explorer` | Siempre | Sonnet |
+| `arch-researcher` | Cambios multi-capa (2+ capas) | Sonnet |
+| `database-analyst` | Cualquier cambio de esquema de BD | Sonnet |
+| `security-analyst` | Auth, pagos, PII, RBAC | Opus |
+| `test-analyzer` | Funcionalidad no trivial | Sonnet |
+| `cross-platform-specialist` | Paridad mobile necesaria | Sonnet |
+| `native-app-specialist` | Las tareas tocan mobile/UI | Sonnet |
+| `design-system-researcher` | Cambios de UI en el alcance | Sonnet |
+| `dependency-researcher` | Se están agregando nuevos paquetes | Sonnet |
+| `devops-specialist` | Docker, variables de entorno, CI/CD | Sonnet |
+| `integration-researcher` | Nuevos servicios, librerías, OTEL | Opus |
+| `planning-coordinator` | Siempre (cuando hay 2+ agentes) | Opus |
+
+**Decisiones clave de diseño**:
+- Opus solo para roles de alto riesgo (seguridad, integración, coordinación)
+- Sonnet para investigación estándar (buena calidad, menor costo)
+- `planning-coordinator` solo se genera cuando hay 2+ agentes seleccionados — sintetiza, no investiga
+
+### Pool de Validación (`/plan-validate`)
+
+Ver la tabla de Capa 2 arriba. Estos son agentes diferentes del pool de investigación — los validadores no están sesgados por el proceso de creación.
+
+---
+
+## Bucle de Aprendizaje ADR
+
+Cada decisión arquitectónica significativa genera un ADR. Con el tiempo, los ADRs se acumulan como memoria institucional que reduce las interrupciones humanas.
+
+### Qué Dispara un ADR
+
+**Siempre crea un ADR para:**
+- Elección entre múltiples patrones de interacción válidos (overlay vs página, drawer vs modal)
+- Nuevos patrones de animación o transición que no están en las convenciones existentes
+- Decisiones de divergencia de plataforma (comportamiento web vs mobile)
+- Estrategia de estado de carga que introduce un nuevo patrón
+- Estrategia de auth, enfoque de esquema de BD, decisiones de límites de servicio
+- Nuevas selecciones de dependencias con implicaciones arquitectónicas
+
+**NO crees un ADR para:**
+- Decisiones dictadas por una fuente aprobada o convención existente
+- Elecciones menores de layout dentro de patrones establecidos
+- Entradas obvias de catálogo de estados (estados estándar vacío/cargando/error)
+
+### Niveles de Madurez
 
 ```
-1 ADR  → Watching   — tracked, not yet prescriptive
-2 ADRs → Emerging   — presented as recommended default with precedent context
-3+ ADRs → Confirmed — auto-resolved during planning (no human input needed)
-          → Candidate for promotion to CLAUDE.md as hard rule
+1 ADR  → Observando   — rastreado, aún no prescriptivo
+2 ADRs → Emergente    — presentado como default recomendado con contexto de precedentes
+3+ ADRs → Confirmado  — auto-resuelto durante la planificación (no necesita input humano)
+          → Candidato para promoción a CLAUDE.md como regla estricta
 ```
 
-### The Loop
+### El Bucle
 
 ```
-/plan-start Phase 2     →  ADR created
+/plan-start Fase 2     →  ADR creado
                                ↓
-                        PATTERNS.md updated
+                        PATTERNS.md actualizado
                                ↓
-/adr-review (periodic)  →  Detect patterns across ADRs
+/adr-review (periódico) →  Detectar patrones entre ADRs
                                ↓
-                        Propose CLAUDE.md promotions
+                        Proponer promociones a CLAUDE.md
                                ↓
-Future /plan-start      ←  Confirmed rules auto-resolve decisions
+Futuro /plan-start      ←  Reglas confirmadas auto-resuelven decisiones
 ```
 
-Run `/adr-review` every 10-15 plans to batch-analyze patterns and propose CLAUDE.md additions.
+Ejecuta `/adr-review` cada 10-15 planes para analizar patrones en lote y proponer adiciones a CLAUDE.md.
 
-**The compounding effect**: a project with 20 plans auto-resolves ~80% of architecture decisions. Human input focuses on genuinely novel decisions only.
+**El efecto compuesto**: un proyecto con 20 planes auto-resuelve ~80% de las decisiones de arquitectura. El input humano se enfoca solo en decisiones genuinamente novedosas.
 
 ---
 
-## CLAUDE.md Discipline
+## Disciplina de CLAUDE.md
 
-### Hard Limit: 120 Lines
+### Límite Estricto: 120 Líneas
 
-Every line in CLAUDE.md costs context on every request. A 300-line CLAUDE.md is overhead that runs before every single prompt. Set and enforce a hard limit.
+Cada línea en CLAUDE.md cuesta contexto en cada solicitud. Un CLAUDE.md de 300 líneas es sobrecarga que se ejecuta antes de cada prompt. Establece y aplica un límite estricto.
 
-**What earns a line in CLAUDE.md:**
-- First principles (hard rules that override agent preferences)
-- Confirmed ADR patterns (3+ occurrences)
-- Project-specific conventions that agents cannot infer from the codebase
-- Pointers to sub-files
+**Qué merece una línea en CLAUDE.md:**
+- Primeros principios (reglas estrictas que anulan preferencias del agente)
+- Patrones ADR confirmados (3+ ocurrencias)
+- Convenciones específicas del proyecto que los agentes no pueden inferir del codebase
+- Punteros a sub-archivos
 
-**What should NOT be in CLAUDE.md:**
-- Full content of design systems, env configs, architecture docs
-- Rules that apply to <10% of tasks
-- Explanations and rationale (write those in ADRs)
+**Qué NO debería estar en CLAUDE.md:**
+- Contenido completo de sistemas de diseño, configs de entorno, docs de arquitectura
+- Reglas que aplican a <10% de las tareas
+- Explicaciones y justificaciones (escribe esas en ADRs)
 
-### Pointer Strategy
+### Estrategia de Punteros
 
-Instead of loading all context into CLAUDE.md, use pointers:
+En lugar de cargar todo el contexto en CLAUDE.md, usa punteros:
 
 ```markdown
-## Context Files (load only when relevant)
-- @docs/DESIGN_SYSTEM.md    — when UI changes are in scope
-- @docs/ARCHITECTURE.md     — when service boundaries are touched
-- @docs/ENV_CONFIG.md       — when Docker or env vars are modified
-- @docs/ADR_PATTERNS.md     — during planning phases
+## Archivos de Contexto (cargar solo cuando sea relevante)
+- @docs/DESIGN_SYSTEM.md    — cuando hay cambios de UI en el alcance
+- @docs/ARCHITECTURE.md     — cuando se tocan límites de servicios
+- @docs/ENV_CONFIG.md       — cuando se modifican Docker o variables de entorno
+- @docs/ADR_PATTERNS.md     — durante fases de planificación
 ```
 
-Agents load only what their task requires. A backend task never loads the design system. Context stays clean.
+Los agentes cargan solo lo que su tarea requiere. Una tarea de backend nunca carga el sistema de diseño. El contexto se mantiene limpio.
 
-### Regular Trimming
+### Poda Regular
 
-Review CLAUDE.md every 10-15 plans alongside `/adr-review`. Promote confirmed patterns, remove rules that have become obvious through codebase conventions, trim anything that hasn't been referenced.
-
----
-
-## Context Management
-
-### `/clear` Between Steps
-
-Run `/clear` between `/plan-start`, `/plan-validate`, and `/plan-execute`. Each command is self-contained — the plan file on disk is the handoff artifact, not in-memory context.
-
-Without `/clear`: context accumulates across all phases, compacting triggers earlier, agents inherit irrelevant context from previous phases, and token costs increase significantly.
-
-### Why This Works
-
-Each command reads its inputs from disk (plan files, ADRs, codebase). There's no state that needs to live in the context window between steps. The discipline of clearing between steps is what makes the pipeline scale to large projects without hitting context limits mid-execution.
+Revisa CLAUDE.md cada 10-15 planes junto con `/adr-review`. Promueve patrones confirmados, elimina reglas que se han vuelto obvias a través de las convenciones del codebase, poda cualquier cosa que no haya sido referenciada.
 
 ---
 
-## When to Use
+## Gestión de Contexto
 
-### ✅ Use This Pipeline When
+### `/clear` Entre Pasos
 
-- Feature requires multiple files and layers (API + DB + UI)
-- Security-sensitive changes (auth, payments, PII)
-- Complex DB migrations
-- New external service integrations
-- Anything where a planning mistake would be expensive to undo
-- Team projects where decision history matters
+Ejecuta `/clear` entre `/plan-start`, `/plan-validate` y `/plan-execute`. Cada comando es auto-contenido — el archivo de plan en disco es el artefacto de transferencia, no el contexto en memoria.
 
-### ❌ Don't Use When
+Sin `/clear`: el contexto se acumula a través de todas las fases, la compactación se dispara antes, los agentes heredan contexto irrelevante de fases anteriores, y los costos de tokens aumentan significativamente.
 
-- Typo fix, trivial refactor (use standard `/plan` mode)
-- Exploratory prototyping where requirements are unknown
-- Hotfix under time pressure (use dual-instance planning instead)
-- Changes touching ≤2 files with no architectural decisions
+### Por Qué Funciona
 
-### ⚡ Tier 0 Shortcut
-
-For small but non-trivial changes, still run the pipeline but the system will detect Tier 0 scope and skip agent spawning — research happens inline, validation is Layer 1 only, execution is single-agent. Same commands, lower overhead.
+Cada comando lee sus inputs desde disco (archivos de plan, ADRs, codebase). No hay estado que necesite vivir en la ventana de contexto entre pasos. La disciplina de limpiar entre pasos es lo que permite al pipeline escalar a proyectos grandes sin alcanzar límites de contexto a mitad de la ejecución.
 
 ---
 
-## Cost Profile
+## Cuándo Usar
 
-| Phase | Cost Driver | Approximate Range |
-|-------|-------------|-------------------|
-| `/plan-start` Tier 0 | Inline research only | $0.10-0.30 |
-| `/plan-start` Tier 1-2 | 2-6 Sonnet agents | $0.50-2.00 |
-| `/plan-start` Tier 3 | 7+ agents + Opus coordinator | $2.00-8.00 |
-| `/plan-validate` | 0-8 agents | $0.20-3.00 |
-| `/plan-execute` | Per-task agents + quality gate | $0.50-5.00 |
-| **Typical feature (Tier 2)** | Full pipeline | **$2-10** |
+### ✅ Usa Este Pipeline Cuando
 
-Cost compounds as ADR coverage grows: fewer agents needed, fewer validation issues, faster execution.
+- La funcionalidad requiere múltiples archivos y capas (API + BD + UI)
+- Cambios sensibles a la seguridad (auth, pagos, PII)
+- Migraciones complejas de BD
+- Nuevas integraciones de servicios externos
+- Cualquier cosa donde un error de planificación sería costoso de deshacer
+- Proyectos de equipo donde importa el historial de decisiones
 
-Use `/plan-metrics` periodically to review historical cost trends and calibrate estimates.
+### ❌ No Lo Uses Cuando
+
+- Corrección de typo, refactor trivial (usa el modo estándar `/plan`)
+- Prototipado exploratorio donde los requisitos son desconocidos
+- Hotfix bajo presión de tiempo (usa planificación de doble instancia en su lugar)
+- Cambios que tocan ≤2 archivos sin decisiones arquitectónicas
+
+### ⚡ Atajo Tier 0
+
+Para cambios pequeños pero no triviales, aún ejecuta el pipeline pero el sistema detectará alcance Tier 0 y omitirá la generación de agentes — la investigación ocurre inline, la validación es solo Capa 1, la ejecución es de un solo agente. Mismos comandos, menor sobrecarga.
 
 ---
 
-## See Also
+## Perfil de Costos
 
-- [Plan-Driven Development](./plan-driven.md) — native `/plan` mode, lighter alternative
-- [Dual-Instance Planning](./dual-instance-planning.md) — simpler 2-instance pattern
-- [Agent Teams](./agent-teams.md) — native parallel coordination (experimental)
-- [Task Management](./task-management.md) — Tasks API for cross-session coordination
-- [Spec-First Development](./spec-first.md) — CLAUDE.md as specification contract
-- [ADR Writer Agent](../../examples/agents/adr-writer.md) — standalone ADR generation
-- [Plan Challenger Agent](../../examples/agents/plan-challenger.md) — adversarial plan review
+| Fase | Factor de Costo | Rango Aproximado |
+|------|-----------------|------------------|
+| `/plan-start` Tier 0 | Solo investigación inline | $0.10-0.30 |
+| `/plan-start` Tier 1-2 | 2-6 agentes Sonnet | $0.50-2.00 |
+| `/plan-start` Tier 3 | 7+ agentes + coordinador Opus | $2.00-8.00 |
+| `/plan-validate` | 0-8 agentes | $0.20-3.00 |
+| `/plan-execute` | Agentes por tarea + puerta de calidad | $0.50-5.00 |
+| **Funcionalidad típica (Tier 2)** | Pipeline completo | **$2-10** |
+
+El costo se reduce a medida que crece la cobertura de ADR: menos agentes necesarios, menos problemas de validación, ejecución más rápida.
+
+Usa `/plan-metrics` periódicamente para revisar tendencias históricas de costos y calibrar estimaciones.
+
+---
+
+## Ver También
+
+- [Desarrollo Guiado por Plan](./plan-driven.md) — modo nativo `/plan`, alternativa más ligera
+- [Planificación de Doble Instancia](./dual-instance-planning.md) — patrón más simple de 2 instancias
+- [Equipos de Agentes](./agent-teams.md) — coordinación paralela nativa (experimental)
+- [Gestión de Tareas](./task-management.md) — Tasks API para coordinación entre sesiones
+- [Desarrollo Spec-First](./spec-first.md) — CLAUDE.md como contrato de especificación
+- [Agente Escritor de ADR](../../examples/agents/adr-writer.md) — generación independiente de ADR
+- [Agente Desafiador de Plan](../../examples/agents/plan-challenger.md) — revisión adversarial de planes

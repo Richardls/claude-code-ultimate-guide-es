@@ -1,85 +1,85 @@
-# Evaluation: Context-Evaluator (context-evaluator.ai)
+# Evaluación: Context-Evaluator (context-evaluator.ai)
 
-**Date**: 2026-02-25
-**Type**: URL + texte (LinkedIn post de Cédric Teyton, CTO Packmind)
-**Source**: https://context-evaluator.ai/
+**Fecha**: 2026-02-25
+**Tipo**: URL + texto (post de LinkedIn de Cédric Teyton, CTO Packmind)
+**Fuente**: https://context-evaluator.ai/
 
 ---
 
-## Resume du contenu
+## Resumen del contenido
 
-- **Outil open-source** (Apache-2.0) par Packmind (même équipe que coding-agents-matrix déjà dans le guide)
-- **Scanner de fichiers CLAUDE.md, AGENTS.md, copilot-instructions.md** avec 17 évaluateurs spécialisés (13 détecteurs d'erreurs + 4 générateurs de suggestions)
-- **Multi-agent**: Claude Code, Cursor, GitHub Copilot, OpenCode, OpenAI Codex
-- **Dual interface**: CLI local + web UI (context-evaluator.ai)
+- **Herramienta open-source** (Apache-2.0) de Packmind (mismo equipo que coding-agents-matrix ya en la guía)
+- **Scanner de archivos CLAUDE.md, AGENTS.md, copilot-instructions.md** con 17 evaluadores especializados (13 detectores de errores + 4 generadores de sugerencias)
+- **Multi-agente**: Claude Code, Cursor, GitHub Copilot, OpenCode, OpenAI Codex
+- **Interfaz dual**: CLI local + web UI (context-evaluator.ai)
 - **Stack**: Bun, React, Tailwind CSS, TypeScript
-- **GitHub**: PackmindHub/context-evaluator | 8 stars | 2 contributeurs | v0.3.0 (23 fev 2026)
+- **GitHub**: PackmindHub/context-evaluator | 8 stars | 2 contribuidores | v0.3.0 (23 feb 2026)
 
 ---
 
-## Score de pertinence: 3/5
+## Puntuación de pertinencia: 3/5
 
-**Justification**: Premier outil qui formalise des critères de qualité pour les fichiers CLAUDE.md avec des checks reproductibles. Valeur pédagogique des 17 critères même indépendamment de l'outil. Mais v0.3.0 avec 8 stars = side project expérimental, risque d'abandon réel.
-
----
-
-## Comparatif
-
-| Aspect | Context-Evaluator | Notre guide |
-|--------|------------------|-------------|
-| Audit CLAUDE.md | 17 évaluateurs automatisés (déterministe) | audit-prompt.md (LLM-dependent, subjectif) |
-| Scope | Multi-agent (5 outils) | Claude Code spécifique |
-| Maintenance context files | Détection erreurs + suggestions | Documentation des bonnes pratiques (section 3.1) |
-| Maturité | v0.3.0, 8 stars, expérimental | 20K lignes, 175 templates, établi |
-| Remediation | Auto-fix via AI intégré | Templates + checklists manuelles |
-| Context drift detection | Oui (mismatch code/docs) | Mentionné en concept (iterative-refinement.md:253) |
+**Justificación**: Primera herramienta que formaliza criterios de calidad para archivos CLAUDE.md con checks reproducibles. Valor pedagógico de los 17 criterios incluso independientemente de la herramienta. Pero v0.3.0 con 8 stars = side project experimental, riesgo real de abandono.
 
 ---
 
-## Recommandations
+## Comparativo
 
-**Action**: Intégrer comme mention légère (pas de section dédiée)
+| Aspecto | Context-Evaluator | Nuestra guía |
+|---------|------------------|--------------|
+| Auditoría CLAUDE.md | 17 evaluadores automatizados (determinista) | audit-prompt.md (dependiente de LLM, subjetivo) |
+| Alcance | Multi-agente (5 herramientas) | Específico para Claude Code |
+| Mantenimiento de archivos de contexto | Detección de errores + sugerencias | Documentación de buenas prácticas (sección 3.1) |
+| Madurez | v0.3.0, 8 stars, experimental | 20K líneas, 175 templates, establecido |
+| Remediación | Auto-fix vía IA integrada | Templates + checklists manuales |
+| Detección de context drift | Sí (desajuste código/docs) | Mencionado como concepto (iterative-refinement.md:253) |
 
-1. **`guide/ai-ecosystem.md` ligne ~2064** (section Packmind Related Resources): Ajouter context-evaluator à côté de coding-agents-matrix. 3-5 lignes max.
-2. **`machine-readable/reference.yaml`**: Ajouter entrée `context_evaluator` pointant vers ai-ecosystem.md
-3. **Ne PAS créer de section dédiée** à 8 stars et v0.3.0
-4. **Optionnel**: Lien depuis section maintenance CLAUDE.md vers ai-ecosystem pour les curieux
+---
 
-**Priorité**: Basse (intégrer quand opportun)
+## Recomendaciones
+
+**Acción**: Integrar como mención ligera (no una sección dedicada)
+
+1. **`guide/ai-ecosystem.md` línea ~2064** (sección Packmind Related Resources): Agregar context-evaluator junto a coding-agents-matrix. 3-5 líneas máximo.
+2. **`machine-readable/reference.yaml`**: Agregar entrada `context_evaluator` apuntando a ai-ecosystem.md
+3. **NO crear una sección dedicada** con 8 stars y v0.3.0
+4. **Opcional**: Enlace desde la sección mantenimiento CLAUDE.md hacia ai-ecosystem para los curiosos
+
+**Prioridad**: Baja (integrar cuando sea oportuno)
 
 ---
 
 ## Challenge (technical-writer)
 
-- **Score ajusté**: 3/5 confirmé, justification retravaillée
-- **Points manqués**: Les 17 critères concrets (le vrai trésor), le modèle de scoring, le dogfooding potentiel sur notre propre CLAUDE.md
-- **Risques de non-intégration**: Quasi nuls. 8 stars = personne ne reprochera l'absence. Le risque inverse (contenu mort si outil abandonné) est plus réel.
-- **Vraie valeur ajoutée**: Les critères formels d'évaluation, pas l'outil lui-même
-- **Suggestion pertinente**: Faire tourner l'outil sur notre propre CLAUDE.md pour data factuelle
+- **Puntuación ajustada**: 3/5 confirmada, justificación retrabajada
+- **Puntos omitidos**: Los 17 criterios concretos (el verdadero tesoro), el modelo de scoring, el dogfooding potencial en nuestro propio CLAUDE.md
+- **Riesgos de no integración**: Casi nulos. 8 stars = nadie reprochará la ausencia. El riesgo inverso (contenido muerto si la herramienta se abandona) es más real.
+- **Verdadero valor agregado**: Los criterios formales de evaluación, no la herramienta en sí
+- **Sugerencia pertinente**: Ejecutar la herramienta en nuestro propio CLAUDE.md para obtener datos factuales
 
 ---
 
 ## Fact-Check
 
-| Affirmation | Vérifiée | Source |
-|-------------|----------|--------|
-| Open-source Apache-2.0 | OK | GitHub repo confirmé |
-| Par Packmind (Cédric Teyton) | OK | GitHub + ai-ecosystem.md:2012 déjà référencé |
-| 17 évaluateurs (13+4) | OK | Page web + README GitHub |
-| Supporte Claude Code, Cursor, Copilot, OpenCode, Codex | OK | Page web |
-| v0.3.0, release 23 fev 2026 | OK | GitHub releases |
-| 8 stars, 2 contributeurs | OK | GitHub repo (au 25 fev 2026) |
-| Gratuit ($0) | OK | Page web |
-| "An AI coding agent is only as smart as the last time your context was reviewed" | Claim marketing, non vérifiable | N/A |
+| Afirmación | Verificada | Fuente |
+|------------|-----------|--------|
+| Open-source Apache-2.0 | OK | Repo de GitHub confirmado |
+| De Packmind (Cédric Teyton) | OK | GitHub + ai-ecosystem.md:2012 ya referenciado |
+| 17 evaluadores (13+4) | OK | Página web + README de GitHub |
+| Soporta Claude Code, Cursor, Copilot, OpenCode, Codex | OK | Página web |
+| v0.3.0, release 23 feb 2026 | OK | Releases de GitHub |
+| 8 stars, 2 contribuidores | OK | Repo de GitHub (al 25 feb 2026) |
+| Gratuito ($0) | OK | Página web |
+| "An AI coding agent is only as smart as the last time your context was reviewed" | Afirmación de marketing, no verificable | N/A |
 
-**Perplexity**: Aucun résultat spécifique trouvé sur context-evaluator.ai. Outil trop récent/niche pour avoir de la couverture presse.
+**Perplexity**: Ningún resultado específico encontrado sobre context-evaluator.ai. Herramienta demasiado reciente/nicho para tener cobertura de prensa.
 
-**Corrections**: Aucune hallucination détectée. Le texte LinkedIn est fidèle aux faits du repo.
+**Correcciones**: Ninguna alucinación detectada. El texto de LinkedIn es fiel a los hechos del repositorio.
 
 ---
 
-## Decision finale
+## Decisión final
 
-- **Score final**: 3/5
-- **Action**: Intégrer comme mention dans ai-ecosystem.md section Packmind + entrée reference.yaml
-- **Confiance**: Haute (facts vérifiés, repo existe, même auteur que ressource déjà intégrée)
+- **Puntuación final**: 3/5
+- **Acción**: Integrar como mención en ai-ecosystem.md sección Packmind + entrada reference.yaml
+- **Confianza**: Alta (hechos verificados, repo existe, mismo autor que recurso ya integrado)

@@ -1,103 +1,103 @@
 ---
 name: cyber-defense-team
-description: Orchestrate a 4-agent cyber defense pipeline to analyze log files for threats. Spawns log-ingestor → anomaly-detector → risk-classifier → threat-reporter as parallel-then-sequential agents. Produces a Markdown incident report.
+description: Orquesta un pipeline de ciberdefensa de 4 agentes para analizar archivos de log en busca de amenazas. Genera log-ingestor → anomaly-detector → risk-classifier → threat-reporter como agentes paralelos-luego-secuenciales. Produce un reporte de incidentes en Markdown.
 version: 1.0.0
 usage: /cyber-defense-team [log-file-path]
 args:
   - name: log_path
-    description: Path to the log file to analyze (or paste log content directly)
+    description: Ruta al archivo de log a analizar (o pega el contenido del log directamente)
     required: true
 ---
 
-# Cyber Defense Team Skill
+# Skill del Equipo de Ciberdefensa
 
-Orchestrate a 4-agent pipeline that analyzes log files for security threats and produces an incident report.
+Orquesta un pipeline de 4 agentes que analiza archivos de log en busca de amenazas de seguridad y produce un reporte de incidentes.
 
-## Pipeline Architecture
+## Arquitectura del Pipeline
 
 ```
-[You] → Team Lead (this skill)
+[Tú] → Team Lead (este skill)
            │
            ├─[1]─→ log-ingestor    (haiku)  → cyber-defense-events.json
            │
            ├─[2]─→ anomaly-detector (sonnet) → cyber-defense-anomalies.json
-           │                                    (reads events.json)
+           │                                    (lee events.json)
            ├─[3]─→ risk-classifier  (sonnet) → cyber-defense-risk.json
-           │                                    (reads anomalies.json)
+           │                                    (lee anomalies.json)
            └─[4]─→ threat-reporter  (sonnet) → cyber-defense-report.md
-                                               (reads all 3 JSON files)
+                                               (lee los 3 archivos JSON)
 ```
 
-Stages 2 and 3 are sequential (each depends on previous output). Stage 4 runs after all data is ready.
+Las etapas 2 y 3 son secuenciales (cada una depende de la salida anterior). La etapa 4 se ejecuta después de que todos los datos estén listos.
 
-## Execution Steps
+## Pasos de Ejecución
 
-### Step 1 — Validate Input
+### Paso 1 — Validar Entrada
 
-Check that the log file exists (or that log content was provided inline). If the path doesn't exist, tell the user immediately — don't proceed.
+Verifica que el archivo de log exista (o que se proporcionó contenido del log en línea). Si la ruta no existe, informa al usuario inmediatamente — no procedas.
 
-### Step 2 — Spawn Log Ingestor
+### Paso 2 — Generar Log Ingestor
 
-Use the Agent tool to spawn the `log-ingestor` agent:
+Usa la herramienta Agent para generar el agente `log-ingestor`:
 
 ```
 Task: Parse the log file at [log_path] and write structured events to cyber-defense-events.json.
 Log path: [log_path]
 ```
 
-Wait for completion. Confirm `cyber-defense-events.json` was created.
+Espera a que termine. Confirma que se creó `cyber-defense-events.json`.
 
-### Step 3 — Spawn Anomaly Detector
+### Paso 3 — Generar Detector de Anomalías
 
-Use the Agent tool to spawn the `anomaly-detector` agent:
+Usa la herramienta Agent para generar el agente `anomaly-detector`:
 
 ```
 Task: Read cyber-defense-events.json and detect anomalies. Write results to cyber-defense-anomalies.json.
 ```
 
-Wait for completion. If `anomalies_found: 0`, skip to Step 5 (reporter still runs).
+Espera a que termine. Si `anomalies_found: 0`, salta al Paso 5 (el reportero aún se ejecuta).
 
-### Step 4 — Spawn Risk Classifier
+### Paso 4 — Generar Clasificador de Riesgo
 
-Use the Agent tool to spawn the `risk-classifier` agent:
+Usa la herramienta Agent para generar el agente `risk-classifier`:
 
 ```
 Task: Read cyber-defense-anomalies.json and classify overall risk. Write result to cyber-defense-risk.json.
 ```
 
-### Step 5 — Spawn Threat Reporter
+### Paso 5 — Generar Reportero de Amenazas
 
-Use the Agent tool to spawn the `threat-reporter` agent:
+Usa la herramienta Agent para generar el agente `threat-reporter`:
 
 ```
 Task: Read cyber-defense-events.json, cyber-defense-anomalies.json, and cyber-defense-risk.json. Generate a complete incident report and save it to cyber-defense-report.md.
 ```
 
-### Step 6 — Summarize for User
+### Paso 6 — Resumir para el Usuario
 
-Read `cyber-defense-risk.json` and present:
+Lee `cyber-defense-risk.json` y presenta:
 
 ```
-✅ Analysis complete
+✅ Análisis completo
 
-Risk Level : HIGH
-Score      : 74/100
-Threats    : 2 anomalies detected
-Report     : cyber-defense-report.md
+Nivel de Riesgo : HIGH
+Puntuación      : 74/100
+Amenazas        : 2 anomalías detectadas
+Reporte         : cyber-defense-report.md
 
-Primary threat: Brute force attack from 192.168.1.105
-Immediate action required: [first recommended_action]
+Amenaza principal: Ataque de fuerza bruta desde 192.168.1.105
+Acción inmediata requerida: [primera recommended_action]
 ```
 
-## Error Handling
+## Manejo de Errores
 
-- Agent fails at step 2: Tell user, stop pipeline, show raw error.
-- Agent fails at step 3+: Show partial results, note which stage failed.
-- Log file not found: "File [path] not found. Provide a valid path or paste log content."
+- El agente falla en el paso 2: Informa al usuario, detiene el pipeline, muestra el error bruto.
+- El agente falla en el paso 3+: Muestra resultados parciales, indica qué etapa falló.
+- Archivo de log no encontrado: "Archivo [path] no encontrado. Proporciona una ruta válida o pega el contenido del log."
 
-## Cost Estimate
+## Estimación de Costos
 
-| Stage | Model | Typical tokens |
+| Etapa | Modelo | Tokens típicos |
 |-------|-------|----------------|
 | log-ingestor | haiku | ~2K |
 | anomaly-detector | sonnet | ~3K |
@@ -105,9 +105,9 @@ Immediate action required: [first recommended_action]
 | threat-reporter | sonnet | ~3K |
 | **Total** | | **~10K** |
 
-For large log files (>10K lines), log-ingestor may use up to 20K tokens.
+Para archivos de log grandes (>10K líneas), log-ingestor puede usar hasta 20K tokens.
 
-## Example Usage
+## Ejemplo de Uso
 
 ```
 /cyber-defense-team /var/log/nginx/access.log

@@ -1,47 +1,47 @@
 ---
 name: costs
-description: Open ccboard costs analysis tab
+description: Abrir pestaña de análisis de costos de ccboard
 category: analytics
 ---
 
-# Costs Analysis Command
+# Comando de Análisis de Costos
 
-Launch ccboard and jump directly to the costs tracking and analytics tab.
+Inicia ccboard y salta directamente a la pestaña de seguimiento y análisis de costos.
 
-## Features
+## Características
 
-- **3 Views**:
-  - Overview: Total costs and breakdown
-  - By Model: Cost per AI model (Opus, Sonnet, Haiku)
-  - Daily Trend: Cost evolution over time
+- **3 Vistas**:
+  - Resumen: Costos totales y desglose
+  - Por Modelo: Costo por modelo de IA (Opus, Sonnet, Haiku)
+  - Tendencia Diaria: Evolución de costos a lo largo del tiempo
 
-- **Token Breakdown**:
-  - Input tokens (prompt)
-  - Output tokens (generation)
-  - Cache read tokens (reused)
-  - Cache write tokens (stored)
+- **Desglose de Tokens**:
+  - Tokens de entrada (prompt)
+  - Tokens de salida (generación)
+  - Tokens de lectura de caché (reutilizados)
+  - Tokens de escritura de caché (almacenados)
 
-- **Pricing**: Automatic calculation based on 2024 Anthropic rates
+- **Precios**: Cálculo automático basado en tarifas de Anthropic 2024
 
-## Usage
+## Uso
 
 ```bash
-# Open costs tab directly
+# Abrir pestaña de costos directamente
 /costs
 
-# Alternative: run with tab argument
+# Alternativa: ejecutar con argumento de pestaña
 ccboard --tab costs
 ```
 
-## Costs Tab Navigation
+## Navegación de la Pestaña de Costos
 
-- `1` : Overview view
-- `2` : By Model view
-- `3` : Daily Trend view
-- `Tab` : Switch between views
-- `↑/↓` : Scroll through data
+- `1` : Vista de resumen
+- `2` : Vista por modelo
+- `3` : Vista de tendencia diaria
+- `Tab` : Alternar entre vistas
+- `↑/↓` : Desplazarse por los datos
 
-## Example Output
+## Ejemplo de Salida
 
 ```
 Total Tokens: 17.32M
@@ -59,26 +59,26 @@ Token Distribution:
 - Cache Write: 1.04B  (1%)
 ```
 
-## Requirements
+## Requisitos
 
-ccboard must be installed. Run `/ccboard-install` if needed.
+ccboard debe estar instalado. Ejecuta `/ccboard-install` si es necesario.
 
-## Implementation
+## Implementación
 
 ```bash
 #!/bin/bash
 
-# Check if ccboard is installed
+# Verificar si ccboard está instalado
 if ! command -v ccboard &> /dev/null; then
-    echo "❌ ccboard is not installed"
-    echo "Run: /ccboard-install"
+    echo "❌ ccboard no está instalado"
+    echo "Ejecuta: /ccboard-install"
     exit 1
 fi
 
-# Launch ccboard with Costs tab (tab index 5, accessible with '6' key)
-# For now, launch and user presses '6'
+# Iniciar ccboard con pestaña de Costos (índice de pestaña 5, accesible con tecla '6')
+# Por ahora, se inicia y el usuario presiona '6'
 exec ccboard
 ```
 
-**Note**: Currently launches ccboard in dashboard view. Press `6` to access Costs tab.
-Future version will support `ccboard --tab costs` for direct access.
+**Nota**: Actualmente inicia ccboard en la vista de dashboard. Presiona `6` para acceder a la pestaña de Costos.
+Una versión futura soportará `ccboard --tab costs` para acceso directo.

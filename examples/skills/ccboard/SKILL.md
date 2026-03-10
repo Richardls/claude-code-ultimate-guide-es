@@ -1,398 +1,398 @@
 ---
 name: ccboard
-description: Comprehensive TUI/Web dashboard for Claude Code monitoring
+description: Dashboard integral TUI/Web para monitoreo de Claude Code
 version: 0.1.0
 category: monitoring
 keywords: [dashboard, tui, mcp, sessions, costs, analytics]
 tags: [dashboard, tui, monitoring, claude-code, costs]
 ---
 
-# ccboard - Claude Code Dashboard
+# ccboard - Dashboard de Claude Code
 
-Comprehensive TUI/Web dashboard for monitoring and managing your Claude Code usage.
+Dashboard integral TUI/Web para monitorear y administrar tu uso de Claude Code.
 
-## Overview
+## Descripción General
 
-ccboard provides a unified interface to visualize and explore all your Claude Code data:
+ccboard proporciona una interfaz unificada para visualizar y explorar todos tus datos de Claude Code:
 
-- **Sessions**: Browse all conversations across your projects
-- **Statistics**: Real-time token usage, cache hit rates, activity trends
-- **MCP Servers**: Monitor and manage Model Context Protocol servers
-- **Costs**: Track spending with detailed token breakdown and pricing
-- **Configuration**: View cascading settings (Global > Project > Local)
-- **Hooks**: Explore pre/post execution hooks and automation
-- **Agents**: Manage custom agents, commands, and skills
-- **History**: Search across all messages with full-text search
+- **Sesiones**: Navega todas las conversaciones de tus proyectos
+- **Estadísticas**: Uso de tokens en tiempo real, tasas de acierto de caché, tendencias de actividad
+- **Servidores MCP**: Monitorea y gestiona servidores de Model Context Protocol
+- **Costos**: Rastrea gastos con desglose detallado de tokens y precios
+- **Configuración**: Visualiza configuraciones en cascada (Global > Proyecto > Local)
+- **Hooks**: Explora hooks de ejecución pre/post y automatización
+- **Agentes**: Gestiona agentes personalizados, comandos y skills
+- **Historial**: Busca en todos los mensajes con búsqueda de texto completo
 
-## Installation
+## Instalación
 
-### Via Cargo (Recommended)
+### Vía Cargo (Recomendado)
 
 ```bash
-# Using Claude Code command
+# Usando comando de Claude Code
 /ccboard-install
 
-# Or manually
+# O manualmente
 cargo install ccboard
 ```
 
-### Requirements
+### Requisitos
 
-- Rust 1.70+ and Cargo
-- Claude Code installed (reads from `~/.claude/`)
+- Rust 1.70+ y Cargo
+- Claude Code instalado (lee desde `~/.claude/`)
 
-## Commands
+## Comandos
 
-| Command | Description | Shortcut |
+| Comando | Descripción | Atajo |
 |---------|-------------|----------|
-| `/dashboard` | Launch TUI dashboard | `ccboard` |
-| `/mcp-status` | Open MCP servers tab | Press `8` |
-| `/costs` | Open costs analysis | Press `6` |
-| `/sessions` | Browse sessions | Press `2` |
-| `/ccboard-web` | Launch web UI | `ccboard web` |
-| `/ccboard-install` | Install/update ccboard | - |
+| `/dashboard` | Iniciar dashboard TUI | `ccboard` |
+| `/mcp-status` | Abrir pestaña de servidores MCP | Presiona `8` |
+| `/costs` | Abrir análisis de costos | Presiona `6` |
+| `/sessions` | Explorar sesiones | Presiona `2` |
+| `/ccboard-web` | Iniciar interfaz web | `ccboard web` |
+| `/ccboard-install` | Instalar/actualizar ccboard | - |
 
-## Features
+## Características
 
-### 8 Interactive Tabs
+### 8 Pestañas Interactivas
 
-#### 1. Dashboard (Press `1`)
-- Token usage statistics
-- Session count
-- Messages sent
-- Cache hit ratio
-- MCP server count
-- 7-day activity sparkline
-- Top 5 models usage gauges
+#### 1. Dashboard (Presiona `1`)
+- Estadísticas de uso de tokens
+- Conteo de sesiones
+- Mensajes enviados
+- Ratio de acierto de caché
+- Conteo de servidores MCP
+- Sparkline de actividad de 7 días
+- Medidores de uso de los 5 modelos principales
 
-#### 2. Sessions (Press `2`)
-- Dual-pane: Project tree + Session list
-- Metadata: timestamps, duration, tokens, models
-- Search: Filter by project, message, or model (press `/`)
-- File operations: `e` to edit JSONL, `o` to reveal in finder
+#### 2. Sesiones (Presiona `2`)
+- Panel dual: Árbol de proyectos + Lista de sesiones
+- Metadatos: marcas de tiempo, duración, tokens, modelos
+- Búsqueda: Filtrar por proyecto, mensaje o modelo (presiona `/`)
+- Operaciones de archivo: `e` para editar JSONL, `o` para revelar en el explorador
 
-#### 3. Config (Press `3`)
-- 4-column cascading view: Global | Project | Local | Merged
-- Settings inheritance visualization
-- MCP servers configuration
-- Rules (CLAUDE.md) preview
-- Permissions, hooks, environment variables
-- Edit config with `e` key
+#### 3. Configuración (Presiona `3`)
+- Vista en cascada de 4 columnas: Global | Proyecto | Local | Fusionada
+- Visualización de herencia de configuración
+- Configuración de servidores MCP
+- Vista previa de reglas (CLAUDE.md)
+- Permisos, hooks, variables de entorno
+- Editar configuración con tecla `e`
 
-#### 4. Hooks (Press `4`)
-- Event-based hook browsing (PreToolUse, UserPromptSubmit)
-- Hook bash script preview
-- Match patterns and conditions
-- File path tracking for easy editing
+#### 4. Hooks (Presiona `4`)
+- Navegación de hooks basada en eventos (PreToolUse, UserPromptSubmit)
+- Vista previa de scripts bash de hooks
+- Patrones de coincidencia y condiciones
+- Seguimiento de rutas de archivo para edición fácil
 
-#### 5. Agents (Press `5`)
-- 3 sub-tabs: Agents (12) | / Commands (5) | ★ Skills (0)
-- Frontmatter metadata extraction
-- File preview and editing
-- Recursive directory scanning
+#### 5. Agentes (Presiona `5`)
+- 3 sub-pestañas: Agentes (12) | / Comandos (5) | ★ Skills (0)
+- Extracción de metadatos del frontmatter
+- Vista previa y edición de archivos
+- Escaneo recursivo de directorios
 
-#### 6. Costs (Press `6`)
-- 3 views: Overview | By Model | Daily Trend
-- Token breakdown: input, output, cache read/write
-- Pricing: total estimated costs
-- Model distribution breakdown
+#### 6. Costos (Presiona `6`)
+- 3 vistas: Resumen | Por Modelo | Tendencia Diaria
+- Desglose de tokens: entrada, salida, lectura de caché/escritura de caché
+- Precios: costos estimados totales
+- Desglose de distribución por modelo
 
-#### 7. History (Press `7`)
-- Full-text search across all sessions
-- Activity by hour histogram (24h)
-- 7-day sparkline
-- All messages searchable
+#### 7. Historial (Presiona `7`)
+- Búsqueda de texto completo en todas las sesiones
+- Histograma de actividad por hora (24h)
+- Sparkline de 7 días
+- Todos los mensajes son buscables
 
-#### 8. MCP (Press `8`) **NEW**
-- Dual-pane: Server list (35%) | Details (65%)
-- Live status detection: ● Running, ○ Stopped, ? Unknown
-- Full server details: command, args, environment vars
-- Quick actions: `e` edit config, `o` reveal file, `r` refresh status
+#### 8. MCP (Presiona `8`) **NUEVO**
+- Panel dual: Lista de servidores (35%) | Detalles (65%)
+- Detección de estado en vivo: ● Ejecutándose, ○ Detenido, ? Desconocido
+- Detalles completos del servidor: comando, argumentos, variables de entorno
+- Acciones rápidas: `e` editar configuración, `o` revelar archivo, `r` refrescar estado
 
-### Navigation
+### Navegación
 
-**Global Keys**:
-- `1-8` : Jump to tab
-- `Tab` / `Shift+Tab` : Navigate tabs
-- `q` : Quit
-- `F5` : Refresh data
+**Teclas Globales**:
+- `1-8` : Ir a pestaña
+- `Tab` / `Shift+Tab` : Navegar pestañas
+- `q` : Salir
+- `F5` : Refrescar datos
 
-**Vim-style**:
-- `h/j/k/l` : Navigate (left/down/up/right)
-- `←/→/↑/↓` : Arrow alternatives
+**Estilo Vim**:
+- `h/j/k/l` : Navegar (izquierda/abajo/arriba/derecha)
+- `←/→/↑/↓` : Alternativas con flechas
 
-**Common Actions**:
-- `Enter` : View details / Focus pane
-- `e` : Edit file in $EDITOR
-- `o` : Reveal file in finder
-- `/` : Search (in Sessions/History tabs)
-- `Esc` : Close popup / Cancel
+**Acciones Comunes**:
+- `Enter` : Ver detalles / Enfocar panel
+- `e` : Editar archivo en $EDITOR
+- `o` : Revelar archivo en el explorador
+- `/` : Buscar (en pestañas Sesiones/Historial)
+- `Esc` : Cerrar popup / Cancelar
 
-### Real-time Monitoring
+### Monitoreo en Tiempo Real
 
-ccboard includes a file watcher that monitors `~/.claude/` for changes:
+ccboard incluye un observador de archivos que monitorea `~/.claude/` para detectar cambios:
 
-- **Stats updates**: Live refresh when `stats-cache.json` changes
-- **Session updates**: New sessions appear automatically
-- **Config updates**: Settings changes reflected in UI
-- **500ms debounce**: Prevents excessive updates
+- **Actualizaciones de estadísticas**: Refresco en vivo cuando `stats-cache.json` cambia
+- **Actualizaciones de sesiones**: Las nuevas sesiones aparecen automáticamente
+- **Actualizaciones de configuración**: Los cambios de configuración se reflejan en la interfaz
+- **Debounce de 500ms**: Previene actualizaciones excesivas
 
-### File Editing
+### Edición de Archivos
 
-Press `e` on any item to open in your preferred editor:
+Presiona `e` en cualquier elemento para abrir en tu editor preferido:
 
-- Uses `$VISUAL` > `$EDITOR` > platform default (nano/notepad)
-- Supports: Sessions (JSONL), Config (JSON), Hooks (Shell), Agents (Markdown)
-- Terminal state preserved (alternate screen mode)
-- Cross-platform (macOS, Linux, Windows)
+- Usa `$VISUAL` > `$EDITOR` > predeterminado de plataforma (nano/notepad)
+- Soporta: Sesiones (JSONL), Configuración (JSON), Hooks (Shell), Agentes (Markdown)
+- Estado del terminal preservado (modo de pantalla alternativa)
+- Multiplataforma (macOS, Linux, Windows)
 
-### MCP Server Management
+### Gestión de Servidores MCP
 
-The MCP tab provides comprehensive server monitoring:
+La pestaña MCP proporciona monitoreo integral de servidores:
 
-**Status Detection** (Unix):
-- Checks running processes via `ps aux`
-- Extracts package name from command
-- Displays PID when running
-- Windows shows "Unknown" status
+**Detección de Estado** (Unix):
+- Verifica procesos en ejecución vía `ps aux`
+- Extrae nombre del paquete del comando
+- Muestra PID cuando está en ejecución
+- Windows muestra estado "Desconocido"
 
-**Server Details**:
-- Full command and arguments
-- Environment variables with values
-- Config file path (`~/.claude/claude_desktop_config.json`)
-- Quick edit/reveal actions
+**Detalles del Servidor**:
+- Comando completo y argumentos
+- Variables de entorno con valores
+- Ruta del archivo de configuración (`~/.claude/claude_desktop_config.json`)
+- Acciones rápidas de edición/revelación
 
-**Navigation**:
-- `h/l` or `←/→` : Switch between list and details
-- `j/k` or `↑/↓` : Select server
-- `Enter` : Focus detail pane
-- `e` : Edit MCP config
-- `o` : Reveal config in finder
-- `r` : Refresh server status
+**Navegación**:
+- `h/l` o `←/→` : Alternar entre lista y detalles
+- `j/k` o `↑/↓` : Seleccionar servidor
+- `Enter` : Enfocar panel de detalles
+- `e` : Editar configuración MCP
+- `o` : Revelar configuración en el explorador
+- `r` : Refrescar estado del servidor
 
-## Usage Examples
+## Ejemplos de Uso
 
-### Daily Monitoring
+### Monitoreo Diario
 
 ```bash
-# Launch dashboard
+# Iniciar dashboard
 /dashboard
 
-# Check activity and costs
-# Press '1' for overview
-# Press '6' for costs breakdown
-# Press '7' for recent history
+# Verificar actividad y costos
+# Presiona '1' para resumen
+# Presiona '6' para desglose de costos
+# Presiona '7' para historial reciente
 ```
 
-### MCP Troubleshooting
+### Solución de Problemas MCP
 
 ```bash
-# Open MCP tab
+# Abrir pestaña MCP
 /mcp-status
 
-# Or: ccboard then press '8'
+# O: ccboard y luego presiona '8'
 
-# Check server status (● green = running)
-# Press 'e' to edit config if needed
-# Press 'r' to refresh status after changes
+# Verificar estado del servidor (● verde = ejecutándose)
+# Presiona 'e' para editar configuración si es necesario
+# Presiona 'r' para refrescar estado después de cambios
 ```
 
-### Session Analysis
+### Análisis de Sesiones
 
 ```bash
-# Browse sessions
+# Explorar sesiones
 /sessions
 
-# Press '/' to search
-# Filter by project: /my-project
-# Filter by model: /opus
-# Press 'e' on session to view full JSONL
+# Presiona '/' para buscar
+# Filtrar por proyecto: /my-project
+# Filtrar por modelo: /opus
+# Presiona 'e' en la sesión para ver el JSONL completo
 ```
 
-### Cost Tracking
+### Seguimiento de Costos
 
 ```bash
-# View costs
+# Ver costos
 /costs
 
-# Press '1' for overview
-# Press '2' for breakdown by model
-# Press '3' for daily trend
+# Presiona '1' para resumen
+# Presiona '2' para desglose por modelo
+# Presiona '3' para tendencia diaria
 
-# Identify expensive sessions
-# Track cache efficiency (99.9% hit rate)
+# Identificar sesiones costosas
+# Rastrear eficiencia del caché (99.9% de tasa de acierto)
 ```
 
-## Web Interface
+## Interfaz Web
 
-Launch browser-based interface for remote monitoring:
+Inicia la interfaz basada en navegador para monitoreo remoto:
 
 ```bash
-# Launch web UI
+# Iniciar interfaz web
 /ccboard-web
 
-# Or with custom port
+# O con puerto personalizado
 ccboard web --port 8080
 
-# Access at http://localhost:3333
+# Acceder en http://localhost:3333
 ```
 
-**Features**:
-- Same data as TUI (shared backend)
-- Server-Sent Events (SSE) for live updates
-- Responsive design (desktop/tablet/mobile)
-- Concurrent multi-user access
+**Características**:
+- Mismos datos que TUI (backend compartido)
+- Server-Sent Events (SSE) para actualizaciones en vivo
+- Diseño responsivo (escritorio/tablet/móvil)
+- Acceso concurrente multi-usuario
 
-**Run both simultaneously**:
+**Ejecutar ambos simultáneamente**:
 ```bash
 ccboard both --port 3333
 ```
 
-## Architecture
+## Arquitectura
 
-ccboard is a single Rust binary with dual frontends:
+ccboard es un binario único de Rust con frontends duales:
 
 ```
 ccboard/
-├── ccboard-core/      # Parsers, models, data store, watcher
-├── ccboard-tui/       # Ratatui frontend (8 tabs)
-└── ccboard-web/       # Axum + Leptos frontend
+├── ccboard-core/      # Parsers, modelos, almacén de datos, observador
+├── ccboard-tui/       # Frontend Ratatui (8 pestañas)
+└── ccboard-web/       # Frontend Axum + Leptos
 ```
 
-**Data Sources**:
-- `~/.claude/stats-cache.json` - Statistics
-- `~/.claude/claude_desktop_config.json` - MCP config
-- `~/.claude/projects/*/` - Session JSONL files
-- `~/.claude/settings.json` - Global settings
-- `.claude/settings.json` - Project settings
-- `.claude/settings.local.json` - Local overrides
-- `.claude/CLAUDE.md` - Rules and behavior
+**Fuentes de Datos**:
+- `~/.claude/stats-cache.json` - Estadísticas
+- `~/.claude/claude_desktop_config.json` - Configuración de MCP
+- `~/.claude/projects/*/` - Archivos JSONL de sesiones
+- `~/.claude/settings.json` - Configuración global
+- `.claude/settings.json` - Configuración del proyecto
+- `.claude/settings.local.json` - Sobrecargas locales
+- `.claude/CLAUDE.md` - Reglas y comportamiento
 
-## Troubleshooting
+## Solución de Problemas
 
-### ccboard not found
+### ccboard no encontrado
 
 ```bash
-# Check installation
+# Verificar instalación
 which ccboard
 
-# Install if needed
+# Instalar si es necesario
 /ccboard-install
 ```
 
-### No data visible
+### No se ven datos
 
 ```bash
-# Verify Claude Code is installed
+# Verificar que Claude Code está instalado
 ls ~/.claude/
 
-# Check stats file exists
+# Verificar que existe el archivo de estadísticas
 cat ~/.claude/stats-cache.json
 
-# Run with specific project
+# Ejecutar con proyecto específico
 ccboard --project ~/path/to/project
 ```
 
-### MCP status shows "Unknown"
+### Estado MCP muestra "Desconocido"
 
-- Status detection requires Unix (macOS/Linux)
-- Windows shows "Unknown" by default
-- Check if server process is actually running: `ps aux | grep <server-name>`
+- La detección de estado requiere Unix (macOS/Linux)
+- Windows muestra "Desconocido" por defecto
+- Verifica si el proceso del servidor está realmente ejecutándose: `ps aux | grep <server-name>`
 
-### File watcher not working
+### El observador de archivos no funciona
 
-- Ensure `notify` crate supports your platform
-- Check file permissions on `~/.claude/`
-- Restart ccboard if file system events missed
+- Asegúrate de que el crate `notify` soporte tu plataforma
+- Verifica permisos de archivo en `~/.claude/`
+- Reinicia ccboard si se pierden eventos del sistema de archivos
 
-## Advanced Usage
+## Uso Avanzado
 
-### Command-line Options
+### Opciones de Línea de Comandos
 
 ```bash
-ccboard --help              # Show all options
-ccboard --claude-home PATH  # Custom Claude directory
-ccboard --project PATH      # Specific project
-ccboard stats               # Print stats and exit
-ccboard web --port 8080     # Web UI on port 8080
-ccboard both                # TUI + Web simultaneously
+ccboard --help              # Mostrar todas las opciones
+ccboard --claude-home PATH  # Directorio Claude personalizado
+ccboard --project PATH      # Proyecto específico
+ccboard stats               # Imprimir estadísticas y salir
+ccboard web --port 8080     # Interfaz web en puerto 8080
+ccboard both                # TUI + Web simultáneamente
 ```
 
-### Environment Variables
+### Variables de Entorno
 
 ```bash
-# Editor preference
+# Preferencia de editor
 export EDITOR=vim
 export VISUAL=code
 
-# Custom Claude home
+# Directorio Claude personalizado
 export CLAUDE_HOME=~/custom/.claude
 ```
 
-### Integration with Claude Code
+### Integración con Claude Code
 
-ccboard reads **read-only** from Claude Code directories:
+ccboard lee **solo lectura** de los directorios de Claude Code:
 
-- Non-invasive monitoring
-- No modifications to Claude data
-- Safe to run concurrently with Claude Code
-- File watcher detects changes in real-time
+- Monitoreo no invasivo
+- Sin modificaciones a los datos de Claude
+- Seguro para ejecutar concurrentemente con Claude Code
+- El observador de archivos detecta cambios en tiempo real
 
-## Performance
+## Rendimiento
 
-- **Binary size**: 2.4MB (release build)
-- **Initial load**: <2s for 1,000+ sessions
-- **Memory**: ~50MB typical usage
-- **CPU**: <5% during monitoring
-- **Lazy loading**: Session content loaded on-demand
+- **Tamaño del binario**: 2.4MB (build de release)
+- **Carga inicial**: <2s para 1,000+ sesiones
+- **Memoria**: ~50MB de uso típico
+- **CPU**: <5% durante monitoreo
+- **Carga diferida**: Contenido de sesiones cargado bajo demanda
 
-## Limitations
+## Limitaciones
 
-Current version (0.1.0):
+Versión actual (0.1.0):
 
-- **Read-only**: No write operations to Claude data
-- **MCP status**: Unix only (Windows shows "Unknown")
-- **Web UI**: In development (TUI is primary interface)
-- **Search**: Basic substring matching (no fuzzy search yet)
+- **Solo lectura**: Sin operaciones de escritura a datos de Claude
+- **Estado MCP**: Solo Unix (Windows muestra "Desconocido")
+- **Interfaz Web**: En desarrollo (TUI es la interfaz principal)
+- **Búsqueda**: Coincidencia básica de subcadenas (sin búsqueda difusa aún)
 
-Future roadmap:
+Hoja de ruta futura:
 
-- Enhanced MCP server management (start/stop)
-- MCP protocol health checks
-- Export reports (PDF, JSON, CSV)
-- Config editing (write settings.json)
-- Session resume integration
-- Enhanced search with fuzzy matching
+- Gestión mejorada de servidores MCP (iniciar/detener)
+- Verificaciones de salud del protocolo MCP
+- Exportar reportes (PDF, JSON, CSV)
+- Edición de configuración (escribir settings.json)
+- Integración de reanudación de sesiones
+- Búsqueda mejorada con coincidencia difusa
 
-## Contributing
+## Contribuir
 
-ccboard is open source (MIT OR Apache-2.0).
+ccboard es código abierto (MIT OR Apache-2.0).
 
-Repository: https://github.com/{OWNER}/ccboard
+Repositorio: https://github.com/{OWNER}/ccboard
 
-Contributions welcome:
-- Bug reports and feature requests
-- Pull requests for new features
-- Documentation improvements
-- Platform-specific testing (Windows, Linux)
+Contribuciones bienvenidas:
+- Reportes de bugs y solicitudes de funcionalidades
+- Pull requests para nuevas funcionalidades
+- Mejoras de documentación
+- Pruebas específicas de plataforma (Windows, Linux)
 
-## Credits
+## Créditos
 
-Built with:
-- [Ratatui](https://ratatui.rs/) - Terminal UI framework
-- [Axum](https://github.com/tokio-rs/axum) - Web framework
-- [Leptos](https://leptos.dev/) - Reactive frontend
-- [Notify](https://github.com/notify-rs/notify) - File watcher
-- [Serde](https://serde.rs/) - Serialization
+Construido con:
+- [Ratatui](https://ratatui.rs/) - Framework de interfaz de terminal
+- [Axum](https://github.com/tokio-rs/axum) - Framework web
+- [Leptos](https://leptos.dev/) - Frontend reactivo
+- [Notify](https://github.com/notify-rs/notify) - Observador de archivos
+- [Serde](https://serde.rs/) - Serialización
 
-## License
+## Licencia
 
 MIT OR Apache-2.0
 
 ---
 
-**Questions?**
+**¿Preguntas?**
 
 - GitHub Issues: https://github.com/{OWNER}/ccboard/issues
-- Documentation: https://github.com/{OWNER}/ccboard
+- Documentación: https://github.com/{OWNER}/ccboard
 - Claude Code: https://claude.ai/code

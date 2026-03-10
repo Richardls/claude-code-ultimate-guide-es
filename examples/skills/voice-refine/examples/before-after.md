@@ -1,18 +1,18 @@
 ---
-title: "Voice Refine - Before/After Examples"
-description: "Real-world examples of verbose voice input transformed into structured prompts"
+title: "Voice Refine - Ejemplos Antes/Después"
+description: "Ejemplos del mundo real de entrada de voz verbosa transformada en prompts estructurados"
 tags: [reference, tts, skill]
 ---
 
-# Voice Refine - Before/After Examples
+# Voice Refine - Ejemplos Antes/Después
 
-Real-world transformations from verbose voice input to structured prompts.
+Transformaciones del mundo real de entrada de voz verbosa a prompts estructurados.
 
 ---
 
-## Example 1: React Table Component (French)
+## Ejemplo 1: Componente de Tabla React (Francés)
 
-### Before (147 words)
+### Antes (147 palabras)
 
 > Alors euh j'aimerais que tu m'aides à faire un truc, en fait j'ai une API
 > qui renvoie des données utilisateurs et je voudrais les afficher dans un
@@ -24,7 +24,7 @@ Real-world transformations from verbose voice input to structured prompts.
 > faudrait l'utiliser aussi, et puis j'imagine qu'il faut un état de
 > chargement aussi quand les données arrivent...
 
-### After (45 words)
+### Después (45 palabras)
 
 ```markdown
 ## Contexte
@@ -43,13 +43,13 @@ Tableau utilisateurs avec pagination et tri
 Composant React + TypeScript
 ```
 
-**Ratio**: 3.3x compression
+**Ratio**: compresión 3.3x
 
 ---
 
-## Example 2: Authentication Flow (English)
+## Ejemplo 2: Flujo de Autenticación (Inglés)
 
-### Before (189 words)
+### Antes (189 palabras)
 
 > So I've been thinking about the authentication flow and like basically
 > what we need is something that handles both regular login and also
@@ -64,7 +64,7 @@ Composant React + TypeScript
 > kick them out, and I guess we need some kind of middleware to check
 > the auth status on protected routes, does that make sense?
 
-### After (52 words)
+### Después (52 palabras)
 
 ```markdown
 ## Context
@@ -83,13 +83,13 @@ Implement clean auth flow with credentials + OAuth (Google, GitHub)
 Auth module with middleware and hooks
 ```
 
-**Ratio**: 3.6x compression
+**Ratio**: compresión 3.6x
 
 ---
 
-## Example 3: Bug Report (Mixed)
+## Ejemplo 3: Reporte de Bug (Mixto)
 
-### Before (112 words)
+### Antes (112 palabras)
 
 > Hey so there's this weird bug, basically when users try to upload
 > an image that's like really big, you know like over 5MB or something,
@@ -100,7 +100,7 @@ Auth module with middleware and hooks
 > error message if the file is too big, oh and maybe we should also
 > add a progress bar so users know something is happening...
 
-### After (38 words)
+### Después (38 palabras)
 
 ```markdown
 ## Bug
@@ -115,13 +115,13 @@ Image upload hangs/times out for files >5MB, unhelpful error message
 Likely: upload component, API route
 ```
 
-**Ratio**: 2.9x compression
+**Ratio**: compresión 2.9x
 
 ---
 
-## Example 4: Feature Request (Detailed)
+## Ejemplo 4: Solicitud de Funcionalidad (Detallada)
 
-### Before (203 words)
+### Antes (203 palabras)
 
 > OK so product wants this new dashboard feature and basically the idea
 > is that we show some key metrics at the top, like total users and
@@ -138,7 +138,7 @@ Likely: upload component, API route
 > consistency, and this needs to be ready for the demo next week so
 > it's kind of urgent...
 
-### After (58 words)
+### Después (58 palabras)
 
 ```markdown
 ## Context
@@ -161,38 +161,38 @@ Metrics dashboard with KPIs + charts
 Dashboard page + components
 ```
 
-**Ratio**: 3.5x compression
+**Ratio**: compresión 3.5x
 
 ---
 
-## Compression Summary
+## Resumen de Compresión
 
-| Example | Before | After | Ratio | Info Retained |
-|---------|--------|-------|-------|---------------|
-| React Table | 147 | 45 | 3.3x | 100% |
-| Auth Flow | 189 | 52 | 3.6x | 100% |
-| Bug Report | 112 | 38 | 2.9x | 100% |
-| Feature Request | 203 | 58 | 3.5x | 100% |
-| **Average** | **163** | **48** | **3.3x** | **100%** |
+| Ejemplo | Antes | Después | Ratio | Info Retenida |
+|---------|-------|---------|-------|---------------|
+| Tabla React | 147 | 45 | 3.3x | 100% |
+| Flujo Auth | 189 | 52 | 3.6x | 100% |
+| Reporte de Bug | 112 | 38 | 2.9x | 100% |
+| Solicitud de Funcionalidad | 203 | 58 | 3.5x | 100% |
+| **Promedio** | **163** | **48** | **3.3x** | **100%** |
 
 ---
 
-## Patterns Identified
+## Patrones Identificados
 
-### Common Filler Phrases Removed
+### Frases de Relleno Comunes Eliminadas
 
 - "basically", "like", "you know", "I mean"
 - "kind of", "sort of", "I think", "I guess"
 - "so yeah", "that kind of thing", "or something"
 - "by the way", "oh and", "also"
 
-### Structure Mapping
+### Mapeo de Estructura
 
-| Voice Pattern | Structured Section |
-|---------------|-------------------|
-| "we're using X" | Context |
-| "I want to..." | Objective |
-| "it needs to..." | Constraints |
-| "probably should..." | Constraints (if technical) |
-| "deadline is..." | Constraints |
-| "output should be..." | Output |
+| Patrón de Voz | Sección Estructurada |
+|---------------|---------------------|
+| "we're using X" | Contexto |
+| "I want to..." | Objetivo |
+| "it needs to..." | Restricciones |
+| "probably should..." | Restricciones (si es técnico) |
+| "deadline is..." | Restricciones |
+| "output should be..." | Salida |

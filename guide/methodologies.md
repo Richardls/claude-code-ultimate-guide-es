@@ -1,128 +1,128 @@
 ---
-title: "Development Methodologies Reference"
-description: "Quick reference for 15 structured AI-assisted development methodologies including TDD, SDD, and BDD"
+title: "Referencia de metodologías de desarrollo"
+description: "Referencia rápida de 15 metodologías estructuradas de desarrollo asistido por AI, incluyendo TDD, SDD y BDD"
 tags: [reference, tdd, design-patterns, workflows]
 ---
 
-# Development Methodologies Reference
+# Referencia de metodologías de desarrollo
 
-> **Confidence**: Tier 2 — Validated by multiple production reports and official documentation.
+> **Confianza**: Nivel 2 — Validado por múltiples reportes de producción y documentación oficial.
 >
-> **Last updated**: February 2026
+> **Última actualización**: Febrero 2026
 
-This is a quick reference for 15 structured development methodologies that have emerged for AI-assisted development in 2025-2026. For hands-on practical workflows, see [workflows/](./workflows/).
-
----
-
-## Table of Contents
-
-1. [Decision Tree](#decision-tree-what-do-you-need)
-2. [The 15 Methodologies](#the-15-methodologies)
-3. [SDD Tools Reference](#sdd-tools-reference)
-4. [Writing Effective Specs](#writing-effective-specs)
-5. [Combination Patterns](#combination-patterns)
-6. [Sources](#sources)
+Esta es una referencia rápida de 15 metodologías estructuradas de desarrollo que han surgido para el desarrollo asistido por AI en 2025-2026. Para flujos de trabajo prácticos y manos a la obra, ver [workflows/](./workflows/).
 
 ---
 
-## Decision Tree: What Do You Need?
+## Tabla de contenidos
+
+1. [Árbol de decisión](#árbol-de-decisión-qué-necesitas)
+2. [Las 15 metodologías](#las-15-metodologías)
+3. [Referencia de herramientas SDD](#referencia-de-herramientas-sdd)
+4. [Escribir specs efectivas](#escribir-specs-efectivas)
+5. [Patrones de combinación](#patrones-de-combinación)
+6. [Fuentes](#fuentes)
+
+---
+
+## Árbol de decisión: ¿Qué necesitas?
 
 ```
-┌─ "I want quality code" ────────────→ workflows/tdd-with-claude.md
+┌─ "Quiero código de calidad" ──────────→ workflows/tdd-with-claude.md
 │
-├─ "I want to spec before code" ─────→ workflows/spec-first.md
+├─ "Quiero especificar antes de codear" ─→ workflows/spec-first.md
 │
-├─ "I need to plan architecture" ────→ workflows/plan-driven.md
+├─ "Necesito planificar arquitectura" ──→ workflows/plan-driven.md
 │
-├─ "I'm iterating on something" ─────→ workflows/iterative-refinement.md
+├─ "Estoy iterando sobre algo" ─────────→ workflows/iterative-refinement.md
 │
-└─ "I need methodology theory" ──────→ Continue reading below
+└─ "Necesito teoría de metodologías" ───→ Sigue leyendo abajo
 ```
 
 ---
 
-## The 15 Methodologies
+## Las 15 metodologías
 
-Organized in a 6-tier pyramid from strategic orchestration down to optimization techniques.
+Organizadas en una pirámide de 6 niveles desde la orquestación estratégica hasta las técnicas de optimización.
 
-### Tier 1: Strategic Orchestration
+### Nivel 1: Orquestación estratégica
 
-| Name | What | Best For | Claude Fit |
-|------|------|----------|------------|
-| **BMAD** | Multi-agent governance with constitution as guardrail | Enterprise 10+ teams, long-term projects | ⭐⭐ Niche but powerful |
-| **GSD** | Meta-prompting 6-phase workflow with fresh contexts per task | Solo devs, Claude Code CLI | ⭐⭐ Similar to patterns in guide |
+| Nombre | Qué es | Ideal para | Afinidad con Claude |
+|--------|--------|------------|---------------------|
+| **BMAD** | Gobernanza multi-agente con constitución como guardrail | Empresas con 10+ equipos, proyectos de largo plazo | ⭐⭐ Nicho pero poderoso |
+| **GSD** | Workflow de meta-prompting de 6 fases con contextos frescos por tarea | Desarrolladores solo, Claude Code CLI | ⭐⭐ Similar a patrones de la guía |
 
-**BMAD (Breakthrough Method for Agile AI-Driven Development)** inverts the traditional paradigm: documentation becomes the source of truth, not code. Uses specialized agents (Analyst, PM, Architect, Developer, QA) orchestrated with strict governance. *Note: BMAD's role-based agent naming reflects their methodology; see §9.17 Agent Anti-Patterns for scope-focused alternatives.*
+**BMAD (Breakthrough Method for Agile AI-Driven Development)** invierte el paradigma tradicional: la documentación se convierte en la fuente de verdad, no el código. Usa agentes especializados (Analyst, PM, Architect, Developer, QA) orquestados con gobernanza estricta. *Nota: La nomenclatura de agentes basada en roles de BMAD refleja su metodología; ver §9.17 Anti-patrones de agentes para alternativas enfocadas en alcance.*
 
-- **Key concept**: Constitution.md as strategic guardrail
-- **When to use**: Complex enterprise projects needing governance
-- **When to avoid**: Small teams, MVPs, rapid prototyping
+- **Concepto clave**: Constitution.md como guardrail estratégico
+- **Cuándo usar**: Proyectos empresariales complejos que necesitan gobernanza
+- **Cuándo evitar**: Equipos pequeños, MVPs, prototipado rápido
 
-**GSD (Get Shit Done)** addresses context rot through systematic 6-phase workflow (Initialize → Discuss → Plan → Execute → Verify → Complete) with fresh 200k-token contexts per task. Core concepts (multi-agent orchestration, fresh context management) overlap significantly with existing patterns like Ralph Loop, Gas Town, and BMAD. See [resource evaluation](../docs/resource-evaluations/gsd-evaluation.md) for detailed comparison.
+**GSD (Get Shit Done)** aborda la degradación de contexto mediante un workflow sistemático de 6 fases (Initialize → Discuss → Plan → Execute → Verify → Complete) con contextos frescos de 200k tokens por tarea. Los conceptos centrales (orquestación multi-agente, gestión de contexto fresco) se superponen significativamente con patrones existentes como Ralph Loop, Gas Town y BMAD. Ver [evaluación del recurso](../docs/resource-evaluations/gsd-evaluation.md) para una comparación detallada.
 
-> **Emerging**: [Ralph Inferno](https://github.com/sandstream/ralph-inferno) implements autonomous multi-persona workflows (Analyst→PM→UX→Architect→Business) with VM-based execution and self-correcting E2E loops. Experimental but interesting for "vibe coding at scale".
+> **Emergente**: [Ralph Inferno](https://github.com/sandstream/ralph-inferno) implementa workflows autónomos multi-persona (Analyst→PM→UX→Architect→Business) con ejecución basada en VM y loops E2E autocorrectivos. Experimental pero interesante para "vibe coding a escala".
 
 ---
 
-### Foundational Discipline: Plan-First Workflow
+### Disciplina fundamental: Workflow Plan-First
 
-> **"Once the plan is good, the code is good."**
-> — Boris Cherny, creator of Claude Code
+> **"Una vez que el plan está bien, el código está bien."**
+> — Boris Cherny, creador de Claude Code
 
-**Not just a feature (`/plan` command) — a systematic discipline.**
+**No es solo una feature (comando `/plan`) — es una disciplina sistemática.**
 
-> **Context Engineering**: Thoughtworks designates this broader approach "Context Engineering" in their Technology Radar (Nov 2025)[^thoughtworks2025] — the systematic design of information provided to LLMs during inference. Three core techniques: context setup (minimal system prompts, few-shot examples), context management for long-horizon tasks (summarization, external memories, sub-agent architectures), and dynamic information retrieval (JIT context loading). Related patterns in Claude Code: AGENTS.md, MCP Context7, Plan Mode.
+> **Context Engineering**: Thoughtworks designa este enfoque más amplio "Context Engineering" en su Technology Radar (Nov 2025)[^thoughtworks2025] — el diseño sistemático de la información proporcionada a los LLMs durante la inferencia. Tres técnicas centrales: configuración de contexto (system prompts mínimos, ejemplos few-shot), gestión de contexto para tareas de horizonte largo (resumen, memorias externas, arquitecturas de sub-agentes), y recuperación dinámica de información (carga de contexto JIT). Patrones relacionados en Claude Code: AGENTS.md, MCP Context7, Plan Mode.
 
-[^thoughtworks2025]: Thoughtworks Technology Radar Vol 33, Nov 2025. [PDF](https://www.thoughtworks.com/content/dam/thoughtworks/documents/radar/2025/11/tr_technology_radar_vol_33_en.pdf). See also: [Macro trends blog post](https://www.thoughtworks.com/insights/blog/technology-strategy/macro-trends-tech-industry-november-2025).
+[^thoughtworks2025]: Thoughtworks Technology Radar Vol 33, Nov 2025. [PDF](https://www.thoughtworks.com/content/dam/thoughtworks/documents/radar/2025/11/tr_technology_radar_vol_33_en.pdf). Ver también: [Blog post de macro tendencias](https://www.thoughtworks.com/insights/blog/technology-strategy/macro-trends-tech-industry-november-2025).
 
-**The Mental Model**:
+**El modelo mental**:
 
-Planning isn't optional for complex tasks. It's the difference between:
-- ❌ 8 iterations of "try → fix → retry → fix again"
-- ✅ 1 iteration of "plan → validate → execute cleanly"
+La planificación no es opcional para tareas complejas. Es la diferencia entre:
+- ❌ 8 iteraciones de "intentar → corregir → reintentar → corregir de nuevo"
+- ✅ 1 iteración de "planificar → validar → ejecutar limpiamente"
 
-**When to plan first**:
+**Cuándo planificar primero**:
 
-| Task Complexity | Plan First? | Why |
-|----------------|-------------|-----|
-| >3 files modified | ✅ Yes | Cross-file dependencies need architecture |
-| >50 lines changed | ✅ Yes | Enough complexity for mistakes |
-| Architectural changes | ✅ Yes | Impact analysis required |
-| Unfamiliar codebase | ✅ Yes | Need exploration before action |
-| Typo/obvious fix | ❌ No | Planning overhead > task time |
-| Single-line change | ❌ No | Just do it |
+| Complejidad de la tarea | ¿Planificar primero? | Por qué |
+|------------------------|---------------------|---------|
+| >3 archivos modificados | ✅ Sí | Las dependencias entre archivos necesitan arquitectura |
+| >50 líneas cambiadas | ✅ Sí | Suficiente complejidad para errores |
+| Cambios arquitectónicos | ✅ Sí | Se requiere análisis de impacto |
+| Codebase desconocido | ✅ Sí | Necesita exploración antes de la acción |
+| Typo/corrección obvia | ❌ No | El overhead de planificación > tiempo de la tarea |
+| Cambio de una línea | ❌ No | Simplemente hazlo |
 
-**How plan-first works**:
+**Cómo funciona plan-first**:
 
-1. **Exploration phase** (Plan Mode via `Shift+Tab`):
-   - Claude reads files, explores architecture
-   - No edits allowed → forces thinking before action
-   - Proposes approach with trade-offs
+1. **Fase de exploración** (Plan Mode vía `Shift+Tab`):
+   - Claude lee archivos, explora la arquitectura
+   - No se permiten ediciones → fuerza a pensar antes de actuar
+   - Propone un enfoque con trade-offs
 
-2. **Validation phase** (you review):
-   - Plan exposes assumptions and gaps
-   - Easier to correct direction now vs after 100 lines written
-   - Plan becomes contract for execution
+2. **Fase de validación** (tú revisas):
+   - El plan expone suposiciones y huecos
+   - Es más fácil corregir la dirección ahora vs después de 100 líneas escritas
+   - El plan se convierte en contrato para la ejecución
 
-3. **Execution phase** (toggle back to Normal Mode with `Shift+Tab`):
-   - Plan → code becomes mechanical translation
-   - Fewer surprises, cleaner implementation
-   - Faster overall despite "slower" start
+3. **Fase de ejecución** (vuelve a Normal Mode con `Shift+Tab`):
+   - Plan → código se convierte en traducción mecánica
+   - Menos sorpresas, implementación más limpia
+   - Más rápido en general a pesar del inicio "más lento"
 
-**Boris Cherny workflow**:
+**Workflow de Boris Cherny**:
 
-> "I run many sessions, start in plan mode, then switch into execution once the plan looks right. The signature upgrade is verification—giving Claude a way to test and confirm its own output."
+> "Ejecuto muchas sesiones, empiezo en plan mode, luego cambio a ejecución una vez que el plan se ve bien. La mejora clave es la verificación — darle a Claude una forma de probar y confirmar su propia salida."
 
-**Benefits over "just start coding"**:
+**Beneficios sobre "simplemente empezar a codear"**:
 
-- **Fewer correction iterations**: Plan catches issues before they become code
-- **Better architecture**: Forced to think about structure first
-- **Clearer communication**: Plan is shared understanding with team/Claude
-- **Reduced cost**: One clean iteration < multiple messy iterations (even if plan phase costs tokens)
+- **Menos iteraciones de corrección**: El plan detecta problemas antes de que se conviertan en código
+- **Mejor arquitectura**: Forzado a pensar en estructura primero
+- **Comunicación más clara**: El plan es entendimiento compartido con el equipo/Claude
+- **Costo reducido**: Una iteración limpia < múltiples iteraciones desordenadas (incluso si la fase de plan cuesta tokens)
 
-**Integration with CLAUDE.md**:
+**Integración con CLAUDE.md**:
 
-Document your team's plan-first triggers:
+Documenta los disparadores de plan-first de tu equipo:
 ```markdown
 ## Planning Policy
 - ALWAYS plan first: API changes, database migrations, new features
@@ -130,46 +130,46 @@ Document your team's plan-first triggers:
 - NEVER skip: Changes affecting >2 modules
 ```
 
-**See also**: [Plan Mode documentation](./ultimate-guide.md#23-plan-mode) for `/plan` command usage.
+**Ver también**: [Documentación de Plan Mode](./ultimate-guide.md#23-plan-mode) para el uso del comando `/plan`.
 
-> **Advanced pattern**: For an iterative annotation-based approach to plan-driven development, see [Custom Markdown Plans (Boris Tane Pattern)](./workflows/plan-driven.md#advanced-custom-markdown-plans-boris-tane-pattern).
-
----
-
-### Tier 2: Specification & Architecture
-
-| Name | What | Best For | Claude Fit |
-|------|------|----------|------------|
-| **SDD** | Specs before code | APIs, contracts | ⭐⭐⭐ Core pattern |
-| **Doc-Driven** | Docs = source of truth | Cross-team alignment | ⭐⭐⭐ CLAUDE.md native |
-| **Req-Driven** | Rich artifact context (20+ artifacts) | Complex requirements | ⭐⭐ Heavy setup |
-| **DDD** | Domain language first | Business logic | ⭐⭐ Design-time |
-
-**SDD (Spec-Driven Development)** — Specifications BEFORE code. One well-structured iteration equals 8 unstructured ones. CLAUDE.md IS your spec file.
-
-**Doc-Driven Development** — Living documentation versioned in git becomes the single source of truth. Changes to specs trigger implementation.
-
-**Requirements-Driven Development** — Uses CLAUDE.md as comprehensive implementation guide with 20+ structured artifacts.
-
-**DDD (Domain-Driven Design)** — Aligns software with business language through:
-- Ubiquitous Language: Shared vocabulary in code
-- Bounded Contexts: Isolated domain boundaries
-- Domain Distillation: Core vs Support vs Generic domains
+> **Patrón avanzado**: Para un enfoque iterativo basado en anotaciones para desarrollo guiado por plan, ver [Custom Markdown Plans (Boris Tane Pattern)](./workflows/plan-driven.md#advanced-custom-markdown-plans-boris-tane-pattern).
 
 ---
 
-### Tier 3: Behavior & Acceptance
+### Nivel 2: Especificación y arquitectura
 
-| Name | What | Best For | Claude Fit |
-|------|------|----------|------------|
-| **BDD** | Given-When-Then scenarios | Stakeholder collaboration | ⭐⭐⭐ Tests & specs |
-| **ATDD** | Acceptance criteria first | Compliance, regulated | ⭐⭐ Process-heavy |
-| **CDD** | API contracts as interface | Microservices | ⭐⭐⭐ OpenAPI native |
+| Nombre | Qué es | Ideal para | Afinidad con Claude |
+|--------|--------|------------|---------------------|
+| **SDD** | Specs antes del código | APIs, contratos | ⭐⭐⭐ Patrón central |
+| **Doc-Driven** | Docs = fuente de verdad | Alineación entre equipos | ⭐⭐⭐ Nativo con CLAUDE.md |
+| **Req-Driven** | Contexto de artefactos ricos (20+ artefactos) | Requerimientos complejos | ⭐⭐ Configuración pesada |
+| **DDD** | Lenguaje del dominio primero | Lógica de negocio | ⭐⭐ Tiempo de diseño |
 
-**BDD (Behavior-Driven Development)** — Beyond testing: a collaboration process.
-1. Discovery: Involve devs and business experts
-2. Formulation: Write Given-When-Then examples
-3. Automation: Convert to executable tests (Gherkin/Cucumber)
+**SDD (Spec-Driven Development)** — Especificaciones ANTES del código. Una iteración bien estructurada equivale a 8 no estructuradas. CLAUDE.md ES tu archivo de specs.
+
+**Doc-Driven Development** — Documentación viva versionada en git se convierte en la fuente única de verdad. Los cambios en las specs disparan la implementación.
+
+**Requirements-Driven Development** — Usa CLAUDE.md como guía de implementación integral con 20+ artefactos estructurados.
+
+**DDD (Domain-Driven Design)** — Alinea el software con el lenguaje del negocio a través de:
+- Lenguaje ubicuo: Vocabulario compartido en el código
+- Bounded Contexts: Fronteras de dominio aisladas
+- Destilación de dominio: Dominios Core vs Support vs Generic
+
+---
+
+### Nivel 3: Comportamiento y aceptación
+
+| Nombre | Qué es | Ideal para | Afinidad con Claude |
+|--------|--------|------------|---------------------|
+| **BDD** | Escenarios Given-When-Then | Colaboración con stakeholders | ⭐⭐⭐ Tests y specs |
+| **ATDD** | Criterios de aceptación primero | Cumplimiento, regulado | ⭐⭐ Proceso pesado |
+| **CDD** | Contratos de API como interfaz | Microservicios | ⭐⭐⭐ OpenAPI nativo |
+
+**BDD (Behavior-Driven Development)** — Más que testing: un proceso de colaboración.
+1. Descubrimiento: Involucrar devs y expertos de negocio
+2. Formulación: Escribir ejemplos Given-When-Then
+3. Automatización: Convertir a tests ejecutables (Gherkin/Cucumber)
 
 ```gherkin
 Feature: Order Management
@@ -179,13 +179,13 @@ Feature: Order Management
     Then system refuses with error message
 ```
 
-**ATDD (Acceptance Test-Driven Development)** — Acceptance criteria defined BEFORE coding, collaboratively ("Three Amigos": Business, Dev, Test).
+**ATDD (Acceptance Test-Driven Development)** — Criterios de aceptación definidos ANTES del código, de forma colaborativa ("Three Amigos": Negocio, Dev, Test).
 
-In agentic development, ATDD is particularly effective because agents need unambiguous success conditions. The flow maps cleanly to agent tasks:
+En el desarrollo agéntico, ATDD es particularmente efectivo porque los agentes necesitan condiciones de éxito inequívocas. El flujo se mapea limpiamente a tareas de agentes:
 
-1. **Define acceptance criteria** in Gherkin (human-readable, machine-executable)
-2. **Agent writes failing tests** based on scenarios (not implementation)
-3. **Agent implements** until tests pass
+1. **Definir criterios de aceptación** en Gherkin (legible por humanos, ejecutable por máquinas)
+2. **El agente escribe tests que fallan** basados en escenarios (no implementación)
+3. **El agente implementa** hasta que los tests pasen
 
 ```gherkin
 Feature: Password Reset
@@ -196,122 +196,122 @@ Feature: Password Reset
     And the reset link expires after 24 hours
 ```
 
-This Gherkin scenario is the contract between intent and implementation. The agent cannot misinterpret scope because done is defined before a line of code is written.
+Este escenario Gherkin es el contrato entre la intención y la implementación. El agente no puede malinterpretar el alcance porque "listo" se define antes de que se escriba una línea de código.
 
-> **Applied to agents**: Pass the Gherkin file to Claude Code before implementing. "Write failing tests for this feature file, then implement until they pass." The scenario writer role (human or agent) forces explicit scope before execution starts.
+> **Aplicado a agentes**: Pasa el archivo Gherkin a Claude Code antes de implementar. "Escribe tests que fallen para este archivo de features, luego implementa hasta que pasen." El rol de escritor de escenarios (humano o agente) fuerza un alcance explícito antes de que comience la ejecución.
 
-**CDD (Contract-Driven Development)** — API contracts (OpenAPI specs) as executable interface between teams. Patterns: Contract as Test, Contract as Stub.
-
----
-
-### Tier 4: Feature Delivery
-
-| Name | What | Best For | Claude Fit |
-|------|------|----------|------------|
-| **FDD** | Feature-by-feature delivery | Large teams 10+ | ⭐⭐ Structure |
-| **Context Eng.** | Context as first-class design | Long sessions | ⭐⭐⭐ Fundamental |
-
-**FDD (Feature-Driven Development)** — Five processes:
-1. Develop Overall Model
-2. Build Features List
-3. Plan by Feature
-4. Design by Feature
-5. Build by Feature
-
-Strict iteration: 2 weeks max per feature.
-
-**Context Engineering** — Treat context as design element:
-- Progressive Disclosure: Let agent discover incrementally
-- Memory Management: Conversation vs persistent memory
-- Dynamic Refresh: Rewrite TODO list before response
+**CDD (Contract-Driven Development)** — Contratos de API (specs OpenAPI) como interfaz ejecutable entre equipos. Patrones: Contract as Test, Contract as Stub.
 
 ---
 
-### Tier 5: Implementation
+### Nivel 4: Entrega de features
 
-| Name | What | Best For | Claude Fit |
-|------|------|----------|------------|
-| **TDD** | Red-Green-Refactor | Quality code | ⭐⭐⭐ Core workflow |
-| **Eval-Driven** | Evals for LLM outputs | AI products | ⭐⭐⭐ Agents |
-| **Multi-Agent** | Orchestrate sub-agents | Complex tasks | ⭐⭐⭐ Task tool |
+| Nombre | Qué es | Ideal para | Afinidad con Claude |
+|--------|--------|------------|---------------------|
+| **FDD** | Entrega feature por feature | Equipos grandes de 10+ | ⭐⭐ Estructura |
+| **Context Eng.** | Contexto como diseño de primera clase | Sesiones largas | ⭐⭐⭐ Fundamental |
 
-**TDD (Test-Driven Development)** — The classic cycle:
-1. **Red**: Write failing test
-2. **Green**: Minimal code to pass
-3. **Refactor**: Clean up, tests stay green
+**FDD (Feature-Driven Development)** — Cinco procesos:
+1. Desarrollar modelo general
+2. Construir lista de features
+3. Planificar por feature
+4. Diseñar por feature
+5. Construir por feature
 
-With Claude: Be explicit. "Write FAILING tests that don't exist yet."
+Iteración estricta: 2 semanas máximo por feature.
 
-> **Verification Loops** — A formalized pattern for autonomous iteration (broader than TDD):
+**Context Engineering** — Trata el contexto como elemento de diseño:
+- Revelación progresiva: Dejar que el agente descubra incrementalmente
+- Gestión de memoria: Memoria de conversación vs persistente
+- Actualización dinámica: Reescribir lista de TODOs antes de responder
+
+---
+
+### Nivel 5: Implementación
+
+| Nombre | Qué es | Ideal para | Afinidad con Claude |
+|--------|--------|------------|---------------------|
+| **TDD** | Red-Green-Refactor | Código de calidad | ⭐⭐⭐ Workflow central |
+| **Eval-Driven** | Evals para salidas de LLMs | Productos AI | ⭐⭐⭐ Agentes |
+| **Multi-Agent** | Orquestar sub-agentes | Tareas complejas | ⭐⭐⭐ Herramienta Task |
+
+**TDD (Test-Driven Development)** — El ciclo clásico:
+1. **Red**: Escribir test que falla
+2. **Green**: Código mínimo para pasar
+3. **Refactor**: Limpiar, los tests siguen verdes
+
+Con Claude: Sé explícito. "Escribe tests que FALLEN y que no existan todavía."
+
+> **Loops de verificación** — Un patrón formalizado para iteración autónoma (más amplio que TDD):
 >
-> **Core principle**: Give Claude a mechanism to verify its own output.
+> **Principio central**: Dale a Claude un mecanismo para verificar su propia salida.
 >
 > ```
-> Code generated → Verification tool → Feedback loop → Improvement
+> Código generado → Herramienta de verificación → Loop de retroalimentación → Mejora
 > ```
 >
-> **Why it works** (Boris Cherny): *"An agent that can 'see' what it has done produces better results."*
+> **Por qué funciona** (Boris Cherny): *"Un agente que puede 'ver' lo que ha hecho produce mejores resultados."*
 >
-> **Verification mechanisms by domain**:
+> **Mecanismos de verificación por dominio**:
 >
-> | Domain | Verification Tool | What Claude "Sees" |
-> |--------|-------------------|-------------------|
-> | **Frontend** | Browser preview (live reload) | Visual rendering, layout, interactions |
-> | **Backend** | Tests (unit/integration) | Pass/fail status, error messages |
-> | **Types** | TypeScript compiler | Type errors, incompatibilities |
-> | **Style** | Linters (ESLint, Prettier) | Style violations, formatting issues |
-> | **Performance** | Profilers, benchmarks | Execution time, memory usage |
-> | **Accessibility** | axe-core, screen readers | WCAG violations, navigation issues |
-> | **Security** | Static analyzers (Semgrep) | Vulnerability patterns |
-> | **UX** | User testing, recordings | Usability problems, confusion points |
+> | Dominio | Herramienta de verificación | Lo que Claude "ve" |
+> |---------|----------------------------|-------------------|
+> | **Frontend** | Preview en navegador (live reload) | Renderizado visual, layout, interacciones |
+> | **Backend** | Tests (unitarios/integración) | Estado de pass/fail, mensajes de error |
+> | **Tipos** | Compilador TypeScript | Errores de tipos, incompatibilidades |
+> | **Estilo** | Linters (ESLint, Prettier) | Violaciones de estilo, problemas de formato |
+> | **Rendimiento** | Profilers, benchmarks | Tiempo de ejecución, uso de memoria |
+> | **Accesibilidad** | axe-core, screen readers | Violaciones WCAG, problemas de navegación |
+> | **Seguridad** | Analizadores estáticos (Semgrep) | Patrones de vulnerabilidad |
+> | **UX** | Tests de usuario, grabaciones | Problemas de usabilidad, puntos de confusión |
 >
-> **TDD as canonical example**:
-> 1. Claude writes tests for the feature
-> 2. Claude iterates code until tests pass
-> 3. Continue until explicit completion criteria met
+> **TDD como ejemplo canónico**:
+> 1. Claude escribe tests para la feature
+> 2. Claude itera el código hasta que los tests pasen
+> 3. Continúa hasta que se cumplan los criterios explícitos de completación
 >
-> **Official guidance**: *"Tell Claude to keep going until all tests pass. It will usually take a few iterations."* — [Anthropic Best Practices](https://www.anthropic.com/engineering/claude-code-best-practices)
+> **Guía oficial**: *"Dile a Claude que siga hasta que todos los tests pasen. Generalmente toma unas cuantas iteraciones."* — [Anthropic Best Practices](https://www.anthropic.com/engineering/claude-code-best-practices)
 >
-> **Implementation patterns**:
-> - **Hooks**: PostToolUse hook runs verification after each edit
-> - **Browser extension**: Claude in Chrome sees rendered output
-> - **Test watchers**: Jest/Vitest watch mode provides instant feedback
-> - **CI/CD gates**: GitHub Actions runs full validation suite
-> - **Multi-Claude verification**: One Claude codes, another reviews
+> **Patrones de implementación**:
+> - **Hooks**: Hook PostToolUse ejecuta verificación después de cada edición
+> - **Extensión de navegador**: Claude en Chrome ve la salida renderizada
+> - **Test watchers**: Jest/Vitest en modo watch proporciona retroalimentación instantánea
+> - **Gates CI/CD**: GitHub Actions ejecuta suite de validación completa
+> - **Verificación multi-Claude**: Un Claude codea, otro revisa
 >
-> **Anti-pattern**: Blind iteration without feedback. Without verification mechanism, Claude can't converge toward correct solution—it guesses.
+> **Anti-patrón**: Iteración ciega sin retroalimentación. Sin mecanismo de verificación, Claude no puede converger hacia la solución correcta — adivina.
 
-**Eval-Driven Development** — TDD for LLMs. Test agent behaviors via evals:
-- Code-based: `output == golden_answer`
-- LLM-based: Another Claude evaluates
-- Human grading: Reference, slow
+**Eval-Driven Development** — TDD para LLMs. Prueba comportamientos de agentes vía evals:
+- Basado en código: `output == golden_answer`
+- Basado en LLM: Otro Claude evalúa
+- Calificación humana: Referencia, lento
 
-> **Eval Harness** — The infrastructure that runs evaluations end-to-end: providing instructions and tools, running tasks concurrently, recording steps, grading outputs, and aggregating results.
+> **Eval Harness** — La infraestructura que ejecuta evaluaciones de principio a fin: proporcionando instrucciones y herramientas, ejecutando tareas concurrentemente, registrando pasos, calificando salidas y agregando resultados.
 >
-> See Anthropic's comprehensive guide: [Demystifying Evals for AI Agents](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents)
+> Ver la guía completa de Anthropic: [Demystifying Evals for AI Agents](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents)
 
-**Multi-Agent Orchestration** — From single assistant to orchestrated team:
+**Orquestación multi-agente** — De asistente único a equipo orquestado:
 ```
-Meta-Agent (Orchestrator)
-├── Analyst (requirements)
-├── Architect (design)
-├── Developer (code)
-└── Reviewer (validation)
+Meta-Agent (Orquestador)
+├── Analyst (requerimientos)
+├── Architect (diseño)
+├── Developer (código)
+└── Reviewer (validación)
 ```
 
-### ADR-Driven Development
+### Desarrollo guiado por ADR
 
-**Pattern**: Write plain English ADRs → Feed to implement-adr skill → Execute natively
+**Patrón**: Escribir ADRs en inglés simple → Alimentar al skill implement-adr → Ejecutar nativamente
 
-Architecture Decision Records (ADRs) combined with Claude Code skills create a workflow where architectural decisions drive implementation directly.
+Los Architecture Decision Records (ADRs) combinados con skills de Claude Code crean un workflow donde las decisiones arquitectónicas impulsan la implementación directamente.
 
-**Workflow Steps**:
-1. **Document decision** in ADR format (context, decision, consequences)
-2. **Create implementation skill** (generic or `implement-adr` specialized)
-3. **Feed ADR as prompt** to skill with clear acceptance criteria
-4. **Claude executes** based on architectural guidance in ADR
+**Pasos del workflow**:
+1. **Documentar la decisión** en formato ADR (contexto, decisión, consecuencias)
+2. **Crear skill de implementación** (genérico o especializado en `implement-adr`)
+3. **Alimentar el ADR como prompt** al skill con criterios de aceptación claros
+4. **Claude ejecuta** basándose en la guía arquitectónica del ADR
 
-**Example ADR Template**:
+**Template de ejemplo de ADR**:
 ```
 # ADR-001: Database Migration Strategy
 
@@ -326,173 +326,173 @@ Use incremental dual-write pattern with feature flags.
 - Negative: Temporary code complexity during transition
 ```
 
-**Implementation Workflow**:
+**Workflow de implementación**:
 ```bash
-# 1. Write ADR (plain English)
+# 1. Escribir ADR (en inglés simple)
 vim docs/adr/001-database-migration.md
 
-# 2. Feed to implementation skill
+# 2. Alimentar al skill de implementación
 /implement-adr docs/adr/001-database-migration.md
 
-# 3. Claude executes based on ADR guidance
-# → Creates migration scripts
-# → Updates ORM configuration
-# → Adds feature flags
-# → Implements dual-write logic
+# 3. Claude ejecuta basándose en la guía del ADR
+# → Crea scripts de migración
+# → Actualiza configuración del ORM
+# → Agrega feature flags
+# → Implementa lógica de dual-write
 ```
 
-**Benefits**:
-- ✅ **Documentation-driven**: Architecture and code stay synchronized
-- ✅ **Native execution**: No external frameworks needed
-- ✅ **Traceable decisions**: Clear audit trail from decision to implementation
-- ✅ **Team alignment**: ADRs communicate intent to both humans and AI
+**Beneficios**:
+- ✅ **Guiado por documentación**: Arquitectura y código se mantienen sincronizados
+- ✅ **Ejecución nativa**: No se necesitan frameworks externos
+- ✅ **Decisiones trazables**: Trail de auditoría claro desde la decisión hasta la implementación
+- ✅ **Alineación de equipo**: Los ADRs comunican la intención tanto a humanos como a AI
 
-**Source**: [Gur Sannikov embedded engineering workflow](https://www.linkedin.com/posts/gursannikov_claudecode-embeddedengineering-aiagents-activity-7423851983331328001-DrFb)
-
----
-
-### Tier 6: Optimization
-
-| Name | What | Best For | Claude Fit |
-|------|------|----------|------------|
-| **Iterative Loops** | Autonomous refinement | Optimization | ⭐⭐⭐ Core |
-| **Fresh Context** | Reset per task, state in files | Long autonomous sessions | ⭐⭐⭐ Power users |
-| **Prompt Engineering** | Technique foundation | Everything | ⭐⭐⭐ Prerequisite |
-
-**Iterative Refinement Loops** — Autonomous convergence:
-1. Execute prompt
-2. Observe result
-3. If result ≠ "DONE" → refine and repeat
-
-**Prompt Engineering** — Foundations for ALL Claude usage:
-- Zero-Shot Chain of Thought: "Think step by step"
-- Few-Shot Learning: 2-3 examples of expected pattern
-- Structured Prompts: XML tags for organization
-- Position Matters: For long docs, place question at end
-
-**Fresh Context Pattern (Ralph Loop)** — Solves context rot by spawning fresh agent instances per task. State persists in git + progress files, not chat history. Ideal for long autonomous sessions (migrations, overnight runs). See [Ultimate Guide - Fresh Context Pattern](./ultimate-guide.md#fresh-context-pattern-ralph-loop) for implementation.
+**Fuente**: [Gur Sannikov embedded engineering workflow](https://www.linkedin.com/posts/gursannikov_claudecode-embeddedengineering-aiagents-activity-7423851983331328001-DrFb)
 
 ---
 
-## SDD Tools Reference
+### Nivel 6: Optimización
 
-Three tools have emerged to formalize Spec-Driven Development:
+| Nombre | Qué es | Ideal para | Afinidad con Claude |
+|--------|--------|------------|---------------------|
+| **Loops iterativos** | Refinamiento autónomo | Optimización | ⭐⭐⭐ Central |
+| **Contexto fresco** | Reset por tarea, estado en archivos | Sesiones autónomas largas | ⭐⭐⭐ Usuarios avanzados |
+| **Prompt Engineering** | Base de técnicas | Todo | ⭐⭐⭐ Prerrequisito |
 
-| Tool | Use Case | Official Docs | Claude Integration |
-|------|----------|---------------|-------------------|
-| **Spec Kit** | Greenfield, governance | [github.blog/spec-kit](https://github.blog/ai-and-ml/generative-ai/spec-driven-development-with-ai-get-started-with-a-new-open-source-toolkit/) | `/speckit.constitution`, `/speckit.specify`, `/speckit.plan` |
-| **OpenSpec** | Brownfield, changes | [github.com/Fission-AI/OpenSpec](https://github.com/Fission-AI/OpenSpec) | `/openspec:proposal`, `/openspec:apply`, `/openspec:archive` |
-| **Specmatic** | API contract testing | [specmatic.io](https://specmatic.io) | MCP agent available |
-| **Spec-to-Code Factory** | Greenfield, enforcement outillé | [github.com/SylvainChabaud/spec-to-code-factory](https://github.com/SylvainChabaud/spec-to-code-factory) | Implémentation référence multi-agents (BREAK→MODEL→ACT→DEBRIEF) |
+**Loops de refinamiento iterativo** — Convergencia autónoma:
+1. Ejecutar prompt
+2. Observar resultado
+3. Si resultado ≠ "DONE" → refinar y repetir
+
+**Prompt Engineering** — Fundamentos para TODO el uso de Claude:
+- Zero-Shot Chain of Thought: "Piensa paso a paso"
+- Few-Shot Learning: 2-3 ejemplos del patrón esperado
+- Prompts estructurados: Tags XML para organización
+- La posición importa: Para documentos largos, coloca la pregunta al final
+
+**Patrón de contexto fresco (Ralph Loop)** — Resuelve la degradación de contexto generando instancias frescas de agente por tarea. El estado persiste en git + archivos de progreso, no en el historial del chat. Ideal para sesiones autónomas largas (migraciones, ejecuciones nocturnas). Ver [Guía principal - Patrón de contexto fresco](./ultimate-guide.md#fresh-context-pattern-ralph-loop) para la implementación.
+
+---
+
+## Referencia de herramientas SDD
+
+Tres herramientas han surgido para formalizar el Spec-Driven Development:
+
+| Herramienta | Caso de uso | Docs oficiales | Integración con Claude |
+|-------------|-------------|----------------|----------------------|
+| **Spec Kit** | Greenfield, gobernanza | [github.blog/spec-kit](https://github.blog/ai-and-ml/generative-ai/spec-driven-development-with-ai-get-started-with-a-new-open-source-toolkit/) | `/speckit.constitution`, `/speckit.specify`, `/speckit.plan` |
+| **OpenSpec** | Brownfield, cambios | [github.com/Fission-AI/OpenSpec](https://github.com/Fission-AI/OpenSpec) | `/openspec:proposal`, `/openspec:apply`, `/openspec:archive` |
+| **Specmatic** | Testing de contratos API | [specmatic.io](https://specmatic.io) | Agente MCP disponible |
+| **Spec-to-Code Factory** | Greenfield, enforcement con herramientas | [github.com/SylvainChabaud/spec-to-code-factory](https://github.com/SylvainChabaud/spec-to-code-factory) | Implementación de referencia multi-agentes (BREAK→MODEL→ACT→DEBRIEF) |
 
 ### Spec Kit (Greenfield)
 
-5-phase workflow:
+Workflow de 5 fases:
 1. Constitution: `/speckit.constitution` → guardrails
-2. Specify: `/speckit.specify` → requirements
-3. Plan: `/speckit.plan` → architecture
-4. Tasks: `/speckit.tasks` → decomposition
-5. Implement: `/speckit.implement` → code
+2. Specify: `/speckit.specify` → requerimientos
+3. Plan: `/speckit.plan` → arquitectura
+4. Tasks: `/speckit.tasks` → descomposición
+5. Implement: `/speckit.implement` → código
 
 ### OpenSpec (Brownfield)
 
-Two-folder architecture:
+Arquitectura de dos carpetas:
 ```
 openspec/
-├── specs/      ← Current truth (stable)
-└── changes/    ← Proposals (temporary)
+├── specs/      ← Verdad actual (estable)
+└── changes/    ← Propuestas (temporales)
 ```
 
-Workflow: Proposal → Review → Apply → Archive
+Workflow: Propuesta → Revisión → Aplicar → Archivar
 
-### Specmatic (API Contracts)
+### Specmatic (Contratos API)
 
-- **Contract as Test**: Auto-generates 1000s of tests from OpenAPI spec
-- **Contract as Stub**: Mock server for parallel development
-- **Backward Compatibility**: Detects breaking changes
+- **Contract as Test**: Auto-genera miles de tests desde la spec OpenAPI
+- **Contract as Stub**: Servidor mock para desarrollo en paralelo
+- **Compatibilidad hacia atrás**: Detecta cambios que rompen compatibilidad
 
 ---
 
-## Writing Effective Specs
+## Escribir specs efectivas
 
-> Based on analysis of 2,500+ agent configuration files.
-> Source: [Addy Osmani](https://addyosmani.com/blog/good-spec/)
+> Basado en el análisis de 2,500+ archivos de configuración de agentes.
+> Fuente: [Addy Osmani](https://addyosmani.com/blog/good-spec/)
 
-### The Six Essential Components
+### Los seis componentes esenciales
 
-| Component | What to Include | Example |
-|-----------|-----------------|---------|
-| **Commands** | Executable with flags | `npm test -- --coverage` |
-| **Testing** | Framework, coverage, locations | `vitest, 80%, tests/` |
-| **Project structure** | Explicit directories | `src/`, `lib/`, `tests/` |
-| **Code style** | One example > paragraphs | Show a real function |
-| **Git workflow** | Branch, commit, PR format | `feat/name`, conventional commits |
-| **Boundaries** | Permission tiers | See below |
+| Componente | Qué incluir | Ejemplo |
+|------------|-------------|---------|
+| **Comandos** | Ejecutables con flags | `npm test -- --coverage` |
+| **Testing** | Framework, cobertura, ubicaciones | `vitest, 80%, tests/` |
+| **Estructura del proyecto** | Directorios explícitos | `src/`, `lib/`, `tests/` |
+| **Estilo de código** | Un ejemplo > párrafos | Muestra una función real |
+| **Workflow de Git** | Branch, commit, formato de PR | `feat/name`, conventional commits |
+| **Límites** | Niveles de permisos | Ver abajo |
 
-### Permission Tiers
+### Niveles de permisos
 
-| Tier | Symbol | Use For |
-|------|--------|---------|
-| Always do | ✅ | Safe actions, no approval (lint, format) |
-| Ask first | ⚠️ | High-impact changes (delete, publish) |
-| Never do | 🚫 | Hard stops (commit secrets, force push main) |
+| Nivel | Símbolo | Usar para |
+|-------|---------|-----------|
+| Siempre hacer | ✅ | Acciones seguras, sin aprobación (lint, format) |
+| Preguntar primero | ⚠️ | Cambios de alto impacto (eliminar, publicar) |
+| Nunca hacer | 🚫 | Paradas en seco (commitear secrets, force push a main) |
 
-### Curse of Instructions
+### La maldición de las instrucciones
 
-> ⚠️ Research shows **more instructions = worse adherence** to each one.
+> ⚠️ La investigación muestra que **más instrucciones = peor adherencia** a cada una.
 >
-> Solution: Feed only relevant spec sections per task, not the entire document.
+> Solución: Alimenta solo las secciones relevantes de la spec por tarea, no el documento completo.
 
-### Monolithic vs Modular Specs
+### Specs monolíticas vs modulares
 
-| Project Size | Approach |
-|--------------|----------|
-| Small (<10 files) | Single spec file |
-| Medium (10-50 files) | Sectioned spec, feed per task |
-| Large (50+ files) | Sub-agent routing by domain |
+| Tamaño del proyecto | Enfoque |
+|---------------------|---------|
+| Pequeño (<10 archivos) | Archivo de spec único |
+| Mediano (10-50 archivos) | Spec seccionada, alimentar por tarea |
+| Grande (50+ archivos) | Enrutamiento por sub-agentes por dominio |
 
 ---
 
-## Combination Patterns
+## Patrones de combinación
 
-Recommended stacks by situation:
+Stacks recomendados por situación:
 
-| Situation | Recommended Stack | Notes |
+| Situación | Stack recomendado | Notas |
 |-----------|-------------------|-------|
-| Solo MVP | SDD + TDD | Minimal overhead, quality focus |
-| Team 5-10, greenfield | Spec Kit + TDD + BDD | Governance + quality + collaboration |
-| Microservices | CDD + Specmatic | Contract-first, parallel dev |
-| Existing SaaS (100+ features) | OpenSpec + BDD | Change tracking, no spec drift |
-| Enterprise 10+ | BMAD + Spec Kit + Specmatic | Full governance + contracts |
-| LLM-native product | Eval-Driven + Multi-Agent | Self-improving systems |
+| MVP solo | SDD + TDD | Overhead mínimo, enfoque en calidad |
+| Equipo de 5-10, greenfield | Spec Kit + TDD + BDD | Gobernanza + calidad + colaboración |
+| Microservicios | CDD + Specmatic | Contract-first, desarrollo en paralelo |
+| SaaS existente (100+ features) | OpenSpec + BDD | Seguimiento de cambios, sin drift de specs |
+| Empresa 10+ | BMAD + Spec Kit + Specmatic | Gobernanza completa + contratos |
+| Producto LLM-native | Eval-Driven + Multi-Agent | Sistemas que se auto-mejoran |
 
 ---
 
-## Quick Reference Table
+## Tabla de referencia rápida
 
-| Methodology | Level | Primary Focus | Team Size | Learning Curve |
-|-------------|-------|---------------|-----------|----------------|
-| BMAD | Orchestration | Governance | 10+ | High |
-| SDD | Specification | Contracts | Any | Medium |
-| Doc-Driven | Specification | Alignment | Any | Low |
-| Req-Driven | Specification | Context | 5+ | Medium |
-| DDD | Specification | Domain | 5+ | Very High |
-| BDD | Behavior | Collaboration | 5+ | Medium |
-| ATDD | Behavior | Compliance | 5+ | Medium |
-| CDD | Behavior | APIs | 5+ | Medium |
-| FDD | Delivery | Features | 10+ | Medium |
-| Context Eng. | Delivery | AI sessions | Any | Low |
-| TDD | Implementation | Quality | Any | Low |
-| Eval-Driven | Implementation | AI outputs | Any | Medium |
-| Multi-Agent | Implementation | Complexity | Any | Medium |
-| Iterative | Optimization | Refinement | Any | Low |
-| Prompt Eng. | Optimization | Foundation | Any | Very Low |
+| Metodología | Nivel | Enfoque principal | Tamaño de equipo | Curva de aprendizaje |
+|-------------|-------|-------------------|-------------------|---------------------|
+| BMAD | Orquestación | Gobernanza | 10+ | Alta |
+| SDD | Especificación | Contratos | Cualquiera | Media |
+| Doc-Driven | Especificación | Alineación | Cualquiera | Baja |
+| Req-Driven | Especificación | Contexto | 5+ | Media |
+| DDD | Especificación | Dominio | 5+ | Muy alta |
+| BDD | Comportamiento | Colaboración | 5+ | Media |
+| ATDD | Comportamiento | Cumplimiento | 5+ | Media |
+| CDD | Comportamiento | APIs | 5+ | Media |
+| FDD | Entrega | Features | 10+ | Media |
+| Context Eng. | Entrega | Sesiones AI | Cualquiera | Baja |
+| TDD | Implementación | Calidad | Cualquiera | Baja |
+| Eval-Driven | Implementación | Salidas AI | Cualquiera | Media |
+| Multi-Agent | Implementación | Complejidad | Cualquiera | Media |
+| Iterativo | Optimización | Refinamiento | Cualquiera | Baja |
+| Prompt Eng. | Optimización | Fundamento | Cualquiera | Muy baja |
 
 ---
 
-## Sources
+## Fuentes
 
-### Official Documentation (Tier 1)
+### Documentación oficial (Nivel 1)
 
 - Anthropic: [Claude Code Best Practices](https://www.anthropic.com/engineering/claude-code-best-practices)
 - Anthropic: [Effective Context Engineering for AI Agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)
@@ -500,11 +500,11 @@ Recommended stacks by situation:
 - GitHub: [Spec-Driven Development Toolkit](https://github.blog/ai-and-ml/generative-ai/spec-driven-development-with-ai-get-started-with-a-new-open-source-toolkit/)
 - Microsoft: [Spec-Driven Development with Spec Kit](https://developer.microsoft.com/blog/spec-driven-development-spec-kit)
 
-### Methodology References (Tier 2)
+### Referencias de metodologías (Nivel 2)
 
-**SDD & Spec-First**
+**SDD y Spec-First**
 - Addy Osmani: [How to Write Good Specs for AI Agents](https://addyosmani.com/blog/good-spec/)
-- Addy Osmani: [My AI Coding Workflow in 2026](https://addyosmani.com/blog/ai-coding-workflow/) — End-to-end workflow: spec-first, context packing, TDD, git checkpoints
+- Addy Osmani: [My AI Coding Workflow in 2026](https://addyosmani.com/blog/ai-coding-workflow/) — Workflow completo: spec-first, context packing, TDD, git checkpoints
 - Martin Fowler: [SDD Tools Analysis](https://martinfowler.com/articles/exploring-gen-ai/sdd-3-tools.html)
 - InfoQ: [Spec-Driven Development](https://www.infoq.com/articles/spec-driven-development/)
 - Kinde: [Beyond TDD - Why SDD is the Next Step](https://kinde.com/learn/ai-for-software-engineering/best-practice/beyond-tdd-why-spec-driven-development-is-the-next-step/)
@@ -515,12 +515,12 @@ Recommended stacks by situation:
 - Benny Cheung: [BMAD - Reclaiming Control in AI Dev](https://bennycheung.github.io/bmad-reclaiming-control-in-ai-dev)
 - GitHub: [BMAD-AT-CLAUDE](https://github.com/24601/BMAD-AT-CLAUDE)
 
-**TDD with AI**
+**TDD con AI**
 - Steve Kinney: [TDD with Claude](https://stevekinney.com/courses/ai-development/test-driven-development-with-claude)
 - Nathan Fox: [Taming GenAI Agents](https://www.nathanfox.net/p/taming-genai-agents-like-claude-code)
 - Alex Op: [Custom TDD Workflow Claude Code](https://alexop.dev/posts/custom-tdd-workflow-claude-code-vue/)
 
-**BDD & DDD**
+**BDD y DDD**
 - Alex Soyes: [BDD Behavior-Driven Development](https://alexsoyes.com/bdd-behavior-driven-development/)
 - Alex Soyes: [DDD Domain-Driven Design](https://alexsoyes.com/ddd-domain-driven-design/)
 - Inflectra: [Behavior-Driven Development](https://www.inflectra.com/Ideas/Topic/Behavior-Driven-Development.aspx)
@@ -529,19 +529,19 @@ Recommended stacks by situation:
 - Intuition Labs: [What is Context Engineering](https://intuitionlabs.ai/articles/what-is-context-engineering)
 - Manus.im: [Context Engineering for AI Agents](https://manus.im/blog/Context-Engineering-for-AI-Agents-Lessons-from-Building-Manus)
 
-**Eval-Driven & Multi-Agent**
+**Eval-Driven y Multi-Agent**
 - Fireworks AI: [Eval-Driven Development with Claude Code](https://fireworks.ai/blog/eval-driven-development-with-claude-code)
 - Brandon Casci: [Transform into a Dev Team using Claude Code Agents](https://www.brandoncasci.com/2025/09/21/how-to-transform-yourself-into-a-dev-team-using-claude-codes-ai-agents.html)
 - The Unwind AI: [Claude Code's Multi-Agent Orchestration](https://www.theunwindai.com/p/claude-code-s-hidden-multi-agent-orchestration-now-open-source)
 
-### Tools Documentation (Tier 1)
+### Documentación de herramientas (Nivel 1)
 
 - OpenSpec: [github.com/Fission-AI/OpenSpec](https://github.com/Fission-AI/OpenSpec)
 - Spec Kit: [github.com/github/spec-kit](https://github.com/github/spec-kit)
 - Specmatic: [specmatic.io](https://specmatic.io)
-- Specmatic Article: [Spec-Driven Development with GitHub Spec Kit and Specmatic MCP](https://specmatic.io/article/spec-driven-development-api-design-first-with-github-spec-kit-and-specmatic-mcp/)
+- Artículo de Specmatic: [Spec-Driven Development with GitHub Spec Kit and Specmatic MCP](https://specmatic.io/article/spec-driven-development-api-design-first-with-github-spec-kit-and-specmatic-mcp/)
 
-### Additional References
+### Referencias adicionales
 
 - Talent500: [Claude Code TDD Guide](https://talent500.com/blog/claude-code-test-driven-development-guide/)
 - Testlio: [Acceptance Test-Driven Development](https://testlio.com/blog/what-is-acceptance-test-driven-development/)
@@ -552,10 +552,10 @@ Recommended stacks by situation:
 
 ---
 
-## See Also
+## Ver también
 
-- [workflows/tdd-with-claude.md](./workflows/tdd-with-claude.md) — Practical TDD guide
-- [workflows/spec-first.md](./workflows/spec-first.md) — Spec-first development
-- [workflows/plan-driven.md](./workflows/plan-driven.md) — Using /plan mode
-- [workflows/iterative-refinement.md](./workflows/iterative-refinement.md) — Refinement loops
-- [ultimate-guide.md#912](./ultimate-guide.md) — Section 9.12 summary
+- [workflows/tdd-with-claude.md](./workflows/tdd-with-claude.md) — Guía práctica de TDD
+- [workflows/spec-first.md](./workflows/spec-first.md) — Desarrollo spec-first
+- [workflows/plan-driven.md](./workflows/plan-driven.md) — Uso del modo /plan
+- [workflows/iterative-refinement.md](./workflows/iterative-refinement.md) — Loops de refinamiento
+- [ultimate-guide.md#912](./ultimate-guide.md) — Sección 9.12 resumen

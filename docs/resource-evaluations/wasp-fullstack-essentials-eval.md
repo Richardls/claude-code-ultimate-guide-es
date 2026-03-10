@@ -1,211 +1,211 @@
-# Resource Evaluation: Wasp Blog - Claude Code Fullstack Development Essentials
+# Evaluación de recurso: Blog de Wasp - Claude Code Fullstack Development Essentials
 
-**Date**: 2026-02-09
-**Evaluator**: Claude (Sonnet 4.5)
-**Status**: Partially integrated (llms.txt concept + background tasks workflow)
+**Fecha**: 2026-02-09
+**Evaluador**: Claude (Sonnet 4.5)
+**Estado**: Parcialmente integrado (concepto llms.txt + workflow de tareas en segundo plano)
 
 ---
 
-## Resource Details
+## Detalles del recurso
 
-**Source**: Blog post (DevRel content)
+**Fuente**: Post de blog (contenido DevRel)
 **URL**: https://wasp.sh/blog/2026/01/29/claude-code-fullstack-development-essentials
-**Title**: "Claude Code Fullstack Development Essentials"
-**Author**: Vinny (DevRel @ Wasp)
-**Date**: January 29, 2026
-**Reading time**: 21 minutes
+**Título**: "Claude Code Fullstack Development Essentials"
+**Autor**: Vinny (DevRel @ Wasp)
+**Fecha**: 29 de enero de 2026
+**Tiempo de lectura**: 21 minutos
 
-**Content type**: Advocacy piece for "3 essentials" approach to Claude Code fullstack development, with Wasp framework promotion
+**Tipo de contenido**: Pieza de promoción para un enfoque de "3 esenciales" en el desarrollo fullstack con Claude Code, con promoción del framework Wasp
 
-**Disclaimer**: This is DevRel content for Wasp framework. Framework-specific recommendations excluded from integration.
-
----
-
-## Summary
-
-Article argues effective Claude Code fullstack development requires only 3 essentials (not complex multi-agent workflows):
-
-1. **Full-stack debugging visibility**: Use `Ctrl+B` background tasks + Chrome DevTools MCP for autonomous error handling
-2. **LLM-optimized doc access**: Advocates llms.txt standard over MCP doc servers (~10x context reduction claimed)
-3. **Opinionated framework selection**: Convention-over-config frameworks reduce Claude's decision load (60-80% boilerplate reduction claimed)
-
-Includes quotes from Chris McCord (Phoenix creator), Andrej Karpathy, and references Chroma context-rot research. Demonstrates Wasp plugin setup.
+**Disclaimer**: Este es contenido DevRel para el framework Wasp. Las recomendaciones específicas del framework fueron excluidas de la integración.
 
 ---
 
-## Evaluation Score: 3/5
+## Resumen
 
-**Rating**: Moderate — Useful addition but not urgent
+El artículo argumenta que el desarrollo fullstack efectivo con Claude Code requiere solo 3 esenciales (no workflows multi-agentes complejos):
 
-### Justification
+1. **Visibilidad de debugging fullstack**: Usar tareas en segundo plano con `Ctrl+B` + Chrome DevTools MCP para manejo autónomo de errores
+2. **Acceso a docs optimizado para LLM**: Aboga por el estándar llms.txt sobre servidores MCP de docs (~10x reducción de contexto afirmada)
+3. **Selección de framework con opinión**: Los frameworks convention-over-config reducen la carga de decisiones de Claude (60-80% de reducción de boilerplate afirmado)
 
-**Strengths**:
-- Identifies 3 real gaps in current guide:
-  1. llms.txt conceptual documentation (file exists in repo, zero docs)
-  2. Background tasks workflow strategy (feature reference only, no workflow)
-  3. Chrome DevTools MCP (zero coverage)
-- Framework-agnostic insights extractable despite promotional content
-- References credible sources (Karpathy, Chroma research already in guide)
+Incluye citas de Chris McCord (creador de Phoenix), Andrej Karpathy, y referencia la investigación de Chroma sobre context-rot. Demuestra la configuración del plugin de Wasp.
 
-**Weaknesses**:
-- Heavy promotional content for Wasp framework (~40% of article)
-- Some stats unverifiable or framework-specific ("97% reduction" specific to Wasp)
-- False dichotomy llms.txt vs MCP (they're complementary, not alternatives)
-- Chris McCord quote unverifiable independently
-- Comparison "~10x context reduction llms.txt vs MCP" is biased (compares index file vs tool definitions)
+---
 
-### Gap Analysis
+## Puntuación de evaluación: 3/5
 
-| Content | Status in Guide | Action |
-|---------|----------------|--------|
-| llms.txt concept/standard | File exists, ZERO conceptual docs | **HIGH PRIORITY** — Integrate concept (embarrassing gap) |
-| Background tasks workflow | Feature reference only (scattered) | **MEDIUM PRIORITY** — Add workflow strategy |
-| Chrome DevTools MCP | Zero coverage | **LOW PRIORITY** — Mention in ecosystem |
-| Convention-over-config for AI | Section 9.18 (AX framework) covers partially | **LOW PRIORITY** — Reinforce existing section |
-| Wasp framework specifics | Not covered | **EXCLUDED** — Promotional content |
+**Calificación**: Moderada — Adición útil pero no urgente
+
+### Justificación
+
+**Fortalezas**:
+- Identifica 3 brechas reales en la guía actual:
+  1. Documentación conceptual de llms.txt (el archivo existe en el repo, cero docs)
+  2. Estrategia de workflow para tareas en segundo plano (solo referencia de feature, sin workflow)
+  3. Chrome DevTools MCP (cero cobertura)
+- Conclusiones agnósticas del framework extraíbles pese al contenido promocional
+- Referencias a fuentes creíbles (Karpathy, investigación de Chroma ya en la guía)
+
+**Debilidades**:
+- Contenido promocional pesado para el framework Wasp (~40% del artículo)
+- Algunas estadísticas no verificables o específicas del framework ("97% de reducción" específica de Wasp)
+- Falsa dicotomía llms.txt vs MCP (son complementarios, no alternativas)
+- Cita de Chris McCord no verificable independientemente
+- Comparación "~10x reducción de contexto llms.txt vs MCP" es sesgada (compara archivo índice vs definiciones de herramientas)
+
+### Análisis de brechas
+
+| Contenido | Estado en la guía | Acción |
+|-----------|------------------|--------|
+| Concepto/estándar llms.txt | El archivo existe, CERO docs conceptuales | **ALTA PRIORIDAD** — Integrar concepto (brecha vergonzosa) |
+| Workflow de tareas en segundo plano | Solo referencia de feature (dispersa) | **PRIORIDAD MEDIA** — Agregar estrategia de workflow |
+| Chrome DevTools MCP | Cero cobertura | **BAJA PRIORIDAD** — Mención en ecosistema |
+| Convention-over-config para IA | Sección 9.18 (framework AX) cubre parcialmente | **BAJA PRIORIDAD** — Reforzar sección existente |
+| Específicos del framework Wasp | No cubierto | **EXCLUIDO** — Contenido promocional |
 
 ### Fact-Check
 
-| Claim | Verified | Notes |
-|-------|----------|-------|
-| Author: Vinny, DevRel @ Wasp | ✅ | Direct from article |
-| Date: January 29, 2026 | ✅ | Direct from article |
-| Reading time: 21 min | ✅ | Direct from article |
-| Chris McCord quote ("never used MCP") | ⚠️ | In article, original source not found |
-| Karpathy quote ("docs should be .md") | ✅ | Attribution coherent |
-| "60-80% boilerplate reduction" | ⚠️ | Generic stat, no specific source |
-| "8-line config replaces 500+ lines" (97%) | ⚠️ | Wasp-specific, not generalizable |
-| "15-30 tools per MCP server" | ⚠️ | Plausible but approximate |
-| "~10x context reduction llms.txt vs MCP" | ⚠️ | Biased comparison (different purposes) |
-| Chroma context-rot research | ✅ | Same source already in guide |
-| Plugin command format | ✅ | Correct syntax |
+| Afirmación | Verificada | Notas |
+|------------|-----------|-------|
+| Autor: Vinny, DevRel @ Wasp | ✅ | Directo del artículo |
+| Fecha: 29 de enero de 2026 | ✅ | Directo del artículo |
+| Tiempo de lectura: 21 min | ✅ | Directo del artículo |
+| Cita de Chris McCord ("never used MCP") | ⚠️ | En el artículo, fuente original no encontrada |
+| Cita de Karpathy ("docs should be .md") | ✅ | Atribución coherente |
+| "60-80% de reducción de boilerplate" | ⚠️ | Estadística genérica, sin fuente específica |
+| "Config de 8 líneas reemplaza 500+ líneas" (97%) | ⚠️ | Específico de Wasp, no generalizable |
+| "15-30 herramientas por servidor MCP" | ⚠️ | Plausible pero aproximado |
+| "~10x reducción de contexto llms.txt vs MCP" | ⚠️ | Comparación sesgada (propósitos diferentes) |
+| Investigación context-rot de Chroma | ✅ | Misma fuente ya en la guía |
+| Formato de comando de plugin | ✅ | Sintaxis correcta |
 
-**Corrections applied**:
-- "97% reduction" excluded (Wasp-specific)
-- "10x llms.txt vs MCP" excluded (biased comparison)
-- Chris McCord quote cited with reservation (unverified)
+**Correcciones aplicadas**:
+- "97% de reducción" excluida (específica de Wasp)
+- "10x llms.txt vs MCP" excluida (comparación sesgada)
+- Cita de Chris McCord citada con reserva (no verificada)
 
 ---
 
-## Integration Decision
+## Decisión de integración
 
-**Score**: 3/5 — Integrate framework-agnostic concepts only
+**Puntuación**: 3/5 — Integrar solo conceptos agnósticos del framework
 
-**Confidence**: Moderate (promotional content, non-generalizable stats, but real gaps identified)
+**Confianza**: Moderada (contenido promocional, estadísticas no generalizables, pero brechas reales identificadas)
 
-### Integrated Content
+### Contenido integrado
 
-| Content | File | Location | Priority | Source Used |
-|---------|------|----------|----------|-------------|
-| llms.txt standard concept | `guide/ultimate-guide.md` | Section 9.18 new subsection | High | llmstxt.org (NOT this article) |
-| Background tasks workflow | `guide/ultimate-guide.md` | Section 9.18 or existing background tasks | Medium | Official Claude Code docs |
-| Chrome DevTools MCP | `guide/mcp-servers-ecosystem.md` | Browser & Debug section | Low | npm package readme |
-| Convention-over-config reinforcement | `guide/ultimate-guide.md` | Section 9.18.1 (existing AX) | Low | Marmelab/AX (existing) |
+| Contenido | Archivo | Ubicación | Prioridad | Fuente utilizada |
+|-----------|---------|-----------|----------|-----------------|
+| Concepto del estándar llms.txt | `guide/ultimate-guide.md` | Sección 9.18 nueva subsección | Alta | llmstxt.org (NO este artículo) |
+| Workflow de tareas en segundo plano | `guide/ultimate-guide.md` | Sección 9.18 o tareas en segundo plano existentes | Media | Docs oficiales de Claude Code |
+| Chrome DevTools MCP | `guide/mcp-servers-ecosystem.md` | Sección Browser & Debug | Baja | readme del paquete npm |
+| Refuerzo convention-over-config | `guide/ultimate-guide.md` | Sección 9.18.1 (AX existente) | Baja | Marmelab/AX (existente) |
 
-### Excluded Content
+### Contenido excluido
 
-- Wasp framework specifics
-- Wasp plugin setup walkthrough
-- Framework-specific statistics
-- Promotional language
+- Específicos del framework Wasp
+- Tutorial de configuración del plugin de Wasp
+- Estadísticas específicas del framework
+- Lenguaje promocional
 
 ---
 
 ## Challenge (technical-writer)
 
-### Score Adjustment: 3/5 (unchanged)
+### Ajuste de puntuación: 3/5 (sin cambio)
 
-### Points Missed in Initial Evaluation
+### Puntos omitidos en la evaluación inicial
 
-1. **False dichotomy llms.txt vs MCP**: Article presents them as opposed, but they're complementary. Context7 = runtime lookup, llms.txt = pre-optimized docs. Guide should present complementarity.
+1. **Falsa dicotomía llms.txt vs MCP**: El artículo los presenta como opuestos, pero son complementarios. Context7 = búsqueda en runtime, llms.txt = docs pre-optimizadas. La guía debe presentar la complementariedad.
 
-2. **CLAUDE.md connection not made**: "Convention-over-config for AI" = indirect argument that opinionated frameworks need less prompt engineering in CLAUDE.md. Connects to Section 9.18 + CLAUDE.md sizing (line 3054).
+2. **Conexión con CLAUDE.md no hecha**: "Convention-over-config para IA" = argumento indirecto de que los frameworks con opinión necesitan menos prompt engineering en CLAUDE.md. Se conecta con Sección 9.18 + dimensionamiento de CLAUDE.md (línea 3054).
 
-3. **Background tasks workflow undervalued**: Most actionable gap. Guide lists Ctrl+B as shortcut but never explains WHEN/WHY to use it.
+3. **Workflow de tareas en segundo plano subvalorado**: Brecha más accionable. La guía lista Ctrl+B como atajo pero nunca explica CUÁNDO/POR QUÉ usarlo.
 
-4. **Section 9.18 (AX framework) already partially covered**: Initial eval said "zero coverage" for convention-over-config, but Marmelab/AX framework already covers concept. Correction needed.
+4. **Sección 9.18 (framework AX) ya cubre parcialmente**: La evaluación inicial dijo "cero cobertura" para convention-over-config, pero el framework Marmelab/AX ya cubre el concepto. Corrección necesaria.
 
-### Risks of Non-Integration
+### Riesgos de no integración
 
-**Low to moderate**. Gaps are real but fixable independently:
-- llms.txt: Most embarrassing (repo has file without explaining it)
-- Background tasks workflow: Real UX gap but not critical
-- Chrome DevTools MCP: Niche, no risk
+**Bajos a moderados**. Las brechas son reales pero corregibles independientemente:
+- llms.txt: La más vergonzosa (el repo tiene el archivo sin explicarlo)
+- Workflow de tareas en segundo plano: Brecha real de UX pero no crítica
+- Chrome DevTools MCP: Nicho, sin riesgo
 
-### Challenger Recommendation
+### Recomendación del challenger
 
-> "The 3 action items are valid but should be sourced from better references than this promotional article. llms.txt from llmstxt.org, background tasks from official docs, Chrome DevTools MCP from npm repo."
-
----
-
-## Integration Plan
-
-### 1. llms.txt Conceptual Documentation (High Priority)
-
-**File**: `guide/ultimate-guide.md`
-**Location**: Section 9.18, new subsection after 9.18.3 (Code Discoverability)
-**Lines**: ~35 lines
-
-**Content**:
-- Explain llms.txt standard (link to llmstxt.org, NOT Wasp article)
-- Note repo already has `machine-readable/llms.txt`
-- Explain complementarity with Context7 MCP (not opposition)
-- When to use: static documentation pre-optimization vs runtime lookup
-
-**Source**: llmstxt.org specification (primary), NOT Wasp blog
-
-**Also**: Add entry in `machine-readable/reference.yaml`
+> "Los 3 items de acción son válidos pero deberían sourced de mejores referencias que este artículo promocional. llms.txt desde llmstxt.org, tareas en segundo plano desde docs oficiales, Chrome DevTools MCP desde el repo npm."
 
 ---
 
-### 2. Background Tasks Workflow Strategy (Medium Priority)
+## Plan de integración
 
-**File**: `guide/ultimate-guide.md`
-**Location**: Section 9.18 or existing background tasks section
-**Lines**: ~25 lines
+### 1. Documentación conceptual de llms.txt (Alta prioridad)
 
-**Content**:
-- Transform Ctrl+B feature reference into workflow strategy
-- When to background: fullstack dev server, long-running processes
-- Pattern: dev server background + frontend iteration
-- Context rot prevention: when to bring back to foreground
+**Archivo**: `guide/ultimate-guide.md`
+**Ubicación**: Sección 9.18, nueva subsección después de 9.18.3 (Code Discoverability)
+**Líneas**: ~35 líneas
 
-**Source**: Official Claude Code documentation
+**Contenido**:
+- Explicar el estándar llms.txt (enlace a llmstxt.org, NO al artículo de Wasp)
+- Notar que el repo ya tiene `machine-readable/llms.txt`
+- Explicar complementariedad con Context7 MCP (no oposición)
+- Cuándo usar: pre-optimización de documentación estática vs búsqueda en runtime
 
----
+**Fuente**: Especificación de llmstxt.org (primaria), NO blog de Wasp
 
-### 3. Chrome DevTools MCP Mention (Low Priority)
-
-**File**: `guide/mcp-servers-ecosystem.md`
-**Location**: "Browser & Debug" section (next to Playwright/Browserbase)
-**Lines**: ~8 lines
-
-**Content**:
-- Brief mention with install command
-- Positioning vs Playwright MCP (debugging vs testing)
-- Link to npm package
-
-**Source**: npm package README
+**También**: Agregar entrada en `machine-readable/reference.yaml`
 
 ---
 
-### 4. Convention-over-Config Reinforcement (Low Priority)
+### 2. Estrategia de workflow para tareas en segundo plano (Prioridad media)
 
-**File**: `guide/ultimate-guide.md`
-**Location**: Section 9.18.1 (existing AX Framework)
-**Lines**: ~12 lines
+**Archivo**: `guide/ultimate-guide.md`
+**Ubicación**: Sección 9.18 o sección existente de tareas en segundo plano
+**Líneas**: ~25 líneas
 
-**Content**:
-- Paragraph connecting opinionated frameworks (Rails, Phoenix, Next.js) to CLAUDE.md complexity reduction
-- DO NOT mention Wasp specifically
-- Reinforce existing Marmelab/AX content
+**Contenido**:
+- Transformar la referencia de feature Ctrl+B en estrategia de workflow
+- Cuándo poner en segundo plano: servidor de desarrollo fullstack, procesos de larga duración
+- Patrón: servidor de dev en segundo plano + iteración de frontend
+- Prevención de context rot: cuándo traer de vuelta al primer plano
 
-**Source**: Existing Section 9.18
+**Fuente**: Documentación oficial de Claude Code
 
 ---
 
-## Revision History
+### 3. Mención de Chrome DevTools MCP (Baja prioridad)
 
-- 2026-02-09: Initial evaluation completed
-- 2026-02-09: Challenge review completed (score unchanged, corrections applied)
-- 2026-02-09: Integration plan finalized
+**Archivo**: `guide/mcp-servers-ecosystem.md`
+**Ubicación**: Sección "Browser & Debug" (junto a Playwright/Browserbase)
+**Líneas**: ~8 líneas
+
+**Contenido**:
+- Mención breve con comando de instalación
+- Posicionamiento vs Playwright MCP (debugging vs testing)
+- Enlace al paquete npm
+
+**Fuente**: README del paquete npm
+
+---
+
+### 4. Refuerzo de Convention-over-Config (Baja prioridad)
+
+**Archivo**: `guide/ultimate-guide.md`
+**Ubicación**: Sección 9.18.1 (framework AX existente)
+**Líneas**: ~12 líneas
+
+**Contenido**:
+- Párrafo conectando frameworks con opinión (Rails, Phoenix, Next.js) a la reducción de complejidad de CLAUDE.md
+- NO mencionar Wasp específicamente
+- Reforzar contenido existente de Marmelab/AX
+
+**Fuente**: Sección 9.18 existente
+
+---
+
+## Historial de revisiones
+
+- 2026-02-09: Evaluación inicial completada
+- 2026-02-09: Revisión del challenge completada (puntuación sin cambio, correcciones aplicadas)
+- 2026-02-09: Plan de integración finalizado

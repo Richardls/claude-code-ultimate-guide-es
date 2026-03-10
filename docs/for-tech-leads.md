@@ -1,56 +1,56 @@
-# Claude Code — For Tech Leads & Engineering Managers
+# Claude Code — Para Tech Leads y Engineering Managers
 
-> You've probably heard your devs talk about Claude Code. Maybe some are already using it. This page is for you — the person responsible for making that adoption consistent, secure, and scalable across the team.
-
----
-
-## The core problem
-
-Left to their own devices, each developer builds their own Claude Code setup. Different CLAUDE.md files, different permission configs, no shared hooks, no observability. The productivity gains are real but chaotic, and the security surface grows unchecked.
-
-A team with a shared configuration is 3-5× more effective than the same devs working with individual setups.
+> Probablemente ya escuchaste a tus devs hablar de Claude Code. Quizás algunos ya lo están usando. Esta página es para ti — la persona responsable de hacer que esa adopción sea consistente, segura y escalable en todo el equipo.
 
 ---
 
-## What you get from this guide
+## El problema central
 
-| Your concern | What's covered |
+Dejados a su suerte, cada desarrollador construye su propia configuración de Claude Code. Diferentes archivos CLAUDE.md, diferentes configuraciones de permisos, sin hooks compartidos, sin observabilidad. Las ganancias de productividad son reales pero caóticas, y la superficie de seguridad crece sin control.
+
+Un equipo con una configuración compartida es de 3-5× más efectivo que los mismos devs trabajando con configuraciones individuales.
+
+---
+
+## Lo que obtienes de esta guía
+
+| Tu preocupación | Qué se cubre |
 |---|---|
-| **Standardizing config across the team** | WP05 — Deploying with a Team *(coming soon)* |
-| **Security & compliance** | WP03 — Security in Production · WP06 — Privacy & GDPR *(coming soon)* |
-| **CI/CD integration** | [Guide Ch.9.3](../guide/ultimate-guide.md#93-cicd-integration) |
-| **Onboarding new devs** | [Guide Ch.3.5 — Team Configuration at Scale](../guide/ultimate-guide.md#35-team-configuration-at-scale) |
-| **Understanding the architecture** | WP04 — Architecture Demystified *(coming soon)* |
-| **Multi-agent workflows** | WP08 — Agent Teams *(coming soon)* |
+| **Estandarizar la configuración en el equipo** | WP05 — Desplegando con un Equipo *(próximamente)* |
+| **Seguridad y cumplimiento** | WP03 — Seguridad en Producción · WP06 — Privacidad y GDPR *(próximamente)* |
+| **Integración CI/CD** | [Guía Cap.9.3](../guide/ultimate-guide.md#93-cicd-integration) |
+| **Onboarding de nuevos devs** | [Guía Cap.3.5 — Configuración de Equipo a Escala](../guide/ultimate-guide.md#35-team-configuration-at-scale) |
+| **Entender la arquitectura** | WP04 — Arquitectura Desmitificada *(próximamente)* |
+| **Flujos de trabajo multi-agente** | WP08 — Equipos de Agentes *(próximamente)* |
 
 ---
 
-## 30-minute reading path
+## Ruta de lectura de 30 minutos
 
-> Whitepapers are currently in private access — public release coming soon.
+> Los whitepapers están actualmente en acceso privado — publicación pública próximamente.
 
-1. **WP05 — Deploying with a Team** *(coming soon)* (25 min)
-   - CLAUDE.md hierarchy (global / project / local)
-   - Champions program: how to identify and empower early adopters
-   - GitHub Actions for automated review + security scanning
-   - Adoption phases: pilot → expansion → generalization
+1. **WP05 — Desplegando con un Equipo** *(próximamente)* (25 min)
+   - Jerarquía de CLAUDE.md (global / proyecto / local)
+   - Programa de campeones: cómo identificar y empoderar a los adoptantes tempranos
+   - GitHub Actions para revisión automatizada + escaneo de seguridad
+   - Fases de adopción: piloto → expansión → generalización
 
-2. **[Guide Ch.3.5 — Team Configuration at Scale](../guide/ultimate-guide.md#35-team-configuration-at-scale)** (5 min)
-   - How to version your team config in the repo
-   - Shared vs personal settings
+2. **[Guía Cap.3.5 — Configuración de Equipo a Escala](../guide/ultimate-guide.md#35-team-configuration-at-scale)** (5 min)
+   - Cómo versionar la configuración de tu equipo en el repo
+   - Configuraciones compartidas vs personales
 
 ---
 
-## The 3 things to do this week
+## Las 3 cosas que hacer esta semana
 
-**1. Version your CLAUDE.md in the repo**
-Create a `CLAUDE.md` at the root of your main repo. It applies to everyone on the team automatically. Start with coding conventions, architecture decisions, and "never do X" rules.
+**1. Versiona tu CLAUDE.md en el repo**
+Crea un `CLAUDE.md` en la raíz de tu repo principal. Se aplica a todos en el equipo automáticamente. Empieza con convenciones de código, decisiones de arquitectura y reglas de "nunca hagas X".
 
-**2. Identify one champion**
-One engineer who's already effective with Claude Code. Give them time to document their setup and run a 1h team session.
+**2. Identifica un campeón**
+Un ingeniero que ya sea efectivo con Claude Code. Dale tiempo para documentar su configuración y dirigir una sesión de 1h con el equipo.
 
-**3. Add one security hook**
-The minimum: a pre-tool hook that blocks writes to `.env` files and `**/secrets/**` paths. Takes 10 minutes to set up, covers a real threat vector.
+**3. Agrega un hook de seguridad**
+El mínimo: un hook pre-tool que bloquee escrituras a archivos `.env` y rutas `**/secrets/**`. Toma 10 minutos configurarlo, cubre un vector de amenaza real.
 
 ```bash
 # Example: hooks/block-sensitive-files.sh
@@ -60,41 +60,41 @@ if [[ "$TOOL_INPUT_PATH" =~ \.env$|secrets/ ]]; then
 fi
 ```
 
-See [Guide Ch.7.4 — Security Hooks](../guide/ultimate-guide.md#74-security-hooks) for the full set.
+Consulta [Guía Cap.7.4 — Security Hooks](../guide/ultimate-guide.md#74-security-hooks) para el conjunto completo.
 
 ---
 
-## Security posture overview
+## Panorama de postura de seguridad
 
-This guide maintains the **only public threat database for Claude Code**: 15 vulnerabilities and 655 malicious skills catalogued. Key risks for teams:
+Esta guía mantiene la **única base de datos pública de amenazas para Claude Code**: 15 vulnerabilidades y 655 skills maliciosos catalogados. Riesgos clave para equipos:
 
-- **Prompt injection** via untrusted file content or MCP servers
-- **Overly permissive settings** — `allowedTools: ["*"]` in production
-- **Unvetted MCP servers** — treat them like npm packages (supply chain risk)
-- **Missing audit trail** — who did what, when
+- **Inyección de prompts** vía contenido de archivos no confiables o servidores MCP
+- **Configuraciones con permisos excesivos** — `allowedTools: ["*"]` en producción
+- **Servidores MCP no verificados** — trátalos como paquetes npm (riesgo de cadena de suministro)
+- **Rastro de auditoría faltante** — quién hizo qué, cuándo
 
-Full coverage in WP03 — Security and WP06 — Privacy *(whitepapers, coming soon)*.
-
----
-
-## Training your team
-
-If you want structured onboarding rather than self-learning:
-
-- **Brown Bag Lunch (1h, free)** — intro session covering core concepts + team config live
-- **Team formation (1-2 days)** — hands-on, your codebase, your workflows
-- **Config audit** — review your current setup against security and productivity best practices
-
-→ [Contact Florian Bruniaux](https://florianbruniaux.github.io/claude-code-ultimate-guide-landing/) for availability
+Cobertura completa en WP03 — Seguridad y WP06 — Privacidad *(whitepapers, próximamente)*.
 
 ---
 
-## Quick links
+## Capacitar a tu equipo
 
-- [Full Guide](../guide/ultimate-guide.md) — start at Ch.3.5 for team config
-- Whitepapers — 10 focused deep-dives *(coming soon)*
-- [Templates](../examples/) — ready-to-use hooks, agents, CLAUDE.md examples
-- [Security Hardening](../guide/security-hardening.md) — threat database + mitigation guide
-- [CHANGELOG](../CHANGELOG.md) — what changed recently
+Si quieres un onboarding estructurado en lugar de auto-aprendizaje:
 
-← [Back to main README](../README.md)
+- **Brown Bag Lunch (1h, gratuito)** — sesión introductoria cubriendo conceptos centrales + configuración de equipo en vivo
+- **Formación de equipo (1-2 días)** — práctica, tu código base, tus flujos de trabajo
+- **Auditoría de configuración** — revisión de tu configuración actual contra las mejores prácticas de seguridad y productividad
+
+> [Contactar a Florian Bruniaux](https://florianbruniaux.github.io/claude-code-ultimate-guide-landing/) para disponibilidad
+
+---
+
+## Enlaces rápidos
+
+- [Guía Completa](../guide/ultimate-guide.md) — empieza en el Cap.3.5 para configuración de equipo
+- Whitepapers — 10 inmersiones profundas enfocadas *(próximamente)*
+- [Templates](../examples/) — hooks, agents y ejemplos de CLAUDE.md listos para usar
+- [Hardening de Seguridad](../guide/security-hardening.md) — base de datos de amenazas + guía de mitigación
+- [CHANGELOG](../CHANGELOG.md) — qué cambió recientemente
+
+← [Volver al README principal](../README.md)

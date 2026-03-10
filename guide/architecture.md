@@ -1,90 +1,90 @@
 ---
-title: "How Claude Code Works: Architecture & Internals"
-description: "Technical deep-dive into Claude Code internal mechanisms and architecture"
+title: "Cómo funciona Claude Code: Arquitectura e Internos"
+description: "Inmersión técnica en los mecanismos internos y la arquitectura de Claude Code"
 tags: [architecture, guide, performance]
 ---
 
-# How Claude Code Works: Architecture & Internals
+# Cómo funciona Claude Code: Arquitectura e Internos
 
-> A technical deep-dive into Claude Code's internal mechanisms, based on official Anthropic documentation and verified community analysis.
+> Una inmersión técnica en los mecanismos internos de Claude Code, basada en documentación oficial de Anthropic y análisis verificado de la comunidad.
 
-**Author**: Florian BRUNIAUX | Contributions from Claude (Anthropic)
+**Autor**: Florian BRUNIAUX | Contribuciones de Claude (Anthropic)
 
-**Reading time**: ~25 minutes (full) | ~5 minutes (TL;DR only)
+**Tiempo de lectura**: ~25 minutos (completo) | ~5 minutos (solo TL;DR)
 
-**Last verified**: February 2026 (Claude Code v2.1.34)
-
----
-
-## Source Transparency
-
-This document combines three tiers of sources:
-
-| Tier | Description | Confidence | Example |
-|------|-------------|------------|---------|
-| **Tier 1** | Official Anthropic documentation | 100% | anthropic.com/engineering/* |
-| **Tier 2** | Verified reverse-engineering | 70-90% | PromptLayer analysis, code.claude.com behavior |
-| **Tier 3** | Community inference | 40-70% | Observed but not officially confirmed |
-
-Each claim is marked with its confidence level. **Always prefer official documentation** when available.
+**Última verificación**: Febrero 2026 (Claude Code v2.1.34)
 
 ---
 
-## TL;DR - 5 Bullet Summary
+## Transparencia de fuentes
 
-1. **Simple Loop**: Claude Code runs a `while(tool_call)` loop — no DAGs, no classifiers, no RAG. The model decides everything.
+Este documento combina tres niveles de fuentes:
 
-2. **Eight Core Tools**: Bash (universal adapter), Read, Edit, Write, Grep, Glob, Task (sub-agents), TodoWrite. That's the entire arsenal.
+| Nivel | Descripción | Confianza | Ejemplo |
+|-------|-------------|-----------|---------|
+| **Nivel 1** | Documentación oficial de Anthropic | 100% | anthropic.com/engineering/* |
+| **Nivel 2** | Ingeniería inversa verificada | 70-90% | Análisis de PromptLayer, comportamiento de code.claude.com |
+| **Nivel 3** | Inferencia de la comunidad | 40-70% | Observado pero no confirmado oficialmente |
 
-   **Search Strategy Evolution**: Early Claude Code versions experimented with RAG using Voyage embeddings for semantic code search. Anthropic switched to grep-based (ripgrep) agentic search after internal benchmarks showed superior performance with lower operational complexity — no index sync required, no security liabilities from external embedding providers. This "Search, Don't Index" philosophy trades latency/tokens for simplicity/security. Community plugins (ast-grep for AST patterns) and MCP servers (Serena for symbols, grepai for RAG) available for specialized needs.
-
-   *Source*: [Latent Space podcast](https://www.latent.space/p/claude-code) (May 2025), ast-grep documentation
-
-3. **200K Token Budget**: Context window shared between system prompt, history, tool results, and response buffer. Auto-compacts at ~75-92% capacity.
-
-4. **Sub-agents = Isolation**: The `Task` tool spawns sub-agents with their own context. They cannot spawn more sub-agents (depth=1). Only their summary returns.
-
-5. **Philosophy**: "Less scaffolding, more model" — trust Claude's reasoning instead of building complex orchestration systems around it.
+Cada afirmación está marcada con su nivel de confianza. **Siempre prefiere la documentación oficial** cuando esté disponible.
 
 ---
 
-## Visual Overview
+## TL;DR - Resumen en 5 puntos
 
-Before diving into the technical details, this diagram by Mohamed Ali Ben Salem captures the essential architecture:
+1. **Bucle simple**: Claude Code ejecuta un bucle `while(tool_call)` — sin DAGs, sin clasificadores, sin RAG. El modelo decide todo.
+
+2. **Ocho herramientas principales**: Bash (adaptador universal), Read, Edit, Write, Grep, Glob, Task (sub-agentes), TodoWrite. Ese es todo el arsenal.
+
+   **Evolución de la estrategia de búsqueda**: Las primeras versiones de Claude Code experimentaron con RAG usando embeddings de Voyage para búsqueda semántica de código. Anthropic cambió a búsqueda agéntica basada en grep (ripgrep) después de que benchmarks internos mostraran un rendimiento superior con menor complejidad operacional — sin necesidad de sincronización de índices, sin riesgos de seguridad por proveedores externos de embeddings. Esta filosofía de "Buscar, no indexar" intercambia latencia/tokens por simplicidad/seguridad. Hay plugins de la comunidad (ast-grep para patrones AST) y servidores MCP (Serena para símbolos, grepai para RAG) disponibles para necesidades especializadas.
+
+   *Fuente*: [Latent Space podcast](https://www.latent.space/p/claude-code) (Mayo 2025), documentación de ast-grep
+
+3. **Presupuesto de 200K tokens**: La ventana de contexto se comparte entre el system prompt, el historial, los resultados de herramientas y el buffer de respuesta. Se auto-compacta al ~75-92% de capacidad.
+
+4. **Sub-agentes = Aislamiento**: La herramienta `Task` genera sub-agentes con su propio contexto. No pueden generar más sub-agentes (depth=1). Solo su resumen regresa.
+
+5. **Filosofía**: "Menos andamiaje, más modelo" — confía en el razonamiento de Claude en lugar de construir sistemas de orquestación complejos a su alrededor.
+
+---
+
+## Resumen visual
+
+Antes de profundizar en los detalles técnicos, este diagrama de Mohamed Ali Ben Salem captura la arquitectura esencial:
 
 ![Claude Code Architecture Overview](./images/claude-code-architecture-overview.jpeg)
 
-*Source: [Mohamed Ali Ben Salem on LinkedIn](https://www.linkedin.com/posts/mohamed-ali-ben-salem-2b777b9a_en-ce-moment-je-vois-passer-des-posts-du-activity-7420592149110362112-eY5a) — Used with attribution*
+*Fuente: [Mohamed Ali Ben Salem en LinkedIn](https://www.linkedin.com/posts/mohamed-ali-ben-salem-2b777b9a_en-ce-moment-je-vois-passer-des-posts-du-activity-7420592149110362112-eY5a) — Usado con atribución*
 
-**Key insight**: Claude Code is NOT a new AI model — it's an orchestration layer that connects Claude (Opus/Sonnet/Haiku) to your development environment through file editing, command execution, and repository navigation.
-
----
-
-## Table of Contents
-
-- [Visual Overview](#visual-overview)
-
-1. [The Master Loop](#1-the-master-loop)
-2. [The Tool Arsenal](#2-the-tool-arsenal)
-3. [Context Management Internals](#3-context-management-internals)
-4. [Sub-Agent Architecture](#4-sub-agent-architecture)
-5. [Permission & Security Model](#5-permission--security-model)
-6. [MCP Integration](#6-mcp-integration)
-7. [The Edit Tool: How It Actually Works](#7-the-edit-tool-how-it-actually-works)
-8. [Session Persistence](#8-session-persistence)
-9. [Philosophy: Less Scaffolding, More Model](#9-philosophy-less-scaffolding-more-model)
-10. [Claude Code vs Alternatives](#10-claude-code-vs-alternatives)
-11. [Sources & References](#11-sources--references)
-12. [Appendix: What We Don't Know](#12-appendix-what-we-dont-know)
+**Punto clave**: Claude Code NO es un nuevo modelo de IA — es una capa de orquestación que conecta a Claude (Opus/Sonnet/Haiku) con tu entorno de desarrollo a través de edición de archivos, ejecución de comandos y navegación del repositorio.
 
 ---
 
-## 1. The Master Loop
+## Tabla de contenidos
 
-**Confidence**: 100% (Tier 1 - Official)
-**Source**: [Anthropic Engineering Blog](https://www.anthropic.com/engineering/claude-code-best-practices)
+- [Resumen visual](#resumen-visual)
 
-At its core, Claude Code is remarkably simple:
+1. [El bucle principal](#1-el-bucle-principal)
+2. [El arsenal de herramientas](#2-el-arsenal-de-herramientas)
+3. [Internos de la gestión de contexto](#3-internos-de-la-gestión-de-contexto)
+4. [Arquitectura de sub-agentes](#4-arquitectura-de-sub-agentes)
+5. [Modelo de permisos y seguridad](#5-modelo-de-permisos-y-seguridad)
+6. [Integración MCP](#6-integración-mcp)
+7. [La herramienta Edit: Cómo funciona realmente](#7-la-herramienta-edit-cómo-funciona-realmente)
+8. [Persistencia de sesión](#8-persistencia-de-sesión)
+9. [Filosofía: Menos andamiaje, más modelo](#9-filosofía-menos-andamiaje-más-modelo)
+10. [Claude Code vs Alternativas](#10-claude-code-vs-alternativas)
+11. [Fuentes y referencias](#11-fuentes-y-referencias)
+12. [Apéndice: Lo que no sabemos](#12-apéndice-lo-que-no-sabemos)
+
+---
+
+## 1. El bucle principal
+
+**Confianza**: 100% (Nivel 1 - Oficial)
+**Fuente**: [Blog de ingeniería de Anthropic](https://www.anthropic.com/engineering/claude-code-best-practices)
+
+En su núcleo, Claude Code es notablemente simple:
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
@@ -133,9 +133,9 @@ At its core, Claude Code is remarkably simple:
 └─────────────────────────────────────────────────────────────┘
 ```
 
-### What This Means
+### Qué significa esto
 
-The entire architecture is a simple `while` loop:
+Toda la arquitectura es un simple bucle `while`:
 
 ```
 while (claude_response.has_tool_call):
@@ -144,110 +144,110 @@ while (claude_response.has_tool_call):
 return claude_response.text
 ```
 
-**There is no:**
-- Intent classifier
-- Task router
-- RAG/embedding pipeline
-- DAG orchestrator
-- Planner/executor split
+**No hay:**
+- Clasificador de intención
+- Router de tareas
+- Pipeline RAG/embeddings
+- Orquestador DAG
+- Separación planificador/ejecutor
 
-The model itself decides when to call tools, which tools to call, and when it's done. This is the "agentic loop" pattern described in Anthropic's engineering blog.
+El modelo mismo decide cuándo llamar herramientas, qué herramientas llamar y cuándo terminar. Este es el patrón de "bucle agéntico" descrito en el blog de ingeniería de Anthropic.
 
-### Why This Design?
+### ¿Por qué este diseño?
 
-1. **Simplicity**: Fewer components = fewer failure modes
-2. **Model-driven**: Claude's reasoning is better than hand-coded heuristics
-3. **Flexibility**: No rigid pipeline constraining what Claude can do
-4. **Debuggability**: Easy to understand what happened and why
+1. **Simplicidad**: Menos componentes = menos modos de fallo
+2. **Guiado por el modelo**: El razonamiento de Claude es mejor que heurísticas codificadas manualmente
+3. **Flexibilidad**: Ningún pipeline rígido limita lo que Claude puede hacer
+4. **Depuración fácil**: Es fácil entender qué pasó y por qué
 
-### Native Capabilities Audit
+### Auditoría de capacidades nativas
 
-Use this checklist to verify you understand Claude Code's full surface area. Each capability is documented in detail elsewhere in this guide.
+Usa esta lista de verificación para confirmar que entiendes toda la superficie de Claude Code. Cada capacidad está documentada en detalle en otras partes de esta guía.
 
-**The 11 Native Capabilities**:
+**Las 11 capacidades nativas**:
 
-- [ ] **Event Hooks** — Bash/PowerShell scripts triggered on tool execution
+- [ ] **Event Hooks** — Scripts Bash/PowerShell que se activan en la ejecución de herramientas
   - PreToolUse, PostToolUse, UserPromptSubmit, Notification
-  - See: [Section 5 Hooks](#5-permission--security-model)
+  - Ver: [Sección 5 Hooks](#5-modelo-de-permisos-y-seguridad)
 
-- [ ] **Skill-Scoped Hooks** — Event hooks specific to skill execution context
-  - Lifecycle management per skill
-  - See: [Ultimate Guide Section 5.11](./ultimate-guide.md#511-skills)
+- [ ] **Skill-Scoped Hooks** — Event hooks específicos del contexto de ejecución de skills
+  - Gestión del ciclo de vida por skill
+  - Ver: [Sección 5.11 de la Guía Principal](./ultimate-guide.md#511-skills)
 
-- [ ] **Background Agents** — Async task execution (test suites, long operations)
-  - Non-blocking agent spawning
-  - See: [Section 4.2 Sub-Agent Architecture](#4-sub-agent-architecture)
+- [ ] **Background Agents** — Ejecución asíncrona de tareas (suites de tests, operaciones largas)
+  - Generación de agentes sin bloqueo
+  - Ver: [Sección 4.2 Arquitectura de sub-agentes](#4-arquitectura-de-sub-agentes)
 
-- [ ] **Explore Subagent** — `/explore` for codebase analysis
-  - Read-only codebase exploration
-  - See: [Section 4.2 Sub-Agents](#4-sub-agent-architecture)
+- [ ] **Explore Subagent** — `/explore` para análisis del codebase
+  - Exploración del codebase en modo solo lectura
+  - Ver: [Sección 4.2 Sub-agentes](#4-arquitectura-de-sub-agentes)
 
-- [ ] **Plan Subagent** — `/plan` for read-only planning mode
-  - Safe architectural exploration
-  - See: [Ultimate Guide Section 2.3](./ultimate-guide.md#23-plan-mode)
+- [ ] **Plan Subagent** — `/plan` para modo de planificación en solo lectura
+  - Exploración arquitectónica segura
+  - Ver: [Sección 2.3 de la Guía Principal](./ultimate-guide.md#23-plan-mode)
 
-- [ ] **Task Tool** — Hierarchical task delegation to specialized agents
-  - Parallel task execution, depth=1 sub-agents
-  - See: [Section 4.2 Sub-Agent Architecture](#4-sub-agent-architecture)
+- [ ] **Task Tool** — Delegación jerárquica de tareas a agentes especializados
+  - Ejecución paralela de tareas, sub-agentes depth=1
+  - Ver: [Sección 4.2 Arquitectura de sub-agentes](#4-arquitectura-de-sub-agentes)
 
-- [ ] **Agent Teams** — Multi-agent parallel coordination (experimental v2.1.32+)
-  - Git-based coordination, autonomous task claiming
-  - See: [Ultimate Guide Section 9.20](./ultimate-guide.md#920-agent-teams)
+- [ ] **Agent Teams** — Coordinación multi-agente en paralelo (experimental v2.1.32+)
+  - Coordinación basada en Git, reclamación autónoma de tareas
+  - Ver: [Sección 9.20 de la Guía Principal](./ultimate-guide.md#920-agent-teams)
 
-- [ ] **Per-Task Model Selection** — Dynamic model switching mid-session
-  - `/model opus|sonnet|haiku` on task boundaries
-  - See: [Section 10 Cost Optimization](#10-claude-code-vs-alternatives)
+- [ ] **Per-Task Model Selection** — Cambio dinámico de modelo a mitad de sesión
+  - `/model opus|sonnet|haiku` en los límites de tareas
+  - Ver: [Sección 10 Optimización de costos](#10-claude-code-vs-alternativas)
 
-- [ ] **MCP Protocol Integration** — Model Context Protocol for tool extensions
+- [ ] **Integración del protocolo MCP** — Model Context Protocol para extensiones de herramientas
   - Context7, Sequential, Serena, Playwright, etc.
-  - See: [Section 6 MCP Integration](#6-mcp-integration)
+  - Ver: [Sección 6 Integración MCP](#6-integración-mcp)
 
-- [ ] **Permission Modes** — Fine-grained control over tool execution
-  - Default, auto-accept, plan mode, custom rules
-  - See: [Section 5 Permission & Security Model](#5-permission--security-model)
+- [ ] **Modos de permisos** — Control granular sobre la ejecución de herramientas
+  - Default, auto-accept, plan mode, reglas personalizadas
+  - Ver: [Sección 5 Modelo de permisos y seguridad](#5-modelo-de-permisos-y-seguridad)
 
-- [ ] **Session Memory** — Persistent context across sessions
-  - CLAUDE.md, memory files, project state
-  - See: [Section 8 Session Persistence](#8-session-persistence)
+- [ ] **Session Memory** — Contexto persistente entre sesiones
+  - CLAUDE.md, archivos de memoria, estado del proyecto
+  - Ver: [Sección 8 Persistencia de sesión](#8-persistencia-de-sesión)
 
-**Onboarding Tip**: If you haven't explored all 11 capabilities, you're likely missing productivity opportunities. Focus on the unchecked items above.
+**Consejo de onboarding**: Si no has explorado las 11 capacidades, probablemente estés perdiendo oportunidades de productividad. Enfócate en los elementos sin marcar de arriba.
 
-**Source**: Synthesized from [Gur Sannikov analysis](https://www.linkedin.com/posts/gursannikov_claudecode-embeddedengineering-aiagents-activity-7423851983331328001-DrFb)
+**Fuente**: Sintetizado del [análisis de Gur Sannikov](https://www.linkedin.com/posts/gursannikov_claudecode-embeddedengineering-aiagents-activity-7423851983331328001-DrFb)
 
 ---
 
-## 2. The Tool Arsenal
+## 2. El arsenal de herramientas
 
-**Confidence**: 100% (Tier 1 - Official)
-**Source**: [code.claude.com/docs](https://code.claude.com/docs/en/setup)
+**Confianza**: 100% (Nivel 1 - Oficial)
+**Fuente**: [code.claude.com/docs](https://code.claude.com/docs/en/setup)
 
-Claude Code has exactly 8 core tools:
+Claude Code tiene exactamente 8 herramientas principales:
 
-| Tool | Purpose | Key Behavior | Token Cost |
-|------|---------|--------------|------------|
-| `Bash` | Execute shell commands | Universal adapter, most powerful | Low (command) + Variable (output) |
-| `Read` | Read file contents | Max 2000 lines, handles truncation | High for large files |
-| `Edit` | Modify existing files | Diff-based, requires exact match | Medium |
-| `Write` | Create/overwrite files | Must read first if file exists | Medium |
-| `Grep` | Search file contents | Ripgrep-based (regex), replaced RAG/embedding approach. For structural code search (AST-based), see ast-grep plugin. Trade-off: Grep (fast, simple) vs ast-grep (precise, setup required) vs Serena MCP (semantic, symbol-aware) | Low |
-| `Glob` | Find files by pattern | Path matching, sorted by mtime | Low |
-| `Task` | Spawn sub-agents | Isolated context, depth=1 limit | High (new context) |
-| `TodoWrite` | Track progress | Structured task management | Low |
+| Herramienta | Propósito | Comportamiento clave | Costo en tokens |
+|-------------|-----------|---------------------|-----------------|
+| `Bash` | Ejecutar comandos de shell | Adaptador universal, la más poderosa | Bajo (comando) + Variable (salida) |
+| `Read` | Leer contenido de archivos | Máximo 2000 líneas, maneja truncamiento | Alto para archivos grandes |
+| `Edit` | Modificar archivos existentes | Basada en diff, requiere coincidencia exacta | Medio |
+| `Write` | Crear/sobrescribir archivos | Debe leer primero si el archivo existe | Medio |
+| `Grep` | Buscar contenido de archivos | Basada en ripgrep (regex), reemplazó el enfoque RAG/embeddings. Para búsqueda estructural de código (basada en AST), ver plugin ast-grep. Comparación: Grep (rápido, simple) vs ast-grep (preciso, requiere configuración) vs Serena MCP (semántico, consciente de símbolos) | Bajo |
+| `Glob` | Encontrar archivos por patrón | Coincidencia de rutas, ordenado por mtime | Bajo |
+| `Task` | Generar sub-agentes | Contexto aislado, límite depth=1 | Alto (nuevo contexto) |
+| `TodoWrite` | Rastrear progreso | Gestión estructurada de tareas | Bajo |
 
-### The Bash Universal Adapter
+### El adaptador universal Bash
 
-**Key insight**: Bash is Claude's swiss-army knife. It can:
+**Punto clave**: Bash es la navaja suiza de Claude. Puede:
 
-- Run any CLI tool (git, npm, docker, curl...)
-- Execute scripts
-- Chain commands with pipes
-- Access system state
+- Ejecutar cualquier herramienta CLI (git, npm, docker, curl...)
+- Ejecutar scripts
+- Encadenar comandos con pipes
+- Acceder al estado del sistema
 
-The model has been trained on massive amounts of shell data, making it highly effective at using Bash as a universal adapter when specialized tools aren't enough.
+El modelo ha sido entrenado con cantidades masivas de datos de shell, haciéndolo altamente efectivo para usar Bash como adaptador universal cuando las herramientas especializadas no son suficientes.
 
-### Tool Selection Logic
+### Lógica de selección de herramientas
 
-Claude decides which tool to use based on the task. There's no hardcoded routing:
+Claude decide qué herramienta usar según la tarea. No hay enrutamiento codificado:
 
 ```
 ┌─────────────────────────────────────────────────────┐
@@ -267,59 +267,59 @@ Claude decides which tool to use based on the task. There's no hardcoded routing
 └─────────────────────────────────────────────────────┘
 ```
 
-### Extended Tool Ecosystem
+### Ecosistema extendido de herramientas
 
-Beyond the 8 core tools, Claude Code can leverage:
+Más allá de las 8 herramientas principales, Claude Code puede aprovechar:
 
-**MCP Servers** (Model Context Protocol):
-- **Serena**: Symbol-aware code navigation + session memory
-- **grepai**: Semantic search + call graph analysis (Ollama-based)
-- **Context7**: Official library documentation lookup
-- **Sequential**: Structured multi-step reasoning
-- **Playwright**: Browser automation and E2E testing
-- **claude-code-ultimate-guide**: 12 tools — guide search, release tracking, `compare_versions`, security threat lookup (`get_threat`, `list_threats` with 28 CVEs + 655 malicious skills), template search (`search_examples`) — `npx -y claude-code-ultimate-guide-mcp`
+**Servidores MCP** (Model Context Protocol):
+- **Serena**: Navegación de código consciente de símbolos + memoria de sesión
+- **grepai**: Búsqueda semántica + análisis de gráfico de llamadas (basado en Ollama)
+- **Context7**: Consulta de documentación oficial de bibliotecas
+- **Sequential**: Razonamiento estructurado multi-paso
+- **Playwright**: Automatización de navegador y pruebas E2E
+- **claude-code-ultimate-guide**: 12 herramientas — búsqueda en la guía, seguimiento de releases, `compare_versions`, búsqueda de amenazas de seguridad (`get_threat`, `list_threats` con 28 CVEs + 655 skills maliciosos), búsqueda de templates (`search_examples`) — `npx -y claude-code-ultimate-guide-mcp`
 
-**Community Plugins**:
-- **ast-grep**: AST-based structural code search (explicit invocation)
+**Plugins de la comunidad**:
+- **ast-grep**: Búsqueda estructural de código basada en AST (invocación explícita)
 
-### Search Tool Selection Matrix
+### Matriz de selección de herramientas de búsqueda
 
-Claude Code offers multiple ways to search code, each with specific strengths:
+Claude Code ofrece múltiples formas de buscar código, cada una con fortalezas específicas:
 
-| Search Need | Native Tool | MCP/Plugin Alternative | When to Escalate |
-|-------------|-------------|----------------------|------------------|
-| Exact text | `Grep` (ripgrep) | - | Never (fastest) |
-| Function name | `Grep` | Serena `find_symbol` | Multi-file refactoring |
-| By meaning | - | grepai `search` | Don't know exact text |
-| Call graph | - | grepai `trace_callers` | Dependency analysis |
-| Structural pattern | - | ast-grep | Large migrations (>50k lines) |
-| File structure | - | Serena `get_symbols_overview` | Need symbol context |
+| Necesidad de búsqueda | Herramienta nativa | Alternativa MCP/Plugin | Cuándo escalar |
+|------------------------|-------------------|----------------------|----------------|
+| Texto exacto | `Grep` (ripgrep) | - | Nunca (la más rápida) |
+| Nombre de función | `Grep` | Serena `find_symbol` | Refactoring multi-archivo |
+| Por significado | - | grepai `search` | No conoces el texto exacto |
+| Gráfico de llamadas | - | grepai `trace_callers` | Análisis de dependencias |
+| Patrón estructural | - | ast-grep | Migraciones grandes (>50k líneas) |
+| Estructura de archivos | - | Serena `get_symbols_overview` | Necesitas contexto de símbolos |
 
-**Performance Comparison**:
+**Comparación de rendimiento**:
 
-| Tool | Speed | Setup | Use Case |
-|------|-------|-------|----------|
-| Grep (ripgrep) | ⚡ ~20ms | ✅ None | 90% of searches |
-| Serena | ⚡ ~100ms | ⚠️ MCP | Refactoring, symbols |
-| grepai | 🐢 ~500ms | ⚠️ Ollama + MCP | Semantic, call graph |
-| ast-grep | 🕐 ~200ms | ⚠️ Plugin | AST patterns, migrations |
+| Herramienta | Velocidad | Configuración | Caso de uso |
+|-------------|-----------|---------------|-------------|
+| Grep (ripgrep) | ⚡ ~20ms | ✅ Ninguna | 90% de las búsquedas |
+| Serena | ⚡ ~100ms | ⚠️ MCP | Refactoring, símbolos |
+| grepai | 🐢 ~500ms | ⚠️ Ollama + MCP | Semántica, gráfico de llamadas |
+| ast-grep | 🕐 ~200ms | ⚠️ Plugin | Patrones AST, migraciones |
 
-**Decision principle**: Start with Grep (fastest), escalate to specialized tools only when needed.
+**Principio de decisión**: Empieza con Grep (la más rápida), escala a herramientas especializadas solo cuando sea necesario.
 
-> **📖 Deep Dive**: See [Search Tools Mastery](../workflows/search-tools-mastery.md) for comprehensive workflows combining all search tools.
+> **📖 Profundización**: Ver [Search Tools Mastery](../workflows/search-tools-mastery.md) para flujos de trabajo completos combinando todas las herramientas de búsqueda.
 
 ---
 
-## 3. Context Management Internals
+## 3. Internos de la gestión de contexto
 
-**Confidence**: 80% (Tier 2 - Partially Official)
-**Sources**:
-- [platform.claude.com/docs](https://platform.claude.com/docs/en/build-with-claude/context-windows) (Tier 1)
-- Observed behavior (Tier 2)
+**Confianza**: 80% (Nivel 2 - Parcialmente oficial)
+**Fuentes**:
+- [platform.claude.com/docs](https://platform.claude.com/docs/en/build-with-claude/context-windows) (Nivel 1)
+- Comportamiento observado (Nivel 2)
 
-Claude Code operates within a fixed context window (~200K tokens, varies by model).
+Claude Code opera dentro de una ventana de contexto fija (~200K tokens, varía según el modelo).
 
-### Context Budget Breakdown
+### Desglose del presupuesto de contexto
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
@@ -358,125 +358,125 @@ Claude Code operates within a fixed context window (~200K tokens, varies by mode
 └─────────────────────────────────────────────────────────────┘
 ```
 
-### System Prompt Contents
+### Contenido del system prompt
 
-**Confidence**: 100% (Tier 1 - Official Anthropic Documentation)
-**Sources**:
-- [Anthropic System Prompts Release Notes](https://platform.claude.com/docs/en/release-notes/system-prompts)
-- [Anthropic Engineering: Claude Code Best Practices](https://www.anthropic.com/engineering/claude-code-best-practices)
+**Confianza**: 100% (Nivel 1 - Documentación oficial de Anthropic)
+**Fuentes**:
+- [Notas de release de system prompts de Anthropic](https://platform.claude.com/docs/en/release-notes/system-prompts)
+- [Ingeniería de Anthropic: Mejores prácticas de Claude Code](https://www.anthropic.com/engineering/claude-code-best-practices)
 
-Claude system prompts (~5-15K tokens) are **publicly published** by Anthropic as part of their transparency commitment. These prompts define:
+Los system prompts de Claude (~5-15K tokens) son **publicados públicamente** por Anthropic como parte de su compromiso con la transparencia. Estos prompts definen:
 
-**Core Components**:
-- **Tool definitions**: Bash, Read, Edit, Write, Grep, Glob, Task, TodoWrite
-- **Safety instructions**: Content policies, refusal patterns (see [Security Hardening](./security-hardening.md))
-- **Behavioral guidelines**: Task-first approach, MVP-first, no over-engineering
-- **Context instructions**: How to gather and use project context
+**Componentes principales**:
+- **Definiciones de herramientas**: Bash, Read, Edit, Write, Grep, Glob, Task, TodoWrite
+- **Instrucciones de seguridad**: Políticas de contenido, patrones de rechazo (ver [Security Hardening](./security-hardening.md))
+- **Guías de comportamiento**: Enfoque en la tarea primero, MVP primero, no sobre-ingeniería
+- **Instrucciones de contexto**: Cómo recopilar y usar el contexto del proyecto
 
-**Important Distinctions**:
-- **Claude.ai/Mobile**: Published prompts available publicly
-- **Anthropic API**: Different default instructions, configurable by developers
-- **Claude Code CLI**: Agentic coding assistant with context-gathering behavior
+**Distinciones importantes**:
+- **Claude.ai/Móvil**: Prompts publicados disponibles públicamente
+- **API de Anthropic**: Instrucciones por defecto diferentes, configurables por desarrolladores
+- **Claude Code CLI**: Asistente de codificación agéntico con comportamiento de recopilación de contexto
 
-**Community Analysis** (for deeper understanding):
-- **Simon Willison's Claude 4 Analysis** (May 2025): [Deep-dive into thinking blocks, search rules, safety guardrails](https://simonwillison.net/2025/May/25/claude-4-system-prompt/)
-- **PromptHub Technical Breakdown** (June 2025): [Detailed analysis of prompt engineering patterns](https://www.prompthub.us/blog/an-analysis-of-the-claude-4-system-prompt)
+**Análisis de la comunidad** (para una comprensión más profunda):
+- **Análisis de Claude 4 por Simon Willison** (Mayo 2025): [Inmersión en bloques de pensamiento, reglas de búsqueda, medidas de seguridad](https://simonwillison.net/2025/May/25/claude-4-system-prompt/)
+- **Análisis técnico de PromptHub** (Junio 2025): [Análisis detallado de patrones de prompt engineering](https://www.prompthub.us/blog/an-analysis-of-the-claude-4-system-prompt)
 
-→ **Cross-reference**: For security implications, see [Section 5: Permission & Security Model](#5-permission--security-model)
+→ **Referencia cruzada**: Para implicaciones de seguridad, ver [Sección 5: Modelo de permisos y seguridad](#5-modelo-de-permisos-y-seguridad)
 
-**Note**: Claude Code system prompts may differ from Claude.ai/mobile versions. The above sources cover the Claude family; Code-specific prompts are integrated into the CLI tool's behavior.
-
----
-
-### Auto-Compaction
-
-**Confidence**: 75% (Tier 2 - Community-verified with research backing)
-
-When context usage exceeds a threshold, Claude Code automatically summarizes older conversation turns:
-
-| Source | Reported Threshold | Notes |
-|--------|-------------------|-------|
-| VS Code extension | ~75% usage (25% remaining) | [GitHub #11819](https://github.com/anthropics/claude-code/issues/11819) (Nov 2025) |
-| CLI version | 1-5% remaining | More conservative than VS Code |
-| PromptLayer analysis | 92% | Historical observation |
-| Steve Kinney | 95% | [Session Management Guide](https://stevekinney.com/courses/ai-development/claude-code-session-management) (Jul 2025) |
-| User-triggered `/compact` | Anytime | Manual control |
-
-**What happens during compaction:**
-
-1. Older conversation turns are summarized
-2. Tool results are condensed
-3. Recent context is preserved in full
-4. The model receives a "context was compacted" signal
-
-**Performance Impact** (Research-backed):
-
-Recent research and practitioner observations confirm **quality degradation with auto-compaction**:
-
-- **LLM performance drops 50-70% on complex tasks** as context grows from 1K to 32K tokens ([Context Rot Research](https://research.trychroma.com/context-rot), Jul 2025)
-- **11 out of 12 models fall below 50% of their short-context performance** at 32K tokens (NoLiMa benchmark)
-- **Auto-compact loses nuance and breaks references** through repeated compression cycles ([Claude Saves Tokens, Forgets Everything](https://golev.com/post/claude-saves-tokens-forgets-everything/), Jan 2026)
-- **Attention mechanism struggles** with retrieval burden in high-context scenarios
-
-**Community Consensus**: Manual `/compact` at logical breakpoints > waiting for auto-compact to trigger.
-
-**Recommended Strategy** ([Lorenz, 2026](https://www.linkedin.com/posts/robin-lorenz-54055412a_claudecode-contextengineering-aiengineering-activity-7425136701515251713)):
-
-| Context % | Action | Rationale |
-|-----------|--------|-----------|
-| **70%** | Warning - Plan cleanup | Early awareness |
-| **85%** | Manual handoff recommended | Prevent auto-compact degradation |
-| **95%** | Force handoff | Severe quality degradation |
-
-**User control**: Use `/compact` manually to trigger summarization at logical breakpoints, or use **session handoffs** (see [Session Handoffs](#session-handoffs)) to preserve intent over compressed history.
-
-### Context Preservation Strategies
-
-| Strategy | When to Use | How |
-|----------|-------------|-----|
-| Sub-agents | Exploratory tasks | `Task` tool for isolated search |
-| Manual compact | Proactive cleanup | `/compact` command |
-| Clear session | Fresh start needed | `/clear` command |
-| Specific reads | Know what you need | Read exact files, not directories |
-| CLAUDE.md | Persistent context | Store conventions in memory files |
-
-### Session Degradation Limits
-
-**Confidence**: 70% (Tier 2 - Practitioner studies, arXiv research)
-
-Claude Code's effectiveness degrades predictably under certain conditions:
-
-| Condition | Observed Threshold | Symptom |
-|-----------|-------------------|---------|
-| Conversation turns | **15-25 turns** | Loses track of earlier constraints |
-| Token accumulation | **80-100K tokens** | Ignores requirements stated early in session |
-| Problem scope | **>5 files simultaneously** | Inconsistent changes, missed files |
-
-**Success rates by scope** (from practitioner studies):
-
-| Scope | Success Rate | Example |
-|-------|--------------|---------|
-| 1-3 files | ~85% | Fix bug in single module |
-| 4-7 files | ~60% | Refactor feature across components |
-| 8+ files | ~40% | Codebase-wide changes |
-
-**Mitigation strategies**:
-
-1. **Checkpoint prompts**: "Before continuing, recap the current requirements and constraints."
-2. **Session resets**: Start fresh for new tasks (`/clear`)
-3. **Scope tightly**: Break large tasks into focused sub-tasks
-4. **Use sub-agents**: Delegate exploration to `Task` tool to preserve main context
+**Nota**: Los system prompts de Claude Code pueden diferir de las versiones de Claude.ai/móvil. Las fuentes anteriores cubren la familia Claude; los prompts específicos de Code están integrados en el comportamiento de la herramienta CLI.
 
 ---
 
-## 4. Sub-Agent Architecture
+### Auto-compactación
 
-**Confidence**: 100% (Tier 1 - Documented behavior)
-**Source**: [code.claude.com/docs](https://code.claude.com/docs/en/setup) + System prompt (visible in tool definitions)
+**Confianza**: 75% (Nivel 2 - Verificado por la comunidad con respaldo de investigación)
 
-The `Task` tool spawns sub-agents for parallel or isolated work.
+Cuando el uso del contexto excede un umbral, Claude Code resume automáticamente los turnos más antiguos de la conversación:
 
-### Isolation Model
+| Fuente | Umbral reportado | Notas |
+|--------|-----------------|-------|
+| Extensión VS Code | ~75% de uso (25% restante) | [GitHub #11819](https://github.com/anthropics/claude-code/issues/11819) (Nov 2025) |
+| Versión CLI | 1-5% restante | Más conservador que VS Code |
+| Análisis de PromptLayer | 92% | Observación histórica |
+| Steve Kinney | 95% | [Guía de gestión de sesiones](https://stevekinney.com/courses/ai-development/claude-code-session-management) (Jul 2025) |
+| Activación manual `/compact` | En cualquier momento | Control manual |
+
+**Qué sucede durante la compactación:**
+
+1. Los turnos más antiguos de la conversación se resumen
+2. Los resultados de herramientas se condensan
+3. El contexto reciente se preserva completo
+4. El modelo recibe una señal de "el contexto fue compactado"
+
+**Impacto en el rendimiento** (respaldado por investigación):
+
+Investigaciones recientes y observaciones de profesionales confirman **degradación de calidad con la auto-compactación**:
+
+- **El rendimiento de LLM cae 50-70% en tareas complejas** cuando el contexto crece de 1K a 32K tokens ([Investigación Context Rot](https://research.trychroma.com/context-rot), Jul 2025)
+- **11 de 12 modelos caen por debajo del 50% de su rendimiento en contexto corto** a 32K tokens (benchmark NoLiMa)
+- **Auto-compact pierde matices y rompe referencias** a través de ciclos de compresión repetidos ([Claude ahorra tokens, olvida todo](https://golev.com/post/claude-saves-tokens-forgets-everything/), Ene 2026)
+- **El mecanismo de atención tiene dificultades** con la carga de recuperación en escenarios de contexto alto
+
+**Consenso de la comunidad**: `/compact` manual en puntos de quiebre lógicos > esperar a que auto-compact se active.
+
+**Estrategia recomendada** ([Lorenz, 2026](https://www.linkedin.com/posts/robin-lorenz-54055412a_claudecode-contextengineering-aiengineering-activity-7425136701515251713)):
+
+| Contexto % | Acción | Justificación |
+|------------|--------|---------------|
+| **70%** | Advertencia - Planificar limpieza | Conciencia temprana |
+| **85%** | Traspaso manual recomendado | Prevenir degradación por auto-compact |
+| **95%** | Forzar traspaso | Degradación severa de calidad |
+
+**Control del usuario**: Usa `/compact` manualmente para activar la sumarización en puntos de quiebre lógicos, o usa **traspasos de sesión** (ver [Traspasos de sesión](#traspasos-de-sesión)) para preservar la intención sobre el historial comprimido.
+
+### Estrategias de preservación de contexto
+
+| Estrategia | Cuándo usar | Cómo |
+|------------|-------------|------|
+| Sub-agentes | Tareas exploratorias | Herramienta `Task` para búsqueda aislada |
+| Compact manual | Limpieza proactiva | Comando `/compact` |
+| Limpiar sesión | Se necesita inicio limpio | Comando `/clear` |
+| Lecturas específicas | Sabes lo que necesitas | Leer archivos exactos, no directorios |
+| CLAUDE.md | Contexto persistente | Almacenar convenciones en archivos de memoria |
+
+### Límites de degradación de sesión
+
+**Confianza**: 70% (Nivel 2 - Estudios de profesionales, investigación arXiv)
+
+La efectividad de Claude Code se degrada de forma predecible bajo ciertas condiciones:
+
+| Condición | Umbral observado | Síntoma |
+|-----------|-----------------|---------|
+| Turnos de conversación | **15-25 turnos** | Pierde seguimiento de restricciones anteriores |
+| Acumulación de tokens | **80-100K tokens** | Ignora requisitos declarados al inicio de la sesión |
+| Alcance del problema | **>5 archivos simultáneamente** | Cambios inconsistentes, archivos omitidos |
+
+**Tasas de éxito por alcance** (de estudios de profesionales):
+
+| Alcance | Tasa de éxito | Ejemplo |
+|---------|---------------|---------|
+| 1-3 archivos | ~85% | Corregir bug en un solo módulo |
+| 4-7 archivos | ~60% | Refactorizar feature entre componentes |
+| 8+ archivos | ~40% | Cambios en todo el codebase |
+
+**Estrategias de mitigación**:
+
+1. **Prompts de checkpoint**: "Antes de continuar, resume los requisitos y restricciones actuales."
+2. **Reinicios de sesión**: Empezar de cero para nuevas tareas (`/clear`)
+3. **Acotar estrictamente**: Dividir tareas grandes en sub-tareas enfocadas
+4. **Usar sub-agentes**: Delegar exploración a la herramienta `Task` para preservar el contexto principal
+
+---
+
+## 4. Arquitectura de sub-agentes
+
+**Confianza**: 100% (Nivel 1 - Comportamiento documentado)
+**Fuente**: [code.claude.com/docs](https://code.claude.com/docs/en/setup) + System prompt (visible en las definiciones de herramientas)
+
+La herramienta `Task` genera sub-agentes para trabajo paralelo o aislado.
+
+### Modelo de aislamiento
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
@@ -508,45 +508,45 @@ The `Task` tool spawns sub-agents for parallel or isolated work.
 └─────────────────────────────────────────────────────────────┘
 ```
 
-### Why Depth = 1?
+### ¿Por qué depth = 1?
 
-Limiting sub-agents to one level prevents:
+Limitar los sub-agentes a un nivel previene:
 
-1. **Recursive explosion**: Agent-ception would consume infinite resources
-2. **Context pollution**: Each level would accumulate context
-3. **Debugging nightmares**: Tracking multi-level agent chains is hard
-4. **Unpredictable costs**: Nested agents = unpredictable token usage
+1. **Explosión recursiva**: La "agent-ception" consumiría recursos infinitos
+2. **Contaminación de contexto**: Cada nivel acumularía contexto
+3. **Pesadillas de depuración**: Rastrear cadenas de agentes multinivel es difícil
+4. **Costos impredecibles**: Agentes anidados = uso de tokens impredecible
 
-### Sub-Agent Types
+### Tipos de sub-agentes
 
-Claude Code offers specialized sub-agent types via the `subagent_type` parameter:
+Claude Code ofrece tipos de sub-agentes especializados a través del parámetro `subagent_type`:
 
-| Type | Purpose | Tools Available |
-|------|---------|-----------------|
-| `Explore` | Codebase exploration | All read-only tools |
-| `Plan` | Architecture planning | All except Edit/Write |
-| `Bash` | Command execution | Bash only |
-| `general-purpose` | Complex multi-step | All tools |
+| Tipo | Propósito | Herramientas disponibles |
+|------|-----------|--------------------------|
+| `Explore` | Exploración del codebase | Todas las herramientas de solo lectura |
+| `Plan` | Planificación de arquitectura | Todas excepto Edit/Write |
+| `Bash` | Ejecución de comandos | Solo Bash |
+| `general-purpose` | Multi-paso complejo | Todas las herramientas |
 
-### When to Use Sub-Agents
+### Cuándo usar sub-agentes
 
-| Use Case | Why Sub-Agent Helps |
-|----------|---------------------|
-| Searching large codebases | Keeps main context clean |
-| Parallel exploration | Multiple searches simultaneously |
-| Risky exploration | Errors don't pollute main context |
-| Specialized analysis | Different "mindset" for different tasks |
+| Caso de uso | Por qué el sub-agente ayuda |
+|-------------|----------------------------|
+| Buscar en codebases grandes | Mantiene limpio el contexto principal |
+| Exploración en paralelo | Múltiples búsquedas simultáneamente |
+| Exploración riesgosa | Los errores no contaminan el contexto principal |
+| Análisis especializado | Diferente "mentalidad" para diferentes tareas |
 
 ---
 
-## 5. Permission & Security Model
+## 5. Modelo de permisos y seguridad
 
-**Confidence**: 100% (Tier 1 - Official)
-**Sources**:
+**Confianza**: 100% (Nivel 1 - Oficial)
+**Fuentes**:
 - [code.claude.com/docs/en/hooks](https://code.claude.com/docs/en/hooks)
 - [code.claude.com/docs/en/sandboxing](https://code.claude.com/docs/en/sandboxing)
 
-Claude Code has a layered security model:
+Claude Code tiene un modelo de seguridad por capas:
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
@@ -587,29 +587,29 @@ Claude Code has a layered security model:
 └─────────────────────────────────────────────────────────────┘
 ```
 
-### Dangerous Pattern Detection
+### Detección de patrones peligrosos
 
-**Confidence**: 80% (Tier 2 - Observed but not exhaustive)
+**Confianza**: 80% (Nivel 2 - Observado pero no exhaustivo)
 
-Claude Code appears to flag certain patterns for extra scrutiny:
+Claude Code parece marcar ciertos patrones para escrutinio adicional:
 
-| Pattern | Risk | Behavior |
-|---------|------|----------|
-| `rm -rf` | Destructive deletion | Always prompts |
-| `sudo` | Privilege escalation | Always prompts |
-| `curl \| sh` | Remote code execution | Always prompts |
-| `chmod 777` | Insecure permissions | Always prompts |
-| `git push --force` | History destruction | Always prompts |
-| `DROP TABLE` | Data destruction | Always prompts |
+| Patrón | Riesgo | Comportamiento |
+|--------|--------|----------------|
+| `rm -rf` | Eliminación destructiva | Siempre solicita confirmación |
+| `sudo` | Escalación de privilegios | Siempre solicita confirmación |
+| `curl \| sh` | Ejecución remota de código | Siempre solicita confirmación |
+| `chmod 777` | Permisos inseguros | Siempre solicita confirmación |
+| `git push --force` | Destrucción de historial | Siempre solicita confirmación |
+| `DROP TABLE` | Destrucción de datos | Siempre solicita confirmación |
 
-This is not a complete blocklist — patterns are likely detected through model training rather than explicit rules.
+Esta no es una lista de bloqueo completa — los patrones probablemente se detectan a través del entrenamiento del modelo en lugar de reglas explícitas.
 
-### Native Sandbox (v2.1.0+)
+### Sandbox nativo (v2.1.0+)
 
-**Confidence**: 100% (Tier 1 - Official)
-**Source**: [code.claude.com/docs/en/sandboxing](https://code.claude.com/docs/en/sandboxing)
+**Confianza**: 100% (Nivel 1 - Oficial)
+**Fuente**: [code.claude.com/docs/en/sandboxing](https://code.claude.com/docs/en/sandboxing)
 
-Claude Code includes built-in **native sandboxing** using OS-level primitives for process-level isolation:
+Claude Code incluye **sandboxing nativo** incorporado usando primitivas a nivel de sistema operativo para aislamiento a nivel de proceso:
 
 ```
 ┌──────────────────────────────────────────────────────┐
@@ -635,62 +635,62 @@ Claude Code includes built-in **native sandboxing** using OS-level primitives fo
 └──────────────────────────────────────────────────────┘
 ```
 
-**OS Primitives**:
+**Primitivas del SO**:
 
-| Platform | Mechanism | Notes |
-|----------|-----------|-------|
-| **macOS** | Seatbelt (TrustedBSD MAC) | Built-in, kernel-level system call filtering |
-| **Linux/WSL2** | bubblewrap (namespaces + seccomp) | Requires: `sudo apt-get install bubblewrap socat` |
-| **WSL1** | ❌ Not supported | bubblewrap needs kernel features unavailable |
-| **Windows** | ⏳ Planned | Not yet available |
+| Plataforma | Mecanismo | Notas |
+|------------|-----------|-------|
+| **macOS** | Seatbelt (TrustedBSD MAC) | Incorporado, filtrado de llamadas al sistema a nivel de kernel |
+| **Linux/WSL2** | bubblewrap (namespaces + seccomp) | Requiere: `sudo apt-get install bubblewrap socat` |
+| **WSL1** | ❌ No soportado | bubblewrap necesita características del kernel no disponibles |
+| **Windows** | ⏳ Planeado | Aún no disponible |
 
-**Isolation Model**:
+**Modelo de aislamiento**:
 
-1. **Filesystem**:
-   - **Read**: Entire computer (except denied paths)
-   - **Write**: Current working directory only (configurable)
-   - **Blocked**: Modifications outside CWD, credentials directories (`~/.ssh`, `~/.aws`)
+1. **Sistema de archivos**:
+   - **Lectura**: Todo el equipo (excepto rutas denegadas)
+   - **Escritura**: Solo el directorio de trabajo actual (configurable)
+   - **Bloqueado**: Modificaciones fuera del CWD, directorios de credenciales (`~/.ssh`, `~/.aws`)
 
-2. **Network**:
-   - **Proxy**: All connections routed through SOCKS5 proxy
-   - **Domain filtering**: Allowlist/denylist mode
-   - **Default blocked**: Private CIDRs, localhost ranges
+2. **Red**:
+   - **Proxy**: Todas las conexiones enrutadas a través de proxy SOCKS5
+   - **Filtrado de dominios**: Modo de lista permitida/denegada
+   - **Bloqueado por defecto**: CIDRs privados, rangos de localhost
 
-3. **Process**:
-   - **Shared kernel**: Vulnerable to kernel exploits (unlike Docker microVM)
-   - **Child processes**: Inherit same sandbox restrictions
-   - **Escape hatch**: `dangerouslyDisableSandbox` parameter for incompatible tools
+3. **Proceso**:
+   - **Kernel compartido**: Vulnerable a exploits de kernel (a diferencia de Docker microVM)
+   - **Procesos hijos**: Heredan las mismas restricciones del sandbox
+   - **Escape**: Parámetro `dangerouslyDisableSandbox` para herramientas incompatibles
 
-**Sandbox Modes**:
+**Modos de sandbox**:
 
-- **Auto-allow mode**: Bash commands auto-approved if sandboxed (recommended for daily dev)
-- **Regular permissions mode**: All commands require explicit approval (high-security)
+- **Modo auto-allow**: Comandos Bash auto-aprobados si están en sandbox (recomendado para desarrollo diario)
+- **Modo de permisos regulares**: Todos los comandos requieren aprobación explícita (alta seguridad)
 
-**Security Trade-offs**:
+**Compromisos de seguridad**:
 
-| Aspect | Native Sandbox | Docker Sandboxes (microVM) |
-|--------|---------------|---------------------------|
-| **Kernel isolation** | ❌ Shared kernel | ✅ Separate kernel per VM |
-| **Setup** | 0 deps (macOS), 2 pkgs (Linux) | Docker Desktop 4.58+ |
-| **Overhead** | Minimal (~1-3% CPU) | Moderate (~5-10% CPU) |
-| **Use case** | Daily dev, trusted code | Untrusted code, max security |
+| Aspecto | Sandbox nativo | Docker Sandboxes (microVM) |
+|---------|---------------|---------------------------|
+| **Aislamiento de kernel** | ❌ Kernel compartido | ✅ Kernel separado por VM |
+| **Configuración** | 0 dependencias (macOS), 2 paquetes (Linux) | Docker Desktop 4.58+ |
+| **Overhead** | Mínimo (~1-3% CPU) | Moderado (~5-10% CPU) |
+| **Caso de uso** | Desarrollo diario, código confiable | Código no confiable, máxima seguridad |
 
-**Security Limitations**:
+**Limitaciones de seguridad**:
 
-⚠️ **Domain fronting**: CDNs (Cloudflare, Akamai) can bypass domain filtering
-⚠️ **Unix sockets**: Misconfigured `allowUnixSockets` grants privilege escalation
-⚠️ **Filesystem**: Overly broad write permissions enable attacks on `$PATH` directories
+⚠️ **Domain fronting**: CDNs (Cloudflare, Akamai) pueden evadir el filtrado de dominios
+⚠️ **Unix sockets**: `allowUnixSockets` mal configurado otorga escalación de privilegios
+⚠️ **Sistema de archivos**: Permisos de escritura demasiado amplios habilitan ataques en directorios de `$PATH`
 
-**When to use**:
+**Cuándo usar**:
 
-- ✅ **Native Sandbox**: Daily development, trusted team, lightweight setup
-- ✅ **Docker Sandboxes**: Untrusted code, kernel exploit protection, Docker-in-Docker needed
+- ✅ **Sandbox nativo**: Desarrollo diario, equipo confiable, configuración ligera
+- ✅ **Docker Sandboxes**: Código no confiable, protección contra exploits de kernel, se necesita Docker-in-Docker
 
-**Deep dive**: See [Native Sandboxing Guide](./sandbox-native.md) for complete technical reference, configuration examples, and troubleshooting.
+**Profundización**: Ver [Guía de sandboxing nativo](./sandbox-native.md) para referencia técnica completa, ejemplos de configuración y solución de problemas.
 
-### Hooks System
+### Sistema de Hooks
 
-Hooks allow programmatic control over Claude's actions:
+Los hooks permiten control programático sobre las acciones de Claude:
 
 ```json
 {
@@ -717,16 +717,16 @@ Hooks allow programmatic control over Claude's actions:
 }
 ```
 
-**Hook capabilities:**
+**Capacidades de hooks:**
 
-| Capability | Supported | How |
-|------------|-----------|-----|
-| Block execution | Yes | Exit code 2 |
-| Modify parameters | Yes | Return modified JSON |
-| Log actions | Yes | Write to file in hook |
-| Async processing | Yes | Set `async: true` in hook config (v2.1.0+) |
+| Capacidad | Soportado | Cómo |
+|-----------|-----------|------|
+| Bloquear ejecución | Sí | Exit code 2 |
+| Modificar parámetros | Sí | Retornar JSON modificado |
+| Registrar acciones | Sí | Escribir a archivo en el hook |
+| Procesamiento asíncrono | Sí | Establecer `async: true` en la configuración del hook (v2.1.0+) |
 
-**Hook JSON payload** (passed via stdin):
+**Payload JSON del hook** (pasado vía stdin):
 
 ```json
 {
@@ -742,33 +742,33 @@ Hooks allow programmatic control over Claude's actions:
 }
 ```
 
-Common fields sent to all events: `session_id`, `transcript_path`, `cwd`, `permission_mode`, `hook_event_name`. Event-specific fields (e.g., `tool_name`/`tool_input` for PreToolUse) are added on top.
+Campos comunes enviados a todos los eventos: `session_id`, `transcript_path`, `cwd`, `permission_mode`, `hook_event_name`. Los campos específicos del evento (ej., `tool_name`/`tool_input` para PreToolUse) se agregan encima.
 
-→ **Cross-reference**: See [Section 7 - Hooks](./ultimate-guide.md#7-hooks) in the main guide for complete examples.
+→ **Referencia cruzada**: Ver [Sección 7 - Hooks](./ultimate-guide.md#7-hooks) en la guía principal para ejemplos completos.
 
 ---
 
-## 6. MCP Integration
+## 6. Integración MCP
 
-**Confidence**: 100% (Tier 1 - Official)
-**Source**: [code.claude.com/docs/en/mcp](https://code.claude.com/docs/en/mcp)
+**Confianza**: 100% (Nivel 1 - Oficial)
+**Fuente**: [code.claude.com/docs/en/mcp](https://code.claude.com/docs/en/mcp)
 
-MCP (Model Context Protocol) servers extend Claude Code with additional tools.
+Los servidores MCP (Model Context Protocol) extienden Claude Code con herramientas adicionales.
 
-### MCP Architecture Overview
+### Resumen de la arquitectura MCP
 
-> **💡 Visual Guide**: The following diagram illustrates how MCP creates a secure control layer between LLMs and real systems. The LLM layer has **no direct data access** - the MCP Server enforces security policies before tools can interact with databases, APIs, or files.
+> **💡 Guía visual**: El siguiente diagrama ilustra cómo MCP crea una capa de control segura entre los LLMs y los sistemas reales. La capa LLM **no tiene acceso directo a datos** - el servidor MCP aplica políticas de seguridad antes de que las herramientas puedan interactuar con bases de datos, APIs o archivos.
 
 ![MCP Architecture - 7-Layer Security Model](./images/mcp-architecture-diagram.svg)
 
-*Figure 1: MCP Architecture showing separation between thinking (LLM), control (MCP Server), and execution (Tools). Design inspired by [Dinesh Kumar's LinkedIn visualization](https://www.linkedin.com/posts/dinesh-kumar-6b0528b4_model-context-protocol-mcp-why-it-came-activity-7419969525795782656-VoFh), recreated under Apache-2.0 license.*
+*Figura 1: Arquitectura MCP mostrando la separación entre pensamiento (LLM), control (MCP Server) y ejecución (Tools). Diseño inspirado en la [visualización de Dinesh Kumar en LinkedIn](https://www.linkedin.com/posts/dinesh-kumar-6b0528b4_model-context-protocol-mcp-why-it-came-activity-7419969525795782656-VoFh), recreado bajo licencia Apache-2.0.*
 
-**Key security boundaries**:
-- **Yellow layer (LLM)**: Reasoning only - **No Data Access**
-- **Orange layer (MCP Server)**: Security control point (policies, validation, logs)
-- **Grey layer (Real Systems)**: Protected data - **Hidden From AI**
+**Límites de seguridad clave**:
+- **Capa amarilla (LLM)**: Solo razonamiento - **Sin acceso a datos**
+- **Capa naranja (MCP Server)**: Punto de control de seguridad (políticas, validación, logs)
+- **Capa gris (Sistemas reales)**: Datos protegidos - **Ocultos de la IA**
 
-### How MCP Works (Technical Details)
+### Cómo funciona MCP (Detalles técnicos)
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
@@ -803,44 +803,44 @@ MCP (Model Context Protocol) servers extend Claude Code with additional tools.
 └─────────────────────────────────────────────────────────────┘
 ```
 
-### Key MCP Facts
+### Datos clave de MCP
 
-| Aspect | Behavior |
-|--------|----------|
-| Protocol | JSON-RPC 2.0 over stdio or HTTP |
-| Tool naming | `mcp__<server>__<tool>` convention |
-| Context sharing | Only via tool parameters and return values |
-| Lifecycle | Server starts on first use, stays alive during session |
-| Permissions | Same system as native tools |
+| Aspecto | Comportamiento |
+|---------|----------------|
+| Protocolo | JSON-RPC 2.0 sobre stdio o HTTP |
+| Nomenclatura de herramientas | Convención `mcp__<server>__<tool>` |
+| Compartir contexto | Solo a través de parámetros de herramientas y valores de retorno |
+| Ciclo de vida | El servidor inicia en el primer uso, permanece activo durante la sesión |
+| Permisos | Mismo sistema que las herramientas nativas |
 
-### What MCP Cannot Do
+### Lo que MCP no puede hacer
 
-| Limitation | Explanation |
+| Limitación | Explicación |
 |------------|-------------|
-| Access conversation history | Only sees tool params, not full context |
-| Maintain state across calls | Each call is independent (unless server implements caching) |
-| Modify Claude's system prompt | Tools only, no prompt injection |
-| Bypass permissions | Same security layer as native tools |
+| Acceder al historial de conversación | Solo ve los parámetros de herramientas, no el contexto completo |
+| Mantener estado entre llamadas | Cada llamada es independiente (a menos que el servidor implemente caché) |
+| Modificar el system prompt de Claude | Solo herramientas, sin inyección de prompts |
+| Evadir permisos | Misma capa de seguridad que las herramientas nativas |
 
-→ **Cross-reference**: See [Section 8.6 - MCP Security](./ultimate-guide.md#86-mcp-security) for security considerations.
+→ **Referencia cruzada**: Ver [Sección 8.6 - Seguridad MCP](./ultimate-guide.md#86-mcp-security) para consideraciones de seguridad.
 
-### MCP Extensions: Apps (SEP-1865)
+### Extensiones MCP: Apps (SEP-1865)
 
-**Status**: Stable (January 26, 2026)
-**Spec**: [SEP-1865 on GitHub](https://github.com/modelcontextprotocol/ext-apps)
-**Co-authored by**: OpenAI, Anthropic, MCP-UI creators
+**Estado**: Estable (26 de enero de 2026)
+**Especificación**: [SEP-1865 en GitHub](https://github.com/modelcontextprotocol/ext-apps)
+**Co-autoría**: OpenAI, Anthropic, creadores de MCP-UI
 
-#### What Are MCP Apps?
+#### ¿Qué son las MCP Apps?
 
-MCP Apps is the **first official extension** to the Model Context Protocol, enabling MCP servers to deliver **interactive user interfaces** alongside traditional tool responses.
+MCP Apps es la **primera extensión oficial** del Model Context Protocol, que permite a los servidores MCP entregar **interfaces de usuario interactivas** junto con las respuestas tradicionales de herramientas.
 
-**The problem solved**: Traditional text-based responses create friction for workflows requiring exploration. Each interaction (sort, filter, drill-down) demands a new prompt cycle. MCP Apps eliminates this "context gap" by rendering interactive UIs directly in the conversation.
+**El problema resuelto**: Las respuestas tradicionales basadas en texto crean fricción para flujos de trabajo que requieren exploración. Cada interacción (ordenar, filtrar, profundizar) demanda un nuevo ciclo de prompts. MCP Apps elimina esta "brecha de contexto" al renderizar interfaces interactivas directamente en la conversación.
 
-#### Technical Architecture
+#### Arquitectura técnica
 
-**Two core primitives**:
+**Dos primitivas principales**:
 
-1. **Tools with UI metadata**:
+1. **Herramientas con metadatos de UI**:
    ```json
    {
      "name": "query_database",
@@ -853,12 +853,12 @@ MCP Apps is the **first official extension** to the Model Context Protocol, enab
    }
    ```
 
-2. **UI Resources** (`ui://` scheme):
-   - Server-side HTML/JavaScript bundles
-   - Rendered in sandboxed iframes by host
-   - Bidirectional JSON-RPC communication via `postMessage`
+2. **Recursos UI** (esquema `ui://`):
+   - Bundles HTML/JavaScript del lado del servidor
+   - Renderizados en iframes con sandbox por el host
+   - Comunicación bidireccional JSON-RPC vía `postMessage`
 
-**Communication flow**:
+**Flujo de comunicación**:
 
 ```
 ┌─────────────────────────────────────────────────────────┐
@@ -887,28 +887,28 @@ MCP Apps is the **first official extension** to the Model Context Protocol, enab
 └─────────────────────────────────────────────────────────┘
 ```
 
-#### Security Model
+#### Modelo de seguridad
 
-**Multi-layered protection**:
+**Protección multicapa**:
 
-| Layer | Protection |
-|-------|------------|
-| **Iframe sandbox** | Restricted permissions (no direct system access) |
-| **Pre-declared templates** | Hosts review HTML/JS before rendering |
-| **Auditable messaging** | All UI-to-host communication via JSON-RPC logs |
-| **User consent** | Optional requirement for UI-initiated tool calls |
-| **Content blocking** | Hosts can reject suspicious resources pre-render |
+| Capa | Protección |
+|------|------------|
+| **Sandbox de iframe** | Permisos restringidos (sin acceso directo al sistema) |
+| **Templates pre-declarados** | Los hosts revisan HTML/JS antes de renderizar |
+| **Mensajería auditable** | Toda la comunicación UI-a-host vía logs JSON-RPC |
+| **Consentimiento del usuario** | Requisito opcional para llamadas a herramientas iniciadas por la UI |
+| **Bloqueo de contenido** | Los hosts pueden rechazar recursos sospechosos antes del renderizado |
 
-→ **Cross-reference**: See [Section 8.6 - MCP Security](./ultimate-guide.md#86-mcp-security) for broader MCP security considerations.
+→ **Referencia cruzada**: Ver [Sección 8.6 - Seguridad MCP](./ultimate-guide.md#86-mcp-security) para consideraciones de seguridad MCP más amplias.
 
 #### SDK: @modelcontextprotocol/ext-apps
 
-**Installation**:
+**Instalación**:
 ```bash
 npm install @modelcontextprotocol/ext-apps
 ```
 
-**Core API** (framework-agnostic):
+**API principal** (agnóstica de framework):
 
 ```typescript
 import { App } from '@modelcontextprotocol/ext-apps';
@@ -941,71 +941,71 @@ app.openBrowserLink('https://docs.example.com');
 app.sendFollowUpMessage('Applied filters: EU, Active');
 ```
 
-**Standard communication**: All features operate over `postMessage` (no framework lock-in).
+**Comunicación estándar**: Todas las funcionalidades operan sobre `postMessage` (sin dependencia de framework).
 
-#### Platform Support
+#### Soporte de plataformas
 
-| Platform | MCP Apps Support | Notes |
-|----------|------------------|-------|
-| **Claude Desktop** | ✅ Available now | claude.ai/directory (Pro/Max/Team/Enterprise) |
-| **Claude Cowork** | 🔄 Coming soon | Agentic workflow integration planned |
-| **VS Code** | ✅ Insiders build | [Official blog post](https://code.visualstudio.com/blogs/2026/01/26/mcp-apps-support) |
-| **ChatGPT** | 🔄 Rolling out | Week of Jan 26, 2026 |
-| **Goose** | ✅ Available now | Open-source CLI with UI support |
-| **Claude Code CLI** | ❌ N/A | Terminal text-only (no iframe rendering) |
+| Plataforma | Soporte MCP Apps | Notas |
+|------------|------------------|-------|
+| **Claude Desktop** | ✅ Disponible ahora | claude.ai/directory (Pro/Max/Team/Enterprise) |
+| **Claude Cowork** | 🔄 Próximamente | Integración con flujos de trabajo agénticos planeada |
+| **VS Code** | ✅ Build Insiders | [Blog oficial](https://code.visualstudio.com/blogs/2026/01/26/mcp-apps-support) |
+| **ChatGPT** | 🔄 En despliegue | Semana del 26 de enero de 2026 |
+| **Goose** | ✅ Disponible ahora | CLI open-source con soporte de UI |
+| **Claude Code CLI** | ❌ N/A | Terminal solo texto (sin renderizado de iframe) |
 
-#### Relevance for Claude Code Users
+#### Relevancia para usuarios de Claude Code
 
-**Direct usage**: None (CLI is text-only, cannot render iframes)
+**Uso directo**: Ninguno (CLI es solo texto, no puede renderizar iframes)
 
-**Indirect benefits**:
+**Beneficios indirectos**:
 
-1. **Ecosystem understanding**: MCP Apps represents the future of agentic workflows
-2. **MCP server development**: If building custom MCP servers, Apps is now a design option
-3. **Hybrid workflows**:
-   - Use Claude Desktop to explore data with Apps (dashboards, visualizations)
-   - Switch to Claude Code CLI for implementation (scripting, automation)
-4. **Context for configuration**: MCP servers may advertise UI capabilities in metadata
+1. **Comprensión del ecosistema**: MCP Apps representa el futuro de los flujos de trabajo agénticos
+2. **Desarrollo de servidores MCP**: Si estás construyendo servidores MCP personalizados, Apps ahora es una opción de diseño
+3. **Flujos de trabajo híbridos**:
+   - Usa Claude Desktop para explorar datos con Apps (dashboards, visualizaciones)
+   - Cambia a Claude Code CLI para implementación (scripting, automatización)
+4. **Contexto para configuración**: Los servidores MCP pueden anunciar capacidades de UI en los metadatos
 
-#### Example Implementations
+#### Implementaciones de ejemplo
 
-**Official example servers** (in [`ext-apps` repository](https://github.com/modelcontextprotocol/ext-apps)):
+**Servidores de ejemplo oficiales** (en el [repositorio `ext-apps`](https://github.com/modelcontextprotocol/ext-apps)):
 
-- **threejs-server**: 3D visualization and manipulation
-- **map-server**: Interactive geographic data exploration
-- **pdf-server**: Document viewing with inline highlights
-- **system-monitor-server**: Real-time metrics dashboards
-- **sheet-music-server**: Music notation rendering
+- **threejs-server**: Visualización y manipulación 3D
+- **map-server**: Exploración interactiva de datos geográficos
+- **pdf-server**: Visualización de documentos con resaltado en línea
+- **system-monitor-server**: Dashboards de métricas en tiempo real
+- **sheet-music-server**: Renderizado de notación musical
 
-**Production adoption** (January 2026):
+**Adopción en producción** (Enero 2026):
 
-| Tool | Provider | Capabilities |
-|------|----------|--------------|
-| Asana | Asana | Project timelines, task boards |
-| Slack | Salesforce | Message drafting with formatting preview |
-| Figma | Figma | Flowcharts, Gantt charts in FigJam |
-| Amplitude | Amplitude | Analytics charts with interactive filtering |
-| Box | Box | File search, document previews |
-| Canva | Canva | Presentation design with real-time customization |
-| Clay | Clay | Company research, contact discovery |
-| Hex | Hex | Data analysis with interactive queries |
-| monday.com | monday.com | Work management boards |
+| Herramienta | Proveedor | Capacidades |
+|-------------|-----------|-------------|
+| Asana | Asana | Líneas de tiempo de proyectos, tableros de tareas |
+| Slack | Salesforce | Redacción de mensajes con vista previa de formato |
+| Figma | Figma | Diagramas de flujo, gráficos Gantt en FigJam |
+| Amplitude | Amplitude | Gráficos analíticos con filtrado interactivo |
+| Box | Box | Búsqueda de archivos, vista previa de documentos |
+| Canva | Canva | Diseño de presentaciones con personalización en tiempo real |
+| Clay | Clay | Investigación de empresas, descubrimiento de contactos |
+| Hex | Hex | Análisis de datos con consultas interactivas |
+| monday.com | monday.com | Tableros de gestión de trabajo |
 
-**Coming soon**: Salesforce (Agentforce 360)
+**Próximamente**: Salesforce (Agentforce 360)
 
-#### Relationship to Prior Work
+#### Relación con trabajo previo
 
-MCP Apps standardizes patterns pioneered by:
-- **MCP-UI**: Early UI extension for MCP (community project)
-- **OpenAI Apps SDK**: Parallel effort for interactive tools
+MCP Apps estandariza patrones iniciados por:
+- **MCP-UI**: Extensión de UI temprana para MCP (proyecto comunitario)
+- **OpenAI Apps SDK**: Esfuerzo paralelo para herramientas interactivas
 
-Both frameworks continue to be supported. MCP Apps provides a **unified specification** (SEP-1865) co-authored by maintainers from both ecosystems plus Anthropic and OpenAI.
+Ambos frameworks continúan siendo soportados. MCP Apps proporciona una **especificación unificada** (SEP-1865) co-autorada por mantenedores de ambos ecosistemas más Anthropic y OpenAI.
 
-**Migration path**: Straightforward for existing MCP-UI and Apps SDK implementations.
+**Ruta de migración**: Sencilla para implementaciones existentes de MCP-UI y Apps SDK.
 
-#### When to Use MCP Apps
+#### Cuándo usar MCP Apps
 
-**Decision tree for MCP server developers**:
+**Árbol de decisión para desarrolladores de servidores MCP**:
 
 ```
 Building a custom MCP server?
@@ -1016,32 +1016,32 @@ Building a custom MCP server?
 └─ Simple data retrieval or actions only? → Traditional MCP tools (sufficient)
 ```
 
-**Trade-off**: UI complexity and implementation effort vs. user experience improvement.
+**Compromiso**: Complejidad de UI y esfuerzo de implementación vs. mejora en la experiencia del usuario.
 
-#### Resources
+#### Recursos
 
-- **Specification**: [SEP-1865 on GitHub](https://github.com/modelcontextprotocol/ext-apps)
+- **Especificación**: [SEP-1865 en GitHub](https://github.com/modelcontextprotocol/ext-apps)
 - **SDK**: [`@modelcontextprotocol/ext-apps` (npm)](https://www.npmjs.com/package/@modelcontextprotocol/ext-apps)
-- **Example servers**: [modelcontextprotocol/ext-apps repository](https://github.com/modelcontextprotocol/ext-apps)
-- **Blog post (MCP)**: [MCP Apps announcement](https://blog.modelcontextprotocol.io/posts/2026-01-26-mcp-apps/)
-- **Blog post (Claude)**: [Interactive tools in Claude](https://claude.com/blog/interactive-tools-in-claude)
-- **VS Code**: [MCP Apps support announcement](https://code.visualstudio.com/blogs/2026/01/26/mcp-apps-support)
+- **Servidores de ejemplo**: [Repositorio modelcontextprotocol/ext-apps](https://github.com/modelcontextprotocol/ext-apps)
+- **Blog (MCP)**: [Anuncio de MCP Apps](https://blog.modelcontextprotocol.io/posts/2026-01-26-mcp-apps/)
+- **Blog (Claude)**: [Herramientas interactivas en Claude](https://claude.com/blog/interactive-tools-in-claude)
+- **VS Code**: [Anuncio de soporte MCP Apps](https://code.visualstudio.com/blogs/2026/01/26/mcp-apps-support)
 
 ---
 
 ### MCP Tool Search (Lazy Loading)
 
-**Confidence**: 100% (Tier 1 - Official)
-**Source**: [anthropic.com/engineering/advanced-tool-use](https://www.anthropic.com/engineering/advanced-tool-use)
+**Confianza**: 100% (Nivel 1 - Oficial)
+**Fuente**: [anthropic.com/engineering/advanced-tool-use](https://www.anthropic.com/engineering/advanced-tool-use)
 
-Since v2.1.7 (January 2026), Claude Code uses **lazy loading** for MCP tool definitions instead of preloading all tools into context. This is powered by Anthropic's [Advanced Tool Use](https://www.anthropic.com/engineering/advanced-tool-use) API feature.
+Desde la v2.1.7 (Enero 2026), Claude Code usa **lazy loading** para las definiciones de herramientas MCP en lugar de precargar todas las herramientas en el contexto. Esto es potenciado por la funcionalidad [Advanced Tool Use](https://www.anthropic.com/engineering/advanced-tool-use) de la API de Anthropic.
 
-**The problem solved:**
-- MCP tool definitions consume significant context (e.g., GitHub MCP alone: ~46K tokens for 93 tools)
-- Developer Scott Spence documented 66,000+ tokens consumed before typing a single prompt
-- This "context pollution" limited practical MCP adoption
+**El problema resuelto:**
+- Las definiciones de herramientas MCP consumen contexto significativo (ej., GitHub MCP solo: ~46K tokens para 93 herramientas)
+- El desarrollador Scott Spence documentó más de 66,000 tokens consumidos antes de escribir un solo prompt
+- Esta "contaminación de contexto" limitaba la adopción práctica de MCP
 
-**How Tool Search works:**
+**Cómo funciona Tool Search:**
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
@@ -1067,16 +1067,16 @@ Since v2.1.7 (January 2026), Claude Code uses **lazy loading** for MCP tool defi
 └─────────────────────────────────────────────────────────────┘
 ```
 
-**Measured improvements** (Anthropic benchmarks):
+**Mejoras medidas** (benchmarks de Anthropic):
 
-| Metric | Before | After | Improvement |
-|--------|--------|-------|-------------|
-| Token overhead (5-server setup) | ~55K | ~8.7K | **85% reduction** |
-| Opus 4 tool selection accuracy | 49% | 74% | +25 points |
-| Opus 4.5 tool selection accuracy | 79.5% | 88.1% | +8.6 points |
-| Opus 4.6 adaptive thinking | N/A | Auto-calibrated | Dynamic depth |
+| Métrica | Antes | Después | Mejora |
+|---------|-------|---------|--------|
+| Overhead de tokens (configuración de 5 servidores) | ~55K | ~8.7K | **85% de reducción** |
+| Precisión de selección de herramientas Opus 4 | 49% | 74% | +25 puntos |
+| Precisión de selección de herramientas Opus 4.5 | 79.5% | 88.1% | +8.6 puntos |
+| Pensamiento adaptativo Opus 4.6 | N/A | Auto-calibrado | Profundidad dinámica |
 
-**Configuration** (v2.1.9+):
+**Configuración** (v2.1.9+):
 
 ```bash
 # Environment variable
@@ -1087,26 +1087,26 @@ ENABLE_TOOL_SEARCH=true      # Always enabled
 ENABLE_TOOL_SEARCH=false     # Disabled (eager loading)
 ```
 
-| Threshold | Recommended for |
-|-----------|-----------------|
-| `auto:20` | Lightweight setups (5-10 tools) |
-| `auto:10` | Balanced default (20-50 tools) |
-| `auto:5` | Power users (100+ tools) |
+| Umbral | Recomendado para |
+|--------|-----------------|
+| `auto:20` | Configuraciones ligeras (5-10 herramientas) |
+| `auto:10` | Por defecto balanceado (20-50 herramientas) |
+| `auto:5` | Usuarios avanzados (100+ herramientas) |
 
-→ As Simon Willison noted: "Context pollution is why I rarely used MCP. Now that it's solved, there's no reason not to hook up dozens or even hundreds of MCPs to Claude Code." — [X/Twitter, January 14, 2026](https://twitter.com/simonw)
+→ Como señaló Simon Willison: "La contaminación de contexto es la razón por la que rara vez usaba MCP. Ahora que está resuelto, no hay razón para no conectar docenas o incluso cientos de MCPs a Claude Code." — [X/Twitter, 14 de enero de 2026](https://twitter.com/simonw)
 
 ---
 
-## 7. The Edit Tool: How It Actually Works
+## 7. La herramienta Edit: Cómo funciona realmente
 
-**Confidence**: 90% (Tier 2 - Verified through behavior)
-**Sources**:
-- Observed behavior
-- [github.com/cline/cline/issues/2909](https://github.com/cline/cline/issues/2909) (similar implementation)
+**Confianza**: 90% (Nivel 2 - Verificado a través del comportamiento)
+**Fuentes**:
+- Comportamiento observado
+- [github.com/cline/cline/issues/2909](https://github.com/cline/cline/issues/2909) (implementación similar)
 
-The Edit tool is more sophisticated than it appears.
+La herramienta Edit es más sofisticada de lo que parece.
 
-### Edit Algorithm
+### Algoritmo de Edit
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
@@ -1139,226 +1139,226 @@ The Edit tool is more sophisticated than it appears.
 └─────────────────────────────────────────────────────────────┘
 ```
 
-### Fuzzy Matching Details
+### Detalles de la coincidencia difusa
 
-When exact match fails, the Edit tool attempts:
+Cuando la coincidencia exacta falla, la herramienta Edit intenta:
 
-1. **Whitespace normalization**: Ignore trailing spaces, normalize indentation
-2. **Line ending normalization**: Handle CRLF vs LF differences
-3. **Context expansion**: Use surrounding lines to locate the right spot
+1. **Normalización de espacios en blanco**: Ignora espacios al final, normaliza la indentación
+2. **Normalización de fin de línea**: Maneja diferencias entre CRLF y LF
+3. **Expansión de contexto**: Usa líneas circundantes para localizar el lugar correcto
 
-If fuzzy matching also fails, the tool returns an error asking Claude to verify the old_string.
+Si la coincidencia difusa también falla, la herramienta retorna un error pidiendo a Claude que verifique el old_string.
 
-### Edit Validation
+### Validación de Edit
 
-Before applying changes, the Edit tool:
+Antes de aplicar cambios, la herramienta Edit:
 
-| Check | Purpose |
-|-------|---------|
-| File exists | Prevent creating files via Edit |
-| old_string found | Ensure we're editing the right place |
-| Single match | old_string must be unique (or use `replace_all`) |
-| New content differs | Prevent no-op edits |
+| Verificación | Propósito |
+|--------------|-----------|
+| El archivo existe | Prevenir la creación de archivos vía Edit |
+| old_string encontrado | Asegurar que estamos editando en el lugar correcto |
+| Coincidencia única | old_string debe ser único (o usar `replace_all`) |
+| El contenido nuevo difiere | Prevenir ediciones sin efecto |
 
-### When Edit Fails
+### Cuando Edit falla
 
-| Error | Cause | Claude's Response |
-|-------|-------|-------------------|
-| "old_string not found" | Content changed since last read | Re-reads file, tries again |
-| "Multiple matches" | old_string isn't unique | Uses more context lines |
-| "File not found" | Wrong path | Searches for correct path |
-
----
-
-## 8. Session Persistence
-
-**Confidence**: 100% (Tier 1 - Official)
-**Source**: [code.claude.com/docs](https://code.claude.com/docs/en/setup)
-
-Sessions can be resumed across terminal sessions.
-
-### Resume Mechanisms
-
-| Command | Behavior |
-|---------|----------|
-| `claude --continue` / `claude -c` | Resume most recent session |
-| `claude --resume <id>` / `claude -r <id>` | Resume specific session by ID |
-
-### What Gets Persisted
-
-| Persisted | Not Persisted |
-|-----------|---------------|
-| Conversation history | Live tool state |
-| Tool call results | Pending operations |
-| Session ID | File locks |
-| Working directory context | Environment variables |
-
-### Storage Format
-
-**Confidence**: 50% (Tier 3 - Inferred)
-
-Sessions appear to be stored as JSON/JSONL files in `~/.claude/` but:
-
-- Format is not publicly documented
-- Not intended as a stable API
-- May change between versions
-
-**Do not rely on session file format** for external tooling.
+| Error | Causa | Respuesta de Claude |
+|-------|-------|---------------------|
+| "old_string not found" | El contenido cambió desde la última lectura | Re-lee el archivo, intenta de nuevo |
+| "Multiple matches" | old_string no es único | Usa más líneas de contexto |
+| "File not found" | Ruta incorrecta | Busca la ruta correcta |
 
 ---
 
-## 9. Philosophy: Less Scaffolding, More Model
+## 8. Persistencia de sesión
 
-**Confidence**: 100% (Tier 1 - Official)
-**Source**: Daniela Amodei (Anthropic Co-founder & President) - Public statements
+**Confianza**: 100% (Nivel 1 - Oficial)
+**Fuente**: [code.claude.com/docs](https://code.claude.com/docs/en/setup)
 
-The core philosophy behind Claude Code:
+Las sesiones pueden reanudarse entre sesiones de terminal.
 
-> "Do more with less. Smart architecture choices, better training efficiency, and focused problem-solving can compete with raw scale."
+### Mecanismos de reanudación
 
-### What This Means in Practice
+| Comando | Comportamiento |
+|---------|----------------|
+| `claude --continue` / `claude -c` | Reanudar la sesión más reciente |
+| `claude --resume <id>` / `claude -r <id>` | Reanudar una sesión específica por ID |
 
-| Traditional Approach | Claude Code Approach |
-|---------------------|---------------------|
-| Intent classifier → Router → Specialist | Single model decides everything |
-| RAG with embeddings | Grep + Glob (regex search) |
-| DAG task orchestration | Simple while loop |
-| Tool-specific planners | Model-driven tool selection |
-| Complex state machines | Conversation as state |
-| Prompt engineering frameworks | Trust the model |
+### Qué se persiste
 
-### Why It Works
+| Persistido | No persistido |
+|------------|---------------|
+| Historial de conversación | Estado activo de herramientas |
+| Resultados de llamadas a herramientas | Operaciones pendientes |
+| ID de sesión | Bloqueos de archivos |
+| Contexto del directorio de trabajo | Variables de entorno |
 
-1. **Model capability**: Claude 4+ is capable enough to handle routing decisions
-2. **Reduced latency**: Fewer components = faster response
-3. **Simpler debugging**: When something fails, there's one place to look
-4. **Better generalization**: No hand-coded rules to break on edge cases
+### Formato de almacenamiento
 
-### The Trade-offs
+**Confianza**: 50% (Nivel 3 - Inferido)
 
-| Advantage | Disadvantage |
-|-----------|--------------|
-| Simplicity | Less fine-grained control |
-| Flexibility | Harder to enforce strict behaviors |
-| Fewer bugs | Model errors affect everything |
-| Fast iteration | Requires good model quality |
+Las sesiones parecen almacenarse como archivos JSON/JSONL en `~/.claude/` pero:
 
-### Community Validation
+- El formato no está documentado públicamente
+- No está pensado como una API estable
+- Puede cambiar entre versiones
 
-The "native capabilities first" approach is increasingly validated by external practitioners. Embedded engineering teams (including former Cursor power users) converge on Agent Skills standard over external orchestration frameworks, demonstrating the viability of trusting Claude's native reasoning over adding scaffolding layers.
-
-**Example**: [Gur Sannikov](https://www.linkedin.com/posts/gursannikov_claudecode-embeddedengineering-aiagents-activity-7423851983331328001-DrFb) (embedded engineering) adopted ADR-driven workflows using only native Claude Code capabilities (hooks, skills, Task Tool) without external frameworks — validating the architectural philosophy documented in this guide.
-
-This convergence suggests that the "less scaffolding, more model" approach scales beyond initial expectations, even for complex engineering domains like embedded systems development.
+**No dependas del formato de archivos de sesión** para herramientas externas.
 
 ---
 
-## 10. Claude Code vs Alternatives
+## 9. Filosofía: Menos andamiaje, más modelo
 
-**Confidence**: 70% (Tier 3 - Based on public information)
-**Sources**: Various 2024-2025 comparisons, official documentation
+**Confianza**: 100% (Nivel 1 - Oficial)
+**Fuente**: Daniela Amodei (Cofundadora y Presidenta de Anthropic) - Declaraciones públicas
 
-| Dimension | Claude Code | GitHub Copilot Workspace | Cursor | Amazon Q Developer |
+La filosofía central detrás de Claude Code:
+
+> "Haz más con menos. Decisiones arquitectónicas inteligentes, mejor eficiencia de entrenamiento y resolución enfocada de problemas pueden competir con la escala bruta."
+
+### Qué significa esto en la práctica
+
+| Enfoque tradicional | Enfoque de Claude Code |
+|---------------------|------------------------|
+| Clasificador de intención → Router → Especialista | Un solo modelo decide todo |
+| RAG con embeddings | Grep + Glob (búsqueda regex) |
+| Orquestación de tareas DAG | Bucle while simple |
+| Planificadores específicos por herramienta | Selección de herramientas guiada por el modelo |
+| Máquinas de estado complejas | Conversación como estado |
+| Frameworks de prompt engineering | Confiar en el modelo |
+
+### Por qué funciona
+
+1. **Capacidad del modelo**: Claude 4+ es lo suficientemente capaz para manejar decisiones de enrutamiento
+2. **Latencia reducida**: Menos componentes = respuesta más rápida
+3. **Depuración más simple**: Cuando algo falla, hay un solo lugar donde buscar
+4. **Mejor generalización**: Sin reglas codificadas manualmente que se rompan en casos extremos
+
+### Los compromisos
+
+| Ventaja | Desventaja |
+|---------|------------|
+| Simplicidad | Menos control granular |
+| Flexibilidad | Más difícil imponer comportamientos estrictos |
+| Menos bugs | Los errores del modelo afectan todo |
+| Iteración rápida | Requiere buena calidad del modelo |
+
+### Validación de la comunidad
+
+El enfoque de "capacidades nativas primero" es cada vez más validado por profesionales externos. Equipos de ingeniería embebida (incluyendo antiguos usuarios avanzados de Cursor) convergen en el estándar de Agent Skills sobre frameworks de orquestación externos, demostrando la viabilidad de confiar en el razonamiento nativo de Claude sobre agregar capas de andamiaje.
+
+**Ejemplo**: [Gur Sannikov](https://www.linkedin.com/posts/gursannikov_claudecode-embeddedengineering-aiagents-activity-7423851983331328001-DrFb) (ingeniería embebida) adoptó flujos de trabajo basados en ADR usando solo capacidades nativas de Claude Code (hooks, skills, Task Tool) sin frameworks externos — validando la filosofía arquitectónica documentada en esta guía.
+
+Esta convergencia sugiere que el enfoque de "menos andamiaje, más modelo" escala más allá de las expectativas iniciales, incluso para dominios de ingeniería complejos como el desarrollo de sistemas embebidos.
+
+---
+
+## 10. Claude Code vs Alternativas
+
+**Confianza**: 70% (Nivel 3 - Basado en información pública)
+**Fuentes**: Diversas comparaciones 2024-2025, documentación oficial
+
+| Dimensión | Claude Code | GitHub Copilot Workspace | Cursor | Amazon Q Developer |
 |-----------|-------------|-------------------------|--------|-------------------|
-| **Architecture** | while(tool) loop | Cloud-based planning | Event-driven + cloud | AWS-integrated agents |
-| **Execution** | Local terminal | Cloud sandbox | Local + cloud | Cloud/local hybrid |
-| **Model** | Claude (single) | GPT-4 variants | Multiple (adaptive) | Amazon Titan + others |
-| **Context** | ~200K tokens | Limited | Limited | Varies |
-| **Transparency** | High (visible reasoning) | Medium | Medium | Low |
-| **Customization** | CLAUDE.md + hooks | Limited | Plugins | AWS integration |
-| **MCP Support** | Native | No | Some servers | No |
-| **Pricing** | Pro/Max tiers | GitHub subscription | Per-seat | AWS-integrated |
+| **Arquitectura** | Bucle while(tool) | Planificación en la nube | Event-driven + nube | Agentes integrados con AWS |
+| **Ejecución** | Terminal local | Sandbox en la nube | Local + nube | Híbrido nube/local |
+| **Modelo** | Claude (único) | Variantes GPT-4 | Múltiples (adaptativo) | Amazon Titan + otros |
+| **Contexto** | ~200K tokens | Limitado | Limitado | Varía |
+| **Transparencia** | Alta (razonamiento visible) | Media | Media | Baja |
+| **Personalización** | CLAUDE.md + hooks | Limitada | Plugins | Integración AWS |
+| **Soporte MCP** | Nativo | No | Algunos servidores | No |
+| **Precios** | Niveles Pro/Max | Suscripción GitHub | Por puesto | Integrado con AWS |
 
-### When to Choose Claude Code
+### Cuándo elegir Claude Code
 
-| Scenario | Claude Code | Alternative |
-|----------|-------------|-------------|
-| Deep codebase exploration | Excellent | Good |
-| Terminal-native workflow | Excellent | Limited |
-| Custom automation (hooks) | Excellent | Limited |
-| Team standardization | Good (CLAUDE.md) | Varies |
-| IDE integration | Limited (VS Code ext) | Cursor/Copilot better |
-| Enterprise compliance | Via Anthropic enterprise | Varies |
-
----
-
-## 11. Sources & References
-
-### Tier 1 - Official Anthropic
-
-| Source | URL | Topics |
-|--------|-----|--------|
-| Engineering Blog | anthropic.com/engineering/claude-code-best-practices | Master loop, philosophy |
-| Setup Docs | code.claude.com/docs/en/setup | Tools, commands |
-| Context Windows | platform.claude.com/docs/en/build-with-claude/context-windows | Token limits |
-| Hooks Reference | code.claude.com/docs/en/hooks | Hook system |
-| Hooks Guide | code.claude.com/docs/en/hooks-guide | Hook examples |
-| MCP Docs | code.claude.com/docs/en/mcp | MCP integration |
-| Sandboxing | code.claude.com/docs/en/sandboxing | Security model |
-| llms.txt (index) | code.claude.com/docs/llms.txt | LLM-optimized doc index, ~65 pages |
-| llms-full.txt | code.claude.com/docs/llms-full.txt | Full documentation (~98 KB text) |
-
-### Tier 2 - Verified Analysis
-
-| Source | URL | Topics |
-|--------|-----|--------|
-| PromptLayer Analysis | blog.promptlayer.com/claude-code-behind-the-scenes-of-the-master-agent-loop/ | Internal architecture |
-| Steve Kinney Course | stevekinney.com/courses/ai-development/claude-code-* | Permissions, sessions |
-
-### Tier 3 - Community Resources
-
-| Source | Topics |
-|--------|--------|
-| GitHub Issues (anthropics/claude-code) | Edge cases, bugs, feature discussions |
-| Reddit r/ClaudeAI | User experiences, workarounds |
-| YouTube tutorials | Visual walkthroughs |
+| Escenario | Claude Code | Alternativa |
+|-----------|-------------|-------------|
+| Exploración profunda del codebase | Excelente | Bueno |
+| Flujo de trabajo nativo de terminal | Excelente | Limitado |
+| Automatización personalizada (hooks) | Excelente | Limitado |
+| Estandarización de equipo | Bueno (CLAUDE.md) | Varía |
+| Integración con IDE | Limitado (extensión VS Code) | Cursor/Copilot mejor |
+| Cumplimiento empresarial | Vía Anthropic enterprise | Varía |
 
 ---
 
-## 12. Appendix: What We Don't Know
+## 11. Fuentes y referencias
 
-Transparency about gaps in our understanding:
+### Nivel 1 - Oficial de Anthropic
 
-### Unknown or Unconfirmed
+| Fuente | URL | Temas |
+|--------|-----|-------|
+| Blog de ingeniería | anthropic.com/engineering/claude-code-best-practices | Bucle principal, filosofía |
+| Documentación de configuración | code.claude.com/docs/en/setup | Herramientas, comandos |
+| Ventanas de contexto | platform.claude.com/docs/en/build-with-claude/context-windows | Límites de tokens |
+| Referencia de hooks | code.claude.com/docs/en/hooks | Sistema de hooks |
+| Guía de hooks | code.claude.com/docs/en/hooks-guide | Ejemplos de hooks |
+| Documentación MCP | code.claude.com/docs/en/mcp | Integración MCP |
+| Sandboxing | code.claude.com/docs/en/sandboxing | Modelo de seguridad |
+| llms.txt (índice) | code.claude.com/docs/llms.txt | Índice de documentación optimizado para LLM, ~65 páginas |
+| llms-full.txt | code.claude.com/docs/llms-full.txt | Documentación completa (~98 KB de texto) |
 
-| Topic | What We Don't Know | Confidence in Current Understanding |
-|-------|-------------------|-------------------------------------|
-| **Exact compaction threshold** | Is it 75%? 85%? 92%? Varies by model? | 40% |
-| **System prompt contents** | Full text not public, varies by model version | 30% |
-| **Token counting method** | Exact tokenizer, overhead for tool schemas | 50% |
-| **Model fallback** | Does Claude Code fallback if a model fails? | 20% |
-| **Internal caching** | Is there result caching between sessions? | 20% |
-| **Rate limiting logic** | How rate limits are applied per-tool | 40% |
+### Nivel 2 - Análisis verificado
 
-### Explicitly Undocumented
+| Fuente | URL | Temas |
+|--------|-----|-------|
+| Análisis de PromptLayer | blog.promptlayer.com/claude-code-behind-the-scenes-of-the-master-agent-loop/ | Arquitectura interna |
+| Curso de Steve Kinney | stevekinney.com/courses/ai-development/claude-code-* | Permisos, sesiones |
 
-These are intentionally not documented by Anthropic:
+### Nivel 3 - Recursos de la comunidad
 
-- Session file format (internal implementation detail)
-- System prompt variations between models
-- Internal component names/architecture
-- Token usage breakdown per component
-- Exact permission evaluation order
-
-### How to Stay Updated
-
-1. **Official changelog**: Watch anthropic.com/changelog
-2. **GitHub releases**: github.com/anthropics/claude-code/releases
-3. **Community Discord**: Various Claude-focused servers
-4. **This guide**: Updated periodically based on verified information
-
----
-
-## Contributing
-
-Found an error? Have verified new information? Contributions welcome:
-
-1. **For official facts**: Cite the Anthropic source
-2. **For observations**: Describe how you verified the behavior
-3. **For corrections**: Explain what's wrong and why
+| Fuente | Temas |
+|--------|-------|
+| GitHub Issues (anthropics/claude-code) | Casos extremos, bugs, discusiones de funcionalidades |
+| Reddit r/ClaudeAI | Experiencias de usuarios, soluciones alternativas |
+| Tutoriales de YouTube | Recorridos visuales |
 
 ---
 
-**Last updated**: February 2026
-**Claude Code version**: v2.1.34
-**Document version**: 1.1.0
+## 12. Apéndice: Lo que no sabemos
+
+Transparencia sobre las brechas en nuestro entendimiento:
+
+### Desconocido o no confirmado
+
+| Tema | Lo que no sabemos | Confianza en el entendimiento actual |
+|------|-------------------|--------------------------------------|
+| **Umbral exacto de compactación** | ¿Es 75%? ¿85%? ¿92%? ¿Varía según el modelo? | 40% |
+| **Contenido del system prompt** | Texto completo no público, varía por versión del modelo | 30% |
+| **Método de conteo de tokens** | Tokenizador exacto, overhead de esquemas de herramientas | 50% |
+| **Fallback del modelo** | ¿Claude Code tiene fallback si un modelo falla? | 20% |
+| **Caché interna** | ¿Hay caché de resultados entre sesiones? | 20% |
+| **Lógica de rate limiting** | Cómo se aplican los límites de tasa por herramienta | 40% |
+
+### Explícitamente no documentado
+
+Estos son intencionalmente no documentados por Anthropic:
+
+- Formato de archivos de sesión (detalle de implementación interna)
+- Variaciones del system prompt entre modelos
+- Nombres/arquitectura de componentes internos
+- Desglose de uso de tokens por componente
+- Orden exacto de evaluación de permisos
+
+### Cómo mantenerte actualizado
+
+1. **Changelog oficial**: Revisa anthropic.com/changelog
+2. **Releases de GitHub**: github.com/anthropics/claude-code/releases
+3. **Discord de la comunidad**: Varios servidores enfocados en Claude
+4. **Esta guía**: Actualizada periódicamente basándose en información verificada
+
+---
+
+## Contribuir
+
+¿Encontraste un error? ¿Tienes nueva información verificada? Las contribuciones son bienvenidas:
+
+1. **Para hechos oficiales**: Cita la fuente de Anthropic
+2. **Para observaciones**: Describe cómo verificaste el comportamiento
+3. **Para correcciones**: Explica qué está mal y por qué
+
+---
+
+**Última actualización**: Febrero 2026
+**Versión de Claude Code**: v2.1.34
+**Versión del documento**: 1.1.0

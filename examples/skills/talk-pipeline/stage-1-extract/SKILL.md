@@ -1,6 +1,6 @@
 ---
 name: talk-stage1-extract
-description: Stage 1 — Extract and structure source material into a talk summary. Auto-detects REX vs Concept type.
+description: Etapa 1 — Extraer y estructurar material fuente en un resumen para charla. Auto-detecta tipo REX vs Concept.
 tags: [talk, pipeline, presentation, stage-1]
 allowed-tools:
   - Write
@@ -8,52 +8,52 @@ allowed-tools:
   - AskUserQuestion
 ---
 
-# Talk Stage 1: Extract
+# Etapa 1 de la charla: Extract
 
-Transforms raw material (article, transcript, notes, or a mix) into a structured summary ready for the pipeline's downstream stages. Auto-detects source type.
+Transforma material en bruto (artículo, transcripción, notas, o una mezcla) en un resumen estructurado listo para las etapas posteriores del pipeline. Auto-detecta el tipo de fuente.
 
-## When to Use This Skill
+## Cuándo usar este skill
 
-- Starting a new talk from any source material
-- First step of the talk pipeline (always run before other stages)
-- Auditing existing source material before committing to a talk
+- Comenzando una nueva charla desde cualquier material fuente
+- Primer paso del talk pipeline (siempre ejecutar antes de las otras etapas)
+- Auditando material fuente existente antes de comprometerse con una charla
 
-## What This Skill Does
+## Qué hace este skill
 
-1. **Collects metadata** — asks for slug, event, date, duration, audience, mode if not provided
-2. **Reads the source** — loads the source file or inline content
-3. **Detects source type** — REX (real-world proof) vs Concept (ideas/thesis) based on content signals
-4. **Extracts the narrative arc** — chronological for REX, thematic for Concept
-5. **Extracts metrics** — every measurable number with its source
-6. **Identifies main themes** — 3-7 themes
-7. **Flags gaps** — what's missing for a complete talk
-8. **Writes `{slug}-summary.md`**
+1. **Recopila metadatos** -- solicita slug, evento, fecha, duración, audiencia, modo si no se proporcionaron
+2. **Lee la fuente** -- carga el archivo fuente o contenido inline
+3. **Detecta tipo de fuente** -- REX (prueba del mundo real) vs Concept (ideas/tesis) basándose en señales del contenido
+4. **Extrae el arco narrativo** -- cronológico para REX, temático para Concept
+5. **Extrae métricas** -- cada número medible con su fuente
+6. **Identifica temas principales** -- 3-7 temas
+7. **Señala vacíos** -- qué falta para una charla completa
+8. **Escribe `{slug}-summary.md`**
 
-## Input
+## Entrada
 
-Required:
-- Source file path or inline content (article `.mdx`, transcript `.md`, notes)
-- Metadata: `slug`, `event`, `date`, `duration`, `audience`, `type` (--rex or --concept)
+Requerido:
+- Ruta de archivo fuente o contenido inline (artículo `.mdx`, transcripción `.md`, notas)
+- Metadatos: `slug`, `event`, `date`, `duration`, `audience`, `type` (--rex o --concept)
 
-If metadata is missing → `AskUserQuestion` before proceeding.
+Si faltan metadatos -> `AskUserQuestion` antes de continuar.
 
-## Output
+## Salida
 
 `talks/{YYYY}-{slug}-summary.md`
 
-## Source Type Detection
+## Detección del tipo de fuente
 
-| REX signals | Concept signals |
+| Señales REX | Señales Concept |
 |-------------|-----------------|
-| Specific dates | Theses, arguments |
-| Measured metrics | General observations |
-| Project/tool names | Trend observations |
-| Commits, releases, PRs | Analogies, metaphors |
+| Fechas específicas | Tesis, argumentos |
+| Métricas medidas | Observaciones generales |
+| Nombres de proyectos/herramientas | Observaciones de tendencias |
+| Commits, releases, PRs | Analogías, metáforas |
 | "I shipped", "We built" | "I think", "In my opinion" |
 
-If hybrid → note both components in the summary.
+Si es híbrido -> anotar ambos componentes en el resumen.
 
-## Output Format
+## Formato de salida
 
 ```markdown
 # Talk Summary — {Provisional Title}
@@ -70,7 +70,7 @@ If hybrid → note both components in the summary.
 
 ## Narrative Arc
 
-{Arc description: 3-5 sentences. Chronological if REX, thematic if Concept.}
+{Descripción del arco: 3-5 oraciones. Cronológico si REX, temático si Concept.}
 
 ## Main Themes
 
@@ -81,33 +81,33 @@ If hybrid → note both components in the summary.
 
 ## Key Metrics Extracted
 
-{All measurable numbers found in the source}
+{Todos los números medibles encontrados en la fuente}
 
-Format: `{value}` — {context} — Source: {section/page/git}
+Formato: `{value}` — {context} — Source: {section/page/git}
 
-Examples:
+Ejemplos:
 - `1,200 commits` over 7 months — Source: "acceleration" section
 - `-97% traffic` after SSE migration — Source: CHANGELOG v1.1.0
 
-If none → "No verifiable metrics found (Concept mode)"
+Si no hay -> "No verifiable metrics found (Concept mode)"
 
 ## Narrative Potential
 
-{3-5 sentences on the strengths and possible narrative angles.
-What makes this talk potentially strong. What might be missing.}
+{3-5 oraciones sobre las fortalezas y posibles ángulos narrativos.
+Qué hace potencialmente fuerte a esta charla. Qué podría faltar.}
 
 ## Gaps Identified
 
-- [ ] {gap 1} — {how to fill it}
-- [ ] {gap 2} — {how to fill it}
+- [ ] {gap 1} — {cómo llenarlo}
+- [ ] {gap 2} — {cómo llenarlo}
 
-If no obvious gaps → "No major gaps identified."
+Si no hay vacíos obvios -> "No major gaps identified."
 
 ## Recommendations for next stages
 
-- **Research**: {recommended / not applicable (Concept mode)} — {why}
-- **Concepts**: {priority themes to explore}
-- **Position**: {angles already visible from the source material}
+- **Research**: {recomendado / no aplica (modo Concept)} — {por qué}
+- **Concepts**: {temas prioritarios a explorar}
+- **Position**: {ángulos ya visibles del material fuente}
 
 ---
 
@@ -115,39 +115,39 @@ If no obvious gaps → "No major gaps identified."
 *Source: {source path}*
 ```
 
-## Metric Extraction Rules
+## Reglas de extracción de métricas
 
-- Do not round without indicating it
-- Always include the metric's source
-- If two sources contradict → flag both, do not pick one
-- No invented metrics to fill gaps
-- Use `{before} → {after}` format for evolutions
+- No redondear sin indicarlo
+- Siempre incluir la fuente de la métrica
+- Si dos fuentes se contradicen -> señalar ambas, no elegir una
+- No inventar métricas para llenar vacíos
+- Usar formato `{before} -> {after}` para evoluciones
 
-## Anti-patterns
+## Anti-patrones
 
-- Vague summary ("This text is about AI...")
-- Omitting metrics — even approximate ones with their source
-- Hiding gaps — naming them is better than pretending they don't exist
-- Changing the detected type without justification
-- Inventing a narrative arc not present in the source
+- Resumen vago ("Este texto trata sobre IA...")
+- Omitir métricas -- incluso las aproximadas con su fuente
+- Ocultar vacíos -- nombrarlos es mejor que pretender que no existen
+- Cambiar el tipo detectado sin justificación
+- Inventar un arco narrativo que no está presente en la fuente
 
-## Validation Checklist
+## Lista de verificación de validación
 
-- [ ] Source type detected and justified
-- [ ] Narrative arc in 3-5 clear sentences
-- [ ] All measurable metrics extracted with their source
-- [ ] Main themes listed (3-7 max)
-- [ ] Gaps explicitly identified
-- [ ] File saved to `talks/{YYYY}-{slug}-summary.md`
+- [ ] Tipo de fuente detectado y justificado
+- [ ] Arco narrativo en 3-5 oraciones claras
+- [ ] Todas las métricas medibles extraídas con su fuente
+- [ ] Temas principales listados (3-7 máximo)
+- [ ] Vacíos identificados explícitamente
+- [ ] Archivo guardado en `talks/{YYYY}-{slug}-summary.md`
 
-## Tips
+## Consejos
 
-- Run this before the orchestrator if you want to verify the source material is usable
-- The summary is the foundation — every downstream stage reads it
-- Hybrid sources (part REX, part Concept) are fine — name both components clearly
+- Ejecuta esto antes del orquestador si quieres verificar que el material fuente sea utilizable
+- El resumen es la base -- cada etapa posterior lo lee
+- Las fuentes híbridas (parte REX, parte Concept) están bien -- nombra ambos componentes claramente
 
-## Related
+## Relacionados
 
-- [Stage 2: Research](../stage-2-research/SKILL.md) — git archaeology (REX mode)
-- [Stage 3: Concepts](../stage-3-concepts/SKILL.md) — reads this summary
-- [Orchestrator](../orchestrator/SKILL.md) — runs all stages in sequence
+- [Etapa 2: Research](../stage-2-research/SKILL.md) -- arqueología git (modo REX)
+- [Etapa 3: Concepts](../stage-3-concepts/SKILL.md) -- lee este resumen
+- [Orquestador](../orchestrator/SKILL.md) -- ejecuta todas las etapas en secuencia

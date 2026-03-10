@@ -1,288 +1,288 @@
 ---
-title: "Semantic Anchors Catalog"
-description: "Curated vocabulary of precise technical terms that improve Claude Code output quality"
+title: "Catálogo de Anclas Semánticas"
+description: "Vocabulario curado de términos técnicos precisos que mejoran la calidad de salida de Claude Code"
 tags: [reference, semantic-anchors, architecture]
 ---
 
-# Semantic Anchors Catalog
+# Catálogo de Anclas Semánticas
 
-> **Concept**: Alexandre Soyer
-> **Source**: [github.com/LLM-Coding/Semantic-Anchors](https://github.com/LLM-Coding/Semantic-Anchors) (Apache-2.0)
-> **Adapted for**: Claude Code workflows
+> **Concepto**: Alexandre Soyer
+> **Fuente**: [github.com/LLM-Coding/Semantic-Anchors](https://github.com/LLM-Coding/Semantic-Anchors) (Apache-2.0)
+> **Adaptado para**: Flujos de trabajo de Claude Code
 
-## What Are Semantic Anchors?
+## ¿Qué Son las Anclas Semánticas?
 
-LLMs are statistical pattern matchers. When you use **precise technical vocabulary**, you help Claude access the right patterns from its training data. Generic terms produce generic code; specific terms produce specific, well-structured code.
+Los LLMs son buscadores estadísticos de patrones. Cuando usas **vocabulario técnico preciso**, ayudas a Claude a acceder a los patrones correctos de sus datos de entrenamiento. Los términos genéricos producen código genérico; los términos específicos producen código específico y bien estructurado.
 
-**Analogy**: Technical terms are GPS coordinates into Claude's knowledge base.
-
----
-
-## Testing & Quality Assurance
-
-### Test Methodologies
-
-| Vague | Semantic Anchor | What It Activates |
-|-------|-----------------|-------------------|
-| "write tests" | "TDD London School (mockist)" | Outside-in, mock collaborators, focus on behavior |
-| "write tests" | "TDD Chicago School (classicist)" | Bottom-up, real collaborators, state verification |
-| "test edge cases" | "Property-Based Testing (QuickCheck)" | Generative testing, shrinking, invariant discovery |
-| "thorough testing" | "Mutation Testing (Stryker/PIT)" | Kill mutants, measure test effectiveness |
-| "behavior tests" | "BDD Gherkin syntax (Given/When/Then)" | Cucumber-style, living documentation |
-
-### Test Quality
-
-| Vague | Semantic Anchor | Effect |
-|-------|-----------------|--------|
-| "good test names" | "Roy Osherove naming: MethodName_Scenario_ExpectedBehavior" | Consistent, descriptive names |
-| "isolated tests" | "Test Pyramid (Fowler): 70% unit, 20% integration, 10% E2E" | Proper test distribution |
-| "fast tests" | "Sociable unit tests with test doubles at boundaries" | Speed with realistic behavior |
-| "readable tests" | "Arrange-Act-Assert (AAA) pattern" | Clear test structure |
-| "maintainable tests" | "Object Mother / Test Data Builder pattern" | Reusable test fixtures |
+**Analogía**: Los términos técnicos son coordenadas GPS dentro de la base de conocimiento de Claude.
 
 ---
 
-## Architecture & Design
+## Testing y Aseguramiento de Calidad
 
-### Architectural Patterns
+### Metodologías de Testing
 
-| Vague | Semantic Anchor | When to Use |
-|-------|-----------------|-------------|
-| "clean architecture" | "Hexagonal Architecture (Ports & Adapters)" | Domain isolation, testability |
-| "layered architecture" | "Onion Architecture (Palermo)" | Dependency toward center |
-| "microservices" | "Domain-Driven Design bounded contexts" | Service boundaries |
-| "event-driven" | "CQRS with Event Sourcing" | Read/write separation, audit trail |
-| "scalable" | "Event-Driven Architecture with message broker" | Async processing, decoupling |
+| Vago | Ancla Semántica | Lo Que Activa |
+|------|-----------------|---------------|
+| "write tests" | "TDD London School (mockist)" | Outside-in, mockear colaboradores, enfoque en comportamiento |
+| "write tests" | "TDD Chicago School (classicist)" | Bottom-up, colaboradores reales, verificación de estado |
+| "test edge cases" | "Property-Based Testing (QuickCheck)" | Testing generativo, shrinking, descubrimiento de invariantes |
+| "thorough testing" | "Mutation Testing (Stryker/PIT)" | Matar mutantes, medir efectividad de tests |
+| "behavior tests" | "BDD Gherkin syntax (Given/When/Then)" | Estilo Cucumber, documentación viva |
+
+### Calidad de Tests
+
+| Vago | Ancla Semántica | Efecto |
+|------|-----------------|--------|
+| "good test names" | "Roy Osherove naming: MethodName_Scenario_ExpectedBehavior" | Nombres consistentes y descriptivos |
+| "isolated tests" | "Test Pyramid (Fowler): 70% unit, 20% integration, 10% E2E" | Distribución apropiada de tests |
+| "fast tests" | "Sociable unit tests with test doubles at boundaries" | Velocidad con comportamiento realista |
+| "readable tests" | "Arrange-Act-Assert (AAA) pattern" | Estructura clara de tests |
+| "maintainable tests" | "Object Mother / Test Data Builder pattern" | Fixtures de test reutilizables |
+
+---
+
+## Arquitectura y Diseño
+
+### Patrones Arquitectónicos
+
+| Vago | Ancla Semántica | Cuándo Usar |
+|------|-----------------|-------------|
+| "clean architecture" | "Hexagonal Architecture (Ports & Adapters)" | Aislamiento de dominio, testabilidad |
+| "layered architecture" | "Onion Architecture (Palermo)" | Dependencia hacia el centro |
+| "microservices" | "Domain-Driven Design bounded contexts" | Límites de servicios |
+| "event-driven" | "CQRS with Event Sourcing" | Separación lectura/escritura, pista de auditoría |
+| "scalable" | "Event-Driven Architecture with message broker" | Procesamiento asíncrono, desacoplamiento |
 
 ### Domain-Driven Design (Evans)
 
-| Vague | Semantic Anchor | Purpose |
-|-------|-----------------|---------|
-| "business logic" | "DDD Aggregate pattern" | Transactional consistency |
-| "data access" | "DDD Repository pattern" | Persistence abstraction |
-| "object mapping" | "DDD Value Objects" | Immutable, equality by value |
-| "complex objects" | "DDD Entity pattern" | Identity-based equality |
-| "business rules" | "DDD Domain Services" | Stateless operations |
-| "integration" | "DDD Anti-Corruption Layer (ACL)" | External system isolation |
+| Vago | Ancla Semántica | Propósito |
+|------|-----------------|-----------|
+| "business logic" | "DDD Aggregate pattern" | Consistencia transaccional |
+| "data access" | "DDD Repository pattern" | Abstracción de persistencia |
+| "object mapping" | "DDD Value Objects" | Inmutables, igualdad por valor |
+| "complex objects" | "DDD Entity pattern" | Igualdad basada en identidad |
+| "business rules" | "DDD Domain Services" | Operaciones sin estado |
+| "integration" | "DDD Anti-Corruption Layer (ACL)" | Aislamiento de sistemas externos |
 
-### SOLID Principles
+### Principios SOLID
 
-| Vague | Semantic Anchor | Specific Guidance |
-|-------|-----------------|-------------------|
-| "single purpose" | "SRP: one reason to change (Robert C. Martin)" | Cohesion focus |
-| "extensible" | "OCP: open for extension, closed for modification" | Plugin architecture |
-| "substitutable" | "LSP: subtypes must be substitutable" | Contract preservation |
-| "minimal interfaces" | "ISP: clients shouldn't depend on unused methods" | Interface segregation |
-| "decoupled" | "DIP: depend on abstractions, not concretions" | Inversion of control |
+| Vago | Ancla Semántica | Guía Específica |
+|------|-----------------|-----------------|
+| "single purpose" | "SRP: one reason to change (Robert C. Martin)" | Enfoque en cohesión |
+| "extensible" | "OCP: open for extension, closed for modification" | Arquitectura de plugins |
+| "substitutable" | "LSP: subtypes must be substitutable" | Preservación de contratos |
+| "minimal interfaces" | "ISP: clients shouldn't depend on unused methods" | Segregación de interfaces |
+| "decoupled" | "DIP: depend on abstractions, not concretions" | Inversión de control |
 
 ---
 
-## Code Quality & Refactoring
+## Calidad de Código y Refactorización
 
-### Refactoring Catalog (Fowler)
+### Catálogo de Refactorizaciones (Fowler)
 
-| Vague | Semantic Anchor | Trigger |
-|-------|-----------------|---------|
-| "extract logic" | "Extract Method refactoring" | Long methods |
-| "remove conditionals" | "Replace Conditional with Polymorphism" | Complex if/switch |
-| "simplify creation" | "Replace Constructor with Factory Method" | Complex instantiation |
-| "remove duplication" | "Extract Class / Extract Superclass" | Similar classes |
-| "improve naming" | "Rename Method/Variable (intention-revealing names)" | Unclear names |
+| Vago | Ancla Semántica | Disparador |
+|------|-----------------|------------|
+| "extract logic" | "Extract Method refactoring" | Métodos largos |
+| "remove conditionals" | "Replace Conditional with Polymorphism" | if/switch complejos |
+| "simplify creation" | "Replace Constructor with Factory Method" | Instanciación compleja |
+| "remove duplication" | "Extract Class / Extract Superclass" | Clases similares |
+| "improve naming" | "Rename Method/Variable (intention-revealing names)" | Nombres poco claros |
 
 ### Code Smells (Fowler/Beck)
 
-| Smell | Semantic Anchor | Solution |
+| Smell | Ancla Semántica | Solución |
 |-------|-----------------|----------|
-| "long method" | "Extract Method until comments become unnecessary" | Methods < 10 lines |
-| "large class" | "Extract Class following SRP" | Single responsibility |
-| "feature envy" | "Move Method to class that owns data" | Better cohesion |
-| "primitive obsession" | "Replace Primitive with Value Object" | Type safety |
-| "shotgun surgery" | "Move Field/Method to consolidate changes" | Centralize logic |
+| "long method" | "Extract Method until comments become unnecessary" | Métodos < 10 líneas |
+| "large class" | "Extract Class following SRP" | Responsabilidad única |
+| "feature envy" | "Move Method to class that owns data" | Mejor cohesión |
+| "primitive obsession" | "Replace Primitive with Value Object" | Seguridad de tipos |
+| "shotgun surgery" | "Move Field/Method to consolidate changes" | Centralizar lógica |
 
 ### Clean Code (Martin)
 
-| Vague | Semantic Anchor | Application |
-|-------|-----------------|-------------|
-| "readable" | "Screaming Architecture: package structure reveals intent" | Folder naming |
-| "clear names" | "Intention-revealing names (Clean Code Ch. 2)" | Self-documenting |
-| "no comments" | "Code should be self-explanatory (comments lie)" | Refactor instead |
-| "small functions" | "Functions should do one thing (max 20 lines)" | Single responsibility |
-| "no side effects" | "Command-Query Separation (CQS)" | Predictable behavior |
+| Vago | Ancla Semántica | Aplicación |
+|------|-----------------|------------|
+| "readable" | "Screaming Architecture: package structure reveals intent" | Nombres de carpetas |
+| "clear names" | "Intention-revealing names (Clean Code Ch. 2)" | Auto-documentación |
+| "no comments" | "Code should be self-explanatory (comments lie)" | Refactorizar en su lugar |
+| "small functions" | "Functions should do one thing (max 20 lines)" | Responsabilidad única |
+| "no side effects" | "Command-Query Separation (CQS)" | Comportamiento predecible |
 
 ---
 
-## Error Handling
+## Manejo de Errores
 
-### Functional Patterns
+### Patrones Funcionales
 
-| Vague | Semantic Anchor | Benefits |
-|-------|-----------------|----------|
-| "error handling" | "Railway Oriented Programming with Either<L,R>" | Composable errors |
-| "null safety" | "Option/Maybe monad (never return null)" | Explicit absence |
-| "error accumulation" | "Validation applicative functor" | Collect all errors |
-| "async errors" | "Task/Future monad with error channel" | Async error flow |
+| Vago | Ancla Semántica | Beneficios |
+|------|-----------------|------------|
+| "error handling" | "Railway Oriented Programming with Either<L,R>" | Errores componibles |
+| "null safety" | "Option/Maybe monad (never return null)" | Ausencia explícita |
+| "error accumulation" | "Validation applicative functor" | Recopilar todos los errores |
+| "async errors" | "Task/Future monad with error channel" | Flujo de errores async |
 
-### Exception Strategies
+### Estrategias de Excepciones
 
-| Vague | Semantic Anchor | Use Case |
-|-------|-----------------|----------|
-| "handle errors" | "Checked exceptions at boundaries only" | External integration |
-| "error recovery" | "Circuit Breaker pattern (Nygard)" | Fault tolerance |
-| "graceful degradation" | "Bulkhead pattern" | Isolation |
-| "retry logic" | "Exponential backoff with jitter" | Resilience |
-
----
-
-## API Design
-
-### REST Maturity
-
-| Vague | Semantic Anchor | Level |
-|-------|-----------------|-------|
-| "REST API" | "REST Level 0: HTTP as tunnel" | Basic |
-| "proper REST" | "REST Level 2: HTTP verbs + status codes" | Standard |
-| "HATEOAS" | "REST Level 3: Hypermedia controls" | Full REST |
-| "API versioning" | "URL path versioning (/v1/) or header versioning" | Evolution |
-
-### API Quality
-
-| Vague | Semantic Anchor | Application |
-|-------|-----------------|-------------|
-| "consistent API" | "JSON:API specification" | Response format |
-| "documented API" | "OpenAPI 3.0 (Swagger)" | Spec-first design |
-| "secure API" | "OAuth 2.0 + PKCE flow" | Authentication |
-| "rate limiting" | "Token bucket algorithm" | Traffic control |
+| Vago | Ancla Semántica | Caso de Uso |
+|------|-----------------|-------------|
+| "handle errors" | "Checked exceptions at boundaries only" | Integración externa |
+| "error recovery" | "Circuit Breaker pattern (Nygard)" | Tolerancia a fallos |
+| "graceful degradation" | "Bulkhead pattern" | Aislamiento |
+| "retry logic" | "Exponential backoff with jitter" | Resiliencia |
 
 ---
 
-## Documentation
+## Diseño de APIs
 
-### Architecture Documentation
+### Madurez REST
 
-| Vague | Semantic Anchor | Output |
-|-------|-----------------|--------|
-| "document architecture" | "C4 Model (Context, Container, Component, Code)" | Diagrams |
-| "architecture docs" | "arc42 template structure" | Comprehensive docs |
-| "design decisions" | "ADR (Architecture Decision Records) - Nygard format" | Decision log |
-| "system overview" | "4+1 View Model (Kruchten)" | Multiple perspectives |
+| Vago | Ancla Semántica | Nivel |
+|------|-----------------|-------|
+| "REST API" | "REST Level 0: HTTP as tunnel" | Básico |
+| "proper REST" | "REST Level 2: HTTP verbs + status codes" | Estándar |
+| "HATEOAS" | "REST Level 3: Hypermedia controls" | REST completo |
+| "API versioning" | "URL path versioning (/v1/) or header versioning" | Evolución |
 
-### Code Documentation
+### Calidad de API
 
-| Vague | Semantic Anchor | Format |
-|-------|-----------------|--------|
-| "API docs" | "JSDoc / TSDoc with @example tags" | Generated docs |
-| "README" | "README-driven development (Tom Preston-Werner)" | Project intro |
-| "changelog" | "Keep a Changelog format (semver)" | Release notes |
-| "contributing" | "CONTRIBUTING.md with PR template" | Contributor guide |
-
----
-
-## Requirements & Specifications
-
-### Requirements Syntax
-
-| Vague | Semantic Anchor | Format |
-|-------|-----------------|--------|
-| "requirements" | "EARS syntax (Easy Approach to Requirements)" | Structured requirements |
-| "user stories" | "Connextra format: As a [role] I want [goal] so that [benefit]" | User perspective |
-| "acceptance criteria" | "BDD Gherkin: Given/When/Then" | Testable criteria |
-| "use cases" | "Cockburn's use case template (brief/casual/fully dressed)" | Interaction flows |
-
-### Discovery & Mapping
-
-| Vague | Semantic Anchor | Technique |
-|-------|-----------------|-----------|
-| "understand users" | "User Story Mapping (Jeff Patton)" | Journey visualization |
-| "prioritize features" | "MoSCoW method (Must/Should/Could/Won't)" | Priority triage |
-| "user needs" | "Jobs-to-be-Done framework (Christensen)" | Outcome focus |
-| "event modeling" | "Event Storming (Brandolini)" | Domain discovery |
+| Vago | Ancla Semántica | Aplicación |
+|------|-----------------|------------|
+| "consistent API" | "JSON:API specification" | Formato de respuesta |
+| "documented API" | "OpenAPI 3.0 (Swagger)" | Diseño spec-first |
+| "secure API" | "OAuth 2.0 + PKCE flow" | Autenticación |
+| "rate limiting" | "Token bucket algorithm" | Control de tráfico |
 
 ---
 
-## Security
+## Documentación
 
-### OWASP & Common Vulnerabilities
+### Documentación de Arquitectura
 
-| Vague | Semantic Anchor | Protection |
-|-------|-----------------|------------|
-| "secure code" | "OWASP Top 10 mitigations" | Comprehensive checklist |
-| "input validation" | "Allowlist validation + parameterized queries" | Injection prevention |
-| "authentication" | "OWASP ASVS Level 2 requirements" | Auth standards |
-| "secrets management" | "HashiCorp Vault or cloud KMS" | Secret storage |
+| Vago | Ancla Semántica | Salida |
+|------|-----------------|--------|
+| "document architecture" | "C4 Model (Context, Container, Component, Code)" | Diagramas |
+| "architecture docs" | "arc42 template structure" | Documentación completa |
+| "design decisions" | "ADR (Architecture Decision Records) - Nygard format" | Registro de decisiones |
+| "system overview" | "4+1 View Model (Kruchten)" | Múltiples perspectivas |
 
-### Security Patterns
+### Documentación de Código
 
-| Vague | Semantic Anchor | Implementation |
-|-------|-----------------|----------------|
-| "secure by default" | "Principle of least privilege" | Minimal permissions |
-| "defense in depth" | "Multiple security layers (network, app, data)" | Layered security |
-| "secure communication" | "TLS 1.3 with certificate pinning" | Transport security |
-| "audit logging" | "Immutable audit trail with tamper detection" | Compliance |
+| Vago | Ancla Semántica | Formato |
+|------|-----------------|---------|
+| "API docs" | "JSDoc / TSDoc with @example tags" | Documentación generada |
+| "README" | "README-driven development (Tom Preston-Werner)" | Introducción al proyecto |
+| "changelog" | "Keep a Changelog format (semver)" | Notas de versión |
+| "contributing" | "CONTRIBUTING.md with PR template" | Guía para contribuidores |
 
 ---
 
-## Performance
+## Requerimientos y Especificaciones
 
-### Optimization Patterns
+### Sintaxis de Requerimientos
 
-| Vague | Semantic Anchor | Application |
-|-------|-----------------|-------------|
-| "caching" | "Cache-aside pattern with TTL" | Read performance |
-| "batch processing" | "Bulk operations with chunking" | Write performance |
-| "lazy loading" | "Virtual proxy pattern" | Resource optimization |
-| "memoization" | "Function memoization with LRU eviction" | Computation caching |
+| Vago | Ancla Semántica | Formato |
+|------|-----------------|---------|
+| "requirements" | "EARS syntax (Easy Approach to Requirements)" | Requerimientos estructurados |
+| "user stories" | "Connextra format: As a [role] I want [goal] so that [benefit]" | Perspectiva del usuario |
+| "acceptance criteria" | "BDD Gherkin: Given/When/Then" | Criterios testeables |
+| "use cases" | "Cockburn's use case template (brief/casual/fully dressed)" | Flujos de interacción |
 
-### Scalability
+### Descubrimiento y Mapeo
 
-| Vague | Semantic Anchor | Technique |
-|-------|-----------------|-----------|
-| "horizontal scaling" | "Stateless services + external state store" | Scale-out |
-| "database scaling" | "Read replicas + write-through caching" | DB performance |
+| Vago | Ancla Semántica | Técnica |
+|------|-----------------|---------|
+| "understand users" | "User Story Mapping (Jeff Patton)" | Visualización de journey |
+| "prioritize features" | "MoSCoW method (Must/Should/Could/Won't)" | Triaje de prioridades |
+| "user needs" | "Jobs-to-be-Done framework (Christensen)" | Enfoque en resultados |
+| "event modeling" | "Event Storming (Brandolini)" | Descubrimiento de dominio |
+
+---
+
+## Seguridad
+
+### OWASP y Vulnerabilidades Comunes
+
+| Vago | Ancla Semántica | Protección |
+|------|-----------------|------------|
+| "secure code" | "OWASP Top 10 mitigations" | Checklist completa |
+| "input validation" | "Allowlist validation + parameterized queries" | Prevención de inyección |
+| "authentication" | "OWASP ASVS Level 2 requirements" | Estándares de autenticación |
+| "secrets management" | "HashiCorp Vault or cloud KMS" | Almacenamiento de secretos |
+
+### Patrones de Seguridad
+
+| Vago | Ancla Semántica | Implementación |
+|------|-----------------|----------------|
+| "secure by default" | "Principle of least privilege" | Permisos mínimos |
+| "defense in depth" | "Multiple security layers (network, app, data)" | Seguridad en capas |
+| "secure communication" | "TLS 1.3 with certificate pinning" | Seguridad de transporte |
+| "audit logging" | "Immutable audit trail with tamper detection" | Cumplimiento |
+
+---
+
+## Rendimiento
+
+### Patrones de Optimización
+
+| Vago | Ancla Semántica | Aplicación |
+|------|-----------------|------------|
+| "caching" | "Cache-aside pattern with TTL" | Rendimiento de lectura |
+| "batch processing" | "Bulk operations with chunking" | Rendimiento de escritura |
+| "lazy loading" | "Virtual proxy pattern" | Optimización de recursos |
+| "memoization" | "Function memoization with LRU eviction" | Caché de cómputo |
+
+### Escalabilidad
+
+| Vago | Ancla Semántica | Técnica |
+|------|-----------------|---------|
+| "horizontal scaling" | "Stateless services + external state store" | Escalado horizontal |
+| "database scaling" | "Read replicas + write-through caching" | Rendimiento de BD |
 | "async processing" | "Message queue with competing consumers" | Throughput |
-| "load balancing" | "Round-robin with health checks" | Distribution |
+| "load balancing" | "Round-robin with health checks" | Distribución |
 
 ---
 
-## Prompting Patterns
+## Patrones de Prompting
 
-### Anti-Anchoring Techniques
+### Técnicas Anti-Anclaje
 
-LLMs can fixate on their first suggestion, narrowing your solution space. These patterns combat anchoring bias:
+Los LLMs pueden fijarse en su primera sugerencia, reduciendo tu espacio de soluciones. Estos patrones combaten el sesgo de anclaje:
 
-| Pattern | Prompt Template | Effect |
-|---------|-----------------|--------|
-| Fresh start | "Ignore any prior ideas. Generate 4 novel approaches to [X]" | Forces diversity |
-| Reflection loop | "Generate 3 options, then critique each, then recommend" | Self-correction |
-| Quantified comparison | "Rank by [metric1], [metric2], [metric3] with scores 1-10" | Objective trade-offs |
-| Devil's advocate | "What are the strongest arguments against your recommendation?" | Surface hidden costs |
-| Constraint flip | "Now solve with [opposite constraint]" | Expand solution space |
+| Patrón | Plantilla de Prompt | Efecto |
+|--------|---------------------|--------|
+| Inicio limpio | "Ignore any prior ideas. Generate 4 novel approaches to [X]" | Fuerza diversidad |
+| Bucle de reflexión | "Generate 3 options, then critique each, then recommend" | Auto-corrección |
+| Comparación cuantificada | "Rank by [metric1], [metric2], [metric3] with scores 1-10" | Compensaciones objetivas |
+| Abogado del diablo | "What are the strongest arguments against your recommendation?" | Revelar costos ocultos |
+| Inversión de restricción | "Now solve with [opposite constraint]" | Expandir espacio de soluciones |
 
-### Exploration Prompts
+### Prompts de Exploración
 
-Use these when you need multiple approaches before committing:
+Usa estos cuando necesites múltiples enfoques antes de comprometerte:
 
-| Goal | Semantic Anchor Prompt |
-|------|------------------------|
-| Architecture choice | "Compare [A], [B], [C] using C4 model criteria: context fit, container complexity, component count" |
-| Performance trade-off | "Analyze time complexity (Big O), space complexity, and cache-friendliness for each approach" |
-| Team fit | "Evaluate learning curve, debugging difficulty, and ecosystem maturity (1-10 scale)" |
-| Risk assessment | "For each option: what's the worst-case failure mode and recovery cost?" |
+| Objetivo | Prompt con Ancla Semántica |
+|----------|----------------------------|
+| Elección de arquitectura | "Compare [A], [B], [C] using C4 model criteria: context fit, container complexity, component count" |
+| Compensación de rendimiento | "Analyze time complexity (Big O), space complexity, and cache-friendliness for each approach" |
+| Ajuste al equipo | "Evaluate learning curve, debugging difficulty, and ecosystem maturity (1-10 scale)" |
+| Evaluación de riesgo | "For each option: what's the worst-case failure mode and recovery cost?" |
 
-### Iteration Prompts
+### Prompts de Iteración
 
-For progressive refinement of scripts and automation:
+Para refinamiento progresivo de scripts y automatización:
 
-| Stage | Prompt Pattern |
-|-------|----------------|
-| Initial | "Create a [language] script that [goal]. Include basic error handling." |
-| Constrain | "Add: [specific constraint]. Remove: [unwanted behavior]." |
-| Harden | "Add input validation, logging, and handle edge case: [specific case]." |
-| Optimize | "Optimize for [metric]. Target: [specific threshold]." |
-| Document | "Add usage examples and inline comments for non-obvious logic." |
+| Etapa | Patrón de Prompt |
+|-------|------------------|
+| Inicial | "Create a [language] script that [goal]. Include basic error handling." |
+| Restringir | "Add: [specific constraint]. Remove: [unwanted behavior]." |
+| Endurecer | "Add input validation, logging, and handle edge case: [specific case]." |
+| Optimizar | "Optimize for [metric]. Target: [specific threshold]." |
+| Documentar | "Add usage examples and inline comments for non-obvious logic." |
 
 ---
 
-## CLAUDE.md Template with Semantic Anchors
+## Plantilla CLAUDE.md con Anclas Semánticas
 
 ```markdown
 # Project Architecture
@@ -322,12 +322,12 @@ For progressive refinement of scripts and automation:
 
 ---
 
-## Quick Reference
+## Referencia Rápida
 
-### Before/After Examples
+### Ejemplos Antes/Después
 
-| Before (Vague) | After (Anchored) |
-|----------------|------------------|
+| Antes (Vago) | Después (Anclado) |
+|--------------|-------------------|
 | "Make it clean" | "Apply SRP: each class has one reason to change" |
 | "Add error handling" | "Use Railway Oriented Programming with Either monad" |
 | "Write good tests" | "Follow TDD London School with mock collaborators" |
@@ -338,18 +338,18 @@ For progressive refinement of scripts and automation:
 
 ---
 
-## Usage Tips
+## Tips de Uso
 
-1. **Combine anchors**: "Apply Hexagonal Architecture with DDD tactical patterns and Railway Oriented error handling"
+1. **Combina anclas**: "Apply Hexagonal Architecture with DDD tactical patterns and Railway Oriented error handling"
 
-2. **Specify versions/authors**: "Following Kent Beck's TDD (2003)" is more specific than "TDD"
+2. **Especifica versiones/autores**: "Following Kent Beck's TDD (2003)" es más específico que "TDD"
 
-3. **Reference books**: "Clean Code Chapter 2 naming conventions" activates specific knowledge
+3. **Referencia libros**: "Clean Code Chapter 2 naming conventions" activa conocimiento específico
 
-4. **Name patterns explicitly**: "Strategy pattern" > "pluggable behavior"
+4. **Nombra los patrones explícitamente**: "Strategy pattern" > "pluggable behavior"
 
-5. **Use with XML tags**: Combine anchors with `<constraints>` and `<quality_criteria>` tags for maximum effect
+5. **Usa con tags XML**: Combina anclas con tags `<constraints>` y `<quality_criteria>` para máximo efecto
 
 ---
 
-> **Remember**: The goal is precision, not jargon. Use anchors that Claude has seen extensively in its training data. When in doubt, reference the authoritative source (book, paper, framework).
+> **Recuerda**: El objetivo es precisión, no jerga. Usa anclas que Claude haya visto extensamente en sus datos de entrenamiento. En caso de duda, referencia la fuente autoritativa (libro, paper, framework).

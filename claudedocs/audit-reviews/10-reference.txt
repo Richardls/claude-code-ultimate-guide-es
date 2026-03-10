@@ -1,20 +1,20 @@
-ISSUE: Q10-001 - [warning] CORRECT_ANSWER - Shift+Tab does NOT toggle plan/execute; it cycles through permission modes (default→auto→plan). Use /plan to explicitly enter Plan Mode.
-ISSUE: Q10-002 - [info] FACTUAL_ACCURACY - Explanation correct but context snippet does not show the Esc×2 shortcut (line 15862 only shows "Esc: Dismiss current suggestion", not Esc×2). Guide context incomplete.
-PASS: Q10-003
-ISSUE: Q10-004 - [warning] OUTDATED - Guide shows 75-90% for /compact (line 1449: "🔴 Red | 75-90% | Use /compact or /clear"). Explanation says 70-90% which conflicts. Threshold updated from 70% to 75% in recent versions.
-ISSUE: Q10-006 - [info] TRIVIAL - Question shows answer in option text: "Bash(git *)" is the only option with wildcard syntax matching the question "allow ALL git commands".
-PASS: Q10-007
-PASS: Q10-008
-PASS: Q10-009
-PASS: Q10-010
-PASS: Q10-011
-PASS: Q10-012
-PASS: Q10-013
-ISSUE: Q10-014 - [warning] FACTUAL_ACCURACY - Guide context shows "nano ~/.claude.json" (line 17354) which is NOT about .gitignore patterns. Correct info is in the explanation but context snippet is wrong file location.
-PASS: Q10-015
-PASS: Q10-016
-PASS: Q10-017
-PASS: Q10-018
-PASS: Q10-019
-PASS: Q10-020
-PASS: Q10-021
+PROBLEMA: Q10-001 - [advertencia] RESPUESTA_CORRECTA - Shift+Tab NO alterna entre planificar/ejecutar; cicla entre los modos de permisos (default->auto->plan). Usa /plan para entrar explícitamente en Modo Plan.
+PROBLEMA: Q10-002 - [info] PRECISIÓN_FACTUAL - La explicación es correcta pero el fragmento de contexto no muestra el atajo Esc×2 (la línea 15862 solo muestra "Esc: Descartar sugerencia actual", no Esc×2). Contexto de la guía incompleto.
+APROBADO: Q10-003
+PROBLEMA: Q10-004 - [advertencia] DESACTUALIZADO - La guía muestra 75-90% para /compact (línea 1449: "Rojo | 75-90% | Usar /compact o /clear"). La explicación dice 70-90% lo cual contradice. El umbral se actualizó de 70% a 75% en versiones recientes.
+PROBLEMA: Q10-006 - [info] TRIVIAL - La pregunta muestra la respuesta en el texto de la opción: "Bash(git *)" es la única opción con sintaxis de comodín que coincide con la pregunta "permitir TODOS los comandos git".
+APROBADO: Q10-007
+APROBADO: Q10-008
+APROBADO: Q10-009
+APROBADO: Q10-010
+APROBADO: Q10-011
+APROBADO: Q10-012
+APROBADO: Q10-013
+PROBLEMA: Q10-014 - [advertencia] PRECISIÓN_FACTUAL - El contexto de la guía muestra "nano ~/.claude.json" (línea 17354) que NO se trata de patrones .gitignore. La información correcta está en la explicación pero el fragmento de contexto es de la ubicación de archivo equivocada.
+APROBADO: Q10-015
+APROBADO: Q10-016
+APROBADO: Q10-017
+APROBADO: Q10-018
+APROBADO: Q10-019
+APROBADO: Q10-020
+APROBADO: Q10-021

@@ -1,153 +1,153 @@
-# Resource Evaluation: Anthropic System Prompts Release Notes (Opus 4.6 Update)
+# Evaluación de recurso: Anthropic System Prompts Release Notes (Actualización Opus 4.6)
 
-**Evaluated**: 2026-02-13
-**Evaluator**: Claude Opus 4.6 + technical-writer agent challenge
-**Target Guide**: Claude Code Ultimate Guide v3.9.9
+**Evaluado**: 2026-02-13
+**Evaluador**: Claude Opus 4.6 + challenge del agente technical-writer
+**Guía objetivo**: Claude Code Ultimate Guide v3.9.9
 
 ---
 
-## Executive Summary
+## Resumen ejecutivo
 
-**Resource**: Anthropic System Prompts Release Notes (Opus 4.6 entry, 5 Feb 2026)
+**Recurso**: Anthropic System Prompts Release Notes (entrada Opus 4.6, 5 feb 2026)
 **URL**: https://platform.claude.com/docs/en/release-notes/system-prompts
-**Type**: Documentation officielle Anthropic
+**Tipo**: Documentación oficial de Anthropic
 
-**Initial Score**: 2/5 (Marginal)
-**Challenged Score**: 2/5 (Marginal)
-**Final Score**: **2/5 (Marginal - Already Covered)**
+**Puntuación inicial**: 2/5 (Marginal)
+**Puntuación desafiada**: 2/5 (Marginal)
+**Puntuación final**: **2/5 (Marginal - Ya cubierto)**
 
-**Decision**: **Ne pas intégrer. Watch only. Deuxieme evaluation de la meme URL (premiere: Jan 2026, score 2/5).**
-
----
-
-## Resource Description
-
-### Content Summary
-
-**Type**: Official Anthropic system prompt documentation
-
-**Key Points**:
-1. **System prompts pour 4 modeles**: Opus 4.6 (5 Feb 2026), Opus 4.5, Sonnet 4.5, Haiku 4.5
-2. **Guidelines de comportement**: Formatage anti-listes, ton conversationnel, pas d'emojis par defaut, CommonMark requis
-3. **Regles de securite**: Armes/WMDs, code malveillant, protection des mineurs, personnalites publiques
-4. **Produits beta listes**: Claude in Chrome, Claude in Excel, Cowork
-5. **Systeme de reminders internes**: `image_reminder`, `cyber_warning`, `system_warning`, `ethics_reminder`, `ip_reminder`, `long_conversation_reminder`
-6. **Knowledge cutoff dates**: End of May 2025 (Opus 4.5/Sonnet 4.5)
-
-### Prior Art
-
-**Evaluation precedente**: [`system-prompts-official-vs-community.md`](./system-prompts-official-vs-community.md) (2026-01-26, score final 2/5)
-
-Cette evaluation avait:
-- Decouvert que Anthropic publie deja les prompts officiellement
-- Genere l'integration dans `guide/architecture.md:354-380` ("System Prompt Contents")
-- Ajoute les entrees dans `machine-readable/reference.yaml:217-220`
-- Conclu au watch-only pour cette URL
+**Decisión**: **No integrar. Solo monitorear. Segunda evaluación de la misma URL (primera: Ene 2026, puntuación 2/5).**
 
 ---
 
-## Evaluation Score: 2/5 (Marginal)
+## Descripción del recurso
 
-### Justification
+### Resumen del contenido
 
-La ressource est **deja referencee et documentee** dans le guide:
+**Tipo**: Documentación oficial de system prompts de Anthropic
 
-| Aspect | Statut dans le guide |
-|--------|---------------------|
-| URL officielle | `architecture.md:358` — lien direct |
-| Reference YAML | `reference.yaml:217-220` — 4 entrees |
-| Opus 4.6 | 62 mentions dans 7 fichiers (pricing, adaptive thinking, API, agent teams) |
-| Evaluation existante | `system-prompts-official-vs-community.md` score 2/5 |
+**Puntos clave**:
+1. **System prompts para 4 modelos**: Opus 4.6 (5 feb 2026), Opus 4.5, Sonnet 4.5, Haiku 4.5
+2. **Directrices de comportamiento**: Formateo anti-listas, tono conversacional, sin emojis por defecto, CommonMark requerido
+3. **Reglas de seguridad**: Armas/WMDs, código malicioso, protección de menores, personalidades públicas
+4. **Productos beta listados**: Claude in Chrome, Claude in Excel, Cowork
+5. **Sistema de reminders internos**: `image_reminder`, `cyber_warning`, `system_warning`, `ethics_reminder`, `ip_reminder`, `long_conversation_reminder`
+6. **Fechas de knowledge cutoff**: Fin de mayo 2025 (Opus 4.5/Sonnet 4.5)
 
-Le contenu specifique (formatting rules, safety rules, evenhandedness) concerne **Claude.ai/Mobile**, pas Claude Code CLI. La note a `architecture.md:380` le dit deja.
+### Antecedentes
 
----
+**Evaluación anterior**: [`system-prompts-official-vs-community.md`](./system-prompts-official-vs-community.md) (2026-01-26, puntuación final 2/5)
 
-## Comparative Analysis
-
-| Aspect | Cette ressource (Feb 2026 update) | Notre guide |
-|--------|-----------------------------------|-------------|
-| Opus 4.6 model info | System prompt date 5 Feb 2026 | 62 mentions, pricing, adaptive thinking |
-| Knowledge cutoff dates | "End of May 2025" explicite | Pas documente explicitement |
-| Formatting rules (anti-lists, CommonMark) | Detaille | Absent (mais concerne Claude.ai, pas CLI) |
-| Safety/moderation rules | Detaille | Couvert dans `security-hardening.md` (cote pratique) |
-| Reminder system | 6 types listes | Absent (mais plomberie interne Claude.ai) |
-| Beta products (Chrome, Excel, Cowork) | Liste | Cowork documente, Chrome/Excel en ecosystem |
-| Evenhandedness guidelines | Detaille | Absent (mais hors scope CLI) |
+Esa evaluación había:
+- Descubierto que Anthropic ya publica los prompts oficialmente
+- Generado la integración en `guide/architecture.md:354-380` ("System Prompt Contents")
+- Agregado las entradas en `machine-readable/reference.yaml:217-220`
+- Concluido en monitoreo solo para esta URL
 
 ---
 
-## Challenge Results (technical-writer agent)
+## Puntuación de evaluación: 2/5 (Marginal)
 
-Le technical-writer a **confirme le score 2/5** avec ces observations:
+### Justificación
 
-### Score correct
+El recurso **ya está referenciado y documentado** en la guía:
 
-La distinction CLI vs Claude.ai est le filtre qui justifie le 2/5. Le guide documente Claude Code, pas Claude.ai.
+| Aspecto | Estado en la guía |
+|---------|------------------|
+| URL oficial | `architecture.md:358` — enlace directo |
+| Referencia YAML | `reference.yaml:217-220` — 4 entradas |
+| Opus 4.6 | 62 menciones en 7 archivos (pricing, adaptive thinking, API, agent teams) |
+| Evaluación existente | `system-prompts-official-vs-community.md` puntuación 2/5 |
 
-### Trois micro-gaps identifies (non prioritaires)
+El contenido específico (reglas de formateo, reglas de seguridad, evenhandedness) concierne **Claude.ai/Mobile**, no Claude Code CLI. La nota en `architecture.md:380` ya lo indica.
 
-1. **Knowledge cutoff dates** pas explicites dans le guide
-2. **Reminder system** non documente
-3. **Frequence de MAJ** de la page non trackee dans le workflow
+---
 
-### Score ajuste: 2/5 (pas de changement)
+## Análisis comparativo
 
-### Risques de non-integration
+| Aspecto | Este recurso (actualización feb 2026) | Nuestra guía |
+|---------|---------------------------------------|-------------|
+| Info del modelo Opus 4.6 | Fecha de system prompt 5 feb 2026 | 62 menciones, pricing, adaptive thinking |
+| Fechas de knowledge cutoff | "End of May 2025" explícito | No documentado explícitamente |
+| Reglas de formateo (anti-listas, CommonMark) | Detallado | Ausente (pero concierne Claude.ai, no CLI) |
+| Reglas de seguridad/moderación | Detallado | Cubierto en `security-hardening.md` (lado práctico) |
+| Sistema de reminders | 6 tipos listados | Ausente (pero plomería interna de Claude.ai) |
+| Productos beta (Chrome, Excel, Cowork) | Listados | Cowork documentado, Chrome/Excel en ecosistema |
+| Directrices de evenhandedness | Detallado | Ausente (pero fuera del alcance del CLI) |
 
-Quasi nuls. Le seul vrai risque serait de rater une publication future du system prompt **specifique au CLI** sur cette page.
+---
+
+## Resultados del challenge (agente technical-writer)
+
+El technical-writer **confirmó la puntuación 2/5** con estas observaciones:
+
+### Puntuación correcta
+
+La distinción CLI vs Claude.ai es el filtro que justifica el 2/5. La guía documenta Claude Code, no Claude.ai.
+
+### Tres micro-brechas identificadas (no prioritarias)
+
+1. **Fechas de knowledge cutoff** no explícitas en la guía
+2. **Sistema de reminders** no documentado
+3. **Frecuencia de actualización** de la página no rastreada en el workflow
+
+### Puntuación ajustada: 2/5 (sin cambio)
+
+### Riesgos de no integración
+
+Casi nulos. El único riesgo real sería no detectar una publicación futura del system prompt **específico del CLI** en esta página.
 
 ---
 
 ## Fact-Check
 
-| Affirmation | Verifiee | Source |
-|-------------|----------|--------|
-| Opus 4.6 date 5 Feb 2026 | Oui | Page officielle (section header) |
-| Model string `claude-opus-4-6` | Oui | Page officielle |
-| Knowledge cutoff "end of May 2025" | Oui | Page officielle |
-| 6 reminder types listes | Oui | Page officielle |
-| CommonMark formatting requis | Oui | Page officielle (multiple sections) |
-| Beta products: Chrome, Excel, Cowork | Oui | Page officielle |
-| Guide reference deja cette URL | Oui | `architecture.md:358`, `reference.yaml:217` |
-| Evaluation precedente existe | Oui | `system-prompts-official-vs-community.md` (score 2/5) |
+| Afirmación | Verificada | Fuente |
+|------------|-----------|--------|
+| Opus 4.6 fecha 5 feb 2026 | Sí | Página oficial (encabezado de sección) |
+| Model string `claude-opus-4-6` | Sí | Página oficial |
+| Knowledge cutoff "end of May 2025" | Sí | Página oficial |
+| 6 tipos de reminders listados | Sí | Página oficial |
+| Formateo CommonMark requerido | Sí | Página oficial (múltiples secciones) |
+| Productos beta: Chrome, Excel, Cowork | Sí | Página oficial |
+| La guía ya referencia esta URL | Sí | `architecture.md:358`, `reference.yaml:217` |
+| La evaluación anterior existe | Sí | `system-prompts-official-vs-community.md` (puntuación 2/5) |
 
-**Corrections apportees**: Aucune. Toutes les affirmations verifiees.
-
----
-
-## Recommendations
-
-### Actions opportunistes
-
-Lors du prochain passage sur `architecture.md`:
-
-1. **Ajouter knowledge cutoff dates** par modele (end of May 2025 pour Opus 4.5/Sonnet 4.5) — info architecture utile, explique pourquoi Claude "ne sait pas" certaines choses recentes
-2. **Ajouter mention du reminder system** (6 types) — explique des comportements "mysteres" (refus sur images, warnings non demandes en longues conversations)
-
-### Ce qu'on ne fait PAS
-
-- Pas de section dediee dans le guide
-- Pas de nouveau contenu sur les formatting rules Claude.ai
-- Pas d'integration des safety/evenhandedness rules (hors scope CLI)
+**Correcciones aplicadas**: Ninguna. Todas las afirmaciones verificadas.
 
 ---
 
-## Decision finale
+## Recomendaciones
 
-- **Score final**: 2/5 (Marginal)
-- **Action**: Ne pas integrer. Watch only. Deja couvert.
-- **Confiance**: Haute (source officielle, fact-check complet, evaluation precedente coherente)
-- **Note**: Deuxieme evaluation de la meme URL. La premiere (Jan 2026) avait conclu a 2/5 et a genere l'integration dans `architecture.md:354-380`. Rien de nouveau ne justifie une mise a jour.
+### Acciones oportunistas
+
+En la próxima pasada sobre `architecture.md`:
+
+1. **Agregar fechas de knowledge cutoff** por modelo (end of May 2025 para Opus 4.5/Sonnet 4.5) — info de arquitectura útil, explica por qué Claude "no sabe" ciertas cosas recientes
+2. **Agregar mención del sistema de reminders** (6 tipos) — explica comportamientos "misteriosos" (rechazos en imágenes, warnings no solicitados en conversaciones largas)
+
+### Lo que NO se hace
+
+- Sin sección dedicada en la guía
+- Sin nuevo contenido sobre las reglas de formateo de Claude.ai
+- Sin integración de las reglas de seguridad/evenhandedness (fuera del alcance del CLI)
 
 ---
 
-## References
+## Decisión final
 
-- **Page officielle**: https://platform.claude.com/docs/en/release-notes/system-prompts
-- **Evaluation precedente**: [`system-prompts-official-vs-community.md`](./system-prompts-official-vs-community.md)
-- **Guide sections**: `architecture.md:354-380`, `reference.yaml:217-220`
+- **Puntuación final**: 2/5 (Marginal)
+- **Acción**: No integrar. Solo monitorear. Ya cubierto.
+- **Confianza**: Alta (fuente oficial, fact-check completo, evaluación anterior coherente)
+- **Nota**: Segunda evaluación de la misma URL. La primera (Ene 2026) había concluido en 2/5 y generó la integración en `architecture.md:354-380`. Nada nuevo justifica una actualización.
 
 ---
 
-**End of Evaluation**
+## Referencias
+
+- **Página oficial**: https://platform.claude.com/docs/en/release-notes/system-prompts
+- **Evaluación anterior**: [`system-prompts-official-vs-community.md`](./system-prompts-official-vs-community.md)
+- **Secciones de la guía**: `architecture.md:354-380`, `reference.yaml:217-220`
+
+---
+
+**Fin de la evaluación**

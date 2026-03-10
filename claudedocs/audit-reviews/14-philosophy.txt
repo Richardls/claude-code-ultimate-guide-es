@@ -1,11 +1,11 @@
-PASS: Q14-001
-PASS: Q14-002
-PASS: Q14-003
-PASS: Q14-004
-PASS: Q14-005
-PASS: Q14-006
-PASS: Q14-007
-PASS: Q14-008
-PASS: Q14-009
-PASS: Q14-010
-ISSUE: Q14-011 - [warning] CORRECT_ANSWER - Both interpretations are technically valid in guide context (ai-traceability.md lines 114-138), but the nuance is slightly different. Guide shows Assisted-by is for when you're the primary author with AI help (LLVM standard), Co-Authored-By is Claude's default (shared authorship). The answer is correct in principle but could be more precise.
+APROBADO: Q14-001
+APROBADO: Q14-002
+APROBADO: Q14-003
+APROBADO: Q14-004
+APROBADO: Q14-005
+APROBADO: Q14-006
+APROBADO: Q14-007
+APROBADO: Q14-008
+APROBADO: Q14-009
+APROBADO: Q14-010
+PROBLEMA: Q14-011 - [advertencia] RESPUESTA_CORRECTA - Ambas interpretaciones son técnicamente válidas en el contexto de la guía (ai-traceability.md líneas 114-138), pero el matiz es ligeramente diferente. La guía muestra que Assisted-by es para cuando tú eres el autor principal con ayuda de IA (estándar LLVM), Co-Authored-By es el valor predeterminado de Claude (autoría compartida). La respuesta es correcta en principio pero podría ser más precisa.

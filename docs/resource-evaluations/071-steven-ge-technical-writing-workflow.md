@@ -1,114 +1,114 @@
-# Resource Evaluation #071 — Steven Ge: Claude Code for Technical Writing
+# Evaluación de Recurso #071 — Steven Ge: Claude Code for Technical Writing
 
-**Source:** [LinkedIn Post](https://www.linkedin.com/posts/steven-ge-ab016947_i-started-using-claude-code-for-technical-activity-7432831185392816129-ARa8?utm_source=share&utm_medium=member_desktop&rcm=ACoAABGhhKgBLYdSS8KjqEyTSCUE4m21LrNR0_I)
-**Author:** Steven Ge (14.6K followers, academic/technical writer and educator)
-**Date:** 2026-02-26 (edited 2026-02-27)
-**Engagement:** 177 likes, 15 comments
-**Evaluated:** 2026-02-28
-**Type:** LinkedIn post — 12-step workflow walkthrough
-
----
-
-## 📄 Résumé du contenu
-
-- Workflow de 12 étapes pour rédiger des manuscrits, rapports et matériaux pédagogiques avec Claude Code en traitant l'écriture comme un projet de code
-- Stack complet: Claude Code + CLAUDE.md + GitHub + VS Code + Obsidian + Grammarly + Word
-- Principe central: drafts en Markdown, version control Git, rendu Word en fin de processus — "Treat writing like a coding project"
-- Philosophie de responsabilité humaine: "You become the architect. Your work is thinking, structuring, and revising. Claude is the assistant." Les sections critiques sont rédigées manuellement avant refinement par Claude
-- Résultats déclarés: rapport technique, manuscrit et série de tutoriels complétés avec disclosure IA explicite dans toutes les publications
-- **Fait notable**: utilise CLAUDE.md pour définir goals, scope et writing specifications du projet — usage d'une feature Claude Code spécifique
+**Fuente:** [Publicación en LinkedIn](https://www.linkedin.com/posts/steven-ge-ab016947_i-started-using-claude-code-for-technical-activity-7432831185392816129-ARa8?utm_source=share&utm_medium=member_desktop&rcm=ACoAABGhhKgBLYdSS8KjqEyTSCUE4m21LrNR0_I)
+**Autor:** Steven Ge (14.6K seguidores, escritor académico/técnico y educador)
+**Fecha:** 2026-02-26 (editado 2026-02-27)
+**Engagement:** 177 likes, 15 comentarios
+**Evaluado:** 2026-02-28
+**Tipo:** Publicación en LinkedIn — recorrido de workflow de 12 pasos
 
 ---
 
-## 🎯 Score de pertinence
+## Resumen del contenido
 
-| Score | Signification |
-|-------|---------------|
-| 5 | Essentiel — Gap majeur dans le guide |
-| 4 | Très pertinent — Amélioration significative |
-| **3** | **Pertinent — Complément utile** |
-| 2 | Marginal — Info secondaire |
-| 1 | Hors scope — Non pertinent |
-
-**Score final: 3/5**
-
-**Justification:** Le workflow de Steven Ge a été initialement évalué à 2/5 (mauvais ciblage audience), mais le challenge a révélé deux éléments sous-estimés: (1) l'usage de CLAUDE.md est une feature Claude Code spécifique, ce qui ancre le workflow dans le CLI et pas seulement Claude.ai, et (2) les développeurs qui produisent de la documentation technique (ADR, API docs, whitepapers, READMEs, runbooks) constituent une sous-audience réelle non couverte par le guide actuel. Le workflow Git + Markdown + CLI est aligné avec la philosophie du guide. Aucune métrique d'efficacité quantifiée — le workflow reste "expérimental" selon l'auteur lui-même.
+- Workflow de 12 pasos para redactar manuscritos, reportes y materiales pedagógicos con Claude Code tratando la escritura como un proyecto de código
+- Stack completo: Claude Code + CLAUDE.md + GitHub + VS Code + Obsidian + Grammarly + Word
+- Principio central: borradores en Markdown, control de versiones con Git, renderizado a Word al final del proceso — "Treat writing like a coding project"
+- Filosofía de responsabilidad humana: "You become the architect. Your work is thinking, structuring, and revising. Claude is the assistant." Las secciones críticas se redactan manualmente antes de ser refinadas por Claude
+- Resultados declarados: reporte técnico, manuscrito y serie de tutoriales completados con divulgación de IA explícita en todas las publicaciones
+- **Dato notable**: usa CLAUDE.md para definir goals, scope y writing specifications del proyecto — uso de una feature específica de Claude Code
 
 ---
 
-## ⚖️ Comparatif
+## Puntuación de pertinencia
 
-| Aspect | Cette ressource | Notre guide |
-|--------|----------------|-------------|
-| CLAUDE.md pour projets writing | ✅ Workflow détaillé (goals, scope, specs) | ✅ Documenté en général, pas pour writing |
-| Git + Markdown pour documentation | ✅ 12 étapes détaillées | ❌ Non couvert (coding projects uniquement) |
-| Workflow "docs-as-code" pour devs | ✅ Applicable aux tech writers/leads | ❌ Absent du guide |
-| Features avancées (MCP, hooks, agents) | ❌ Non utilisées | ✅ Extensivement couvert |
-| Non-développeurs / knowledge workers | ✅ Cible principale | ➡️ Redirigé vers Cowork Guide |
-| Métriques d'efficacité | ❌ Aucun chiffre vérifiable | ✅ Stats documentées avec sources |
+| Puntuación | Significado |
+|------------|-------------|
+| 5 | Esencial — Brecha mayor en la guía |
+| 4 | Muy pertinente — Mejora significativa |
+| **3** | **Pertinente — Complemento útil** |
+| 2 | Marginal — Info secundaria |
+| 1 | Fuera de alcance — No pertinente |
 
----
+**Puntuación final: 3/5**
 
-## 📍 Recommandations
-
-**Action: Intégration conditionnelle (score 3 = quand temps disponible)**
-
-1. **Où documenter**: `guide/ultimate-guide.md` — section "Real-World Use Cases" ou "Workflows for Technical Writers"
-2. **Comment intégrer**: Mention du workflow comme exemple de "docs-as-code" avec Claude Code, en insistant sur l'usage de CLAUDE.md pour les projets d'écriture. Ne pas reproduire les 12 étapes en détail (trop verbeux) — synthèse en 4-5 principes clés avec attribution et lien
-3. **Angle d'intégration**: "Beyond Code: Using Claude Code for Technical Documentation" — pour les devs qui écrivent (docs produit, ADR, guides d'architecture)
-4. **Priorité**: Basse — gap réel mais audience secondaire pour ce guide. À intégrer dans une prochaine passe sur les use cases non-traditionnels
-
-**Ce qu'il ne faut PAS faire:**
-- Ne pas créer une section dédiée à l'écriture académique (hors scope du guide)
-- Ne pas présenter ce workflow comme applicable aux non-développeurs (c'est le rôle du Cowork Guide)
+**Justificación:** El workflow de Steven Ge fue inicialmente evaluado en 2/5 (mal enfoque de audiencia), pero el cuestionamiento reveló dos elementos subestimados: (1) el uso de CLAUDE.md es una feature específica de Claude Code, lo cual ancla el workflow en el CLI y no solamente en Claude.ai, y (2) los desarrolladores que producen documentación técnica (ADR, API docs, whitepapers, READMEs, runbooks) constituyen una sub-audiencia real no cubierta por la guía actual. El workflow Git + Markdown + CLI está alineado con la filosofía de la guía. No hay métricas de eficiencia cuantificadas — el workflow sigue siendo "experimental" según el propio autor.
 
 ---
 
-## 🔥 Challenge (technical-writer)
+## Comparativo
 
-**Score initial proposé:** 2/5
-**Score après challenge:** 3/5 ⬆️
-
-**Points manqués dans l'évaluation initiale:**
-
-1. **CLAUDE.md usage** — Élément clé ignoré initialement. L'auteur utilise CLAUDE.md pour définir project goals, scope, et writing specs. C'est une feature Claude Code CLI spécifique, pas remplaçable par Claude.ai
-2. **Sous-audience "devs qui écrivent"** — Les développeurs produisent régulièrement de la documentation technique (ADR, API docs, whitepapers, runbooks). Ce workflow leur est directement applicable
-3. **Git + Markdown alignment** — Le workflow s'aligne avec la philosophie du guide (Git workflows, version control, CLI-first)
-4. **Erreur de scoring comparative** — La distinction "academic writer ≠ cible du guide" est vraie pour 90% du contenu, mais le workflow Git + CLAUDE.md dépasse cette catégorisation
-
-**Risques de non-intégration:**
-- Le guide rate la sous-audience "tech documentation writers" (DevOps, Engineering leads, Architects)
-- Précédent: rejeter tout workflow writing-related sans analyser l'applicabilité réelle aux devs
-- Gap: "docs-as-code avec Claude Code" n'est documenté nulle part dans le guide
-
-**Critique brutale:**
-> "Tu substitues 'audience' à 'applicabilité'. Steven cible des academic writers, mais son workflow Git + Markdown + CLAUDE.md est directement utilisable par des devs qui font de la documentation. La distinction est fine mais réelle."
+| Aspecto | Este recurso | Nuestra guía |
+|---------|-------------|--------------|
+| CLAUDE.md para proyectos de escritura | ✅ Workflow detallado (goals, scope, specs) | ✅ Documentado en general, no para escritura |
+| Git + Markdown para documentación | ✅ 12 pasos detallados | ❌ No cubierto (solo proyectos de código) |
+| Workflow "docs-as-code" para devs | ✅ Aplicable a tech writers/leads | ❌ Ausente de la guía |
+| Features avanzadas (MCP, hooks, agents) | ❌ No utilizadas | ✅ Cubierto extensamente |
+| No desarrolladores / knowledge workers | ✅ Audiencia principal | ➡️ Redirigido a Cowork Guide |
+| Métricas de eficiencia | ❌ Ninguna cifra verificable | ✅ Estadísticas documentadas con fuentes |
 
 ---
 
-## ✅ Fact-Check
+## Recomendaciones
 
-| Affirmation | Vérifiée | Source |
-|-------------|----------|--------|
-| Auteur: Steven Ge, academic/technical writer | ✅ | Profil LinkedIn |
-| 14.6K followers | ✅ | Page LinkedIn |
-| Date: 2026-02-26, édité 2026-02-27 | ✅ | Métadonnées post |
-| 177 likes, 15 comments | ✅ | WebFetch direct |
-| Stack: Claude Code + GitHub + VS Code + Obsidian + Grammarly + Word | ✅ | Contenu du post |
-| Usage de CLAUDE.md pour writing specs | ✅ | WebFetch confirmé |
-| 3 outputs complétés (rapport, manuscrit, tutoriels) | ✅ | Post, sans dates/délais précis |
-| Aucun chiffre d'efficacité (%, x fois) | ✅ | Post dit "experimental", pas de benchmarks |
-| MCP/hooks/agents/custom commands utilisés | ❌ Non mentionnés | WebFetch confirme absence |
+**Acción: Integración condicional (puntuación 3 = cuando haya tiempo disponible)**
 
-**Corrections apportées:**
-- Score initial 2/5 → 3/5 après discovery du CLAUDE.md usage et re-analyse audience
-- Aucune hallucination de chiffres détectée — le post ne prétend pas à des gains d'efficacité quantifiés
+1. **Dónde documentar**: `guide/ultimate-guide.md` — sección "Real-World Use Cases" o "Workflows for Technical Writers"
+2. **Cómo integrar**: Mención del workflow como ejemplo de "docs-as-code" con Claude Code, insistiendo en el uso de CLAUDE.md para proyectos de escritura. No reproducir los 12 pasos en detalle (demasiado verboso) — síntesis en 4-5 principios clave con atribución y enlace
+3. **Ángulo de integración**: "Beyond Code: Using Claude Code for Technical Documentation" — para los devs que escriben (docs de producto, ADR, guías de arquitectura)
+4. **Prioridad**: Baja — brecha real pero audiencia secundaria para esta guía. Integrar en una próxima pasada sobre casos de uso no tradicionales
+
+**Lo que NO se debe hacer:**
+- No crear una sección dedicada a la escritura académica (fuera del alcance de la guía)
+- No presentar este workflow como aplicable a no desarrolladores (eso es rol de la Cowork Guide)
 
 ---
 
-## 🎯 Décision finale
+## Cuestionamiento (technical-writer)
 
-- **Score final**: 3/5
-- **Action**: Intégrer (priorité basse) — synthèse en 4-5 principes dans une section "docs-as-code" ou "beyond code workflows"
-- **Confiance**: Haute (fact-check complet, sources vérifiées, pas de chiffres non vérifiables)
-- **Audience cible dans le guide**: Développeurs qui produisent de la documentation technique, pas les academic writers en général
+**Puntuación inicial propuesta:** 2/5
+**Puntuación después del cuestionamiento:** 3/5 ⬆️
+
+**Puntos pasados por alto en la evaluación inicial:**
+
+1. **Uso de CLAUDE.md** — Elemento clave ignorado inicialmente. El autor usa CLAUDE.md para definir project goals, scope y writing specs. Es una feature específica del CLI de Claude Code, no reemplazable por Claude.ai
+2. **Sub-audiencia "devs que escriben"** — Los desarrolladores producen regularmente documentación técnica (ADR, API docs, whitepapers, runbooks). Este workflow les es directamente aplicable
+3. **Alineación Git + Markdown** — El workflow se alinea con la filosofía de la guía (Git workflows, control de versiones, CLI-first)
+4. **Error de puntuación comparativa** — La distinción "escritor académico ≠ audiencia de la guía" es cierta para el 90% del contenido, pero el workflow Git + CLAUDE.md trasciende esa categorización
+
+**Riesgos de no integrar:**
+- La guía pierde la sub-audiencia "tech documentation writers" (DevOps, Engineering leads, Architects)
+- Precedente: rechazar todo workflow relacionado con escritura sin analizar la aplicabilidad real para devs
+- Brecha: "docs-as-code con Claude Code" no está documentado en ninguna parte de la guía
+
+**Crítica directa:**
+> "Estás sustituyendo 'audiencia' por 'aplicabilidad'. Steven se dirige a escritores académicos, pero su workflow Git + Markdown + CLAUDE.md es directamente utilizable por devs que hacen documentación. La distinción es sutil pero real."
+
+---
+
+## Verificación de hechos
+
+| Afirmación | Verificada | Fuente |
+|------------|-----------|--------|
+| Autor: Steven Ge, escritor académico/técnico | ✅ | Perfil de LinkedIn |
+| 14.6K seguidores | ✅ | Página de LinkedIn |
+| Fecha: 2026-02-26, editado 2026-02-27 | ✅ | Metadatos de la publicación |
+| 177 likes, 15 comentarios | ✅ | WebFetch directo |
+| Stack: Claude Code + GitHub + VS Code + Obsidian + Grammarly + Word | ✅ | Contenido de la publicación |
+| Uso de CLAUDE.md para writing specs | ✅ | WebFetch confirmado |
+| 3 outputs completados (reporte, manuscrito, tutoriales) | ✅ | Publicación, sin fechas/plazos precisos |
+| Ninguna cifra de eficiencia (%, x veces) | ✅ | La publicación dice "experimental", sin benchmarks |
+| MCP/hooks/agents/custom commands utilizados | ❌ No mencionados | WebFetch confirma ausencia |
+
+**Correcciones aplicadas:**
+- Puntuación inicial 2/5 → 3/5 después de descubrir el uso de CLAUDE.md y re-análisis de audiencia
+- Ninguna alucinación de cifras detectada — la publicación no pretende ganancias de eficiencia cuantificadas
+
+---
+
+## Decisión final
+
+- **Puntuación final**: 3/5
+- **Acción**: Integrar (prioridad baja) — síntesis en 4-5 principios en una sección "docs-as-code" o "beyond code workflows"
+- **Confianza**: Alta (verificación de hechos completa, fuentes verificadas, sin cifras no verificables)
+- **Audiencia objetivo en la guía**: Desarrolladores que producen documentación técnica, no los escritores académicos en general

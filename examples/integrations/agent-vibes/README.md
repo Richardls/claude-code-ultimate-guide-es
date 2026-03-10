@@ -1,52 +1,52 @@
 ---
-title: "Agent Vibes TTS - Text-to-Speech for Claude Code"
-description: "Community MCP server adding text-to-speech capabilities to Claude Code"
+title: "Agent Vibes TTS - Texto a Voz para Claude Code"
+description: "Servidor MCP de la comunidad que agrega capacidades de texto a voz a Claude Code"
 tags: [mcp, integration, plugin]
 ---
 
-# Agent Vibes TTS - Text-to-Speech for Claude Code
+# Agent Vibes TTS - Texto a Voz para Claude Code
 
-**Status**: Community MCP Server (optional)
-**Version**: 3.0.0
-**Maintainer**: [Paul Preibisch](https://github.com/paulpreibisch/AgentVibes)
-**License**: Apache 2.0
-
----
-
-## Quick Decision Matrix
-
-Should you install Agent Vibes? Use this matrix:
-
-| Use Case | Recommendation | Reason |
-|----------|----------------|--------|
-| Code reviews (listen while multitasking) | ⭐️⭐️⭐️⭐️⭐️ | Audio narration frees your eyes |
-| Long debugging sessions | ⭐️⭐️⭐️⭐️ | Audio notifications keep you informed |
-| Focus-intensive work | ⚠️ Can be distracting | Consider mute during deep work |
-| Offline TTS (no internet) | ✅ Perfect fit | Piper TTS is 100% offline |
-| Premium voice quality | ❌ Use ElevenLabs | Agent Vibes = free, good quality |
-| French language | ⭐️⭐️⭐️⭐️ | 4 FR voices (128 speakers) |
-| English language | ⭐️⭐️⭐️⭐️⭐️ | 12 EN voices (high quality) |
+**Estado**: Servidor MCP de la Comunidad (opcional)
+**Versión**: 3.0.0
+**Mantenedor**: [Paul Preibisch](https://github.com/paulpreibisch/AgentVibes)
+**Licencia**: Apache 2.0
 
 ---
 
-## 30-Second Overview
+## Matriz de Decisión Rápida
 
-Agent Vibes adds **audible narration** to Claude Code responses using:
+¿Deberías instalar Agent Vibes? Usa esta matriz:
 
-- **15 voices** (12 English, 4 French including 124 speakers)
-- **100% free** (Piper TTS + macOS Say)
-- **100% offline** (no cloud dependency)
-- **18-minute installation** (5 phases with checkpoints)
-- **34 slash commands** for voice control
-
-**Installation**: [Complete Guide](./installation.md) | [Quick Workflow](../../../guide/workflows/tts-setup.md)
-**Usage**: [Voice Catalog](./voice-catalog.md) | [Troubleshooting](./troubleshooting.md)
+| Caso de Uso | Recomendación | Razón |
+|-------------|---------------|-------|
+| Revisiones de código (escuchar mientras haces multitarea) | ⭐️⭐️⭐️⭐️⭐️ | La narración de audio libera tus ojos |
+| Sesiones largas de depuración | ⭐️⭐️⭐️⭐️ | Las notificaciones de audio te mantienen informado |
+| Trabajo de concentración intensa | ⚠️ Puede distraer | Considera silenciar durante trabajo profundo |
+| TTS offline (sin internet) | ✅ Ajuste perfecto | Piper TTS es 100% offline |
+| Calidad de voz premium | ❌ Usa ElevenLabs | Agent Vibes = gratis, buena calidad |
+| Idioma francés | ⭐️⭐️⭐️⭐️ | 4 voces FR (128 hablantes) |
+| Idioma inglés | ⭐️⭐️⭐️⭐️⭐️ | 12 voces EN (alta calidad) |
 
 ---
 
-## How It Works
+## Resumen en 30 Segundos
 
-### Architecture
+Agent Vibes agrega **narración audible** a las respuestas de Claude Code usando:
+
+- **15 voces** (12 en inglés, 4 en francés incluyendo 124 hablantes)
+- **100% gratis** (Piper TTS + macOS Say)
+- **100% offline** (sin dependencia de la nube)
+- **18 minutos de instalación** (5 fases con puntos de control)
+- **34 slash commands** para control de voz
+
+**Instalación**: [Guía Completa](./installation.md) | [Flujo de Trabajo Rápido](../../../guide/workflows/tts-setup.md)
+**Uso**: [Catálogo de Voces](./voice-catalog.md) | [Solución de Problemas](./troubleshooting.md)
+
+---
+
+## Cómo Funciona
+
+### Arquitectura
 
 ```
 Claude Code Response
@@ -69,91 +69,91 @@ Claude Code Response
 [Audio Output] → afplay (macOS) / speaker
 ```
 
-**Performance (M1 Mac)**:
-- Audio generation: ~200ms
-- Total latency: ~280ms (generation + effects + playback)
-- RAM usage: ~50MB
-- CPU: ~80% burst (200ms), then idle
+**Rendimiento (M1 Mac)**:
+- Generación de audio: ~200ms
+- Latencia total: ~280ms (generación + efectos + reproducción)
+- Uso de RAM: ~50MB
+- CPU: ~80% pico (200ms), luego inactivo
 
 ---
 
-## Quick Start (5 Minutes)
+## Inicio Rápido (5 Minutos)
 
-### Prerequisites
+### Prerrequisitos
 
-- macOS with Homebrew
-- Bash 5.x (Agent Vibes will help install)
-- Node.js 16+ (for installation)
+- macOS con Homebrew
+- Bash 5.x (Agent Vibes ayudará a instalar)
+- Node.js 16+ (para la instalación)
 
-### Installation
+### Instalación
 
 ```bash
-# 1. Install Agent Vibes (interactive, 4 pages)
+# 1. Instalar Agent Vibes (interactivo, 4 páginas)
 npx agentvibes install
 
-# 2. Choose Piper TTS provider (recommended)
-# Select: Piper > fr_FR-tom-medium > Light reverb > Low verbosity
+# 2. Elige el proveedor Piper TTS (recomendado)
+# Selecciona: Piper > fr_FR-tom-medium > Light reverb > Low verbosity
 
-# 3. Verify installation
+# 3. Verifica la instalación
 ls -la .claude/hooks/play-tts.sh
 ls -la ~/.claude/piper-voices/
 ```
 
-**Stuck?** See [Full Installation Guide](./installation.md) or [Troubleshooting](./troubleshooting.md)
+**¿Trabado?** Consulta la [Guía de Instalación Completa](./installation.md) o [Solución de Problemas](./troubleshooting.md)
 
-### First Test
+### Primera Prueba
 
 ```bash
-# Launch Claude Code
+# Inicia Claude Code
 claude
 
-# In Claude, test TTS
+# En Claude, prueba TTS
 /agent-vibes:whoami
 /agent-vibes:list
 > "Say hello in French"
 ```
 
-You should hear audio narration!
+¡Deberías escuchar narración de audio!
 
 ---
 
-## Activation & Deactivation
+## Activación y Desactivación
 
-### Quick Mute/Unmute
-
-```bash
-# In Claude Code
-/agent-vibes:mute      # Mute (persists across sessions)
-/agent-vibes:unmute    # Unmute
-
-# Or manually
-touch .claude/agentvibes-muted      # Project mute
-touch ~/.agentvibes-muted           # Global mute
-rm .claude/agentvibes-muted         # Project unmute
-```
-
-### Mute Hierarchy
-
-```
-Priority 1: .claude/agentvibes-unmuted  (project override)
-Priority 2: .claude/agentvibes-muted    (project mute)
-Priority 3: ~/.agentvibes-muted         (global mute)
-Priority 4: Active by default
-```
-
-**Example**: Mute globally, unmute specific project:
-```bash
-touch ~/.agentvibes-muted                 # All projects muted
-touch .claude/agentvibes-unmuted          # This project unmuted
-```
-
-### Complete Uninstall
+### Silenciar/Activar Rápido
 
 ```bash
-# Automated uninstall
+# En Claude Code
+/agent-vibes:mute      # Silenciar (persiste entre sesiones)
+/agent-vibes:unmute    # Activar
+
+# O manualmente
+touch .claude/agentvibes-muted      # Silenciar proyecto
+touch ~/.agentvibes-muted           # Silenciar global
+rm .claude/agentvibes-muted         # Activar proyecto
+```
+
+### Jerarquía de Silenciamiento
+
+```
+Prioridad 1: .claude/agentvibes-unmuted  (override de proyecto)
+Prioridad 2: .claude/agentvibes-muted    (silenciar proyecto)
+Prioridad 3: ~/.agentvibes-muted         (silenciar global)
+Prioridad 4: Activo por defecto
+```
+
+**Ejemplo**: Silenciar globalmente, activar un proyecto específico:
+```bash
+touch ~/.agentvibes-muted                 # Todos los proyectos silenciados
+touch .claude/agentvibes-unmuted          # Este proyecto activado
+```
+
+### Desinstalación Completa
+
+```bash
+# Desinstalación automática
 npx agentvibes uninstall --yes
 
-# Manual cleanup (if needed)
+# Limpieza manual (si es necesario)
 rm -rf .claude/hooks/*vibes*
 rm -rf .claude/commands/agent-vibes/
 rm -rf .claude/audio/
@@ -163,132 +163,132 @@ pipx uninstall piper-tts
 
 ---
 
-## Essential Commands
+## Comandos Esenciales
 
-### Provider Management
-
-```bash
-/agent-vibes:provider list              # List available providers
-/agent-vibes:provider switch piper      # Switch to Piper TTS
-/agent-vibes:provider switch macos      # Switch to macOS Say
-/agent-vibes:provider info              # Current provider details
-```
-
-### Voice Management
+### Gestión de Proveedores
 
 ```bash
-/agent-vibes:list                       # List all voices
-/agent-vibes:list first 5               # Show first 5 voices
-/agent-vibes:switch fr_FR-tom-medium    # Switch to French male voice
-/agent-vibes:whoami                     # Current voice & provider
-/agent-vibes:preview                    # Preview first 3 voices
-/agent-vibes:sample fr_FR-tom-medium    # Test specific voice
+/agent-vibes:provider list              # Listar proveedores disponibles
+/agent-vibes:provider switch piper      # Cambiar a Piper TTS
+/agent-vibes:provider switch macos      # Cambiar a macOS Say
+/agent-vibes:provider info              # Detalles del proveedor actual
 ```
 
-### Audio Control
+### Gestión de Voces
 
 ```bash
-/agent-vibes:mute                       # Mute all TTS
-/agent-vibes:unmute                     # Unmute TTS
-/agent-vibes:replay                     # Replay last audio
-/agent-vibes:replay 2                   # Replay second-to-last
-/agent-vibes:verbosity low              # Speak less (recommended)
-/agent-vibes:verbosity medium           # Speak more
+/agent-vibes:list                       # Listar todas las voces
+/agent-vibes:list first 5               # Mostrar las primeras 5 voces
+/agent-vibes:switch fr_FR-tom-medium    # Cambiar a voz masculina francesa
+/agent-vibes:whoami                     # Voz y proveedor actuales
+/agent-vibes:preview                    # Vista previa de las primeras 3 voces
+/agent-vibes:sample fr_FR-tom-medium    # Probar voz específica
 ```
 
-### Effects & Personalization
+### Control de Audio
 
 ```bash
-/agent-vibes:effects reverb light       # Add light reverb
-/agent-vibes:effects off                # Disable all effects
-/agent-vibes:background-music on        # Enable background music
-/agent-vibes:background-music off       # Disable background music
-/agent-vibes:personality sarcastic      # Change personality
-/agent-vibes:personality professional   # Professional mode
+/agent-vibes:mute                       # Silenciar todo el TTS
+/agent-vibes:unmute                     # Activar TTS
+/agent-vibes:replay                     # Reproducir último audio
+/agent-vibes:replay 2                   # Reproducir penúltimo
+/agent-vibes:verbosity low              # Hablar menos (recomendado)
+/agent-vibes:verbosity medium           # Hablar más
 ```
 
-### Utility Commands
+### Efectos y Personalización
 
 ```bash
-/agent-vibes:hide                       # Hide all 34 commands
-/agent-vibes:show                       # Show commands again
-/agent-vibes:version                    # Agent Vibes version
-/agent-vibes:update                     # Update Agent Vibes
+/agent-vibes:effects reverb light       # Agregar reverberación ligera
+/agent-vibes:effects off                # Deshabilitar todos los efectos
+/agent-vibes:background-music on        # Habilitar música de fondo
+/agent-vibes:background-music off       # Deshabilitar música de fondo
+/agent-vibes:personality sarcastic      # Cambiar personalidad
+/agent-vibes:personality professional   # Modo profesional
 ```
 
-**Full command reference**: 34 commands available. Use `/agent-vibes:hide` if they clutter your command palette.
+### Comandos de Utilidad
+
+```bash
+/agent-vibes:hide                       # Ocultar los 34 comandos
+/agent-vibes:show                       # Mostrar comandos de nuevo
+/agent-vibes:version                    # Versión de Agent Vibes
+/agent-vibes:update                     # Actualizar Agent Vibes
+```
+
+**Referencia completa de comandos**: 34 comandos disponibles. Usa `/agent-vibes:hide` si saturan tu paleta de comandos.
 
 ---
 
-## Voice Catalog Quick Reference
+## Referencia Rápida del Catálogo de Voces
 
-### French Voices (4 models, 128 speakers)
+### Voces en Francés (4 modelos, 128 hablantes)
 
-| Voice | Gender | Quality | Speakers | Use Case |
-|-------|--------|---------|----------|----------|
-| **fr_FR-tom-medium** | Male | Medium | 1 | ⭐️⭐️⭐️⭐️⭐️ Best FR male |
-| fr_FR-siwis-medium | Female | Medium | 1 | Clear, natural |
-| fr_FR-upmc-medium | Neutral | Medium | 1 | Multi-purpose |
-| **fr_FR-mls-medium** | Mixed | Medium | 124 | ⭐️⭐️⭐️⭐️⭐️ Maximum variety |
+| Voz | Género | Calidad | Hablantes | Caso de Uso |
+|-----|--------|---------|-----------|-------------|
+| **fr_FR-tom-medium** | Masculino | Media | 1 | ⭐️⭐️⭐️⭐️⭐️ Mejor FR masculino |
+| fr_FR-siwis-medium | Femenino | Media | 1 | Clara, natural |
+| fr_FR-upmc-medium | Neutro | Media | 1 | Multipropósito |
+| **fr_FR-mls-medium** | Mixto | Media | 124 | ⭐️⭐️⭐️⭐️⭐️ Máxima variedad |
 
-**Multi-speakers**: `fr_FR-mls-medium` has 124 different voices (49 female, 75 male). Use `-s 0-123` flag to select specific speaker.
+**Multi-hablantes**: `fr_FR-mls-medium` tiene 124 voces diferentes (49 femeninas, 75 masculinas). Usa el flag `-s 0-123` para seleccionar un hablante específico.
 
-### English Voices (12 models)
+### Voces en Inglés (12 modelos)
 
-| Voice | Gender | Quality | Character |
-|-------|--------|---------|-----------|
-| **en_US-ryan-high** | Male | High | ⭐️⭐️⭐️⭐️⭐️ Professional |
-| en_US-amy-medium | Female | Medium | Warm, natural |
-| en_US-lessac-medium | Male | Medium | Authoritative |
-| en_US-libritts-high | Mixed | High | Very natural |
-| ... | ... | ... | 8 more voices |
+| Voz | Género | Calidad | Carácter |
+|-----|--------|---------|----------|
+| **en_US-ryan-high** | Masculino | Alta | ⭐️⭐️⭐️⭐️⭐️ Profesional |
+| en_US-amy-medium | Femenino | Media | Cálida, natural |
+| en_US-lessac-medium | Masculino | Media | Con autoridad |
+| en_US-libritts-high | Mixto | Alta | Muy natural |
+| ... | ... | ... | 8 voces más |
 
-**Full catalog with audio samples**: [Voice Catalog](./voice-catalog.md)
+**Catálogo completo con muestras de audio**: [Catálogo de Voces](./voice-catalog.md)
 
 ---
 
-## Common Use Cases
+## Casos de Uso Comunes
 
-### 1. Listen During Code Reviews
+### 1. Escuchar Durante Revisiones de Código
 
 ```bash
-# Enable TTS with low verbosity
+# Habilitar TTS con baja verbosidad
 /agent-vibes:verbosity low
 
-# Work on other tasks while listening to Claude's analysis
+# Trabaja en otras tareas mientras escuchas el análisis de Claude
 > "Review the authentication middleware for security issues"
 ```
 
-### 2. Audio Notifications for Long Tasks
+### 2. Notificaciones de Audio para Tareas Largas
 
 ```bash
-# Run long test suite, get notified when done
+# Ejecutar suite de pruebas larga, recibir notificación al terminar
 > "Run the full test suite and report failures"
-# → Audio alert when tests complete
+# → Alerta de audio cuando las pruebas terminen
 ```
 
-### 3. Language Learning Mode
+### 3. Modo de Aprendizaje de Idiomas
 
 ```bash
-# Enable dual-language TTS
+# Habilitar TTS en dos idiomas
 /agent-vibes:learn on
 /agent-vibes:target es_ES
 /agent-vibes:target-voice es_ES-davefx-medium
 
-# Responses spoken in both English and Spanish
+# Las respuestas se hablan en inglés y español
 > "Explain dependency injection"
 ```
 
-### 4. Custom Hooks (Errors Only)
+### 4. Hooks Personalizados (Solo Errores)
 
 ```bash
-# Create selective TTS hook
+# Crear hook de TTS selectivo
 cat > .claude/hooks/speak-errors-only.sh << 'EOF'
 #!/opt/homebrew/bin/bash
 INPUT=$(cat)
 BODY=$(echo "$INPUT" | jq -r '.notification.body // empty')
 
-# Speak only if contains "error" or "failed"
+# Hablar solo si contiene "error" o "failed"
 if [[ "$BODY" =~ (error|failed|Error|Failed) ]]; then
   ~/.claude/hooks/play-tts.sh "$BODY"
 fi
@@ -300,70 +300,70 @@ chmod +x .claude/hooks/speak-errors-only.sh
 
 ---
 
-## Performance Tips
+## Tips de Rendimiento
 
-### Reduce Latency
+### Reducir Latencia
 
 ```bash
-# Use low-quality voice (faster generation)
-/agent-vibes:switch fr_FR-siwis-low  # If available
+# Usar voz de baja calidad (generación más rápida)
+/agent-vibes:switch fr_FR-siwis-low  # Si está disponible
 
-# Disable effects
+# Deshabilitar efectos
 /agent-vibes:effects off
 
-# Disable background music
+# Deshabilitar música de fondo
 /agent-vibes:background-music off
 
-# Result: ~150ms latency instead of ~280ms
+# Resultado: ~150ms de latencia en lugar de ~280ms
 ```
 
-### Optimize for Battery
+### Optimizar para Batería
 
 ```bash
-# macOS Say (instant, no CPU burst)
+# macOS Say (instantáneo, sin pico de CPU)
 /agent-vibes:provider switch macos
 
-# Trade-off: Lower quality, but 0ms generation time
+# Compensación: Menor calidad, pero 0ms de tiempo de generación
 ```
 
-### Reduce Distraction
+### Reducir Distracción
 
 ```bash
-# Minimum verbosity
+# Verbosidad mínima
 /agent-vibes:verbosity low
 
-# Professional personality (less chatty)
+# Personalidad profesional (menos conversador)
 /agent-vibes:personality professional
 
-# Or mute during focus work
+# O silenciar durante trabajo de concentración
 /agent-vibes:mute
 ```
 
 ---
 
-## Troubleshooting
+## Solución de Problemas
 
-### No Audio
+### Sin Audio
 
 ```bash
-# 1. Check mute status
+# 1. Verificar estado de silenciamiento
 ls -la .claude/agentvibes-muted ~/.agentvibes-muted
 
-# 2. Verify provider
+# 2. Verificar proveedor
 cat .claude/tts-provider.txt
 
-# 3. Test Piper manually
+# 3. Probar Piper manualmente
 echo "Test" | piper -m ~/.claude/piper-voices/fr_FR-tom-medium.onnx \
   --output-file /tmp/test.wav && afplay /tmp/test.wav
 ```
 
-**Solution**: See [Troubleshooting Guide](./troubleshooting.md) for detailed diagnostics.
+**Solución**: Consulta la [Guía de Solución de Problemas](./troubleshooting.md) para diagnósticos detallados.
 
-### Voice Sounds Robotic
+### La Voz Suena Robótica
 
-**Solution**: Switch to high-quality model:
+**Solución**: Cambia a un modelo de alta calidad:
 ```bash
-# Download high-quality voice
+# Descargar voz de alta calidad
 cd ~/.claude/piper-voices
 curl -L -o fr_FR-siwis-high.onnx \
   "https://huggingface.co/rhasspy/piper-voices/resolve/main/fr/fr_FR/siwis/high/fr_FR-siwis-high.onnx"
@@ -371,60 +371,60 @@ curl -L -o fr_FR-siwis-high.onnx \
 /agent-vibes:switch fr_FR-siwis-high
 ```
 
-### 34 Commands Clutter Command Palette
+### Los 34 Comandos Saturan la Paleta de Comandos
 
-**Solution**: Hide them:
+**Solución**: Ocúltalos:
 ```bash
 /agent-vibes:hide
 
-# Unhide later if needed
+# Muéstralos después si los necesitas
 /agent-vibes:show
 ```
 
-**More issues?** Check [Troubleshooting Guide](./troubleshooting.md)
+**¿Más problemas?** Consulta la [Guía de Solución de Problemas](./troubleshooting.md)
 
 ---
 
-## Configuration Files
+## Archivos de Configuración
 
-| File | Purpose | Format |
-|------|---------|--------|
-| `.claude/tts-provider.txt` | Active provider | `piper` or `macos` or `termux` |
-| `.claude/tts-voice.txt` | Active voice | `fr_FR-tom-medium` |
-| `.claude/agentvibes-muted` | Project mute status | Existence = muted |
-| `~/.agentvibes-muted` | Global mute status | Existence = muted |
-| `.claude/config/audio-effects.cfg` | Audio effects config | Key=Value format |
-| `~/.claude/piper-voices/*.onnx` | Voice models | Neural network models |
-
----
-
-## Related Documentation
-
-- **[Installation Guide](./installation.md)** - Complete 18-minute setup procedure
-- **[Voice Catalog](./voice-catalog.md)** - All 15 voices with audio samples
-- **[Troubleshooting](./troubleshooting.md)** - Common issues and solutions
-- **[TTS Setup Workflow](../../../guide/workflows/tts-setup.md)** - Step-by-step installation
-- **[AI Ecosystem](../../../guide/ai-ecosystem.md#47-voice-interfaces)** - TTS in AI context
+| Archivo | Propósito | Formato |
+|---------|-----------|---------|
+| `.claude/tts-provider.txt` | Proveedor activo | `piper` o `macos` o `termux` |
+| `.claude/tts-voice.txt` | Voz activa | `fr_FR-tom-medium` |
+| `.claude/agentvibes-muted` | Estado de silenciamiento del proyecto | Existencia = silenciado |
+| `~/.agentvibes-muted` | Estado de silenciamiento global | Existencia = silenciado |
+| `.claude/config/audio-effects.cfg` | Configuración de efectos de audio | Formato Key=Value |
+| `~/.claude/piper-voices/*.onnx` | Modelos de voz | Modelos de red neuronal |
 
 ---
 
-## Resources
+## Documentación Relacionada
+
+- **[Guía de Instalación](./installation.md)** - Procedimiento completo de configuración en 18 minutos
+- **[Catálogo de Voces](./voice-catalog.md)** - Las 15 voces con muestras de audio
+- **[Solución de Problemas](./troubleshooting.md)** - Problemas comunes y soluciones
+- **[Flujo de Trabajo de Configuración TTS](../../../guide/workflows/tts-setup.md)** - Instalación paso a paso
+- **[Ecosistema de IA](../../../guide/ai-ecosystem.md#47-voice-interfaces)** - TTS en el contexto de IA
+
+---
+
+## Recursos
 
 - **GitHub**: https://github.com/paulpreibisch/AgentVibes
-- **Website**: https://agentvibes.org
-- **Demo Video**: https://youtu.be/ngLiA_KQtTA
+- **Sitio Web**: https://agentvibes.org
+- **Video Demo**: https://youtu.be/ngLiA_KQtTA
 - **Piper Voices**: https://huggingface.co/rhasspy/piper-voices
-- **Piper Samples**: https://rhasspy.github.io/piper-samples/
+- **Muestras de Piper**: https://rhasspy.github.io/piper-samples/
 
 ---
 
-## Contributing
+## Contribuciones
 
-Agent Vibes is a community project. Report issues or contribute:
+Agent Vibes es un proyecto de la comunidad. Reporta problemas o contribuye:
 - **Issues**: https://github.com/paulpreibisch/AgentVibes/issues
-- **License**: Apache 2.0
+- **Licencia**: Apache 2.0
 
 ---
 
-*Integration guide maintained by [Claude Code Ultimate Guide](https://github.com/FlorianBruniaux/claude-code-ultimate-guide)*
-*Last updated: 2026-01-22 | Agent Vibes v3.0.0 | Piper TTS v1.3.0*
+*Guía de integración mantenida por [Claude Code Ultimate Guide](https://github.com/FlorianBruniaux/claude-code-ultimate-guide)*
+*Última actualización: 2026-01-22 | Agent Vibes v3.0.0 | Piper TTS v1.3.0*

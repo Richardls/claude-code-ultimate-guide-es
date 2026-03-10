@@ -1,43 +1,43 @@
 ---
-title: "Claude Code — Context & Sessions Diagrams"
-description: "Context zones, memory hierarchy, session management, and fresh context patterns"
-tags: [context, sessions, memory, optimization]
+title: "Claude Code — Diagramas de Contexto y Sesiones"
+description: "Zonas de contexto, jerarquía de memoria, gestión de sesiones y patrones de contexto fresco"
+tags: [contexto, sesiones, memoria, optimización]
 ---
 
-# Context & Sessions
+# Contexto y Sesiones
 
-How Claude Code manages context, memory, and sessions across your work.
+Cómo Claude Code gestiona el contexto, la memoria y las sesiones a lo largo de tu trabajo.
 
 ---
 
-### Context Management Zones
+### Zonas de Gestión de Contexto
 
-Your context window has 4 distinct zones, each requiring different strategies. Knowing which zone you're in prevents context bloat and maintains response quality throughout long sessions.
+Tu ventana de contexto tiene 4 zonas distintas, cada una requiriendo estrategias diferentes. Saber en qué zona estás previene la sobrecarga de contexto y mantiene la calidad de las respuestas durante sesiones largas.
 
 ```mermaid
 flowchart LR
-    subgraph GREEN["🟢 0–50% — Comfortable"]
-        G1(Full capabilities<br/>available)
-        G2(All tools active)
-        G3(Rich responses)
+    subgraph GREEN["🟢 0–50% — Cómodo"]
+        G1(Capacidades completas<br/>disponibles)
+        G2(Todas las herramientas activas)
+        G3(Respuestas enriquecidas)
     end
 
     subgraph BLUE["🔵 50–75% — Normal"]
-        B1(Monitor usage)
-        B2(Consider /compact<br/>for old threads)
-        B3(Normal operation)
+        B1(Monitorear uso)
+        B2(Considerar /compact<br/>para hilos antiguos)
+        B3(Operación normal)
     end
 
-    subgraph ORANGE["🟠 75–85% — Caution"]
-        O1(Suggest /compact<br/>proactively)
-        O2(Reduce verbosity)
-        O3(Defer non-critical<br/>operations)
+    subgraph ORANGE["🟠 75–85% — Precaución"]
+        O1(Sugerir /compact<br/>proactivamente)
+        O2(Reducir verbosidad)
+        O3(Posponer operaciones<br/>no críticas)
     end
 
-    subgraph RED["🔴 85–100% — Critical"]
-        R1(Auto-compact<br/>triggered at 80%)
-        R2(Essential ops only)
-        R3(Start new session<br/>for new tasks)
+    subgraph RED["🔴 85–100% — Crítico"]
+        R1(Auto-compact<br/>se activa al 80%)
+        R2(Solo operaciones esenciales)
+        R3(Iniciar nueva sesión<br/>para nuevas tareas)
     end
 
     GREEN --> BLUE --> ORANGE --> RED
@@ -70,41 +70,41 @@ flowchart LR
 ```
 
 <details>
-<summary>ASCII version</summary>
+<summary>Versión ASCII</summary>
 
 ```
 0%──────50%──────75%──85%──100%
-│  Green  │  Blue  │ Orange│ Red│
-│ Full    │ Normal │Suggest│Auto│
-│ access  │Monitor │compact│cmp │
-│         │        │Reduce │Ess.│
-│         │        │verbos.│only│
+│  Verde  │  Azul  │Naranja│Rojo│
+│ Acceso  │ Normal │Sugerir│Auto│
+│ completo│Monitor.│compact│cmp │
+│         │        │Reducir│Esen│
+│         │        │verbos.│cial│
 ```
 
 </details>
 
-> **Source**: [Context Management](../ultimate-guide.md#context-management) — Line ~1335
+> **Fuente**: [Gestión de Contexto](../ultimate-guide.md#context-management) — Línea ~1335
 
 ---
 
-### Memory Hierarchy — 6 Types
+### Jerarquía de Memoria — 6 Tipos
 
-Claude Code has 6 distinct memory types with different scopes and persistence. Knowing which memory type to use for each piece of information is key to effective sessions.
+Claude Code tiene 6 tipos distintos de memoria con diferentes alcances y persistencia. Saber qué tipo de memoria usar para cada dato es clave para sesiones efectivas.
 
 ```mermaid
 flowchart TD
-    A["🌍 Global CLAUDE.md<br/>~/.claude/CLAUDE.md"] --> B["📁 Project CLAUDE.md<br/>/project-root/CLAUDE.md"]
-    B --> C["📂 Subdirectory CLAUDE.md<br/>/src/CLAUDE.md, /tests/CLAUDE.md"]
-    C --> AM["🧠 Auto-Memory Native<br/>~/.claude/projects/*/memory/MEMORY.md<br/>v2.1.59+"]
-    AM --> D["💬 In-Conversation Context<br/>Messages + tool results this session"]
-    D --> E["⚡ Ephemeral State<br/>MCP server state, tool cache"]
+    A["🌍 CLAUDE.md Global<br/>~/.claude/CLAUDE.md"] --> B["📁 CLAUDE.md del Proyecto<br/>/project-root/CLAUDE.md"]
+    B --> C["📂 CLAUDE.md de Subdirectorio<br/>/src/CLAUDE.md, /tests/CLAUDE.md"]
+    C --> AM["🧠 Auto-Memory Nativa<br/>~/.claude/projects/*/memory/MEMORY.md<br/>v2.1.59+"]
+    AM --> D["💬 Contexto en Conversación<br/>Mensajes + resultados de herramientas de esta sesión"]
+    D --> E["⚡ Estado Efímero<br/>Estado del servidor MCP, caché de herramientas"]
 
-    A1["Scope: ALL projects<br/>Persists: Always<br/>Use: Global prefs, API keys"] --> A
-    B1["Scope: This project<br/>Persists: Always<br/>Use: Project conventions"] --> B
-    C1["Scope: This directory<br/>Persists: Always<br/>Use: Module-specific rules"] --> C
-    AM1["Scope: Per project<br/>Persists: Cross-session<br/>Use: Auto-saved memories, /memory"] --> AM
-    D1["Scope: This session<br/>Persists: Session only<br/>Use: Task context"] --> D
-    E1["Scope: This session<br/>Persists: Session only<br/>Use: Computed results"] --> E
+    A1["Alcance: TODOS los proyectos<br/>Persiste: Siempre<br/>Uso: Preferencias globales, API keys"] --> A
+    B1["Alcance: Este proyecto<br/>Persiste: Siempre<br/>Uso: Convenciones del proyecto"] --> B
+    C1["Alcance: Este directorio<br/>Persiste: Siempre<br/>Uso: Reglas específicas del módulo"] --> C
+    AM1["Alcance: Por proyecto<br/>Persiste: Entre sesiones<br/>Uso: Memorias auto-guardadas, /memory"] --> AM
+    D1["Alcance: Esta sesión<br/>Persiste: Solo la sesión<br/>Uso: Contexto de la tarea"] --> D
+    E1["Alcance: Esta sesión<br/>Persiste: Solo la sesión<br/>Uso: Resultados calculados"] --> E
 
     style A fill:#E87E2F,color:#fff
     style B fill:#6DB3F2,color:#fff
@@ -134,102 +134,102 @@ flowchart TD
 ```
 
 <details>
-<summary>ASCII version</summary>
+<summary>Versión ASCII</summary>
 
 ```
-PERMANENT ──────────────────────────────── SESSION ONLY
+PERMANENTE ──────────────────────────────── SOLO SESIÓN
 
-~/.claude/CLAUDE.md              In-conversation context
+~/.claude/CLAUDE.md              Contexto en conversación
       │                                      │
-/project/CLAUDE.md               Ephemeral MCP state
+/project/CLAUDE.md               Estado efímero MCP
       │
 /subdir/CLAUDE.md
       │
-Auto-Memory (MEMORY.md)  ← cross-session, per project
+Auto-Memory (MEMORY.md)  ← entre sesiones, por proyecto
 
-Higher = broader scope, always persists
-Lower = narrower scope, survives restarts
-Auto-Memory = persists cross-session, scoped per project
+Superior = alcance más amplio, persiste siempre
+Inferior = alcance más estrecho, sobrevive reinicios
+Auto-Memory = persiste entre sesiones, por proyecto
 ```
 
 </details>
 
-> **Source**: [Memory System](../ultimate-guide.md#memory-system) — Line ~3160 & ~3986 | Auto-Memory: v2.1.59+ (v3.30.0)
+> **Fuente**: [Sistema de Memoria](../ultimate-guide.md#memory-system) — Línea ~3160 y ~3986 | Auto-Memory: v2.1.59+ (v3.30.0)
 
 ---
 
-### Session Continuity — Saving and Resuming State
+### Continuidad de Sesión — Guardar y Reanudar Estado
 
-Sessions don't automatically persist context between terminals. This diagram shows how to save state and resume it in a new session or terminal, enabling async workflows.
+Las sesiones no persisten automáticamente el contexto entre terminales. Este diagrama muestra cómo guardar el estado y reanudarlo en una nueva sesión o terminal, habilitando flujos de trabajo asíncronos.
 
 ```mermaid
 sequenceDiagram
-    participant U as User
+    participant U as Usuario
     participant CC as Claude Code
     participant CM as CLAUDE.md
-    participant NI as New Session
+    participant NI as Nueva Sesión
 
-    U->>CC: Work on feature X
-    CC->>CC: Executes tasks, tools
-    U->>CC: Save progress to CLAUDE.md
-    CC->>CM: Write: task status, decisions, next steps
-    Note over CM: Persists after session ends
+    U->>CC: Trabajar en la funcionalidad X
+    CC->>CC: Ejecuta tareas, herramientas
+    U->>CC: Guardar progreso en CLAUDE.md
+    CC->>CM: Escribe: estado de la tarea, decisiones, próximos pasos
+    Note over CM: Persiste después de que la sesión termina
 
-    U->>NI: Open new terminal
-    U->>NI: claude (new session)
-    NI->>CM: Auto-loads CLAUDE.md
-    CM->>NI: Injects: saved context
-    NI->>U: Ready — context restored ✓
+    U->>NI: Abrir nueva terminal
+    U->>NI: claude (nueva sesión)
+    NI->>CM: Carga automática de CLAUDE.md
+    CM->>NI: Inyecta: contexto guardado
+    NI->>U: Listo — contexto restaurado ✓
 
-    Note over CC,NI: Conversation history NOT restored<br/>Only CLAUDE.md content persists
+    Note over CC,NI: El historial de conversación NO se restaura<br/>Solo el contenido de CLAUDE.md persiste
 ```
 
 <details>
-<summary>ASCII version</summary>
+<summary>Versión ASCII</summary>
 
 ```
-Session 1                    CLAUDE.md         Session 2
+Sesión 1                     CLAUDE.md         Sesión 2
 ─────────                    ─────────         ─────────
-Work on task                    │               Open terminal
+Trabajar en tarea                │               Abrir terminal
      │                          │                    │
-Save progress ──────────────► Write             Load CLAUDE.md
-                             status,           ◄── Auto-injected
-                             decisions,
-                             next steps
+Guardar progreso ──────────► Escribe            Cargar CLAUDE.md
+                             estado,           ◄── Auto-inyectado
+                             decisiones,
+                             próximos pasos
 ```
 
 </details>
 
-> **Source**: [Session Management](../ultimate-guide.md#session-management) — Line ~9477
+> **Fuente**: [Gestión de Sesiones](../ultimate-guide.md#session-management) — Línea ~9477
 
 ---
 
-### Fresh Context Anti-Pattern vs. Best Practice
+### Anti-Patrón de Contexto Fresco vs. Mejor Práctica
 
-Long sessions accumulate noise that degrades response quality. This diagram shows the degradation pattern and the recommended "focused sessions" approach that maintains performance.
+Las sesiones largas acumulan ruido que degrada la calidad de las respuestas. Este diagrama muestra el patrón de degradación y el enfoque recomendado de "sesiones enfocadas" que mantiene el rendimiento.
 
 ```mermaid
 flowchart TD
-    subgraph BAD["❌ Anti-Pattern: Monolith Session"]
-        B1([Start big session]) --> B2(Add task A)
-        B2 --> B3(Add task B)
-        B3 --> B4(Add task C)
-        B4 --> B5{Context bloated<br/>>75%}
-        B5 --> B6(Response quality<br/>degrades)
-        B6 --> B7(Force-restart<br/>loses all context)
+    subgraph BAD["❌ Anti-Patrón: Sesión Monolítica"]
+        B1([Iniciar sesión grande]) --> B2(Agregar tarea A)
+        B2 --> B3(Agregar tarea B)
+        B3 --> B4(Agregar tarea C)
+        B4 --> B5{Contexto inflado<br/>>75%}
+        B5 --> B6(La calidad de respuesta<br/>se degrada)
+        B6 --> B7(Reinicio forzado<br/>pierde todo el contexto)
         style B1 fill:#E85D5D,color:#fff
         style B5 fill:#E85D5D,color:#fff
         style B6 fill:#E85D5D,color:#fff
         style B7 fill:#E85D5D,color:#fff
     end
 
-    subgraph GOOD["✅ Best Practice: Focused Sessions"]
-        G1([Start focused session]) --> G2(Complete task A)
-        G2 --> G3{Natural<br/>checkpoint?}
-        G3 -->|Yes| G4(Save to CLAUDE.md)
-        G4 --> G5([New session for task B])
-        G3 -->|No| G6{Context >75%?}
-        G6 -->|Yes| G7(/compact)
+    subgraph GOOD["✅ Mejor Práctica: Sesiones Enfocadas"]
+        G1([Iniciar sesión enfocada]) --> G2(Completar tarea A)
+        G2 --> G3{¿Punto de control<br/>natural?}
+        G3 -->|Sí| G4(Guardar en CLAUDE.md)
+        G4 --> G5([Nueva sesión para tarea B])
+        G3 -->|No| G6{¿Contexto >75%?}
+        G6 -->|Sí| G7(/compact)
         G7 --> G2
         G6 -->|No| G2
         style G1 fill:#7BC47F,color:#333
@@ -257,24 +257,24 @@ flowchart TD
 ```
 
 <details>
-<summary>ASCII version</summary>
+<summary>Versión ASCII</summary>
 
 ```
-BAD: One giant session
-Task A → Task B → Task C → Context bloat → Quality drop → Restart → Lost!
+MALO: Una sesión gigante
+Tarea A → Tarea B → Tarea C → Contexto inflado → Baja calidad → Reiniciar → ¡Perdido!
 
-GOOD: Focused sessions
-Task A ──► Checkpoint? ──Yes──► Save CLAUDE.md ──► New session for B
-           │
-           No
-           │
-         Context >75%? ──Yes──► /compact ──► Continue
-           │
-           No
-           │
-         Continue task
+BUENO: Sesiones enfocadas
+Tarea A ──► ¿Punto de control? ──Sí──► Guardar CLAUDE.md ──► Nueva sesión para B
+             │
+             No
+             │
+           ¿Contexto >75%? ──Sí──► /compact ──► Continuar
+             │
+             No
+             │
+           Continuar tarea
 ```
 
 </details>
 
-> **Source**: [Context Best Practices](../ultimate-guide.md#context-best-practices) — Line ~1525
+> **Fuente**: [Mejores Prácticas de Contexto](../ultimate-guide.md#context-best-practices) — Línea ~1525

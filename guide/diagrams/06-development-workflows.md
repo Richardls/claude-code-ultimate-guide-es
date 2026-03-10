@@ -1,39 +1,39 @@
 ---
-title: "Claude Code — Development Workflows Diagrams"
-description: "TDD cycle, spec-first pipeline, plan-driven workflow, iterative refinement loop"
-tags: [workflows, tdd, spec-first, plan-driven, iterative]
+title: "Claude Code — Diagramas de Flujos de Trabajo de Desarrollo"
+description: "Ciclo TDD, pipeline spec-first, flujo de trabajo con plan, ciclo de refinamiento iterativo"
+tags: [flujos-de-trabajo, tdd, spec-first, plan-driven, iterativo]
 ---
 
-# Development Workflows
+# Flujos de Trabajo de Desarrollo
 
-Proven patterns for structuring AI-assisted development sessions.
+Patrones probados para estructurar sesiones de desarrollo asistido por IA.
 
 ---
 
-### TDD Red-Green-Refactor with Claude
+### TDD Red-Green-Refactor con Claude
 
-Test-Driven Development adapted for Claude Code: write the failing test first, then ask Claude to implement only what's needed to pass it. This prevents over-engineering and ensures tests actually verify behavior.
+Desarrollo Guiado por Tests adaptado para Claude Code: escribe primero el test que falla, luego pide a Claude que implemente solo lo necesario para pasarlo. Esto previene la sobre-ingeniería y asegura que los tests realmente verifiquen el comportamiento.
 
 ```mermaid
 flowchart TD
-    A([Start: New feature needed]) --> B(Write failing test<br/>with human)
-    B --> C(Run tests)
-    C --> D{Tests fail<br/>as expected?}
-    D -->|No: tests pass<br/>before impl!| E(Fix test — it's too weak)
+    A([Inicio: Se necesita nueva funcionalidad]) --> B(Escribir test que falle<br/>con el humano)
+    B --> C(Ejecutar tests)
+    C --> D{¿Los tests fallan<br/>como se esperaba?}
+    D -->|No: ¡los tests pasan<br/>antes de implementar!| E(Corregir test — es muy débil)
     E --> B
-    D -->|Yes: RED ✓| F(Ask Claude to implement<br/>minimal code to pass)
-    F --> G(Run tests again)
-    G --> H{Tests pass?}
-    H -->|No| I(Diagnose with Claude<br/>fix implementation)
+    D -->|Sí: RED ✓| F(Pedir a Claude que implemente<br/>código mínimo para pasar)
+    F --> G(Ejecutar tests de nuevo)
+    G --> H{¿Pasan los tests?}
+    H -->|No| I(Diagnosticar con Claude<br/>corregir implementación)
     I --> G
-    H -->|Yes: GREEN ✓| J{Code needs<br/>refactoring?}
-    J -->|Yes| K(Refactor with Claude)
-    K --> L(Run tests: still green?)
+    H -->|Sí: GREEN ✓| J{¿El código necesita<br/>refactorización?}
+    J -->|Sí| K(Refactorizar con Claude)
+    K --> L(Ejecutar tests: ¿siguen en verde?)
     L -->|No| I
-    L -->|Yes: REFACTOR ✓| M{More features<br/>needed?}
+    L -->|Sí: REFACTOR ✓| M{¿Se necesitan más<br/>funcionalidades?}
     J -->|No| M
-    M -->|Yes| B
-    M -->|No| N([Feature complete ✓])
+    M -->|Sí| B
+    M -->|No| N([Funcionalidad completa ✓])
 
     style B fill:#E85D5D,color:#fff
     style F fill:#E85D5D,color:#fff
@@ -61,54 +61,54 @@ flowchart TD
 ```
 
 <details>
-<summary>ASCII version</summary>
+<summary>Versión ASCII</summary>
 
 ```
-Write failing test (RED)
+Escribir test que falle (RED)
         │
-    Run tests
+    Ejecutar tests
         │
-  Fail as expected?
-  ├─ No  → Fix test (too weak)
-  └─ Yes → Ask Claude: implement minimal code
+  ¿Falla como se esperaba?
+  ├─ No  → Corregir test (muy débil)
+  └─ Sí  → Pedir a Claude: implementar código mínimo
                 │
-           Run tests
+           Ejecutar tests
                 │
-           Pass? (GREEN)
-           ├─ No  → Diagnose + fix
-           └─ Yes → Refactor?
-                    ├─ Yes → Refactor (REFACTOR) → re-run tests
-                    └─ No  → Next feature
+           ¿Pasan? (GREEN)
+           ├─ No  → Diagnosticar + corregir
+           └─ Sí  → ¿Refactorizar?
+                    ├─ Sí → Refactorizar (REFACTOR) → re-ejecutar tests
+                    └─ No → Siguiente funcionalidad
 ```
 
 </details>
 
-> **Source**: [TDD with Claude](../workflows/tdd-with-claude.md)
+> **Fuente**: [TDD con Claude](../workflows/tdd-with-claude.md)
 
 ---
 
-### Spec-First Development Pipeline
+### Pipeline de Desarrollo Spec-First
 
-Write the specification before the code. Claude uses the spec as the single source of truth — preventing drift between what was planned and what was built.
+Escribe la especificación antes del código. Claude usa la spec como fuente única de verdad — evitando la desviación entre lo que se planificó y lo que se construyó.
 
 ```mermaid
 flowchart LR
-    A([Idea / Requirement]) --> B(Write spec.md<br/>in natural language)
-    B --> C(Claude reviews spec<br/>for clarity + completeness)
-    C --> D{Spec approved<br/> by human?}
-    D -->|No: gaps found| E(Refine spec<br/>address gaps)
+    A([Idea / Requerimiento]) --> B(Escribir spec.md<br/>en lenguaje natural)
+    B --> C(Claude revisa la spec<br/>para claridad + completitud)
+    C --> D{¿Spec aprobada<br/>por el humano?}
+    D -->|No: se encontraron vacíos| E(Refinar spec<br/>abordar vacíos)
     E --> C
-    D -->|Yes| F(Generate tests<br/>from spec)
-    F --> G(Generate implementation<br/>from spec + tests)
-    G --> H(Run test suite)
-    H --> I{All tests<br/>pass?}
-    I -->|No| J(Claude fixes<br/>implementation)
+    D -->|Sí| F(Generar tests<br/>desde la spec)
+    F --> G(Generar implementación<br/>desde spec + tests)
+    G --> H(Ejecutar suite de tests)
+    H --> I{¿Todos los tests<br/>pasan?}
+    I -->|No| J(Claude corrige<br/>la implementación)
     J --> H
-    I -->|Yes| K(Human review<br/>spec vs output)
-    K --> L{Matches<br/>spec?}
-    L -->|No| M(Update spec<br/>or implementation)
+    I -->|Sí| K(Revisión humana<br/>spec vs resultado)
+    K --> L{¿Coincide con<br/>la spec?}
+    L -->|No| M(Actualizar spec<br/>o implementación)
     M --> K
-    L -->|Yes| N([Merge ✓])
+    L -->|Sí| N([Merge ✓])
 
     style A fill:#F5E6D3,color:#333
     style B fill:#6DB3F2,color:#fff
@@ -134,53 +134,53 @@ flowchart LR
 ```
 
 <details>
-<summary>ASCII version</summary>
+<summary>Versión ASCII</summary>
 
 ```
-Idea → Write spec.md → Claude reviews
-                             │
-                       Approved? ─No→ Refine spec
-                             │ Yes
-                       Generate tests from spec
-                             │
-                       Generate implementation
-                             │
-                       Run tests → Pass? ─No→ Claude fixes
-                             │ Yes
-                       Human review → Matches spec? ─No→ Fix
-                             │ Yes
-                           Merge ✓
+Idea → Escribir spec.md → Claude revisa
+                               │
+                         ¿Aprobada? ─No→ Refinar spec
+                               │ Sí
+                         Generar tests desde la spec
+                               │
+                         Generar implementación
+                               │
+                         Ejecutar tests → ¿Pasan? ─No→ Claude corrige
+                               │ Sí
+                         Revisión humana → ¿Coincide con spec? ─No→ Corregir
+                               │ Sí
+                             Merge ✓
 ```
 
 </details>
 
-> **Source**: [Spec-First Development](../workflows/spec-first.md)
+> **Fuente**: [Desarrollo Spec-First](../workflows/spec-first.md)
 
 ---
 
-### Plan-Driven Workflow with Annotation
+### Flujo de Trabajo con Plan y Anotaciones
 
-Complex tasks benefit from plan mode: Claude explores the codebase, proposes a plan, you annotate it, then Claude executes only what was approved. Prevents surprises on large refactors.
+Las tareas complejas se benefician del modo plan: Claude explora el código fuente, propone un plan, tú lo anotas, y luego Claude ejecuta solo lo aprobado. Previene sorpresas en refactorizaciones grandes.
 
 ```mermaid
 flowchart TD
-    A([Complex task given]) --> B(Enter Plan Mode<br/>Shift+Tab × 2)
-    B --> C(Claude explores<br/>codebase structure)
-    C --> D(Claude proposes plan<br/>with file list)
-    D --> E(Human reviews plan)
-    E --> F{Plan<br/>acceptable?}
-    F -->|No: issues found| G(Human annotates plan<br/>marks corrections)
-    G --> H(Claude revises plan)
+    A([Tarea compleja asignada]) --> B(Entrar en Modo Plan<br/>Shift+Tab × 2)
+    B --> C(Claude explora<br/>la estructura del código)
+    C --> D(Claude propone plan<br/>con lista de archivos)
+    D --> E(El humano revisa el plan)
+    E --> F{¿Plan<br/>aceptable?}
+    F -->|No: se encontraron problemas| G(El humano anota el plan<br/>marca correcciones)
+    G --> H(Claude revisa el plan)
     H --> E
-    F -->|Yes| I(Approve plan<br/>Exit Plan Mode)
-    I --> J(Claude executes<br/>step by step)
-    J --> K(Claude reports<br/>progress)
-    K --> L{Unexpected<br/>issue?}
-    L -->|Yes| M(Claude flags issue<br/>asks for guidance)
+    F -->|Sí| I(Aprobar plan<br/>Salir del Modo Plan)
+    I --> J(Claude ejecuta<br/>paso a paso)
+    J --> K(Claude reporta<br/>progreso)
+    K --> L{¿Problema<br/>inesperado?}
+    L -->|Sí| M(Claude señala el problema<br/>pide orientación)
     M --> F
-    L -->|No| N{All steps<br/>complete?}
+    L -->|No| N{¿Todos los pasos<br/>completados?}
     N -->|No| J
-    N -->|Yes| O([Task done ✓])
+    N -->|Sí| O([Tarea completada ✓])
 
     style A fill:#F5E6D3,color:#333
     style B fill:#6DB3F2,color:#fff
@@ -208,61 +208,61 @@ flowchart TD
 ```
 
 <details>
-<summary>ASCII version</summary>
+<summary>Versión ASCII</summary>
 
 ```
-Complex task
+Tarea compleja
      │
-Plan Mode (Shift+Tab×2)
+Modo Plan (Shift+Tab×2)
      │
-Claude explores codebase
+Claude explora el código
      │
-Claude proposes plan
+Claude propone plan
      │
-Human reviews ──No──► Annotate + Claude revises ──► re-review
-     │ Yes
-Approve + exit plan mode
+Humano revisa ──No──► Anotar + Claude revisa ──► re-revisar
+     │ Sí
+Aprobar + salir del modo plan
      │
-Claude executes step by step
+Claude ejecuta paso a paso
      │
-Unexpected? ──Yes──► Flag + ask guidance
+¿Inesperado? ──Sí──► Señalar + pedir orientación
      │ No
-Done? ──No──► continue
-     │ Yes
-Complete ✓
+¿Listo? ──No──► continuar
+     │ Sí
+Completo ✓
 ```
 
 </details>
 
-> **Source**: [Plan-Driven Workflow](../workflows/plan-driven.md)
+> **Fuente**: [Flujo de Trabajo con Plan](../workflows/plan-driven.md)
 
 ---
 
-### Iterative Refinement Loop
+### Ciclo de Refinamiento Iterativo
 
-Output rarely hits the mark on the first try. This loop gives you a systematic way to improve results through targeted feedback rather than "make it better" vague instructions.
+Los resultados rara vez aciertan al primer intento. Este ciclo te da una forma sistemática de mejorar los resultados mediante feedback específico en lugar de instrucciones vagas como "hazlo mejor".
 
 ```mermaid
 flowchart TD
-    A([Initial prompt]) --> B(Claude generates output)
-    B --> C(Evaluate output quality)
-    C --> D{Good<br/>enough?}
-    D -->|Yes| E([Done ✓])
-    D -->|No| F(Identify specific issue<br/>What exactly is wrong?)
-    F --> G{Issue type?}
-    G -->|Style/tone| H(Add: style constraints)
-    G -->|Missing info| I(Add: provide missing context)
-    G -->|Wrong approach| J(Add: redirect approach)
-    G -->|Too verbose/brief| K(Add: length constraint)
-    H --> L(Refine instruction)
+    A([Prompt inicial]) --> B(Claude genera resultado)
+    B --> C(Evaluar calidad del resultado)
+    C --> D{¿Suficientemente<br/>bueno?}
+    D -->|Sí| E([Listo ✓])
+    D -->|No| F(Identificar problema específico<br/>¿Qué exactamente está mal?)
+    F --> G{¿Tipo de problema?}
+    G -->|Estilo/tono| H(Agregar: restricciones de estilo)
+    G -->|Info faltante| I(Agregar: proporcionar contexto faltante)
+    G -->|Enfoque equivocado| J(Agregar: redirigir enfoque)
+    G -->|Muy extenso/breve| K(Agregar: restricción de extensión)
+    H --> L(Refinar instrucción)
     I --> L
     J --> L
     K --> L
-    L --> M(Claude refines output)
-    M --> N(Compare before/after)
-    N --> O{Improvement<br/>detected?}
-    O -->|Yes| C
-    O -->|No| P(Different<br/>approach needed)
+    L --> M(Claude refina el resultado)
+    M --> N(Comparar antes/después)
+    N --> O{¿Se detectó<br/>mejora?}
+    O -->|Sí| C
+    O -->|No| P(Se necesita un<br/>enfoque diferente)
     P --> F
 
     style A fill:#F5E6D3,color:#333
@@ -292,53 +292,53 @@ flowchart TD
 ```
 
 <details>
-<summary>ASCII version</summary>
+<summary>Versión ASCII</summary>
 
 ```
-Prompt → Output → Evaluate → Good? ──Yes──► Done
-                                 │ No
-                          Identify specific issue
-                                 │
-                          ┌──────┴──────────────┐
-                         Style  Missing  Wrong  Length
-                          └──────┬──────────────┘
-                          Refine instruction
-                                 │
-                          Claude refines
-                                 │
-                          Better? ──Yes──► Evaluate again
-                                 │ No
-                          Different approach
+Prompt → Resultado → Evaluar → ¿Bueno? ──Sí──► Listo
+                                    │ No
+                             Identificar problema específico
+                                    │
+                             ┌──────┴──────────────┐
+                            Estilo  Faltante  Equivocado  Extensión
+                             └──────┬──────────────┘
+                             Refinar instrucción
+                                    │
+                             Claude refina
+                                    │
+                             ¿Mejor? ──Sí──► Evaluar de nuevo
+                                    │ No
+                             Enfoque diferente
 ```
 
 </details>
 
-> **Source**: [Iterative Refinement](../workflows/iterative-refinement.md) — Line ~347
+> **Fuente**: [Refinamiento Iterativo](../workflows/iterative-refinement.md) — Línea ~347
 
 ---
 
-### AI Fluency — High vs Low Fluency Paths
+### Fluidez con IA — Caminos de Alta vs Baja Fluidez
 
-When Claude produces a polished-looking output, a cognitive bias kicks in: the more complete the output appears, the less critically most users evaluate it. This is the Artifact Paradox, documented by Anthropic across 9,830 conversations. The diagram shows what separates the 30% of high-fluency users from the 70% who accept first outputs — and the measurable difference in outcome quality.
+Cuando Claude produce un resultado de apariencia pulida, se activa un sesgo cognitivo: cuanto más completo parece el resultado, menos críticamente lo evalúa la mayoría de los usuarios. Esta es la Paradoja del Artefacto, documentada por Anthropic en 9,830 conversaciones. El diagrama muestra qué separa al 30% de usuarios con alta fluidez del 70% que acepta los primeros resultados — y la diferencia medible en calidad de los resultados.
 
 ```mermaid
 flowchart TD
-    A([User sends request to Claude]) --> B(Claude generates output<br/>code · file · config · plan)
-    B --> C["⚠️ Artifact Paradox<br/>Polished output triggers<br/>cognitive acceptance bias"]
+    A([El usuario envía solicitud a Claude]) --> B(Claude genera resultado<br/>código · archivo · config · plan)
+    B --> C["⚠️ Paradoja del Artefacto<br/>Un resultado pulido activa<br/>sesgo cognitivo de aceptación"]
 
-    C -->|"70% of users"| D(Accept first output<br/>without critical review)
-    C -->|"30% of users"| E(Iterate + question<br/>define collaboration scope)
+    C -->|"70% de usuarios"| D(Aceptan el primer resultado<br/>sin revisión crítica)
+    C -->|"30% de usuarios"| E(Iteran + cuestionan<br/>definen alcance de colaboración)
 
-    D --> D1["Fluency behaviors drop:<br/>−5.2pp gap identification<br/>−3.7pp fact-checking<br/>−3.1pp reasoning challenge"]
-    D1 --> D2([Silent defects · missed requirements])
+    D --> D1["Los comportamientos de fluidez caen:<br/>−5.2pp identificación de vacíos<br/>−3.7pp verificación de hechos<br/>−3.1pp cuestionamiento del razonamiento"]
+    D1 --> D2([Defectos silenciosos · requerimientos omitidos])
 
-    E --> E1("Challenge the output:<br/>'What did you miss?<br/>What assumptions made?'")
-    E1 --> E2(Identify gaps<br/>Refine with full context)
-    E2 --> E3{Satisfied?}
-    E3 -->|No — iterate again| E1
-    E3 -->|Yes| E4([Verified, robust output ✓])
+    E --> E1("Cuestionar el resultado:<br/>'¿Qué te faltó?<br/>¿Qué suposiciones hiciste?'")
+    E1 --> E2(Identificar vacíos<br/>Refinar con contexto completo)
+    E2 --> E3{¿Satisfecho?}
+    E3 -->|No — iterar de nuevo| E1
+    E3 -->|Sí| E4([Resultado verificado y robusto ✓])
 
-    E4 --> G["Measured impact:<br/>5.6× more issue catches<br/>2.67 vs 1.33 avg behaviors<br/>Source: Anthropic AI Fluency Index, 2026"]
+    E4 --> G["Impacto medido:<br/>5.6× más detección de problemas<br/>2.67 vs 1.33 comportamientos promedio<br/>Fuente: Anthropic AI Fluency Index, 2026"]
 
     style A fill:#F5E6D3,color:#333
     style B fill:#E87E2F,color:#fff
@@ -368,31 +368,31 @@ flowchart TD
 ```
 
 <details>
-<summary>ASCII version</summary>
+<summary>Versión ASCII</summary>
 
 ```
-User request → Claude output (code · file · config · plan)
+Solicitud del usuario → Resultado de Claude (código · archivo · config · plan)
                         ↓
-              ⚠️ Artifact Paradox
-          Polished output → cognitive bias
+              ⚠️ Paradoja del Artefacto
+          Resultado pulido → sesgo cognitivo
                         ↓
     ┌───────────────────┴──────────────────────┐
-70% of users                            30% of users
-Accept without review               Iterate + question
+70% de usuarios                          30% de usuarios
+Aceptan sin revisar                  Iteran + cuestionan
         ↓                                     ↓
-Fluency behaviors drop:         Challenge: "What did you miss?
-−5.2pp gap identification                What assumptions made?"
-−3.7pp fact-checking                          ↓
-−3.1pp reasoning challenge      Identify gaps → refine
-        ↓                                     ↓
-Silent defects                  Satisfied? ──No──► iterate
-                                            ↓ Yes
-                                Verified output ✓
+Los comportamientos de              Cuestionar: "¿Qué te faltó?
+fluidez caen:                            ¿Qué suposiciones hiciste?"
+−5.2pp ident. de vacíos                       ↓
+−3.7pp verif. de hechos            Identificar vacíos → refinar
+−3.1pp cuestionamiento                        ↓
+de razonamiento                    ¿Satisfecho? ──No──► iterar
+        ↓                                   ↓ Sí
+Defectos silenciosos               Resultado verificado ✓
                                             ↓
-                               5.6× more issue catches
-                               2.67 vs 1.33 avg behaviors
+                               5.6× más detección de problemas
+                               2.67 vs 1.33 comportamientos promedio
 ```
 
 </details>
 
-> **Source**: [Anthropic AI Fluency Index](https://www.anthropic.com/research/AI-fluency-index) (Swanson et al., 2026-02-23) — [Guide section: Common Pitfalls](../ultimate-guide.md#common-pitfalls--best-practices)
+> **Fuente**: [Anthropic AI Fluency Index](https://www.anthropic.com/research/AI-fluency-index) (Swanson et al., 2026-02-23) — [Sección de la guía: Errores Comunes](../ultimate-guide.md#common-pitfalls--best-practices)

@@ -1,119 +1,119 @@
 ---
-title: "Search Tools Cheatsheet"
-description: "Quick reference for choosing between rg, grepai, Serena and ast-grep"
+title: "Cheatsheet de herramientas de búsqueda"
+description: "Referencia rápida para elegir entre rg, grepai, Serena y ast-grep"
 tags: [cheatsheet, search, reference]
 ---
 
-# Search Tools Cheatsheet (1-Page Reference)
+# Cheatsheet de herramientas de búsqueda (referencia de 1 página)
 
-> **Quick reference for choosing between rg, grepai, Serena & ast-grep**
-
----
-
-## ⚡ Quick Decision (5 Seconds)
-
-```
-Know exact text?     → rg
-Know exact name?     → rg or Serena
-Know concept?        → grepai
-Know structure?      → ast-grep
-Need dependencies?   → grepai trace
-```
+> **Referencia rápida para elegir entre rg, grepai, Serena & ast-grep**
 
 ---
 
-## 📊 Speed vs Intelligence
+## ⚡ Decisión rápida (5 segundos)
 
 ```
-Fast ←─────────────────────────────────→ Smart
+¿Sabes el texto exacto?       → rg
+¿Sabes el nombre exacto?      → rg o Serena
+¿Sabes el concepto?           → grepai
+¿Sabes la estructura?         → ast-grep
+¿Necesitas dependencias?      → grepai trace
+```
+
+---
+
+## 📊 Velocidad vs Inteligencia
+
+```
+Rápido ←─────────────────────────────────→ Inteligente
 
 rg        Serena       ast-grep      grepai
 ~20ms     ~100ms       ~200ms        ~500ms
 
-Exact     Symbols      Structure     Meaning
+Exacto    Símbolos     Estructura    Significado
 ```
 
 ---
 
-## 🎯 Use Cases (Choose the Right Tool)
+## 🎯 Casos de uso (elige la herramienta correcta)
 
-| Task | Tool | Command |
-|------|------|---------|
-| "Find TODO comments" | `rg` | `rg "TODO"` |
-| "Find login function" | `rg`/`Serena` | `rg "login"` or `serena find_symbol` |
-| "Find auth code" | `grepai` | `grepai search "authentication"` |
-| "Who calls login?" | `grepai` | `grepai trace callers "login"` |
-| "Get file structure" | `Serena` | `serena get_symbols_overview` |
-| "Async without try/catch" | `ast-grep` | `ast-grep "async function $F"` |
-| "React class → hooks" | `ast-grep` | Migration pattern |
-| "Remember decision" | `Serena` | `serena write_memory` |
-
----
-
-## 🔍 Tool Capabilities Matrix
-
-| Feature | rg | grepai | Serena | ast-grep |
-|---------|:--:|:------:|:------:|:--------:|
-| **Exact match** | ✅ | ❌ | ✅ | ✅ |
-| **Semantic** | ❌ | ✅ | ❌ | ❌ |
-| **Call graph** | ❌ | ✅ | ❌ | ❌ |
-| **Symbols** | ❌ | ❌ | ✅ | ❌ |
-| **AST patterns** | ❌ | ❌ | ❌ | ✅ |
-| **Memory** | ❌ | ❌ | ✅ | ❌ |
-| **Setup** | ✅ | ⚠️ | ⚠️ | ⚠️ |
+| Tarea | Herramienta | Comando |
+|-------|-------------|---------|
+| "Buscar comentarios TODO" | `rg` | `rg "TODO"` |
+| "Buscar función login" | `rg`/`Serena` | `rg "login"` o `serena find_symbol` |
+| "Buscar código de auth" | `grepai` | `grepai search "authentication"` |
+| "¿Quién llama a login?" | `grepai` | `grepai trace callers "login"` |
+| "Obtener estructura del archivo" | `Serena` | `serena get_symbols_overview` |
+| "Async sin try/catch" | `ast-grep` | `ast-grep "async function $F"` |
+| "React class → hooks" | `ast-grep` | Patrón de migración |
+| "Recordar decisión" | `Serena` | `serena write_memory` |
 
 ---
 
-## 🚀 Combined Workflow (5 Steps)
+## 🔍 Matriz de capacidades de herramientas
 
-**Example: Refactor authentication**
+| Característica | rg | grepai | Serena | ast-grep |
+|---------------|:--:|:------:|:------:|:--------:|
+| **Coincidencia exacta** | ✅ | ❌ | ✅ | ✅ |
+| **Semántica** | ❌ | ✅ | ❌ | ❌ |
+| **Grafo de llamadas** | ❌ | ✅ | ❌ | ❌ |
+| **Símbolos** | ❌ | ❌ | ✅ | ❌ |
+| **Patrones AST** | ❌ | ❌ | ❌ | ✅ |
+| **Memoria** | ❌ | ❌ | ✅ | ❌ |
+| **Configuración** | ✅ | ⚠️ | ⚠️ | ⚠️ |
+
+---
+
+## 🚀 Flujo de trabajo combinado (5 pasos)
+
+**Ejemplo: Refactorizar autenticación**
 
 ```bash
-# 1. DISCOVER (grepai - semantic)
+# 1. DESCUBRIR (grepai - semántico)
 grepai search "authentication flow"
 
-# 2. STRUCTURE (Serena - symbols)
+# 2. ESTRUCTURA (Serena - símbolos)
 serena get_symbols_overview --file auth.service.ts
 
-# 3. DEPENDENCIES (grepai - call graph)
+# 3. DEPENDENCIAS (grepai - grafo de llamadas)
 grepai trace callers "login"
 
-# 4. PATTERNS (ast-grep - structure)
+# 4. PATRONES (ast-grep - estructura)
 ast-grep "async function login"
 
-# 5. VERIFY (rg - exact)
+# 5. VERIFICAR (rg - exacto)
 rg "validateSession" --type ts
 ```
 
 ---
 
-## ⚠️ Common Mistakes
+## ⚠️ Errores comunes
 
-| ❌ Wrong | ✅ Right |
-|---------|---------|
+| ❌ Incorrecto | ✅ Correcto |
+|--------------|------------|
 | `grepai search "createSession"` | `rg "createSession"` |
 | `rg "auth.*login.*session"` | `grepai search "auth flow"` |
-| `rg + sed` for refactoring | `Serena find_symbol` |
-| Refactor without checking callers | `grepai trace callers` first |
+| `rg + sed` para refactorizar | `Serena find_symbol` |
+| Refactorizar sin verificar callers | `grepai trace callers` primero |
 
 ---
 
-## 📈 When to Escalate
+## 📈 Cuándo escalar
 
 ```
-Start: rg (90% of searches)
+Inicio: rg (90% de las búsquedas)
   ↓
-  Need meaning? → grepai
-  Need symbols? → Serena
-  Need AST? → ast-grep
+  ¿Necesitas significado? → grepai
+  ¿Necesitas símbolos? → Serena
+  ¿Necesitas AST? → ast-grep
 ```
 
 ---
 
-## 🎓 Full Guide
+## 🎓 Guía completa
 
-📖 [Search Tools Mastery](./workflows/search-tools-mastery.md) - Complete workflows, scenarios, benchmarks
+📖 [Dominio de herramientas de búsqueda](./workflows/search-tools-mastery.md) - Flujos de trabajo completos, escenarios, benchmarks
 
 ---
 
-**Print this page for quick reference** | Last updated: January 2026
+**Imprime esta página para referencia rápida** | Última actualización: Enero 2026

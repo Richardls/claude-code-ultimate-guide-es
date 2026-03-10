@@ -1,331 +1,331 @@
-# Git MCP Server (Official Anthropic) - Resource Evaluation
+# Git MCP Server (Oficial de Anthropic) - Evaluación de Recurso
 
-**Evaluated**: 2026-02-03
-**Source**: https://github.com/modelcontextprotocol/servers/tree/main/src/git
-**Type**: Official MCP Server (Anthropic)
-**License**: MIT
-**Status**: Early development (API subject to change)
-
----
-
-## Executive Summary
-
-**Final Score**: **5/5 (CRITICAL)**
-
-The Git MCP Server is an official Anthropic MCP server providing programmatic Git access with 12 structured tools. Initial evaluation scored 3/5 (Pertinent), but technical-writer agent challenge identified critical gaps in the guide, elevating the score to 5/5 (CRITICAL). The guide mentioned GitHub MCP in official servers (line 29 mcp-servers-ecosystem.md) but provided zero documentation on Git MCP tools, installation, or use cases. Integration fills ~1600 words gap with comprehensive documentation, decision matrix (Git/GitHub/Bash), and workflow examples.
+**Evaluado**: 2026-02-03
+**Fuente**: https://github.com/modelcontextprotocol/servers/tree/main/src/git
+**Tipo**: Servidor MCP Oficial (Anthropic)
+**Licencia**: MIT
+**Estado**: Desarrollo temprano (API sujeta a cambios)
 
 ---
 
-## Resource Overview
+## Resumen Ejecutivo
 
-### Key Features
+**Puntuación Final**: **5/5 (CRÍTICO)**
 
-| Feature | Details |
-|---------|---------|
-| **Tools** | 12 Git operations (status, log, diff, commit, add, reset, branch, create_branch, checkout, show, diff_unstaged, diff_staged) |
-| **Installation** | 3 methods: uvx one-liner (recommended), pip + Python module, Docker (sandboxed) |
-| **Advanced Filtering** | git_log supports ISO 8601 dates, relative dates ("2 weeks ago"), absolute dates ("Jan 15 2024") |
-| **Multi-repo** | Configure multiple MCP server instances via --repository flag |
-| **IDE Integration** | Claude Desktop, VS Code (Stable + Insiders), Zed, Zencoder with one-click install buttons |
-| **Token Efficiency** | context_lines parameter (git_diff), structured output vs text parsing |
-| **Parent Repo** | 77,908+ stars (modelcontextprotocol/servers) |
-
-### Use Cases
-
-1. **Automated commit workflows**: AI generates commit messages, stages changes, commits
-2. **Log analysis**: Filter commits by date, author, branch with structured output
-3. **Branch management**: Create feature branches, checkout, filter by SHA
-4. **Token-efficient diffs**: Control context lines for focused code reviews
-5. **Multi-repo automation**: Manage multiple repositories in monorepo setups
+El Git MCP Server es un servidor MCP oficial de Anthropic que proporciona acceso programático a Git con 12 herramientas estructuradas. La evaluación inicial puntuó 3/5 (Pertinente), pero el cuestionamiento del agente technical-writer identificó brechas críticas en la guía, elevando la puntuación a 5/5 (CRÍTICO). La guía mencionaba GitHub MCP en los servidores oficiales (línea 29 mcp-servers-ecosystem.md) pero proporcionaba cero documentación sobre las herramientas de Git MCP, instalación o casos de uso. La integración cubre ~1600 palabras de brecha con documentación completa, matriz de decisión (Git/GitHub/Bash) y ejemplos de flujos de trabajo.
 
 ---
 
-## Evaluation Process
+## Descripción del Recurso
 
-### Initial Assessment (3/5)
+### Características Clave
 
-**Score**: 3/5 (Pertinent - Complément utile)
+| Característica | Detalles |
+|----------------|---------|
+| **Herramientas** | 12 operaciones Git (status, log, diff, commit, add, reset, branch, create_branch, checkout, show, diff_unstaged, diff_staged) |
+| **Instalación** | 3 métodos: una línea con uvx (recomendado), pip + módulo Python, Docker (aislado) |
+| **Filtrado Avanzado** | git_log soporta fechas ISO 8601, fechas relativas ("2 weeks ago"), fechas absolutas ("Jan 15 2024") |
+| **Multi-repo** | Configurar múltiples instancias de servidor MCP vía flag --repository |
+| **Integración con IDE** | Claude Desktop, VS Code (Stable + Insiders), Zed, Zencoder con botones de instalación con un clic |
+| **Eficiencia de Tokens** | Parámetro context_lines (git_diff), salida estructurada vs parsing de texto |
+| **Repo Padre** | 77,908+ estrellas (modelcontextprotocol/servers) |
 
-**Justification**:
-- ✅ Guide mentions "github" MCP in official servers table (line 29)
-- ❌ Zero documentation on Git MCP tools/installation/config
-- ❌ No use case examples
-- ⚠️ Confusion: "git" MCP ≠ "github" MCP (2 different servers)
+### Casos de Uso
 
-### Technical-Writer Challenge
-
-**Agent**: technical-writer (a4f5e49)
-**Challenge Prompt**: Critique initial evaluation, identify gaps, recommend alternatives
-
-**Key Findings**:
-
-1. **Score Under-Evaluation**:
-   - Initial 3/5 → Recommended 4-5/5
-   - Reasoning: Official Anthropic server (not community), 77K+ stars, 12 complete tools (not just status/log), 3 install methods, one-click IDE buttons
-   - Early development = honesty on API evolution, not instability
-
-2. **Omissions in Evaluation**:
-   - Docker support native (3 methods) → sandbox, security
-   - Multi-repo support via --repository flag
-   - Advanced log filtering (timestamps, relative dates)
-   - Branch filtering (contains, not_contains params)
-   - VS Code one-click install buttons
-   - MCP Inspector support, Zed + Zencoder integrations
-   - context_lines parameter (git_diff) for token control
-
-3. **Placement Critique**:
-   - Initial recommendation: "Version Control" after DevOps (line ~380)
-   - Agent recommendation: Section "Version Control (Official)" BEFORE Browser Automation (top-level priority)
-   - Justification: Git is foundational for ALL workflows (more critical than testing/deployment)
-
-4. **Decision Matrix Requirement**:
-   - Agent identified confusion: git MCP vs github MCP vs Bash tool
-   - Required comprehensive comparison table (11 operations)
-   - Required decision tree workflow
-   - Required 7 workflow examples with justifications
-
-5. **Risks of Non-Integration**:
-   - Gap documentation critique: Guide incomplete on official servers
-   - Fragmentation workflows: Users improvise with Bash → miss MCP benefits
-   - Competitive disadvantage: Other guides (Cursor, Cody) document Git MCP
-   - SEO: Searches "Claude Code git automation" don't find guide
-   - Trust: Incomplete guide = reduced credibility
-
-**Score Revision**: 3/5 → **5/5 (CRITICAL)**
+1. **Flujos de trabajo de commits automatizados**: La IA genera mensajes de commit, prepara cambios, hace commit
+2. **Análisis de logs**: Filtrar commits por fecha, autor, rama con salida estructurada
+3. **Gestión de ramas**: Crear ramas de feature, checkout, filtrar por SHA
+4. **Diffs eficientes en tokens**: Controlar líneas de contexto para revisiones de código enfocadas
+5. **Automatización multi-repo**: Gestionar múltiples repositorios en configuraciones de monorepo
 
 ---
 
-## Fact-Check Results
+## Proceso de Evaluación
 
-| Claim | Verified | Source |
-|-------|----------|--------|
-| **12 tools** | ✅ | WebFetch re-check: git_status, git_diff_unstaged, git_diff_staged, git_diff, git_commit, git_add, git_reset, git_log, git_create_branch, git_checkout, git_show, git_branch |
-| **uvx recommended install** | ✅ | `uvx mcp-server-git` confirmed in README |
-| **ISO 8601 + relative dates** | ✅ | "ISO 8601 format (e.g., '2024-01-15T14:30:25'), relative dates (e.g., '2 weeks ago', 'yesterday')" |
-| **IDE integrations** | ✅ | Claude Desktop, VS Code (Stable + Insiders), Zed, Zencoder confirmed |
-| **Early development status** | ✅ | Exact wording: "currently in early development. The functionality and available tools are subject to change" |
-| **MIT License** | ✅ | "This MCP server is licensed under the MIT License" |
+### Evaluación Inicial (3/5)
 
-**Corrections**: None - all claims factually correct.
+**Puntuación**: 3/5 (Pertinente - Complemento útil)
 
----
+**Justificación**:
+- ✅ La guía menciona "github" MCP en la tabla de servidores oficiales (línea 29)
+- ❌ Cero documentación sobre herramientas/instalación/configuración de Git MCP
+- ❌ Sin ejemplos de casos de uso
+- ⚠️ Confusión: "git" MCP ≠ "github" MCP (2 servidores diferentes)
 
-## Gap Analysis
+### Cuestionamiento del Technical-Writer
 
-### Current State (Before Integration)
+**Agente**: technical-writer (a4f5e49)
+**Prompt de cuestionamiento**: Criticar la evaluación inicial, identificar brechas, recomendar alternativas
 
-| Aspect | Guide Coverage |
-|--------|---------------|
-| **Git MCP mention** | ✅ "github" in official servers table (line 29) |
-| **Git MCP tools** | ❌ 0% documented (no list, no descriptions) |
-| **Installation** | ❌ 0% documented (uvx, pip, Docker methods unknown) |
-| **Configuration** | ❌ 0% documented (Claude Desktop mcp.json examples absent) |
-| **Use cases** | ❌ 0% documented (when to use Git MCP unknown) |
-| **Git vs GitHub vs Bash** | ❌ 0% clarified (confusion on tool selection) |
-| **Advanced features** | ❌ 0% documented (date filtering, context_lines, multi-repo) |
+**Hallazgos Clave**:
 
-### Gap Quantification
+1. **Puntuación Sub-evaluada**:
+   - Inicial 3/5 → Recomendado 4-5/5
+   - Razonamiento: Servidor oficial de Anthropic (no comunitario), 77K+ estrellas, 12 herramientas completas (no solo status/log), 3 métodos de instalación, botones de un clic para IDE
+   - Desarrollo temprano = honestidad sobre evolución de la API, no inestabilidad
 
-- **Words missing**: ~1600 words (comprehensive Git MCP section)
-- **Tables missing**: 3 (tools, decision matrix, workflow examples)
-- **Code snippets missing**: 3 (installation, config single-repo, config multi-repo)
-- **Decision tree missing**: 1 (git/github/bash selection logic)
+2. **Omisiones en la Evaluación**:
+   - Soporte nativo de Docker (3 métodos) → sandbox, seguridad
+   - Soporte multi-repo vía flag --repository
+   - Filtrado avanzado de logs (timestamps, fechas relativas)
+   - Filtrado de ramas (parámetros contains, not_contains)
+   - Botones de instalación con un clic en VS Code
+   - Soporte de MCP Inspector, integraciones con Zed + Zencoder
+   - Parámetro context_lines (git_diff) para control de tokens
 
----
+3. **Crítica de Ubicación**:
+   - Recomendación inicial: "Version Control" después de DevOps (línea ~380)
+   - Recomendación del agente: Sección "Version Control (Official)" ANTES de Browser Automation (prioridad de nivel superior)
+   - Justificación: Git es fundamental para TODOS los flujos de trabajo (más crítico que testing/deployment)
 
-## Integration Details
+4. **Requisito de Matriz de Decisión**:
+   - El agente identificó confusión: git MCP vs github MCP vs herramienta Bash
+   - Requerida tabla comparativa completa (11 operaciones)
+   - Requerido árbol de decisión de flujo de trabajo
+   - Requeridos 7 ejemplos de flujos de trabajo con justificaciones
 
-### Where Documented
+5. **Riesgos de No Integración**:
+   - Crítica de documentación de brechas: Guía incompleta sobre servidores oficiales
+   - Fragmentación de flujos de trabajo: Los usuarios improvisan con Bash → pierden beneficios de MCP
+   - Desventaja competitiva: Otras guías (Cursor, Cody) documentan Git MCP
+   - SEO: Las búsquedas de "Claude Code git automation" no encuentran la guía
+   - Confianza: Guía incompleta = credibilidad reducida
 
-**Primary**: `guide/mcp-servers-ecosystem.md`
-- **Section**: "Version Control (Official Servers)" (lines 102-255)
-- **Placement**: After "Ecosystem Evolution", BEFORE "Validated Community Servers"
-- **Rationale**: Official servers deserve top-level visibility, Git foundational for all workflows
-
-**Secondary**: `machine-readable/reference.yaml`
-- **Entries**: 11 new keys (git_mcp, git_mcp_guide, git_mcp_tools, git_mcp_install, git_mcp_decision_matrix, git_mcp_repo, git_mcp_score, git_mcp_status, git_mcp_advanced_filtering, git_mcp_use_cases)
-- **Updated**: reference.yaml timestamp (2026-02-03)
-
-**Tertiary**: `CHANGELOG.md`
-- **Section**: [Unreleased] > Added
-- **Details**: ~350 words documenting integration, gap filled, impact, sources, credits
-
-### Content Structure
-
-1. **Intro** (1 paragraph): Official Anthropic server, version control automation
-2. **Use Cases** (5 bullet points): Automated commits, log analysis, branch mgmt, diffs, multi-repo
-3. **Key Features Table** (12 tools): Name, description, parameters
-4. **Advanced Filtering** (4 bullet points): ISO 8601, relative dates, absolute dates, author filtering
-5. **Setup** (3 code blocks): uvx, pip, Docker installation methods
-6. **Configuration** (2 JSON examples): Single-repo, multi-repo Claude Desktop config
-7. **IDE Integrations** (4 platforms): Claude Desktop, VS Code, Zed, Zencoder
-8. **Quality Score Table** (5 criteria): Maintenance 10/10, Documentation 9/10, Tests 8/10, Performance 8/10, Adoption 8/10
-9. **Limitations Table** (4 rows): Early dev, no rebase -i, no reflog, single repo per instance
-10. **Decision Matrix** (11 operations × 3 tools): Git MCP, GitHub MCP, Bash tool comparison
-11. **Decision Tree** (3-level logic): GitHub-specific? Core Git? Advanced Git?
-12. **Workflow Examples Table** (7 workflows): Feature dev, log analysis, code review, rebase, reflog, bisect, releases
+**Revisión de Puntuación**: 3/5 → **5/5 (CRÍTICO)**
 
 ---
 
-## Impact Assessment
+## Resultados de Verificación de Datos
 
-### Developer Experience
+| Afirmación | Verificada | Fuente |
+|------------|-----------|--------|
+| **12 herramientas** | ✅ | Re-verificación con WebFetch: git_status, git_diff_unstaged, git_diff_staged, git_diff, git_commit, git_add, git_reset, git_log, git_create_branch, git_checkout, git_show, git_branch |
+| **Instalación recomendada con uvx** | ✅ | `uvx mcp-server-git` confirmado en README |
+| **ISO 8601 + fechas relativas** | ✅ | "ISO 8601 format (e.g., '2024-01-15T14:30:25'), relative dates (e.g., '2 weeks ago', 'yesterday')" |
+| **Integraciones con IDE** | ✅ | Claude Desktop, VS Code (Stable + Insiders), Zed, Zencoder confirmados |
+| **Estado de desarrollo temprano** | ✅ | Texto exacto: "currently in early development. The functionality and available tools are subject to change" |
+| **Licencia MIT** | ✅ | "This MCP server is licensed under the MIT License" |
 
-- **Clarity**: Decision tree prevents tool selection confusion (git/github/bash)
-- **Efficiency**: context_lines parameter reduces token usage in diffs
-- **Safety**: Structured MCP output vs Bash text parsing (cross-platform)
-- **Automation**: AI-assisted commits, branch creation without manual Bash
-
-### Workflow Automation
-
-**New Capabilities**:
-1. **Feature branch workflow**: Git MCP (create_branch + commit) → GitHub MCP (PR)
-2. **Commit history analysis**: git_log with "2 weeks ago" filtering (token-efficient)
-3. **Code review prep**: git_diff with context_lines: 3 (focused context)
-4. **Automated releases**: Git MCP (commit + tag) → GitHub MCP (create release)
-
-### Token Efficiency
-
-- **Structured output**: Git MCP returns JSON vs Bash text → less parsing
-- **context_lines control**: git_diff parameter reduces irrelevant context
-- **Advanced filtering**: git_log timestamps reduce need for post-processing
-
-### Multi-Tool Composition
-
-- **Git MCP + GitHub MCP**: Local commits → remote PR creation (atomic workflow)
-- **Git MCP + Semgrep MCP**: Commit → security scan (CI/CD integration)
-- **Git MCP + Playwright MCP**: Commit → E2E test trigger (automated validation)
+**Correcciones**: Ninguna - todas las afirmaciones son factualmente correctas.
 
 ---
 
-## Recommendations Implemented
+## Análisis de Brechas
 
-### Content
+### Estado Actual (Antes de la Integración)
 
-- ✅ **12 tools documented** with descriptions, parameters
-- ✅ **3 installation methods** (uvx, pip, Docker) with code examples
-- ✅ **Multi-repo config** example (2 instances)
-- ✅ **Advanced filtering** (ISO 8601, relative dates, absolute dates)
-- ✅ **Quality score** 8.5/10 with 5-criteria breakdown
-- ✅ **Limitations table** (early dev, no rebase -i/reflog/bisect)
-- ✅ **Decision matrix** (11 operations × 3 tools)
-- ✅ **Decision tree** (3-level workflow logic)
-- ✅ **7 workflow examples** with justifications
+| Aspecto | Cobertura en la Guía |
+|---------|---------------------|
+| **Mención de Git MCP** | ✅ "github" en tabla de servidores oficiales (línea 29) |
+| **Herramientas de Git MCP** | ❌ 0% documentado (sin lista, sin descripciones) |
+| **Instalación** | ❌ 0% documentado (métodos uvx, pip, Docker desconocidos) |
+| **Configuración** | ❌ 0% documentado (ejemplos de mcp.json de Claude Desktop ausentes) |
+| **Casos de uso** | ❌ 0% documentado (cuándo usar Git MCP desconocido) |
+| **Git vs GitHub vs Bash** | ❌ 0% clarificado (confusión en la selección de herramientas) |
+| **Características avanzadas** | ❌ 0% documentado (filtrado por fechas, context_lines, multi-repo) |
 
-### Placement
+### Cuantificación de Brechas
 
-- ✅ **Section "Version Control (Official Servers)"** created
-- ✅ **Positioned BEFORE "Browser Automation"** (top-level priority)
-- ✅ **After "Ecosystem Evolution"** (maintains document flow)
-- ❌ **NOT placed after DevOps line 380** (rejected as sub-optimal)
-
-### Machine-Readable Index
-
-- ✅ **11 entries added** to reference.yaml
-- ✅ **Timestamp updated** (2026-02-03)
-- ✅ **Line pointers** to guide sections (git_mcp_guide:102, git_mcp_decision_matrix:212)
+- **Palabras faltantes**: ~1600 palabras (sección completa de Git MCP)
+- **Tablas faltantes**: 3 (herramientas, matriz de decisión, ejemplos de flujos de trabajo)
+- **Fragmentos de código faltantes**: 3 (instalación, configuración single-repo, configuración multi-repo)
+- **Árbol de decisión faltante**: 1 (lógica de selección git/github/bash)
 
 ---
 
-## Alternative Placements Considered
+## Detalles de Integración
 
-### Option A: "Version Control (Official)" Section (IMPLEMENTED)
+### Dónde se Documentó
+
+**Primario**: `guide/mcp-servers-ecosystem.md`
+- **Sección**: "Version Control (Official Servers)" (líneas 102-255)
+- **Ubicación**: Después de "Ecosystem Evolution", ANTES de "Validated Community Servers"
+- **Justificación**: Los servidores oficiales merecen visibilidad de nivel superior, Git es fundamental para todos los flujos de trabajo
+
+**Secundario**: `machine-readable/reference.yaml`
+- **Entradas**: 11 nuevas claves (git_mcp, git_mcp_guide, git_mcp_tools, git_mcp_install, git_mcp_decision_matrix, git_mcp_repo, git_mcp_score, git_mcp_status, git_mcp_advanced_filtering, git_mcp_use_cases)
+- **Actualizado**: timestamp de reference.yaml (2026-02-03)
+
+**Terciario**: `CHANGELOG.md`
+- **Sección**: [Unreleased] > Added
+- **Detalles**: ~350 palabras documentando integración, brecha cubierta, impacto, fuentes, créditos
+
+### Estructura del Contenido
+
+1. **Introducción** (1 párrafo): Servidor oficial de Anthropic, automatización de control de versiones
+2. **Casos de Uso** (5 viñetas): Commits automatizados, análisis de logs, gestión de ramas, diffs, multi-repo
+3. **Tabla de Características Clave** (12 herramientas): Nombre, descripción, parámetros
+4. **Filtrado Avanzado** (4 viñetas): ISO 8601, fechas relativas, fechas absolutas, filtrado por autor
+5. **Configuración** (3 bloques de código): Métodos de instalación uvx, pip, Docker
+6. **Configuración** (2 ejemplos JSON): Configuración de Claude Desktop para single-repo, multi-repo
+7. **Integraciones con IDE** (4 plataformas): Claude Desktop, VS Code, Zed, Zencoder
+8. **Tabla de Puntuación de Calidad** (5 criterios): Mantenimiento 10/10, Documentación 9/10, Tests 8/10, Rendimiento 8/10, Adopción 8/10
+9. **Tabla de Limitaciones** (4 filas): Desarrollo temprano, sin rebase -i, sin reflog, un solo repo por instancia
+10. **Matriz de Decisión** (11 operaciones × 3 herramientas): Comparación Git MCP, GitHub MCP, herramienta Bash
+11. **Árbol de Decisión** (lógica de 3 niveles): ¿Específico de GitHub? ¿Git básico? ¿Git avanzado?
+12. **Tabla de Ejemplos de Flujos de Trabajo** (7 flujos): Feature dev, análisis de logs, revisión de código, rebase, reflog, bisect, releases
+
+---
+
+## Evaluación de Impacto
+
+### Experiencia del Desarrollador
+
+- **Claridad**: El árbol de decisión previene confusión en la selección de herramientas (git/github/bash)
+- **Eficiencia**: El parámetro context_lines reduce el uso de tokens en diffs
+- **Seguridad**: Salida MCP estructurada vs parsing de texto Bash (multi-plataforma)
+- **Automatización**: Commits asistidos por IA, creación de ramas sin Bash manual
+
+### Automatización de Flujos de Trabajo
+
+**Nuevas Capacidades**:
+1. **Flujo de trabajo de feature branch**: Git MCP (create_branch + commit) → GitHub MCP (PR)
+2. **Análisis de historial de commits**: git_log con filtrado "2 weeks ago" (eficiente en tokens)
+3. **Preparación de revisión de código**: git_diff con context_lines: 3 (contexto enfocado)
+4. **Releases automatizados**: Git MCP (commit + tag) → GitHub MCP (crear release)
+
+### Eficiencia de Tokens
+
+- **Salida estructurada**: Git MCP devuelve JSON vs texto Bash → menos parsing
+- **Control de context_lines**: El parámetro de git_diff reduce contexto irrelevante
+- **Filtrado avanzado**: Los timestamps de git_log reducen la necesidad de post-procesamiento
+
+### Composición Multi-herramienta
+
+- **Git MCP + GitHub MCP**: Commits locales → creación remota de PR (flujo de trabajo atómico)
+- **Git MCP + Semgrep MCP**: Commit → escaneo de seguridad (integración CI/CD)
+- **Git MCP + Playwright MCP**: Commit → disparar test E2E (validación automatizada)
+
+---
+
+## Recomendaciones Implementadas
+
+### Contenido
+
+- ✅ **12 herramientas documentadas** con descripciones, parámetros
+- ✅ **3 métodos de instalación** (uvx, pip, Docker) con ejemplos de código
+- ✅ **Configuración multi-repo** ejemplo (2 instancias)
+- ✅ **Filtrado avanzado** (ISO 8601, fechas relativas, fechas absolutas)
+- ✅ **Puntuación de calidad** 8.5/10 con desglose de 5 criterios
+- ✅ **Tabla de limitaciones** (desarrollo temprano, sin rebase -i/reflog/bisect)
+- ✅ **Matriz de decisión** (11 operaciones × 3 herramientas)
+- ✅ **Árbol de decisión** (lógica de flujo de trabajo de 3 niveles)
+- ✅ **7 ejemplos de flujos de trabajo** con justificaciones
+
+### Ubicación
+
+- ✅ **Sección "Version Control (Official Servers)"** creada
+- ✅ **Posicionada ANTES de "Browser Automation"** (prioridad de nivel superior)
+- ✅ **Después de "Ecosystem Evolution"** (mantiene el flujo del documento)
+- ❌ **NO ubicada después de DevOps línea 380** (rechazada como sub-óptima)
+
+### Índice Legible por Máquina
+
+- ✅ **11 entradas agregadas** a reference.yaml
+- ✅ **Timestamp actualizado** (2026-02-03)
+- ✅ **Punteros a líneas** de secciones de la guía (git_mcp_guide:102, git_mcp_decision_matrix:212)
+
+---
+
+## Ubicaciones Alternativas Consideradas
+
+### Opción A: Sección "Version Control (Official)" (IMPLEMENTADA)
 
 **Pros**:
-- Official servers get top-level visibility
-- Git foundational for all workflows (before testing/deployment)
-- Maintains separation: official vs community servers
+- Los servidores oficiales obtienen visibilidad de nivel superior
+- Git es fundamental para todos los flujos de trabajo (antes de testing/deployment)
+- Mantiene la separación: servidores oficiales vs comunitarios
 
-**Cons**:
-- Adds new top-level section (document structure change)
+**Contras**:
+- Agrega nueva sección de nivel superior (cambio de estructura del documento)
 
-### Option B: "Quick Start Stack" Item 0
-
-**Pros**:
-- Maximum visibility (MVP essentials)
-- Positions Git as prerequisite for other tools
-
-**Cons**:
-- Quick Start Stack currently community servers only (Playwright, Semgrep)
-- Mixing official/community in same section
-
-### Option C: Extend "Official vs Community Servers" Table
+### Opción B: Ítem 0 de "Quick Start Stack"
 
 **Pros**:
-- Minimal structure change
-- Inline with existing mention (line 29)
+- Máxima visibilidad (esenciales del MVP)
+- Posiciona Git como prerequisito para otras herramientas
 
-**Cons**:
-- Table format limits detail (no 12 tools, no config examples, no decision matrix)
-- Doesn't address git/github/bash confusion
+**Contras**:
+- Quick Start Stack actualmente solo servidores comunitarios (Playwright, Semgrep)
+- Mezcla oficial/comunitario en la misma sección
 
-**Decision**: Option A implemented (best balance visibility + detail + structure)
+### Opción C: Extender tabla "Official vs Community Servers"
 
----
+**Pros**:
+- Cambio mínimo de estructura
+- En línea con la mención existente (línea 29)
 
-## Comparison with Other Resources
+**Contras**:
+- El formato de tabla limita el detalle (sin 12 herramientas, sin ejemplos de configuración, sin matriz de decisión)
+- No aborda la confusión git/github/bash
 
-### Similar Resources
-
-| Resource | Coverage | Strengths | Weaknesses |
-|----------|----------|-----------|------------|
-| **Official Git MCP README** | Installation, tools list | Authoritative, up-to-date | Lacks decision tree, workflow examples |
-| **MCP Protocol Spec** | Abstract protocol | Comprehensive spec | No Git-specific guidance |
-| **Cursor/Cody Docs** | Basic Git MCP mention | Alternative IDE context | Less detail than this guide |
-
-### Unique Value in This Guide
-
-1. **Decision Matrix**: Git MCP vs GitHub MCP vs Bash tool (11 operations) — not in official docs
-2. **Workflow Examples**: 7 real-world scenarios with justifications — not in official docs
-3. **Multi-repo Config**: Multiple instances example — not in official docs
-4. **Token Efficiency**: context_lines benefits quantified — not in official docs
-5. **Quality Score**: 8.5/10 with 5-criteria breakdown — not in official docs
+**Decisión**: Opción A implementada (mejor equilibrio entre visibilidad + detalle + estructura)
 
 ---
 
-## Maintenance Notes
+## Comparación con Otros Recursos
 
-### Update Triggers
+### Recursos Similares
 
-- **Quarterly review**: Check GitHub repo for new tools, API changes (early development warning)
-- **Version milestones**: v1.0 release (exit early development) → update status, score
-- **Breaking changes**: API modifications → update examples, add migration guide
-- **New IDE integrations**: Additional platforms → update integration list
+| Recurso | Cobertura | Fortalezas | Debilidades |
+|---------|-----------|------------|------------|
+| **README oficial de Git MCP** | Instalación, lista de herramientas | Autoritativo, actualizado | Sin árbol de decisión, sin ejemplos de flujos de trabajo |
+| **Especificación del Protocolo MCP** | Protocolo abstracto | Especificación completa | Sin orientación específica de Git |
+| **Documentación de Cursor/Cody** | Mención básica de Git MCP | Contexto de IDE alternativo | Menos detalle que esta guía |
 
-### Monitoring
+### Valor Único en Esta Guía
 
-- **GitHub repo**: https://github.com/modelcontextprotocol/servers/tree/main/src/git
-- **Parent repo releases**: https://github.com/modelcontextprotocol/servers/releases
-- **MCP Protocol Spec**: https://modelcontextprotocol.io
-
----
-
-## Credits
-
-- **Source**: [Anthropic MCP Servers - Git](https://github.com/modelcontextprotocol/servers/tree/main/src/git)
-- **Evaluation**: Perplexity Deep Research (initial content extraction)
-- **Challenge**: technical-writer agent (a4f5e49) - score revision 3/5 → 5/5, placement critique, decision matrix requirement
-- **Fact-Check**: WebFetch re-verification (100% claims validated)
-- **Integration**: Claude Code Ultimate Guide (2026-02-03)
+1. **Matriz de Decisión**: Git MCP vs GitHub MCP vs herramienta Bash (11 operaciones) — no en los docs oficiales
+2. **Ejemplos de Flujos de Trabajo**: 7 escenarios del mundo real con justificaciones — no en los docs oficiales
+3. **Configuración Multi-repo**: Ejemplo de múltiples instancias — no en los docs oficiales
+4. **Eficiencia de Tokens**: Beneficios de context_lines cuantificados — no en los docs oficiales
+5. **Puntuación de Calidad**: 8.5/10 con desglose de 5 criterios — no en los docs oficiales
 
 ---
 
-## Appendix: Decision Matrix (Extracted)
+## Notas de Mantenimiento
 
-| Operation | Git MCP | GitHub MCP | Bash Tool | Justification |
-|-----------|---------|------------|-----------|---------------|
-| **Local commits** | ✅ Best | ❌ | ⚠️ OK | Structured output, cross-platform safe |
-| **Branch management** | ✅ Best | ❌ | ⚠️ OK | `git_branch` filtering, SHA contains/excludes |
-| **Diff/log analysis** | ✅ Best | ❌ | ⚠️ OK | `context_lines` control, token-efficient |
-| **Staging files** | ✅ Best | ❌ | ⚠️ OK | Pattern matching (`git_add`), safer |
-| **PR creation** | ❌ | ✅ Best | ⚠️ gh CLI | GitHub API, labels, assignees, reviewers |
-| **Issue management** | ❌ | ✅ Best | ⚠️ gh CLI | GitHub-specific operations |
-| **CI/CD status checks** | ❌ | ✅ Best | ⚠️ gh CLI | GitHub Actions integration |
-| **Interactive rebase** | ❌ | ❌ | ✅ Best | Git MCP doesn't support `-i` flag |
-| **Reflog recovery** | ❌ | ❌ | ✅ Best | Advanced Git operations |
-| **Git bisect debugging** | ❌ | ❌ | ✅ Best | Complex debugging workflows |
-| **Multi-tool pipelines** | ✅ | ✅ | ❌ | MCP servers compose with other MCP tools |
+### Disparadores de Actualización
+
+- **Revisión trimestral**: Verificar repositorio de GitHub para nuevas herramientas, cambios de API (advertencia de desarrollo temprano)
+- **Hitos de versión**: Release v1.0 (salida de desarrollo temprano) → actualizar estado, puntuación
+- **Breaking changes**: Modificaciones de API → actualizar ejemplos, agregar guía de migración
+- **Nuevas integraciones con IDE**: Plataformas adicionales → actualizar lista de integraciones
+
+### Monitoreo
+
+- **Repositorio de GitHub**: https://github.com/modelcontextprotocol/servers/tree/main/src/git
+- **Releases del repositorio padre**: https://github.com/modelcontextprotocol/servers/releases
+- **Especificación del Protocolo MCP**: https://modelcontextprotocol.io
 
 ---
 
-**End of Evaluation**
+## Créditos
+
+- **Fuente**: [Anthropic MCP Servers - Git](https://github.com/modelcontextprotocol/servers/tree/main/src/git)
+- **Evaluación**: Perplexity Deep Research (extracción de contenido inicial)
+- **Cuestionamiento**: Agente technical-writer (a4f5e49) - revisión de puntuación 3/5 → 5/5, crítica de ubicación, requisito de matriz de decisión
+- **Verificación de datos**: Re-verificación con WebFetch (100% de afirmaciones validadas)
+- **Integración**: Claude Code Ultimate Guide (2026-02-03)
+
+---
+
+## Apéndice: Matriz de Decisión (Extraída)
+
+| Operación | Git MCP | GitHub MCP | Herramienta Bash | Justificación |
+|-----------|---------|------------|-----------------|---------------|
+| **Commits locales** | ✅ Mejor | ❌ | ⚠️ OK | Salida estructurada, seguro multi-plataforma |
+| **Gestión de ramas** | ✅ Mejor | ❌ | ⚠️ OK | Filtrado de `git_branch`, SHA contains/excludes |
+| **Análisis de diff/log** | ✅ Mejor | ❌ | ⚠️ OK | Control de `context_lines`, eficiente en tokens |
+| **Preparación de archivos** | ✅ Mejor | ❌ | ⚠️ OK | Coincidencia de patrones (`git_add`), más seguro |
+| **Creación de PR** | ❌ | ✅ Mejor | ⚠️ gh CLI | API de GitHub, labels, assignees, reviewers |
+| **Gestión de issues** | ❌ | ✅ Mejor | ⚠️ gh CLI | Operaciones específicas de GitHub |
+| **Verificaciones de estado CI/CD** | ❌ | ✅ Mejor | ⚠️ gh CLI | Integración con GitHub Actions |
+| **Rebase interactivo** | ❌ | ❌ | ✅ Mejor | Git MCP no soporta flag `-i` |
+| **Recuperación por reflog** | ❌ | ❌ | ✅ Mejor | Operaciones avanzadas de Git |
+| **Depuración con git bisect** | ❌ | ❌ | ✅ Mejor | Flujos de trabajo de depuración complejos |
+| **Pipelines multi-herramienta** | ✅ | ✅ | ❌ | Los servidores MCP se componen con otras herramientas MCP |
+
+---
+
+**Fin de la Evaluación**

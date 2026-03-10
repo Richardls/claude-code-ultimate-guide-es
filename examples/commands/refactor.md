@@ -1,28 +1,28 @@
 ---
 name: refactor
-description: "Analyze code for SOLID violations and suggest targeted improvements"
+description: "Analizar código en busca de violaciones SOLID y sugerir mejoras dirigidas"
 ---
 
-# SOLID Refactoring Assistant
+# Asistente de Refactorización SOLID
 
-Analyze code for SOLID violations and suggest targeted improvements.
+Analiza código en busca de violaciones SOLID y sugiere mejoras dirigidas.
 
-## Purpose
+## Propósito
 
-Identify refactoring opportunities based on:
-- SOLID principle violations
-- Code smells and anti-patterns
-- Complexity metrics
-- Duplication detection
+Identificar oportunidades de refactorización basadas en:
+- Violaciones de principios SOLID
+- Code smells y anti-patrones
+- Métricas de complejidad
+- Detección de duplicación
 
-## Instructions
+## Instrucciones
 
-### Step 1: Scope Analysis
+### Paso 1: Análisis del Alcance
 
-Determine the refactoring scope from user input:
-- Single file: Deep analysis
-- Directory: Pattern detection across files
-- Function/class: Focused extraction suggestions
+Determinar el alcance de refactorización a partir del input del usuario:
+- Archivo único: Análisis profundo
+- Directorio: Detección de patrones entre archivos
+- Función/clase: Sugerencias enfocadas de extracción
 
 ```bash
 # Get file/directory stats
@@ -35,15 +35,15 @@ elif [ -d "$TARGET" ]; then
 fi
 ```
 
-### Step 2: SOLID Violations Detection
+### Paso 2: Detección de Violaciones SOLID
 
-#### S - Single Responsibility
+#### S - Responsabilidad Única
 
-Look for:
-- Files > 300 lines
-- Functions > 50 lines
-- Classes with > 10 methods
-- Mixed concerns (data + UI + business logic)
+Buscar:
+- Archivos > 300 líneas
+- Funciones > 50 líneas
+- Clases con > 10 métodos
+- Preocupaciones mezcladas (datos + UI + lógica de negocio)
 
 ```bash
 # Find large files
@@ -53,35 +53,35 @@ find . -name "*.{ts,js,py}" -exec wc -l {} + 2>/dev/null | sort -rn | head -10
 grep -rn "function\|def \|fn " --include="*.{ts,js,py,rs}" . | head -20
 ```
 
-#### O - Open/Closed Principle
+#### O - Principio Abierto/Cerrado
 
-Look for:
-- Switch/case statements on types
-- Repeated if/else type checking
-- Direct modifications vs extensions
+Buscar:
+- Sentencias switch/case sobre tipos
+- Verificación repetida de tipos con if/else
+- Modificaciones directas vs extensiones
 
-#### L - Liskov Substitution
+#### L - Sustitución de Liskov
 
-Look for:
-- Overridden methods that throw "not implemented"
-- Type checks before method calls
-- Empty method overrides
+Buscar:
+- Métodos sobrescritos que lanzan "not implemented"
+- Verificaciones de tipo antes de llamadas a métodos
+- Sobrescrituras de métodos vacías
 
-#### I - Interface Segregation
+#### I - Segregación de Interfaces
 
-Look for:
-- Large interfaces (> 10 methods)
-- Classes implementing unused interface methods
-- Fat service classes
+Buscar:
+- Interfaces grandes (> 10 métodos)
+- Clases implementando métodos de interfaz no utilizados
+- Clases de servicio demasiado grandes
 
-#### D - Dependency Inversion
+#### D - Inversión de Dependencias
 
-Look for:
-- Direct instantiation of dependencies (`new Service()`)
-- Hardcoded class references
-- Missing dependency injection
+Buscar:
+- Instanciación directa de dependencias (`new Service()`)
+- Referencias hardcodeadas a clases
+- Falta de inyección de dependencias
 
-### Step 3: Code Smells
+### Paso 3: Code Smells
 
 ```bash
 # Duplication patterns
@@ -95,39 +95,39 @@ grep -rn "function.*,.*,.*,.*," --include="*.{ts,js}" . 2>/dev/null | head -10
 grep -rn "^\s\{16,\}" --include="*.{ts,js,py}" . 2>/dev/null | head -10
 ```
 
-### Step 4: Complexity Assessment
+### Paso 4: Evaluación de Complejidad
 
-For each issue found, assess:
-- **Impact**: How much code is affected?
-- **Risk**: What could break?
-- **Effort**: Lines to change, tests needed?
+Para cada problema encontrado, evaluar:
+- **Impacto**: ¿Cuánto código se ve afectado?
+- **Riesgo**: ¿Qué podría romperse?
+- **Esfuerzo**: ¿Líneas a cambiar, tests necesarios?
 
-## Output Format
+## Formato de Salida
 
 ---
 
-### 🔧 Refactoring Analysis
+### 🔧 Análisis de Refactorización
 
-**Target**: [file/directory]
-**Lines Analyzed**: [count]
+**Objetivo**: [archivo/directorio]
+**Líneas Analizadas**: [cantidad]
 
-### 📊 SOLID Scorecard
+### 📊 Tarjeta de Puntuación SOLID
 
-| Principle | Status | Issues Found |
-|-----------|--------|--------------|
-| Single Responsibility | 🟡 | 3 large classes |
-| Open/Closed | 🟢 | OK |
-| Liskov Substitution | 🟢 | OK |
-| Interface Segregation | 🔴 | 2 fat interfaces |
-| Dependency Inversion | 🟡 | 5 direct instantiations |
+| Principio | Estado | Problemas Encontrados |
+|-----------|--------|----------------------|
+| Responsabilidad Única | 🟡 | 3 clases grandes |
+| Abierto/Cerrado | 🟢 | OK |
+| Sustitución de Liskov | 🟢 | OK |
+| Segregación de Interfaces | 🔴 | 2 interfaces demasiado grandes |
+| Inversión de Dependencias | 🟡 | 5 instanciaciones directas |
 
-### 🎯 Priority Refactorings
+### 🎯 Refactorizaciones Prioritarias
 
-#### 1. [Highest Impact] - Extract class from `UserService`
+#### 1. [Mayor Impacto] - Extraer clase de `UserService`
 
-**Violation**: Single Responsibility
-**Current**: 450 lines handling auth + profile + notifications
-**Suggested**:
+**Violación**: Responsabilidad Única
+**Actual**: 450 líneas manejando auth + perfil + notificaciones
+**Sugerido**:
 ```
 UserService.ts (450 lines)
     ↓ Extract
@@ -135,13 +135,13 @@ AuthService.ts (~150 lines)
 ProfileService.ts (~150 lines)
 NotificationService.ts (~100 lines)
 ```
-**Risk**: Medium (update imports)
-**Tests Needed**: Update dependency injection in tests
+**Riesgo**: Medio (actualizar imports)
+**Tests Necesarios**: Actualizar inyección de dependencias en tests
 
-#### 2. [Second Priority] - Replace switch with polymorphism
+#### 2. [Segunda Prioridad] - Reemplazar switch con polimorfismo
 
-**Location**: `src/handlers/payment.ts:45`
-**Current**:
+**Ubicación**: `src/handlers/payment.ts:45`
+**Actual**:
 ```typescript
 switch (paymentType) {
   case 'card': // 50 lines
@@ -149,66 +149,66 @@ switch (paymentType) {
   case 'crypto': // 50 lines
 }
 ```
-**Suggested**: Strategy pattern with `PaymentProcessor` interface
-**Risk**: Low (isolated change)
+**Sugerido**: Patrón Strategy con interfaz `PaymentProcessor`
+**Riesgo**: Bajo (cambio aislado)
 
 ### 📝 Code Smells
 
-| Smell | Location | Severity |
-|-------|----------|----------|
-| Long Method | `api.ts:calculateTotal` (120 lines) | 🟠 High |
-| Duplicate Code | `utils/*.ts` (3 similar blocks) | 🟡 Medium |
-| Deep Nesting | `parser.ts:parse` (6 levels) | 🟡 Medium |
+| Smell | Ubicación | Severidad |
+|-------|-----------|-----------|
+| Método Largo | `api.ts:calculateTotal` (120 líneas) | 🟠 Alta |
+| Código Duplicado | `utils/*.ts` (3 bloques similares) | 🟡 Media |
+| Anidamiento Profundo | `parser.ts:parse` (6 niveles) | 🟡 Media |
 
-### 🚀 Quick Wins (Low Risk, High Value)
+### 🚀 Victorias Rápidas (Bajo Riesgo, Alto Valor)
 
-1. Extract `validateEmail()` to shared utils (used in 4 places)
-2. Replace magic numbers with named constants
-3. Add early returns to reduce nesting in `processOrder()`
+1. Extraer `validateEmail()` a utilidades compartidas (usado en 4 lugares)
+2. Reemplazar números mágicos con constantes nombradas
+3. Agregar retornos tempranos para reducir anidamiento en `processOrder()`
 
-### ⚠️ Technical Debt Notes
+### ⚠️ Notas de Deuda Técnica
 
-- [Item to track for future sprints]
+- [Elemento a rastrear para futuros sprints]
 
 ---
 
-## Refactoring Safety Checklist
+## Checklist de Seguridad para Refactorización
 
-Before applying suggestions:
+Antes de aplicar sugerencias:
 
-- [ ] Tests exist for affected code
-- [ ] Create feature branch
-- [ ] Commit current state
-- [ ] Apply one refactoring at a time
-- [ ] Run tests after each change
-- [ ] Review diff before committing
+- [ ] Existen tests para el código afectado
+- [ ] Crear rama de funcionalidad
+- [ ] Hacer commit del estado actual
+- [ ] Aplicar una refactorización a la vez
+- [ ] Ejecutar tests después de cada cambio
+- [ ] Revisar diff antes de hacer commit
 
-## Usage
+## Uso
 
-**Analyze specific file:**
+**Analizar archivo específico:**
 ```
 /refactor src/services/user.ts
 ```
 
-**Analyze directory:**
+**Analizar directorio:**
 ```
 /refactor src/api/
 ```
 
-**Focus on specific principle:**
+**Enfocarse en principio específico:**
 ```
 /refactor --focus=srp src/services/
 ```
 
-**With complexity threshold:**
+**Con umbral de complejidad:**
 ```
 /refactor --threshold=high
 ```
 
-## References
+## Referencias
 
-- Martin Fowler's Refactoring Catalog
-- Clean Code by Robert C. Martin
-- SOLID principles by Robert C. Martin
+- Catálogo de Refactorización de Martin Fowler
+- Clean Code de Robert C. Martin
+- Principios SOLID de Robert C. Martin
 
 $ARGUMENTS

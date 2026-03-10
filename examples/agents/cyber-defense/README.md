@@ -1,12 +1,12 @@
-# Cyber Defense Agent Team
+# Equipo de Agentes de Ciberdefensa
 
-A 4-agent pipeline that detects security threats in log files. Built natively with Claude Code Agent Teams.
+Un pipeline de 4 agentes que detecta amenazas de seguridad en archivos de log. Construido nativamente con Claude Code Agent Teams.
 
-**This example exists to compare two approaches**: LangGraph (the Python framework) vs Claude Code Agent Teams (native). Same system, two architectures. The delta tells you when to use which.
+**Este ejemplo existe para comparar dos enfoques**: LangGraph (el framework de Python) vs Claude Code Agent Teams (nativo). El mismo sistema, dos arquitecturas. La diferencia te indica cuándo usar cada uno.
 
 ---
 
-## Architecture
+## Arquitectura
 
 ```
 log-ingestor (haiku)
@@ -20,17 +20,17 @@ threat-reporter (sonnet)
 cyber-defense-report.md
 ```
 
-Each agent has a single responsibility and passes data to the next via shared JSON files. The orchestration skill (`/cyber-defense-team`) sequences the spawns and reports results.
+Cada agente tiene una responsabilidad única y pasa datos al siguiente a través de archivos JSON compartidos. El skill de orquestación (`/cyber-defense-team`) secuencia las invocaciones y reporta resultados.
 
-**Usage**: `/cyber-defense-team /var/log/nginx/access.log`
+**Uso**: `/cyber-defense-team /var/log/nginx/access.log`
 
 ---
 
 ## LangGraph vs Claude Code Agent Teams
 
-Same system built twice. Here's the full comparison.
+El mismo sistema construido dos veces. Aquí la comparación completa.
 
-### The LangGraph Version (~150 lines of Python)
+### La Versión con LangGraph (~150 líneas de Python)
 
 ```python
 from typing import TypedDict, List
@@ -138,9 +138,9 @@ def analyze_logs(logs: str) -> str:
     return result.get("report", "No threats detected.")
 ```
 
-### The Claude Code Version (~60 lines of YAML/Markdown)
+### La Versión con Claude Code (~60 líneas de YAML/Markdown)
 
-Four agent files, one skill file. No graph assembly, no TypedDict, no boilerplate.
+Cuatro archivos de agente, un archivo de skill. Sin ensamblaje de grafos, sin TypedDict, sin boilerplate.
 
 ```
 examples/agents/cyber-defense/
@@ -153,56 +153,56 @@ examples/skills/cyber-defense-team/
 └── SKILL.md              (~70 lines)
 ```
 
-Each agent file is a YAML frontmatter (name, model, tools) + a plain English system prompt describing role, inputs, outputs, and constraints. The skill file sequences the agents with `Agent tool` calls.
+Cada archivo de agente tiene un frontmatter YAML (nombre, modelo, herramientas) + un prompt de sistema en lenguaje natural que describe el rol, entradas, salidas y restricciones. El archivo de skill secuencia los agentes con llamadas a `Agent tool`.
 
 ---
 
-## Side-by-Side Comparison
+## Comparación Lado a Lado
 
-| Dimension | LangGraph | Claude Code Agent Teams |
+| Dimensión | LangGraph | Claude Code Agent Teams |
 |-----------|-----------|------------------------|
-| **Total code** | ~150 lines Python | ~60 lines YAML/Markdown |
-| **State management** | Explicit `TypedDict` definition | Implicit — JSON files between agents |
-| **Memory** | Manual `MemorySaver` setup | Native (files persist by default) |
-| **Tool definition** | `@tool` decorated Python functions | MCP servers or built-in tools |
-| **Conditional logic** | `add_conditional_edges()` | Natural language in skill ("if no anomalies, skip to Step 5") |
-| **Model selection** | One model for all nodes | Per-agent (haiku for parsing, sonnet for reasoning) |
-| **Debugging** | `print()` + LangSmith (paid) | Native Claude Code UI |
-| **New agent role** | New function + `add_node()` + `add_edge()` | New `.md` file |
-| **Onboarding** | Learn LangGraph API | Read a Markdown file |
-| **Deployment** | FastAPI or Gradio (~50 more lines) | `claude` CLI, done |
-| **Dependencies** | `langgraph`, `langchain`, `langchain-openai` | None (built into Claude Code) |
+| **Código total** | ~150 líneas de Python | ~60 líneas de YAML/Markdown |
+| **Gestión de estado** | Definición explícita con `TypedDict` | Implícita — archivos JSON entre agentes |
+| **Memoria** | Configuración manual de `MemorySaver` | Nativa (los archivos persisten por defecto) |
+| **Definición de herramientas** | Funciones Python decoradas con `@tool` | Servidores MCP o herramientas integradas |
+| **Lógica condicional** | `add_conditional_edges()` | Lenguaje natural en el skill ("si no hay anomalías, saltar al Paso 5") |
+| **Selección de modelo** | Un modelo para todos los nodos | Por agente (haiku para parsing, sonnet para razonamiento) |
+| **Depuración** | `print()` + LangSmith (de pago) | UI nativa de Claude Code |
+| **Nuevo rol de agente** | Nueva función + `add_node()` + `add_edge()` | Nuevo archivo `.md` |
+| **Onboarding** | Aprender la API de LangGraph | Leer un archivo Markdown |
+| **Despliegue** | FastAPI o Gradio (~50 líneas más) | CLI `claude`, listo |
+| **Dependencias** | `langgraph`, `langchain`, `langchain-openai` | Ninguna (integrado en Claude Code) |
 
 ---
 
-## When to Use Which
+## Cuándo Usar Cada Uno
 
-**Use Claude Code Agent Teams when:**
-- You want to move fast — prototype to working system in 30 minutes
-- Your team includes non-developers who may read or edit agent prompts
-- The pipeline is internal tooling (not a public API endpoint)
-- You need to iterate on agent behavior frequently (edit a `.md` file, done)
+**Usa Claude Code Agent Teams cuando:**
+- Quieras avanzar rápido — de prototipo a sistema funcional en 30 minutos
+- Tu equipo incluya personas no técnicas que puedan leer o editar prompts de agentes
+- El pipeline sea herramientas internas (no un endpoint de API público)
+- Necesites iterar frecuentemente en el comportamiento del agente (editar un archivo `.md`, listo)
 
-**Use LangGraph when:**
-- You need to embed the system inside a larger Python application
-- You want to expose the pipeline as a REST API for external consumers
-- You need deterministic state transitions that must be unit-tested
-- Your team is already Python-native and has LangGraph expertise
+**Usa LangGraph cuando:**
+- Necesites integrar el sistema dentro de una aplicación Python más grande
+- Quieras exponer el pipeline como una API REST para consumidores externos
+- Necesites transiciones de estado determinísticas que deban ser testeadas con pruebas unitarias
+- Tu equipo ya trabaje nativamente con Python y tenga experiencia con LangGraph
 
-**The honest tradeoff**: LangGraph gives you more programmatic control and Python ecosystem access. Claude Code Agent Teams give you less boilerplate, faster iteration, and no infrastructure to maintain. For internal tooling and knowledge work pipelines, the Claude Code approach typically wins on total cost of ownership.
+**La compensación honesta**: LangGraph te da más control programático y acceso al ecosistema Python. Claude Code Agent Teams te dan menos boilerplate, iteración más rápida y cero infraestructura que mantener. Para herramientas internas y pipelines de trabajo con conocimiento, el enfoque de Claude Code típicamente gana en costo total de propiedad.
 
 ---
 
-## Files in This Example
+## Archivos en Este Ejemplo
 
-| File | Agent Role | Model | Responsibility |
+| Archivo | Rol del Agente | Modelo | Responsabilidad |
 |------|-----------|-------|----------------|
-| `log-ingestor.md` | Stage 1 | haiku | Parse raw logs → `cyber-defense-events.json` |
-| `anomaly-detector.md` | Stage 2 | sonnet | Detect patterns → `cyber-defense-anomalies.json` |
-| `risk-classifier.md` | Stage 3 | sonnet | Score risk → `cyber-defense-risk.json` |
-| `threat-reporter.md` | Stage 4 | sonnet | Generate → `cyber-defense-report.md` |
-| `../skills/cyber-defense-team/SKILL.md` | Orchestrator | — | Sequence agents, handle errors, summarize |
+| `log-ingestor.md` | Etapa 1 | haiku | Parsear logs crudos -> `cyber-defense-events.json` |
+| `anomaly-detector.md` | Etapa 2 | sonnet | Detectar patrones -> `cyber-defense-anomalies.json` |
+| `risk-classifier.md` | Etapa 3 | sonnet | Evaluar riesgo -> `cyber-defense-risk.json` |
+| `threat-reporter.md` | Etapa 4 | sonnet | Generar -> `cyber-defense-report.md` |
+| `../skills/cyber-defense-team/SKILL.md` | Orquestador | — | Secuenciar agentes, manejar errores, resumir |
 
 ---
 
-**Inspired by**: Maryam Miradi's SMART COMPASS framework — same system, different stack.
+**Inspirado en**: El framework SMART COMPASS de Maryam Miradi — mismo sistema, diferente stack.

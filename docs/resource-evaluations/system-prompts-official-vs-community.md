@@ -1,228 +1,228 @@
-# Resource Evaluation: System Prompts (Official vs Community Repository)
+# Evaluación de recurso: System Prompts (Repositorio oficial vs comunitario)
 
-**Evaluated**: 2026-01-26
-**Evaluator**: Claude Sonnet 4.5 + technical-writer agent challenge
-**Target Guide**: Claude Code Ultimate Guide v3.14.0
+**Evaluado**: 2026-01-26
+**Evaluador**: Claude Sonnet 4.5 + challenge del agente technical-writer
+**Guía objetivo**: Claude Code Ultimate Guide v3.14.0
 
 ---
 
-## Executive Summary
+## Resumen ejecutivo
 
-**Resource**: GitHub repository `x1xhlol/system-prompts-and-models-of-ai-tools`
+**Recurso**: Repositorio GitHub `x1xhlol/system-prompts-and-models-of-ai-tools`
 **URL**: https://github.com/x1xhlol/system-prompts-and-models-of-ai-tools/tree/main/Anthropic
 
-**Initial Score**: 4/5 (Very Relevant)
-**Challenged Score**: 3/5 (Relevant)
-**Final Score**: **2/5 (Marginal - Secondary Information)**
+**Puntuación inicial**: 4/5 (Muy relevante)
+**Puntuación desafiada**: 3/5 (Relevante)
+**Puntuación final**: **2/5 (Marginal - Información secundaria)**
 
-**Decision**: **Do not integrate x1xhlol repository. Integrate official Anthropic sources instead.**
+**Decisión**: **No integrar el repositorio x1xhlol. Integrar fuentes oficiales de Anthropic en su lugar.**
 
-**Critical Discovery**: Anthropic **already publishes system prompts officially** at https://platform.claude.com/docs/en/release-notes/system-prompts, making the community repository redundant for most use cases.
-
----
-
-## 📄 Resource Description
-
-### Content Summary
-
-**Type**: Community-curated collection of system prompts and configurations for 30+ AI coding tools
-
-**Key Points**:
-1. **Anthropic folder**: Contains "Claude Code 2.0.txt", "Claude for Chrome", and "Sonnet 4.5 Prompt.txt"
-2. **Scope**: 36 tools documented (Anthropic, Cursor, Windsurf, v0, Devin, etc.)
-3. **Community metrics**: 111k stars, 29k forks, GPL-3.0 license, 472 commits
-4. **Volume**: 30,000+ lines of documentation
-5. **Security warning**: "Exposed prompts can become targets for hackers"
-
-### Methodology
-
-**Extraction process**: ❌ Not documented
-
-From Perplexity search:
-- Described as "community-curated collection"[1]
-- Multiple maintainers contribute[1]
-- New prompts released on Discord before GitHub[2]
-- **No technical methodology explained** (reverse engineering, API leaks, crowdsourcing)
-
-**Red flags**:
-- No timestamps on prompts
-- No official endorsements from Anthropic, Cursor, or other companies
-- "Claude Code 2.0" version not found in official Anthropic documentation
-- Sponsorship logos (Tembo, Latitude) but no validation statements
+**Descubrimiento crítico**: Anthropic **ya publica los system prompts oficialmente** en https://platform.claude.com/docs/en/release-notes/system-prompts, haciendo redundante el repositorio comunitario para la mayoría de los casos de uso.
 
 ---
 
-## 🎯 Evaluation Score Evolution
+## Descripción del recurso
 
-### Initial Assessment: 4/5
+### Resumen del contenido
 
-**Reasoning**:
-- Guide mentions "System prompt (~5-15K)" without full details (architecture.md:270)
-- "What We Don't Know" section shows 30% confidence on prompt contents
-- Repository fills apparent documentation gap
+**Tipo**: Colección curada por la comunidad de system prompts y configuraciones para más de 30 herramientas de IA
 
-**Flaws in reasoning**:
-- Overestimated the "gap" (guide already provides conceptual understanding)
-- Didn't verify if official sources existed
-- Didn't account for versioning risk
+**Puntos clave**:
+1. **Carpeta Anthropic**: Contiene "Claude Code 2.0.txt", "Claude for Chrome" y "Sonnet 4.5 Prompt.txt"
+2. **Alcance**: 36 herramientas documentadas (Anthropic, Cursor, Windsurf, v0, Devin, etc.)
+3. **Métricas comunitarias**: 111k stars, 29k forks, licencia GPL-3.0, 472 commits
+4. **Volumen**: Más de 30,000 líneas de documentación
+5. **Advertencia de seguridad**: "Los prompts expuestos pueden convertirse en objetivos para hackers"
 
-### After Challenge (technical-writer): 3/5
+### Metodología
 
-**Agent critique accepted**:
-1. ✅ Gap overstated: `(~5-15K)` estimate sufficient for 95% of readers
-2. ✅ Versioning risk: Community prompts potentially obsolete
-3. ✅ Methodology unclear: No extraction process documented
-4. ✅ Scope creep: 36 tools = distraction from Claude Code focus
-5. ✅ Integration cost: 8-10 hours validation for marginal benefit
+**Proceso de extracción**: ❌ No documentado
 
-**Score adjustment**: 4/5 → 3/5 (relevant but non-critical)
+Según búsqueda en Perplexity:
+- Descrito como "colección curada por la comunidad"[1]
+- Múltiples mantenedores contribuyen[1]
+- Nuevos prompts publicados en Discord antes de GitHub[2]
+- **Sin metodología técnica explicada** (ingeniería inversa, filtraciones de API, crowdsourcing)
 
-### After Perplexity Fact-Check: 2/5
-
-**Critical discovery**:
-- ✅ **Anthropic publishes prompts officially**: https://platform.claude.com/docs/en/release-notes/system-prompts
-- ✅ **Community analyses exist**: Simon Willison (May 2025), PromptHub (June 2025)
-- ❌ **x1xhlol repository = secondary copy** without added value
-
-**Score adjustment**: 3/5 → 2/5 (marginal - redundant with official sources)
+**Señales de alerta**:
+- Sin marcas de tiempo en los prompts
+- Sin respaldo oficial de Anthropic, Cursor u otras empresas
+- Versión "Claude Code 2.0" no encontrada en documentación oficial de Anthropic
+- Logos de patrocinio (Tembo, Latitude) pero sin declaraciones de validación
 
 ---
 
-## ⚖️ Comparative Analysis
+## Evolución de la puntuación
 
-| Aspect | x1xhlol Repository | Official Anthropic Sources | Our Guide |
-|--------|-------------------|---------------------------|-----------|
-| **Authority** | ❌ Community (no endorsement) | ✅ Anthropic official | ✅ Tiered sources (Tier 1-3) |
-| **Methodology** | ❌ Not documented | ✅ Transparent publication | ✅ Explicit confidence labels |
-| **Versioning** | ❌ No timestamps | ✅ Release notes dated | ✅ Verified Jan 2026, CC 3.3.x |
-| **Claude Code specific** | ⚠️ "Claude Code 2.0.txt" (unverified) | ⚠️ Unclear if Code prompts published | ✅ Behavioral documentation |
-| **Coverage** | ➕ 36 tools comparative | ➖ Claude family only | ✅ Claude Code deep-dive |
-| **Validation** | ❌ None | ✅ Official Anthropic commitment | ✅ Behavior testing + sources |
-| **Accessibility** | ✅ GitHub public | ✅ platform.claude.com public | ✅ Open-source guide |
+### Evaluación inicial: 4/5
 
-**Winner for our guide**: **Official Anthropic sources** (Tier 1) + **Community analyses** (Simon Willison - Tier 2)
+**Razonamiento**:
+- La guía menciona "System prompt (~5-15K)" sin detalles completos (architecture.md:270)
+- La sección "What We Don't Know" muestra 30% de confianza sobre el contenido de los prompts
+- El repositorio llena una brecha aparente de documentación
 
----
+**Fallas en el razonamiento**:
+- Se sobreestimó la "brecha" (la guía ya proporciona comprensión conceptual)
+- No se verificó si existían fuentes oficiales
+- No se consideró el riesgo de versionamiento
 
-## 🔥 Challenge Results (technical-writer agent)
+### Después del challenge (technical-writer): 3/5
 
-### Key Critiques Accepted
+**Críticas del agente aceptadas**:
+1. ✅ Brecha exagerada: La estimación `(~5-15K)` es suficiente para el 95% de los lectores
+2. ✅ Riesgo de versionamiento: Los prompts comunitarios están potencialmente obsoletos
+3. ✅ Metodología poco clara: Sin proceso de extracción documentado
+4. ✅ Expansión del alcance: 36 herramientas = distracción del enfoque en Claude Code
+5. ✅ Costo de integración: 8-10 horas de validación para beneficio marginal
 
-**1. Score Overvaluation**
-- **Agent argument**: "Gap overstated. Guide already mentions system prompts. This is **granularity**, not absence."
-- **Verdict**: ✅ Accepted → Score reduced 4→3
+**Ajuste de puntuación**: 4/5 → 3/5 (relevante pero no crítico)
 
-**2. Omissions Identified**
-| Omission | Impact |
-|----------|--------|
-| **Methodology missing** | Legality/credibility uncertain |
-| **Last commit date** | Repository abandonment risk |
-| **Validation technique** | Prompts vs behavior unchecked |
-| **Official source exists** | **Anthropic already publishes (discovered via Perplexity)** |
-| **Integration cost** | 8-10 hours not calculated initially |
+### Después del fact-check con Perplexity: 2/5
 
-**3. Recommendations Flawed**
-- **Agent**: "Option A (link + warning) = 0 value added. Option B (comparative analysis) = scope creep."
-- **Better approach**: Extract selectively OR watchlist + monitor
-- **Verdict**: ✅ Accepted → Changed to "Do not integrate / Watchlist"
+**Descubrimiento crítico**:
+- ✅ **Anthropic publica oficialmente**: https://platform.claude.com/docs/en/release-notes/system-prompts
+- ✅ **Existen análisis comunitarios**: Simon Willison (mayo 2025), PromptHub (junio 2025)
+- ❌ **Repositorio x1xhlol = copia secundaria** sin valor agregado
 
-**4. Risks of Non-Integration Overstated**
-| Imagined Risk | Reality |
-|---------------|---------|
-| "Readers won't understand prompts" | **Low**. Conceptual explanation in architecture.md:269-272 sufficient |
-| "Competitors gain advantage" | **Low**. No competitor does deep comparative analysis |
-| "Unique comparative opportunity" | **Medium**. But cost > benefit (2+ days work) |
-
-**True risk of integration**: Dilution of focus (practical Claude Code → system prompt theory)
+**Ajuste de puntuación**: 3/5 → 2/5 (marginal - redundante con fuentes oficiales)
 
 ---
 
-## ✅ Fact-Check (Perplexity Verification)
+## Análisis comparativo
 
-### Search 1: Extraction Methodology
+| Aspecto | Repositorio x1xhlol | Fuentes oficiales Anthropic | Nuestra guía |
+|---------|---------------------|----------------------------|--------------|
+| **Autoridad** | ❌ Comunidad (sin respaldo) | ✅ Oficial de Anthropic | ✅ Fuentes por niveles (Tier 1-3) |
+| **Metodología** | ❌ No documentada | ✅ Publicación transparente | ✅ Etiquetas de confianza explícitas |
+| **Versionamiento** | ❌ Sin marcas de tiempo | ✅ Notas de release fechadas | ✅ Verificado Ene 2026, CC 3.3.x |
+| **Específico de Claude Code** | ⚠️ "Claude Code 2.0.txt" (sin verificar) | ⚠️ No claro si los prompts de Code se publican | ✅ Documentación de comportamiento |
+| **Cobertura** | ➕ Comparativo de 36 herramientas | ➖ Solo familia Claude | ✅ Deep-dive de Claude Code |
+| **Validación** | ❌ Ninguna | ✅ Compromiso oficial de Anthropic | ✅ Pruebas de comportamiento + fuentes |
+| **Accesibilidad** | ✅ GitHub público | ✅ platform.claude.com público | ✅ Guía open-source |
 
-**Query**: `x1xhlol system-prompts-and-models-of-ai-tools repository methodology how were prompts extracted`
-
-| Claim | Result | Confidence |
-|-------|--------|------------|
-| **Methodology documented** | ❌ "Community-curated collection" without technical details[1] | **100% (confirmed vague)** |
-| **Reverse engineering** | ❌ Not mentioned in sources | Unknown |
-| **Discord community** | ✅ "New instructions released on Discord before repository"[2] | 90% |
-| **Multiple maintainers** | ✅ Confirmed[1] | 90% |
-| **Security warning** | ✅ "Exposed prompts can become targets"[2] | 100% |
-
-**Conclusion**: Repository = community collection without validated extraction process.
+**Ganador para nuestra guía**: **Fuentes oficiales de Anthropic** (Tier 1) + **Análisis comunitarios** (Simon Willison - Tier 2)
 
 ---
 
-### Search 2: Version Freshness
+## Resultados del challenge (agente technical-writer)
 
-**Query**: `Claude Code 2.0 vs Claude Code 3.3 system prompt changes version differences`
+### Críticas clave aceptadas
 
-| Claim | Result | Confidence |
-|-------|--------|------------|
-| **Claude Code 2.0 exists** | ❌ "Cannot find specific information" | **90% (likely fictitious/obsolete)** |
-| **Version differences documented** | ❌ No official release notes found | 100% |
-| **Current version** | ⚠️ Guide documents 3.3.x, no "2.0" reference | 100% |
+**1. Sobrevaloración de la puntuación**
+- **Argumento del agente**: "Brecha exagerada. La guía ya menciona system prompts. Esto es **granularidad**, no ausencia."
+- **Veredicto**: ✅ Aceptado → Puntuación reducida 4→3
 
-**Conclusion**: **"Claude Code 2.0.txt" cannot be verified** against official versions. Likely outdated or mislabeled.
+**2. Omisiones identificadas**
+| Omisión | Impacto |
+|---------|---------|
+| **Metodología faltante** | Legalidad/credibilidad incierta |
+| **Fecha del último commit** | Riesgo de abandono del repositorio |
+| **Técnica de validación** | Prompts vs comportamiento no verificado |
+| **Fuente oficial existente** | **Anthropic ya publica (descubierto vía Perplexity)** |
+| **Costo de integración** | 8-10 horas no calculadas inicialmente |
+
+**3. Recomendaciones defectuosas**
+- **Agente**: "Opción A (enlace + advertencia) = 0 valor agregado. Opción B (análisis comparativo) = expansión del alcance."
+- **Mejor enfoque**: Extraer selectivamente O lista de seguimiento + monitorear
+- **Veredicto**: ✅ Aceptado → Cambiado a "No integrar / Lista de seguimiento"
+
+**4. Riesgos de no integración exagerados**
+| Riesgo imaginado | Realidad |
+|-----------------|----------|
+| "Los lectores no entenderán los prompts" | **Bajo**. La explicación conceptual en architecture.md:269-272 es suficiente |
+| "Los competidores ganan ventaja" | **Bajo**. Ningún competidor hace análisis comparativo profundo |
+| "Oportunidad comparativa única" | **Medio**. Pero costo > beneficio (2+ días de trabajo) |
+
+**Riesgo real de integración**: Dilución del enfoque (Claude Code práctico → teoría de system prompts)
 
 ---
 
-### Search 3: Official Sources & Validation
+## Fact-Check (verificación Perplexity)
 
-**Query**: `"system prompts" Claude Code Anthropic validation technical analysis`
+### Búsqueda 1: Metodología de extracción
 
-🚨 **CRITICAL DISCOVERY**:
+**Consulta**: `x1xhlol system-prompts-and-models-of-ai-tools repository methodology how were prompts extracted`
 
-| Finding | Source | Impact |
-|---------|--------|--------|
-| **Anthropic publishes officially** | ✅ platform.claude.com/docs/en/release-notes/system-prompts[5] | **x1xhlol redundant** |
-| **Transparency commitment** | ✅ "Part of their transparency commitment"[4] | Official endorsement exists |
-| **Claude.ai vs API distinction** | ✅ "Only apply to Claude.ai/mobile—NOT API"[1][5] | Important nuance |
-| **Community analysis (reputable)** | ✅ Simon Willison (May 2025)[1], PromptHub (June 2025) | High-quality alternatives exist |
-| **Claude Code specific** | ⚠️ "Agentic coding assistant" mentioned[7], full prompts unclear | Gap potentially exists |
+| Afirmación | Resultado | Confianza |
+|------------|----------|-----------|
+| **Metodología documentada** | ❌ "Colección curada por la comunidad" sin detalles técnicos[1] | **100% (confirmado vago)** |
+| **Ingeniería inversa** | ❌ No mencionada en las fuentes | Desconocida |
+| **Comunidad Discord** | ✅ "Nuevas instrucciones publicadas en Discord antes del repositorio"[2] | 90% |
+| **Múltiples mantenedores** | ✅ Confirmado[1] | 90% |
+| **Advertencia de seguridad** | ✅ "Los prompts expuestos pueden convertirse en objetivos"[2] | 100% |
 
-**Official Sources Identified**:
+**Conclusión**: Repositorio = colección comunitaria sin proceso de extracción validado.
+
+---
+
+### Búsqueda 2: Frescura de la versión
+
+**Consulta**: `Claude Code 2.0 vs Claude Code 3.3 system prompt changes version differences`
+
+| Afirmación | Resultado | Confianza |
+|------------|----------|-----------|
+| **Claude Code 2.0 existe** | ❌ "No se puede encontrar información específica" | **90% (probablemente ficticio/obsoleto)** |
+| **Diferencias de versión documentadas** | ❌ Sin notas de release oficiales encontradas | 100% |
+| **Versión actual** | ⚠️ La guía documenta 3.3.x, sin referencia a "2.0" | 100% |
+
+**Conclusión**: **"Claude Code 2.0.txt" no puede verificarse** contra versiones oficiales. Probablemente obsoleto o mal etiquetado.
+
+---
+
+### Búsqueda 3: Fuentes oficiales y validación
+
+**Consulta**: `"system prompts" Claude Code Anthropic validation technical analysis`
+
+**DESCUBRIMIENTO CRITICO**:
+
+| Hallazgo | Fuente | Impacto |
+|----------|--------|---------|
+| **Anthropic publica oficialmente** | ✅ platform.claude.com/docs/en/release-notes/system-prompts[5] | **x1xhlol redundante** |
+| **Compromiso de transparencia** | ✅ "Parte de su compromiso de transparencia"[4] | Existe respaldo oficial |
+| **Distinción Claude.ai vs API** | ✅ "Solo aplica a Claude.ai/móvil — NO a la API"[1][5] | Matiz importante |
+| **Análisis comunitario (reputado)** | ✅ Simon Willison (mayo 2025)[1], PromptHub (junio 2025) | Existen alternativas de alta calidad |
+| **Específico de Claude Code** | ⚠️ "Asistente de codificación agentic" mencionado[7], prompts completos no claros | Potencialmente existe una brecha |
+
+**Fuentes oficiales identificadas**:
 1. **Anthropic Docs**: https://platform.claude.com/docs/en/release-notes/system-prompts (Tier 1)
 2. **Simon Willison**: https://simonwillison.net/2025/May/25/claude-4-system-prompt/ (Tier 2)
 3. **PromptHub**: https://www.prompthub.us/blog/an-analysis-of-the-claude-4-system-prompt (Tier 2)
 
-**Conclusion**: **Official sources already available and superior**. x1xhlol repository offers no unique value for Claude.ai/mobile prompts.
+**Conclusión**: **Fuentes oficiales ya disponibles y superiores**. El repositorio x1xhlol no ofrece valor único para prompts de Claude.ai/móvil.
 
 ---
 
-### Fact-Check Summary Table
+### Tabla resumen del fact-check
 
-| Affirmation | Verified | Source | Correction |
-|-------------|----------|--------|------------|
-| **111k stars** | ✅ Confirmed | GitHub header (26/01/2026) | Dynamic metric |
-| **29k forks** | ✅ Confirmed | GitHub header | Dynamic metric |
-| **472 commits** | ✅ Confirmed | Repository stats | Active (but methodology unclear) |
-| **36 tools** | ✅ Confirmed | README visible | Confirmed |
-| **Extraction methodology** | ❌ Not found | README incomplete | ⚠️ "Community-curated" = vague |
-| **Anthropic endorsement** | ❌ None | No official mention | ⚠️ Only commercial sponsors |
-| **Claude Code 2.0 real version** | ❌ Not verified | Not in official docs | ⚠️ Likely obsolete/fictitious |
-| **Anthropic publishes officially** | ✅ **CONFIRMED** | platform.claude.com[5] | **🚨 Critical: official source exists** |
-| **Simon Willison analysis** | ✅ Confirmed | May 2025 deep-dive[1] | Reputable Tier 2 source |
-| **GPL-3.0 license** | ✅ Confirmed | Repository header | Legally usable |
+| Afirmación | Verificada | Fuente | Corrección |
+|------------|-----------|--------|------------|
+| **111k stars** | ✅ Confirmado | Encabezado de GitHub (26/01/2026) | Métrica dinámica |
+| **29k forks** | ✅ Confirmado | Encabezado de GitHub | Métrica dinámica |
+| **472 commits** | ✅ Confirmado | Estadísticas del repositorio | Activo (pero metodología poco clara) |
+| **36 herramientas** | ✅ Confirmado | README visible | Confirmado |
+| **Metodología de extracción** | ❌ No encontrada | README incompleto | ⚠️ "Curado por la comunidad" = vago |
+| **Respaldo de Anthropic** | ❌ Ninguno | Sin mención oficial | ⚠️ Solo patrocinadores comerciales |
+| **Claude Code 2.0 versión real** | ❌ No verificada | No en docs oficiales | ⚠️ Probablemente obsoleta/ficticia |
+| **Anthropic publica oficialmente** | ✅ **CONFIRMADO** | platform.claude.com[5] | **Crítico: fuente oficial existe** |
+| **Análisis de Simon Willison** | ✅ Confirmado | Deep-dive de mayo 2025[1] | Fuente reputada Tier 2 |
+| **Licencia GPL-3.0** | ✅ Confirmado | Encabezado del repositorio | Legalmente utilizable |
 
-**Key Corrections**:
-- Initial assumption: "Fills documentation gap" → **False** (Anthropic publishes officially)
-- Score 4/5 → 2/5 (redundant with superior sources)
-- Recommendation "Integrate" → "Do not integrate / Use official sources"
+**Correcciones clave**:
+- Suposición inicial: "Llena una brecha de documentación" → **Falso** (Anthropic publica oficialmente)
+- Puntuación 4/5 → 2/5 (redundante con fuentes superiores)
+- Recomendación "Integrar" → "No integrar / Usar fuentes oficiales"
 
 ---
 
-## 📍 Final Recommendations
+## Recomendaciones finales
 
-### Decision: Do Not Integrate x1xhlol Repository
+### Decisión: No integrar el repositorio x1xhlol
 
-**Use Official Anthropic Sources Instead**
+**Usar fuentes oficiales de Anthropic en su lugar**
 
-### Action Plan for Guide
+### Plan de acción para la guía
 
-#### 1. Add Section to `guide/architecture.md` (line ~270)
+#### 1. Agregar sección a `guide/architecture.md` (línea ~270)
 
 ```markdown
 ### System Prompt Contents
@@ -249,14 +249,14 @@ Claude system prompts (~5-15K tokens) are **publicly published** by Anthropic as
 - **Simon Willison's Claude 4 Analysis** (May 2025): [Deep-dive into thinking blocks, search rules, safety guardrails](https://simonwillison.net/2025/May/25/claude-4-system-prompt/)
 - **PromptHub Technical Breakdown** (June 2025): [Detailed analysis of prompt engineering patterns](https://www.prompthub.us/blog/an-analysis-of-the-claude-4-system-prompt)
 
-→ **Cross-reference**: For security implications, see [Section 5: Permission & Security Model](#5-permission--security-model)
+> **Cross-reference**: For security implications, see [Section 5: Permission & Security Model](#5-permission--security-model)
 
 **Note**: Claude Code system prompts may differ from Claude.ai/mobile versions. The above sources cover the Claude family; Code-specific prompts are integrated into the CLI tool's behavior.
 ```
 
-#### 2. Update `machine-readable/reference.yaml`
+#### 2. Actualizar `machine-readable/reference.yaml`
 
-Add entries:
+Agregar entradas:
 ```yaml
 # System Prompts (Official Sources)
 system_prompts_official: "https://platform.claude.com/docs/en/release-notes/system-prompts"
@@ -265,9 +265,9 @@ system_prompts_prompthub: "https://www.prompthub.us/blog/an-analysis-of-the-clau
 system_prompts_architecture: "guide/architecture.md:270"
 ```
 
-#### 3. Create Watchlist Entry
+#### 3. Crear entrada en la lista de seguimiento
 
-**File**: `claudedocs/resource-evaluations/watch-list.md`
+**Archivo**: `claudedocs/resource-evaluations/watch-list.md`
 
 ```markdown
 ## System Prompts Community Repository (x1xhlol)
@@ -295,96 +295,96 @@ If Claude Code CLI system prompts are **not published** by Anthropic (distinct f
 **Next review**: Q2 2026 or if triggers occur
 ```
 
-#### 4. Document Full Evaluation
+#### 4. Documentar evaluación completa
 
-**File**: `docs/resource-evaluations/system-prompts-official-vs-community.md` (this file)
+**Archivo**: `docs/resource-evaluations/system-prompts-official-vs-community.md` (este archivo)
 
-**Indexed in**: `docs/resource-evaluations/README.md`
-
----
-
-## 🎯 Source Hierarchy (For Guide Integration)
-
-| Tier | Source | Confidence | Use Case |
-|------|--------|------------|----------|
-| **Tier 1** | [Anthropic Official Docs](https://platform.claude.com/docs/en/release-notes/system-prompts) | 100% | Primary reference |
-| **Tier 2** | [Simon Willison Analysis](https://simonwillison.net/2025/May/25/claude-4-system-prompt/) | 70-90% | Deep-dive understanding |
-| **Tier 2** | [PromptHub Breakdown](https://www.prompthub.us/blog/an-analysis-of-the-claude-4-system-prompt) | 70-90% | Technical patterns |
-| **Tier 3** | [x1xhlol Repository](https://github.com/x1xhlol/system-prompts-and-models-of-ai-tools) | 40-70% | **Only if Code CLI gap confirmed** |
-
-**Integration Priority**: Tier 1 → Tier 2 → Monitor Tier 3
+**Indexado en**: `docs/resource-evaluations/README.md`
 
 ---
 
-## Key Takeaways
+## Jerarquía de fuentes (para integración en la guía)
 
-### What We Learned
+| Tier | Fuente | Confianza | Caso de uso |
+|------|--------|-----------|-------------|
+| **Tier 1** | [Documentación oficial Anthropic](https://platform.claude.com/docs/en/release-notes/system-prompts) | 100% | Referencia primaria |
+| **Tier 2** | [Análisis de Simon Willison](https://simonwillison.net/2025/May/25/claude-4-system-prompt/) | 70-90% | Comprensión profunda |
+| **Tier 2** | [Desglose de PromptHub](https://www.prompthub.us/blog/an-analysis-of-the-claude-4-system-prompt) | 70-90% | Patrones técnicos |
+| **Tier 3** | [Repositorio x1xhlol](https://github.com/x1xhlol/system-prompts-and-models-of-ai-tools) | 40-70% | **Solo si se confirma brecha del CLI Code** |
 
-1. **Official sources exist**: Anthropic's transparency commitment means prompts are already public
-2. **Community analyses superior**: Simon Willison (reputable tech blogger) provides validated deep-dives
-3. **Versioning matters**: "Claude Code 2.0" label unverifiable, risks obsolescence
-4. **Methodology transparency critical**: Undocumented extraction = low trust
-
-### Evaluation Process Improvements
-
-1. ✅ **Check official sources FIRST** before evaluating community collections
-2. ✅ **Perplexity search essential** for discovering authoritative alternatives
-3. ✅ **Agent challenge valuable** for catching overvaluation bias
-4. ✅ **Fact-check methodology** as important as fact-checking content
-
-### For Future Evaluations
-
-**Red flags to check**:
-- [ ] Does official source already exist?
-- [ ] Is methodology documented?
-- [ ] Are versions/timestamps provided?
-- [ ] Is there official endorsement?
-- [ ] What's the integration cost vs benefit?
+**Prioridad de integración**: Tier 1 → Tier 2 → Monitorear Tier 3
 
 ---
 
-## References
+## Conclusiones clave
 
-### Perplexity Search Results
+### Lo que aprendimos
 
-**Search 1: Methodology**
-1. "Community-curated collection" - https://jimmysong.io/ai/system-prompts-and-models-of-ai-tools/
-2. "Released on Discord before repository" - GitHub discussions
+1. **Las fuentes oficiales existen**: El compromiso de transparencia de Anthropic significa que los prompts ya son públicos
+2. **Los análisis comunitarios son superiores**: Simon Willison (bloguero tech reputado) proporciona deep-dives validados
+3. **El versionamiento importa**: La etiqueta "Claude Code 2.0" no es verificable, riesgo de obsolescencia
+4. **Transparencia metodológica crítica**: Extracción no documentada = baja confianza
 
-**Search 2: Versioning**
-- No official documentation found for "Claude Code 2.0" or version differences
+### Mejoras al proceso de evaluación
 
-**Search 3: Official Sources**
+1. ✅ **Verificar fuentes oficiales PRIMERO** antes de evaluar colecciones comunitarias
+2. ✅ **Búsqueda Perplexity esencial** para descubrir alternativas con autoridad
+3. ✅ **Challenge del agente valioso** para detectar sesgo de sobrevaloración
+4. ✅ **Verificar la metodología** tan importante como verificar el contenido
+
+### Para futuras evaluaciones
+
+**Señales de alerta a verificar**:
+- [ ] ¿Existe una fuente oficial?
+- [ ] ¿La metodología está documentada?
+- [ ] ¿Se proporcionan versiones/marcas de tiempo?
+- [ ] ¿Hay respaldo oficial?
+- [ ] ¿Cuál es el costo vs beneficio de integración?
+
+---
+
+## Referencias
+
+### Resultados de búsqueda Perplexity
+
+**Búsqueda 1: Metodología**
+1. "Colección curada por la comunidad" - https://jimmysong.io/ai/system-prompts-and-models-of-ai-tools/
+2. "Publicado en Discord antes del repositorio" - Discusiones de GitHub
+
+**Búsqueda 2: Versionamiento**
+- No se encontró documentación oficial para "Claude Code 2.0" ni diferencias entre versiones
+
+**Búsqueda 3: Fuentes oficiales**
 1. Anthropic System Prompts - https://platform.claude.com/docs/en/release-notes/system-prompts
-2. Simon Willison Analysis - https://simonwillison.net/2025/May/25/claude-4-system-prompt/
-3. PromptHub Deep-Dive - https://www.prompthub.us/blog/an-analysis-of-the-claude-4-system-prompt
-4. "Transparency commitment" - GitHub community discussions
-5. "Claude.ai vs API distinction" - platform.claude.com documentation
-6. "Agentic coding assistant" - https://www.anthropic.com/engineering/claude-code-best-practices
+2. Análisis de Simon Willison - https://simonwillison.net/2025/May/25/claude-4-system-prompt/
+3. Deep-Dive de PromptHub - https://www.prompthub.us/blog/an-analysis-of-the-claude-4-system-prompt
+4. "Compromiso de transparencia" - Discusiones comunitarias de GitHub
+5. "Distinción Claude.ai vs API" - Documentación de platform.claude.com
+6. "Asistente de codificación agentic" - https://www.anthropic.com/engineering/claude-code-best-practices
 
-### Guide Context
+### Contexto de la guía
 
-- **Current coverage**: `guide/architecture.md:269-272` (~5-15K token estimate)
-- **Confidence level**: 30% in "What We Don't Know" section (architecture.md:910)
-- **Existing alternatives**: Appendix C comparative analysis
-
----
-
-## Approval & Next Steps
-
-**Evaluator**: Claude Sonnet 4.5 (with technical-writer challenge agent)
-**Date**: 2026-01-26
-**Status**: ✅ Complete
-
-**Next actions**:
-1. ✅ Create this evaluation file (completed)
-2. ⏳ Update `guide/architecture.md` with official sources section
-3. ⏳ Update `machine-readable/reference.yaml` with new entries
-4. ⏳ Create watchlist entry in `claudedocs/resource-evaluations/watch-list.md`
-5. ⏳ Index in `docs/resource-evaluations/README.md`
-
-**Estimated work**: ~30 minutes for guide integration (vs 8-10 hours if we had integrated x1xhlol repository)
+- **Cobertura actual**: `guide/architecture.md:269-272` (estimación ~5-15K tokens)
+- **Nivel de confianza**: 30% en la sección "What We Don't Know" (architecture.md:910)
+- **Alternativas existentes**: Análisis comparativo del Apéndice C
 
 ---
 
-**End of Evaluation**
+## Aprobación y próximos pasos
+
+**Evaluador**: Claude Sonnet 4.5 (con agente de challenge technical-writer)
+**Fecha**: 2026-01-26
+**Estado**: ✅ Completo
+
+**Próximas acciones**:
+1. ✅ Crear este archivo de evaluación (completado)
+2. ⏳ Actualizar `guide/architecture.md` con sección de fuentes oficiales
+3. ⏳ Actualizar `machine-readable/reference.yaml` con nuevas entradas
+4. ⏳ Crear entrada en la lista de seguimiento en `claudedocs/resource-evaluations/watch-list.md`
+5. ⏳ Indexar en `docs/resource-evaluations/README.md`
+
+**Trabajo estimado**: ~30 minutos para integración en la guía (vs 8-10 horas si hubiéramos integrado el repositorio x1xhlol)
+
+---
+
+**Fin de la evaluación**

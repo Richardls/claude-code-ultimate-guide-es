@@ -1,56 +1,56 @@
 ---
-title: "Skeleton Projects Workflow"
-description: "Use existing battle-tested repositories as scaffolding for new projects"
+title: "Flujo de Trabajo de Proyectos Esqueleto"
+description: "Usa repositorios existentes y probados como base para nuevos proyectos"
 tags: [workflow, architecture, template]
 ---
 
-# Skeleton Projects Workflow
+# Flujo de Trabajo de Proyectos Esqueleto
 
-Use existing, battle-tested repositories as scaffolding for new projects instead of starting from scratch.
-
----
-
-## When to Use
-
-- **Starting a new project** with known technology stack
-- **Standardizing team patterns** across multiple services
-- **Rapid prototyping** where architecture decisions are already made
-- **Onboarding** new team members via a working reference
-
-**Don't use when**: Exploring unknown tech (use [Vibe Coding](../ultimate-guide.md#98-vibe-coding--skeleton-projects) instead), or when requirements are too unique for existing templates.
+Usa repositorios existentes y probados como base para nuevos proyectos en lugar de empezar desde cero.
 
 ---
 
-## Prerequisites
+## Cuándo Usar
 
-- Claude Code installed and configured
-- Git access to reference repositories
-- Clear understanding of target project requirements
+- **Iniciar un nuevo proyecto** con stack tecnológico conocido
+- **Estandarizar patrones del equipo** en múltiples servicios
+- **Prototipado rápido** donde las decisiones de arquitectura ya están tomadas
+- **Onboarding** de nuevos miembros del equipo mediante una referencia funcional
+
+**No uses cuando**: Estás explorando tecnología desconocida (usa [Vibe Coding](../ultimate-guide.md#98-vibe-coding--skeleton-projects) en su lugar), o cuando los requisitos son demasiado únicos para templates existentes.
 
 ---
 
-## Step-by-Step Guide
+## Prerrequisitos
 
-### Phase 1: Find and Evaluate a Skeleton
+- Claude Code instalado y configurado
+- Acceso Git a repositorios de referencia
+- Comprensión clara de los requisitos del proyecto objetivo
 
-Don't build from zero. Find an existing repo that matches your target architecture.
+---
 
-**Step 1: Search for candidates**
+## Guía Paso a Paso
+
+### Fase 1: Encontrar y Evaluar un Esqueleto
+
+No construyas desde cero. Encuentra un repositorio existente que coincida con tu arquitectura objetivo.
+
+**Paso 1: Buscar candidatos**
 
 ```bash
-# Ask Claude to help find reference repos
-claude -p "I need a skeleton for a Next.js 15 app with:
+# Pide a Claude que ayude a encontrar repos de referencia
+claude -p "Necesito un esqueleto para una app Next.js 15 con:
 - App Router
-- Prisma ORM with PostgreSQL
-- tRPC for type-safe API
+- Prisma ORM con PostgreSQL
+- tRPC para API type-safe
 - Tailwind CSS
-- Jest + Playwright testing
+- Jest + Playwright para testing
 
-Search GitHub for well-maintained starter templates.
-Evaluate the top 3 by: last commit date, stars, dependency freshness, test coverage."
+Busca en GitHub templates de inicio bien mantenidos.
+Evalúa los 3 mejores por: fecha del último commit, estrellas, frescura de dependencias, cobertura de tests."
 ```
 
-**Step 2: Clone and audit**
+**Paso 2: Clonar y auditar**
 
 ```bash
 git clone <candidate-repo> skeleton-eval
@@ -59,32 +59,32 @@ claude
 ```
 
 ```markdown
-User: Audit this repository as a potential skeleton for our project:
-1. List all dependencies and their versions (flag outdated ones)
-2. Assess code quality: patterns, consistency, test coverage
-3. Identify what we'd keep vs. what we'd remove
-4. Flag any security concerns (vulnerable deps, exposed secrets)
-5. Rate overall suitability (1-5) with specific justification
+Usuario: Audita este repositorio como potencial esqueleto para nuestro proyecto:
+1. Lista todas las dependencias y sus versiones (marca las desactualizadas)
+2. Evalúa la calidad del código: patrones, consistencia, cobertura de tests
+3. Identifica qué conservaríamos vs. qué eliminaríamos
+4. Señala cualquier preocupación de seguridad (dependencias vulnerables, secretos expuestos)
+5. Califica la idoneidad general (1-5) con justificación específica
 ```
 
-**Step 3: Evaluate with sub-agents** (for thorough analysis)
+**Paso 3: Evaluar con sub-agentes** (para análisis exhaustivo)
 
 ```markdown
-User: Run a multi-perspective evaluation of this skeleton:
+Usuario: Ejecuta una evaluación multi-perspectiva de este esqueleto:
 
-Agent 1 (Security): Check for vulnerabilities, hardcoded secrets, unsafe patterns
-Agent 2 (Architecture): Assess modularity, separation of concerns, scalability
-Agent 3 (DX): Evaluate developer experience - setup time, documentation, tooling
+Agente 1 (Seguridad): Verifica vulnerabilidades, secretos hardcodeados, patrones inseguros
+Agente 2 (Arquitectura): Evalúa modularidad, separación de responsabilidades, escalabilidad
+Agente 3 (DX): Evalúa la experiencia del desarrollador - tiempo de setup, documentación, herramientas
 
-Synthesize findings into a go/no-go recommendation.
+Sintetiza los hallazgos en una recomendación de aprobación/rechazo.
 ```
 
-### Phase 2: Fork and Customize
+### Fase 2: Fork y Personalización
 
-**Step 4: Create your project from the skeleton**
+**Paso 4: Crear tu proyecto desde el esqueleto**
 
 ```bash
-# Create new repo from skeleton
+# Crear nuevo repo desde el esqueleto
 mkdir my-project
 cp -r skeleton-eval/. my-project/
 cd my-project
@@ -92,123 +92,123 @@ rm -rf .git
 git init
 ```
 
-**Step 5: Strip and adapt with Claude**
+**Paso 5: Eliminar y adaptar con Claude**
 
 ```markdown
-User: Customize this skeleton for our project "Acme Dashboard":
+Usuario: Personaliza este esqueleto para nuestro proyecto "Acme Dashboard":
 
-1. Remove: example routes, demo data, sample tests
-2. Keep: config structure, auth setup, database schema pattern, CI pipeline
-3. Update: package.json (name, description, version 0.1.0)
-4. Add: our CLAUDE.md with project conventions
-5. Verify: `pnpm install && pnpm build && pnpm test` all pass after changes
+1. Eliminar: rutas de ejemplo, datos de demostración, tests de muestra
+2. Conservar: estructura de configuración, setup de auth, patrón de esquema de BD, pipeline de CI
+3. Actualizar: package.json (nombre, descripción, versión 0.1.0)
+4. Agregar: nuestro CLAUDE.md con las convenciones del proyecto
+5. Verificar: `pnpm install && pnpm build && pnpm test` todo pasa después de los cambios
 
-Important: Don't break the working skeleton. Each removal should be followed
-by a build check.
+Importante: No rompas el esqueleto funcional. Cada eliminación debe ir
+seguida de una verificación de build.
 ```
 
-### Phase 3: Expand from Skeleton to MVP
+### Fase 3: Expandir del Esqueleto al MVP
 
-**Step 6: Build the first real feature**
+**Paso 6: Construir la primera funcionalidad real**
 
 ```markdown
-User: Using the patterns established in this skeleton, implement our first feature:
-User Authentication (login + registration + password reset)
+Usuario: Usando los patrones establecidos en este esqueleto, implementa nuestra primera funcionalidad:
+Autenticación de Usuarios (login + registro + recuperación de contraseña)
 
-Follow the skeleton's existing patterns for:
-- Route structure (match the example routes pattern)
-- Service layer (match the existing service pattern)
-- Test structure (match the example test pattern)
-- Error handling (match the existing error pattern)
+Sigue los patrones existentes del esqueleto para:
+- Estructura de rutas (sigue el patrón de las rutas de ejemplo)
+- Capa de servicios (sigue el patrón de servicio existente)
+- Estructura de tests (sigue el patrón de test de ejemplo)
+- Manejo de errores (sigue el patrón de error existente)
 
-Create a task plan before starting implementation.
+Crea un plan de tareas antes de comenzar la implementación.
 ```
 
-**Step 7: Validate skeleton integrity**
+**Paso 7: Validar la integridad del esqueleto**
 
 ```markdown
-User: Now that we have one real feature, verify the skeleton still works:
-1. Run full test suite
-2. Check that the CI pipeline passes
-3. Verify no skeleton patterns were broken
-4. Confirm new code follows skeleton conventions consistently
+Usuario: Ahora que tenemos una funcionalidad real, verifica que el esqueleto siga funcionando:
+1. Ejecuta la suite completa de tests
+2. Verifica que el pipeline de CI pase
+3. Confirma que no se rompieron patrones del esqueleto
+4. Confirma que el código nuevo sigue las convenciones del esqueleto consistentemente
 ```
 
-### Phase 4: Document and Iterate
+### Fase 4: Documentar e Iterar
 
-**Step 8: Document decisions in CLAUDE.md**
+**Paso 8: Documentar decisiones en CLAUDE.md**
 
 ```markdown
-User: Update CLAUDE.md with:
-1. Which skeleton we started from (repo URL, commit hash)
-2. What we kept and why
-3. What we removed and why
-4. Any pattern deviations from the original skeleton
-5. Conventions we've added on top
+Usuario: Actualiza CLAUDE.md con:
+1. De qué esqueleto partimos (URL del repo, hash del commit)
+2. Qué conservamos y por qué
+3. Qué eliminamos y por qué
+4. Cualquier desviación de patrones del esqueleto original
+5. Convenciones que agregamos encima
 ```
 
 ---
 
-## Skeleton Expansion Timeline
+## Línea de Tiempo de Expansión del Esqueleto
 
 ```
-Skeleton (Day 1)     →    MVP (Week 1)      →    Production (Month 1)
+Esqueleto (Día 1)    →    MVP (Semana 1)     →    Producción (Mes 1)
 ──────────────────────────────────────────────────────────────────────
-1 example route      →    5 real routes      →    20+ routes
-1 example test       →    30 tests           →    200+ tests
-Basic config         →    Env-based config   →    Multi-env + secrets
-SQLite/local DB      →    Docker PostgreSQL  →    Managed DB + migrations
-No CI                →    Basic CI           →    Full CI/CD pipeline
-README only          →    CLAUDE.md + ADRs   →    Full documentation
+1 ruta de ejemplo    →    5 rutas reales     →    20+ rutas
+1 test de ejemplo    →    30 tests           →    200+ tests
+Config básica        →    Config por entorno →    Multi-env + secretos
+SQLite/BD local      →    Docker PostgreSQL  →    BD gestionada + migraciones
+Sin CI               →    CI básico          →    Pipeline CI/CD completo
+Solo README          →    CLAUDE.md + ADRs   →    Documentación completa
 ```
 
 ---
 
-## Real-World Example: Microservice from Skeleton
+## Ejemplo del Mundo Real: Microservicio desde Esqueleto
 
 ```bash
-# 1. Clone proven skeleton
+# 1. Clonar esqueleto probado
 git clone https://github.com/example/express-prisma-starter skeleton
 cd skeleton && claude
 
-# 2. Audit (2 minutes)
-User: "Audit this skeleton. Is it suitable for a billing microservice?"
-# Claude: Reports deps, patterns, suitability score
+# 2. Auditar (2 minutos)
+Usuario: "Audita este esqueleto. ¿Es adecuado para un microservicio de facturación?"
+# Claude: Reporta dependencias, patrones, puntuación de idoneidad
 
-# 3. Customize (5 minutes)
-User: "Strip examples, rename to billing-service, add our CLAUDE.md"
-# Claude: Removes demo code, updates config, adds project context
+# 3. Personalizar (5 minutos)
+Usuario: "Elimina ejemplos, renombra a billing-service, agrega nuestro CLAUDE.md"
+# Claude: Elimina código de demo, actualiza config, agrega contexto del proyecto
 
-# 4. First feature (30 minutes)
-User: "Implement invoice creation endpoint following skeleton patterns"
-# Claude: Creates route, service, repo, tests matching skeleton conventions
+# 4. Primera funcionalidad (30 minutos)
+Usuario: "Implementa endpoint de creación de facturas siguiendo los patrones del esqueleto"
+# Claude: Crea ruta, servicio, repositorio, tests siguiendo las convenciones del esqueleto
 
-# 5. Verify (2 minutes)
-User: "Run all tests, verify build, check skeleton patterns preserved"
-# Claude: All green, patterns consistent
+# 5. Verificar (2 minutos)
+Usuario: "Ejecuta todos los tests, verifica el build, confirma que los patrones del esqueleto se preservaron"
+# Claude: Todo en verde, patrones consistentes
 ```
 
 ---
 
-## Common Pitfalls
+## Errores Comunes
 
-| Pitfall | Symptom | Fix |
-|---------|---------|-----|
-| Skeleton too complex | Spending more time stripping than building | Choose simpler skeleton, or build minimal one yourself |
-| Outdated dependencies | Security warnings on install | Check last commit date before cloning (< 6 months ideal) |
-| Breaking skeleton patterns | New code diverges from skeleton conventions | Add skeleton patterns to CLAUDE.md as constraints |
-| Keeping dead code | Unused example code cluttering the project | Strip ruthlessly in Phase 2, verify build after each removal |
-| No documentation | Forgetting why skeleton was chosen | Document in CLAUDE.md immediately (Phase 4) |
-
----
-
-## Related Workflows
-
-- **[Vibe Coding](../ultimate-guide.md#98-vibe-coding--skeleton-projects)**: Explore before choosing a skeleton
-- **[Plan-Driven Development](./plan-driven.md)**: Plan skeleton customization before executing
-- **[TDD with Claude](./tdd-with-claude.md)**: Test-first expansion of skeleton features
-- **[Permutation Frameworks](../ultimate-guide.md#919-permutation-frameworks)**: Test multiple skeleton variants before committing
+| Error | Síntoma | Solución |
+|-------|---------|----------|
+| Esqueleto demasiado complejo | Gastas más tiempo eliminando que construyendo | Elige un esqueleto más simple, o construye uno mínimo tú mismo |
+| Dependencias desactualizadas | Advertencias de seguridad al instalar | Verifica la fecha del último commit antes de clonar (< 6 meses ideal) |
+| Romper patrones del esqueleto | El código nuevo diverge de las convenciones del esqueleto | Agrega los patrones del esqueleto al CLAUDE.md como restricciones |
+| Conservar código muerto | Código de ejemplo sin usar ensuciando el proyecto | Elimina sin piedad en la Fase 2, verifica build después de cada eliminación |
+| Sin documentación | Olvidar por qué se eligió el esqueleto | Documenta en CLAUDE.md inmediatamente (Fase 4) |
 
 ---
 
-**Last updated**: January 2026
+## Flujos de Trabajo Relacionados
+
+- **[Vibe Coding](../ultimate-guide.md#98-vibe-coding--skeleton-projects)**: Explora antes de elegir un esqueleto
+- **[Desarrollo Guiado por Plan](./plan-driven.md)**: Planifica la personalización del esqueleto antes de ejecutar
+- **[TDD con Claude](./tdd-with-claude.md)**: Expansión test-first de funcionalidades del esqueleto
+- **[Frameworks de Permutación](../ultimate-guide.md#919-permutation-frameworks)**: Prueba múltiples variantes de esqueleto antes de comprometerte
+
+---
+
+**Última actualización**: Enero 2026

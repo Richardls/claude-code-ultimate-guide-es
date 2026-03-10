@@ -1,333 +1,333 @@
 ---
-title: "Claude Code Cheatsheet"
-description: "One-page printable daily essentials for maximum Claude Code productivity"
+title: "Cheatsheet de Claude Code"
+description: "Página imprimible de referencia diaria para máxima productividad con Claude Code"
 tags: [cheatsheet, reference]
 ---
 
-# Claude Code Cheatsheet
+# Cheatsheet de Claude Code
 
-**1 printable page** - Daily essentials for maximum productivity
+**1 página imprimible** - Elementos esenciales diarios para máxima productividad
 
-**Author**: Florian BRUNIAUX | Founding Engineer [@Méthode Aristote](https://methode-aristote.fr)
+**Autor**: Florian BRUNIAUX | Founding Engineer [@Méthode Aristote](https://methode-aristote.fr)
 
-**Written with**: Claude (Anthropic)
+**Escrito con**: Claude (Anthropic)
 
-**Version**: 3.32.2 | **Last Updated**: February 2026
+**Versión**: 3.32.2 | **Última Actualización**: Febrero 2026
 
 ---
 
-## Essential Commands
+## Comandos Esenciales
 
-| Command | Action |
+| Comando | Acción |
 |---------|--------|
-| `/help` | Contextual help |
-| `/clear` | Reset conversation |
-| `/compact` | Free up context |
-| `/status` | Session state + context usage |
-| `/context` | Detailed token breakdown |
-| `/plan` | Enter Plan Mode (no changes) |
-| `/execute` | Exit Plan Mode (apply changes) |
-| `/model` | Switch model (sonnet/opus/opusplan) |
-| `/insights` | Usage analytics + optimization report |
-| `/simplify` | Detect over-engineering in changed code + auto-fix |
-| `/batch` | Large-scale refactors via 5–30 parallel worktree agents |
-| `/teleport` | Teleport session from web |
-| `/tasks` | Monitor background tasks |
-| `/remote-env` | Configure cloud environment |
-| `/remote-control` | Start remote control session (Research Preview, Pro/Max) |
-| `/rc` | Alias for /remote-control |
-| `/mobile` | Get Claude mobile app download links |
-| `/fast` | Toggle fast mode (2.5x speed, 6x cost) |
-| `/voice` | Toggle voice input (hold Space to speak, release to send) |
-| `/loop [interval] [prompt]` | Run a prompt on repeat (ex: `/loop 5m check the deploy`, default 10m) |
-| `/stats` | Usage graph, favorite model, streak |
-| `/rename [name]` | Name or rename the current session |
-| `/copy` | Interactive picker to copy a code block or full response |
-| `/debug` | Systematic troubleshooting |
-| `/exit` | Quit (or Ctrl+D) |
+| `/help` | Ayuda contextual |
+| `/clear` | Reiniciar conversación |
+| `/compact` | Liberar contexto |
+| `/status` | Estado de la sesión + uso de contexto |
+| `/context` | Desglose detallado de tokens |
+| `/plan` | Entrar en Plan Mode (sin cambios) |
+| `/execute` | Salir de Plan Mode (aplicar cambios) |
+| `/model` | Cambiar modelo (sonnet/opus/opusplan) |
+| `/insights` | Analítica de uso + reporte de optimización |
+| `/simplify` | Detectar sobre-ingeniería en código modificado + auto-corrección |
+| `/batch` | Refactorizaciones a gran escala con 5-30 agentes paralelos en worktree |
+| `/teleport` | Teleportar sesión desde la web |
+| `/tasks` | Monitorear tareas en segundo plano |
+| `/remote-env` | Configurar entorno en la nube |
+| `/remote-control` | Iniciar sesión de control remoto (Research Preview, Pro/Max) |
+| `/rc` | Alias para /remote-control |
+| `/mobile` | Obtener enlaces de descarga de la app móvil de Claude |
+| `/fast` | Alternar modo rápido (2.5x velocidad, 6x costo) |
+| `/voice` | Alternar entrada de voz (mantén Space para hablar, suelta para enviar) |
+| `/loop [intervalo] [prompt]` | Ejecutar un prompt de forma repetida (ej: `/loop 5m check the deploy`, por defecto 10m) |
+| `/stats` | Gráfico de uso, modelo favorito, racha |
+| `/rename [nombre]` | Nombrar o renombrar la sesión actual |
+| `/copy` | Selector interactivo para copiar un bloque de código o respuesta completa |
+| `/debug` | Solución de problemas sistemática |
+| `/exit` | Salir (o Ctrl+D) |
 
 ---
 
-## Keyboard Shortcuts
+## Atajos de Teclado
 
-| Shortcut | Action |
-|----------|--------|
-| `Shift+Tab` | Cycle permission modes |
-| `Esc` × 2 | Rewind (undo) |
-| `Ctrl+C` | Interrupt |
-| `Ctrl+R` | Search command history |
-| `Ctrl+L` | Clear screen (keeps context) |
-| `Tab` | Autocomplete |
-| `Shift+Enter` | New line |
-| `Ctrl+B` | Background tasks |
-| `Ctrl+F` | Kill all background agents (double press) |
-| `Alt+T` | Toggle thinking |
-| `Space` (hold) | Voice input (requires `/voice` enabled) |
-| `Ctrl+D` | Exit |
+| Atajo | Acción |
+|-------|--------|
+| `Shift+Tab` | Ciclar modos de permisos |
+| `Esc` x 2 | Rebobinar (deshacer) |
+| `Ctrl+C` | Interrumpir |
+| `Ctrl+R` | Buscar en historial de comandos |
+| `Ctrl+L` | Limpiar pantalla (mantiene contexto) |
+| `Tab` | Autocompletar |
+| `Shift+Enter` | Nueva línea |
+| `Ctrl+B` | Tareas en segundo plano |
+| `Ctrl+F` | Eliminar todos los agentes en segundo plano (doble presión) |
+| `Alt+T` | Alternar thinking |
+| `Space` (mantener) | Entrada de voz (requiere `/voice` habilitado) |
+| `Ctrl+D` | Salir |
 
 ---
 
-## File References
+## Referencias de Archivos
 
 ```
-@path/to/file.ts    → Reference a file
-@agent-name         → Call an agent
-!shell-command      → Run shell command
+@path/to/file.ts    → Referenciar un archivo
+@agent-name         → Llamar a un agente
+!shell-command      → Ejecutar comando de shell
 ```
 
-| IDE | Shortcut |
-|-----|----------|
+| IDE | Atajo |
+|-----|-------|
 | VS Code | `Alt+K` |
 | JetBrains | `Cmd+Option+K` |
 
 ---
 
-## Features Méconnues (But Official!)
+## Funcionalidades Poco Conocidas (Pero Oficiales!)
 
-| Feature | Since | What It Does |
-|---------|-------|--------------|
-| **Tasks API** | v2.1.16 | Persistent task lists with dependencies |
-| **Background Agents** | v2.0.60 | Sub-agents work while you code |
-| **Agent Teams** | v2.1.32 | Multi-agent coordination (TeamCreate/SendMessage) |
-| **Auto-Memories** | v2.1.32 | Automatic cross-session context capture |
-| **Session Forking** | v2.1.19 | Rewind + create parallel timeline |
-| **LSP Tool** | v2.0.74 | IDE-like navigation: symbols, types, refs. ~50ms vs 45s with grep. 11 languages |
-| **Voice Mode** | v2.1.x | Native voice input, free transcription, no rate limit impact |
-| **Remote Control** | v2.1.51 | Control local session from phone/browser (Research Preview, Pro/Max) |
-| **`/loop`** | v2.1.71 | Recurring scheduler: `/loop 5m check the deploy` — runs in background while you work |
-| **Skill Evals** | Mar 2026 | Two skill types: Capability Uplift (fills model gap, fades) / Encoded Preference (encodes workflow, stays). Benchmark Mode, A/B testing, Trigger Tuning. |
+| Funcionalidad | Desde | Qué Hace |
+|---------------|-------|----------|
+| **Tasks API** | v2.1.16 | Listas de tareas persistentes con dependencias |
+| **Background Agents** | v2.0.60 | Sub-agentes trabajan mientras tú codificas |
+| **Agent Teams** | v2.1.32 | Coordinación multi-agente (TeamCreate/SendMessage) |
+| **Auto-Memories** | v2.1.32 | Captura automática de contexto entre sesiones |
+| **Session Forking** | v2.1.19 | Rebobinar + crear línea temporal paralela |
+| **LSP Tool** | v2.0.74 | Navegación tipo IDE: símbolos, tipos, refs. ~50ms vs 45s con grep. 11 lenguajes |
+| **Voice Mode** | v2.1.x | Entrada de voz nativa, transcripción gratuita, sin impacto en rate limit |
+| **Remote Control** | v2.1.51 | Controlar sesión local desde teléfono/navegador (Research Preview, Pro/Max) |
+| **`/loop`** | v2.1.71 | Programador recurrente: `/loop 5m check the deploy` — se ejecuta en segundo plano mientras trabajas |
+| **Skill Evals** | Mar 2026 | Dos tipos de skills: Capability Uplift (llena brecha del modelo, se desvanece) / Encoded Preference (codifica flujo de trabajo, permanece). Benchmark Mode, A/B testing, Trigger Tuning. |
 
-**Activate LSP**: Add to `~/.claude/settings.json` → `{ "env": { "ENABLE_LSP_TOOL": "1" } }` (requires LSP server installed for your language: `tsserver`, `pylsp`, `gopls`, `rust-analyzer`, `sourcekit-lsp`...)
+**Activar LSP**: Agrega a `~/.claude/settings.json` -> `{ "env": { "ENABLE_LSP_TOOL": "1" } }` (requiere servidor LSP instalado para tu lenguaje: `tsserver`, `pylsp`, `gopls`, `rust-analyzer`, `sourcekit-lsp`...)
 
-**Pro tip**: These aren't "secrets"—they're in the [CHANGELOG](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md). Read it!
+**Consejo pro**: Estas no son "secretos" — están en el [CHANGELOG](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md). ¡Léelo!
 
 ---
 
-## Permission Modes
+## Modos de Permisos
 
-| Mode | Editing | Execution |
+| Modo | Edición | Ejecución |
 |------|---------|-----------|
-| Default | Asks | Asks |
-| acceptEdits | Auto | Asks |
-| Plan Mode | ❌ | ❌ |
-| dontAsk | Only if in allow rules | Only if in allow rules |
-| bypassPermissions | Auto | Auto (CI/CD only) |
+| Default | Pregunta | Pregunta |
+| acceptEdits | Auto | Pregunta |
+| Plan Mode | No | No |
+| dontAsk | Solo si está en reglas allow | Solo si está en reglas allow |
+| bypassPermissions | Auto | Auto (solo CI/CD) |
 
-**Shift+Tab** to switch modes
-
----
-
-## Memory & Settings (2 levels)
-
-| Level | macOS/Linux | Windows | Scope | Git |
-|-------|-------------|---------|-------|-----|
-| **Project** | `.claude/` | `.claude\` | Team | ✅ |
-| **Personal** | `~/.claude/` | `%USERPROFILE%\.claude\` | You (all projects) | ❌ |
-
-**Priority**: Project overrides Personal
-
-| File | Where | Usage |
-|------|-------|-------|
-| `CLAUDE.md` | Project root | Team memory (instructions) |
-| `settings.json` | `.claude/` | Team settings (hooks) |
-| `settings.local.json` | `.claude/` | Your setting overrides |
-| `CLAUDE.md` | `~/.claude/` (Win: `%USERPROFILE%\.claude\`) | Personal memory |
+**Shift+Tab** para cambiar de modo
 
 ---
 
-## .claude/ Folder Structure
+## Memoria y Configuración (2 niveles)
+
+| Nivel | macOS/Linux | Windows | Alcance | Git |
+|-------|-------------|---------|---------|-----|
+| **Proyecto** | `.claude/` | `.claude\` | Equipo | Si |
+| **Personal** | `~/.claude/` | `%USERPROFILE%\.claude\` | Tú (todos los proyectos) | No |
+
+**Prioridad**: Proyecto anula Personal
+
+| Archivo | Ubicación | Uso |
+|---------|-----------|-----|
+| `CLAUDE.md` | Raíz del proyecto | Memoria del equipo (instrucciones) |
+| `settings.json` | `.claude/` | Configuración del equipo (hooks) |
+| `settings.local.json` | `.claude/` | Tus anulaciones de configuración |
+| `CLAUDE.md` | `~/.claude/` (Win: `%USERPROFILE%\.claude\`) | Memoria personal |
+
+---
+
+## Estructura de la Carpeta .claude/
 
 ```
 .claude/
-├── CLAUDE.md           # Local memory (gitignored)
+├── CLAUDE.md           # Memoria local (gitignored)
 ├── settings.json       # Hooks (committed)
-├── settings.local.json # Permissions (not committed)
-├── agents/             # Custom agents
+├── settings.local.json # Permisos (no committed)
+├── agents/             # Agentes personalizados
 ├── commands/           # Slash commands
-├── hooks/              # Event scripts
-├── rules/              # Auto-loaded rules
-└── skills/             # Knowledge modules
+├── hooks/              # Scripts de eventos
+├── rules/              # Reglas cargadas automáticamente
+└── skills/             # Módulos de conocimiento
 ```
 
 ---
 
-## Typical Workflow
+## Flujo de Trabajo Típico
 
 ```
-1. Start session      → claude
-2. Check context      → /status
-3. Plan Mode          → Shift+Tab × 2 (for complex tasks)
-4. Describe task      → Clear, specific prompt
-5. Review changes     → Always read the diff!
-6. Accept/Reject      → y/n
-7. Verify             → Run tests
-8. Commit             → When task complete
-9. /compact           → When context >70%
+1. Iniciar sesión      → claude
+2. Verificar contexto  → /status
+3. Plan Mode           → Shift+Tab x 2 (para tareas complejas)
+4. Describir tarea     → Prompt claro y específico
+5. Revisar cambios     → ¡Siempre lee el diff!
+6. Aceptar/Rechazar    → y/n
+7. Verificar           → Ejecutar tests
+8. Commit              → Cuando la tarea esté completa
+9. /compact            → Cuando el contexto >70%
 ```
 
 ---
 
-## Context Management (CRITICAL)
+## Gestión de Contexto (CRÍTICO)
 
-### Statusline
+### Barra de Estado
 
 ```
 Model: Sonnet | Ctx: 89.5k | Cost: $2.11 | Ctx(u): 56.0%
 ```
-**Watch `Ctx(u):`** → >70% = `/compact`, >85% = `/clear`
+**Vigila `Ctx(u):`** -> >70% = `/compact`, >85% = `/clear`
 
-**Enhanced statusline ([ccstatusline](https://github.com/sirmalloc/ccstatusline)):** Add to `~/.claude/settings.json`:
+**Barra de estado mejorada ([ccstatusline](https://github.com/sirmalloc/ccstatusline)):** Agrega a `~/.claude/settings.json`:
 ```json
 { "statusLine": { "type": "command", "command": "npx -y ccstatusline@latest", "padding": 0 } }
 ```
 
-### Context Thresholds
+### Umbrales de Contexto
 
-| Context % | Status | Action |
-|-----------|--------|--------|
-| 0-50% | Green | Work freely |
-| 50-70% | Yellow | Be selective |
-| 70-90% | Orange | `/compact` now |
-| 90%+ | Red | `/clear` required |
+| Contexto % | Estado | Acción |
+|------------|--------|--------|
+| 0-50% | Verde | Trabaja libremente |
+| 50-70% | Amarillo | Sé selectivo |
+| 70-90% | Naranja | `/compact` ahora |
+| 90%+ | Rojo | `/clear` requerido |
 
-### Actions by Symptom
+### Acciones por Síntoma
 
-| Sign | Action |
-|------|--------|
-| Short responses | `/compact` |
-| Frequent forgetting | `/clear` |
-| >70% context | `/compact` |
-| Task complete | `/clear` |
+| Señal | Acción |
+|-------|--------|
+| Respuestas cortas | `/compact` |
+| Olvidos frecuentes | `/clear` |
+| >70% de contexto | `/compact` |
+| Tarea completada | `/clear` |
 
-### Context Recovery Commands
+### Comandos de Recuperación de Contexto
 
-| Command | Usage |
-|---------|-------|
-| `/compact` | Summarize and free context |
-| `/clear` | Fresh start |
-| `/rewind` | Undo recent changes |
-| `claude -c` | Resume last session (CLI flag) |
-| `claude -r <id>` | Resume specific session (CLI flag) |
-
----
-
-## Under the Hood (Quick Facts)
-
-| Concept | Key Point |
-|---------|-----------|
-| **Master Loop** | Simple `while(tool_call)` — no DAGs, no classifiers |
-| **Tools** | 8 core: Bash, Read, Edit, Write, Grep, Glob, Task, TodoWrite |
-| **Context** | ~200K tokens, auto-compacts at 75-92% |
-| **Sub-agents** | Isolated context, max depth=1 |
-| **Philosophy** | "Less scaffolding, more model" — trust Claude's reasoning |
-
-**Deep dive**: [Architecture & Internals](./architecture.md)
+| Comando | Uso |
+|---------|-----|
+| `/compact` | Resumir y liberar contexto |
+| `/clear` | Inicio limpio |
+| `/rewind` | Deshacer cambios recientes |
+| `claude -c` | Retomar última sesión (flag de CLI) |
+| `claude -r <id>` | Retomar sesión específica (flag de CLI) |
 
 ---
 
-## Plan Mode & Thinking
+## Bajo el Capó (Datos Rápidos)
 
-| Feature | Activation | Usage |
-|---------|------------|-------|
-| **Plan Mode** | `Shift+Tab × 2` or `/plan` | Explore without modifying |
-| **OpusPlan** | `/model opusplan` | Opus for planning, Sonnet for execution |
+| Concepto | Punto Clave |
+|----------|-------------|
+| **Master Loop** | Simple `while(tool_call)` — sin DAGs, sin clasificadores |
+| **Tools** | 8 principales: Bash, Read, Edit, Write, Grep, Glob, Task, TodoWrite |
+| **Contexto** | ~200K tokens, auto-compacta al 75-92% |
+| **Sub-agentes** | Contexto aislado, profundidad máxima=1 |
+| **Filosofía** | "Menos andamiaje, más modelo" — confía en el razonamiento de Claude |
 
-> **Opus 4.6** (v2.1.68+): Default effort = **medium** for Max/Team. Use `ultrathink` to force high effort for the next turn. "think hard" remains cosmetic.
+**Profundizar**: [Arquitectura e Internos](./architecture.md)
 
-| Control | Action | Persistence |
-|---------|--------|-------------|
-| **Alt+T** | Toggle thinking on/off | Session |
-| **/config** | Enable/disable globally | Permanent |
-| **`/model` slider** | Left/right arrows: `low\|medium\|high` | Session |
-| **`CLAUDE_CODE_EFFORT_LEVEL`** | Env var: `low\|medium\|high` | Shell session |
-| **`effortLevel` setting** | In settings.json: `low\|medium\|high` | Permanent |
+---
 
-**Cost tip**: For simple tasks, Alt+T to disable thinking → faster & cheaper.
+## Plan Mode y Thinking
 
-**OpusPlan workflow**: `/model opusplan` → `Shift+Tab × 2` (plan with Opus) → `Shift+Tab` (execute with Sonnet)
+| Funcionalidad | Activación | Uso |
+|---------------|------------|-----|
+| **Plan Mode** | `Shift+Tab x 2` o `/plan` | Explorar sin modificar |
+| **OpusPlan** | `/model opusplan` | Opus para planificación, Sonnet para ejecución |
 
-**Required for**: features >3 files, architecture, complex debugging
+> **Opus 4.6** (v2.1.68+): Esfuerzo por defecto = **medium** para Max/Team. Usa `ultrathink` para forzar esfuerzo alto en el siguiente turno. "think hard" sigue siendo cosmético.
 
-### Quick Model Selection
+| Control | Acción | Persistencia |
+|---------|--------|--------------|
+| **Alt+T** | Alternar thinking on/off | Sesión |
+| **/config** | Habilitar/deshabilitar globalmente | Permanente |
+| **`/model` slider** | Flechas izquierda/derecha: `low\|medium\|high` | Sesión |
+| **`CLAUDE_CODE_EFFORT_LEVEL`** | Variable de entorno: `low\|medium\|high` | Sesión de shell |
+| **`effortLevel` setting** | En settings.json: `low\|medium\|high` | Permanente |
 
-| Task | Model | Effort |
-|------|-------|--------|
-| Rename, boilerplate, test gen | Haiku | low |
-| Feature dev, debug, refactor | Sonnet | medium–high |
-| Architecture, security audit | Opus | high–max |
+**Consejo de costos**: Para tareas simples, Alt+T para deshabilitar thinking -> más rápido y más barato.
 
-> Full decision table with cost estimates: [Section 2.5 Model Selection & Thinking Guide](ultimate-guide.md#25-model-selection--thinking-guide)
+**Flujo de trabajo OpusPlan**: `/model opusplan` -> `Shift+Tab x 2` (planificar con Opus) -> `Shift+Tab` (ejecutar con Sonnet)
 
-### Dynamic Model Switching (Mid-Session)
+**Requerido para**: funcionalidades >3 archivos, arquitectura, debugging complejo
 
-**Pattern**: Start Sonnet (speed) → swap Opus (complexity) → back Sonnet
+### Selección Rápida de Modelo
 
-**Workflow**:
+| Tarea | Modelo | Esfuerzo |
+|-------|--------|----------|
+| Renombrar, boilerplate, generación de tests | Haiku | low |
+| Desarrollo de funcionalidades, debug, refactorización | Sonnet | medium-high |
+| Arquitectura, auditoría de seguridad | Opus | high-max |
+
+> Tabla de decisión completa con estimaciones de costos: [Sección 2.5 Guía de Selección de Modelo y Thinking](ultimate-guide.md#25-model-selection--thinking-guide)
+
+### Cambio Dinámico de Modelo (Mid-Session)
+
+**Patrón**: Iniciar con Sonnet (velocidad) -> cambiar a Opus (complejidad) -> volver a Sonnet
+
+**Flujo de trabajo**:
 ```bash
-# Session start (default Sonnet)
+# Inicio de sesión (Sonnet por defecto)
 claude
 
-# Complex feature encountered
+# Funcionalidad compleja encontrada
 > "Implement OAuth2 flow with PKCE"
-/model opus                    # Switch to deep reasoning
+/model opus                    # Cambiar a razonamiento profundo
 
-# Feature complete, back to routine
-/model sonnet                  # Speed + cost optimization
+# Funcionalidad completada, volver a la rutina
+/model sonnet                  # Optimización de velocidad + costo
 ```
 
-**Best Practices**:
-- ✅ Swap **on task boundaries**, not mid-task
-- ✅ Use Opus for: architecture decisions, complex debugging, security-critical code
-- ✅ Use Sonnet for: routine edits, refactoring, test writing
-- ✅ Use Haiku for: simple fixes, typos, validation checks
-- ❌ Don't swap mid-implementation (context loss)
+**Mejores Prácticas**:
+- Cambia **en los límites entre tareas**, no a mitad de tarea
+- Usa Opus para: decisiones de arquitectura, debugging complejo, código crítico de seguridad
+- Usa Sonnet para: ediciones rutinarias, refactorización, escritura de tests
+- Usa Haiku para: correcciones simples, typos, verificaciones de validación
+- No cambies a mitad de implementación (pérdida de contexto)
 
-**Cost Impact**:
-| Model | Input | Output | Use Case |
-|-------|--------|--------|----------|
-| Opus  | $15/MTok | $75/MTok | Complex reasoning (10-20% of tasks) |
-| Sonnet | $3/MTok | $15/MTok | Most development (70-80% of tasks) |
-| Haiku | $0.25/MTok | $1.25/MTok | Simple validation (5-10% of tasks) |
+**Impacto en Costos**:
+| Modelo | Input | Output | Caso de Uso |
+|--------|-------|--------|-------------|
+| Opus  | $15/MTok | $75/MTok | Razonamiento complejo (10-20% de las tareas) |
+| Sonnet | $3/MTok | $15/MTok | La mayoría del desarrollo (70-80% de las tareas) |
+| Haiku | $0.25/MTok | $1.25/MTok | Validación simple (5-10% de las tareas) |
 
-**Dynamic switching** optimizes cost while maintaining quality on complex tasks.
+El **cambio dinámico** optimiza costos mientras mantiene calidad en tareas complejas.
 
-**Source**: [Gur Sannikov embedded engineering workflow](https://www.linkedin.com/posts/gursannikov_claudecode-embeddedengineering-aiagents-activity-7423851983331328001-DrFb)
+**Fuente**: [Gur Sannikov embedded engineering workflow](https://www.linkedin.com/posts/gursannikov_claudecode-embeddedengineering-aiagents-activity-7423851983331328001-DrFb)
 
 ---
 
-## MCP Servers
+## Servidores MCP
 
-| Server | Purpose |
-|--------|---------|
-| **Serena** | Indexation + session memory + symbol search |
-| **grepai** | Semantic search + call graph analysis |
-| **Context7** | Library documentation |
-| **Sequential** | Structured reasoning |
-| **Playwright** | Browser automation |
-| **Postgres** | Database queries |
-| **doobidoo** | Semantic memory + multi-client + Knowledge Graph |
+| Servidor | Propósito |
+|----------|-----------|
+| **Serena** | Indexación + memoria de sesión + búsqueda de símbolos |
+| **grepai** | Búsqueda semántica + análisis de grafo de llamadas |
+| **Context7** | Documentación de bibliotecas |
+| **Sequential** | Razonamiento estructurado |
+| **Playwright** | Automatización de navegador |
+| **Postgres** | Consultas a base de datos |
+| **doobidoo** | Memoria semántica + multi-cliente + Knowledge Graph |
 
-**Serena memory**: `write_memory()` / `read_memory()` / `list_memories()`
+**Memoria de Serena**: `write_memory()` / `read_memory()` / `list_memories()`
 
-**Serena indexation**:
+**Indexación de Serena**:
 ```bash
-# Initial index
+# Índice inicial
 uvx --from git+https://github.com/oraios/serena serena project index
 
-# Force rebuild
+# Reconstrucción forzada
 serena project index --force-full
 
-# Incremental update (faster)
+# Actualización incremental (más rápida)
 serena project index --incremental --parallel 4
 ```
 
-Check status: `/mcp`
+Verificar estado: `/mcp`
 
 ---
 
-## Creating Custom Components
+## Creación de Componentes Personalizados
 
-### Agent (`.claude/agents/my-agent.md`)
+### Agente (`.claude/agents/my-agent.md`)
 ```yaml
 ---
 name: my-agent
@@ -338,7 +338,7 @@ tools: Read, Write, Edit, Bash
 # Instructions here
 ```
 
-### Command (`.claude/commands/my-command.md`)
+### Comando (`.claude/commands/my-command.md`)
 ```markdown
 # Command Name
 Instructions for what to do...
@@ -364,28 +364,28 @@ exit 0  # 0=continue, 2=block
 
 ---
 
-## Anti-patterns
+## Anti-patrones
 
-| ❌ Don't | ✅ Do |
-|----------|-------|
-| Vague prompts | Specify file + line with @references |
-| Accept without reading | Read every diff |
-| Ignore warnings | Use `/compact` at 70% |
-| Skip permissions | Never in production |
-| Negative constraints only | Provide alternatives |
+| No hagas | Haz |
+|----------|-----|
+| Prompts vagos | Especifica archivo + línea con referencias @ |
+| Aceptar sin leer | Lee cada diff |
+| Ignorar advertencias | Usa `/compact` al 70% |
+| Saltar permisos | Nunca en producción |
+| Solo restricciones negativas | Proporciona alternativas |
 
 ---
 
-## Quick Prompting Formula
+## Fórmula Rápida de Prompting
 
 ```
-WHAT: [Concrete deliverable]
-WHERE: [File paths]
-HOW: [Constraints, approach]
-VERIFY: [Success criteria]
+QUÉ: [Entregable concreto]
+DÓNDE: [Rutas de archivos]
+CÓMO: [Restricciones, enfoque]
+VERIFICAR: [Criterios de éxito]
 ```
 
-**Example:**
+**Ejemplo:**
 ```
 Add input validation to the login form.
 WHERE: src/components/LoginForm.tsx
@@ -395,182 +395,182 @@ VERIFY: Empty email shows error, invalid format shows error
 
 ---
 
-## CLI Flags Quick Reference
+## Referencia Rápida de Flags de CLI
 
-| Flag | Usage |
-|------|-------|
-| `-p "query"` | Non-interactive mode (CI/CD) |
-| `-c` / `--continue` | Continue last session |
-| `-r` / `--resume <id>` | Resume specific session |
-| `--teleport` | Teleport session from web |
-| `remote-control` | Subcommand: start remote control session |
-| `--model sonnet` | Change model |
-| `--add-dir ../lib` | Allow access outside CWD |
+| Flag | Uso |
+|------|-----|
+| `-p "query"` | Modo no interactivo (CI/CD) |
+| `-c` / `--continue` | Continuar última sesión |
+| `-r` / `--resume <id>` | Retomar sesión específica |
+| `--teleport` | Teleportar sesión desde la web |
+| `remote-control` | Subcomando: iniciar sesión de control remoto |
+| `--model sonnet` | Cambiar modelo |
+| `--add-dir ../lib` | Permitir acceso fuera del CWD |
 | `--permission-mode plan` | Plan mode |
-| `--tools "Tool1,Tool2"` | Enable specific tools for session |
-| `--max-budget-usd 5.00` | Max API spend limit (print mode) |
-| `--system-prompt "..."` | Append custom system prompt |
-| `--worktree` / `-w` | Run in isolated git worktree |
-| `--dangerously-skip-permissions` | Auto-accept (use carefully) |
-| `--debug` | Debug output |
-| `--allowedTools "Edit,Read"` | Whitelist tools |
+| `--tools "Tool1,Tool2"` | Habilitar herramientas específicas para la sesión |
+| `--max-budget-usd 5.00` | Límite máximo de gasto en API (modo print) |
+| `--system-prompt "..."` | Agregar system prompt personalizado |
+| `--worktree` / `-w` | Ejecutar en worktree git aislado |
+| `--dangerously-skip-permissions` | Auto-aceptar (usar con cuidado) |
+| `--debug` | Salida de debug |
+| `--allowedTools "Edit,Read"` | Lista blanca de herramientas |
 
-> Full CLI reference (~45 flags): see [cli-reference on code.claude.com](https://docs.anthropic.com/en/docs/claude-code/cli-reference)
+> Referencia completa de CLI (~45 flags): consulta la [referencia de CLI en code.claude.com](https://docs.anthropic.com/en/docs/claude-code/cli-reference)
 
 ---
 
-## Debug Commands
+## Comandos de Debug
 
 ```bash
-claude --version     # Version
-claude update        # Check/install updates
-claude doctor        # Diagnostic
-claude --debug       # Verbose mode
-claude --mcp-debug   # Debug MCPs
-/mcp                 # MCP status (inside Claude)
+claude --version     # Versión
+claude update        # Verificar/instalar actualizaciones
+claude doctor        # Diagnóstico
+claude --debug       # Modo verbose
+claude --mcp-debug   # Debug de MCPs
+/mcp                 # Estado de MCP (dentro de Claude)
 ```
 
 ---
 
-## CI/CD Mode (Headless)
+## Modo CI/CD (Headless)
 
 ```bash
-# Non-interactive execution
+# Ejecución no interactiva
 claude -p "analyze this file" src/api.ts
 
-# JSON output
+# Salida JSON
 claude -p "review" --output-format json
 
-# Economic model
+# Modelo económico
 claude -p "lint" --model haiku
 
-# With auto-accept
+# Con auto-aceptación
 claude -p "fix typos" --dangerously-skip-permissions
 ```
 
 ---
 
-## Remote Control — Mobile Access (v2.1.51+, Research Preview)
+## Remote Control — Acceso Móvil (v2.1.51+, Research Preview)
 
-> **Pro/Max only** — not available on Team, Enterprise, or API keys
+> **Solo Pro/Max** — no disponible en Team, Enterprise ni API keys
 
 ```bash
-# Start from terminal (new session)
+# Iniciar desde terminal (nueva sesión)
 claude remote-control
 
-# Or from inside an active session:
-/rc        # (or /remote-control)
+# O desde dentro de una sesión activa:
+/rc        # (o /remote-control)
 ```
 
-**Connect from phone/tablet/browser:**
-1. Scan the **QR code** (press spacebar after start)
-2. Or open **session URL** in browser / Claude mobile app
-3. Or: `/mobile` → shows App Store + Play Store links
+**Conectar desde teléfono/tablet/navegador:**
+1. Escanea el **código QR** (presiona barra espaciadora después de iniciar)
+2. O abre la **URL de sesión** en el navegador / app móvil de Claude
+3. O: `/mobile` -> muestra enlaces de App Store + Play Store
 
-| ⚠️ Known Limitation | Detail |
-|--------------------|--------|
-| 1 session at a time | Only one remote session active |
-| Slash commands broken | `/new`, `/compact` = plain text remotely → use from local terminal |
-| Terminal must stay open | Closing local terminal ends session |
-| Network timeout | ~10 min disconnect → session expires |
+| Limitación Conocida | Detalle |
+|--------------------|---------|
+| 1 sesión a la vez | Solo una sesión remota activa |
+| Slash commands no funcionan | `/new`, `/compact` = texto plano remotamente -> usa desde terminal local |
+| El terminal debe permanecer abierto | Cerrar el terminal local termina la sesión |
+| Timeout de red | ~10 min de desconexión -> la sesión expira |
 
-**Advanced: tmux multi-session** (bypass 1-session limit)
+**Avanzado: multi-sesión con tmux** (evadir límite de 1 sesión)
 ```bash
 tmux new-session -s dev
-# Each pane = its own claude session
-# Run /rc in the pane you want to control remotely
+# Cada panel = su propia sesión de claude
+# Ejecuta /rc en el panel que quieras controlar remotamente
 ```
 
-**Auto-enable:** `/config` → toggle "Remote Control: auto-enable"
+**Auto-habilitar:** `/config` -> alternar "Remote Control: auto-enable"
 
-**Full doc**: [§9.22 Remote Control](ultimate-guide.md#922-remote-control-mobile-access) | [Security notes](security-hardening.md#remote-control-security)
+**Documentación completa**: [§9.22 Remote Control](ultimate-guide.md#922-remote-control-mobile-access) | [Notas de seguridad](security-hardening.md#remote-control-security)
 
 ---
 
-## Task Management (v2.1.16+)
+## Gestión de Tareas (v2.1.16+)
 
-**Two systems available:**
+**Dos sistemas disponibles:**
 
-| System | When to Use | Persistence |
-|--------|-------------|-------------|
-| **Tasks API** (v2.1.16+) | Multi-session projects, dependencies | ✅ Disk (`~/.claude/tasks/`) |
-| **TodoWrite** (Legacy) | Simple single-session | ❌ Session only |
+| Sistema | Cuándo Usar | Persistencia |
+|---------|-------------|--------------|
+| **Tasks API** (v2.1.16+) | Proyectos multi-sesión, dependencias | Disco (`~/.claude/tasks/`) |
+| **TodoWrite** (Legacy) | Simple, sesión única | Solo sesión |
 
-### Tasks API Commands
+### Comandos de Tasks API
 
 ```bash
-# Enable persistence across sessions
+# Habilitar persistencia entre sesiones
 export CLAUDE_CODE_TASK_LIST_ID="project-name"
 claude
 
-# Inside Claude: Create task hierarchy
+# Dentro de Claude: Crear jerarquía de tareas
 > "Create tasks for auth system with dependencies"
 
-# Resume later (new session)
+# Retomar después (nueva sesión)
 export CLAUDE_CODE_TASK_LIST_ID="project-name"
 claude
 > "TaskList to see current state"
 ```
 
-**Key capabilities:**
-- 📁 **Persistent**: Survives session end, context compaction
-- 🔗 **Dependencies**: Task A blocks Task B
-- 🔄 **Multi-session**: Broadcast state to multiple terminals
-- 📊 **Status**: pending → in_progress → completed/failed
+**Capacidades clave:**
+- **Persistente**: Sobrevive al fin de sesión, compactación de contexto
+- **Dependencias**: La Tarea A bloquea la Tarea B
+- **Multi-sesión**: Transmitir estado a múltiples terminales
+- **Estado**: pending -> in_progress -> completed/failed
 
-**⚠️ Limitation**: TaskList shows `id`, `subject`, `status`, `blockedBy` only.
-For `description`/`metadata` → use `TaskGet(taskId)` per task.
+**Limitación**: TaskList muestra `id`, `subject`, `status`, `blockedBy` solamente.
+Para `description`/`metadata` -> usa `TaskGet(taskId)` por tarea.
 
-**Tip**: Store key info in `subject` for quick scanning.
+**Consejo**: Almacena información clave en `subject` para escaneo rápido.
 
-**Migration flag** (v2.1.19+):
+**Flag de migración** (v2.1.19+):
 ```bash
-# Revert to old TodoWrite system
+# Revertir al viejo sistema TodoWrite
 CLAUDE_CODE_ENABLE_TASKS=false claude
 ```
 
-**→ Full workflow**: [guide/workflows/task-management.md](../workflows/task-management.md)
+**-> Flujo de trabajo completo**: [guide/workflows/task-management.md](../workflows/task-management.md)
 
 ---
 
-## The Golden Rules
+## Las Reglas de Oro
 
-1. **Always review diffs** before accepting
-2. **Use `/compact`** before context gets critical (>70%)
-3. **Be specific** in requests (WHAT, WHERE, HOW, VERIFY)
-4. **Plan Mode first** for complex/risky tasks
-5. **Create CLAUDE.md** for every project
-6. **Commit frequently** after each completed task
-7. **Know what's sent** — prompts, files, MCP results → Anthropic ([opt-out training](https://claude.ai/settings/data-privacy-controls))
+1. **Siempre revisa los diffs** antes de aceptar
+2. **Usa `/compact`** antes de que el contexto sea crítico (>70%)
+3. **Sé específico** en las solicitudes (QUÉ, DÓNDE, CÓMO, VERIFICAR)
+4. **Plan Mode primero** para tareas complejas/riesgosas
+5. **Crea CLAUDE.md** para cada proyecto
+6. **Haz commit frecuentemente** después de cada tarea completada
+7. **Sabe qué se envía** — prompts, archivos, resultados de MCP -> Anthropic ([opt-out de entrenamiento](https://claude.ai/settings/data-privacy-controls))
 
 ---
 
-## Quick Decision Tree
+## Árbol de Decisión Rápida
 
 ```
-Simple task       → Just ask Claude
-Complex task      → Tasks API to plan first
-Risky change      → Plan Mode first
-Repeating task    → Create agent or command
-Context full      → /compact or /clear
-Need docs         → Use Context7 MCP
-Deep analysis     → Use Opus (thinking on by default)
+Tarea simple        → Solo pídele a Claude
+Tarea compleja      → Tasks API para planificar primero
+Cambio riesgoso     → Plan Mode primero
+Tarea repetitiva    → Crear agente o comando
+Contexto lleno      → /compact o /clear
+Necesitas docs      → Usa Context7 MCP
+Análisis profundo   → Usa Opus (thinking activado por defecto)
 ```
 
 ---
 
-## Common Issues Quick Fix
+## Solución Rápida de Problemas Comunes
 
-| Problem | Solution |
-|---------|----------|
-| "Command not found" | Check PATH, reinstall npm global |
-| Context too high (>70%) | `/compact` immediately |
-| Slow responses | `/compact` or `/clear` |
-| MCP not working | `claude mcp list`, check config |
-| Permission denied | Check `settings.local.json` |
-| Hook blocking | Check hook exit code, review logic |
+| Problema | Solución |
+|----------|----------|
+| "Command not found" | Verifica PATH, reinstala npm global |
+| Contexto muy alto (>70%) | `/compact` inmediatamente |
+| Respuestas lentas | `/compact` o `/clear` |
+| MCP no funciona | `claude mcp list`, verifica configuración |
+| Permiso denegado | Verifica `settings.local.json` |
+| Hook bloqueando | Verifica código de salida del hook, revisa la lógica |
 
-**Health Check Script** (save & run):
+**Script de Verificación de Salud** (guarda y ejecuta):
 ```bash
 # macOS/Linux
 which claude && claude doctor && claude mcp list
@@ -581,43 +581,43 @@ where.exe claude; claude doctor; claude mcp list
 
 ---
 
-## Cost Optimization
+## Optimización de Costos
 
-| Model | Use For | Cost |
-|-------|---------|------|
-| Haiku | Simple fixes, reviews | $ |
-| Sonnet | Most development | $$ |
-| Opus | Architecture, complex bugs | $$$ |
-| OpusPlan | Plan (Opus) + Execute (Sonnet) | $$ |
+| Modelo | Úsalo Para | Costo |
+|--------|------------|-------|
+| Haiku | Correcciones simples, revisiones | $ |
+| Sonnet | La mayoría del desarrollo | $$ |
+| Opus | Arquitectura, bugs complejos | $$$ |
+| OpusPlan | Planificar (Opus) + Ejecutar (Sonnet) | $$ |
 
-**Tip**: Use `--add-dir` to allow tool access to directories outside your current working directory
-
----
-
-## Community Tools
-
-| Tool | Purpose | Install |
-|------|---------|---------|
-| **ccusage** | Cost tracking & reports | `bunx ccusage daily` |
-| **RTK** | Token reduction (60-90%) | `brew install rtk-ai/tap/rtk` or `cargo install rtk` · [Site](https://www.rtk-ai.app/) |
-| **claude-code-viewer** | Session history UI | `npx @kimuson/claude-code-viewer` |
-| **Entire CLI** | Session checkpoints + governance | [entire.io](https://entire.io) (Feb 2026) |
-
-> **Entire CLI**: Agent-native platform by ex-GitHub CEO with rewindable checkpoints, approval gates, audit trails. For compliance (SOC2, HIPAA) or multi-agent workflows.
+**Consejo**: Usa `--add-dir` para permitir acceso de herramientas a directorios fuera de tu directorio de trabajo actual
 
 ---
 
-## Resources
+## Herramientas de la Comunidad
 
-- **Official docs**: [docs.anthropic.com/claude-code](https://docs.anthropic.com/en/docs/claude-code)
-- **Advanced guide**: [Claudelog.com](https://claudelog.com/) - Tips & patterns
-- **Full guide**: `ultimate-guide.md` (this repo)
-- **Whitepapers (FR + EN)**: [florian.bruniaux.com/guides](https://www.florian.bruniaux.com/guides) — 9 focused PDFs
-- **Project memory**: Create `CLAUDE.md` at project root
-- **DeepSeek (cost-effective)**: Configure via `ANTHROPIC_BASE_URL`
+| Herramienta | Propósito | Instalación |
+|-------------|-----------|-------------|
+| **ccusage** | Seguimiento de costos y reportes | `bunx ccusage daily` |
+| **RTK** | Reducción de tokens (60-90%) | `brew install rtk-ai/tap/rtk` o `cargo install rtk` · [Sitio](https://www.rtk-ai.app/) |
+| **claude-code-viewer** | UI de historial de sesiones | `npx @kimuson/claude-code-viewer` |
+| **Entire CLI** | Checkpoints de sesión + gobernanza | [entire.io](https://entire.io) (Feb 2026) |
+
+> **Entire CLI**: Plataforma nativa para agentes del ex-CEO de GitHub con checkpoints rebobinables, puertas de aprobación, rastros de auditoría. Para cumplimiento (SOC2, HIPAA) o flujos de trabajo multi-agente.
 
 ---
 
-**Author**: Florian BRUNIAUX | [@Méthode Aristote](https://methode-aristote.fr) | Written with Claude
+## Recursos
 
-*Last updated: February 2026 | Version 3.32.2*
+- **Documentación oficial**: [docs.anthropic.com/claude-code](https://docs.anthropic.com/en/docs/claude-code)
+- **Guía avanzada**: [Claudelog.com](https://claudelog.com/) - Consejos y patrones
+- **Guía completa**: `ultimate-guide.md` (este repo)
+- **Whitepapers (FR + EN)**: [florian.bruniaux.com/guides](https://www.florian.bruniaux.com/guides) — 9 PDFs enfocados
+- **Memoria de proyecto**: Crea `CLAUDE.md` en la raíz del proyecto
+- **DeepSeek (costo-efectivo)**: Configura via `ANTHROPIC_BASE_URL`
+
+---
+
+**Autor**: Florian BRUNIAUX | [@Méthode Aristote](https://methode-aristote.fr) | Escrito con Claude
+
+*Última actualización: Febrero 2026 | Versión 3.32.2*

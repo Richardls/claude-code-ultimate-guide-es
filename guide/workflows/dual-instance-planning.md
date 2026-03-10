@@ -1,96 +1,96 @@
 ---
-title: "Dual-Instance Planning Workflow"
-description: "Use two Claude instances with distinct roles for planning and implementation"
+title: "Flujo de Trabajo de Planificación con Doble Instancia"
+description: "Usa dos instancias de Claude con roles distintos para planificación e implementación"
 tags: [workflow, architecture, design-patterns]
 ---
 
-# Dual-Instance Planning Workflow
+# Flujo de Trabajo de Planificación con Doble Instancia
 
-> **Confidence**: Tier 2 — Based on practitioner experience (Jon Williams, Feb 2026). Pattern validated through personal transition Cursor → Claude Code over 6 months.
+> **Confianza**: Nivel 2 — Basado en la experiencia de un practicante (Jon Williams, Feb 2026). Patrón validado a través de una transición personal de Cursor → Claude Code durante 6 meses.
 
-Use two Claude instances with distinct roles: one for planning and review (Claude Zero), one for implementation (Claude One). Separation of concerns improves plan quality and reduces implementation errors.
+Usa dos instancias de Claude con roles distintos: una para planificación y revisión (Claude Zero), otra para implementación (Claude One). La separación de responsabilidades mejora la calidad de los planes y reduce los errores de implementación.
 
 ---
 
-## Table of Contents
+## Tabla de Contenidos
 
 1. [TL;DR](#tldr)
-2. [When to Use This Pattern](#when-to-use-this-pattern)
-3. [Setup](#setup)
-4. [Complete Workflow](#complete-workflow)
-5. [Plan Template](#plan-template)
-6. [Cost Analysis](#cost-analysis)
-7. [Tips and Troubleshooting](#tips-and-troubleshooting)
-8. [See Also](#see-also)
+2. [Cuándo Usar Este Patrón](#cuándo-usar-este-patrón)
+3. [Configuración](#configuración)
+4. [Flujo de Trabajo Completo](#flujo-de-trabajo-completo)
+5. [Template de Plan](#template-de-plan)
+6. [Análisis de Costos](#análisis-de-costos)
+7. [Consejos y Solución de Problemas](#consejos-y-solución-de-problemas)
+8. [Ver También](#ver-también)
 
 ---
 
 ## TL;DR
 
 ```
-1. Launch Claude Zero (planner): explores, writes plans, reviews
-2. Launch Claude One (implementer): reads plans, codes, commits
-3. Human gatekeeper: approve plans before implementation
-4. Plans directory: Review/ → Active/ → Completed/
-5. Cost: ~$100-200/month (vs $500-1K for Boris horizontal pattern)
+1. Lanza Claude Zero (planificador): explora, escribe planes, revisa
+2. Lanza Claude One (implementador): lee planes, codifica, hace commit
+3. Guardián humano: aprueba planes antes de la implementación
+4. Directorio de planes: Review/ → Active/ → Completed/
+5. Costo: ~$100-200/mes (vs $500-1K para el patrón horizontal de Boris)
 ```
 
-**Best for**: Solo devs, spec-heavy work, quality > speed, budget <$300/month
+**Ideal para**: Devs independientes, trabajo pesado en especificaciones, calidad > velocidad, presupuesto <$300/mes
 
 ---
 
-## When to Use This Pattern
+## Cuándo Usar Este Patrón
 
-### ✅ Use When
+### ✅ Usa Cuando
 
-- **Complex specifications**: Requirements need clarification through interview-style questions
-- **Quality-critical features**: Security, payments, data migrations
-- **Learning phase**: New codebase, unfamiliar patterns
-- **Product designers coding**: Non-dev background, need planning rigor
-- **Budget constraints**: $100-200/month (vs $500-1K for parallel multi-instance)
-- **Spec-heavy workflows**: Detailed requirements, many edge cases
+- **Especificaciones complejas**: Los requisitos necesitan aclaración a través de preguntas estilo entrevista
+- **Funcionalidades críticas de calidad**: Seguridad, pagos, migraciones de datos
+- **Fase de aprendizaje**: Código nuevo, patrones desconocidos
+- **Diseñadores de producto programando**: Sin experiencia en desarrollo, necesitan rigor en la planificación
+- **Restricciones de presupuesto**: $100-200/mes (vs $500-1K para multi-instancia en paralelo)
+- **Flujos de trabajo pesados en especificaciones**: Requisitos detallados, muchos casos límite
 
-### ❌ Don't Use When
+### ❌ No Uses Cuando
 
-- **Simple changes**: Typo fixes, trivial refactors (use single instance)
-- **Exploratory coding**: Problem space unknown (planning overhead not justified)
-- **Tight deadlines**: Speed > quality (accept correction loops)
-- **High-volume parallel features**: Use Boris pattern (Section 9.17) instead
-- **Very limited budget**: <$100/month (use Sonnet, single instance)
+- **Cambios simples**: Correcciones de typos, refactorizaciones triviales (usa una sola instancia)
+- **Codificación exploratoria**: El espacio del problema es desconocido (el overhead de planificación no se justifica)
+- **Plazos ajustados**: Velocidad > calidad (acepta ciclos de corrección)
+- **Funcionalidades paralelas de alto volumen**: Usa el patrón Boris (Sección 9.17) en su lugar
+- **Presupuesto muy limitado**: <$100/mes (usa Sonnet, instancia única)
 
-### Comparison to Other Patterns
+### Comparación con Otros Patrones
 
-| Pattern | Scaling Axis | Cost/Month | Best For |
-|---------|--------------|------------|----------|
-| **Single instance** | None | $50-100 | Most developers, general use |
-| **Dual-instance (Jon)** | Vertical (plan ↔ implement) | $100-200 | Spec-heavy, quality focus |
-| **Multi-instance (Boris)** | Horizontal (5-15 parallel) | $500-1,000 | Teams, high-volume shipping |
+| Patrón | Eje de Escalamiento | Costo/Mes | Ideal Para |
+|--------|---------------------|-----------|------------|
+| **Instancia única** | Ninguno | $50-100 | La mayoría de desarrolladores, uso general |
+| **Doble instancia (Jon)** | Vertical (planificar ↔ implementar) | $100-200 | Pesado en specs, enfoque en calidad |
+| **Multi-instancia (Boris)** | Horizontal (5-15 en paralelo) | $500-1,000 | Equipos, envío de alto volumen |
 
 ---
 
-## Setup
+## Configuración
 
-### Step 1: Create Directory Structure
+### Paso 1: Crear Estructura de Directorios
 
 ```bash
 cd ~/projects/your-project
 mkdir -p .claude/plans/{Review,Active,Completed}
 ```
 
-**Directory roles**:
-- `Review/` — Plans awaiting human approval
-- `Active/` — Approved plans under implementation
-- `Completed/` — Archived plans (learning resource)
+**Roles de directorios**:
+- `Review/` — Planes esperando aprobación humana
+- `Active/` — Planes aprobados en implementación
+- `Completed/` — Planes archivados (recurso de aprendizaje)
 
-**Add to .gitignore**:
+**Agregar a .gitignore**:
 ```bash
 # .gitignore
 .claude/plans/Review/
 .claude/plans/Active/
-# Optional: commit Completed/ for team learning
+# Opcional: hacer commit de Completed/ para aprendizaje del equipo
 ```
 
-### Step 2: Launch Claude Zero (Planner)
+### Paso 2: Lanzar Claude Zero (Planificador)
 
 **Terminal 1**:
 ```bash
@@ -98,7 +98,7 @@ cd ~/projects/your-project
 claude
 ```
 
-**First message** (role enforcement):
+**Primer mensaje** (establecimiento del rol):
 ```
 You are Claude Zero (Planner).
 
@@ -113,17 +113,17 @@ Your role:
 Start by acknowledging this role.
 ```
 
-Claude Zero confirms: "Understood. I am Claude Zero (Planner). I will explore, plan, and review, but never touch code."
+Claude Zero confirma: "Understood. I am Claude Zero (Planner). I will explore, plan, and review, but never touch code."
 
-### Step 3: Launch Claude One (Implementer)
+### Paso 3: Lanzar Claude One (Implementador)
 
-**Terminal 2** (new session):
+**Terminal 2** (nueva sesión):
 ```bash
 cd ~/projects/your-project
 claude
 ```
 
-**First message** (role enforcement):
+**Primer mensaje** (establecimiento del rol):
 ```
 You are Claude One (Implementer).
 
@@ -138,19 +138,19 @@ Your role:
 Start by acknowledging this role.
 ```
 
-Claude One confirms: "Understood. I am Claude One (Implementer). I execute approved plans only."
+Claude One confirma: "Understood. I am Claude One (Implementer). I execute approved plans only."
 
 ---
 
-## Complete Workflow
+## Flujo de Trabajo Completo
 
-### Phase 1: Planning (Claude Zero)
+### Fase 1: Planificación (Claude Zero)
 
-#### Step 1.1: Initiate Planning
+#### Paso 1.1: Iniciar Planificación
 
-**You** (to Claude Zero):
+**Tú** (a Claude Zero):
 ```
-# Enter Plan Mode (Shift+Tab twice), then:
+# Entra en Plan Mode (Shift+Tab dos veces), luego:
 
 Implement JWT authentication for the API:
 - Access tokens (15min expiry)
@@ -159,16 +159,16 @@ Implement JWT authentication for the API:
 - Logout capability (revoke refresh tokens)
 ```
 
-#### Step 1.2: Claude Zero Explores
+#### Paso 1.2: Claude Zero Explora
 
-Claude Zero (in Plan Mode):
-- Reads existing auth code
-- Searches for auth patterns in codebase
-- Identifies dependencies (libraries, env vars)
+Claude Zero (en Plan Mode):
+- Lee el código de autenticación existente
+- Busca patrones de auth en el código
+- Identifica dependencias (librerías, variables de entorno)
 
-#### Step 1.3: Claude Zero Interviews You
+#### Paso 1.3: Claude Zero te Entrevista
 
-Claude Zero asks clarifying questions:
+Claude Zero hace preguntas de aclaración:
 ```
 Before I draft the plan, I need to clarify:
 
@@ -192,11 +192,11 @@ Before I draft the plan, I need to clarify:
    - Documentation updated?
 ```
 
-**You answer**, Claude Zero refines understanding.
+**Tú respondes**, Claude Zero refina su entendimiento.
 
-#### Step 1.4: Claude Zero Writes Plan
+#### Paso 1.4: Claude Zero Escribe el Plan
 
-Claude Zero creates `.claude/plans/Review/auth-jwt.md`:
+Claude Zero crea `.claude/plans/Review/auth-jwt.md`:
 
 ```markdown
 # Plan: JWT Authentication
@@ -418,33 +418,33 @@ If you encounter these scenarios during implementation:
 **Plan approved?** → Move to `.claude/plans/Active/auth-jwt.md`
 ```
 
-### Phase 2: Human Review
+### Fase 2: Revisión Humana
 
-**You review** `.claude/plans/Review/auth-jwt.md`:
+**Tú revisas** `.claude/plans/Review/auth-jwt.md`:
 
-**Checklist**:
-- [ ] All requirements covered?
-- [ ] Approach makes sense for this codebase?
-- [ ] Security considerations addressed?
-- [ ] Estimated effort realistic?
-- [ ] Success criteria clear and testable?
-- [ ] Files to create/modify are correct paths?
+**Lista de verificación**:
+- [ ] ¿Todos los requisitos están cubiertos?
+- [ ] ¿El enfoque tiene sentido para este código?
+- [ ] ¿Las consideraciones de seguridad están abordadas?
+- [ ] ¿El esfuerzo estimado es realista?
+- [ ] ¿Los criterios de éxito son claros y verificables?
+- [ ] ¿Las rutas de archivos a crear/modificar son correctas?
 
-**If approved**:
+**Si se aprueba**:
 ```bash
 mv .claude/plans/Review/auth-jwt.md .claude/plans/Active/
 ```
 
-**If changes needed**, ask Claude Zero to revise:
+**Si necesita cambios**, pide a Claude Zero que revise:
 ```
 (to Claude Zero): Update the plan:
 - Change refresh token expiry to 30 days instead of 7
 - Add password reset flow to scope
 ```
 
-### Phase 3: Implementation (Claude One)
+### Fase 3: Implementación (Claude One)
 
-**You** (to Claude One):
+**Tú** (a Claude One):
 ```
 Implement .claude/plans/Active/auth-jwt.md
 
@@ -453,18 +453,18 @@ Report back when complete.
 ```
 
 Claude One:
-1. Reads plan file
-2. Installs dependencies
-3. Creates jwt.ts
-4. Creates database migration
-5. Runs migration
-6. Creates auth middleware
-7. Updates routes
-8. Adds env vars
-9. Writes tests
-10. Creates Postman collection
+1. Lee el archivo del plan
+2. Instala dependencias
+3. Crea jwt.ts
+4. Crea la migración de base de datos
+5. Ejecuta la migración
+6. Crea el middleware de auth
+7. Actualiza las rutas
+8. Agrega variables de entorno
+9. Escribe tests
+10. Crea la colección de Postman
 
-**Claude One commits** after each step:
+**Claude One hace commit** después de cada paso:
 ```
 feat: add JWT utility functions
 feat: create refresh_tokens table migration
@@ -473,22 +473,22 @@ feat: protect API routes with JWT auth
 test: add JWT auth flow tests
 ```
 
-### Phase 4: Verification (Claude Zero)
+### Fase 4: Verificación (Claude Zero)
 
-**You** (to Claude Zero):
+**Tú** (a Claude Zero):
 ```
 Review the JWT implementation Claude One just completed.
 Check against the plan in .claude/plans/Active/auth-jwt.md.
 ```
 
-Claude Zero reviews:
-- Code structure matches plan?
-- All success criteria met?
-- Security checklist completed?
-- Tests passing?
-- Any code smells or issues?
+Claude Zero revisa:
+- ¿La estructura del código coincide con el plan?
+- ¿Se cumplieron todos los criterios de éxito?
+- ¿Se completó la lista de verificación de seguridad?
+- ¿Los tests pasan?
+- ¿Hay code smells o problemas?
 
-**Claude Zero report**:
+**Reporte de Claude Zero**:
 ```
 ✅ Review complete: auth-jwt.md
 
@@ -508,20 +508,20 @@ Critical issues: None
 Ready to archive plan to Completed/.
 ```
 
-### Phase 5: Archive
+### Fase 5: Archivo
 
-**If approved**:
+**Si se aprueba**:
 ```bash
 mv .claude/plans/Active/auth-jwt.md .claude/plans/Completed/
 ```
 
-**Plan is now archived** for future reference and team learning.
+**El plan ahora está archivado** para referencia futura y aprendizaje del equipo.
 
 ---
 
-## Plan Template
+## Template de Plan
 
-Save this template to `.claude/plan-template.md` for consistent plan structure:
+Guarda este template en `.claude/plan-template.md` para una estructura de plan consistente:
 
 ```markdown
 # Plan: [Feature Name]
@@ -532,10 +532,10 @@ Save this template to `.claude/plan-template.md` for consistent plan structure:
 **Risk level**: Low | Medium | High
 
 ## Summary
-[2-3 sentence overview of what this plan accomplishes]
+[Resumen de 2-3 oraciones de lo que este plan logra]
 
 ## Requirements Clarified
-[List of requirements confirmed through interview]
+[Lista de requisitos confirmados a través de la entrevista]
 - Requirement 1: [Answer]
 - Requirement 2: [Answer]
 
@@ -611,50 +611,50 @@ If you encounter these scenarios during implementation:
 
 ---
 
-## Cost Analysis
+## Análisis de Costos
 
-### Dual-Instance vs Single Instance with Corrections
+### Doble Instancia vs Instancia Única con Correcciones
 
-| Scenario | Single Instance | Dual Instance | Savings |
-|----------|----------------|---------------|---------|
-| **Simple feature** (login form) | 1 session × $5 = **$5** | 2 sessions × $3 = $6 | +$1 (single wins) |
-| **Medium feature** (auth system) | 1 session × $15 + 2 corrections × $10 = **$35** | 2 sessions × $12 = $24 | **$11 saved** |
-| **Complex feature** (ambiguous spec) | 1 session × $20 + 3 corrections × $15 = **$65** | 2 sessions × $18 = $36 | **$29 saved** |
+| Escenario | Instancia Única | Doble Instancia | Ahorro |
+|-----------|-----------------|-----------------|--------|
+| **Funcionalidad simple** (formulario de login) | 1 sesión x $5 = **$5** | 2 sesiones x $3 = $6 | +$1 (gana la única) |
+| **Funcionalidad media** (sistema de auth) | 1 sesión x $15 + 2 correcciones x $10 = **$35** | 2 sesiones x $12 = $24 | **$11 ahorrados** |
+| **Funcionalidad compleja** (spec ambigua) | 1 sesión x $20 + 3 correcciones x $15 = **$65** | 2 sesiones x $18 = $36 | **$29 ahorrados** |
 
-**Breakeven point**: Features requiring ≥2 correction loops → dual-instance is cheaper.
+**Punto de equilibrio**: Funcionalidades que requieren ≥2 ciclos de corrección → la doble instancia es más económica.
 
-### Monthly Budget Estimates
+### Estimaciones de Presupuesto Mensual
 
-**Assumptions**:
-- 20 working days/month
-- 2 features per day (mix of simple + complex)
-- Opus 4.5 pricing (~$15/1M input, $75/1M output)
+**Supuestos**:
+- 20 días hábiles/mes
+- 2 funcionalidades por día (mezcla de simples + complejas)
+- Precios de Opus 4.5 (~$15/1M input, $75/1M output)
 
-| Profile | Features/Month | Single Instance | Dual Instance | Savings |
-|---------|----------------|----------------|---------------|---------|
-| **Light user** | 20 simple | $100 | $120 | -$20 (single wins) |
-| **Moderate user** | 30 mixed (60% medium, 40% simple) | $650 | $480 | **$170 saved** |
-| **Heavy user** | 40 complex | $2,000 | $1,200 | **$800 saved** |
+| Perfil | Funcionalidades/Mes | Instancia Única | Doble Instancia | Ahorro |
+|--------|---------------------|-----------------|-----------------|--------|
+| **Usuario ligero** | 20 simples | $100 | $120 | -$20 (gana la única) |
+| **Usuario moderado** | 30 mixtas (60% medias, 40% simples) | $650 | $480 | **$170 ahorrados** |
+| **Usuario pesado** | 40 complejas | $2,000 | $1,200 | **$800 ahorrados** |
 
-**Recommendation**:
-- Simple features only → Single instance
-- Medium/complex features → Dual instance saves money and time
+**Recomendación**:
+- Solo funcionalidades simples → Instancia única
+- Funcionalidades medias/complejas → La doble instancia ahorra dinero y tiempo
 
 ---
 
-## Tips and Troubleshooting
+## Consejos y Solución de Problemas
 
-### Role Enforcement
+### Establecimiento de Roles
 
-**Problem**: Claude Zero starts editing code.
+**Problema**: Claude Zero empieza a editar código.
 
-**Solution**: Remind in every request:
+**Solución**: Recuerda en cada solicitud:
 ```
 (to Claude Zero): Remember: you are Claude Zero (Planner only).
 Do not edit code. Write plan to .claude/plans/Review/
 ```
 
-**Prevention**: Use CLAUDE.md to enforce roles:
+**Prevención**: Usa CLAUDE.md para establecer los roles:
 
 ```markdown
 # .claude/CLAUDE.md
@@ -673,21 +673,21 @@ Do not edit code. Write plan to .claude/plans/Review/
 - NEVER create plans
 ```
 
-### Context Pollution
+### Contaminación de Contexto
 
-**Problem**: Claude One's context is polluted with planning discussions.
+**Problema**: El contexto de Claude One se contamina con discusiones de planificación.
 
-**Solution**: Use separate terminal sessions (separate contexts):
-- Terminal 1 = Claude Zero (planning context)
-- Terminal 2 = Claude One (implementation context)
+**Solución**: Usa sesiones de terminal separadas (contextos separados):
+- Terminal 1 = Claude Zero (contexto de planificación)
+- Terminal 2 = Claude One (contexto de implementación)
 
-**Never share context** between Claude Zero and Claude One.
+**Nunca compartas contexto** entre Claude Zero y Claude One.
 
-### Plan Drift
+### Desviación del Plan
 
-**Problem**: Claude One deviates from plan during implementation.
+**Problema**: Claude One se desvía del plan durante la implementación.
 
-**Solution**: Include this in plan:
+**Solución**: Incluye esto en el plan:
 ```markdown
 ## Implementation Rules for Claude One
 
@@ -697,28 +697,28 @@ Do not edit code. Write plan to .claude/plans/Review/
 - If unclear, ask user (don't guess)
 ```
 
-### Overhead Management
+### Gestión del Overhead
 
-**Problem**: Moving files between directories is manual overhead.
+**Problema**: Mover archivos entre directorios es overhead manual.
 
-**Solution**: Create bash aliases:
+**Solución**: Crea aliases de bash:
 
 ```bash
-# Add to ~/.bashrc or ~/.zshrc
+# Agregar a ~/.bashrc o ~/.zshrc
 
-# Move plan to Active (approve)
+# Mover plan a Active (aprobar)
 approve-plan() {
     mv ".claude/plans/Review/$1.md" ".claude/plans/Active/"
     echo "✅ Approved: $1.md → Active/"
 }
 
-# Move plan to Completed (archive)
+# Mover plan a Completed (archivar)
 complete-plan() {
     mv ".claude/plans/Active/$1.md" ".claude/plans/Completed/"
     echo "✅ Completed: $1.md → Archived"
 }
 
-# List plans by status
+# Listar planes por estado
 plans() {
     echo "📋 Review:"
     ls -1 .claude/plans/Review/ 2>/dev/null || echo "  (empty)"
@@ -731,22 +731,22 @@ plans() {
 }
 ```
 
-**Usage**:
+**Uso**:
 ```bash
-plans                     # List all plans
-approve-plan auth-jwt     # Approve plan
-complete-plan auth-jwt    # Archive completed plan
+plans                     # Listar todos los planes
+approve-plan auth-jwt     # Aprobar plan
+complete-plan auth-jwt    # Archivar plan completado
 ```
 
 ---
 
-## See Also
+## Ver También
 
-- **Main guide**: [Section 9.17.1](../ultimate-guide.md#alternative-pattern-dual-instance-planning-vertical-separation) — Overview and comparison
-- **Plan Mode**: [plan-driven.md](plan-driven.md) — Foundation for planning workflows
-- **Multi-Instance (Boris)**: [Section 9.17](../ultimate-guide.md#917-scaling-patterns-multi-instance-workflows) — Horizontal scaling alternative
-- **Cost optimization**: [Section 8.10](../ultimate-guide.md#810-cost-optimization) — Budget management
+- **Guía principal**: [Sección 9.17.1](../ultimate-guide.md#alternative-pattern-dual-instance-planning-vertical-separation) — Resumen y comparación
+- **Plan Mode**: [plan-driven.md](plan-driven.md) — Base para flujos de trabajo de planificación
+- **Multi-Instancia (Boris)**: [Sección 9.17](../ultimate-guide.md#917-scaling-patterns-multi-instance-workflows) — Alternativa de escalamiento horizontal
+- **Optimización de costos**: [Sección 8.10](../ultimate-guide.md#810-cost-optimization) — Gestión de presupuesto
 
-**External resources**:
-- [Jon Williams LinkedIn post](https://www.linkedin.com/posts/thatjonwilliams_ive-been-using-cursor-for-six-months-now-activity-7424481861802033153-k8bu) — Original pattern description (Feb 3, 2026)
-- [10 Tips from Claude Code Team](https://paddo.dev/blog/claude-code-team-tips/) — Team workflows including plan-first approach
+**Recursos externos**:
+- [Post de Jon Williams en LinkedIn](https://www.linkedin.com/posts/thatjonwilliams_ive-been-using-cursor-for-six-months-now-activity-7424481861802033153-k8bu) — Descripción original del patrón (3 Feb, 2026)
+- [10 Tips del equipo de Claude Code](https://paddo.dev/blog/claude-code-team-tips/) — Flujos de trabajo en equipo incluyendo el enfoque plan-first

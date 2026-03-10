@@ -1,87 +1,87 @@
-# Claude Code — For CIOs & CEOs
+# Claude Code — Para CIOs y CEOs
 
-> 3 minutes. What you need to know about Claude Code before your next meeting with your CTO or CIO.
-
----
-
-## What it is (in one sentence)
-
-Claude Code is an AI assistant that runs directly in your developers' environment — it reads code, writes code, runs tests, and does code review, autonomously or under supervision.
-
-This is not a chatbot. It's a production tool.
+> 3 minutos. Lo que necesitas saber sobre Claude Code antes de tu próxima reunión con tu CTO o CIO.
 
 ---
 
-## Why it matters to you
+## Qué es (en una frase)
 
-**Your competitors are already using it.** 91% of tech organizations have adopted at least one AI tool in their engineering workflow (Stack Overflow 2025). The question is no longer "should we adopt?" — it's "are we doing it right?"
+Claude Code es un asistente de IA que se ejecuta directamente en el entorno de tus desarrolladores — lee código, escribe código, ejecuta pruebas y hace revisión de código, de forma autónoma o bajo supervisión.
 
-**The advantage comes from structure, not from the tool itself.** A team with a shared configuration, documented business rules, and security guardrails is 3 to 5× more effective than a team using the same tools without a framework. The competitive edge comes from organizational discipline, not from the license.
-
-**The risk of doing nothing is greater than the risk of adoption.** Your developers are probably already using it informally. Without a clear policy, you have security exposure without the benefit of measurable productivity gains.
+Esto no es un chatbot. Es una herramienta de producción.
 
 ---
 
-## The numbers
+## Por qué te importa
 
-| Indicator | Value |
+**Tus competidores ya lo están usando.** El 91% de las organizaciones tecnológicas han adoptado al menos una herramienta de IA en su flujo de trabajo de ingeniería (Stack Overflow 2025). La pregunta ya no es "¿deberíamos adoptarlo?" — sino "¿lo estamos haciendo bien?"
+
+**La ventaja viene de la estructura, no de la herramienta en sí.** Un equipo con una configuración compartida, reglas de negocio documentadas y controles de seguridad es de 3 a 5× más efectivo que un equipo usando las mismas herramientas sin un marco de trabajo. La ventaja competitiva viene de la disciplina organizacional, no de la licencia.
+
+**El riesgo de no hacer nada es mayor que el riesgo de adopción.** Tus desarrolladores probablemente ya lo están usando de manera informal. Sin una política clara, tienes exposición de seguridad sin el beneficio de ganancias de productividad medibles.
+
+---
+
+## Los números
+
+| Indicador | Valor |
 |-----------|-------|
-| Cost per developer | $100/month (Claude Max plan) |
-| Time to ROI | < 1 week at $700-900/day loaded cost |
-| Observed gains on routine tasks | 30-50% (tests, boilerplate, documentation, review) |
-| Structured adoption timeline | 4-6 weeks for a team |
-| Risk of unstructured adoption | Security exposure + quality debt |
+| Costo por desarrollador | $100/mes (plan Claude Max) |
+| Tiempo hasta el ROI | < 1 semana a $700-900/día de costo cargado |
+| Ganancias observadas en tareas rutinarias | 30-50% (pruebas, boilerplate, documentación, revisión) |
+| Línea de tiempo de adopción estructurada | 4-6 semanas para un equipo |
+| Riesgo de adopción no estructurada | Exposición de seguridad + deuda de calidad |
 
 ---
 
-## 3 questions to ask your CTO
+## 3 preguntas para hacerle a tu CTO
 
-1. **"Are our developers already using it?"** — The answer is probably yes. The real question is: with what configuration, what rules, and what level of traceability?
+1. **"¿Nuestros desarrolladores ya lo están usando?"** — La respuesta probablemente es sí. La verdadera pregunta es: ¿con qué configuración, qué reglas y qué nivel de trazabilidad?
 
-2. **"Do we have a policy on what can be sent to the AI?"** — Config files, API keys, customer data: everything that goes into a prompt is sent to Anthropic's servers. This risk is manageable, but only if a policy exists.
+2. **"¿Tenemos una política sobre qué se puede enviar a la IA?"** — Archivos de configuración, API keys, datos de clientes: todo lo que entra en un prompt se envía a los servidores de Anthropic. Este riesgo es manejable, pero solo si existe una política.
 
-3. **"Who is our internal champion?"** — The teams that succeed have a tech lead or senior engineer dedicated to structuring adoption. This doesn't require a new headcount — it takes 10-15% of someone already in place.
-
----
-
-## What it actually costs
-
-**License**: $100/month per developer (Claude Max). For a team of 10, that's $1,000/month — less than 2 days of external consulting.
-
-**Training**: one structured day is enough for a team of 10 to 15 people. A free Brown Bag Lunch (1h) lets you test team interest before committing to anything.
-
-**Doing nothing**: your developers use unvetted free tools, with no data policy, no audit trail. That scenario carries more risk than structured adoption.
+3. **"¿Quién es nuestro campeón interno?"** — Los equipos que tienen éxito cuentan con un tech lead o ingeniero senior dedicado a estructurar la adopción. Esto no requiere una nueva contratación — toma el 10-15% del tiempo de alguien que ya está en el equipo.
 
 ---
 
-## What you can delegate (and to whom)
+## Lo que realmente cuesta
 
-| Decision | You | Your CTO/CIO | External expert |
+**Licencia**: $100/mes por desarrollador (Claude Max). Para un equipo de 10, son $1,000/mes — menos de 2 días de consultoría externa.
+
+**Capacitación**: un día estructurado es suficiente para un equipo de 10 a 15 personas. Un Brown Bag Lunch gratuito (1h) te permite probar el interés del equipo antes de comprometerte con algo.
+
+**No hacer nada**: tus desarrolladores usan herramientas gratuitas no verificadas, sin política de datos, sin rastro de auditoría. Ese escenario conlleva más riesgo que una adopción estructurada.
+
+---
+
+## Lo que puedes delegar (y a quién)
+
+| Decisión | Tú | Tu CTO/CIO | Experto externo |
 |----------|-----|-------------|-----------------|
-| License budget | ✅ | — | — |
-| Data policy / GDPR | ✅ validation | ✅ drafting | ✅ audit |
-| Team configuration | — | ✅ | ✅ if needed |
-| Training | — | ✅ identification | ✅ if structured |
-| Results measurement | ✅ validation | ✅ definition | — |
+| Presupuesto de licencias | ✅ | — | — |
+| Política de datos / GDPR | ✅ validación | ✅ redacción | ✅ auditoría |
+| Configuración del equipo | — | ✅ | ✅ si es necesario |
+| Capacitación | — | ✅ identificación | ✅ si es estructurada |
+| Medición de resultados | ✅ validación | ✅ definición | — |
 
 ---
 
-## Concrete next step
+## Siguiente paso concreto
 
-**Option 1 — You want to understand before deciding**: ask your CTO for a 30-minute demo on a real use case from your codebase.
+**Opción 1 — Quieres entender antes de decidir**: pide a tu CTO una demo de 30 minutos sobre un caso de uso real de tu código base.
 
-**Option 2 — You want to move fast**: a free Brown Bag Lunch (1h, in-person or remote) covers the fundamentals for your executive and technical teams simultaneously.
+**Opción 2 — Quieres avanzar rápido**: un Brown Bag Lunch gratuito (1h, presencial o remoto) cubre los fundamentos para tus equipos ejecutivos y técnicos simultáneamente.
 
-**Option 3 — You already have teams using it**: a configuration audit (half-day) identifies active risks and optimization opportunities.
+**Opción 3 — Ya tienes equipos usándolo**: una auditoría de configuración (medio día) identifica riesgos activos y oportunidades de optimización.
 
-→ [Contact Florian Bruniaux](https://florianbruniaux.github.io/claude-code-ultimate-guide-landing/) — availability and pricing
+> [Contactar a Florian Bruniaux](https://florianbruniaux.github.io/claude-code-ultimate-guide-landing/) — disponibilidad y precios
 
 ---
 
-## Going further (if you want the details)
+## Para profundizar (si quieres los detalles)
 
-- WP06 — Privacy & GDPR Compliance *(whitepaper, coming soon)* — what goes to Anthropic, how to control it
-- WP03 — Security in Production *(whitepaper, coming soon)* — CVE database, attack vectors, mitigation
-- WP05 — Deploying with a Team *(whitepaper, coming soon)* — adoption phases, governance, ROI
+- WP06 — Privacidad y Cumplimiento GDPR *(whitepaper, próximamente)* — qué se envía a Anthropic, cómo controlarlo
+- WP03 — Seguridad en Producción *(whitepaper, próximamente)* — base de datos CVE, vectores de ataque, mitigación
+- WP05 — Desplegando con un Equipo *(whitepaper, próximamente)* — fases de adopción, gobernanza, ROI
 
-← [Back to main README](../README.md)
+← [Volver al README principal](../README.md)

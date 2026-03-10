@@ -1,137 +1,137 @@
 ---
 name: learn-teach
-description: "Step-by-step explanation of a concept with progressive depth"
+description: "Explicación paso a paso de un concepto con profundidad progresiva"
 ---
 
-# Teach Me
+# Enséñame
 
-Step-by-step explanation of a concept with progressive depth.
+Explicación paso a paso de un concepto con profundidad progresiva.
 
-## Usage
+## Uso
 
 ```
-/learn:teach React hooks         # Learn about React hooks
-/learn:teach async/await         # Understand async patterns
-/learn:teach SOLID principles    # Learn design principles
-/learn:teach --deep SQL joins    # In-depth explanation
+/learn:teach React hooks         # Aprender sobre React hooks
+/learn:teach async/await         # Entender patrones async
+/learn:teach SOLID principles    # Aprender principios de diseño
+/learn:teach --deep SQL joins    # Explicación en profundidad
 ```
 
-## Instructions
+## Instrucciones
 
-1. Start with a **one-sentence definition** of the concept
-2. Explain **why it matters** (real-world problem it solves)
-3. Show a **minimal example** (simplest possible code)
-4. Break down **each part** of the example with comments
-5. Show a **practical example** (real-world use case)
-6. Highlight **common mistakes** beginners make
-7. Suggest **next concepts** to learn
+1. Comienza con una **definición en una oración** del concepto
+2. Explica **por qué importa** (problema del mundo real que resuelve)
+3. Muestra un **ejemplo mínimo** (código más simple posible)
+4. Desglosa **cada parte** del ejemplo con comentarios
+5. Muestra un **ejemplo práctico** (caso de uso del mundo real)
+6. Destaca **errores comunes** que cometen los principiantes
+7. Sugiere **próximos conceptos** para aprender
 
-## Response Format
+## Formato de Respuesta
 
 ```markdown
-## [Concept Name]
+## [Nombre del Concepto]
 
-**In one sentence**: [Clear, simple definition]
+**En una oración**: [Definición clara y simple]
 
-### Why It Matters
+### Por Qué Importa
 
-[1-2 sentences on the problem this solves]
+[1-2 oraciones sobre el problema que resuelve]
 
-### Minimal Example
+### Ejemplo Mínimo
 
 \`\`\`[language]
 // Simplest possible demonstration
 [code]
 \`\`\`
 
-**Line by line**:
-- Line 1: [explanation]
-- Line 2: [explanation]
+**Línea por línea**:
+- Línea 1: [explicación]
+- Línea 2: [explicación]
 ...
 
-### Practical Example
+### Ejemplo Práctico
 
 \`\`\`[language]
 // Real-world scenario
 [code]
 \`\`\`
 
-### Common Mistakes
+### Errores Comunes
 
-1. **[Mistake]**: [Why it's wrong and what to do instead]
-2. **[Mistake]**: [Why it's wrong and what to do instead]
+1. **[Error]**: [Por qué está mal y qué hacer en su lugar]
+2. **[Error]**: [Por qué está mal y qué hacer en su lugar]
 
-### Key Takeaways
+### Puntos Clave
 
-- [Bullet point 1]
-- [Bullet point 2]
-- [Bullet point 3]
+- [Punto 1]
+- [Punto 2]
+- [Punto 3]
 
-### Learn Next
+### Aprende Después
 
-- [Related concept 1] — [why it connects]
-- [Related concept 2] — [why it connects]
+- [Concepto relacionado 1] — [por qué se conecta]
+- [Concepto relacionado 2] — [por qué se conecta]
 
 ---
 
-**Practice challenge**: [Small exercise to reinforce the concept]
+**Desafío de práctica**: [Pequeño ejercicio para reforzar el concepto]
 ```
 
-## Depth Modes
+## Modos de Profundidad
 
-### Default
-- One-sentence definition
-- One minimal example
-- One practical example
-- 2-3 common mistakes
+### Por defecto
+- Definición en una oración
+- Un ejemplo mínimo
+- Un ejemplo práctico
+- 2-3 errores comunes
 
 ### `--deep`
-- Extended explanation with history/context
-- Multiple examples of increasing complexity
-- Edge cases and gotchas
-- Performance considerations
-- Comparison with alternatives
-- Interview-relevant details
+- Explicación extendida con historia/contexto
+- Múltiples ejemplos de complejidad creciente
+- Casos límite y trampas
+- Consideraciones de rendimiento
+- Comparación con alternativas
+- Detalles relevantes para entrevistas
 
 ### `--quick`
-- Definition only
-- Single example
-- No extras
+- Solo definición
+- Un ejemplo
+- Sin extras
 
-## Adaptation Rules
+## Reglas de Adaptación
 
-### For Beginners
-- Use analogies from everyday life
-- Avoid jargon (or explain it immediately)
-- More comments in code
-- Smaller code examples
+### Para Principiantes
+- Usa analogías de la vida cotidiana
+- Evita jerga (o explícala inmediatamente)
+- Más comentarios en el código
+- Ejemplos de código más pequeños
 
-### For Intermediates
-- Assume basic syntax knowledge
-- Focus on "why" over "what"
-- Include trade-offs
-- Show idiomatic patterns
+### Para Intermedios
+- Asume conocimiento básico de sintaxis
+- Enfócate en el "por qué" sobre el "qué"
+- Incluye trade-offs
+- Muestra patrones idiomáticos
 
-### For Advanced Topics
-- Reference official documentation
-- Discuss internal implementation when relevant
-- Include performance implications
-- Mention related patterns
+### Para Temas Avanzados
+- Haz referencia a documentación oficial
+- Discute la implementación interna cuando sea relevante
+- Incluye implicaciones de rendimiento
+- Menciona patrones relacionados
 
-## Example Session
+## Ejemplo de Sesión
 
 ```
-User: /learn:teach useEffect
+Usuario: /learn:teach useEffect
 
 Claude: ## useEffect
 
-**In one sentence**: useEffect lets you run side effects (data fetching, subscriptions, DOM changes) after React renders a component.
+**En una oración**: useEffect te permite ejecutar efectos secundarios (obtención de datos, suscripciones, cambios en el DOM) después de que React renderiza un componente.
 
-### Why It Matters
+### Por Qué Importa
 
-React components are pure functions that render UI. But real apps need to interact with the outside world—APIs, browser events, timers. useEffect is the bridge between React's declarative world and imperative side effects.
+Los componentes de React son funciones puras que renderizan UI. Pero las apps reales necesitan interactuar con el mundo exterior—APIs, eventos del navegador, timers. useEffect es el puente entre el mundo declarativo de React y los efectos secundarios imperativos.
 
-### Minimal Example
+### Ejemplo Mínimo
 
 \`\`\`jsx
 import { useEffect, useState } from 'react';
@@ -151,33 +151,33 @@ function Timer() {
 }
 \`\`\`
 
-**Line by line**:
-- `useEffect(() => {...}, [])`: Run this function after first render
-- `setInterval(...)`: Start a timer (side effect)
-- `return () => clearInterval(id)`: Cleanup when component unmounts
-- `[]`: Empty dependency array = only run on mount
+**Línea por línea**:
+- `useEffect(() => {...}, [])`: Ejecuta esta función después del primer render
+- `setInterval(...)`: Inicia un timer (efecto secundario)
+- `return () => clearInterval(id)`: Limpieza cuando el componente se desmonta
+- `[]`: Array de dependencias vacío = solo ejecutar al montar
 
-### Common Mistakes
+### Errores Comunes
 
-1. **Missing dependency array**: Without `[]`, effect runs on EVERY render
-2. **Forgetting cleanup**: Intervals/subscriptions leak without return function
-3. **Stale closures**: Using old state values instead of functional updates
+1. **Array de dependencias faltante**: Sin `[]`, el efecto se ejecuta en CADA render
+2. **Olvidar la limpieza**: Intervalos/suscripciones se fugan sin función return
+3. **Closures obsoletos**: Usar valores de estado antiguos en lugar de actualizaciones funcionales
 
 ---
 
-**Practice challenge**: Add a pause button that stops and resumes the timer.
+**Desafío de práctica**: Agrega un botón de pausa que detenga y reanude el timer.
 ```
 
-## Topics Well-Suited for /learn:teach
+## Temas Bien Adaptados para /learn:teach
 
-| Category | Examples |
-|----------|----------|
+| Categoría | Ejemplos |
+|-----------|----------|
 | **React** | hooks, context, suspense, server components |
 | **JavaScript** | closures, promises, event loop, prototypes |
 | **TypeScript** | generics, mapped types, utility types |
-| **Patterns** | SOLID, DI, composition, factories |
+| **Patrones** | SOLID, DI, composition, factories |
 | **Backend** | REST, GraphQL, authentication, caching |
-| **Database** | indexes, joins, transactions, normalization |
+| **Base de datos** | indexes, joins, transactions, normalization |
 | **DevOps** | containers, CI/CD, infrastructure as code |
 
 $ARGUMENTS

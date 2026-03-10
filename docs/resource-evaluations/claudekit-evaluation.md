@@ -1,281 +1,281 @@
-# Resource Evaluation: ClaudeKit
+# Evaluación de Recurso: ClaudeKit
 
-**Resource**: [carlrannaberg/claudekit](https://github.com/carlrannaberg/claudekit)
-**Type**: npm package / CLI wrapper
-**Evaluation Date**: 2026-02-02
-**Evaluator**: Automated analysis + manual review
-**Decision**: Patterns extracted, tool not mentioned
+**Recurso**: [carlrannaberg/claudekit](https://github.com/carlrannaberg/claudekit)
+**Tipo**: Paquete npm / wrapper CLI
+**Fecha de evaluación**: 2026-02-02
+**Evaluador**: Análisis automatizado + revisión manual
+**Decisión**: Patrones extraídos, herramienta no mencionada
 
 ---
 
-## Quick Facts
+## Datos Rápidos
 
-| Metric | Value |
-|--------|-------|
+| Métrica | Valor |
+|---------|-------|
 | Stars | 571 |
 | Forks | 94 |
-| License | MIT |
-| Language | TypeScript |
-| Created | July 2025 |
-| Last Activity | January 2026 |
-| npm Package | `claudekit` |
-| Requirements | Node 20+ |
+| Licencia | MIT |
+| Lenguaje | TypeScript |
+| Creado | Julio 2025 |
+| Última actividad | Enero 2026 |
+| Paquete npm | `claudekit` |
+| Requisitos | Node 20+ |
 
 ---
 
-## Score Summary
+## Resumen de Puntuación
 
-| Dimension | Score | Weight | Weighted |
-|-----------|-------|--------|----------|
-| **Accuracy** | 4/5 | 30% | 1.20 |
-| **Depth** | 2/5 | 25% | 0.50 |
-| **Practicality** | 3/5 | 20% | 0.60 |
-| **Uniqueness** | 2/5 | 15% | 0.30 |
-| **Maintainability** | 2/5 | 10% | 0.20 |
+| Dimensión | Puntuación | Peso | Ponderado |
+|-----------|-----------|------|-----------|
+| **Precisión** | 4/5 | 30% | 1.20 |
+| **Profundidad** | 2/5 | 25% | 0.50 |
+| **Practicidad** | 3/5 | 20% | 0.60 |
+| **Unicidad** | 2/5 | 15% | 0.30 |
+| **Mantenibilidad** | 2/5 | 10% | 0.20 |
 | **TOTAL** | **2.8/5** | 100% | **2.8** |
 
-**Final Score**: **3/5** (Moderate Value - rounded up for actionable patterns)
+**Puntuación Final**: **3/5** (Valor Moderado - redondeado hacia arriba por patrones accionables)
 
 ---
 
-## What ClaudeKit Is
+## Qué es ClaudeKit
 
-ClaudeKit is an npm wrapper around Claude Code that:
-- Provides 32 pre-built subagent templates
-- Implements checkpoint management via git stash
-- Adds validation pipeline hooks (typecheck, lint, test)
-- Implements file protection via `.agentignore`
-- Adds spec-driven development commands
-- Provides codebase-map DSL for static context injection
-- Includes "thinking-level" hook (megathink/ultrathink keywords)
+ClaudeKit es un wrapper npm alrededor de Claude Code que:
+- Proporciona 32 plantillas de subagentes pre-construidas
+- Implementa gestión de checkpoints vía git stash
+- Agrega hooks de pipeline de validación (typecheck, lint, test)
+- Implementa protección de archivos vía `.agentignore`
+- Agrega comandos de desarrollo orientado a specs
+- Proporciona un DSL de codebase-map para inyección estática de contexto
+- Incluye hook de "thinking-level" (palabras clave megathink/ultrathink)
 
-**Core idea**: Automate common patterns that Claude Code supports but doesn't configure by default.
-
----
-
-## Scoring Breakdown
-
-### Accuracy: 4/5
-
-**What's correct**:
-- Git stash as checkpoint mechanism ✅
-- PreToolUse/PostToolUse hook patterns ✅
-- File protection concept ✅
-- Validation pipeline concept ✅
-
-**What's incorrect**:
-- The "thinking-level" hook is **factually obsolete** since Opus 4.5 (thinking is always-on, keywords are cosmetic)
-- Codebase-map contradicts Claude Code's "Search Don't Index" architecture
-
-**Verdict**: Mostly accurate concepts, but 2 significant errors.
-
-### Depth: 2/5
-
-**Shallow areas**:
-- 32 subagents are one-liners ("You are a Rust expert")
-- No discussion of hook failure modes, performance, or edge cases
-- No explanation of when to use checkpoints vs branches
-- No async vs sync hook guidance
-
-**Verdict**: Breadth over depth. Useful patterns but superficial explanations.
-
-### Practicality: 3/5
-
-**Practical**:
-- Checkpoint workflow is immediately usable ✅
-- Hooks are functional templates ✅
-- npm install makes setup easy ✅
-
-**Impractical**:
-- Requires npm global install (dependency)
-- Breaks if package is abandoned or has breaking changes
-- Codebase-map adds 9K+ static context (token waste)
-
-**Verdict**: Good for rapid prototyping, risky for long-term use.
-
-### Uniqueness: 2/5
-
-**Not unique**:
-- Hooks are documented in our guide (Section 7)
-- Subagents are covered in Section 9.18
-- Spec-driven dev is in methodologies.md
-
-**Unique**:
-- Automated checkpoint on Stop event (we didn't have this)
-- Unified file-guard with bypass detection (we had pieces, not unified)
-- Test-on-change with smart detection (we didn't automate this)
-
-**Verdict**: 70% overlap with existing guide, 30% novel automation.
-
-### Maintainability: 2/5
-
-**Concerns**:
-- Last activity: January 2026 (recent but slowing?)
-- Thinking-level hook already obsolete (shows maintenance lag)
-- npm wrapper creates dependency on third-party package
-- Breaking changes in Claude Code could break ClaudeKit
-
-**Verdict**: Maintenance risk for long-term projects.
+**Idea central**: Automatizar patrones comunes que Claude Code soporta pero no configura por defecto.
 
 ---
 
-## What We Already Cover Better
+## Desglose de Puntuación
 
-| Topic | Our Guide | ClaudeKit | Winner |
-|-------|-----------|-----------|--------|
-| Hooks (all events) | Section 7 (775 lines, 25 templates) | Wrapper with JSON config | **Guide** |
-| Subagents | Section 9.18 (650 lines, 6 deep templates) | 32 shallow templates | **Guide** |
-| Spec-driven dev | methodologies.md (824 lines) | 4 commands (spec:create/validate/decompose/execute) | **Guide** |
-| Multi-agent review | Pat Cullen workflow + convergence loop | 6 parallel agents (basic) | **Guide** |
-| Architecture | architecture.md (complete) | None | **Guide** |
-| Thinking levels | Accurate post-Opus 4.5 (line 9303) | Obsolete megathink hook | **Guide** |
+### Precisión: 4/5
 
-**Takeaway**: ClaudeKit is a shortcuts layer over concepts we already document more thoroughly.
+**Lo que es correcto**:
+- Git stash como mecanismo de checkpoint ✅
+- Patrones de hooks PreToolUse/PostToolUse ✅
+- Concepto de protección de archivos ✅
+- Concepto de pipeline de validación ✅
+
+**Lo que es incorrecto**:
+- El hook de "thinking-level" es **factualmente obsoleto** desde Opus 4.5 (el thinking está siempre activo, las palabras clave son cosméticas)
+- Codebase-map contradice la arquitectura "Search Don't Index" de Claude Code
+
+**Veredicto**: Conceptos mayormente precisos, pero 2 errores significativos.
+
+### Profundidad: 2/5
+
+**Áreas superficiales**:
+- Los 32 subagentes son de una línea ("You are a Rust expert")
+- Sin discusión de modos de fallo de hooks, rendimiento o casos extremos
+- Sin explicación de cuándo usar checkpoints vs branches
+- Sin guía de hooks async vs sync
+
+**Veredicto**: Amplitud sobre profundidad. Patrones útiles pero explicaciones superficiales.
+
+### Practicidad: 3/5
+
+**Práctico**:
+- El flujo de trabajo de checkpoint es inmediatamente utilizable ✅
+- Los hooks son plantillas funcionales ✅
+- npm install facilita la configuración ✅
+
+**Poco práctico**:
+- Requiere instalación global de npm (dependencia)
+- Se rompe si el paquete es abandonado o tiene breaking changes
+- Codebase-map agrega 9K+ de contexto estático (desperdicio de tokens)
+
+**Veredicto**: Bueno para prototipado rápido, riesgoso para uso a largo plazo.
+
+### Unicidad: 2/5
+
+**No es único**:
+- Los hooks están documentados en nuestra guía (Sección 7)
+- Los subagentes están cubiertos en la Sección 9.18
+- El desarrollo orientado a specs está en methodologies.md
+
+**Único**:
+- Checkpoint automático en evento Stop (no lo teníamos)
+- File-guard unificado con detección de bypass (teníamos partes, no unificado)
+- Test-on-change con detección inteligente (no lo teníamos automatizado)
+
+**Veredicto**: 70% de solapamiento con la guía existente, 30% de automatización novedosa.
+
+### Mantenibilidad: 2/5
+
+**Preocupaciones**:
+- Última actividad: enero 2026 (¿reciente pero desacelerándose?)
+- Hook de thinking-level ya obsoleto (muestra retraso en mantenimiento)
+- El wrapper npm crea dependencia de paquete de terceros
+- Breaking changes en Claude Code podrían romper ClaudeKit
+
+**Veredicto**: Riesgo de mantenimiento para proyectos a largo plazo.
 
 ---
 
-## 3 Gaps Identified (Actionable)
+## Lo que Ya Cubrimos Mejor
 
-### Gap 1: Auto-Checkpoint Workflow ⭐ HIGH PRIORITY
+| Tema | Nuestra Guía | ClaudeKit | Ganador |
+|------|-------------|-----------|---------|
+| Hooks (todos los eventos) | Sección 7 (775 líneas, 25 plantillas) | Wrapper con config JSON | **Guía** |
+| Subagentes | Sección 9.18 (650 líneas, 6 plantillas profundas) | 32 plantillas superficiales | **Guía** |
+| Desarrollo orientado a specs | methodologies.md (824 líneas) | 4 comandos (spec:create/validate/decompose/execute) | **Guía** |
+| Revisión multi-agente | Flujo de trabajo Pat Cullen + loop de convergencia | 6 agentes paralelos (básico) | **Guía** |
+| Arquitectura | architecture.md (completo) | Ninguno | **Guía** |
+| Niveles de thinking | Preciso post-Opus 4.5 (línea 9303) | Hook megathink obsoleto | **Guía** |
 
-**What ClaudeKit does**:
-- Stop hook that auto-creates git stash on session end
-- Naming: `claude-checkpoint-{branch}-{timestamp}`
+**Conclusión**: ClaudeKit es una capa de atajos sobre conceptos que ya documentamos con más profundidad.
+
+---
+
+## 3 Brechas Identificadas (Accionables)
+
+### Brecha 1: Flujo de Trabajo de Auto-Checkpoint ⭐ PRIORIDAD ALTA
+
+**Lo que hace ClaudeKit**:
+- Hook Stop que auto-crea git stash al finalizar sesión
+- Nombrado: `claude-checkpoint-{branch}-{timestamp}`
 - Slash commands: `/checkpoint:create`, `/checkpoint:restore`, `/checkpoint:list`
 
-**What we were missing**:
-- Hook template for auto-checkpoint
-- Structured workflow: create → experiment → restore
-- Checkpoint vs branching guidance
+**Lo que nos faltaba**:
+- Plantilla de hook para auto-checkpoint
+- Flujo de trabajo estructurado: crear → experimentar → restaurar
+- Guía de checkpoint vs branching
 
-**Action taken**:
-- ✅ Created `examples/hooks/bash/auto-checkpoint.sh`
-- ✅ Added Section 2.4 "Checkpoint Pattern" (~40 lines)
-- ✅ Documented when to use checkpoints vs branches
+**Acción tomada**:
+- ✅ Creado `examples/hooks/bash/auto-checkpoint.sh`
+- ✅ Agregada Sección 2.4 "Checkpoint Pattern" (~40 líneas)
+- ✅ Documentado cuándo usar checkpoints vs branches
 
-**Impact**: Enables safe experimentation without branch overhead.
-
----
-
-### Gap 2: Validation Pipeline Hook ⭐ MEDIUM PRIORITY
-
-**What ClaudeKit does**:
-- Separate PostToolUse hooks for typecheck, lint, test
-- Run automatically after each Edit/Write
-
-**What we were missing**:
-- Hook template for `typecheck-on-save.sh`
-- Hook template for `test-on-change.sh` (with smart test file detection)
-- Pattern for chaining validation steps
-
-**Action taken**:
-- ✅ Created `examples/hooks/bash/typecheck-on-save.sh`
-- ✅ Created `examples/hooks/bash/test-on-change.sh`
-- ✅ Added Section 7.5 "Validation Pipeline Pattern" (~80 lines)
-
-**Impact**: Immediate feedback loop for code quality without manual test runs.
+**Impacto**: Permite experimentación segura sin la sobrecarga de branches.
 
 ---
 
-### Gap 3: File Protection Unified ⭐ MEDIUM PRIORITY
+### Brecha 2: Hook de Pipeline de Validación ⭐ PRIORIDAD MEDIA
 
-**What ClaudeKit does**:
-- `.agentignore` file with gitignore syntax
-- 195 default patterns
-- Bash variable expansion detection
+**Lo que hace ClaudeKit**:
+- Hooks PostToolUse separados para typecheck, lint, test
+- Se ejecutan automáticamente después de cada Edit/Write
 
-**What we were missing**:
-- Unified strategy combining permissions.deny + hooks + .agentignore
-- Sophisticated bypass detection (variable expansion, command substitution)
-- Complete template with all 3 layers
+**Lo que nos faltaba**:
+- Plantilla de hook para `typecheck-on-save.sh`
+- Plantilla de hook para `test-on-change.sh` (con detección inteligente de archivo de test)
+- Patrón para encadenar pasos de validación
 
-**Action taken**:
-- ✅ Created `examples/hooks/bash/file-guard.sh`
-- ✅ Added Section 7.4 "File Protection Strategy" (~90 lines)
-- ✅ Cross-referenced security-hardening.md
+**Acción tomada**:
+- ✅ Creado `examples/hooks/bash/typecheck-on-save.sh`
+- ✅ Creado `examples/hooks/bash/test-on-change.sh`
+- ✅ Agregada Sección 7.5 "Validation Pipeline Pattern" (~80 líneas)
 
-**Impact**: Defense-in-depth file protection with bypass detection.
-
----
-
-## What We're Ignoring (Deliberately)
-
-| ClaudeKit Feature | Why We Skip |
-|-------------------|-------------|
-| Codebase-map (DSL/tree inject) | Anti-pattern for Claude Code's "Search Don't Index" architecture. Static 9K context is token waste. |
-| AGENTS.md migration tool | Already covered in ai-ecosystem.md:1260. Simple `ln -s` suffices. npm tooling is overkill. |
-| 32 pre-built subagents | Shallow one-liners. Our 6 templates (Section 9.18) are deeper and more pedagogical. |
-| Oracle (GPT-5 integration) | Out of scope - we document Claude Code, not bridges to other LLMs. |
-| STM (Simple Task Master) | Claude Code has TodoWrite/TaskCreate natively. STM is redundant layer. |
-| Dev cleanup command | Trivial - `find . -name "*.tmp" -delete` doesn't need a section. |
-| npm install global | We document patterns, not packages. Survives tool abandonment. |
-
-**Rationale**: Extract patterns, ignore implementation details that couple to a specific package.
+**Impacto**: Ciclo de feedback inmediato para calidad de código sin ejecución manual de tests.
 
 ---
 
-## Recommendation: Patterns Not Package
+### Brecha 3: Protección de Archivos Unificada ⭐ PRIORIDAD MEDIA
 
-**Do NOT mention ClaudeKit in the guide**. Reasons:
+**Lo que hace ClaudeKit**:
+- Archivo `.agentignore` con sintaxis gitignore
+- 195 patrones por defecto
+- Detección de expansión de variables Bash
 
-1. **Maintenance risk**: Package can become abandonware (last activity: Jan 2026)
-2. **Obsolete features**: Thinking-level hook already outdated (proves shaky maintenance)
-3. **Anti-patterns**: Codebase-map contradicts Claude Code architecture
-4. **Dependency coupling**: npm package creates fragile dependency
-5. **We're better**: Our docs survive package deprecation
+**Lo que nos faltaba**:
+- Estrategia unificada combinando permissions.deny + hooks + .agentignore
+- Detección sofisticada de bypass (expansión de variables, sustitución de comandos)
+- Plantilla completa con las 3 capas
 
-**Instead**: Implement the 3 gaps as **original content** inspired by patterns (not by tool).
+**Acción tomada**:
+- ✅ Creado `examples/hooks/bash/file-guard.sh`
+- ✅ Agregada Sección 7.4 "File Protection Strategy" (~90 líneas)
+- ✅ Referencias cruzadas con security-hardening.md
 
----
-
-## Integration Strategy
-
-### Files Modified
-
-| File | Change | Lines | Status |
-|------|--------|-------|--------|
-| `examples/hooks/bash/auto-checkpoint.sh` | CREATE | 40 | ✅ Done |
-| `examples/hooks/bash/typecheck-on-save.sh` | CREATE | 35 | ✅ Done |
-| `examples/hooks/bash/test-on-change.sh` | CREATE | 45 | ✅ Done |
-| `examples/hooks/bash/file-guard.sh` | CREATE | 60 | ✅ Done |
-| `guide/ultimate-guide.md` Section 2.4 | EDIT +40 | +40 | ✅ Done |
-| `guide/ultimate-guide.md` Section 7.4 | EDIT +90 | +90 | ✅ Done |
-| `guide/ultimate-guide.md` Section 7.5 | EDIT +80 | +80 | ✅ Done |
-| `docs/resource-evaluations/claudekit-evaluation.md` | CREATE | 90 | ✅ Done (this file) |
-
-**Total impact**: +4 hook templates, +210 lines guide content, structured evaluation.
+**Impacto**: Protección de archivos en profundidad con detección de bypass.
 
 ---
 
-## Verification Checklist
+## Lo que Ignoramos (Deliberadamente)
 
-- [x] 4 new hook scripts created
-- [x] All scripts are executable (`chmod +x`)
-- [x] Section numbering preserved (2.4, 7.4, 7.5)
-- [x] Cross-references added (security-hardening.md)
-- [x] Templates count increased by 4
-- [ ] Landing sync check (if template count matters)
-- [ ] Version bump check (if content change warrants)
+| Función de ClaudeKit | Por Qué la Omitimos |
+|----------------------|---------------------|
+| Codebase-map (inyección DSL/tree) | Anti-patrón para la arquitectura "Search Don't Index" de Claude Code. 9K de contexto estático es desperdicio de tokens. |
+| Herramienta de migración AGENTS.md | Ya cubierto en ai-ecosystem.md:1260. Un simple `ln -s` es suficiente. Usar npm es excesivo. |
+| 32 subagentes pre-construidos | Líneas superficiales de una línea. Nuestras 6 plantillas (Sección 9.18) son más profundas y pedagógicas. |
+| Oracle (integración GPT-5) | Fuera de alcance - documentamos Claude Code, no puentes a otros LLMs. |
+| STM (Simple Task Master) | Claude Code tiene TodoWrite/TaskCreate nativamente. STM es una capa redundante. |
+| Comando Dev cleanup | Trivial - `find . -name "*.tmp" -delete` no necesita una sección. |
+| npm install global | Documentamos patrones, no paquetes. Sobrevive al abandono de herramientas. |
+
+**Justificación**: Extraer patrones, ignorar detalles de implementación que acoplan a un paquete específico.
 
 ---
 
-## References
+## Recomendación: Patrones, No Paquete
 
-- **Source**: https://github.com/carlrannaberg/claudekit
+**NO mencionar ClaudeKit en la guía**. Razones:
+
+1. **Riesgo de mantenimiento**: El paquete puede convertirse en abandonware (última actividad: ene 2026)
+2. **Funciones obsoletas**: Hook de thinking-level ya desactualizado (demuestra mantenimiento inestable)
+3. **Anti-patrones**: Codebase-map contradice la arquitectura de Claude Code
+4. **Acoplamiento de dependencia**: Paquete npm crea dependencia frágil
+5. **Somos mejores**: Nuestra documentación sobrevive a la deprecación del paquete
+
+**En su lugar**: Implementar las 3 brechas como **contenido original** inspirado en patrones (no en la herramienta).
+
+---
+
+## Estrategia de Integración
+
+### Archivos Modificados
+
+| Archivo | Cambio | Líneas | Estado |
+|---------|--------|--------|--------|
+| `examples/hooks/bash/auto-checkpoint.sh` | CREAR | 40 | ✅ Hecho |
+| `examples/hooks/bash/typecheck-on-save.sh` | CREAR | 35 | ✅ Hecho |
+| `examples/hooks/bash/test-on-change.sh` | CREAR | 45 | ✅ Hecho |
+| `examples/hooks/bash/file-guard.sh` | CREAR | 60 | ✅ Hecho |
+| `guide/ultimate-guide.md` Sección 2.4 | EDITAR +40 | +40 | ✅ Hecho |
+| `guide/ultimate-guide.md` Sección 7.4 | EDITAR +90 | +90 | ✅ Hecho |
+| `guide/ultimate-guide.md` Sección 7.5 | EDITAR +80 | +80 | ✅ Hecho |
+| `docs/resource-evaluations/claudekit-evaluation.md` | CREAR | 90 | ✅ Hecho (este archivo) |
+
+**Impacto total**: +4 plantillas de hooks, +210 líneas de contenido en la guía, evaluación estructurada.
+
+---
+
+## Lista de Verificación
+
+- [x] 4 nuevos scripts de hooks creados
+- [x] Todos los scripts son ejecutables (`chmod +x`)
+- [x] Numeración de secciones preservada (2.4, 7.4, 7.5)
+- [x] Referencias cruzadas agregadas (security-hardening.md)
+- [x] Conteo de plantillas incrementado en 4
+- [ ] Verificación de sincronización del landing (si el conteo de plantillas importa)
+- [ ] Verificación de bump de versión (si el cambio de contenido lo justifica)
+
+---
+
+## Referencias
+
+- **Fuente**: https://github.com/carlrannaberg/claudekit
 - **npm**: https://www.npmjs.com/package/claudekit
-- **License**: MIT
-- **Related Guide Sections**:
-  - Section 2.4: Rewind & Checkpoint
-  - Section 7.4: Security Hooks (File Protection)
-  - Section 7.5: Hook Examples (Validation Pipeline)
-  - security-hardening.md: Full security hardening guide
+- **Licencia**: MIT
+- **Secciones Relacionadas de la Guía**:
+  - Sección 2.4: Rewind & Checkpoint
+  - Sección 7.4: Security Hooks (File Protection)
+  - Sección 7.5: Hook Examples (Validation Pipeline)
+  - security-hardening.md: Guía completa de endurecimiento de seguridad
 
 ---
 
-## Changelog
+## Registro de Cambios
 
-**2026-02-02**: Initial evaluation
-- Scored 3/5 (Moderate Value)
-- Identified 3 actionable gaps
-- Implemented all 3 gaps as original content
-- Decision: Extract patterns, don't mention tool
+**2026-02-02**: Evaluación inicial
+- Puntuación 3/5 (Valor Moderado)
+- 3 brechas accionables identificadas
+- Las 3 brechas implementadas como contenido original
+- Decisión: Extraer patrones, no mencionar la herramienta

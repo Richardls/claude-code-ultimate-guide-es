@@ -1,24 +1,24 @@
 ---
 name: security
-description: "Rapid security assessment focused on OWASP Top 10 vulnerabilities"
+description: "Evaluación rápida de seguridad enfocada en vulnerabilidades del OWASP Top 10"
 ---
 
-# Security Quick Audit
+# Auditoría Rápida de Seguridad
 
-Rapid security assessment focused on OWASP Top 10 vulnerabilities.
+Evaluación rápida de seguridad enfocada en vulnerabilidades del OWASP Top 10.
 
-## Purpose
+## Propósito
 
-Perform a quick security scan to identify common vulnerabilities:
-- Hardcoded secrets and credentials
-- SQL injection risks
-- XSS vulnerabilities
-- Insecure dependencies
-- Authentication/authorization issues
+Realizar un escaneo rápido de seguridad para identificar vulnerabilidades comunes:
+- Secretos y credenciales hardcodeados
+- Riesgos de inyección SQL
+- Vulnerabilidades XSS
+- Dependencias inseguras
+- Problemas de autenticación/autorización
 
-## Instructions
+## Instrucciones
 
-### Step 1: Secrets Scan
+### Paso 1: Escaneo de Secretos
 
 ```bash
 # Common secret patterns
@@ -33,7 +33,7 @@ find . -name ".env*" -not -path "*/node_modules/*" -type f 2>/dev/null
 [ -f ".gitignore" ] && grep -q "\.env" .gitignore && echo "✅ .env in .gitignore" || echo "⚠️ .env NOT in .gitignore"
 ```
 
-### Step 2: Injection Vulnerabilities
+### Paso 2: Vulnerabilidades de Inyección
 
 ```bash
 # SQL injection patterns (raw queries with string concat)
@@ -47,7 +47,7 @@ grep -rn --include="*.{js,ts,py,go,rb,php}" \
   --exclude-dir={node_modules,vendor,.git} . 2>/dev/null | head -15
 ```
 
-### Step 3: XSS Patterns
+### Paso 3: Patrones XSS
 
 ```bash
 # Dangerous innerHTML/dangerouslySetInnerHTML usage
@@ -61,7 +61,7 @@ grep -rn --include="*.{js,ts,jsx,tsx}" \
   --exclude-dir={node_modules,.git,dist} . 2>/dev/null | head -10
 ```
 
-### Step 4: Dependency Check
+### Paso 4: Verificación de Dependencias
 
 ```bash
 # Check for known vulnerabilities in npm packages
@@ -71,7 +71,7 @@ grep -rn --include="*.{js,ts,jsx,tsx}" \
 [ -f "package.json" ] && npm outdated --json 2>/dev/null | jq 'to_entries | map(select(.value.current != .value.latest)) | length' 2>/dev/null
 ```
 
-### Step 5: Auth & Session Issues
+### Paso 5: Problemas de Auth y Sesiones
 
 ```bash
 # Hardcoded JWT secrets
@@ -85,81 +85,81 @@ grep -rn --include="*.{js,ts,py}" \
   --exclude-dir={node_modules,vendor,.git} . 2>/dev/null | head -10
 ```
 
-## Output Format
+## Formato de Salida
 
 ---
 
-### 🛡️ Security Audit Report
+### 🛡️ Reporte de Auditoría de Seguridad
 
-**Scan Date**: [timestamp]
-**Scope**: [directory scanned]
+**Fecha del Escaneo**: [timestamp]
+**Alcance**: [directorio escaneado]
 
-### 🔴 Critical Issues
+### 🔴 Problemas Críticos
 
-| Issue | Location | Description |
-|-------|----------|-------------|
-| [type] | [file:line] | [brief description] |
+| Problema | Ubicación | Descripción |
+|----------|-----------|-------------|
+| [tipo] | [file:line] | [descripción breve] |
 
-### 🟠 High Severity
+### 🟠 Severidad Alta
 
-| Issue | Location | Recommendation |
-|-------|----------|----------------|
-| [type] | [file:line] | [fix suggestion] |
+| Problema | Ubicación | Recomendación |
+|----------|-----------|---------------|
+| [tipo] | [file:line] | [sugerencia de corrección] |
 
-### 🟡 Medium Severity
+### 🟡 Severidad Media
 
-| Issue | Location | Note |
-|-------|----------|------|
-| [type] | [file:line] | [context] |
+| Problema | Ubicación | Nota |
+|----------|-----------|------|
+| [tipo] | [file:line] | [contexto] |
 
-### 📊 Summary
+### 📊 Resumen
 
-- **Critical**: X issues
-- **High**: X issues
-- **Medium**: X issues
-- **Dependencies**: X vulnerabilities
+- **Críticos**: X problemas
+- **Altos**: X problemas
+- **Medios**: X problemas
+- **Dependencias**: X vulnerabilidades
 
-### 🔧 Quick Fixes
+### 🔧 Correcciones Rápidas
 
-1. [Highest priority fix with command/code]
-2. [Second priority]
-3. [Third priority]
+1. [Corrección de mayor prioridad con comando/código]
+2. [Segunda prioridad]
+3. [Tercera prioridad]
 
 ---
 
-## Severity Levels
+## Niveles de Severidad
 
-| Level | Examples | Action |
+| Nivel | Ejemplos | Acción |
 |-------|----------|--------|
-| 🔴 Critical | Hardcoded prod secrets, SQL injection | Fix immediately |
-| 🟠 High | Missing auth, XSS vectors | Fix before deploy |
-| 🟡 Medium | Outdated deps, missing CSRF | Plan remediation |
-| 🟢 Low | Best practice violations | Track for improvement |
+| 🔴 Crítico | Secretos de producción hardcodeados, inyección SQL | Corregir de inmediato |
+| 🟠 Alto | Auth faltante, vectores XSS | Corregir antes de desplegar |
+| 🟡 Medio | Dependencias desactualizadas, CSRF faltante | Planificar remediación |
+| 🟢 Bajo | Violaciones de mejores prácticas | Rastrear para mejora |
 
-## Usage
+## Uso
 
-**Full audit:**
+**Auditoría completa:**
 ```
 /security
 ```
 
-**Focus on specific area:**
+**Enfocarse en área específica:**
 ```
 /security auth
 /security deps
 /security injection
 ```
 
-**Specific file/directory:**
+**Archivo/directorio específico:**
 ```
 /security src/api/
 ```
 
-## Notes
+## Notas
 
-- This is a quick heuristic scan, not a comprehensive security audit
-- For production systems, complement with dedicated tools (Snyk, SonarQube, OWASP ZAP)
-- False positives are possible - verify findings manually
-- See `examples/hooks/security-hooks.sh` for automated pre-commit security checks
+- Este es un escaneo heurístico rápido, no una auditoría de seguridad integral
+- Para sistemas en producción, complementa con herramientas dedicadas (Snyk, SonarQube, OWASP ZAP)
+- Los falsos positivos son posibles - verifica los hallazgos manualmente
+- Consulta `examples/hooks/security-hooks.sh` para verificaciones automáticas de seguridad pre-commit
 
 $ARGUMENTS

@@ -1,100 +1,100 @@
 ---
 name: guide-recap
-description: Transform CHANGELOG entries into social content (LinkedIn, Twitter/X, Newsletter, Slack) in FR + EN. Use after releases or weekly to generate ready-to-post content from guide updates.
+description: Transforma entradas del CHANGELOG en contenido social (LinkedIn, Twitter/X, Newsletter, Slack) en FR + EN. Úsalo después de releases o semanalmente para generar contenido listo para publicar a partir de actualizaciones de la guía.
 argument-hint: "<latest|vX.Y.Z|week [YYYY-MM-DD]> [--interactive] [--format=linkedin|twitter|newsletter|slack] [--lang=fr|en] [--save]"
 tags: [changelog, social-media, content, linkedin, twitter]
 ---
 
 # Guide Recap
 
-Generate social media content from CHANGELOG.md entries. Produces 8 outputs by default (4 formats x 2 languages).
+Genera contenido para redes sociales a partir de entradas de `CHANGELOG.md`. Produce 8 salidas por defecto (4 formatos x 2 idiomas).
 
-## When to Use
+## Cuándo usarlo
 
-- After running `/release` to create social announcements
-- Weekly to summarize multiple releases
-- Before posting on LinkedIn, Twitter/X, newsletter, or Slack
+- Después de ejecutar `/release` para crear anuncios sociales
+- Semanalmente para resumir múltiples releases
+- Antes de publicar en LinkedIn, Twitter/X, newsletter o Slack
 
-## Usage
+## Uso
 
 ```
-/guide-recap latest              # Latest released version
-/guide-recap v3.20.5             # Specific version
-/guide-recap week                # Current week (Monday to today)
-/guide-recap week 2026-01-27     # Specific week (Monday to Sunday)
+/guide-recap latest              # Última versión publicada
+/guide-recap v3.20.5             # Versión específica
+/guide-recap week                # Semana actual (lunes a hoy)
+/guide-recap week 2026-01-27     # Semana específica (lunes a domingo)
 ```
 
 ### Flags
 
-| Flag | Effect | Default |
-|------|--------|---------|
-| `--interactive` | Guide mode: choose angle, audience, highlight | Off (auto-draft) |
-| `--format=X` | Single format: `linkedin`, `twitter`, `newsletter`, `slack` | All 4 formats |
-| `--lang=X` | Single language: `fr`, `en` | Both FR + EN |
-| `--save` | Save output to `[project-docs]/social-posts/` | Display only |
-| `--force` | Generate even if only maintenance entries | Skip low-score |
+| Flag | Efecto | Valor por defecto |
+|------|--------|-------------------|
+| `--interactive` | Modo guiado: elige ángulo, audiencia, destacado | Desactivado (borrador automático) |
+| `--format=X` | Formato único: `linkedin`, `twitter`, `newsletter`, `slack` | Los 4 formatos |
+| `--lang=X` | Idioma único: `fr`, `en` | Ambos FR + EN |
+| `--save` | Guardar salida en `[project-docs]/social-posts/` | Solo mostrar |
+| `--force` | Generar incluso si solo hay entradas de mantenimiento | Omitir puntuación baja |
 
-## Workflow (7 Steps)
+## Flujo de trabajo (7 pasos)
 
-### Step 1: Parse Input
+### Paso 1: Analizar entrada
 
-Parse `$ARGUMENTS` to determine mode:
+Analiza `$ARGUMENTS` para determinar el modo:
 
-| Input | Mode | Target |
-|-------|------|--------|
-| `latest` | Single version | First `## [X.Y.Z]` after `[Unreleased]` |
-| `vX.Y.Z` or `X.Y.Z` | Single version | Exact version match |
-| `week` | Week range | Monday of current week -> today |
-| `week YYYY-MM-DD` | Week range | That Monday -> following Sunday |
+| Entrada | Modo | Objetivo |
+|---------|------|----------|
+| `latest` | Versión única | Primer `## [X.Y.Z]` después de `[Unreleased]` |
+| `vX.Y.Z` o `X.Y.Z` | Versión única | Coincidencia exacta de versión |
+| `week` | Rango semanal | Lunes de la semana actual -> hoy |
+| `week YYYY-MM-DD` | Rango semanal | Ese lunes -> domingo siguiente |
 
-If no argument or invalid argument, display usage and exit.
+Si no hay argumento o el argumento es inválido, mostrar uso y salir.
 
-### Step 2: Extract CHANGELOG Entries
+### Paso 2: Extraer entradas del CHANGELOG
 
-Read `CHANGELOG.md` from the project root.
+Leer `CHANGELOG.md` desde la raíz del proyecto.
 
-**Single version:**
-1. Find line matching `## [{version}]`
-2. Extract all content until next `## [` line
-3. Parse `### Added`, `### Changed`, `### Fixed` sections
+**Versión única:**
+1. Encontrar la línea que coincida con `## [{version}]`
+2. Extraer todo el contenido hasta la siguiente línea `## [`
+3. Analizar secciones `### Added`, `### Changed`, `### Fixed`
 
-**Week range:**
-1. Collect all `## [X.Y.Z] - YYYY-MM-DD` entries where date falls in range
-2. Parse all sections from all matching versions
+**Rango semanal:**
+1. Recopilar todas las entradas `## [X.Y.Z] - YYYY-MM-DD` cuya fecha esté en el rango
+2. Analizar todas las secciones de todas las versiones coincidentes
 
-**Error: version not found** -> List last 5 versions, suggest `latest`.
-**Error: week has no entries** -> Show date of last release, suggest that version.
+**Error: versión no encontrada** -> Listar las últimas 5 versiones, sugerir `latest`.
+**Error: semana sin entradas** -> Mostrar fecha de la última release, sugerir esa versión.
 
-### Step 3: Categorize Entries
+### Paso 3: Categorizar entradas
 
-For each top-level entry (first-level bullet under `###`), assign a category:
+Para cada entrada de nivel superior (viñeta de primer nivel bajo `###`), asignar una categoría:
 
-| Category | Weight | Detection |
-|----------|--------|-----------|
-| `NEW_CONTENT` | 3 | New files, new sections, new diagrams, new quiz questions |
-| `GROWTH_METRIC` | 2 | Line count growth, item count changes |
-| `RESEARCH` | 1 | Resource evaluations, external source integrations |
-| `FIX` | 1 | Under `### Fixed`, corrections |
-| `MAINTENANCE` | 0 | README updates, badge syncs, landing syncs, count updates |
+| Categoría | Peso | Detección |
+|-----------|------|-----------|
+| `NEW_CONTENT` | 3 | Nuevos archivos, nuevas secciones, nuevos diagramas, nuevas preguntas de quiz |
+| `GROWTH_METRIC` | 2 | Crecimiento en conteo de líneas, cambios en conteo de elementos |
+| `RESEARCH` | 1 | Evaluaciones de recursos, integraciones de fuentes externas |
+| `FIX` | 1 | Bajo `### Fixed`, correcciones |
+| `MAINTENANCE` | 0 | Actualizaciones de README, sincronización de badges, sincronización de landing, actualización de conteos |
 
-See `references/changelog-parsing-rules.md` for detailed classification rules.
+Consulta `references/changelog-parsing-rules.md` para reglas detalladas de clasificación.
 
-### Step 4: Transform to User Value
+### Paso 4: Transformar a valor para el usuario
 
-Apply mappings from `references/content-transformation.md`:
+Aplica los mapeos de `references/content-transformation.md`:
 
-- Technical language -> user benefit
-- Extract concrete numbers
-- Credit named sources
-- Cluster related entries
+- Lenguaje técnico -> beneficio para el usuario
+- Extraer números concretos
+- Acreditar fuentes nombradas
+- Agrupar entradas relacionadas
 
-Validate against `references/tone-guidelines.md` DO/DON'T checklist.
+Validar contra la lista de verificación SÍ/NO de `references/tone-guidelines.md`.
 
-### Step 4b: Interactive Mode (--interactive only)
+### Paso 4b: Modo interactivo (solo --interactive)
 
-If `--interactive` flag is set, insert between steps 4 and 5:
+Si el flag `--interactive` está activado, insertar entre los pasos 4 y 5:
 
-1. Display candidate highlights with scores:
+1. Mostrar destacados candidatos con puntuaciones:
    ```
    Highlights (by score):
    [14] 4 new ASCII diagrams (16 -> 20)     [NEW_CONTENT]
@@ -103,26 +103,26 @@ If `--interactive` flag is set, insert between steps 4 and 5:
    [ 1] README updated                        [MAINTENANCE]
    ```
 
-2. Ask angle:
-   - Auto (highest scored = hook)
-   - User picks specific entry as hook
-   - Custom angle (user provides theme)
+2. Preguntar ángulo:
+   - Automático (el de mayor puntuación = gancho)
+   - El usuario elige una entrada específica como gancho
+   - Ángulo personalizado (el usuario proporciona un tema)
 
-3. Ask target audience:
-   - `devs` (technical depth)
-   - `tech-leads` (impact focus)
-   - `general` (accessible language)
-   - `all` (default, balanced)
+3. Preguntar audiencia objetivo:
+   - `devs` (profundidad técnica)
+   - `tech-leads` (enfoque en impacto)
+   - `general` (lenguaje accesible)
+   - `all` (por defecto, equilibrado)
 
-4. Ask primary highlight:
-   - Auto (top score)
-   - User selects from list
+4. Preguntar destacado principal:
+   - Automático (puntuación más alta)
+   - El usuario selecciona de la lista
 
-5. Confirm selection and proceed to step 5.
+5. Confirmar selección y proceder al paso 5.
 
-### Step 5: Score and Select
+### Paso 5: Puntuar y seleccionar
 
-Compute score for each entry:
+Calcular puntuación para cada entrada:
 
 ```
 score = (category_weight * 3)
@@ -133,34 +133,34 @@ score = (category_weight * 3)
       + (breaking * 2)
 ```
 
-Select top 3-4 entries by score. Highest score = hook line.
+Seleccionar las 3-4 mejores entradas por puntuación. La puntuación más alta = línea gancho.
 
-**If all scores < 3**: Output "No social content recommended for this version. Use `--force` to generate anyway." and exit (unless `--force`).
+**Si todas las puntuaciones < 3**: Mostrar "No se recomienda contenido social para esta versión. Usa `--force` para generar de todos modos." y salir (a menos que se use `--force`).
 
-### Step 6: Generate Content
+### Paso 6: Generar contenido
 
-For each requested format (default: all 4) and language (default: both):
+Para cada formato solicitado (por defecto: los 4) e idioma (por defecto: ambos):
 
-1. Read the corresponding template from `assets/`
-2. Fill template fields using scored and transformed entries
-3. Apply tone-guidelines.md quality checklist
+1. Leer la plantilla correspondiente desde `assets/`
+2. Completar los campos de la plantilla usando las entradas puntuadas y transformadas
+3. Aplicar la lista de verificación de calidad de tone-guidelines.md
 
-**Links:**
+**Enlaces:**
 
-| Format | Link Target |
-|--------|-------------|
-| LinkedIn | Landing site URL |
-| Twitter | GitHub repo URL |
-| Newsletter | Both (landing + GitHub) |
-| Slack | GitHub repo URL |
+| Formato | Destino del enlace |
+|---------|-------------------|
+| LinkedIn | URL del sitio landing |
+| Twitter | URL del repo en GitHub |
+| Newsletter | Ambos (landing + GitHub) |
+| Slack | URL del repo en GitHub |
 
 **URLs:**
 - Landing: `https://{DOMAIN}/`
 - GitHub: `https://github.com/{OWNER}/{REPO}`
 
-### Step 7: Output
+### Paso 7: Salida
 
-Display each generated post in a fenced code block, labeled by format and language:
+Mostrar cada publicación generada en un bloque de código delimitado, etiquetado por formato e idioma:
 
 ```
 ## LinkedIn (FR)
@@ -184,35 +184,35 @@ Display each generated post in a fenced code block, labeled by format and langua
 ...
 ```
 
-If `--save` flag: write all outputs to `[project-docs]/social-posts/YYYY-MM-DD-vX.Y.Z.md` (for version) or `[project-docs]/social-posts/YYYY-MM-DD-week.md` (for week). Create `[project-docs]/social-posts/` directory if it doesn't exist.
+Si se usa el flag `--save`: escribir todas las salidas en `[project-docs]/social-posts/YYYY-MM-DD-vX.Y.Z.md` (para versión) o `[project-docs]/social-posts/YYYY-MM-DD-week.md` (para semana). Crear el directorio `[project-docs]/social-posts/` si no existe.
 
-## Error Handling
+## Manejo de errores
 
-| Error | Response |
-|-------|----------|
-| No argument | Display usage block |
-| Invalid argument | Display usage block with examples |
-| Version not found | List 5 most recent versions, suggest `latest` |
-| Week has no entries | Show date of last release, suggest version |
-| All entries MAINTENANCE (score 0) | "No social content recommended. Use `--force` to override." |
-| CHANGELOG.md not found | "CHANGELOG.md not found in project root." |
+| Error | Respuesta |
+|-------|-----------|
+| Sin argumento | Mostrar bloque de uso |
+| Argumento inválido | Mostrar bloque de uso con ejemplos |
+| Versión no encontrada | Listar las 5 versiones más recientes, sugerir `latest` |
+| Semana sin entradas | Mostrar fecha de la última release, sugerir versión |
+| Todas las entradas MAINTENANCE (puntuación 0) | "No se recomienda contenido social. Usa `--force` para forzar." |
+| CHANGELOG.md no encontrado | "CHANGELOG.md no encontrado en la raíz del proyecto." |
 
-## Reference Files
+## Archivos de referencia
 
-- `references/tone-guidelines.md` - DO/DON'T rules, emoji budget, language register
-- `references/changelog-parsing-rules.md` - CHANGELOG format, extraction, scoring algorithm
-- `references/content-transformation.md` - Technical -> user value mappings (30+)
-- `assets/linkedin-template.md` - ~1300 chars, hook + bullets + CTA + hashtags
-- `assets/twitter-template.md` - 280 chars single or 2-3 tweet thread
-- `assets/newsletter-template.md` - ~500 words, structured sections
-- `assets/slack-template.md` - Compact, emoji-rich, Slack formatting
-- `examples/version-output.md` - Full example output for v3.20.5
-- `examples/week-output.md` - Full example output for week 2026-01-27
+- `references/tone-guidelines.md` - Reglas SÍ/NO, presupuesto de emojis, registro de lenguaje
+- `references/changelog-parsing-rules.md` - Formato del CHANGELOG, extracción, algoritmo de puntuación
+- `references/content-transformation.md` - Mapeos técnico -> valor para el usuario (30+)
+- `assets/linkedin-template.md` - ~1300 caracteres, gancho + viñetas + CTA + hashtags
+- `assets/twitter-template.md` - 280 caracteres individual o hilo de 2-3 tweets
+- `assets/newsletter-template.md` - ~500 palabras, secciones estructuradas
+- `assets/slack-template.md` - Compacto, rico en emojis, formato de Slack
+- `examples/version-output.md` - Ejemplo completo de salida para v3.20.5
+- `examples/week-output.md` - Ejemplo completo de salida para la semana 2026-01-27
 
-## Tips
+## Consejos
 
-- Run `/guide-recap latest` right after `/release` to prepare social posts
-- Use `--interactive` the first few times to understand the scoring
-- Use `--format=linkedin --lang=fr` when you only need one specific output
-- `--save` outputs are gitignored via `[project-docs]/` convention
-- Review and personalize before posting (these are drafts, not final copy)
+- Ejecuta `/guide-recap latest` justo después de `/release` para preparar publicaciones sociales
+- Usa `--interactive` las primeras veces para entender la puntuación
+- Usa `--format=linkedin --lang=fr` cuando solo necesites una salida específica
+- Las salidas de `--save` están en gitignore por convención de `[project-docs]/`
+- Revisa y personaliza antes de publicar (estos son borradores, no copia final)

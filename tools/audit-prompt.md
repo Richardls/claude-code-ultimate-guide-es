@@ -1,96 +1,96 @@
-# Audit Your Claude Code Setup
+# Audita Tu Configuración de Claude Code
 
-> A self-contained prompt to analyze your Claude Code configuration against best practices.
+> Un prompt autónomo para analizar tu configuración de Claude Code contra las mejores prácticas.
 
-**Author**: [Florian BRUNIAUX](https://github.com/FlorianBruniaux) | Founding Engineer [@Méthode Aristote](https://methode-aristote.fr)
+**Autor**: [Florian BRUNIAUX](https://github.com/FlorianBruniaux) | Founding Engineer [@Méthode Aristote](https://methode-aristote.fr)
 
-**Reference**: [The Ultimate Claude Code Guide](https://github.com/FlorianBruniaux/claude-code-ultimate-guide/blob/main/guide/ultimate-guide.md)
-
----
-
-## 1. What This Does
-
-This prompt instructs Claude to perform a comprehensive audit of your Claude Code setup by:
-
-1. **Scanning** your global and project configuration files using efficient bash commands
-2. **Evaluating** each element against best practices from the guide
-3. **Generating** a prioritized report with actionable recommendations
-4. **Providing** ready-to-use templates tailored to your tech stack
-
-**Performance**: Uses bash/grep for ~80% faster scanning and 90% fewer tokens compared to reading files.
-
-**Important**: Claude will NOT make any changes without your explicit approval.
+**Referencia**: [The Ultimate Claude Code Guide](https://github.com/FlorianBruniaux/claude-code-ultimate-guide/blob/main/guide/ultimate-guide.md)
 
 ---
 
-## 2. Who This Is For
+## 1. Qué Hace
 
-| Level | What You'll Get |
-|-------|-----------------|
-| **Beginner** | Discover what you're missing and get starter templates |
-| **Intermediate** | Identify optimization opportunities and advanced patterns |
-| **Power User** | Validate your setup and find edge cases to polish |
+Este prompt le indica a Claude que realice una auditoría integral de tu configuración de Claude Code mediante:
 
-**Prerequisites**:
-- Claude Code installed and working
-- A project directory to analyze (or just global config)
-- Bash shell (native on macOS/Linux, WSL on Windows)
+1. **Escaneo** de tus archivos de configuración globales y de proyecto usando comandos bash eficientes
+2. **Evaluación** de cada elemento contra las mejores prácticas de la guía
+3. **Generación** de un reporte priorizado con recomendaciones accionables
+4. **Provisión** de templates listos para usar adaptados a tu stack tecnológico
 
-**Time**: ~2-3 minutes (optimized with bash scanning)
+**Rendimiento**: Usa bash/grep para un escaneo ~80% más rápido y 90% menos tokens comparado con la lectura de archivos.
+
+**Importante**: Claude NO realizará ningún cambio sin tu aprobación explícita.
 
 ---
 
-## 3. How to Use It
+## 2. Para Quién Es
 
-### Step 1: Copy the Prompt
+| Nivel | Lo Que Obtendrás |
+|-------|-------------------|
+| **Principiante** | Descubre lo que te falta y obtén templates iniciales |
+| **Intermedio** | Identifica oportunidades de optimización y patrones avanzados |
+| **Power User** | Valida tu configuración y encuentra casos extremos por pulir |
 
-Copy everything inside the code block in [Section 4](#4-the-prompt) below.
+**Prerrequisitos**:
+- Claude Code instalado y funcionando
+- Un directorio de proyecto para analizar (o solo la configuración global)
+- Shell Bash (nativo en macOS/Linux, WSL en Windows)
 
-### Step 2: Run Claude Code
+**Tiempo**: ~2-3 minutos (optimizado con escaneo bash)
+
+---
+
+## 3. Cómo Usarlo
+
+### Paso 1: Copia el Prompt
+
+Copia todo lo que está dentro del bloque de código en la [Sección 4](#4-el-prompt) a continuación.
+
+### Paso 2: Ejecuta Claude Code
 
 ```bash
 cd your-project-directory
 claude
 ```
 
-> **Note**: With Opus 4.6, thinking mode is enabled by default at maximum depth. Use Alt+T to toggle if needed.
+> **Nota**: Con Opus 4.6, el modo de pensamiento está habilitado por defecto a profundidad máxima. Usa Alt+T para alternar si es necesario.
 
-### Step 3: Paste and Execute
+### Paso 3: Pega y Ejecuta
 
-Paste the prompt and press Enter. Claude will begin the audit.
+Pega el prompt y presiona Enter. Claude comenzará la auditoría.
 
-### Step 4: Review Results
+### Paso 4: Revisa los Resultados
 
-Claude will present findings and ask for validation before making any changes.
+Claude presentará los hallazgos y pedirá validación antes de realizar cualquier cambio.
 
-### Platform Note
+### Nota de Plataforma
 
-| Platform | Global Config Path |
-|----------|-------------------|
+| Plataforma | Ruta de Configuración Global |
+|------------|------------------------------|
 | **macOS/Linux** | `~/.claude/` |
 | **Windows** | `%USERPROFILE%\.claude\` |
 
 ---
 
-## 4. The Prompt
+## 4. El Prompt
 
 ```markdown
-# Audit My Claude Code Setup
+# Audita Mi Configuración de Claude Code
 
-## Context
+## Contexto
 
-Perform a comprehensive audit of my Claude Code configuration against best practices from "The Ultimate Claude Code Guide":
+Realiza una auditoría integral de mi configuración de Claude Code contra las mejores prácticas de "The Ultimate Claude Code Guide":
 https://github.com/FlorianBruniaux/claude-code-ultimate-guide/blob/main/guide/ultimate-guide.md
 
-## Instructions
+## Instrucciones
 
-### Phase 1: Discovery (Bash Scan)
+### Fase 1: Descubrimiento (Escaneo Bash)
 
-**IMPORTANT**: Use efficient bash commands. Do NOT read files unnecessarily.
+**IMPORTANTE**: Usa comandos bash eficientes. NO leas archivos innecesariamente.
 
-#### 1.1 Quick Configuration Scan
+#### 1.1 Escaneo Rápido de Configuración
 
-**Run this bash command to get all config status at once:**
+**Ejecuta este comando bash para obtener todo el estado de configuración de una vez:**
 
 ```bash
 bash -c '
@@ -127,11 +127,11 @@ echo -e "\n=== TECH STACK ==="
 '
 ```
 
-**Store the output** for evaluation phase.
+**Almacena la salida** para la fase de evaluación.
 
-#### 1.2 Quality Pattern Checks
+#### 1.2 Verificaciones de Patrones de Calidad
 
-**Run these targeted grep commands:**
+**Ejecuta estos comandos grep dirigidos:**
 
 ```bash
 bash -c '
@@ -231,11 +231,11 @@ echo "💡 Opt-out training: https://claude.ai/settings/data-privacy-controls"
 '
 ```
 
-**Store the output** for evaluation phase.
+**Almacena la salida** para la fase de evaluación.
 
-#### 1.3 Optional: Full Script
+#### 1.3 Opcional: Script Completo
 
-For a comprehensive JSON report, use the audit script from the repository:
+Para un reporte JSON integral, usa el script de auditoría del repositorio:
 
 ```bash
 # Download and run the official audit script
@@ -245,174 +245,174 @@ curl -sL https://raw.githubusercontent.com/FlorianBruniaux/claude-code-ultimate-
 # ./examples/scripts/audit-scan.sh --json
 ```
 
-### Phase 2: Evaluate & Report
+### Fase 2: Evaluar y Reportar
 
-**IMPORTANT**: Use the bash scan outputs from Phase 1 as your primary data source. Only read files when you need specific content examples or template generation.
+**IMPORTANTE**: Usa las salidas del escaneo bash de la Fase 1 como tu fuente de datos principal. Solo lee archivos cuando necesites ejemplos de contenido específicos o generación de templates.
 
-#### 2.1 Evaluation Checklist
+#### 2.1 Checklist de Evaluación
 
-For each category, evaluate against these criteria based on Phase 1 scan results:
+Para cada categoría, evalúa contra estos criterios basándote en los resultados del escaneo de la Fase 1:
 
-**Memory Files (Guide Section 3.1)**
-- [ ] Global CLAUDE.md exists with personal preferences
-- [ ] Project CLAUDE.md exists with team conventions
-- [ ] Memory files are concise (not essays)
-- [ ] Includes concrete examples
-- [ ] References external docs instead of duplicating
+**Archivos de Memoria (Sección 3.1 de la Guía)**
+- [ ] Existe CLAUDE.md global con preferencias personales
+- [ ] Existe CLAUDE.md de proyecto con convenciones del equipo
+- [ ] Los archivos de memoria son concisos (no ensayos)
+- [ ] Incluye ejemplos concretos
+- [ ] Referencia documentos externos en lugar de duplicar
 
-**Single Source of Truth (Guide Section 3.1)**
-- [ ] Conventions documented in `/docs/conventions/` or similar
-- [ ] CLAUDE.md references these docs with `@path`
-- [ ] Same conventions used across tools (CodeRabbit, SonarQube, etc.)
+**Fuente Única de Verdad (Sección 3.1 de la Guía)**
+- [ ] Convenciones documentadas en `/docs/conventions/` o similar
+- [ ] CLAUDE.md referencia estos docs con `@path`
+- [ ] Las mismas convenciones se usan entre herramientas (CodeRabbit, SonarQube, etc.)
 
-**Folder Structure (Guide Section 3.2)**
-- [ ] `.claude/` folder properly organized
-- [ ] Appropriate gitignore (settings.local.json, local CLAUDE.md)
+**Estructura de Carpetas (Sección 3.2 de la Guía)**
+- [ ] Carpeta `.claude/` correctamente organizada
+- [ ] Gitignore apropiado (settings.local.json, CLAUDE.md local)
 
-**Context Management (Guide Section 2.2)**
-- [ ] Awareness of context zones (green/yellow/red)
-- [ ] Sanity markers strategy documented
-- [ ] Context poisoning prevention considered
+**Gestión de Contexto (Sección 2.2 de la Guía)**
+- [ ] Conocimiento de las zonas de contexto (verde/amarillo/rojo)
+- [ ] Estrategia de marcadores de cordura documentada
+- [ ] Prevención de envenenamiento de contexto considerada
 
-**Plan Mode Usage (Guide Section 2.3)**
-- [ ] Plan mode mentioned for complex/risky tasks
-- [ ] Auto Plan Mode configured if needed
+**Uso de Plan Mode (Sección 2.3 de la Guía)**
+- [ ] Plan Mode mencionado para tareas complejas/riesgosas
+- [ ] Auto Plan Mode configurado si es necesario
 
-**Agents (Guide Section 4)**
-- [ ] Custom agents for repetitive specialized tasks
-- [ ] Agents have clear descriptions (Tool SEO principle)
-- [ ] Appropriate model selection per agent (haiku/sonnet/opus)
+**Agentes (Sección 4 de la Guía)**
+- [ ] Agentes personalizados para tareas especializadas repetitivas
+- [ ] Los agentes tienen descripciones claras (principio de Tool SEO)
+- [ ] Selección apropiada de modelo por agente (haiku/sonnet/opus)
 
-**Skills (Guide Section 5)**
-- [ ] Reusable knowledge modules for complex domains
-- [ ] Properly structured with frontmatter
+**Skills (Sección 5 de la Guía)**
+- [ ] Módulos de conocimiento reutilizable para dominios complejos
+- [ ] Correctamente estructurados con frontmatter
 
-**Commands (Guide Section 6)**
-- [ ] Custom commands for frequent workflows
-- [ ] Use $ARGUMENTS for flexibility
+**Commands (Sección 6 de la Guía)**
+- [ ] Comandos personalizados para flujos de trabajo frecuentes
+- [ ] Usan $ARGUMENTS para flexibilidad
 
-**Hooks (Guide Section 7)**
-- [ ] Security hooks (PreToolUse) for sensitive operations
-- [ ] Auto-formatting hooks (PostToolUse) if needed
-- [ ] Context enrichment (UserPromptSubmit) if useful
+**Hooks (Sección 7 de la Guía)**
+- [ ] Hooks de seguridad (PreToolUse) para operaciones sensibles
+- [ ] Hooks de auto-formateo (PostToolUse) si es necesario
+- [ ] Enriquecimiento de contexto (UserPromptSubmit) si es útil
 
-**Privacy Configuration (Guide Section 2.6)**
-- [ ] Training opt-out verified at claude.ai/settings
-- [ ] `permissions.deny` blocks `.env*`, `credentials*`, `*.pem`
-- [ ] MCP database servers NOT connected to production
-- [ ] Team aware data is sent to Anthropic (5 years default, 30 days opt-out)
+**Configuración de Privacidad (Sección 2.6 de la Guía)**
+- [ ] Opt-out de entrenamiento verificado en claude.ai/settings
+- [ ] `permissions.deny` bloquea `.env*`, `credentials*`, `*.pem`
+- [ ] Servidores MCP de base de datos NO conectados a producción
+- [ ] El equipo sabe que los datos se envían a Anthropic (5 años por defecto, 30 días con opt-out)
 
-**MCP Servers (Guide Section 8)**
-- [ ] Serena configured if large codebase (indexation + memory)
-- [ ] Context7 configured if using external libraries
-- [ ] Other relevant MCPs for the project needs
+**Servidores MCP (Sección 8 de la Guía)**
+- [ ] Serena configurado si el codebase es grande (indexación + memoria)
+- [ ] Context7 configurado si se usan bibliotecas externas
+- [ ] Otros MCPs relevantes para las necesidades del proyecto
 
-**Thinking Mode & Trinity (Guide Section 9.1)**
-- [ ] Understanding of thinking mode (enabled by default in Opus 4.6, Alt+T to toggle)
-- [ ] Trinity pattern documented for complex workflows
+**Modo de Pensamiento y Trinity (Sección 9.1 de la Guía)**
+- [ ] Comprensión del modo de pensamiento (habilitado por defecto en Opus 4.6, Alt+T para alternar)
+- [ ] Patrón Trinity documentado para flujos de trabajo complejos
 
-**CI/CD Integration (Guide Section 9.3)**
-- [ ] Verify Gate pattern implemented (build → lint → test → typecheck)
-- [ ] Autonomous retry loop considered
+**Integración CI/CD (Sección 9.3 de la Guía)**
+- [ ] Patrón Verify Gate implementado (build → lint → test → typecheck)
+- [ ] Bucle de reintentos autónomo considerado
 
-**Continuous Improvement (Guide Section 9.10)**
-- [ ] Meta-rules for fixing system, not just code
-- [ ] Learning from repeated issues
+**Mejora Continua (Sección 9.10 de la Guía)**
+- [ ] Meta-reglas para arreglar el sistema, no solo el código
+- [ ] Aprender de problemas repetidos
 
-**Cost Awareness (Guide Section 2.2)**
-- [ ] Understanding of pricing model (Sonnet/Opus/Haiku costs)
-- [ ] Using /compact proactively to manage costs
-- [ ] Being specific in queries to reduce token usage
-- [ ] Tracking costs via Anthropic Console
+**Conciencia de Costos (Sección 2.2 de la Guía)**
+- [ ] Comprensión del modelo de precios (costos de Sonnet/Opus/Haiku)
+- [ ] Uso proactivo de /compact para gestionar costos
+- [ ] Ser específico en consultas para reducir uso de tokens
+- [ ] Seguimiento de costos via Anthropic Console
 
-**Migration Patterns (Guide Section 1.6)**
-- [ ] Understanding differences vs Copilot/Cursor
-- [ ] Hybrid workflow defined (when to use which tool)
-- [ ] Successfully transitioned from previous AI tools
+**Patrones de Migración (Sección 1.6 de la Guía)**
+- [ ] Comprensión de diferencias vs Copilot/Cursor
+- [ ] Flujo de trabajo híbrido definido (cuándo usar cuál herramienta)
+- [ ] Transición exitosa desde herramientas de IA anteriores
 
-**Release Notes Automation (Guide Section 9.3)**
-- [ ] Using Claude for changelog generation
-- [ ] Automated release notes in CI/CD
-- [ ] User-facing vs technical release notes
+**Automatización de Notas de Release (Sección 9.3 de la Guía)**
+- [ ] Uso de Claude para generación de changelog
+- [ ] Notas de release automatizadas en CI/CD
+- [ ] Notas de release orientadas al usuario vs técnicas
 
-**Emergency Procedures (Guide Appendix A.10)**
-- [ ] Hotfix checklist available for production issues
-- [ ] Plan Mode usage during critical fixes
-- [ ] Post-mortem process documented
+**Procedimientos de Emergencia (Apéndice A.10 de la Guía)**
+- [ ] Checklist de hotfix disponible para problemas de producción
+- [ ] Uso de Plan Mode durante correcciones críticas
+- [ ] Proceso post-mortem documentado
 
-**Git Archaeology (Guide Appendix A.11)**
-- [ ] Using git blame/log for code understanding
-- [ ] Finding domain experts via git history
-- [ ] Understanding code evolution patterns
+**Arqueología Git (Apéndice A.11 de la Guía)**
+- [ ] Uso de git blame/log para comprensión de código
+- [ ] Encontrar expertos de dominio via historial de git
+- [ ] Comprensión de patrones de evolución de código
 
-**Rules Templates (Guide Section 3.2)**
-- [ ] `.claude/rules/` directory exists with auto-loaded rule files
-- [ ] Rules cover relevant domains (architecture, code quality, testing)
-- [ ] Rules are concise and actionable (not duplicating CLAUDE.md content)
+**Templates de Reglas (Sección 3.2 de la Guía)**
+- [ ] Directorio `.claude/rules/` existe con archivos de reglas auto-cargados
+- [ ] Las reglas cubren dominios relevantes (arquitectura, calidad de código, testing)
+- [ ] Las reglas son concisas y accionables (no duplican contenido de CLAUDE.md)
 
-**Sandbox & Permissions (Guide Section 1.4)**
-- [ ] Understanding of sandbox modes (Docker container vs native process-level)
-- [ ] Permission modes configured appropriately for the project
-- [ ] Sensitive file patterns blocked via `permissions.deny` (`.env*`, `*.pem`, `credentials*`)
+**Sandbox y Permisos (Sección 1.4 de la Guía)**
+- [ ] Comprensión de modos sandbox (contenedor Docker vs nivel de proceso nativo)
+- [ ] Modos de permisos configurados apropiadamente para el proyecto
+- [ ] Patrones de archivos sensibles bloqueados via `permissions.deny` (`.env*`, `*.pem`, `credentials*`)
 
-**Security Commands (Guide: security-hardening.md)**
-- [ ] `/security-check` available for quick config scans (~30s)
-- [ ] `/security-audit` available for comprehensive audits (2-5min, scored /100)
-- [ ] Awareness of threat database (`threat-db.yaml`) for known attack patterns
+**Comandos de Seguridad (Guía: security-hardening.md)**
+- [ ] `/security-check` disponible para escaneos rápidos de configuración (~30s)
+- [ ] `/security-audit` disponible para auditorías integrales (2-5min, puntuación /100)
+- [ ] Conocimiento de la base de datos de amenazas (`threat-db.yaml`) para patrones de ataque conocidos
 
-**Plan-Validate-Execute Pipeline (Guide: workflows/plan-pipeline.md)**
-- [ ] Awareness of pipeline workflow for complex features (power users)
-- [ ] `/plan-start`, `/plan-validate`, `/plan-execute` commands installed if applicable
-- [ ] ADR learning loop understood for accumulating architectural decisions
+**Pipeline Plan-Validate-Execute (Guía: workflows/plan-pipeline.md)**
+- [ ] Conocimiento del flujo de trabajo de pipeline para features complejas (power users)
+- [ ] Comandos `/plan-start`, `/plan-validate`, `/plan-execute` instalados si aplica
+- [ ] Bucle de aprendizaje ADR comprendido para acumular decisiones arquitectónicas
 
-#### 2.2 Calculate Health Score
+#### 2.2 Calcular Puntuación de Salud
 
-**Formula**: `Score = (earned_points / max_points) × 100`
+**Fórmula**: `Puntuación = (puntos_obtenidos / puntos_máximos) × 100`
 
-| Priority | Points per ✅ | Weight Rationale |
-|----------|--------------|------------------|
-| 🔴 High | 3 points | Fundamentals, security, major productivity |
-| 🟡 Medium | 2 points | Best practices, recommended patterns |
-| 🟢 Low | 1 point | Polish, optimization, nice-to-have |
+| Prioridad | Puntos por ✅ | Justificación del Peso |
+|-----------|--------------|------------------------|
+| 🔴 Alta | 3 puntos | Fundamentos, seguridad, productividad principal |
+| 🟡 Media | 2 puntos | Mejores prácticas, patrones recomendados |
+| 🟢 Baja | 1 punto | Pulido, optimización, nice-to-have |
 
-**Priority Assignment Rules**:
-- 🔴 **High**: Missing CLAUDE.md (any), no security hooks, no permissions config, no context management awareness
-- 🟡 **Medium**: No custom agents for repeated tasks, incomplete MCP setup, missing Single Source of Truth, no CI integration
-- 🟢 **Low**: Tool SEO optimization, optional skills, advanced patterns like Trinity
+**Reglas de Asignación de Prioridad**:
+- 🔴 **Alta**: CLAUDE.md faltante (cualquiera), sin hooks de seguridad, sin configuración de permisos, sin conocimiento de gestión de contexto
+- 🟡 **Media**: Sin agentes personalizados para tareas repetidas, configuración MCP incompleta, falta Fuente Única de Verdad, sin integración CI
+- 🟢 **Baja**: Optimización de Tool SEO, skills opcionales, patrones avanzados como Trinity
 
-#### 2.3 Generate Report
+#### 2.3 Generar Reporte
 
-**Executive Summary** (5-10 lines):
-- Health Score: X/100 (with color indicator)
-- Top 3 Quick Wins (< 5 min each)
-- Top 3 Important Gaps
-- Detected tech stack
+**Resumen Ejecutivo** (5-10 líneas):
+- Puntuación de Salud: X/100 (con indicador de color)
+- Top 3 Ganancias Rápidas (< 5 min cada una)
+- Top 3 Brechas Importantes
+- Stack tecnológico detectado
 
-**Quick Wins Section**:
-List 3-5 high-impact actions that take less than 5 minutes:
+**Sección de Ganancias Rápidas**:
+Lista 3-5 acciones de alto impacto que toman menos de 5 minutos:
 ```
-⚡ Quick Win 1: [action] → [impact]
-⚡ Quick Win 2: [action] → [impact]
-⚡ Quick Win 3: [action] → [impact]
+⚡ Ganancia Rápida 1: [acción] → [impacto]
+⚡ Ganancia Rápida 2: [acción] → [impacto]
+⚡ Ganancia Rápida 3: [acción] → [impacto]
 ```
 
-**Findings Table** (4 columns):
+**Tabla de Hallazgos** (4 columnas):
 
-| Priority | Element | Status | Action |
-|----------|---------|--------|--------|
+| Prioridad | Elemento | Estado | Acción |
+|-----------|---------|--------|--------|
 | 🔴 | ... | ❌/⚠️/✅ | ... |
 
-**Detailed Findings** (expandable per item):
-For each ❌ or ⚠️ item, provide:
+**Hallazgos Detallados** (expandible por elemento):
+Para cada elemento ❌ o ⚠️, proporciona:
 ```
-### [Element Name]
-**Current State**: [what exists or doesn't]
-**Why It Matters**: [impact on workflow]
-**Guide Reference**: [Section X.X](https://github.com/FlorianBruniaux/claude-code-ultimate-guide/blob/main/guide/ultimate-guide.md#section-anchor)
+### [Nombre del Elemento]
+**Estado Actual**: [qué existe o no]
+**Por Qué Importa**: [impacto en el flujo de trabajo]
+**Referencia de la Guía**: [Sección X.X](https://github.com/FlorianBruniaux/claude-code-ultimate-guide/blob/main/guide/ultimate-guide.md#section-anchor)
 ```
 
-**Efficient Guide Reference Lookup**:
-Instead of reading the entire guide, use these line ranges for targeted extraction:
+**Búsqueda Eficiente de Referencias de la Guía**:
+En lugar de leer toda la guía, usa estos rangos de líneas para extracción dirigida:
 
 ```bash
 # Line numbers from reference.yaml (deep_dive keys) — verify with:
@@ -434,182 +434,182 @@ sed -n '1000,1500p' guide/ultimate-guide.md
 sed -n '1500,1700p' guide/ultimate-guide.md
 ```
 
-**Suggested Templates**:
-For each High/Medium priority gap, provide a STACK-SPECIFIC template:
+**Templates Sugeridos**:
+Para cada brecha de prioridad Alta/Media, proporciona un template ESPECÍFICO PARA EL STACK:
 ```
-### Template: [Element Name]
+### Template: [Nombre del Elemento]
 
-**File**: `path/to/file`
-**Stack**: [detected stack]
+**Archivo**: `path/to/file`
+**Stack**: [stack detectado]
 
-**Suggested content**:
+**Contenido sugerido**:
 \`\`\`
-[template content customized for the detected tech stack]
+[contenido del template personalizado para el stack tecnológico detectado]
 \`\`\`
 ```
 
-### Phase 3: Await Validation
+### Fase 3: Esperar Validación
 
-**CRITICAL**: Do NOT create or modify any files without explicit approval.
+**CRÍTICO**: NO crees ni modifiques ningún archivo sin aprobación explícita.
 
-After presenting the report, ask:
+Después de presentar el reporte, pregunta:
 
-"Which of these suggestions would you like me to implement?
+"¿Cuáles de estas sugerencias te gustaría que implemente?
 
-Options:
-- `all` - Implement all templates
-- `high` - Only 🔴 High priority items
-- `1, 3, 5` - Specific items by number
-- `none` - Just keep the report for reference
+Opciones:
+- `all` - Implementar todos los templates
+- `high` - Solo elementos de prioridad 🔴 Alta
+- `1, 3, 5` - Elementos específicos por número
+- `none` - Solo conservar el reporte como referencia
 
-Please specify your choice:"
+Por favor especifica tu elección:"
 
-Wait for explicit user response before taking any action.
+Espera la respuesta explícita del usuario antes de tomar cualquier acción.
 
-## Output Format
+## Formato de Salida
 
-Structure your response exactly as:
+Estructura tu respuesta exactamente como:
 
-1. **Executive Summary** (health score, quick wins, gaps, stack)
-2. **Quick Wins** (3-5 immediate actions)
-3. **Findings Table** (4-column overview)
-4. **Detailed Findings** (expanded per item)
-5. **Suggested Templates** (stack-specific, ready to use)
-6. **Validation Request** (ask before implementing)
+1. **Resumen Ejecutivo** (puntuación de salud, ganancias rápidas, brechas, stack)
+2. **Ganancias Rápidas** (3-5 acciones inmediatas)
+3. **Tabla de Hallazgos** (resumen de 4 columnas)
+4. **Hallazgos Detallados** (expandido por elemento)
+5. **Templates Sugeridos** (específicos para el stack, listos para usar)
+6. **Solicitud de Validación** (preguntar antes de implementar)
 ```
 
 ---
 
-## 5. What to Expect
+## 5. Qué Esperar
 
-Here's an example of what the audit report looks like:
+Aquí tienes un ejemplo de cómo se ve el reporte de auditoría:
 
-### Example Executive Summary
+### Ejemplo de Resumen Ejecutivo
 
 ```
-## Executive Summary
+## Resumen Ejecutivo
 
-**Health Score**: 45/100 🟡
+**Puntuación de Salud**: 45/100 🟡
 
-**Detected Stack**: TypeScript + Next.js + Prisma
+**Stack Detectado**: TypeScript + Next.js + Prisma
 
-**Quick Wins** (< 5 min each):
-⚡ Create project CLAUDE.md → Immediate context for Claude
-⚡ Add .claude/ to .gitignore patterns → Prevent accidental commits
-⚡ Enable Context7 MCP → Better library documentation
+**Ganancias Rápidas** (< 5 min cada una):
+⚡ Crear CLAUDE.md de proyecto → Contexto inmediato para Claude
+⚡ Agregar .claude/ a patrones de .gitignore → Prevenir commits accidentales
+⚡ Habilitar Context7 MCP → Mejor documentación de bibliotecas
 
-**Top 3 Gaps**:
-1. 🔴 No project CLAUDE.md - Claude lacks project context
-2. 🔴 No security hooks - Sensitive operations unprotected
-3. 🟡 No custom agents - Repetitive tasks done manually
+**Top 3 Brechas**:
+1. 🔴 Sin CLAUDE.md de proyecto - Claude carece de contexto del proyecto
+2. 🔴 Sin hooks de seguridad - Operaciones sensibles sin protección
+3. 🟡 Sin agentes personalizados - Tareas repetitivas se hacen manualmente
 ```
 
-### Example Findings Table
+### Ejemplo de Tabla de Hallazgos
 
-| Priority | Element | Status | Action |
-|----------|---------|--------|--------|
-| 🔴 High | Project CLAUDE.md | ❌ Missing | Create with stack conventions |
-| 🔴 High | Security hooks | ❌ Missing | Add PreToolUse for secrets |
-| 🟡 Medium | Custom agents | ❌ Missing | Create for code review, testing |
-| 🟡 Medium | MCP Serena | ⚠️ Partial | Add memory configuration |
-| 🟢 Low | Tool SEO | ⚠️ Partial | Improve agent descriptions |
-
----
-
-## 6. Understanding Results
-
-### Glossary
-
-| Term | Definition |
-|------|------------|
-| **Memory Files** | CLAUDE.md files that provide persistent context to Claude across sessions |
-| **Single Source of Truth** | Pattern where conventions are documented once and referenced everywhere |
-| **Tool SEO** | Writing agent/command descriptions so Claude selects the right tool automatically |
-| **MCP Servers** | Model Context Protocol - external tools that extend Claude's capabilities. Config stored in `~/.claude.json` per project, or `.claude/mcp.json` at project level |
-| **Serena** | MCP server for codebase indexation and session memory persistence |
-| **Context7** | MCP server for official library documentation lookup |
-| **Hooks** | Scripts that run automatically on Claude events (PreToolUse, PostToolUse, etc.) |
-| **PreToolUse** | Hook that runs BEFORE Claude executes a tool - great for security checks |
-| **PostToolUse** | Hook that runs AFTER Claude executes a tool - great for formatting |
-| **Plan Mode** | Read-only exploration mode for safe analysis before making changes |
-| **Thinking Mode** | Extended thinking (Opus 4.6: ON by default). Toggle with Alt+T, configure in /config |
-| **Trinity Pattern** | Combining Plan Mode + Extended Thinking + MCP for complex tasks |
-| **Verify Gate** | CI/CD pattern: build → lint → test → typecheck before merge |
-| **Context Zones** | < 70% optimal, 75% auto-compact trigger, 85% handoff recommended, 95% force handoff |
-| **Data Retention** | Anthropic stores conversations: 5 years (default), 30 days (opt-out), 0 days (Enterprise ZDR) |
-| **permissions.deny** | Settings to block Claude from reading sensitive files like `.env`, credentials |
-| **Rules** | Auto-loaded `.claude/rules/*.md` files providing contextual instructions every session |
-| **Permission Modes** | Trust levels for Claude's tool access: default deny, allowlist, or prompt-on-use |
-| **Sandbox** | OS-level isolation (Docker container or native process-level). Toggle with `/sandbox` |
-| **Plugins** | Community extensions installable via `/install-plugin owner/repo` |
-
-### Priority Levels Explained
-
-| Level | Meaning | Examples |
-|-------|---------|----------|
-| 🔴 **High** | Missing fundamentals, security risks, major productivity loss | No CLAUDE.md, no security hooks |
-| 🟡 **Medium** | Recommended best practices, significant improvements | No agents, incomplete MCP |
-| 🟢 **Low** | Nice-to-have optimizations, polish | Tool SEO, advanced patterns |
-
-### Status Icons
-
-| Icon | Meaning |
-|------|---------|
-| ✅ | Good - meets best practices |
-| ⚠️ | Partial - exists but needs improvement |
-| ❌ | Missing - doesn't exist or broken |
+| Prioridad | Elemento | Estado | Acción |
+|-----------|---------|--------|--------|
+| 🔴 Alta | CLAUDE.md de proyecto | ❌ Faltante | Crear con convenciones del stack |
+| 🔴 Alta | Hooks de seguridad | ❌ Faltante | Agregar PreToolUse para secretos |
+| 🟡 Media | Agentes personalizados | ❌ Faltante | Crear para revisión de código, testing |
+| 🟡 Media | MCP Serena | ⚠️ Parcial | Agregar configuración de memoria |
+| 🟢 Baja | Tool SEO | ⚠️ Parcial | Mejorar descripciones de agentes |
 
 ---
 
-## 7. Common Issues
+## 6. Entender los Resultados
 
-### "Claude didn't find my files"
+### Glosario
 
-**Cause**: Wrong working directory or platform path differences.
+| Término | Definición |
+|---------|------------|
+| **Memory Files** | Archivos CLAUDE.md que proporcionan contexto persistente a Claude entre sesiones |
+| **Single Source of Truth** | Patrón donde las convenciones se documentan una vez y se referencian en todas partes |
+| **Tool SEO** | Escribir descripciones de agentes/comandos para que Claude seleccione la herramienta correcta automáticamente |
+| **MCP Servers** | Model Context Protocol - herramientas externas que extienden las capacidades de Claude. Configuración almacenada en `~/.claude.json` por proyecto, o `.claude/mcp.json` a nivel de proyecto |
+| **Serena** | Servidor MCP para indexación de codebase y persistencia de memoria de sesión |
+| **Context7** | Servidor MCP para búsqueda de documentación oficial de bibliotecas |
+| **Hooks** | Scripts que se ejecutan automáticamente en eventos de Claude (PreToolUse, PostToolUse, etc.) |
+| **PreToolUse** | Hook que se ejecuta ANTES de que Claude ejecute una herramienta - ideal para verificaciones de seguridad |
+| **PostToolUse** | Hook que se ejecuta DESPUÉS de que Claude ejecute una herramienta - ideal para formateo |
+| **Plan Mode** | Modo de exploración de solo lectura para análisis seguro antes de hacer cambios |
+| **Thinking Mode** | Pensamiento extendido (Opus 4.6: ACTIVADO por defecto). Alternar con Alt+T, configurar en /config |
+| **Trinity Pattern** | Combinar Plan Mode + Extended Thinking + MCP para tareas complejas |
+| **Verify Gate** | Patrón CI/CD: build → lint → test → typecheck antes de merge |
+| **Context Zones** | < 70% óptimo, 75% activación auto-compact, 85% handoff recomendado, 95% handoff forzado |
+| **Data Retention** | Anthropic almacena conversaciones: 5 años (predeterminado), 30 días (opt-out), 0 días (Enterprise ZDR) |
+| **permissions.deny** | Configuración para bloquear que Claude lea archivos sensibles como `.env`, credenciales |
+| **Rules** | Archivos `.claude/rules/*.md` auto-cargados que proporcionan instrucciones contextuales en cada sesión |
+| **Permission Modes** | Niveles de confianza para el acceso de herramientas de Claude: denegar por defecto, allowlist, o preguntar al usar |
+| **Sandbox** | Aislamiento a nivel de OS (contenedor Docker o nivel de proceso nativo). Alternar con `/sandbox` |
+| **Plugins** | Extensiones de la comunidad instalables via `/install-plugin owner/repo` |
 
-**Fix**:
-- Ensure you run `claude` from your project root
-- On Windows, paths use `%USERPROFILE%\.claude\` not `~/.claude/`
+### Niveles de Prioridad Explicados
 
-### "Health score seems wrong"
+| Nivel | Significado | Ejemplos |
+|-------|-------------|----------|
+| 🔴 **Alta** | Fundamentos faltantes, riesgos de seguridad, pérdida importante de productividad | Sin CLAUDE.md, sin hooks de seguridad |
+| 🟡 **Media** | Mejores prácticas recomendadas, mejoras significativas | Sin agentes, MCP incompleto |
+| 🟢 **Baja** | Optimizaciones nice-to-have, pulido | Tool SEO, patrones avanzados |
 
-**Cause**: The weighted formula may not match your priorities.
+### Íconos de Estado
 
-**Fix**: Focus on the specific findings rather than the score. The score is indicative, not absolute.
-
-### "Templates don't match my stack"
-
-**Cause**: Stack detection failed or project uses uncommon setup.
-
-**Fix**: Tell Claude your stack explicitly: "My project uses [X]. Regenerate templates for this stack."
-
-### "Too many recommendations"
-
-**Cause**: First-time audit on a project without Claude Code configuration.
-
-**Fix**:
-1. Start with Quick Wins only
-2. Implement High priority items first
-3. Add Medium/Low items incrementally
-
-### "Claude made changes without asking"
-
-**Cause**: This shouldn't happen if using the prompt correctly.
-
-**Fix**:
-- Ensure you copied the entire prompt including Phase 3
-- Use Plan Mode (`Shift+Tab` twice) for extra safety
-- Report this as a bug if it persists
-
----
-
-## 8. Related Resources
-
-- [The Ultimate Claude Code Guide](../guide/ultimate-guide.md) - Full reference
-- [Architecture & Internals](../guide/architecture.md) - How Claude Code works
-- [Cheatsheet](../guide/cheatsheet.md) - Quick daily reference
-- [Claude Code Official Docs](https://docs.anthropic.com/en/docs/claude-code) - Anthropic documentation
+| Ícono | Significado |
+|-------|-------------|
+| ✅ | Bien - cumple con las mejores prácticas |
+| ⚠️ | Parcial - existe pero necesita mejora |
+| ❌ | Faltante - no existe o está roto |
 
 ---
 
-*Last updated: March 2026 | Version 3.0 - Updated for guide v3.32.2 (Opus 4.6, new checklist categories, glossary, context zones)*
+## 7. Problemas Comunes
+
+### "Claude no encontró mis archivos"
+
+**Causa**: Directorio de trabajo incorrecto o diferencias de rutas por plataforma.
+
+**Solución**:
+- Asegúrate de ejecutar `claude` desde la raíz de tu proyecto
+- En Windows, las rutas usan `%USERPROFILE%\.claude\` no `~/.claude/`
+
+### "La puntuación de salud parece incorrecta"
+
+**Causa**: La fórmula ponderada puede no coincidir con tus prioridades.
+
+**Solución**: Enfócate en los hallazgos específicos en lugar de la puntuación. La puntuación es indicativa, no absoluta.
+
+### "Los templates no coinciden con mi stack"
+
+**Causa**: La detección de stack falló o el proyecto usa una configuración poco común.
+
+**Solución**: Dile a Claude tu stack explícitamente: "Mi proyecto usa [X]. Regenera los templates para este stack."
+
+### "Demasiadas recomendaciones"
+
+**Causa**: Primera auditoría en un proyecto sin configuración de Claude Code.
+
+**Solución**:
+1. Comienza solo con las Ganancias Rápidas
+2. Implementa los elementos de prioridad Alta primero
+3. Agrega elementos Media/Baja incrementalmente
+
+### "Claude hizo cambios sin preguntar"
+
+**Causa**: Esto no debería pasar si usas el prompt correctamente.
+
+**Solución**:
+- Asegúrate de haber copiado todo el prompt incluyendo la Fase 3
+- Usa Plan Mode (`Shift+Tab` dos veces) para seguridad extra
+- Reporta esto como un bug si persiste
+
+---
+
+## 8. Recursos Relacionados
+
+- [The Ultimate Claude Code Guide](../guide/ultimate-guide.md) - Referencia completa
+- [Arquitectura e Internos](../guide/architecture.md) - Cómo funciona Claude Code
+- [Cheatsheet](../guide/cheatsheet.md) - Referencia rápida diaria
+- [Documentación Oficial de Claude Code](https://docs.anthropic.com/en/docs/claude-code) - Documentación de Anthropic
+
+---
+
+*Última actualización: Marzo 2026 | Versión 3.0 - Actualizado para la guía v3.32.2 (Opus 4.6, nuevas categorías de checklist, glosario, zonas de contexto)*

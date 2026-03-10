@@ -1,166 +1,166 @@
 ---
-title: "Agent Teams Workflow"
-description: "Multi-agent parallel coordination for complex tasks with autonomous team lead"
+title: "Flujo de Trabajo de Agent Teams"
+description: "Coordinación paralela multi-agente para tareas complejas con líder de equipo autónomo"
 tags: [workflow, agents, architecture]
 ---
 
-# Agent Teams Workflow
+# Flujo de Trabajo de Agent Teams
 
-> **Multi-agent parallel coordination for complex tasks**
-> **Status**: Experimental (v2.1.32+) | **Model**: Opus 4.6+ required | **Flag**: `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1`
+> **Coordinación paralela multi-agente para tareas complejas**
+> **Estado**: Experimental (v2.1.32+) | **Modelo**: Opus 4.6+ requerido | **Flag**: `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1`
 
-**What**: Multiple Claude instances work in parallel on a shared codebase, coordinating autonomously without active human intervention. One session acts as team lead to break down tasks and synthesize findings from teammates.
+**Qué es**: Múltiples instancias de Claude trabajan en paralelo sobre un codebase compartido, coordinándose autónomamente sin intervención humana activa. Una sesión actúa como líder de equipo para descomponer tareas y sintetizar hallazgos de los compañeros.
 
-**When introduced**: v2.1.32 (2026-02-05) as research preview
-**Reading time**: ~30 min
-**Prerequisites**: Opus 4.6 model, understanding of [Sub-Agents](../ultimate-guide.md#sub-agents), familiarity with [Task Tool](../ultimate-guide.md#task-tool)
+**Cuándo se introdujo**: v2.1.32 (2026-02-05) como research preview
+**Tiempo de lectura**: ~30 min
+**Prerrequisitos**: Modelo Opus 4.6, comprensión de [Sub-Agents](../ultimate-guide.md#sub-agents), familiaridad con [Task Tool](../ultimate-guide.md#task-tool)
 
-**🚀 Want to get started fast?** See **[Agent Teams Quick Start Guide](./agent-teams-quick-start.md)** (8-10 min, copy-paste patterns for your projects)
-
----
-
-## Table of Contents
-
-1. [Overview](#1-overview)
-2. [Architecture Deep-Dive](#2-architecture-deep-dive)
-3. [Setup & Configuration](#3-setup--configuration)
-4. [Production Use Cases](#4-production-use-cases)
-5. [Workflow Impact Analysis](#5-workflow-impact-analysis)
-6. [Limitations & Gotchas](#6-limitations--gotchas)
-7. [Decision Framework](#7-decision-framework)
-8. [Best Practices](#8-best-practices)
-9. [Troubleshooting](#9-troubleshooting)
-10. [Sources](#10-sources)
+**Quieres empezar rápido?** Ve la **[Guía de Inicio Rápido de Agent Teams](./agent-teams-quick-start.md)** (8-10 min, patrones para copiar y pegar en tus proyectos)
 
 ---
 
-## 1. Overview
+## Tabla de Contenidos
 
-### What Are Agent Teams?
+1. [Resumen](#1-resumen)
+2. [Arquitectura en Profundidad](#2-arquitectura-en-profundidad)
+3. [Configuración](#3-configuración)
+4. [Casos de Uso en Producción](#4-casos-de-uso-en-producción)
+5. [Análisis de Impacto en el Flujo de Trabajo](#5-análisis-de-impacto-en-el-flujo-de-trabajo)
+6. [Limitaciones y Trampas](#6-limitaciones-y-trampas)
+7. [Marco de Decisión](#7-marco-de-decisión)
+8. [Mejores Prácticas](#8-mejores-prácticas)
+9. [Solución de Problemas](#9-solución-de-problemas)
+10. [Fuentes](#10-fuentes)
 
-Agent teams enable **multiple Claude instances to work in parallel** on different subtasks while coordinating through a git-based system. Unlike manual multi-instance workflows where you orchestrate separate Claude sessions yourself, agent teams provide built-in coordination where agents claim tasks, merge changes continuously, and resolve conflicts automatically.
+---
 
-**Key characteristics**:
-- ✅ **Autonomous coordination** — Team lead delegates, teammates communicate via mailbox
-- ✅ **Peer-to-peer messaging** — Direct communication between agents (not just hierarchical)
-- ✅ **Git-based locking** — Agents claim tasks by writing to shared directory
-- ✅ **Continuous merge** — Changes pulled/pushed without manual intervention
-- ✅ **Independent context** — Each agent has own 1M token context window (isolated)
-- ⚠️ **Experimental** — Research preview, stability not guaranteed
-- ⚠️ **Token-intensive** — Multiple simultaneous model calls = high cost
+## 1. Resumen
 
-### When Introduced
+### ¿Qué Son los Agent Teams?
 
-**Version**: v2.1.32 (2026-02-05)
-**Model**: Opus 4.6 minimum
-**Status**: Research preview (experimental feature flag required)
+Los agent teams permiten que **múltiples instancias de Claude trabajen en paralelo** en diferentes subtareas mientras se coordinan a través de un sistema basado en git. A diferencia de los flujos de trabajo manuales de múltiples instancias donde tú orquestas sesiones separadas de Claude, los agent teams proporcionan coordinación integrada donde los agentes reclaman tareas, fusionan cambios continuamente y resuelven conflictos automáticamente.
 
-**Official announcement**:
+**Características clave**:
+- **Coordinación autónoma** — El líder de equipo delega, los compañeros se comunican via mailbox
+- **Mensajería peer-to-peer** — Comunicación directa entre agentes (no solo jerárquica)
+- **Bloqueo basado en Git** — Los agentes reclaman tareas escribiendo en un directorio compartido
+- **Merge continuo** — Los cambios se hacen pull/push sin intervención manual
+- **Contexto independiente** — Cada agente tiene su propia ventana de contexto de 1M tokens (aislada)
+- **Experimental** — Research preview, estabilidad no garantizada
+- **Intensivo en tokens** — Múltiples llamadas simultáneas al modelo = alto costo
+
+### Cuándo Se Introdujo
+
+**Versión**: v2.1.32 (2026-02-05)
+**Modelo**: Opus 4.6 mínimo
+**Estado**: Research preview (se requiere feature flag experimental)
+
+**Anuncio oficial**:
 > "We've introduced agent teams in Claude Code as a research preview. You can now spin up multiple agents that work in parallel as a team and coordinate autonomously on shared codebases."
 > — [Anthropic, Introducing Claude Opus 4.6](https://www.anthropic.com/news/claude-opus-4-6)
 
-> **📝 Documentation Update (2026-02-09)**: Architecture section corrected based on [Addy Osmani's research](https://addyosmani.com/blog/claude-code-agent-teams/). Key clarification: Agents communicate via **peer-to-peer messaging** through a mailbox system, not only through team lead synthesis. Context windows remain isolated (1M tokens per agent), but explicit messaging enables direct coordination between teammates.
+> **Actualización de Documentación (2026-02-09)**: Sección de arquitectura corregida basada en [la investigación de Addy Osmani](https://addyosmani.com/blog/claude-code-agent-teams/). Clarificación clave: Los agentes se comunican via **mensajería peer-to-peer** a través de un sistema de mailbox, no solo mediante síntesis del líder de equipo. Las ventanas de contexto permanecen aisladas (1M tokens por agente), pero la mensajería explícita permite coordinación directa entre compañeros.
 
-### Agent Teams vs Other Patterns
+### Agent Teams vs Otros Patrones
 
-| Pattern | Coordination | Setup | Best For |
-|---------|--------------|-------|----------|
-| **Agent Teams** | Automatic (built-in) | Experimental flag | Complex read-heavy tasks requiring coordination |
-| **Multi-Instance** | Manual (human orchestration) | Multiple terminals | Independent parallel tasks, no coordination needed |
-| **Dual-Instance** | Manual (human oversight) | 2 terminals | Quality assurance, plan-execute separation |
-| **Task Tool** | Automatic (sub-agents) | Native feature | Single-agent task delegation, sequential work |
+| Patrón | Coordinación | Configuración | Ideal Para |
+|--------|-------------|---------------|-----------|
+| **Agent Teams** | Automática (integrada) | Flag experimental | Tareas complejas de lectura intensiva que requieren coordinación |
+| **Multi-Instance** | Manual (orquestación humana) | Múltiples terminales | Tareas paralelas independientes, sin coordinación necesaria |
+| **Dual-Instance** | Manual (supervisión humana) | 2 terminales | Aseguramiento de calidad, separación plan-ejecución |
+| **Task Tool** | Automática (sub-agents) | Feature nativa | Delegación de tareas con un solo agente, trabajo secuencial |
 
-**Key distinction**:
-- **Multi-Instance** = You manage coordination (separate projects, no shared state)
-- **Agent Teams** = Claude manages coordination (shared codebase, git-based communication)
+**Distinción clave**:
+- **Multi-Instance** = Tú gestionas la coordinación (proyectos separados, sin estado compartido)
+- **Agent Teams** = Claude gestiona la coordinación (codebase compartido, comunicación basada en git)
 
 ---
 
-## 📊 Industry Adoption Data (Anthropic 2026)
+## Datos de Adopción en la Industria (Anthropic 2026)
 
-> **Source**: [2026 Agentic Coding Trends Report](https://resources.anthropic.com/hubfs/2026%20Agentic%20Coding%20Trends%20Report.pdf)
+> **Fuente**: [2026 Agentic Coding Trends Report](https://resources.anthropic.com/hubfs/2026%20Agentic%20Coding%20Trends%20Report.pdf)
 
-### Enterprise Adoption Timeline
+### Línea de Tiempo de Adopción Empresarial
 
-Agent teams represent the evolution from "single agent" to "coordinated teams" pattern documented by Anthropic across 5000+ organizations:
+Los agent teams representan la evolución del patrón de "agente único" a "equipos coordinados" documentado por Anthropic en más de 5000 organizaciones:
 
-| Adoption Phase | Timeline | Characteristics | Success Rate |
-|---------------|----------|-----------------|--------------|
-| **Pilot** | Month 1-2 | 1-2 teams, experimental flag | 60-70% |
-| **Expansion** | Month 3-4 | 3-5 teams, process refinement | 75-85% |
-| **Production** | Month 5-6 | Team-wide, integrated CI/CD | 85-90% |
+| Fase de Adopción | Línea de Tiempo | Características | Tasa de Éxito |
+|-----------------|----------------|-----------------|---------------|
+| **Piloto** | Mes 1-2 | 1-2 equipos, flag experimental | 60-70% |
+| **Expansión** | Mes 3-4 | 3-5 equipos, refinamiento de procesos | 75-85% |
+| **Producción** | Mes 5-6 | Todo el equipo, CI/CD integrado | 85-90% |
 
-**Critical success factors**:
-- ✅ Modular architecture (enables parallel work without conflicts)
-- ✅ Comprehensive tests (agents verify changes autonomously)
-- ✅ Clear task decomposition (well-defined subtask boundaries)
-- ❌ **Blocker**: Monolithic codebase, weak test coverage
+**Factores críticos de éxito**:
+- Arquitectura modular (permite trabajo paralelo sin conflictos)
+- Pruebas integrales (los agentes verifican cambios autónomamente)
+- Descomposición clara de tareas (límites de subtareas bien definidos)
+- **Bloqueante**: Codebase monolítico, cobertura de pruebas débil
 
-### Real-World Performance
+### Rendimiento en el Mundo Real
 
-**Fountain** (frontline workforce platform):
-- **50% faster screening** via hierarchical multi-agent orchestration
-- **40% faster onboarding** for new fulfillment centers
-- **2x candidate conversions** through automated workflows
-- **Timeline compression**: Staffing new center from 1+ week → 72 hours
+**Fountain** (plataforma de fuerza laboral):
+- **50% más rápido en screening** via orquestación jerárquica multi-agente
+- **40% más rápido en onboarding** para nuevos centros de cumplimiento
+- **2x conversiones de candidatos** mediante flujos de trabajo automatizados
+- **Compresión de plazos**: Personal para nuevo centro de 1+ semana → 72 horas
 
-**Anthropic Internal** (from research team):
-- **67% more PRs merged** per engineer per day
-- **0-20% "fully delegated"** tasks (collaboration remains central)
-- **27% new work** (tasks wouldn't be done without AI)
+**Anthropic Interno** (del equipo de investigación):
+- **67% más PRs mergeados** por ingeniero por día
+- **0-20% tareas "completamente delegadas"** (la colaboración sigue siendo central)
+- **27% trabajo nuevo** (tareas que no se harían sin IA)
 
-### Anti-Patterns Observed
+### Anti-Patrones Observados
 
-| Anti-Pattern | Symptom | Fix |
-|-------------|---------|-----|
-| **Too many agents** | >5 agents = coordination overhead > productivity | Start 2-3, scale progressively |
-| **Over-delegation** | Context switching cost exceeds gains | Active human oversight on critical decisions |
-| **Premature automation** | Automating workflow not mastered manually | Manual → Semi-auto → Full-auto (progressive) |
+| Anti-Patrón | Síntoma | Solución |
+|-------------|---------|----------|
+| **Demasiados agentes** | >5 agentes = overhead de coordinación > productividad | Empezar con 2-3, escalar progresivamente |
+| **Sobre-delegación** | El costo de cambio de contexto supera las ganancias | Supervisión humana activa en decisiones críticas |
+| **Automatización prematura** | Automatizar flujos de trabajo no dominados manualmente | Manual → Semi-auto → Full-auto (progresivo) |
 
-### When Large Teams ARE Justified
+### Cuándo los Equipos Grandes SÍ Están Justificados
 
-The ">5 agents" rule above is a sensible default, but it breaks down in specific scenarios where the math favors larger teams. The real question is not "how many agents?" but "is the coordination overhead less costly than the context overflow?"
+La regla de ">5 agentes" anterior es un buen valor por defecto, pero falla en escenarios específicos donde las matemáticas favorecen equipos más grandes. La verdadera pregunta no es "¿cuántos agentes?" sino "¿es el overhead de coordinación menor que el desbordamiento de contexto?"
 
-**Context window as the deciding factor**: A single Claude Code agent on a 50K+ line codebase fills 80-90% of its context window just loading the relevant files (source: atcyrus.com). At that point, the agent has almost no room left for reasoning. Splitting across multiple agents keeps each one at ~40% context usage, which leaves headroom for actual problem-solving.
+**La ventana de contexto como factor decisivo**: Un solo agente de Claude Code en un codebase de 50K+ líneas llena el 80-90% de su ventana de contexto solo cargando los archivos relevantes (fuente: atcyrus.com). En ese punto, el agente casi no tiene espacio para razonar. Dividir entre múltiples agentes mantiene cada uno al ~40% de uso de contexto, lo que deja margen para la resolución real de problemas.
 
-| Scenario | Single Agent | 3-Agent Team | 5-Agent Team |
-|----------|-------------|--------------|--------------|
-| 10K line codebase | ~30% context, comfortable | Overkill | Overkill |
-| 50K line codebase | 80-90% context, degraded reasoning | Ideal split | Justified if truly parallel modules |
-| 100K+ line codebase | Context overflow, agent misses files | May still overflow per agent | Justified, consider even more |
+| Escenario | Agente Único | Equipo de 3 Agentes | Equipo de 5 Agentes |
+|-----------|-------------|---------------------|---------------------|
+| Codebase de 10K líneas | ~30% contexto, cómodo | Excesivo | Excesivo |
+| Codebase de 50K líneas | 80-90% contexto, razonamiento degradado | División ideal | Justificado si módulos verdaderamente paralelos |
+| Codebase de 100K+ líneas | Desbordamiento de contexto, agente omite archivos | Puede seguir desbordándose por agente | Justificado, considerar incluso más |
 
-**When more agents make sense**:
-- Independent modules with zero shared state (no coordination overhead to pay)
-- Parallel refactoring across isolated file trees (frontend vs backend vs infra)
-- Read-heavy analysis where each agent covers a different subsystem
-- The codebase physically cannot fit in one agent's context with room to spare
+**Cuándo más agentes tienen sentido**:
+- Módulos independientes con cero estado compartido (sin overhead de coordinación que pagar)
+- Refactorización paralela en árboles de archivos aislados (frontend vs backend vs infra)
+- Análisis de lectura intensiva donde cada agente cubre un subsistema diferente
+- El codebase físicamente no cabe en el contexto de un agente con espacio de sobra
 
-**When more agents hurt**: If agents constantly need to read each other's output or modify shared files, adding agents adds merge conflicts and coordination messages that eat into the very context you were trying to save.
+**Cuándo más agentes perjudican**: Si los agentes constantemente necesitan leer la salida de otros o modificar archivos compartidos, agregar agentes agrega conflictos de merge y mensajes de coordinación que consumen precisamente el contexto que intentabas ahorrar.
 
-> **Note on model selection per role**: As of March 2026, all agents in a team run the same model (Opus 4.6, required for Agent Teams). The community has requested role-based model selection where the team lead runs Opus for planning, implementation agents run Sonnet for speed, and test agents run Haiku for cost efficiency. This is not yet supported. The current workaround is spawning separate Claude Code processes with explicit `--model` flags, but you lose the built-in coordination and shared task list. Track this as a community feature request.
+> **Nota sobre selección de modelo por rol**: A marzo de 2026, todos los agentes de un equipo ejecutan el mismo modelo (Opus 4.6, requerido para Agent Teams). La comunidad ha solicitado selección de modelo basada en rol donde el líder de equipo ejecute Opus para planificación, los agentes de implementación ejecuten Sonnet por velocidad, y los agentes de pruebas ejecuten Haiku por costo-eficiencia. Esto aún no está soportado. La solución actual es crear procesos separados de Claude Code con flags `--model` explícitos, pero pierdes la coordinación integrada y la lista de tareas compartida. Registra esto como solicitud de feature de la comunidad.
 
-For broader industry context: Gartner predicts 40% of enterprise applications will incorporate task-specific agents by end of 2026. The team coordination patterns being established now in Claude Code and similar tools will likely become standard practice.
+Para contexto más amplio de la industria: Gartner predice que el 40% de las aplicaciones empresariales incorporarán agentes específicos de tareas para finales de 2026. Los patrones de coordinación de equipos que se están estableciendo ahora en Claude Code y herramientas similares probablemente se convertirán en práctica estándar.
 
-### Cost-Benefit Analysis
+### Análisis Costo-Beneficio
 
 **Agent Teams** vs **Multi-Instance Manual**:
 
-| Aspect | Agent Teams | Multi-Instance (Manual) |
-|--------|-------------|------------------------|
-| **Setup time** | 30-60 min (flag + git config) | 5-10 min (new terminals) |
-| **Coordination** | Automatic (git-based) | Manual (human orchestration) |
-| **Token cost** | High (continuous messaging) | Medium (isolated sessions) |
-| **Best for** | Complex read-heavy tasks | Independent parallel features |
-| **Adoption timeline** | 3-6 months to production | 1-2 months to proficiency |
+| Aspecto | Agent Teams | Multi-Instance (Manual) |
+|---------|-------------|------------------------|
+| **Tiempo de configuración** | 30-60 min (flag + git config) | 5-10 min (nuevos terminales) |
+| **Coordinación** | Automática (basada en git) | Manual (orquestación humana) |
+| **Costo de tokens** | Alto (mensajería continua) | Medio (sesiones aisladas) |
+| **Ideal para** | Tareas complejas de lectura intensiva | Features paralelas independientes |
+| **Línea de tiempo de adopción** | 3-6 meses a producción | 1-2 meses a competencia |
 
-**When Agent Teams win**: Complex refactoring, large-scale analysis, coordinated multi-file changes
-**When Multi-Instance wins**: Independent features, prototype exploration, simple parallelization
+**Cuándo Agent Teams gana**: Refactorización compleja, análisis a gran escala, cambios coordinados multi-archivo
+**Cuándo Multi-Instance gana**: Features independientes, exploración de prototipos, paralelización simple
 
 ---
 
-## 2. Architecture Deep-Dive
+## 2. Arquitectura en Profundidad
 
-### Lead-Teammate Architecture
+### Arquitectura Líder-Compañero
 
 ```
 ┌─────────────────────────────────────────────────┐
@@ -184,17 +184,17 @@ For broader industry context: Gartner predicts 40% of enterprise applications wi
 └────────────────┘  └─────────────────┘────────────────┘
 ```
 
-### Git-Based Coordination
+### Coordinación Basada en Git
 
-**How it works**:
+**Cómo funciona**:
 
-1. **Task claiming**: Agents write lock files to shared directory (`.claude/tasks/`)
-2. **Work execution**: Each agent works independently in its context
-3. **Continuous merge**: Agents pull/push changes to shared git repository
-4. **Conflict resolution**: Automatic merge (with limitations, see [§6](#6-limitations--gotchas))
-5. **Result synthesis**: Team lead collects findings and presents unified response
+1. **Reclamo de tareas**: Los agentes escriben archivos de bloqueo en un directorio compartido (`.claude/tasks/`)
+2. **Ejecución del trabajo**: Cada agente trabaja independientemente en su contexto
+3. **Merge continuo**: Los agentes hacen pull/push de cambios al repositorio git compartido
+4. **Resolución de conflictos**: Merge automático (con limitaciones, ver [§6](#6-limitaciones-y-trampas))
+5. **Síntesis de resultados**: El líder de equipo recopila hallazgos y presenta una respuesta unificada
 
-**Example lock file structure**:
+**Ejemplo de estructura de archivos de bloqueo**:
 ```
 .claude/tasks/
 ├── task-1.lock        # Agent A claimed
@@ -202,24 +202,24 @@ For broader industry context: Gartner predicts 40% of enterprise applications wi
 └── task-3.pending     # Not yet claimed
 ```
 
-### Communication Architecture
+### Arquitectura de Comunicación
 
-**Key distinction from sub-agents**: Agent teams implement **true peer-to-peer messaging** via a mailbox system, not just hierarchical reporting.
+**Distinción clave con sub-agents**: Los agent teams implementan **verdadera mensajería peer-to-peer** via un sistema de mailbox, no solo reportes jerárquicos.
 
-**Architecture components** (Source: [Addy Osmani](https://addyosmani.com/blog/claude-code-agent-teams/), Feb 2026):
+**Componentes de la arquitectura** (Fuente: [Addy Osmani](https://addyosmani.com/blog/claude-code-agent-teams/), Feb 2026):
 
-1. **Team lead**: Creates team, spawns teammates, coordinates work
-2. **Teammates**: Independent Claude Code instances with own context (1M tokens each)
-3. **Task list**: Shared work items with dependency tracking and auto-unblocking
-4. **Mailbox**: Inbox-based messaging system enabling direct communication between agents
+1. **Líder de equipo**: Crea el equipo, crea sesiones de compañeros, coordina el trabajo
+2. **Compañeros**: Instancias independientes de Claude Code con contexto propio (1M tokens cada uno)
+3. **Lista de tareas**: Ítems de trabajo compartidos con seguimiento de dependencias y desbloqueo automático
+4. **Mailbox**: Sistema de mensajería basado en inbox que permite comunicación directa entre agentes
 
-**Communication patterns**:
-- **Lead → Teammate**: Direct messages or broadcasts to all
-- **Teammate → Lead**: Progress updates, questions, findings
-- **Teammate ↔ Teammate**: Direct peer-to-peer messaging (challenge approaches, debate solutions)
-- **Final synthesis**: Team lead aggregates all findings for user
+**Patrones de comunicación**:
+- **Líder → Compañero**: Mensajes directos o broadcasts a todos
+- **Compañero → Líder**: Actualizaciones de progreso, preguntas, hallazgos
+- **Compañero ↔ Compañero**: Mensajería directa peer-to-peer (cuestionar enfoques, debatir soluciones)
+- **Síntesis final**: El líder de equipo agrega todos los hallazgos para el usuario
 
-**Example messaging flow**:
+**Ejemplo de flujo de mensajería**:
 ```
 Team Lead: "Review this PR for security issues"
 ├─ Teammate 1 (Security): Analyzes → Messages Teammate 2: "Found auth issue in line 45"
@@ -227,22 +227,22 @@ Team Lead: "Review this PR for security issues"
 └─ Team Lead: Synthesizes findings → Presents unified response to user
 ```
 
-**What this enables**:
-- ✅ Agents actively challenge each other's approaches
-- ✅ Debate solutions without human intervention
-- ✅ Coordinate independently (self-organization)
-- ✅ Share discoveries mid-workflow (via messages, not context)
+**Lo que esto permite**:
+- Los agentes cuestionan activamente los enfoques de otros
+- Debaten soluciones sin intervención humana
+- Se coordinan independientemente (auto-organización)
+- Comparten descubrimientos durante el flujo de trabajo (via mensajes, no contexto)
 
-**Limitation**: Context isolation remains—agents don't share their full context window, only explicit messages.
+**Limitación**: El aislamiento de contexto se mantiene — los agentes no comparten su ventana de contexto completa, solo mensajes explícitos.
 
-### Navigation Between Agents
+### Navegación Entre Agentes
 
-**Built-in navigation**:
-- **Shift+Down**: Cycle through teammates in in-process mode
-- **tmux/iTerm2**: Split pane mode with `teammateMode: "tmux"` (requires tmux or iTerm2 with `it2` CLI)
-- **Direct takeover**: You can take control of any agent's work when needed
+**Navegación integrada**:
+- **Shift+Down**: Recorrer compañeros en modo in-process
+- **tmux/iTerm2**: Modo de panel dividido con `teammateMode: "tmux"` (requiere tmux o iTerm2 con CLI `it2`)
+- **Toma directa**: Puedes tomar control del trabajo de cualquier agente cuando sea necesario
 
-**Example**:
+**Ejemplo**:
 ```bash
 # Terminal 1: Team lead (with env var set)
 export CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1
@@ -252,43 +252,43 @@ claude
 # You can navigate with Shift+Down to cycle through teammates (in-process mode)
 ```
 
-### Context Management
+### Gestión de Contexto
 
-**Per-agent context**:
-- Each agent has **1M token context window** (Opus 4.6)
-- ~30,000 lines of code per session
-- **Context isolation**: Agents don't share their full context window
-- **Communication**: Via mailbox system (peer-to-peer + team lead synthesis)
+**Contexto por agente**:
+- Cada agente tiene **ventana de contexto de 1M tokens** (Opus 4.6)
+- ~30,000 líneas de código por sesión
+- **Aislamiento de contexto**: Los agentes no comparten su ventana de contexto completa
+- **Comunicación**: Via sistema de mailbox (peer-to-peer + síntesis del líder de equipo)
 
-**Total context capacity** (3 agents example):
-- Team lead: 1M tokens
-- Teammate 1: 1M tokens
-- Teammate 2: 1M tokens
-- **Total**: 3M tokens across team (context isolated, but communicating via messages)
+**Capacidad total de contexto** (ejemplo con 3 agentes):
+- Líder de equipo: 1M tokens
+- Compañero 1: 1M tokens
+- Compañero 2: 1M tokens
+- **Total**: 3M tokens en el equipo (contexto aislado, pero comunicándose via mensajes)
 
-**Important distinction**:
-- ❌ **Context NOT shared**: Agent 1's full 1M token context invisible to Agent 2
-- ✅ **Messages ARE shared**: Agents send explicit messages via mailbox (findings, questions, debates)
+**Distinción importante**:
+- **Contexto NO compartido**: El contexto completo de 1M tokens del Agente 1 es invisible para el Agente 2
+- **Mensajes SÍ compartidos**: Los agentes envían mensajes explícitos via mailbox (hallazgos, preguntas, debates)
 
 ---
 
-## 3. Setup & Configuration
+## 3. Configuración
 
-### Prerequisites
+### Prerrequisitos
 
-**Required**:
-- ✅ Claude Code v2.1.32 or later
-- ✅ Opus 4.6 model (`/model opus`)
-- ✅ Git repository (for coordination)
+**Requerido**:
+- Claude Code v2.1.32 o posterior
+- Modelo Opus 4.6 (`/model opus`)
+- Repositorio Git (para coordinación)
 
-**Recommended**:
-- ✅ Understanding of [Sub-Agents](../ultimate-guide.md#sub-agents)
-- ✅ Familiarity with git workflows
-- ✅ Budget awareness (token-intensive feature)
+**Recomendado**:
+- Comprensión de [Sub-Agents](../ultimate-guide.md#sub-agents)
+- Familiaridad con flujos de trabajo de git
+- Conciencia de presupuesto (feature intensiva en tokens)
 
-### Method 1: Environment Variable
+### Método 1: Variable de Entorno
 
-**Simplest approach** — Set env var before starting Claude Code:
+**Enfoque más simple** — Configura la variable de entorno antes de iniciar Claude Code:
 
 ```bash
 # Enable agent teams for this session
@@ -298,16 +298,16 @@ export CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1
 claude
 ```
 
-**Persistent setup** (bash/zsh):
+**Configuración persistente** (bash/zsh):
 ```bash
 # Add to ~/.bashrc or ~/.zshrc
 echo 'export CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1' >> ~/.bashrc
 source ~/.bashrc
 ```
 
-### Method 2: Settings File
+### Método 2: Archivo de Configuración
 
-**Persistent configuration** — Edit `~/.claude/settings.json`:
+**Configuración persistente** — Edita `~/.claude/settings.json`:
 
 ```json
 {
@@ -317,34 +317,34 @@ source ~/.bashrc
 }
 ```
 
-**Advantages**:
-- ✅ Persistent across sessions
-- ✅ No need to remember env var
-- ✅ Can be version-controlled in dotfiles
+**Ventajas**:
+- Persistente entre sesiones
+- No necesitas recordar la variable de entorno
+- Se puede versionar en dotfiles
 
-**After editing**, restart Claude Code for changes to take effect.
+**Después de editar**, reinicia Claude Code para que los cambios tomen efecto.
 
-### Verification
+### Verificación
 
-**Check if enabled**:
+**Verificar si está habilitado**:
 
 ```bash
 # In Claude Code session
 > Are agent teams enabled?
 ```
 
-Claude should confirm:
+Claude debería confirmar:
 > "Yes, agent teams are enabled (experimental feature). I can spawn multiple agents to work in parallel when appropriate."
 
-**Alternative verification** (check env var):
+**Verificación alternativa** (verificar variable de entorno):
 ```bash
 echo $CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS
 # Should output: 1
 ```
 
-### Multi-Terminal Setup
+### Configuración Multi-Terminal
 
-**Pattern** (from practitioner reports):
+**Patrón** (de reportes de practicantes):
 
 ```bash
 # Terminal 1: Research + bugfix
@@ -360,49 +360,49 @@ export CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1
 claude
 ```
 
-**Benefits**:
-- Isolation of contexts (research vs execution vs setup)
-- Parallel progress on independent workstreams
-- Reduced context switching cognitive load
+**Beneficios**:
+- Aislamiento de contextos (investigación vs ejecución vs configuración)
+- Progreso paralelo en flujos de trabajo independientes
+- Reducción de la carga cognitiva por cambio de contexto
 
-**Note**: This is different from automatic teammate spawning — here you're manually creating multiple team lead sessions. Each can spawn its own teammates.
+**Nota**: Esto es diferente del spawning automático de compañeros — aquí estás creando manualmente múltiples sesiones de líder de equipo. Cada una puede crear sus propios compañeros.
 
 ---
 
-## 4. Production Use Cases
+## 4. Casos de Uso en Producción
 
-### Overview of Validated Cases
+### Resumen de Casos Validados
 
-| Use Case | Source | Metrics | Best For |
-|----------|--------|---------|----------|
-| **Multi-layer code review** | Fountain (Anthropic Report) | 50% faster screening | Security + API + Frontend simultaneous review |
-| **Full dev lifecycle** | CRED (Anthropic Report) | 2x execution speed | 15M users, financial services compliance |
-| **Autonomous C compiler** | Anthropic Research | Project completion | Complex multi-phase projects |
-| **Job search app** | Paul Rayner (LinkedIn) | "Pretty impressive" | Design research + bug fixing |
-| **Business ops automation** | Paul Rayner (LinkedIn) | N/A | Operating system + conference planning |
+| Caso de Uso | Fuente | Métricas | Ideal Para |
+|-------------|--------|----------|-----------|
+| **Revisión de código multi-capa** | Fountain (Reporte de Anthropic) | 50% más rápido en screening | Revisión simultánea de Seguridad + API + Frontend |
+| **Ciclo de vida completo de desarrollo** | CRED (Reporte de Anthropic) | 2x velocidad de ejecución | 15M usuarios, cumplimiento de servicios financieros |
+| **Compilador C autónomo** | Investigación de Anthropic | Proyecto completado | Proyectos complejos multi-fase |
+| **App de búsqueda de empleo** | Paul Rayner (LinkedIn) | "Bastante impresionante" | Investigación de diseño + corrección de bugs |
+| **Automatización de operaciones de negocio** | Paul Rayner (LinkedIn) | N/A | Sistema operativo + planificación de conferencias |
 
-### 4.1 Multi-Layer Code Review (Fountain)
+### 4.1 Revisión de Código Multi-Capa (Fountain)
 
-**Organization**: Fountain (frontline workforce management platform)
-**Challenge**: Comprehensive codebase review across multiple concerns (security, API design, frontend)
-**Solution**: Deployed hierarchical multi-agent orchestration with scope-focused sub-agents
+**Organización**: Fountain (plataforma de gestión de fuerza laboral)
+**Desafío**: Revisión integral del codebase a través de múltiples preocupaciones (seguridad, diseño de API, frontend)
+**Solución**: Desplegó orquestación jerárquica multi-agente con sub-agentes enfocados por alcance
 
-**Agent scopes** (Fountain's approach):
-- **Scope 1 (Security)**: Scan for vulnerabilities, auth issues, data exposure
-- **Scope 2 (API)**: Review endpoint design, request/response validation, error handling
-- **Scope 3 (Frontend)**: Check UI patterns, accessibility, performance
+**Alcances de agentes** (enfoque de Fountain):
+- **Alcance 1 (Seguridad)**: Escanear vulnerabilidades, problemas de auth, exposición de datos
+- **Alcance 2 (API)**: Revisar diseño de endpoints, validación de request/response, manejo de errores
+- **Alcance 3 (Frontend)**: Verificar patrones de UI, accesibilidad, rendimiento
 
-**Results**:
-- ✅ **50% faster** candidate screening
-- ✅ **40% quicker** onboarding
-- ✅ **2x candidate conversions**
+**Resultados**:
+- **50% más rápido** en screening de candidatos
+- **40% más rápido** en onboarding
+- **2x conversiones de candidatos**
 
-**Why it worked**:
-- **Read-heavy task**: Code review = primarily reading/analyzing (no write conflicts)
-- **Clear domain separation**: Security, API, Frontend have minimal overlap
-- **Independent analysis**: Each agent can work without waiting for others
+**Por qué funcionó**:
+- **Tarea de lectura intensiva**: Code review = principalmente lectura/análisis (sin conflictos de escritura)
+- **Separación clara de dominios**: Seguridad, API, Frontend tienen mínima superposición
+- **Análisis independiente**: Cada agente puede trabajar sin esperar a los otros
 
-**Example prompt** (team lead):
+**Prompt de ejemplo** (líder de equipo):
 ```
 Review this PR comprehensively with scope-focused analysis:
 - Security Scope: Check for vulnerabilities and auth issues (context: auth code, input validation)
@@ -412,115 +412,115 @@ Review this PR comprehensively with scope-focused analysis:
 PR: https://github.com/company/repo/pull/123
 ```
 
-**Source**: [2026 Agentic Coding Trends Report](https://resources.anthropic.com/hubfs/2026%20Agentic%20Coding%20Trends%20Report.pdf), Anthropic, Jan 2026
+**Fuente**: [2026 Agentic Coding Trends Report](https://resources.anthropic.com/hubfs/2026%20Agentic%20Coding%20Trends%20Report.pdf), Anthropic, Ene 2026
 
-### 4.2 Full Development Lifecycle (CRED)
+### 4.2 Ciclo de Vida Completo de Desarrollo (CRED)
 
-**Organization**: CRED (15M+ users, financial services, India)
-**Challenge**: Accelerate delivery while maintaining quality standards essential for financial services
-**Solution**: Implemented Claude Code across entire development lifecycle with agent teams for complex tasks
+**Organización**: CRED (15M+ usuarios, servicios financieros, India)
+**Desafío**: Acelerar la entrega manteniendo estándares de calidad esenciales para servicios financieros
+**Solución**: Implementó Claude Code a lo largo de todo el ciclo de vida de desarrollo con agent teams para tareas complejas
 
-**Results**:
-- ✅ **2x execution speed** across development lifecycle
-- ✅ Maintained compliance (financial services standards)
-- ✅ Quality assurance preserved
+**Resultados**:
+- **2x velocidad de ejecución** a lo largo del ciclo de vida de desarrollo
+- Cumplimiento mantenido (estándares de servicios financieros)
+- Aseguramiento de calidad preservado
 
-**Why it worked**:
-- **Large codebase**: 15M users = complex system requiring parallel analysis
-- **Quality critical**: Financial services = need multiple validation layers
-- **Tight deadlines**: Speed requirement justified token cost
+**Por qué funcionó**:
+- **Codebase grande**: 15M usuarios = sistema complejo que requiere análisis paralelo
+- **Calidad crítica**: Servicios financieros = necesidad de múltiples capas de validación
+- **Plazos ajustados**: El requisito de velocidad justificó el costo en tokens
 
-**Workflow pattern**:
-1. **Planning phase**: Team lead breaks down feature
-2. **Implementation**: Teammate 1 = backend, Teammate 2 = frontend, Teammate 3 = tests
-3. **Quality assurance**: Team lead synthesizes + runs validation
-4. **Compliance check**: Final review against financial standards
+**Patrón del flujo de trabajo**:
+1. **Fase de planificación**: El líder de equipo descompone la feature
+2. **Implementación**: Compañero 1 = backend, Compañero 2 = frontend, Compañero 3 = pruebas
+3. **Aseguramiento de calidad**: El líder de equipo sintetiza + ejecuta validación
+4. **Verificación de cumplimiento**: Revisión final contra estándares financieros
 
-**Source**: [2026 Agentic Coding Trends Report](https://resources.anthropic.com/hubfs/2026%20Agentic%20Coding%20Trends%20Report.pdf), Anthropic, Jan 2026
+**Fuente**: [2026 Agentic Coding Trends Report](https://resources.anthropic.com/hubfs/2026%20Agentic%20Coding%20Trends%20Report.pdf), Anthropic, Ene 2026
 
-### 4.3 Autonomous C Compiler (Anthropic Research)
+### 4.3 Compilador C Autónomo (Investigación de Anthropic)
 
-**Project**: Build an entire C compiler autonomously
-**Challenge**: Multi-phase project (lexer, parser, AST, code generation, optimization) requiring coordination
-**Solution**: Agent teams with task decomposition and progress tracking
+**Proyecto**: Construir un compilador C completo de forma autónoma
+**Desafío**: Proyecto multi-fase (lexer, parser, AST, generación de código, optimización) que requiere coordinación
+**Solución**: Agent teams con descomposición de tareas y seguimiento de progreso
 
-**Phases completed**:
-1. **Lexer**: Tokenization logic
-2. **Parser**: Syntax tree construction
-3. **AST**: Abstract syntax tree implementation
-4. **Code generation**: Assembly output
-5. **Optimization**: Performance improvements
-6. **Testing**: Compiler test suite
+**Fases completadas**:
+1. **Lexer**: Lógica de tokenización
+2. **Parser**: Construcción del árbol sintáctico
+3. **AST**: Implementación del árbol sintáctico abstracto
+4. **Generación de código**: Salida en assembly
+5. **Optimización**: Mejoras de rendimiento
+6. **Pruebas**: Suite de pruebas del compilador
 
-**Results**:
-- ✅ **Project completed** without human intervention
-- ✅ All phases coordinated successfully
-- ✅ Tests passing at completion
+**Resultados**:
+- **Proyecto completado** sin intervención humana
+- Todas las fases coordinadas exitosamente
+- Pruebas pasando al completar
 
-**Why it worked**:
-- **Clear phases**: Each compiler phase is well-defined (lexer → parser → codegen)
-- **Minimal dependencies**: Phases have clear interfaces (tokens → AST → assembly)
-- **Testable milestones**: Each phase verifiable independently
+**Por qué funcionó**:
+- **Fases claras**: Cada fase del compilador está bien definida (lexer → parser → codegen)
+- **Dependencias mínimas**: Las fases tienen interfaces claras (tokens → AST → assembly)
+- **Hitos testeables**: Cada fase verificable independientemente
 
-**Architecture insight**:
+**Perspectiva de la arquitectura**:
 > "Individual agents break the project into small pieces, track progress, and determine next steps until completion."
 > — [Building a C compiler with agent teams](https://www.anthropic.com/engineering/building-c-compiler), Anthropic Engineering, Feb 2026
 
-**Key learnings**:
-- ⚠️ **Tests passing ≠ correctness**: Human oversight still important for quality assurance
-- ⚠️ **Verification required**: Automated success doesn't guarantee error-free code
-- ✅ **Feasibility proven**: Complex multi-phase projects achievable with agent teams
+**Aprendizajes clave**:
+- **Tests pasando ≠ corrección**: La supervisión humana sigue siendo importante para aseguramiento de calidad
+- **Verificación requerida**: El éxito automatizado no garantiza código libre de errores
+- **Viabilidad demostrada**: Proyectos complejos multi-fase son alcanzables con agent teams
 
-**Source**: [Building a C compiler with agent teams](https://www.anthropic.com/engineering/building-c-compiler), Anthropic Engineering, Feb 2026
+**Fuente**: [Building a C compiler with agent teams](https://www.anthropic.com/engineering/building-c-compiler), Anthropic Engineering, Feb 2026
 
-### 4.4 Job Search App Development (Paul Rayner)
+### 4.4 Desarrollo de App de Búsqueda de Empleo (Paul Rayner)
 
-**Practitioner**: Paul Rayner (CEO Virtual Genius, EventStorming Handbook author, Explore DDD founder)
-**Setup**: 3 concurrent agent team sessions across separate terminals
-**Date**: Feb 2026 (v2.1.32 release day)
+**Practicante**: Paul Rayner (CEO Virtual Genius, autor de EventStorming Handbook, fundador de Explore DDD)
+**Configuración**: 3 sesiones concurrentes de agent teams en terminales separados
+**Fecha**: Feb 2026 (día de lanzamiento de v2.1.32)
 
-**Workflow 1 - Job Search App**:
-- **Context**: Custom job search application development
-- **Tasks**:
-  - Design options research (explore UI/UX patterns)
-  - Bug fixing in existing codebase
-- **Pattern**: Research + execution in same workflow
+**Flujo de trabajo 1 - App de Búsqueda de Empleo**:
+- **Contexto**: Desarrollo de aplicación personalizada de búsqueda de empleo
+- **Tareas**:
+  - Investigación de opciones de diseño (explorar patrones de UI/UX)
+  - Corrección de bugs en el codebase existente
+- **Patrón**: Investigación + ejecución en el mismo flujo de trabajo
 
-**Workflow 2 - Business Operations**:
-- **Context**: Operating system development + conference planning
-- **Tasks**:
-  - Business operating system automation
-  - Conference planning resources (Explore DDD)
-- **Pattern**: Multi-domain business tooling
+**Flujo de trabajo 2 - Operaciones de Negocio**:
+- **Contexto**: Desarrollo de sistema operativo + planificación de conferencias
+- **Tareas**:
+  - Automatización del sistema operativo de negocio
+  - Recursos de planificación de conferencias (Explore DDD)
+- **Patrón**: Herramientas de negocio multi-dominio
 
-**Workflow 3 - Infrastructure + Framework**:
-- **Context**: Testing infrastructure + framework integration
-- **Tasks**:
-  - Playwright MCP instances setup
-  - Beads framework management (Steve Yegge)
-- **Pattern**: Infrastructure + framework coordination
+**Flujo de trabajo 3 - Infraestructura + Framework**:
+- **Contexto**: Infraestructura de pruebas + integración de framework
+- **Tareas**:
+  - Configuración de instancias de Playwright MCP
+  - Gestión del framework Beads (Steve Yegge)
+- **Patrón**: Coordinación de infraestructura + framework
 
-**Results**:
-- ✅ "Pretty impressive" (subjective, no metrics)
-- ✅ Better than previous multi-terminal workflows without coordination
-- ✅ 3 independent contexts running simultaneously
+**Resultados**:
+- "Bastante impresionante" (subjetivo, sin métricas)
+- Mejor que flujos de trabajo previos multi-terminal sin coordinación
+- 3 contextos independientes ejecutándose simultáneamente
 
-**Why notable**:
-- **Real-world validation**: Production usage by experienced practitioner
-- **Multi-context**: 3 different domains (product, business, infra) simultaneously
-- **Early adoption**: Posted same day as v2.1.32 release (early adopter signal)
+**Por qué es notable**:
+- **Validación en el mundo real**: Uso en producción por practicante experimentado
+- **Multi-contexto**: 3 dominios diferentes (producto, negocio, infra) simultáneamente
+- **Adopción temprana**: Publicado el mismo día del lanzamiento de v2.1.32 (señal de early adopter)
 
-**Open question raised**:
+**Pregunta abierta planteada**:
 > "I'm not sure about Claude's guidance on when to use beads versus agent team sessions. Any thoughts?"
 > — Paul Rayner, LinkedIn, Feb 2026
 
-**Source**: [Paul Rayner LinkedIn](https://www.linkedin.com/posts/thepaulrayner_this-is-wild-i-just-upgraded-claude-code-activity-7425635159678414850-MNyv), Feb 2026
+**Fuente**: [Paul Rayner LinkedIn](https://www.linkedin.com/posts/thepaulrayner_this-is-wild-i-just-upgraded-claude-code-activity-7425635159678414850-MNyv), Feb 2026
 
-### 4.5 Parallel Hypothesis Testing (Pattern)
+### 4.5 Prueba de Hipótesis en Paralelo (Patrón)
 
-**Scenario**: Debugging a complex production issue with multiple potential root causes
+**Escenario**: Depuración de un problema complejo en producción con múltiples causas raíz potenciales
 
-**Setup**:
+**Configuración**:
 ```
 Team lead prompt:
 "Production API is slow. Test these hypotheses in parallel:
@@ -530,26 +530,26 @@ Team lead prompt:
 Each agent: profile, reproduce, report findings"
 ```
 
-**Agent assignments**:
-- **Agent 1**: Database profiling (slow query log, explain plans)
-- **Agent 2**: Network analysis (latency metrics, trace routes)
-- **Agent 3**: Cache behavior (hit rates, invalidation patterns)
+**Asignación de agentes**:
+- **Agente 1**: Profiling de base de datos (log de consultas lentas, explain plans)
+- **Agente 2**: Análisis de red (métricas de latencia, trace routes)
+- **Agente 3**: Comportamiento de caché (tasas de hit, patrones de invalidación)
 
-**Benefits**:
-- ✅ **Parallel investigation**: 3 hypotheses tested simultaneously (vs sequential)
-- ✅ **Time savings**: 1/3 of sequential debugging time
-- ✅ **Comprehensive**: No hypothesis ignored due to time constraints
+**Beneficios**:
+- **Investigación paralela**: 3 hipótesis probadas simultáneamente (vs secuencial)
+- **Ahorro de tiempo**: 1/3 del tiempo de depuración secuencial
+- **Integral**: Ninguna hipótesis ignorada por restricciones de tiempo
 
-**When to use**:
-- Multiple plausible explanations for observed behavior
-- Each hypothesis testable independently
-- Time-critical debugging (production issues)
+**Cuándo usar**:
+- Múltiples explicaciones plausibles para el comportamiento observado
+- Cada hipótesis testeable independientemente
+- Depuración urgente (problemas en producción)
 
-### 4.6 Large-Scale Refactoring (Pattern)
+### 4.6 Refactorización a Gran Escala (Patrón)
 
-**Scenario**: Refactor authentication system across 47 files (frontend + backend + tests)
+**Escenario**: Refactorizar sistema de autenticación en 47 archivos (frontend + backend + pruebas)
 
-**Setup**:
+**Configuración**:
 ```
 Team lead prompt:
 "Refactor auth system from JWT to OAuth2:
@@ -559,52 +559,52 @@ Team lead prompt:
 Coordinate changes via shared interfaces"
 ```
 
-**Agent assignments**:
-- **Agent 1**: Backend implementation (15 files)
-- **Agent 2**: Frontend UI update (20 files)
-- **Agent 3**: Test suite update (12 files)
+**Asignación de agentes**:
+- **Agente 1**: Implementación backend (15 archivos)
+- **Agente 2**: Actualización de UI frontend (20 archivos)
+- **Agente 3**: Actualización de suite de pruebas (12 archivos)
 
-**Benefits**:
-- ✅ **Context preservation**: All 47 files in one coordinated session (vs losing context after ~15)
-- ✅ **Interface consistency**: Shared contracts enforced across agents
-- ✅ **Atomic migration**: All layers updated in coordination
+**Beneficios**:
+- **Preservación de contexto**: Los 47 archivos en una sesión coordinada (vs perder contexto después de ~15)
+- **Consistencia de interfaces**: Contratos compartidos forzados entre agentes
+- **Migración atómica**: Todas las capas actualizadas en coordinación
 
-**Gotcha**:
-- ⚠️ **Merge conflicts**: If agents modify same files (e.g., shared types)
-- ⚠️ **Mitigation**: Clear interface boundaries, minimize shared file modifications
+**Trampa**:
+- **Conflictos de merge**: Si los agentes modifican los mismos archivos (ej., tipos compartidos)
+- **Mitigación**: Límites claros de interfaces, minimizar modificaciones de archivos compartidos
 
 ---
 
-## 5. Workflow Impact Analysis
+## 5. Análisis de Impacto en el Flujo de Trabajo
 
-### Before/After Comparison
+### Comparación Antes/Después
 
-**Context**: What changes when using agent teams vs single-agent sessions?
+**Contexto**: ¿Qué cambia al usar agent teams vs sesiones de agente único?
 
-| Task | Single Agent (Before) | Agent Teams (After) |
-|------|-----------------------|---------------------|
-| **Bug tracing** | Feed files one by one, re-explain architecture each time | See entire codebase at once, trace full data flow across all layers |
-| **Code review** | Manually summarize PR yourself, explain context in prompt | Feed entire diff + surrounding code, agents read directly |
-| **New feature** | Describe codebase structure in prompt (limited by your understanding) | Let agents read codebase directly, discover patterns themselves |
-| **Refactoring** | Lose context after ~15 files, split into multiple sessions | All 47+ files live in one coordinated session |
-| **Multi-service debugging** | Debug one service at a time, manually track cross-service flows | Parallel investigation across all involved services |
+| Tarea | Agente Único (Antes) | Agent Teams (Después) |
+|-------|---------------------|----------------------|
+| **Rastreo de bugs** | Alimentar archivos uno por uno, re-explicar la arquitectura cada vez | Ver todo el codebase a la vez, rastrear flujo de datos completo en todas las capas |
+| **Code review** | Resumir manualmente el PR, explicar contexto en el prompt | Alimentar todo el diff + código circundante, los agentes leen directamente |
+| **Feature nueva** | Describir estructura del codebase en el prompt (limitado por tu comprensión) | Dejar que los agentes lean el codebase directamente, descubran patrones ellos mismos |
+| **Refactorización** | Perder contexto después de ~15 archivos, dividir en múltiples sesiones | Los 47+ archivos viven en una sesión coordinada |
+| **Depuración multi-servicio** | Depurar un servicio a la vez, rastrear manualmente flujos entre servicios | Investigación paralela a través de todos los servicios involucrados |
 
-**Source**: [Claude Opus 4.6 for Developers](https://dev.to/thegdsks/claude-opus-46-for-developers-agent-teams-1m-context-and-what-actually-matters-4h8c), dev.to, Feb 2026
+**Fuente**: [Claude Opus 4.6 for Developers](https://dev.to/thegdsks/claude-opus-46-for-developers-agent-teams-1m-context-and-what-actually-matters-4h8c), dev.to, Feb 2026
 
-### Context Management Improvements
+### Mejoras en la Gestión de Contexto
 
-**Single agent limitations**:
-- ~15 files before context management becomes challenging
-- Manual summarization required for large codebases
-- Sequential analysis of independent components
+**Limitaciones del agente único**:
+- ~15 archivos antes de que la gestión de contexto se vuelva desafiante
+- Resumen manual requerido para codebases grandes
+- Análisis secuencial de componentes independientes
 
-**Agent teams capabilities**:
-- **1M tokens per agent** = ~30,000 lines of code
-- **3 agents** = effectively 90,000 lines across team (isolated contexts)
-- **Parallel reading**: Agents consume codebase sections simultaneously
-- **Synthesis**: Team lead combines findings without context loss
+**Capacidades de agent teams**:
+- **1M tokens por agente** = ~30,000 líneas de código
+- **3 agentes** = efectivamente 90,000 líneas en el equipo (contextos aislados)
+- **Lectura paralela**: Los agentes consumen secciones del codebase simultáneamente
+- **Síntesis**: El líder de equipo combina hallazgos sin pérdida de contexto
 
-**Example**:
+**Ejemplo**:
 ```
 Scenario: Analyze 28,000-line TypeScript service
 
@@ -622,58 +622,58 @@ Agent teams:
 - ~45 minutes
 ```
 
-### Coordination Benefits
+### Beneficios de Coordinación
 
-**Built-in vs manual coordination**:
+**Coordinación integrada vs manual**:
 
-| Aspect | Manual Multi-Instance | Agent Teams |
-|--------|----------------------|-------------|
-| **Task delegation** | You decide splits | Team lead decides |
-| **Progress tracking** | Manual check-ins | Automatic reporting |
-| **Merge conflicts** | You resolve | Automatic (with limitations) |
-| **Context sharing** | Copy-paste findings | Git-based coordination |
-| **Cognitive load** | High (orchestrator role) | Low (observer role) |
+| Aspecto | Multi-Instance Manual | Agent Teams |
+|---------|----------------------|-------------|
+| **Delegación de tareas** | Tú decides las divisiones | El líder de equipo decide |
+| **Seguimiento de progreso** | Check-ins manuales | Reportes automáticos |
+| **Conflictos de merge** | Tú resuelves | Automático (con limitaciones) |
+| **Compartir contexto** | Copiar-pegar hallazgos | Coordinación basada en git |
+| **Carga cognitiva** | Alta (rol de orquestador) | Baja (rol de observador) |
 
-**When coordination matters**:
-- ✅ Tasks with dependencies (Feature A needs API from Feature B)
-- ✅ Shared interfaces (multiple agents modify same contract)
-- ✅ Quality gates (all agents must pass before merge)
+**Cuándo la coordinación importa**:
+- Tareas con dependencias (Feature A necesita API de Feature B)
+- Interfaces compartidas (múltiples agentes modifican el mismo contrato)
+- Puertas de calidad (todos los agentes deben pasar antes del merge)
 
-**When coordination unnecessary**:
-- ❌ Completely independent tasks (separate projects)
-- ❌ No shared state (different repositories)
-- ❌ Simple parallelization (run same script on different data)
+**Cuándo la coordinación es innecesaria**:
+- Tareas completamente independientes (proyectos separados)
+- Sin estado compartido (diferentes repositorios)
+- Paralelización simple (ejecutar el mismo script con datos diferentes)
 
-### Cost Trade-offs
+### Compensaciones de Costo
 
-**Token consumption comparison** (estimated):
+**Comparación de consumo de tokens** (estimado):
 
-| Workflow | Single Agent | Agent Teams (3) | Multiplier |
-|----------|-------------|-----------------|------------|
-| **Code review (small PR)** | 10K tokens | 25K tokens | 2.5x |
-| **Code review (large PR)** | 50K tokens | 90K tokens | 1.8x |
-| **Bug investigation** | 30K tokens | 70K tokens | 2.3x |
-| **Feature implementation** | 100K tokens | 200K tokens | 2x |
-| **Refactoring (large)** | 150K tokens | 250K tokens | 1.7x |
+| Flujo de trabajo | Agente Único | Agent Teams (3) | Multiplicador |
+|-----------------|-------------|-----------------|--------------|
+| **Code review (PR pequeño)** | 10K tokens | 25K tokens | 2.5x |
+| **Code review (PR grande)** | 50K tokens | 90K tokens | 1.8x |
+| **Investigación de bugs** | 30K tokens | 70K tokens | 2.3x |
+| **Implementación de feature** | 100K tokens | 200K tokens | 2x |
+| **Refactorización (grande)** | 150K tokens | 250K tokens | 1.7x |
 
-**Cost justification scenarios**:
-- ✅ **Time-critical**: Production issues requiring fast resolution
-- ✅ **Complexity**: Multi-layer analysis (security + performance + architecture)
-- ✅ **Quality**: High-stakes changes requiring multiple verification layers
-- ❌ **Simple tasks**: Straightforward implementations (overkill)
-- ❌ **Budget-constrained**: Personal projects with tight token limits
+**Escenarios de justificación de costo**:
+- **Urgente**: Problemas en producción que requieren resolución rápida
+- **Complejidad**: Análisis multi-capa (seguridad + rendimiento + arquitectura)
+- **Calidad**: Cambios de alto impacto que requieren múltiples capas de verificación
+- **Tareas simples**: Implementaciones directas (excesivo)
+- **Presupuesto limitado**: Proyectos personales con límites ajustados de tokens
 
-**Rule of thumb**: Agent teams justified when time saved > 2x token cost increase.
+**Regla general**: Agent teams justificados cuando el tiempo ahorrado > 2x el aumento de costo en tokens.
 
 ---
 
-## 6. Limitations & Gotchas
+## 6. Limitaciones y Trampas
 
-### Read-Heavy vs Write-Heavy Trade-off
+### Compensación Lectura-Intensiva vs Escritura-Intensiva
 
-**Core limitation**: Agent teams excel at read-heavy tasks but struggle with write-heavy tasks where multiple agents modify the same files.
+**Limitación central**: Los agent teams destacan en tareas de lectura intensiva pero tienen dificultades con tareas de escritura intensiva donde múltiples agentes modifican los mismos archivos.
 
-**Why this matters**:
+**Por qué esto importa**:
 ```
 Read-heavy (✅ Good for teams):
 - Code review: Agents read code, provide analysis
@@ -686,25 +686,25 @@ Write-heavy (⚠️ Risky for teams):
 - API contract updates: Interface changes require synchronization
 ```
 
-**Mitigation strategies**:
-1. **Clear boundaries**: Assign non-overlapping file sets to agents
-2. **Interface-first**: Define contracts before parallel implementation
-3. **Single-writer pattern**: One agent writes shared files, others read only
-4. **Human review**: Manually resolve merge conflicts when they occur
+**Estrategias de mitigación**:
+1. **Límites claros**: Asignar conjuntos de archivos que no se superpongan a los agentes
+2. **Interfaces primero**: Definir contratos antes de la implementación paralela
+3. **Patrón de escritor único**: Un agente escribe archivos compartidos, los demás solo leen
+4. **Revisión humana**: Resolver conflictos de merge manualmente cuando ocurran
 
-### Merge Conflict Scenarios
+### Escenarios de Conflictos de Merge
 
-**Automatic resolution works**:
-- ✅ Different files modified by different agents
-- ✅ Different functions in same file (clean git merges)
-- ✅ Additive changes (new functions, no edits)
+**La resolución automática funciona**:
+- Diferentes archivos modificados por diferentes agentes
+- Diferentes funciones en el mismo archivo (merges limpios de git)
+- Cambios aditivos (funciones nuevas, sin ediciones)
 
-**Automatic resolution struggles**:
-- ❌ Same lines modified (classic merge conflict)
-- ❌ Conflicting logic (Agent A removes validation, Agent B adds it)
-- ❌ Circular dependencies (Agent A needs Agent B's output, vice versa)
+**La resolución automática tiene dificultades**:
+- Mismas líneas modificadas (conflicto de merge clásico)
+- Lógica conflictiva (Agente A elimina validación, Agente B la agrega)
+- Dependencias circulares (Agente A necesita la salida del Agente B, y viceversa)
 
-**Example conflict**:
+**Ejemplo de conflicto**:
 ```typescript
 // Agent 1 changes:
 function processUser(user: User) {
@@ -721,14 +721,14 @@ function processUser(user: User) {
 // Resolution: Human decides order (validate → sanitize → save)
 ```
 
-### Token Intensity Implications
+### Implicaciones de Intensidad de Tokens
 
-**Why token-intensive**:
-- Each agent runs **separate model inference** (3 agents = 3x base cost)
-- Context loading for each agent (1M tokens × 3 = 3M token capacity)
-- Coordination overhead (team lead synthesis)
+**Por qué es intensivo en tokens**:
+- Cada agente ejecuta **inferencia del modelo por separado** (3 agentes = 3x costo base)
+- Carga de contexto para cada agente (1M tokens x 3 = capacidad de 3M tokens)
+- Overhead de coordinación (síntesis del líder de equipo)
 
-**Budget impact example** (Opus 4.6 pricing):
+**Ejemplo de impacto en presupuesto** (precios de Opus 4.6):
 ```
 Single agent session:
 - Input: 50K tokens @ $15/M = $0.75
@@ -743,46 +743,46 @@ Agent teams (3 agents):
 Cost multiplier: 3x
 ```
 
-**Justification required**:
-- ✅ Time saved > cost increase (production issues)
-- ✅ Quality critical (financial services, healthcare)
-- ✅ Complexity justifies parallelization (multi-layer analysis)
-- ❌ Simple tasks (use single agent)
-- ❌ Personal learning projects (budget-constrained)
+**Justificación requerida**:
+- Tiempo ahorrado > aumento de costo (problemas en producción)
+- Calidad crítica (servicios financieros, salud)
+- La complejidad justifica la paralelización (análisis multi-capa)
+- Tareas simples (usar agente único)
+- Proyectos de aprendizaje personal (presupuesto limitado)
 
-### Experimental Status Caveats
+### Advertencias del Estado Experimental
 
-**What "experimental" means**:
-- ⚠️ **No stability guarantee**: Feature may change or be removed
-- ⚠️ **Bugs expected**: Report issues to Anthropic (GitHub Issues)
-- ⚠️ **Performance variability**: Coordination speed may fluctuate
-- ⚠️ **Documentation evolving**: Official docs still minimal
+**Qué significa "experimental"**:
+- **Sin garantía de estabilidad**: La feature puede cambiar o ser removida
+- **Bugs esperados**: Reportar problemas a Anthropic (GitHub Issues)
+- **Variabilidad de rendimiento**: La velocidad de coordinación puede fluctuar
+- **Documentación en evolución**: La documentación oficial sigue siendo mínima
 
-**Production usage considerations**:
-1. **Fallback plan**: Be ready to revert to single-agent if issues arise
-2. **Monitoring**: Track token costs carefully (can escalate quickly)
-3. **Validation**: Human review of agent team outputs (don't trust blindly)
-4. **Feedback**: Report bugs/experiences to help Anthropic improve feature
+**Consideraciones para uso en producción**:
+1. **Plan de respaldo**: Estar listo para volver a agente único si surgen problemas
+2. **Monitoreo**: Rastrear costos de tokens cuidadosamente (pueden escalar rápido)
+3. **Validación**: Revisión humana de las salidas del agent team (no confiar ciegamente)
+4. **Feedback**: Reportar bugs/experiencias para ayudar a Anthropic a mejorar la feature
 
-**Practitioner reports** (as of Feb 2026):
-- ✅ Paul Rayner: "Pretty impressive" (production usage validated)
-- ✅ Fountain: 50% faster (deployed in production)
-- ✅ CRED: 2x speed (15M users, financial services)
-- ⚠️ Community: Mixed reports (some merge conflict issues)
+**Reportes de practicantes** (a Feb 2026):
+- Paul Rayner: "Bastante impresionante" (uso en producción validado)
+- Fountain: 50% más rápido (desplegado en producción)
+- CRED: 2x velocidad (15M usuarios, servicios financieros)
+- Comunidad: Reportes mixtos (algunos problemas con conflictos de merge)
 
-### Context Isolation
+### Aislamiento de Contexto
 
-**What agents can't do**:
-- ❌ **Share context windows**: Agent 1's full context (1M tokens) not visible to Agent 2
-- ❌ **Auto-sync discoveries**: Agent 2 won't see Agent 1's findings unless explicitly messaged
-- ❌ **Coordinate timing**: Agents work independently, may finish at different times
+**Lo que los agentes no pueden hacer**:
+- **Compartir ventanas de contexto**: El contexto completo del Agente 1 (1M tokens) no es visible para el Agente 2
+- **Auto-sincronizar descubrimientos**: El Agente 2 no verá los hallazgos del Agente 1 a menos que se le envíe un mensaje explícito
+- **Coordinar tiempos**: Los agentes trabajan independientemente, pueden terminar en momentos diferentes
 
-**What agents CAN do**:
-- ✅ **Send messages**: Via mailbox system (peer-to-peer or via team lead)
-- ✅ **Challenge approaches**: Debate solutions, ask questions to each other
-- ✅ **Share findings**: Explicit messaging (not automatic context sharing)
+**Lo que los agentes SÍ pueden hacer**:
+- **Enviar mensajes**: Via sistema de mailbox (peer-to-peer o via líder de equipo)
+- **Cuestionar enfoques**: Debatir soluciones, hacer preguntas entre sí
+- **Compartir hallazgos**: Mensajería explícita (no compartir contexto automático)
 
-**Implications**:
+**Implicaciones**:
 ```
 Scenario: Agent 1 discovers critical bug that affects Agent 2's work
 
@@ -802,17 +802,17 @@ Mitigation:
 - Design tasks with minimal inter-agent dependencies
 ```
 
-### When NOT to Use Agent Teams
+### Cuándo NO Usar Agent Teams
 
-**Single agent is better for**:
-- ❌ **Simple tasks**: Straightforward implementations (overkill)
-- ❌ **Small codebases**: <5 files affected (coordination overhead not justified)
-- ❌ **Write-heavy tasks**: Lots of shared file modifications (merge conflict risk)
-- ❌ **Sequential dependencies**: Task B requires Task A completion (no parallelization benefit)
-- ❌ **Budget constraints**: Personal projects, learning (token cost multiplier)
-- ❌ **Tight interdependencies**: Circular dependencies between tasks
+**El agente único es mejor para**:
+- **Tareas simples**: Implementaciones directas (excesivo)
+- **Codebases pequeños**: <5 archivos afectados (overhead de coordinación no justificado)
+- **Tareas de escritura intensiva**: Muchas modificaciones de archivos compartidos (riesgo de conflictos de merge)
+- **Dependencias secuenciales**: Tarea B requiere que Tarea A se complete (sin beneficio de paralelización)
+- **Restricciones de presupuesto**: Proyectos personales, aprendizaje (multiplicador de costo de tokens)
+- **Interdependencias fuertes**: Dependencias circulares entre tareas
 
-**Example of poor fit**:
+**Ejemplo de mal ajuste**:
 ```
 Task: Update authentication logic in shared auth.ts file
 
@@ -827,25 +827,25 @@ Result: Agent teams would create merge conflicts, no time savings
 
 ---
 
-## 7. Decision Framework
+## 7. Marco de Decisión
 
 ### Teams vs Multi-Instance vs Dual-Instance
 
-**Comparison table**:
+**Tabla de comparación**:
 
-| Criterion | Agent Teams | Multi-Instance | Dual-Instance |
-|-----------|-------------|----------------|---------------|
-| **Coordination** | Automatic (git-based + mailbox) | Manual (human) | Manual (human) |
-| **Setup** | Experimental flag | Multiple terminals | 2 terminals |
-| **Best for** | Read-heavy tasks needing coordination | Independent parallel tasks | Quality assurance (plan-execute split) |
-| **Communication** | Peer-to-peer messaging + team lead synthesis | Manual copy-paste | Manual synchronization |
-| **Context sharing** | Isolated (1M per agent, no auto-sync) | Isolated (separate sessions) | Isolated (2 sessions) |
-| **Cost** | High (3x+ tokens) | Medium (2x tokens) | Medium (2x tokens) |
-| **Cognitive load** | Low (observer) | High (orchestrator) | Medium (reviewer) |
-| **Merge conflicts** | Automatic resolution (limited) | N/A (separate repos) | Manual resolution |
-| **Maturity** | Experimental (v2.1.32+) | Stable | Stable |
+| Criterio | Agent Teams | Multi-Instance | Dual-Instance |
+|----------|-------------|----------------|---------------|
+| **Coordinación** | Automática (basada en git + mailbox) | Manual (humano) | Manual (humano) |
+| **Configuración** | Flag experimental | Múltiples terminales | 2 terminales |
+| **Ideal para** | Tareas de lectura intensiva que necesitan coordinación | Tareas paralelas independientes | Aseguramiento de calidad (separación plan-ejecución) |
+| **Comunicación** | Mensajería peer-to-peer + síntesis del líder | Copiar-pegar manual | Sincronización manual |
+| **Compartir contexto** | Aislado (1M por agente, sin auto-sync) | Aislado (sesiones separadas) | Aislado (2 sesiones) |
+| **Costo** | Alto (3x+ tokens) | Medio (2x tokens) | Medio (2x tokens) |
+| **Carga cognitiva** | Baja (observador) | Alta (orquestador) | Media (revisor) |
+| **Conflictos de merge** | Resolución automática (limitada) | N/A (repos separados) | Resolución manual |
+| **Madurez** | Experimental (v2.1.32+) | Estable | Estable |
 
-### Decision Tree: When to Use Agent Teams
+### Árbol de Decisión: Cuándo Usar Agent Teams
 
 ```
 Start
@@ -878,84 +878,84 @@ Start
                                    ──NO──> Single agent
 ```
 
-### Use Case Mapping
+### Mapeo de Casos de Uso
 
-**Agent Teams (✅ Use)**:
-- Multi-layer code review (security + API + frontend)
-- Parallel hypothesis testing (debugging)
-- Large-scale refactoring (clear boundaries)
-- Full codebase analysis (architecture review)
-- Complex feature research (explore multiple approaches)
+**Agent Teams (Usar)**:
+- Revisión de código multi-capa (seguridad + API + frontend)
+- Prueba de hipótesis en paralelo (depuración)
+- Refactorización a gran escala (límites claros)
+- Análisis completo del codebase (revisión de arquitectura)
+- Investigación de features complejas (explorar múltiples enfoques)
 
-**Multi-Instance (✅ Use)**:
-- Separate projects (frontend repo + backend repo)
-- Independent features (no shared state)
-- Different technologies (Python microservice + React app)
-- Parallel experimentation (try 3 different architectures)
+**Multi-Instance (Usar)**:
+- Proyectos separados (repo frontend + repo backend)
+- Features independientes (sin estado compartido)
+- Tecnologías diferentes (microservicio Python + app React)
+- Experimentación paralela (probar 3 arquitecturas diferentes)
 
-**Dual-Instance (✅ Use)**:
-- Plan-execute pattern (planning session + execution session)
-- Quality review (implementation + code review)
-- Test-first development (write tests + implement)
+**Dual-Instance (Usar)**:
+- Patrón plan-ejecución (sesión de planificación + sesión de ejecución)
+- Revisión de calidad (implementación + code review)
+- Desarrollo test-first (escribir pruebas + implementar)
 
-**Single Agent (✅ Use)**:
-- Simple implementations (<5 files)
-- Write-heavy tasks (shared file modifications)
-- Sequential workflows (step-by-step tutorials)
-- Budget-constrained projects
+**Agente Único (Usar)**:
+- Implementaciones simples (<5 archivos)
+- Tareas de escritura intensiva (modificaciones de archivos compartidos)
+- Flujos de trabajo secuenciales (tutoriales paso a paso)
+- Proyectos con presupuesto limitado
 
 ### Teams vs Beads Framework
 
 **Beads Framework** (Steve Yegge):
-- **Architecture**: Event-sourced MCP server (Gas Town) + SQLite database (beads.db)
-- **Coordination**: Persistent message storage, historical replay
-- **Maturity**: Community-maintained, experimental
-- **Setup**: Requires Gas Town installation + agent-chat UI
-- **Use case**: On-prem/airgap environments, full control over orchestration
+- **Arquitectura**: MCP server con event sourcing (Gas Town) + base de datos SQLite (beads.db)
+- **Coordinación**: Almacenamiento persistente de mensajes, replay histórico
+- **Madurez**: Mantenido por la comunidad, experimental
+- **Configuración**: Requiere instalación de Gas Town + UI de agent-chat
+- **Caso de uso**: Entornos on-prem/airgap, control total sobre la orquestación
 
 **Agent Teams** (Anthropic):
-- **Architecture**: Native Claude Code feature, git-based coordination
-- **Coordination**: Real-time git locking, automatic merge
-- **Maturity**: Official Anthropic feature (experimental)
-- **Setup**: Feature flag only (`CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1`)
-- **Use case**: Rapid prototyping, cloud-based development
+- **Arquitectura**: Feature nativa de Claude Code, coordinación basada en git
+- **Coordinación**: Bloqueo git en tiempo real, merge automático
+- **Madurez**: Feature oficial de Anthropic (experimental)
+- **Configuración**: Solo feature flag (`CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1`)
+- **Caso de uso**: Prototipado rápido, desarrollo basado en la nube
 
-**Comparison**:
+**Comparación**:
 
-| Aspect | Beads Framework | Agent Teams |
-|--------|----------------|-------------|
-| **Control** | Full (event sourcing, replay) | Limited (black-box coordination) |
-| **Setup** | Complex (Gas Town + agent-chat) | Simple (feature flag) |
-| **Persistence** | SQLite (beads.db) | Git commits |
-| **Visibility** | agent-chat UI (Slack-like) | Native Claude Code interface |
-| **Environment** | On-prem friendly | Cloud-first |
-| **Maturity** | Community-driven | Anthropic official |
+| Aspecto | Beads Framework | Agent Teams |
+|---------|----------------|-------------|
+| **Control** | Total (event sourcing, replay) | Limitado (coordinación caja negra) |
+| **Configuración** | Compleja (Gas Town + agent-chat) | Simple (feature flag) |
+| **Persistencia** | SQLite (beads.db) | Git commits |
+| **Visibilidad** | UI de agent-chat (tipo Slack) | Interfaz nativa de Claude Code |
+| **Entorno** | Amigable con on-prem | Cloud-first |
+| **Madurez** | Impulsado por la comunidad | Oficial de Anthropic |
 
-**When to use Beads**:
-- ✅ On-prem/airgap requirements (no cloud API calls)
-- ✅ Need event replay (debugging orchestration)
-- ✅ Custom orchestration logic (beyond git-based)
-- ✅ Persistent agent communications (audit trail)
+**Cuándo usar Beads**:
+- Requisitos on-prem/airgap (sin llamadas a API en la nube)
+- Necesidad de replay de eventos (depuración de orquestación)
+- Lógica de orquestación personalizada (más allá de lo basado en git)
+- Comunicaciones persistentes de agentes (registro de auditoría)
 
-**When to use Agent Teams**:
-- ✅ Cloud development (Anthropic API access)
-- ✅ Rapid setup (no infrastructure required)
-- ✅ Git-native workflows (already using git)
-- ✅ Official support path (Anthropic-maintained)
+**Cuándo usar Agent Teams**:
+- Desarrollo en la nube (acceso a API de Anthropic)
+- Configuración rápida (sin infraestructura requerida)
+- Flujos de trabajo git-native (ya usando git)
+- Ruta de soporte oficial (mantenido por Anthropic)
 
-**Open question** (as of Feb 2026):
+**Pregunta abierta** (a Feb 2026):
 > "I'm not sure about Claude's guidance on when to use beads versus agent team sessions."
 > — Paul Rayner, Feb 2026
 
-**Community feedback needed**: Anthropic has not published official guidance on this choice. Practitioners are invited to share experiences in [GitHub Discussions](https://github.com/anthropics/claude-code/discussions).
+**Se necesita feedback de la comunidad**: Anthropic no ha publicado guía oficial sobre esta elección. Los practicantes están invitados a compartir experiencias en [GitHub Discussions](https://github.com/anthropics/claude-code/discussions).
 
 ---
 
-## 8. Best Practices
+## 8. Mejores Prácticas
 
-### Task Decomposition Strategies
+### Estrategias de Descomposición de Tareas
 
-**Clear boundaries principle**:
+**Principio de límites claros**:
 ```
 Good decomposition:
 - Agent 1: Backend API endpoints (/api/users/*)
@@ -980,13 +980,13 @@ Why bad:
 - Sequential coupling (can't parallelize effectively)
 ```
 
-**Interface-first approach**:
-1. **Define contracts**: Agree on function signatures, API schemas before parallel work
-2. **Type stubs**: Create TypeScript types/interfaces first, implement separately
-3. **Mock boundaries**: Each agent works with mocked dependencies initially
-4. **Integration phase**: Team lead coordinates final integration
+**Enfoque interfaces-primero**:
+1. **Definir contratos**: Acordar firmas de funciones, esquemas de API antes del trabajo paralelo
+2. **Stubs de tipos**: Crear tipos/interfaces de TypeScript primero, implementar por separado
+3. **Mock de límites**: Cada agente trabaja con dependencias mockeadas inicialmente
+4. **Fase de integración**: El líder de equipo coordina la integración final
 
-**Example**:
+**Ejemplo**:
 ```typescript
 // Team lead defines interface first
 interface UserService {
@@ -999,7 +999,7 @@ interface UserService {
 // No merge conflicts (different functions)
 ```
 
-### Coordination Patterns
+### Patrones de Coordinación
 
 **Fan-out, fan-in**:
 ```
@@ -1010,7 +1010,7 @@ Team lead
   └─ Agent 3: Task C ──┘
 ```
 
-**Sequential phases with parallelization**:
+**Fases secuenciales con paralelización**:
 ```
 Phase 1 (Sequential):
   Team lead: Define architecture
@@ -1024,7 +1024,7 @@ Phase 3 (Sequential):
   Team lead: Integration + validation
 ```
 
-**Hierarchical delegation**:
+**Delegación jerárquica**:
 ```
 Team lead
   │
@@ -1037,14 +1037,14 @@ Team lead
       └─ Agent 2b: State management
 ```
 
-### Git Worktree Management
+### Gestión de Git Worktree
 
-**Why worktrees matter**:
-- Each agent works in separate git worktree (isolated file system)
-- Prevents file locking conflicts
-- Enables parallel file modifications
+**Por qué importan los worktrees**:
+- Cada agente trabaja en un git worktree separado (sistema de archivos aislado)
+- Previene conflictos de bloqueo de archivos
+- Permite modificaciones de archivos en paralelo
 
-**Setup**:
+**Configuración**:
 ```bash
 # Main repository
 git worktree add ../project-agent1 main
@@ -1056,56 +1056,56 @@ git worktree add ../project-agent1 main
 # All sync via git commits
 ```
 
-**Best practices**:
-- ✅ One worktree per agent
-- ✅ Frequent commits (continuous merge)
-- ✅ Descriptive branch names (`agent1-backend-api`, `agent2-frontend-ui`)
-- ❌ Don't modify same files across worktrees without coordination
+**Mejores prácticas**:
+- Un worktree por agente
+- Commits frecuentes (merge continuo)
+- Nombres de branch descriptivos (`agent1-backend-api`, `agent2-frontend-ui`)
+- No modificar los mismos archivos entre worktrees sin coordinación
 
-### Cost Optimization
+### Optimización de Costos
 
-**Token-saving strategies**:
+**Estrategias para ahorrar tokens**:
 
-1. **Lazy spawning**: Only spawn agents when parallelization clearly benefits
+1. **Spawning diferido**: Solo crear agentes cuando la paralelización claramente beneficia
    ```
    Bad: "Spawn 3 agents to implement this button"
    Good: "Spawn agents for multi-layer security review"
    ```
 
-2. **Context pruning**: Remove irrelevant files from agent context
+2. **Poda de contexto**: Remover archivos irrelevantes del contexto del agente
    ```
    # Tell agent what to ignore
    "Review backend API, ignore frontend files"
    ```
 
-3. **Progressive escalation**: Start with single agent, escalate to teams if needed
+3. **Escalamiento progresivo**: Empezar con agente único, escalar a equipos si es necesario
    ```
    Step 1: Single agent attempts task
    Step 2: If complexity high, spawn team
    ```
 
-4. **Result caching**: Reuse agent findings across similar tasks
+4. **Caché de resultados**: Reutilizar hallazgos de agentes en tareas similares
    ```
    "Agent 1 found security issues in auth.ts.
    Agent 2, check if user.ts has same patterns."
    ```
 
-### Quality Assurance
+### Aseguramiento de Calidad
 
-**Validation checklist**:
-- [ ] **All agents completed**: No hanging tasks
-- [ ] **Merge conflicts resolved**: Clean git history
-- [ ] **Tests passing**: Automated test suite green
-- [ ] **Human review**: Code inspection (don't trust blindly)
-- [ ] **Cross-agent consistency**: Naming, patterns aligned
+**Checklist de validación**:
+- [ ] **Todos los agentes completaron**: Sin tareas pendientes
+- [ ] **Conflictos de merge resueltos**: Historial de git limpio
+- [ ] **Pruebas pasando**: Suite de pruebas automatizada en verde
+- [ ] **Revisión humana**: Inspección del código (no confiar ciegamente)
+- [ ] **Consistencia entre agentes**: Nomenclatura, patrones alineados
 
-**Red flags**:
-- ⚠️ Agents finished at very different times (imbalanced load)
-- ⚠️ Many merge conflicts (poor task decomposition)
-- ⚠️ Tests failing after merge (integration issues)
-- ⚠️ Inconsistent code style (agents didn't follow shared standards)
+**Señales de alerta**:
+- Los agentes terminaron en tiempos muy diferentes (carga desbalanceada)
+- Muchos conflictos de merge (mala descomposición de tareas)
+- Pruebas fallando después del merge (problemas de integración)
+- Estilo de código inconsistente (los agentes no siguieron estándares compartidos)
 
-**Mitigation**:
+**Mitigación**:
 ```bash
 # After agent teams complete
 git diff main..agent-teams-branch  # Review all changes
@@ -1115,22 +1115,22 @@ npm run lint                       # Check code style
 
 ---
 
-## 9. Troubleshooting
+## 9. Solución de Problemas
 
-### Common Issues
+### Problemas Comunes
 
-#### Issue: Agents not spawning
+#### Problema: Los agentes no se crean
 
-**Symptoms**:
-- Agent teams prompt accepted but no teammates created
-- Only team lead session running
+**Síntomas**:
+- El prompt de agent teams fue aceptado pero no se crearon compañeros
+- Solo la sesión del líder de equipo está ejecutándose
 
-**Causes**:
-1. Feature flag not set correctly
-2. Model not Opus 4.6 (teams require Opus)
-3. Task not complex enough (Claude decided single agent sufficient)
+**Causas**:
+1. Feature flag no configurado correctamente
+2. Modelo no es Opus 4.6 (los equipos requieren Opus)
+3. La tarea no es lo suficientemente compleja (Claude decidió que un agente único es suficiente)
 
-**Solutions**:
+**Soluciones**:
 ```bash
 # Verify flag
 echo $CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS  # Should output "1" or "true"
@@ -1145,17 +1145,17 @@ cat ~/.claude/settings.json | grep agentTeams  # Should be true
 "Spawn 3 agents for this task (team lead + 2 teammates)"
 ```
 
-#### Issue: Merge conflicts overwhelming
+#### Problema: Conflictos de merge abrumadores
 
-**Symptoms**:
-- Many git conflicts after agents complete
-- Manual resolution required frequently
+**Síntomas**:
+- Muchos conflictos de git después de que los agentes completan
+- Resolución manual requerida frecuentemente
 
-**Causes**:
-- Poor task decomposition (overlapping file sets)
-- Write-heavy task (multiple agents modifying shared files)
+**Causas**:
+- Mala descomposición de tareas (conjuntos de archivos superpuestos)
+- Tarea de escritura intensiva (múltiples agentes modificando archivos compartidos)
 
-**Solutions**:
+**Soluciones**:
 ```
 Prevention:
 1. Clear boundaries: Non-overlapping file assignments
@@ -1168,18 +1168,18 @@ Recovery:
 3. Human merge: Manually resolve conflicts (git mergetool)
 ```
 
-#### Issue: High token costs
+#### Problema: Costos de tokens altos
 
-**Symptoms**:
-- Token usage 3x+ higher than expected
-- Budget exhausted quickly
+**Síntomas**:
+- Uso de tokens 3x+ más alto de lo esperado
+- Presupuesto agotado rápidamente
 
-**Causes**:
-- Over-spawning agents (3+ agents for simple tasks)
-- Long-running sessions (agents idle)
-- Large context per agent (1M tokens × 3)
+**Causas**:
+- Sobre-creación de agentes (3+ agentes para tareas simples)
+- Sesiones de larga duración (agentes inactivos)
+- Contexto grande por agente (1M tokens x 3)
 
-**Solutions**:
+**Soluciones**:
 ```
 Immediate:
 1. Kill extra agents: Shift+Down, exit agent session
@@ -1192,18 +1192,18 @@ Long-term:
 3. Progressive escalation: Start small, scale up if needed
 ```
 
-#### Issue: Agents stuck/hanging
+#### Problema: Agentes atascados/colgados
 
-**Symptoms**:
-- One agent finishes, others still processing for long time
-- No progress updates
+**Síntomas**:
+- Un agente termina, los otros siguen procesando por mucho tiempo
+- Sin actualizaciones de progreso
 
-**Causes**:
-- Imbalanced task distribution (one agent has 80% of work)
-- Agent waiting for dependency (sequential coupling)
-- Bug in git coordination (rare)
+**Causas**:
+- Distribución de tareas desbalanceada (un agente tiene el 80% del trabajo)
+- Agente esperando dependencia (acoplamiento secuencial)
+- Bug en la coordinación git (raro)
 
-**Solutions**:
+**Soluciones**:
 ```bash
 # Navigate to stuck agent
 Shift+Down  # Switch to agent
@@ -1218,18 +1218,18 @@ Shift+Down  # Switch to agent
 Exit agent → Team lead redistributes task
 ```
 
-#### Issue: Inconsistent results across agents
+#### Problema: Resultados inconsistentes entre agentes
 
-**Symptoms**:
-- Agent 1 says "No issues", Agent 2 finds 10 bugs (same codebase)
-- Conflicting recommendations
+**Síntomas**:
+- Agente 1 dice "Sin problemas", Agente 2 encuentra 10 bugs (mismo codebase)
+- Recomendaciones conflictivas
 
-**Causes**:
-- Different context windows (agents saw different files)
-- Ambiguous instructions (agents interpreted differently)
-- Model variability (stochastic outputs)
+**Causas**:
+- Diferentes ventanas de contexto (los agentes vieron archivos diferentes)
+- Instrucciones ambiguas (los agentes interpretaron diferente)
+- Variabilidad del modelo (salidas estocásticas)
 
-**Solutions**:
+**Soluciones**:
 ```
 Prevention:
 1. Explicit instructions: "All agents: Check for SQL injection"
@@ -1242,9 +1242,9 @@ Recovery:
 3. Human decision: You choose which agent's recommendation to follow
 ```
 
-### Navigation Problems
+### Problemas de Navegación
 
-**Can't find agent sessions**:
+**No puedes encontrar las sesiones de agentes**:
 ```bash
 # List all sessions
 claude --list
@@ -1256,7 +1256,7 @@ claude --list | grep agent
 claude --resume <session-id>
 ```
 
-**Lost track of which agent is which**:
+**Perdiste el rastro de cuál agente es cuál**:
 ```
 Solution: Name agents explicitly in team lead prompt
 
@@ -1270,7 +1270,7 @@ Bad:
 "Spawn 3 agents for this codebase review"
 ```
 
-**tmux navigation not working**:
+**La navegación de tmux no funciona**:
 ```bash
 # Verify tmux session
 tmux list-sessions
@@ -1283,9 +1283,9 @@ Ctrl+b, n  # Next window
 Ctrl+b, p  # Previous window
 ```
 
-### Performance Optimization
+### Optimización de Rendimiento
 
-**Slow coordination**:
+**Coordinación lenta**:
 ```bash
 # Check git repo size
 du -sh .git/  # If >1GB, consider cleanup
@@ -1297,7 +1297,7 @@ git gc --aggressive --prune=now
 git clone --depth 1 <repo>
 ```
 
-**Context loading delays**:
+**Retrasos en la carga de contexto**:
 ```
 # Reduce context per agent
 "Agent 1: Only load src/backend/* files"
@@ -1310,56 +1310,56 @@ echo "dist/" >> .gitignore
 
 ---
 
-## 10. Sources
+## 10. Fuentes
 
-### Official Anthropic Sources
+### Fuentes Oficiales de Anthropic
 
 1. **[Introducing Claude Opus 4.6](https://www.anthropic.com/news/claude-opus-4-6)**
    Anthropic, Feb 2026
-   Official announcement of Opus 4.6 and agent teams research preview
+   Anuncio oficial de Opus 4.6 y research preview de agent teams
 
 2. **[Building a C compiler with agent teams](https://www.anthropic.com/engineering/building-c-compiler)**
    Anthropic Engineering, Feb 2026
-   Technical deep-dive: git-based coordination, autonomous C compiler case study
+   Deep-dive técnico: coordinación basada en git, caso de estudio del compilador C autónomo
 
 3. **[2026 Agentic Coding Trends Report](https://resources.anthropic.com/hubfs/2026%20Agentic%20Coding%20Trends%20Report.pdf)**
-   Anthropic, Jan 2026
-   Production metrics: Fountain (50% faster), CRED (2x speed)
+   Anthropic, Ene 2026
+   Métricas de producción: Fountain (50% más rápido), CRED (2x velocidad)
 
-### Community Sources
+### Fuentes de la Comunidad
 
 4. **[Claude Opus 4.6 for Developers: Agent Teams, 1M Context](https://dev.to/thegdsks/claude-opus-46-for-developers-agent-teams-1m-context-and-what-actually-matters-4h8c)**
    dev.to, Feb 2026
-   Setup instructions, workflow impact table, read/write trade-offs
+   Instrucciones de configuración, tabla de impacto en flujo de trabajo, compensaciones lectura/escritura
 
 5. **[The best way to do agentic development in 2026](https://dev.to/chand1012/the-best-way-to-do-agentic-development-in-2026-14mn)**
-   dev.to, Jan 2026
-   Integration patterns: Claude Code + plugins (Conductor, Superpowers, Context7)
+   dev.to, Ene 2026
+   Patrones de integración: Claude Code + plugins (Conductor, Superpowers, Context7)
 
-### Practitioner Testimonials
+### Testimonios de Practicantes
 
 6. **[Paul Rayner LinkedIn Post](https://www.linkedin.com/posts/thepaulrayner_this-is-wild-i-just-upgraded-claude-code-activity-7425635159678414850-MNyv)**
-   Paul Rayner (CEO Virtual Genius, EventStorming Handbook author), Feb 2026
-   Production usage: 3 concurrent workflows (job search app, business ops, infrastructure)
+   Paul Rayner (CEO Virtual Genius, autor de EventStorming Handbook), Feb 2026
+   Uso en producción: 3 flujos de trabajo concurrentes (app de búsqueda de empleo, operaciones de negocio, infraestructura)
 
-### Related Documentation
+### Documentación Relacionada
 
-- [Claude Code Releases](../claude-code-releases.md) — v2.1.32, v2.1.33 release notes
-- [Sub-Agents](../ultimate-guide.md#sub-agents) — Single-agent task delegation
-- [Multi-Instance Workflows](../ultimate-guide.md#multi-instance-workflows) — Manual parallel coordination
-- [Dual-Instance Pattern](../ultimate-guide.md#dual-instance-pattern) — Plan-execute split
-- [AI Ecosystem: Beads Framework](../ai-ecosystem.md#beads-framework) — Alternative orchestration (Gas Town)
-
----
-
-## Feedback & Contributions
-
-**Experiencing issues?** Report to [Anthropic GitHub Issues](https://github.com/anthropics/claude-code/issues)
-
-**Production learnings?** Share in [GitHub Discussions](https://github.com/anthropics/claude-code/discussions)
-
-**Questions?** Ask in [Dev With AI Community](https://www.devw.ai/) (1500+ devs, Slack)
+- [Claude Code Releases](../claude-code-releases.md) — Notas de release v2.1.32, v2.1.33
+- [Sub-Agents](../ultimate-guide.md#sub-agents) — Delegación de tareas con agente único
+- [Flujos de Trabajo Multi-Instance](../ultimate-guide.md#multi-instance-workflows) — Coordinación paralela manual
+- [Patrón Dual-Instance](../ultimate-guide.md#dual-instance-pattern) — Separación plan-ejecución
+- [Ecosistema de IA: Beads Framework](../ai-ecosystem.md#beads-framework) — Orquestación alternativa (Gas Town)
 
 ---
 
-*Version 1.0.0 | Created: 2026-02-07 | Agent Teams (v2.1.32+, Experimental)*
+## Feedback y Contribuciones
+
+**¿Tienes problemas?** Reporta en [Anthropic GitHub Issues](https://github.com/anthropics/claude-code/issues)
+
+**¿Aprendizajes en producción?** Comparte en [GitHub Discussions](https://github.com/anthropics/claude-code/discussions)
+
+**¿Preguntas?** Pregunta en la [Comunidad Dev With AI](https://www.devw.ai/) (1500+ devs, Slack)
+
+---
+
+*Versión 1.0.0 | Creado: 2026-02-07 | Agent Teams (v2.1.32+, Experimental)*

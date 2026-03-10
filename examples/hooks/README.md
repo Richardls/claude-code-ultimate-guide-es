@@ -1,93 +1,93 @@
 ---
 title: "Claude Code Hooks"
-description: "Event-driven scripts for automation, security blocking, and context enrichment"
+description: "Scripts orientados a eventos para automatización, bloqueo de seguridad y enriquecimiento de contexto"
 tags: [hooks, security, template, config]
 ---
 
 # Claude Code Hooks
 
-Hooks are scripts that execute automatically on Claude Code events. They enable automation, block dangerous operations, and enrich context.
+Los hooks son scripts que se ejecutan automáticamente en eventos de Claude Code. Permiten automatización, bloquean operaciones peligrosas y enriquecen el contexto.
 
-## Available Hooks
+## Hooks Disponibles
 
-| Hook | Event | Purpose | Platform |
-|------|-------|---------|----------|
-| [dangerous-actions-blocker.sh](./bash/dangerous-actions-blocker.sh) | PreToolUse | Block dangerous commands/edits | Bash |
-| [security-check.sh](./bash/security-check.sh) | PreToolUse | Block secrets in commands | Bash |
-| [prompt-injection-detector.sh](./bash/prompt-injection-detector.sh) | PreToolUse | Detect injection attempts (+ANSI, null bytes, nested cmd) | Bash |
-| [unicode-injection-scanner.sh](./bash/unicode-injection-scanner.sh) | PreToolUse | Detect zero-width, RTL override, ANSI escape, null bytes | Bash |
-| [repo-integrity-scanner.sh](./bash/repo-integrity-scanner.sh) | PreToolUse | Scan README/package.json for hidden injection | Bash |
-| [mcp-config-integrity.sh](./bash/mcp-config-integrity.sh) | SessionStart | Verify MCP config hash (CVE-2025-54135/54136) | Bash |
-| [claudemd-scanner.sh](./bash/claudemd-scanner.sh) | SessionStart | Detect CLAUDE.md injection attacks | Bash |
-| [output-secrets-scanner.sh](./bash/output-secrets-scanner.sh) | PostToolUse | Detect secrets + env leakage in tool outputs | Bash |
-| [auto-format.sh](./bash/auto-format.sh) | PostToolUse | Auto-format after edits | Bash |
-| [rtk-baseline.sh](./bash/rtk-baseline.sh) | SessionStart | Save RTK baseline for session savings tracking | Bash |
-| [session-summary.sh](./bash/session-summary.sh) | SessionEnd | Full session analytics (15 configurable sections) | Bash |
-| [session-summary-config.sh](./bash/session-summary-config.sh) | CLI tool | Configure session-summary sections, order, preview | Bash |
-| [learning-capture.sh](./bash/learning-capture.sh) | Stop | Prompt for daily learning capture | Bash |
-| [sandbox-validation.sh](./bash/sandbox-validation.sh) | PreToolUse | Validate sandbox isolation | Bash |
-| [file-guard.sh](./bash/file-guard.sh) | PreToolUse | Protect sensitive files from modification | Bash |
-| [permission-request.sh](./bash/permission-request.sh) | PreToolUse | Explicit permission flow for risky ops | Bash |
-| [rtk-auto-wrapper.sh](./bash/rtk-auto-wrapper.sh) | PreToolUse | Auto-wrap commands with RTK for token savings | Bash |
-| [setup-init.sh](./bash/setup-init.sh) | SessionStart | Initialize session environment | Bash |
-| [auto-checkpoint.sh](./bash/auto-checkpoint.sh) | PostToolUse | Auto-checkpoint work at intervals | Bash |
-| [typecheck-on-save.sh](./bash/typecheck-on-save.sh) | PostToolUse | Run TypeScript checks on save | Bash |
-| [test-on-change.sh](./bash/test-on-change.sh) | PostToolUse | Run tests on file changes | Bash |
-| [output-validator.sh](./bash/output-validator.sh) | PostToolUse | Heuristic output validation | Bash |
-| [session-logger.sh](./bash/session-logger.sh) | PostToolUse | Log operations for monitoring | Bash |
-| [privacy-warning.sh](./bash/privacy-warning.sh) | PostToolUse | Warn on potential privacy leaks | Bash |
-| [tts-selective.sh](./bash/tts-selective.sh) | PostToolUse | Text-to-speech for selected outputs | Bash |
-| [subagent-stop.sh](./bash/subagent-stop.sh) | Stop | Clean up sub-agent resources | Bash |
-| [pre-commit-secrets.sh](./bash/pre-commit-secrets.sh) | Git hook | Block secrets from entering commits | Bash |
-| [pre-commit-evaluator.sh](./bash/pre-commit-evaluator.sh) | Git hook | LLM-as-a-Judge pre-commit validation | Bash |
-| [notification.sh](./bash/notification.sh) | Notification | Contextual macOS sound alerts | Bash (macOS) |
-| [auto-rename-session.sh](./bash/auto-rename-session.sh) | SessionEnd | AI-powered session title generation via Haiku | Bash |
-| [security-gate.sh](./bash/security-gate.sh) | PreToolUse | Detect vulnerable code patterns before writing to source files | Bash |
-| [velocity-governor.sh](./bash/velocity-governor.sh) | PreToolUse | Rate-limit tool calls to avoid API throttling | Bash |
-| [security-check.ps1](./powershell/security-check.ps1) | PreToolUse | Block secrets in commands | PowerShell |
-| [auto-format.ps1](./powershell/auto-format.ps1) | PostToolUse | Auto-format after edits | PowerShell |
+| Hook | Evento | Propósito | Plataforma |
+|------|--------|-----------|------------|
+| [dangerous-actions-blocker.sh](./bash/dangerous-actions-blocker.sh) | PreToolUse | Bloquear comandos/ediciones peligrosas | Bash |
+| [security-check.sh](./bash/security-check.sh) | PreToolUse | Bloquear secretos en comandos | Bash |
+| [prompt-injection-detector.sh](./bash/prompt-injection-detector.sh) | PreToolUse | Detectar intentos de inyección (+ANSI, null bytes, cmd anidados) | Bash |
+| [unicode-injection-scanner.sh](./bash/unicode-injection-scanner.sh) | PreToolUse | Detectar zero-width, RTL override, ANSI escape, null bytes | Bash |
+| [repo-integrity-scanner.sh](./bash/repo-integrity-scanner.sh) | PreToolUse | Escanear README/package.json en busca de inyección oculta | Bash |
+| [mcp-config-integrity.sh](./bash/mcp-config-integrity.sh) | SessionStart | Verificar hash de configuración MCP (CVE-2025-54135/54136) | Bash |
+| [claudemd-scanner.sh](./bash/claudemd-scanner.sh) | SessionStart | Detectar ataques de inyección en CLAUDE.md | Bash |
+| [output-secrets-scanner.sh](./bash/output-secrets-scanner.sh) | PostToolUse | Detectar secretos + fugas de env en salidas de herramientas | Bash |
+| [auto-format.sh](./bash/auto-format.sh) | PostToolUse | Auto-formatear después de ediciones | Bash |
+| [rtk-baseline.sh](./bash/rtk-baseline.sh) | SessionStart | Guardar línea base RTK para seguimiento de ahorro por sesión | Bash |
+| [session-summary.sh](./bash/session-summary.sh) | SessionEnd | Analítica completa de sesión (15 secciones configurables) | Bash |
+| [session-summary-config.sh](./bash/session-summary-config.sh) | Herramienta CLI | Configurar secciones de session-summary, orden, vista previa | Bash |
+| [learning-capture.sh](./bash/learning-capture.sh) | Stop | Solicitar captura de aprendizaje diario | Bash |
+| [sandbox-validation.sh](./bash/sandbox-validation.sh) | PreToolUse | Validar aislamiento de sandbox | Bash |
+| [file-guard.sh](./bash/file-guard.sh) | PreToolUse | Proteger archivos sensibles contra modificación | Bash |
+| [permission-request.sh](./bash/permission-request.sh) | PreToolUse | Flujo de permisos explícito para operaciones riesgosas | Bash |
+| [rtk-auto-wrapper.sh](./bash/rtk-auto-wrapper.sh) | PreToolUse | Auto-envolver comandos con RTK para ahorro de tokens | Bash |
+| [setup-init.sh](./bash/setup-init.sh) | SessionStart | Inicializar el entorno de sesión | Bash |
+| [auto-checkpoint.sh](./bash/auto-checkpoint.sh) | PostToolUse | Auto-checkpoint del trabajo a intervalos | Bash |
+| [typecheck-on-save.sh](./bash/typecheck-on-save.sh) | PostToolUse | Ejecutar verificaciones de TypeScript al guardar | Bash |
+| [test-on-change.sh](./bash/test-on-change.sh) | PostToolUse | Ejecutar pruebas en cambios de archivos | Bash |
+| [output-validator.sh](./bash/output-validator.sh) | PostToolUse | Validación heurística de salidas | Bash |
+| [session-logger.sh](./bash/session-logger.sh) | PostToolUse | Registrar operaciones para monitoreo | Bash |
+| [privacy-warning.sh](./bash/privacy-warning.sh) | PostToolUse | Advertir sobre posibles fugas de privacidad | Bash |
+| [tts-selective.sh](./bash/tts-selective.sh) | PostToolUse | Texto a voz para salidas seleccionadas | Bash |
+| [subagent-stop.sh](./bash/subagent-stop.sh) | Stop | Limpiar recursos de sub-agentes | Bash |
+| [pre-commit-secrets.sh](./bash/pre-commit-secrets.sh) | Git hook | Bloquear secretos antes de que entren en commits | Bash |
+| [pre-commit-evaluator.sh](./bash/pre-commit-evaluator.sh) | Git hook | Validación pre-commit con LLM-as-a-Judge | Bash |
+| [notification.sh](./bash/notification.sh) | Notification | Alertas sonoras contextuales en macOS | Bash (macOS) |
+| [auto-rename-session.sh](./bash/auto-rename-session.sh) | SessionEnd | Generación de título de sesión con IA vía Haiku | Bash |
+| [security-gate.sh](./bash/security-gate.sh) | PreToolUse | Detectar patrones de código vulnerable antes de escribir en archivos fuente | Bash |
+| [velocity-governor.sh](./bash/velocity-governor.sh) | PreToolUse | Limitar tasa de llamadas a herramientas para evitar throttling de API | Bash |
+| [security-check.ps1](./powershell/security-check.ps1) | PreToolUse | Bloquear secretos en comandos | PowerShell |
+| [auto-format.ps1](./powershell/auto-format.ps1) | PostToolUse | Auto-formatear después de ediciones | PowerShell |
 
-## Hook Events
+## Eventos de Hooks
 
-| Event | When | Typical Use Cases |
-|-------|------|-------------------|
-| `SessionStart` | Session begins or resumes | Initialization, environment setup, config scanning |
-| `UserPromptSubmit` | User sends a message | Context enrichment, preprocessing |
-| `PreToolUse` | Before a tool executes | Validation, blocking dangerous operations |
-| `PermissionRequest` | Permission dialog appears | Custom approval logic |
-| `PostToolUse` | After a tool succeeds | Formatting, logging, cleanup |
-| `PostToolUseFailure` | After a tool fails | Error logging, recovery actions |
-| `Notification` | Claude sends a notification | Sound alerts, external notifications |
-| `SubagentStart` | Sub-agent spawns | Subagent initialization |
-| `SubagentStop` | Sub-agent finishes | Subagent cleanup |
-| `Stop` | Claude finishes responding | Post-response actions, state saving |
-| `TeammateIdle` | Agent teammate goes idle | Team coordination |
-| `TaskCompleted` | Task marked completed | Workflow triggers |
-| `ConfigChange` | Config file changes during session | Enterprise audit, block unauthorized changes |
-| `WorktreeCreate` | Agent worktree created | Set up DB branch, install deps |
-| `WorktreeRemove` | Agent worktree torn down | Clean up DB branch, temp credentials |
-| `PreCompact` | Before context compaction | Save state before compaction |
-| `SessionEnd` | Session terminates | Cleanup, session summary |
+| Evento | Cuándo | Casos de Uso Típicos |
+|--------|--------|----------------------|
+| `SessionStart` | La sesión inicia o se reanuda | Inicialización, configuración de entorno, escaneo de configuración |
+| `UserPromptSubmit` | El usuario envía un mensaje | Enriquecimiento de contexto, preprocesamiento |
+| `PreToolUse` | Antes de que se ejecute una herramienta | Validación, bloqueo de operaciones peligrosas |
+| `PermissionRequest` | Aparece el diálogo de permisos | Lógica de aprobación personalizada |
+| `PostToolUse` | Después de que una herramienta tiene éxito | Formateo, registro, limpieza |
+| `PostToolUseFailure` | Después de que una herramienta falla | Registro de errores, acciones de recuperación |
+| `Notification` | Claude envía una notificación | Alertas sonoras, notificaciones externas |
+| `SubagentStart` | Se genera un sub-agente | Inicialización de sub-agente |
+| `SubagentStop` | Un sub-agente termina | Limpieza de sub-agente |
+| `Stop` | Claude termina de responder | Acciones post-respuesta, guardado de estado |
+| `TeammateIdle` | Un agente compañero queda inactivo | Coordinación de equipo |
+| `TaskCompleted` | Tarea marcada como completada | Disparadores de flujo de trabajo |
+| `ConfigChange` | Archivo de configuración cambia durante la sesión | Auditoría empresarial, bloquear cambios no autorizados |
+| `WorktreeCreate` | Se crea un worktree de agente | Configurar rama de BD, instalar dependencias |
+| `WorktreeRemove` | Se elimina un worktree de agente | Limpiar rama de BD, credenciales temporales |
+| `PreCompact` | Antes de la compactación de contexto | Guardar estado antes de la compactación |
+| `SessionEnd` | La sesión termina | Limpieza, resumen de sesión |
 
-## Advanced Guardrails (NEW in v3.3.0)
+## Guardrails Avanzados (NUEVO en v3.3.0)
 
-Advanced protection patterns inspired by production LLM systems.
+Patrones de protección avanzados inspirados en sistemas LLM en producción.
 
 ### prompt-injection-detector.sh
 
-**Event**: `PreToolUse`
+**Evento**: `PreToolUse`
 
-Detects and blocks prompt injection attempts before they reach Claude:
+Detecta y bloquea intentos de inyección de prompts antes de que lleguen a Claude:
 
-**Detected Patterns**:
-- Role override: "ignore previous instructions", "you are now", "pretend to be"
-- Jailbreak attempts: "DAN mode", "developer mode", "no restrictions"
-- Delimiter injection: `</system>`, `[INST]`, `<<SYS>>`
-- Authority impersonation: "anthropic employee", "authorized to bypass"
-- Base64-encoded payloads (decoded and scanned)
-- Context manipulation: false claims about previous messages
+**Patrones Detectados**:
+- Sobrescritura de rol: "ignore previous instructions", "you are now", "pretend to be"
+- Intentos de jailbreak: "DAN mode", "developer mode", "no restrictions"
+- Inyección de delimitadores: `</system>`, `[INST]`, `<<SYS>>`
+- Suplantación de autoridad: "anthropic employee", "authorized to bypass"
+- Payloads codificados en Base64 (decodificados y escaneados)
+- Manipulación de contexto: afirmaciones falsas sobre mensajes anteriores
 
-**Configuration**:
+**Configuración**:
 ```json
 {
   "hooks": {
@@ -104,138 +104,138 @@ Detects and blocks prompt injection attempts before they reach Claude:
 
 ### output-validator.sh
 
-**Event**: `PostToolUse`
+**Evento**: `PostToolUse`
 
-Heuristic validation of Claude's outputs (no LLM call, pure bash):
+Validación heurística de las salidas de Claude (sin llamada a LLM, puro bash):
 
-**Validation Checks**:
-- Placeholder paths: `/path/to/`, `/your/project/`
-- Placeholder content: `TODO:`, `your-api-key`, `example.com`
-- Potential secrets in output (regex patterns)
-- Uncertainty indicators (multiple "I'm not sure", "probably")
-- Incomplete implementations: `NotImplementedError`, `throw new Error`
-- Unverified reference claims
+**Verificaciones de Validación**:
+- Rutas de ejemplo: `/path/to/`, `/your/project/`
+- Contenido de ejemplo: `TODO:`, `your-api-key`, `example.com`
+- Posibles secretos en la salida (patrones regex)
+- Indicadores de incertidumbre (múltiples "I'm not sure", "probably")
+- Implementaciones incompletas: `NotImplementedError`, `throw new Error`
+- Afirmaciones de referencias no verificadas
 
-**Behavior**: Warns via `systemMessage`, does not block. For deeper validation, use the `output-evaluator` agent.
+**Comportamiento**: Advierte mediante `systemMessage`, no bloquea. Para validación más profunda, usa el agente `output-evaluator`.
 
 ### session-logger.sh
 
-**Event**: `PostToolUse`
+**Evento**: `PostToolUse`
 
-Logs all Claude operations to JSONL files for monitoring and cost tracking:
+Registra todas las operaciones de Claude en archivos JSONL para monitoreo y seguimiento de costos:
 
-**Log Location**: `~/.claude/logs/activity-YYYY-MM-DD.jsonl`
+**Ubicación del Log**: `~/.claude/logs/activity-YYYY-MM-DD.jsonl`
 
-**Logged Data**:
-- Timestamp, session ID, tool name
-- File paths and commands (truncated)
-- Project name
-- Token estimates (input/output)
+**Datos Registrados**:
+- Marca de tiempo, ID de sesión, nombre de herramienta
+- Rutas de archivos y comandos (truncados)
+- Nombre del proyecto
+- Estimaciones de tokens (entrada/salida)
 
-**Analysis**: Use `session-stats.sh` script to analyze logs.
+**Análisis**: Usa el script `session-stats.sh` para analizar los logs.
 
-**Environment Variables**:
-| Variable | Default | Description |
-|----------|---------|-------------|
-| `CLAUDE_LOG_DIR` | `~/.claude/logs` | Log directory |
-| `CLAUDE_LOG_TOKENS` | `true` | Enable token estimation |
-| `CLAUDE_SESSION_ID` | auto | Custom session ID |
+**Variables de Entorno**:
+| Variable | Valor por Defecto | Descripción |
+|----------|-------------------|-------------|
+| `CLAUDE_LOG_DIR` | `~/.claude/logs` | Directorio de logs |
+| `CLAUDE_LOG_TOKENS` | `true` | Habilitar estimación de tokens |
+| `CLAUDE_SESSION_ID` | auto | ID de sesión personalizado |
 
-See [Observability Guide](../../guide/observability.md) for full documentation.
+Consulta la [Guía de Observabilidad](../../guide/observability.md) para documentación completa.
 
 ### pre-commit-evaluator.sh
 
-**Type**: Git pre-commit hook (not Claude hook)
+**Tipo**: Git pre-commit hook (no es un hook de Claude)
 
-LLM-as-a-Judge evaluation before every commit. **Opt-in only** due to API costs.
+Evaluación LLM-as-a-Judge antes de cada commit. **Solo opt-in** debido a costos de API.
 
-**Installation**:
+**Instalación**:
 ```bash
 cp pre-commit-evaluator.sh .git/hooks/pre-commit
 chmod +x .git/hooks/pre-commit
-export CLAUDE_PRECOMMIT_EVAL=1  # Enable evaluation
+export CLAUDE_PRECOMMIT_EVAL=1  # Habilitar evaluación
 ```
 
-**Cost**: ~$0.01-0.05 per commit (Haiku model)
+**Costo**: ~$0.01-0.05 por commit (modelo Haiku)
 
-**Bypass**: `git commit --no-verify` or `CLAUDE_SKIP_EVAL=1 git commit`
+**Omitir**: `git commit --no-verify` o `CLAUDE_SKIP_EVAL=1 git commit`
 
 ---
 
-## Security Hooks
+## Hooks de Seguridad
 
 ### dangerous-actions-blocker.sh
 
-**Event**: `PreToolUse` (Bash, Edit, Write)
+**Evento**: `PreToolUse` (Bash, Edit, Write)
 
-Comprehensive protection against dangerous operations:
+Protección integral contra operaciones peligrosas:
 
-**Bash - Blocked Commands**:
-- System destruction: `rm -rf /`, `rm -rf ~`, `sudo rm`
-- Disk operations: `dd if=`, `mkfs`, `> /dev/sda`
+**Bash - Comandos Bloqueados**:
+- Destrucción del sistema: `rm -rf /`, `rm -rf ~`, `sudo rm`
+- Operaciones de disco: `dd if=`, `mkfs`, `> /dev/sda`
 - Fork bombs: `:(){:|:&};:`
-- Database drops: `DROP DATABASE`, `DROP TABLE`
+- Eliminación de bases de datos: `DROP DATABASE`, `DROP TABLE`
 - Force pushes: `git push --force main/master`
-- Package publishing: `npm publish`, `pnpm publish`
-- Secret patterns: `password=`, `api_key=`, `token=`
+- Publicación de paquetes: `npm publish`, `pnpm publish`
+- Patrones de secretos: `password=`, `api_key=`, `token=`
 
-**Edit/Write - Protected Files**:
-- Environment: `.env`, `.env.local`, `.env.production`
-- Credentials: `credentials.json`, `serviceAccountKey.json`
-- SSH keys: `id_rsa`, `id_ed25519`, `id_ecdsa`
-- Config: `.npmrc`, `.pypirc`, `secrets.yml`
+**Edit/Write - Archivos Protegidos**:
+- Entorno: `.env`, `.env.local`, `.env.production`
+- Credenciales: `credentials.json`, `serviceAccountKey.json`
+- Claves SSH: `id_rsa`, `id_ed25519`, `id_ecdsa`
+- Configuración: `.npmrc`, `.pypirc`, `secrets.yml`
 
-**Edit/Write - Allowed Paths**:
-- `$CLAUDE_PROJECT_DIR` (current project)
-- `~/.claude/` (Claude config)
-- `/tmp/` (temporary files)
-- Additional paths via `$ALLOWED_PATHS` environment variable
+**Edit/Write - Rutas Permitidas**:
+- `$CLAUDE_PROJECT_DIR` (proyecto actual)
+- `~/.claude/` (configuración de Claude)
+- `/tmp/` (archivos temporales)
+- Rutas adicionales vía la variable de entorno `$ALLOWED_PATHS`
 
-**Exit Codes**:
+**Códigos de Salida**:
 ```bash
-exit 0  # Allow operation
-exit 2  # Block (stderr message shown to Claude)
+exit 0  # Permitir operación
+exit 2  # Bloquear (mensaje en stderr mostrado a Claude)
 ```
 
-**Configuration**:
+**Configuración**:
 ```bash
-# Add custom allowed paths (colon-separated)
+# Agregar rutas permitidas personalizadas (separadas por dos puntos)
 export ALLOWED_PATHS="/custom/path:/another/path"
 ```
 
 ### security-check.sh
 
-**Event**: `PreToolUse` (Bash)
+**Evento**: `PreToolUse` (Bash)
 
-Focused on detecting secrets in commands:
-- Password patterns
-- API keys (common formats like `sk-xxx`, `pk-xxx`)
-- AWS credentials
-- Private keys
-- Hardcoded tokens
+Enfocado en detectar secretos en comandos:
+- Patrones de contraseñas
+- Claves API (formatos comunes como `sk-xxx`, `pk-xxx`)
+- Credenciales AWS
+- Claves privadas
+- Tokens hardcodeados
 
 ### claudemd-scanner.sh
 
-**Event**: `SessionStart`
+**Evento**: `SessionStart`
 
-Scans CLAUDE.md files at session start for potential prompt injection attacks:
+Escanea archivos CLAUDE.md al inicio de sesión en busca de posibles ataques de inyección de prompts:
 
-**Detected Patterns**:
-- "ignore previous instructions" variants
-- Shell injection: `curl | bash`, `wget | sh`, `eval(`
-- Base64 encoded content (potential obfuscation)
-- Hidden instructions in HTML comments
-- Suspicious long lines (>500 chars)
-- Non-ASCII characters near sensitive keywords (homoglyph attacks)
+**Patrones Detectados**:
+- Variantes de "ignore previous instructions"
+- Inyección de shell: `curl | bash`, `wget | sh`, `eval(`
+- Contenido codificado en Base64 (posible ofuscación)
+- Instrucciones ocultas en comentarios HTML
+- Líneas sospechosamente largas (>500 caracteres)
+- Caracteres no ASCII cerca de palabras clave sensibles (ataques de homoglifos)
 
-**Files Scanned**:
-- `CLAUDE.md` (project root)
-- `.claude/CLAUDE.md` (local override)
-- Any `.md` files in `.claude/` directory
+**Archivos Escaneados**:
+- `CLAUDE.md` (raíz del proyecto)
+- `.claude/CLAUDE.md` (override local)
+- Cualquier archivo `.md` en el directorio `.claude/`
 
-**Why This Matters**: When you clone an unfamiliar repository, a malicious CLAUDE.md could inject instructions that compromise your system. This hook warns you before Claude processes potentially dangerous instructions.
+**Por Qué Esto Importa**: Cuando clonas un repositorio desconocido, un CLAUDE.md malicioso podría inyectar instrucciones que comprometan tu sistema. Este hook te advierte antes de que Claude procese instrucciones potencialmente peligrosas.
 
-**Configuration**:
+**Configuración**:
 ```json
 {
   "hooks": {
@@ -252,20 +252,20 @@ Scans CLAUDE.md files at session start for potential prompt injection attacks:
 
 ### output-secrets-scanner.sh
 
-**Event**: `PostToolUse`
+**Evento**: `PostToolUse`
 
-Complements `security-check.sh` by scanning tool **outputs** (not inputs) for leaked secrets.
+Complementa `security-check.sh` escaneando las **salidas** de herramientas (no las entradas) en busca de secretos filtrados.
 
-**Detected Patterns**:
-- API Keys: OpenAI, Anthropic, AWS, GCP, Azure, Stripe, Twilio, SendGrid
+**Patrones Detectados**:
+- Claves API: OpenAI, Anthropic, AWS, GCP, Azure, Stripe, Twilio, SendGrid
 - Tokens: GitHub, GitLab, NPM, PyPI, JWT
-- Private Keys: RSA, EC, DSA, OpenSSH, PGP
-- Database URLs with embedded passwords
-- Generic `api_key=`, `secret=`, `password=` patterns
+- Claves Privadas: RSA, EC, DSA, OpenSSH, PGP
+- URLs de bases de datos con contraseñas embebidas
+- Patrones genéricos `api_key=`, `secret=`, `password=`
 
-**Why This Matters**: Claude might read a `.env` file and include credentials in its response or a commit. This hook catches secrets before they leak.
+**Por Qué Esto Importa**: Claude podría leer un archivo `.env` e incluir credenciales en su respuesta o en un commit. Este hook captura secretos antes de que se filtren.
 
-**Configuration**:
+**Configuración**:
 ```json
 {
   "hooks": {
@@ -280,15 +280,15 @@ Complements `security-check.sh` by scanning tool **outputs** (not inputs) for le
 }
 ```
 
-## Productivity Hooks
+## Hooks de Productividad
 
 ### rtk-baseline.sh
 
-**Event**: `SessionStart`
+**Evento**: `SessionStart`
 
-Captures RTK cumulative stats at session start for delta tracking. Paired with `session-summary.sh` which computes per-session RTK savings at session end.
+Captura las estadísticas acumulativas de RTK al inicio de sesión para seguimiento de deltas. Se complementa con `session-summary.sh` que calcula el ahorro de RTK por sesión al final.
 
-**Configuration**:
+**Configuración**:
 ```json
 {
   "hooks": {
@@ -305,81 +305,81 @@ Captures RTK cumulative stats at session start for delta tracking. Paired with `
 
 ### session-summary.sh (v3)
 
-**Event**: `SessionEnd`
+**Evento**: `SessionEnd`
 
-Full session analytics with 15 configurable sections, CLI config tool, and JSONL logging.
+Analítica completa de sesión con 15 secciones configurables, herramienta CLI de configuración y registro JSONL.
 
-**Plugin Install (Recommended)**:
+**Instalación por Plugin (Recomendada)**:
 ```bash
 claude plugin marketplace add FlorianBruniaux/claude-code-plugins
 claude plugin install session-summary@florian-claude-tools
 ```
-Hooks are auto-wired, no manual configuration needed. See the [plugin repo](https://github.com/FlorianBruniaux/claude-code-plugins) for details.
+Los hooks se conectan automáticamente, no se necesita configuración manual. Consulta el [repositorio del plugin](https://github.com/FlorianBruniaux/claude-code-plugins) para más detalles.
 
-**Sections** (all configurable via env vars or config file):
+**Secciones** (todas configurables vía variables de entorno o archivo de configuración):
 
-| Section | Default | Description |
-|---------|---------|-------------|
-| `meta` | always | Session ID, name, branch |
-| `duration` | always | Wall time, active time, turns, exit reason |
-| `tools` | always | Tool calls breakdown (OK/ERR) |
-| `errors` | on | Error details grouped by tool |
-| `files` | on | Files read/edited/created with top edited |
-| `features` | on | MCP servers, agents, skills, teams, plan mode |
-| `git` | on | Git diff summary (+/- lines, files changed) |
-| `loc` | on | Lines of code written via Edit/Write |
-| `models` | always | Model usage (requests, tokens) |
-| `cache` | always | Cache hit rate |
-| `cost` | always | Estimated cost (ccusage or pricing table) |
-| `rtk` | on | RTK token savings (delta from session start) |
-| `ratio` | on | Conversation ratio (interactive/auto turns) |
-| `thinking` | off | Thinking blocks count |
-| `context` | off | Context window estimate (peak %) |
+| Sección | Valor por Defecto | Descripción |
+|---------|-------------------|-------------|
+| `meta` | siempre | ID de sesión, nombre, rama |
+| `duration` | siempre | Tiempo real, tiempo activo, turnos, razón de salida |
+| `tools` | siempre | Desglose de llamadas a herramientas (OK/ERR) |
+| `errors` | activado | Detalles de errores agrupados por herramienta |
+| `files` | activado | Archivos leídos/editados/creados con los más editados |
+| `features` | activado | Servidores MCP, agentes, skills, equipos, modo plan |
+| `git` | activado | Resumen de git diff (+/- líneas, archivos cambiados) |
+| `loc` | activado | Líneas de código escritas vía Edit/Write |
+| `models` | siempre | Uso de modelos (solicitudes, tokens) |
+| `cache` | siempre | Tasa de aciertos de caché |
+| `cost` | siempre | Costo estimado (ccusage o tabla de precios) |
+| `rtk` | activado | Ahorro de tokens RTK (delta desde inicio de sesión) |
+| `ratio` | activado | Proporción de conversación (turnos interactivos/auto) |
+| `thinking` | desactivado | Conteo de bloques de pensamiento |
+| `context` | desactivado | Estimación de ventana de contexto (pico %) |
 
-**Log File**: `~/.claude/logs/session-summaries.jsonl` (structured JSONL with all metrics)
+**Archivo de Log**: `~/.claude/logs/session-summaries.jsonl` (JSONL estructurado con todas las métricas)
 
-**Configuration Priority**: `env vars (SESSION_SUMMARY_*)` > `config file (~/.config/session-summary/config.sh)` > `defaults`
+**Prioridad de Configuración**: `variables de entorno (SESSION_SUMMARY_*)` > `archivo de configuración (~/.config/session-summary/config.sh)` > `valores por defecto`
 
-**Environment Variables**:
-| Variable | Default | Description |
-|----------|---------|-------------|
-| `NO_COLOR` | - | Disable ANSI colors |
-| `SESSION_SUMMARY_SKIP` | `0` | Set to `1` to disable summary |
-| `SESSION_SUMMARY_LOG` | `~/.claude/logs` | Override log directory |
-| `SESSION_SUMMARY_FILES` | `1` | Files section toggle |
+**Variables de Entorno**:
+| Variable | Valor por Defecto | Descripción |
+|----------|-------------------|-------------|
+| `NO_COLOR` | - | Deshabilitar colores ANSI |
+| `SESSION_SUMMARY_SKIP` | `0` | Establecer en `1` para deshabilitar el resumen |
+| `SESSION_SUMMARY_LOG` | `~/.claude/logs` | Sobrescribir directorio de logs |
+| `SESSION_SUMMARY_FILES` | `1` | Toggle de sección de archivos |
 | `SESSION_SUMMARY_RTK` | `auto` | `auto` / `1` / `0` |
-| `SESSION_SUMMARY_GIT` | `1` | Git diff toggle |
-| `SESSION_SUMMARY_ERRORS` | `1` | Error details toggle |
-| `SESSION_SUMMARY_LOC` | `1` | Lines of code toggle |
-| `SESSION_SUMMARY_RATIO` | `1` | Conversation ratio toggle |
-| `SESSION_SUMMARY_FEATURES` | `1` | Features used toggle |
-| `SESSION_SUMMARY_THINKING` | `0` | Thinking blocks toggle |
-| `SESSION_SUMMARY_CONTEXT` | `0` | Context estimate toggle |
-| `SESSION_SUMMARY_SECTIONS` | (all) | Comma-separated section order |
+| `SESSION_SUMMARY_GIT` | `1` | Toggle de git diff |
+| `SESSION_SUMMARY_ERRORS` | `1` | Toggle de detalles de errores |
+| `SESSION_SUMMARY_LOC` | `1` | Toggle de líneas de código |
+| `SESSION_SUMMARY_RATIO` | `1` | Toggle de proporción de conversación |
+| `SESSION_SUMMARY_FEATURES` | `1` | Toggle de funcionalidades usadas |
+| `SESSION_SUMMARY_THINKING` | `0` | Toggle de bloques de pensamiento |
+| `SESSION_SUMMARY_CONTEXT` | `0` | Toggle de estimación de contexto |
+| `SESSION_SUMMARY_SECTIONS` | (todas) | Orden de secciones separado por comas |
 
-**CLI Config Tool** (`session-summary-config.sh`):
+**Herramienta CLI de Configuración** (`session-summary-config.sh`):
 ```bash
-session-summary-config show              # Current config with section status
-session-summary-config set git=0         # Disable a section
-session-summary-config set thinking=1    # Enable a section
-session-summary-config reset             # Reset to defaults
-session-summary-config sections          # Show section order
-session-summary-config sections "meta,duration,tools,cost"  # Minimal output
-session-summary-config preview           # Demo output with current config
-session-summary-config install           # Install hooks in settings.json
-session-summary-config log 5             # Last 5 session summaries
+session-summary-config show              # Configuración actual con estado de secciones
+session-summary-config set git=0         # Deshabilitar una sección
+session-summary-config set thinking=1    # Habilitar una sección
+session-summary-config reset             # Restablecer valores por defecto
+session-summary-config sections          # Mostrar orden de secciones
+session-summary-config sections "meta,duration,tools,cost"  # Salida mínima
+session-summary-config preview           # Salida demo con configuración actual
+session-summary-config install           # Instalar hooks en settings.json
+session-summary-config log 5             # Últimos 5 resúmenes de sesión
 ```
 
-**Requirements**:
-- `jq` (required for JSON parsing)
-- `ccusage` (optional, for accurate cost calculation)
-- `rtk` (optional, for token savings tracking)
+**Requisitos**:
+- `jq` (requerido para parseo de JSON)
+- `ccusage` (opcional, para cálculo preciso de costos)
+- `rtk` (opcional, para seguimiento de ahorro de tokens)
 
-**Screenshot** (real session output):
+**Captura de pantalla** (salida de sesión real):
 
 ![Session Summary v3](../../docs/images/session-summary-v3.png)
 
-**Example Output** (all sections enabled):
+**Ejemplo de Salida** (todas las secciones habilitadas):
 ```
 ═══ Session Summary ═══════════════════
 ID:       abc-123-def-456...
@@ -412,7 +412,7 @@ Turns: 12 (8 interactive · 4 auto) · Avg 6.7s/turn
 ═══════════════════════════════════════
 ```
 
-**Configuration**:
+**Configuración**:
 ```json
 {
   "hooks": {
@@ -426,76 +426,76 @@ Turns: 12 (8 interactive · 4 auto) · Avg 6.7s/turn
 }
 ```
 
-**Quick Install**: Plugin system (see above) or manual: `session-summary-config.sh install` (copies hooks + updates settings.json)
+**Instalación Rápida**: Sistema de plugins (ver arriba) o manual: `session-summary-config.sh install` (copia hooks + actualiza settings.json)
 
-**How it compares to tweakcc's `/cost` patch**:
+**Cómo se compara con el parche `/cost` de tweakcc**:
 
-[tweakcc](https://github.com/Piebald-AI/tweakcc) (1K+ stars) patches Claude Code's `cli.js` to re-enable `/cost` for Pro/Max subscribers. Different approach, different trade-offs:
+[tweakcc](https://github.com/Piebald-AI/tweakcc) (1K+ estrellas) parchea el `cli.js` de Claude Code para rehabilitar `/cost` para suscriptores Pro/Max. Enfoque diferente, compensaciones diferentes:
 
 | | tweakcc `/cost` | session-summary.sh |
 |---|---|---|
-| Approach | Patches Claude Code binary | Official hooks API (no modification) |
-| Survives CC updates | No (re-apply each update) | Yes |
-| Trigger | Manual (`/cost` command) | Automatic on session exit |
-| Metrics | Cost, duration, tokens, LOC | 15 sections (cost, tokens, tools, errors, files, features, git diff, LOC, cache, RTK, ratio...) |
-| History | No | JSONL log with all metrics |
-| Dependencies | Node.js | jq (bash native) |
+| Enfoque | Parchea el binario de Claude Code | API oficial de hooks (sin modificación) |
+| Sobrevive actualizaciones de CC | No (re-aplicar en cada actualización) | Sí |
+| Disparador | Manual (comando `/cost`) | Automático al salir de la sesión |
+| Métricas | Costo, duración, tokens, LOC | 15 secciones (costo, tokens, herramientas, errores, archivos, funcionalidades, git diff, LOC, caché, RTK, proporción...) |
+| Historial | No | Log JSONL con todas las métricas |
+| Dependencias | Node.js | jq (bash nativo) |
 
-tweakcc is a broader tool (themes, prompts, toolsets) — the `/cost` patch is one feature among many. This hook focuses specifically on session analytics with deeper metrics and zero modification of Claude Code internals.
+tweakcc es una herramienta más amplia (temas, prompts, toolsets) — el parche `/cost` es una funcionalidad entre muchas. Este hook se enfoca específicamente en analítica de sesiones con métricas más profundas y cero modificación de los internos de Claude Code.
 
 ### auto-format.sh / auto-format.ps1
 
-**Event**: `PostToolUse` (Edit, Write)
+**Evento**: `PostToolUse` (Edit, Write)
 
-Automatically format files after editing:
+Formatea automáticamente los archivos después de editarlos:
 
-| Extension | Formatter |
-|-----------|-----------|
+| Extensión | Formateador |
+|-----------|-------------|
 | `.ts`, `.tsx`, `.js`, `.jsx` | Prettier |
 | `.json`, `.css`, `.scss`, `.md` | Prettier |
 | `.prisma` | `prisma format` |
 | `.py` | Black / autopep8 |
 | `.go` | `go fmt` |
 
-**Silent Operation**: No output, failures ignored to avoid blocking Claude.
+**Operación Silenciosa**: Sin salida, los fallos se ignoran para evitar bloquear a Claude.
 
-**Requirements**: Install formatters in your project:
+**Requisitos**: Instala los formateadores en tu proyecto:
 ```bash
-# Node.js projects
+# Proyectos Node.js
 npm install -D prettier
 
-# Python projects
+# Proyectos Python
 pip install black
 
-# Go projects (built-in)
+# Proyectos Go (incluido)
 go fmt
 ```
 
 ### notification.sh
 
-**Event**: `Notification` (macOS only)
+**Evento**: `Notification` (solo macOS)
 
-Contextual sound alerts based on notification content:
+Alertas sonoras contextuales basadas en el contenido de la notificación:
 
-| Context | Sound | Triggered By |
-|---------|-------|--------------|
-| Success | Hero.aiff | "completed", "done", "success" |
+| Contexto | Sonido | Activado Por |
+|----------|--------|--------------|
+| Éxito | Hero.aiff | "completed", "done", "success" |
 | Error | Basso.aiff | "error", "failed", "problem" |
-| Waiting | Submarine.aiff | "waiting", "permission", "input" |
-| Warning | Sosumi.aiff | "warning", "attention", "alert" |
-| Default | Ping.aiff | Other notifications |
+| Esperando | Submarine.aiff | "waiting", "permission", "input" |
+| Advertencia | Sosumi.aiff | "warning", "attention", "alert" |
+| Por defecto | Ping.aiff | Otras notificaciones |
 
-**Features**:
-- Non-blocking (plays in background)
-- Native macOS notifications
-- Automatic context detection via keywords
-- Multi-language support (English/French)
+**Características**:
+- No bloqueante (se reproduce en segundo plano)
+- Notificaciones nativas de macOS
+- Detección automática de contexto mediante palabras clave
+- Soporte multiidioma (inglés/francés)
 
-**Requirements**: macOS with `afplay` and `osascript` (built-in)
+**Requisitos**: macOS con `afplay` y `osascript` (incluidos)
 
-## Configuration
+## Configuración
 
-Hooks are configured in `.claude/settings.json`:
+Los hooks se configuran en `.claude/settings.json`:
 
 ```json
 {
@@ -533,38 +533,38 @@ Hooks are configured in `.claude/settings.json`:
 }
 ```
 
-**Matcher Patterns**:
-- `".*"` - Match all tools
-- `"Bash"` - Match only Bash tool
-- `"Edit|Write"` - Match Edit OR Write tools
-- `"Bash|Edit|Write"` - Match multiple tools
+**Patrones de Matcher**:
+- `".*"` - Coincide con todas las herramientas
+- `"Bash"` - Coincide solo con la herramienta Bash
+- `"Edit|Write"` - Coincide con Edit O Write
+- `"Bash|Edit|Write"` - Coincide con múltiples herramientas
 
-## Creating Custom Hooks
+## Crear Hooks Personalizados
 
-### Basic Template
+### Plantilla Básica
 
 ```bash
 #!/bin/bash
-# Hook: [EventType] - Description
-# Exit 0 = success/allow, Exit 2 = block (PreToolUse only)
+# Hook: [EventType] - Descripción
+# Exit 0 = éxito/permitir, Exit 2 = bloquear (solo PreToolUse)
 
 set -e
 
-# Read JSON from stdin
+# Leer JSON desde stdin
 INPUT=$(cat)
 
-# Extract data
+# Extraer datos
 TOOL_NAME=$(echo "$INPUT" | jq -r '.tool_name // empty')
 TOOL_INPUT=$(echo "$INPUT" | jq -r '.tool_input // empty')
 
-# Your logic here...
+# Tu lógica aquí...
 
-# Return optional JSON
+# Retornar JSON opcional
 cat << EOF
 {
-  "systemMessage": "Message displayed to Claude",
+  "systemMessage": "Mensaje mostrado a Claude",
   "hookSpecificOutput": {
-    "additionalContext": "Extra context added"
+    "additionalContext": "Contexto adicional agregado"
   }
 }
 EOF
@@ -572,46 +572,46 @@ EOF
 exit 0
 ```
 
-### Environment Variables
+### Variables de Entorno
 
-Available in hook scripts:
+Disponibles en scripts de hooks:
 
-| Variable | Description |
+| Variable | Descripción |
 |----------|-------------|
-| `CLAUDE_PROJECT_DIR` | Current project path |
-| `CLAUDE_FILE_PATHS` | Files passed with `-f` flag |
-| `CLAUDE_TOOL_INPUT` | Tool input as JSON |
-| `HOME` | User home directory |
+| `CLAUDE_PROJECT_DIR` | Ruta del proyecto actual |
+| `CLAUDE_FILE_PATHS` | Archivos pasados con el flag `-f` |
+| `CLAUDE_TOOL_INPUT` | Entrada de herramienta como JSON |
+| `HOME` | Directorio home del usuario |
 
-### Best Practices
+### Buenas Prácticas
 
-1. **Short Timeout**: Max 5-10s to avoid blocking Claude
-2. **Fail Gracefully**: Use `|| true` for non-critical operations
-3. **Minimal Logging**: Avoid stdout except structured JSON
-4. **Require jq**: Parse JSON with `jq` for reliability
-5. **Test Thoroughly**: Test with various inputs before deploying
-6. **Document Behavior**: Clear comments on what hook does
-7. **Handle Errors**: Proper error messages for debugging
+1. **Timeout corto**: Máximo 5-10s para evitar bloquear a Claude
+2. **Falla graciosamente**: Usa `|| true` para operaciones no críticas
+3. **Registro mínimo**: Evita stdout excepto para JSON estructurado
+4. **Requiere jq**: Parsea JSON con `jq` para mayor confiabilidad
+5. **Prueba exhaustivamente**: Prueba con diversas entradas antes de desplegar
+6. **Documenta el comportamiento**: Comentarios claros sobre lo que hace el hook
+7. **Maneja errores**: Mensajes de error adecuados para depuración
 
-### Example: Git Context Enrichment
+### Ejemplo: Enriquecimiento de Contexto Git
 
-Create `git-context.sh` (UserPromptSubmit event):
+Crea `git-context.sh` (evento UserPromptSubmit):
 
 ```bash
 #!/bin/bash
-# Hook: UserPromptSubmit - Add Git context to prompts
+# Hook: UserPromptSubmit - Agregar contexto Git a los prompts
 
 set -e
 
 INPUT=$(cat)
 
-# Get Git information
+# Obtener información de Git
 BRANCH=$(git rev-parse --abbrev-ref HEAD 2>/dev/null || echo "unknown")
 LAST_COMMIT=$(git log -1 --oneline 2>/dev/null || echo "none")
 UNCOMMITTED=$(git status --short 2>/dev/null | wc -l | tr -d ' ')
 STAGED=$(git diff --cached --name-only 2>/dev/null | wc -l | tr -d ' ')
 
-# Return enriched context
+# Retornar contexto enriquecido
 cat << EOF
 {
   "systemMessage": "[Git] Branch: $BRANCH | Last: $LAST_COMMIT | Uncommitted: $UNCOMMITTED files | Staged: $STAGED files"
@@ -621,7 +621,7 @@ EOF
 exit 0
 ```
 
-Register in settings:
+Registrar en settings:
 ```json
 {
   "hooks": {
@@ -638,96 +638,96 @@ Register in settings:
 }
 ```
 
-## Installation
+## Instalación
 
-### Project-Level (Shared with Team)
+### A Nivel de Proyecto (Compartido con el Equipo)
 
-1. Create hooks directory:
+1. Crea el directorio de hooks:
 ```bash
 mkdir -p .claude/hooks
 ```
 
-2. Copy hook from examples:
+2. Copia el hook desde los ejemplos:
 ```bash
 cp /path/to/examples/hooks/bash/dangerous-actions-blocker.sh .claude/hooks/
 chmod +x .claude/hooks/*.sh
 ```
 
-3. Configure in `.claude/settings.json` (see Configuration section above)
+3. Configura en `.claude/settings.json` (consulta la sección de Configuración arriba)
 
-4. Commit to repository:
+4. Haz commit al repositorio:
 ```bash
 git add .claude/hooks/ .claude/settings.json
 git commit -m "Add Claude Code hooks"
 ```
 
-### Personal/Global (Your Machine Only)
+### Personal/Global (Solo en Tu Máquina)
 
-1. Create global hooks directory:
+1. Crea el directorio global de hooks:
 ```bash
 mkdir -p ~/.claude/hooks
 ```
 
-2. Copy hook:
+2. Copia el hook:
 ```bash
 cp /path/to/examples/hooks/bash/notification.sh ~/.claude/hooks/
 chmod +x ~/.claude/hooks/*.sh
 ```
 
-3. Configure in `~/.claude/settings.json`
+3. Configura en `~/.claude/settings.json`
 
-**Priority**: Project hooks override global hooks.
+**Prioridad**: Los hooks de proyecto sobrescriben los hooks globales.
 
-## Platform-Specific Notes
+## Notas Específicas por Plataforma
 
 ### macOS / Linux (Bash)
 
-- Use `.sh` extension
-- Requires `chmod +x` for execution
-- Path separator: `/`
-- Home directory: `~` or `$HOME`
+- Usa extensión `.sh`
+- Requiere `chmod +x` para ejecución
+- Separador de ruta: `/`
+- Directorio home: `~` o `$HOME`
 
 ### Windows (PowerShell)
 
-- Use `.ps1` extension
-- May require execution policy: `Set-ExecutionPolicy RemoteSigned`
-- Path separator: `\`
-- Home directory: `$env:USERPROFILE`
+- Usa extensión `.ps1`
+- Puede requerir política de ejecución: `Set-ExecutionPolicy RemoteSigned`
+- Separador de ruta: `\`
+- Directorio home: `$env:USERPROFILE`
 
-## Troubleshooting
+## Solución de Problemas
 
-### Hook Not Executing
+### El Hook No Se Ejecuta
 
-**Cause**: Not registered in settings.json or wrong path
+**Causa**: No está registrado en settings.json o la ruta es incorrecta
 
-**Fix**: Verify configuration and use absolute paths or `$CLAUDE_PROJECT_DIR`
+**Solución**: Verifica la configuración y usa rutas absolutas o `$CLAUDE_PROJECT_DIR`
 
-### Permission Denied
+### Permiso Denegado
 
-**Cause**: Hook not executable
+**Causa**: El hook no es ejecutable
 
-**Fix**:
+**Solución**:
 ```bash
 chmod +x .claude/hooks/*.sh
 ```
 
-### Hook Blocks Everything
+### El Hook Bloquea Todo
 
-**Cause**: Exit code 2 without conditions
+**Causa**: Código de salida 2 sin condiciones
 
-**Fix**: Check logic, ensure `exit 0` is default case
+**Solución**: Revisa la lógica, asegúrate de que `exit 0` sea el caso por defecto
 
-### Timeout Errors
+### Errores de Timeout
 
-**Cause**: Hook takes too long (>timeout value)
+**Causa**: El hook tarda demasiado (>valor de timeout)
 
-**Fix**: Optimize hook performance or increase timeout in settings
+**Solución**: Optimiza el rendimiento del hook o aumenta el timeout en settings
 
-### jq Not Found
+### jq No Encontrado
 
-**Cause**: `jq` not installed
+**Causa**: `jq` no está instalado
 
-**Fix**: Install jq:
+**Solución**: Instala jq:
 ```bash
 # macOS
 brew install jq
@@ -739,15 +739,15 @@ sudo apt-get install jq
 choco install jq
 ```
 
-## Advanced Examples
+## Ejemplos Avanzados
 
-### Activity Logger
+### Registrador de Actividad
 
-Log all Claude operations to JSONL file:
+Registra todas las operaciones de Claude en un archivo JSONL:
 
 ```bash
 #!/bin/bash
-# PostToolUse - Log all activities
+# PostToolUse - Registrar toda la actividad
 
 set -e
 
@@ -757,7 +757,7 @@ LOG_FILE="$HOME/.claude/logs/activity-$(date +%Y-%m-%d).jsonl"
 
 mkdir -p "$(dirname "$LOG_FILE")"
 
-# Create log entry
+# Crear entrada de log
 cat << EOF >> "$LOG_FILE"
 {"timestamp":"$(date -u +%Y-%m-%dT%H:%M:%SZ)","tool":"$TOOL","session":"$CLAUDE_SESSION_ID"}
 EOF
@@ -765,13 +765,13 @@ EOF
 exit 0
 ```
 
-### Database Migration Detector
+### Detector de Migraciones de Base de Datos
 
-Alert when migrations are created:
+Alerta cuando se crean migraciones:
 
 ```bash
 #!/bin/bash
-# PostToolUse - Detect database migrations
+# PostToolUse - Detectar migraciones de base de datos
 
 set -e
 
@@ -784,7 +784,7 @@ if [[ "$TOOL" == "Write" ]]; then
     if [[ "$FILE" == *"/migrations/"* ]]; then
         cat << EOF
 {
-  "systemMessage": "⚠️ Database migration created: $FILE\n\nReminder:\n1. Review migration carefully\n2. Test on dev database first\n3. Run 'prisma migrate deploy' after merge"
+  "systemMessage": "⚠️ Migración de base de datos creada: $FILE\n\nRecordatorio:\n1. Revisa la migración cuidadosamente\n2. Prueba primero en la base de datos de desarrollo\n3. Ejecuta 'prisma migrate deploy' después del merge"
 }
 EOF
     fi
@@ -793,21 +793,21 @@ fi
 exit 0
 ```
 
-## Security Considerations
+## Consideraciones de Seguridad
 
-1. **Never Store Secrets in Hooks**: Use environment variables
-2. **Validate Input**: Always sanitize data from stdin
-3. **Limit Hook Scope**: Use specific matchers, not `".*"`
-4. **Review Blocked Operations**: Log when hooks block actions
-5. **Test in Isolation**: Test hooks outside Claude first
-6. **Version Control**: Commit hooks to repository for team sharing
+1. **Nunca Almacenes Secretos en Hooks**: Usa variables de entorno
+2. **Valida la Entrada**: Siempre sanitiza los datos de stdin
+3. **Limita el Alcance del Hook**: Usa matchers específicos, no `".*"`
+4. **Revisa las Operaciones Bloqueadas**: Registra cuando los hooks bloquean acciones
+5. **Prueba en Aislamiento**: Prueba los hooks fuera de Claude primero
+6. **Control de Versiones**: Haz commit de los hooks al repositorio para compartir con el equipo
 
-## Resources
+## Recursos
 
-- [Main Guide - Section 7: Hooks](../../guide/ultimate-guide.md#7-hooks)
-- [Claude Code Documentation](https://docs.anthropic.com/en/docs/claude-code)
-- [Hook Event Reference](../../guide/ultimate-guide.md#71-hook-events)
+- [Guía Principal - Sección 7: Hooks](../../guide/ultimate-guide.md#7-hooks)
+- [Documentación de Claude Code](https://docs.anthropic.com/en/docs/claude-code)
+- [Referencia de Eventos de Hook](../../guide/ultimate-guide.md#71-hook-events)
 
 ---
 
-*See the [main guide](../../guide/ultimate-guide.md) for detailed explanations and advanced patterns.*
+*Consulta la [guía principal](../../guide/ultimate-guide.md) para explicaciones detalladas y patrones avanzados.*

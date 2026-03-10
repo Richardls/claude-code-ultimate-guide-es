@@ -1,51 +1,51 @@
 ---
-title: "Iterative Refinement"
-description: "Prompt, observe, and reprompt until satisfied — the core loop of AI-assisted development"
+title: "Refinamiento Iterativo"
+description: "Indica, observa y vuelve a indicar hasta estar satisfecho — el ciclo central del desarrollo asistido por IA"
 tags: [workflow, guide, design-patterns]
 ---
 
-# Iterative Refinement
+# Refinamiento Iterativo
 
-> **Confidence**: Tier 2 — Validated pattern observed across many Claude Code users.
+> **Confianza**: Nivel 2 — Patrón validado observado en muchos usuarios de Claude Code.
 
-Prompt, observe, reprompt until satisfied. The core loop of effective AI-assisted development.
+Indica, observa, vuelve a indicar hasta estar satisfecho. El ciclo central del desarrollo efectivo asistido por IA.
 
 ---
 
-## Table of Contents
+## Tabla de Contenidos
 
 1. [TL;DR](#tldr)
-2. [The Loop](#the-loop)
-3. [Feedback Patterns](#feedback-patterns)
-4. [Autonomous Loops](#autonomous-loops)
-5. [Integration with Claude Code](#integration-with-claude-code)
-6. [Script Generation Workflow](#script-generation-workflow)
-7. [Iteration Strategies](#iteration-strategies)
-8. [Anti-Patterns](#anti-patterns)
-9. [Community Patterns & Known Limitations](#community-patterns--known-limitations)
-10. [See Also](#see-also)
+2. [El Ciclo](#el-ciclo)
+3. [Patrones de Feedback](#patrones-de-feedback)
+4. [Ciclos Autónomos](#ciclos-autónomos)
+5. [Integración con Claude Code](#integración-con-claude-code)
+6. [Flujo de Trabajo de Generación de Scripts](#flujo-de-trabajo-de-generación-de-scripts)
+7. [Estrategias de Iteración](#estrategias-de-iteración)
+8. [Anti-Patrones](#anti-patrones)
+9. [Patrones de la Comunidad y Limitaciones Conocidas](#patrones-de-la-comunidad-y-limitaciones-conocidas)
+10. [Ver También](#ver-también)
 
 ---
 
 ## TL;DR
 
 ```
-1. Initial prompt with clear goal
-2. Claude produces output
-3. Evaluate against criteria
-4. Specific feedback: "Change X because Y"
-5. Repeat until done
+1. Prompt inicial con objetivo claro
+2. Claude produce la salida
+3. Evalúa contra los criterios
+4. Feedback específico: "Cambia X porque Y"
+5. Repite hasta terminar
 ```
 
-Key insight: **Specific feedback > vague feedback**
+Insight clave: **Feedback específico > feedback vago**
 
 ---
 
-## The Loop
+## El Ciclo
 
-### Step 1: Initial Prompt
+### Paso 1: Prompt Inicial
 
-Start with clear intent and constraints:
+Comienza con intención y restricciones claras:
 
 ```
 Create a React component for a user profile card.
@@ -55,17 +55,17 @@ Create a React component for a user profile card.
 - Mobile-responsive
 ```
 
-### Step 2: Evaluate Output
+### Paso 2: Evalúa la Salida
 
-Claude produces code. Evaluate:
-- Does it meet requirements?
-- What's missing?
-- What's wrong?
-- What could be better?
+Claude produce código. Evalúa:
+- ¿Cumple con los requisitos?
+- ¿Qué falta?
+- ¿Qué está mal?
+- ¿Qué podría ser mejor?
 
-### Step 3: Specific Feedback
+### Paso 3: Feedback Específico
 
-Provide targeted corrections:
+Proporciona correcciones dirigidas:
 
 ```
 Good start. Changes needed:
@@ -74,9 +74,9 @@ Good start. Changes needed:
 3. Bio should truncate after 3 lines with "Show more"
 ```
 
-### Step 4: Repeat
+### Paso 4: Repite
 
-Continue until satisfied:
+Continúa hasta estar satisfecho:
 
 ```
 Better. One more thing:
@@ -85,35 +85,35 @@ Better. One more thing:
 
 ---
 
-## Feedback Patterns
+## Patrones de Feedback
 
-### Effective Feedback
+### Feedback Efectivo
 
-| Pattern | Example |
-|---------|---------|
-| **Specific location** | "Line 23: change `===` to `==`" |
-| **Clear action** | "Add error boundary around the form" |
-| **Reason given** | "Remove the console.log because it leaks user data" |
-| **Priority marked** | "Critical: fix the SQL injection. Nice-to-have: add pagination." |
+| Patrón | Ejemplo |
+|--------|---------|
+| **Ubicación específica** | "Línea 23: cambia `===` a `==`" |
+| **Acción clara** | "Agrega error boundary alrededor del formulario" |
+| **Razón dada** | "Elimina el console.log porque filtra datos del usuario" |
+| **Prioridad marcada** | "Crítico: corrige la inyección SQL. Deseable: agrega paginación." |
 
-### Ineffective Feedback
+### Feedback Inefectivo
 
-| Anti-Pattern | Why It Fails | Better Alternative |
-|--------------|--------------|-------------------|
-| "Make it better" | No direction | "Improve readability by extracting the validation logic" |
-| "This is wrong" | No specifics | "The date format should be ISO 8601, not Unix timestamp" |
-| "I don't like it" | Subjective | "Use functional components instead of class components" |
-| "Fix the bugs" | Too vague | "Fix: 1) null check on line 12, 2) off-by-one in loop" |
+| Anti-Patrón | Por Qué Falla | Mejor Alternativa |
+|-------------|---------------|-------------------|
+| "Hazlo mejor" | Sin dirección | "Mejora la legibilidad extrayendo la lógica de validación" |
+| "Esto está mal" | Sin detalles | "El formato de fecha debería ser ISO 8601, no Unix timestamp" |
+| "No me gusta" | Subjetivo | "Usa componentes funcionales en lugar de componentes de clase" |
+| "Corrige los bugs" | Muy vago | "Corrige: 1) null check en línea 12, 2) error off-by-one en el loop" |
 
 ---
 
-## Autonomous Loops
+## Ciclos Autónomos
 
-Claude can self-iterate with clear completion criteria.
+Claude puede auto-iterar con criterios de finalización claros.
 
-### The Ralph Wiggum Pattern
+### El Patrón Ralph Wiggum
 
-Named after the self-improvement loop pattern:
+Nombrado en honor al patrón de ciclo de auto-mejora:
 
 ```
 Keep improving the code quality until:
@@ -125,7 +125,7 @@ After each iteration, run the checks and fix any issues.
 Stop when all criteria are met.
 ```
 
-### Completion Criteria Examples
+### Ejemplos de Criterios de Finalización
 
 ```
 Iterate until:
@@ -135,9 +135,9 @@ Iterate until:
 - Bundle size < 200KB
 ```
 
-### Iteration Limits
+### Límites de Iteración
 
-Always set limits to prevent infinite loops:
+Siempre establece límites para prevenir ciclos infinitos:
 
 ```
 Improve the algorithm performance.
@@ -147,27 +147,27 @@ Stop early if improvement < 5% between iterations.
 
 ---
 
-## Integration with Claude Code
+## Integración con Claude Code
 
-### With Task Tool
+### Con Task Tool
 
-Track refinement iterations using `TaskCreate` and `TaskUpdate`:
+Rastrea las iteraciones de refinamiento usando `TaskCreate` y `TaskUpdate`:
 
 ```
 TaskCreate: "Implement initial version"
 TaskCreate: "Fix: handle empty arrays"
 TaskCreate: "Fix: add input validation"
 TaskCreate: "Optimization: memoize expensive calculations"
-# Mark completed as you progress with TaskUpdate
+# Marca como completadas a medida que avanzas con TaskUpdate
 ```
 
-### With Hooks
+### Con Hooks
 
-Auto-validate after each change using Claude Code hooks (configured via `/hooks` command or `settings.json`). For example, a `PostToolUse` hook on the `Edit` tool can run linting and tests automatically. Claude sees failures and can self-correct.
+Auto-valida después de cada cambio usando hooks de Claude Code (configurados vía el comando `/hooks` o `settings.json`). Por ejemplo, un hook `PostToolUse` en la herramienta `Edit` puede ejecutar linting y tests automáticamente. Claude ve los fallos y puede auto-corregirse.
 
-### With /compact
+### Con /compact
 
-When context grows during iterations:
+Cuando el contexto crece durante las iteraciones:
 
 ```
 /compact
@@ -178,7 +178,7 @@ We've made good progress, focus on the remaining issues.
 
 ### Checkpointing
 
-After significant progress:
+Después de un progreso significativo:
 
 ```
 Good progress. Let's checkpoint:
@@ -189,84 +189,84 @@ Good progress. Let's checkpoint:
 
 ---
 
-## Script Generation Workflow
+## Flujo de Trabajo de Generación de Scripts
 
-Script and automation generation delivers the highest ROI for iterative refinement—70-90% time savings in practitioner reports. Scripts are self-contained, testable in isolation, and yield immediate value.
+La generación de scripts y automatización ofrece el mayor ROI para el refinamiento iterativo — 70-90% de ahorro de tiempo según reportes de practicantes. Los scripts son autocontenidos, testeables en aislamiento y producen valor inmediato.
 
-### The 3-7 Iteration Pattern
+### El Patrón de 3-7 Iteraciones
 
-Most production-ready scripts emerge after 3-7 iterations:
+La mayoría de los scripts listos para producción emergen después de 3-7 iteraciones:
 
-| Iteration | Focus | Prompt Pattern |
-|-----------|-------|----------------|
-| 1 | Basic functionality | "Create a script that [goal]" |
-| 2-3 | Constraints + edge cases | "Add [constraint]. Handle [edge case]." |
-| 4-5 | Hardening | "Add error handling, logging, input validation" |
-| 6-7 | Polish | "Optimize for [metric]. Add usage docs." |
+| Iteración | Enfoque | Patrón de Prompt |
+|-----------|---------|------------------|
+| 1 | Funcionalidad básica | "Crea un script que [objetivo]" |
+| 2-3 | Restricciones + casos límite | "Agrega [restricción]. Maneja [caso límite]." |
+| 4-5 | Endurecimiento | "Agrega manejo de errores, logging, validación de entrada" |
+| 6-7 | Pulido | "Optimiza para [métrica]. Agrega documentación de uso." |
 
-### Example: Kubernetes Pod Manager (PowerShell)
+### Ejemplo: Administrador de Pods de Kubernetes (PowerShell)
 
-**Iteration 1 — Basic**
+**Iteración 1 — Básica**
 ```
 Create a PowerShell function to list pods in a Kubernetes namespace.
 ```
 
-**Iteration 2 — Add filtering**
+**Iteración 2 — Agregar filtrado**
 ```
 Add: filter by label selector and pod status.
 Show: pod name, status, age, restarts.
 ```
 
-**Iteration 3 — Add actions**
+**Iteración 3 — Agregar acciones**
 ```
 Add: ability to delete pods matching filter.
 Require: confirmation before deletion.
 ```
 
-**Iteration 4 — Error handling**
+**Iteración 4 — Manejo de errores**
 ```
 Handle: kubectl not found, invalid namespace, permission denied.
 Add: verbose logging with -Verbose flag.
 ```
 
-**Iteration 5 — Production ready**
+**Iteración 5 — Listo para producción**
 ```
 Add: dry-run mode, output to JSON for piping, help documentation.
 Ensure: works on Windows, Linux, macOS.
 ```
 
-### Common Pitfalls
+### Errores Comunes
 
-| Pitfall | Example | Mitigation |
-|---------|---------|------------|
-| Hallucinated commands | `apt-get` on macOS | Specify OS: "Ubuntu 22.04 only" |
-| Security gaps | No input validation | Always request: "validate all user inputs" |
-| Over-engineering | Adds unnecessary libs | Request: "minimal dependencies, stdlib preferred" |
-| Context drift | Forgets requirements after iteration 5 | Checkpoint prompt: "Recap current requirements before next change" |
-| Platform assumptions | Assumes bash features in sh | Specify: "POSIX-compliant" or "bash 4+" |
+| Error | Ejemplo | Mitigación |
+|-------|---------|------------|
+| Comandos alucinados | `apt-get` en macOS | Especifica el SO: "Solo Ubuntu 22.04" |
+| Brechas de seguridad | Sin validación de entrada | Siempre solicita: "valida todas las entradas del usuario" |
+| Sobre-ingeniería | Agrega librerías innecesarias | Solicita: "dependencias mínimas, preferir stdlib" |
+| Deriva de contexto | Olvida requisitos después de la iteración 5 | Prompt de checkpoint: "Recapitula los requisitos actuales antes del siguiente cambio" |
+| Suposiciones de plataforma | Asume características de bash en sh | Especifica: "compatible con POSIX" o "bash 4+" |
 
-### Script Iteration Template
+### Template de Iteración de Scripts
 
 ```
-Current script: [paste or reference]
+Current script: [pega o referencia]
 
-Iteration goal: [specific improvement]
+Iteration goal: [mejora específica]
 
 Constraints:
-- Must preserve: [existing behavior to keep]
-- Must not: [things to avoid]
-- Target environment: [OS, shell, runtime]
+- Must preserve: [comportamiento existente a mantener]
+- Must not: [cosas a evitar]
+- Target environment: [SO, shell, runtime]
 
-Success criteria: [how to verify this iteration works]
+Success criteria: [cómo verificar que esta iteración funciona]
 ```
 
 ---
 
-## Iteration Strategies
+## Estrategias de Iteración
 
-### Breadth-First
+### Primero en Amplitud
 
-Fix all issues at same level before going deeper:
+Corrige todos los problemas del mismo nivel antes de profundizar:
 
 ```
 First pass: Fix all type errors
@@ -275,9 +275,9 @@ Third pass: Improve test coverage
 Fourth pass: Optimize performance
 ```
 
-### Depth-First
+### Primero en Profundidad
 
-Complete one area fully before moving on:
+Completa un área totalmente antes de pasar a la siguiente:
 
 ```
 1. Perfect the authentication flow (all aspects)
@@ -285,9 +285,9 @@ Complete one area fully before moving on:
 3. Then move to settings
 ```
 
-### Priority-Based
+### Basado en Prioridad
 
-Address by importance:
+Aborda por importancia:
 
 ```
 Iterate in this order:
@@ -299,27 +299,27 @@ Iterate in this order:
 
 ---
 
-## Anti-Patterns
+## Anti-Patrones
 
-### Moving Target
+### Objetivo Cambiante
 
 ```
-# Wrong
+# Incorrecto
 "Actually, let's change the approach entirely..."
-(Repeated 5 times)
+(Repetido 5 veces)
 
-# Right
+# Correcto
 Commit to an approach, iterate within it.
 If approach is wrong, explicitly restart.
 ```
 
-### Perfectionism Loop
+### Ciclo de Perfeccionismo
 
 ```
-# Wrong
+# Incorrecto
 Keep improving forever
 
-# Right
+# Correcto
 Set clear "good enough" criteria:
 - Tests pass
 - Handles main use cases
@@ -327,13 +327,13 @@ Set clear "good enough" criteria:
 → Ship it, improve later
 ```
 
-### Lost Context
+### Contexto Perdido
 
 ```
-# Wrong
+# Incorrecto
 After 50 iterations, forget what the goal was
 
-# Right
+# Correcto
 Periodically restate the goal:
 "Reminder: we're building a rate limiter.
 Current state: basic implementation works.
@@ -342,29 +342,30 @@ Next: add Redis backend."
 
 ---
 
-## Review Auto-Correction Loop
+## Ciclo de Auto-Corrección en Revisiones
 
-Specialized iterative pattern for code review where Claude reviews → fixes → re-reviews until convergence.
+Patrón iterativo especializado para revisión de código donde Claude revisa → corrige → re-revisa hasta convergencia.
 
-### Pattern
+### Patrón
 
 ```
 ┌─────────────────────────────────────────┐
-│   Review Auto-Correction Loop           │
+│   Ciclo de Auto-Corrección en           │
+│   Revisiones                            │
 │                                          │
-│   Review (identify issues)               │
+│   Revisar (identificar problemas)        │
 │        ↓                                 │
-│   Fix (apply corrections)                │
+│   Corregir (aplicar correcciones)        │
 │        ↓                                 │
-│   Re-Review (verify fixes)               │
+│   Re-Revisar (verificar correcciones)    │
 │        ↓                                 │
-│   Converge (minimal changes) → Done      │
+│   Converger (cambios mínimos) → Listo    │
 │        ↑                                 │
-│        └──── Repeat (max iterations)     │
+│        └──── Repetir (máx iteraciones)   │
 └─────────────────────────────────────────┘
 ```
 
-### Prompt Template
+### Template de Prompt
 
 ```
 Review this PR with auto-correction:
@@ -379,125 +380,125 @@ Max iterations: 3
 Stop early if iteration produces <5 lines changed
 ```
 
-### Safeguards
+### Salvaguardas
 
-| Safeguard | Purpose | Implementation |
-|-----------|---------|----------------|
-| **Max iterations** | Prevent infinite loops | Hard limit: 3 iterations |
-| **Quality gates** | Ensure fixes are valid | Run `tsc && lint` before each iteration |
-| **Protected files** | Prevent risky changes | Skip auto-fix for: package.json, migrations, .env |
-| **Change threshold** | Stop when converged | Exit if iteration changes <5 lines |
-| **Rollback capability** | Recover from bad fixes | Git commit before each iteration |
+| Salvaguarda | Propósito | Implementación |
+|-------------|-----------|----------------|
+| **Máx iteraciones** | Prevenir ciclos infinitos | Límite duro: 3 iteraciones |
+| **Puertas de calidad** | Asegurar que las correcciones son válidas | Ejecutar `tsc && lint` antes de cada iteración |
+| **Archivos protegidos** | Prevenir cambios riesgosos | Omitir auto-corrección para: package.json, migrations, .env |
+| **Umbral de cambios** | Detenerse cuando converge | Salir si la iteración cambia <5 líneas |
+| **Capacidad de rollback** | Recuperarse de malas correcciones | Commit git antes de cada iteración |
 
-### Example Session
+### Ejemplo de Sesión
 
-**Iteration 1: Initial Review**
+**Iteración 1: Revisión Inicial**
 ```
-Claude: Found 8 issues:
-- 🔴 3 Must Fix (SQL injection, empty catch, missing auth)
-- 🟡 4 Should Fix (DRY violations, N+1 query)
-- 🟢 1 Can Skip (naming style)
-```
-
-**Iteration 2: Fix Must Fix + Re-Review**
-```
-Claude: Fixed 3 Must Fix issues.
-Re-review: All 🔴 resolved. No new issues introduced.
-Remaining: 4 🟡 Should Fix, 1 🟢 Can Skip
+Claude: Encontró 8 problemas:
+- 🔴 3 Must Fix (inyección SQL, catch vacío, auth faltante)
+- 🟡 4 Should Fix (violaciones DRY, consulta N+1)
+- 🟢 1 Can Skip (estilo de nombres)
 ```
 
-**Iteration 3: Fix Should Fix + Re-Review**
+**Iteración 2: Corregir Must Fix + Re-Revisar**
 ```
-Claude: Fixed 4 Should Fix issues.
-Re-review: All 🟡 resolved. No new issues.
-Remaining: 1 🟢 Can Skip (optional improvement)
-```
-
-**Convergence**
-```
-Claude: Converged. Only optional improvements remain.
-Changes this iteration: 2 lines (below threshold).
-Review complete. ✅
+Claude: Corrigió 3 problemas Must Fix.
+Re-revisión: Todos los 🔴 resueltos. No se introdujeron nuevos problemas.
+Restante: 4 🟡 Should Fix, 1 🟢 Can Skip
 ```
 
-### Comparison: One-Pass vs Convergence Loop
+**Iteración 3: Corregir Should Fix + Re-Revisar**
+```
+Claude: Corrigió 4 problemas Should Fix.
+Re-revisión: Todos los 🟡 resueltos. Sin nuevos problemas.
+Restante: 1 🟢 Can Skip (mejora opcional)
+```
 
-| Aspect | One-Pass Review | Convergence Loop |
-|--------|-----------------|------------------|
-| **Detection** | Find all issues once | Find issues → fix → verify → repeat |
-| **Follow-up awareness** | Check git log for "Co-Authored-By: Claude" | Each iteration is aware of previous |
-| **False positives** | Can suggest fixes for already-fixed code | Re-review catches this |
-| **Confidence** | Single validation | Multiple validation passes |
-| **Time cost** | Fastest (1 review) | Slower (3+ reviews) |
-| **Quality** | Good for experienced devs | Better for critical code |
+**Convergencia**
+```
+Claude: Convergió. Solo quedan mejoras opcionales.
+Cambios en esta iteración: 2 líneas (debajo del umbral).
+Revisión completa. ✅
+```
 
-**When to use**:
-- **One-pass**: Simple PRs, experienced team, time-sensitive
-- **Convergence loop**: Security-critical code, junior team, high-stakes production
+### Comparación: Una Pasada vs Ciclo de Convergencia
 
-### Integration with Multi-Agent Review
+| Aspecto | Revisión de Una Pasada | Ciclo de Convergencia |
+|---------|------------------------|----------------------|
+| **Detección** | Encuentra todos los problemas una vez | Encuentra problemas → corrige → verifica → repite |
+| **Conciencia de seguimiento** | Verifica git log buscando "Co-Authored-By: Claude" | Cada iteración es consciente de la anterior |
+| **Falsos positivos** | Puede sugerir correcciones para código ya corregido | La re-revisión lo detecta |
+| **Confianza** | Validación única | Múltiples pasadas de validación |
+| **Costo de tiempo** | Más rápido (1 revisión) | Más lento (3+ revisiones) |
+| **Calidad** | Bueno para devs experimentados | Mejor para código crítico |
 
-Combine convergence loop with multi-agent review for maximum quality:
+**Cuándo usar**:
+- **Una pasada**: PRs simples, equipo experimentado, tiempo limitado
+- **Ciclo de convergencia**: Código crítico de seguridad, equipo junior, producción de alto riesgo
+
+### Integración con Revisión Multi-Agente
+
+Combina el ciclo de convergencia con revisión multi-agente para máxima calidad:
 
 ```
-Each iteration:
+Cada iteración:
 ├─ Agent 1: Consistency Auditor
 ├─ Agent 2: SOLID Principles Analyst
 └─ Agent 3: Defensive Code Auditor
      ↓
-  Fix issues
+  Corregir problemas
      ↓
-  Re-run 3 agents
+  Re-ejecutar 3 agentes
      ↓
-  Verify fixes + check for new issues
+  Verificar correcciones + buscar nuevos problemas
      ↓
-  Repeat until convergence
+  Repetir hasta convergencia
 ```
 
-### Convergence Criteria
+### Criterios de Convergencia
 
-Stop iterating when ANY of these is true:
+Deja de iterar cuando CUALQUIERA de estos sea verdadero:
 
-1. **No issues remaining** (ideal outcome)
-2. **Max iterations reached** (3 iterations default)
-3. **Change threshold** (iteration changed <5 lines)
-4. **Quality gate failure** (tsc/lint fails after fix)
-5. **Manual stop** (user requests halt)
+1. **No quedan problemas** (resultado ideal)
+2. **Máximo de iteraciones alcanzado** (3 iteraciones por defecto)
+3. **Umbral de cambios** (la iteración cambió <5 líneas)
+4. **Fallo en puerta de calidad** (tsc/lint falla después de la corrección)
+5. **Detención manual** (el usuario solicita parar)
 
-### Anti-Patterns in Review Loops
+### Anti-Patrones en Ciclos de Revisión
 
-| Anti-Pattern | Problem | Solution |
-|--------------|---------|----------|
-| **Infinite loop** | No convergence criteria | Set max iterations + change threshold |
-| **Scope creep** | Each iteration adds new requirements | Lock scope before starting loop |
-| **Breaking fixes** | Fix introduces new bugs | Re-review after each fix + quality gates |
-| **Protected file changes** | Modifies package.json, migrations | Explicit skip list for protected files |
-| **Context loss** | Forgets original issues after iteration 3 | Maintain issue tracker across iterations |
+| Anti-Patrón | Problema | Solución |
+|-------------|----------|----------|
+| **Ciclo infinito** | Sin criterios de convergencia | Establecer máx iteraciones + umbral de cambios |
+| **Alcance creciente** | Cada iteración agrega nuevos requisitos | Bloquear el alcance antes de iniciar el ciclo |
+| **Correcciones que rompen** | La corrección introduce nuevos bugs | Re-revisar después de cada corrección + puertas de calidad |
+| **Cambios en archivos protegidos** | Modifica package.json, migrations | Lista explícita de omisión para archivos protegidos |
+| **Pérdida de contexto** | Olvida los problemas originales después de la iteración 3 | Mantener un rastreador de problemas a través de las iteraciones |
 
 ---
 
-## Example Session
+## Ejemplo de Sesión
 
-### Initial Request
+### Solicitud Inicial
 ```
 Create a debounce function in TypeScript.
 ```
 
-### Iteration 1
+### Iteración 1
 ```
 Looks good. Add:
 - Generic type support for any function signature
 - Option to execute on leading edge
 ```
 
-### Iteration 2
+### Iteración 2
 ```
 Better. Issues:
 - The return type should preserve the original function's return type
 - Add cancellation support
 ```
 
-### Iteration 3
+### Iteración 3
 ```
 Almost there. Final polish:
 - Add JSDoc comments
@@ -505,30 +506,30 @@ Almost there. Final polish:
 - Add unit tests
 ```
 
-### Completion
+### Completado
 ```
 Perfect. Commit this as "feat: add debounce utility with full TypeScript support"
 ```
 
 ---
 
-## Community Patterns & Known Limitations
+## Patrones de la Comunidad y Limitaciones Conocidas
 
-The community has built several patterns on top of Claude Code's iterative loop. Some solve real pain points, others expose current limitations worth knowing about.
+La comunidad ha construido varios patrones sobre el ciclo iterativo de Claude Code. Algunos resuelven puntos de dolor reales, otros exponen limitaciones actuales que vale la pena conocer.
 
-### Ralph Loop (Test-Driven Autonomous Iteration)
+### Ralph Loop (Iteración Autónoma Guiada por Tests)
 
-Source: nathanonn.com, February 2026.
+Fuente: nathanonn.com, Febrero 2026.
 
-The Ralph Loop constrains autonomous iteration to one test case per cycle instead of running the full suite every time. This keeps each cycle focused and prevents the agent from chasing multiple failures at once.
+El Ralph Loop restringe la iteración autónoma a un caso de prueba por ciclo en lugar de ejecutar toda la suite cada vez. Esto mantiene cada ciclo enfocado y evita que el agente persiga múltiples fallos a la vez.
 
-How it works:
+Cómo funciona:
 
-1. Pick one failing test case
-2. Fix it, verify it passes
-3. Save progress to a JSON state file
-4. Move to the next failing test case
-5. After 3 failed attempts on the same case, mark it as `known_issue` and skip it
+1. Elige un caso de prueba que falla
+2. Corrígelo, verifica que pasa
+3. Guarda el progreso en un archivo de estado JSON
+4. Pasa al siguiente caso de prueba que falla
+5. Después de 3 intentos fallidos en el mismo caso, márcalo como `known_issue` y omítelo
 
 ```json
 {
@@ -539,38 +540,38 @@ How it works:
 }
 ```
 
-The state file is the key innovation here. It survives context resets, `/compact` operations, and even full session restarts. The agent reads the file at the start of each cycle to know exactly where it left off, which cases are done, and which ones to skip.
+El archivo de estado es la innovación clave aquí. Sobrevive a resets de contexto, operaciones `/compact`, e incluso reinicios completos de sesión. El agente lee el archivo al inicio de cada ciclo para saber exactamente dónde quedó, qué casos están completos y cuáles omitir.
 
-The 3-attempt limit prevents the infinite loop trap that plagues naive autonomous loops. Rather than burning tokens on a stubborn test case, the agent moves forward and flags the issue for human review later.
+El límite de 3 intentos previene la trampa de ciclo infinito que afecta a los ciclos autónomos ingenuos. En lugar de quemar tokens en un caso de prueba terco, el agente avanza y señala el problema para revisión humana posterior.
 
-### Auto-Continue Skill
+### Skill Auto-Continue
 
-Source: mcpmarket.com.
+Fuente: mcpmarket.com.
 
-A confidence-based continuation system that decides whether the agent should keep going or stop for human input. Instead of a fixed iteration count, it evaluates the situation after each cycle:
+Un sistema de continuación basado en confianza que decide si el agente debería seguir o detenerse para recibir input humano. En lugar de un conteo fijo de iteraciones, evalúa la situación después de cada ciclo:
 
-**Auto-continues when**:
-- Tests pass
-- Build succeeds
-- No new error types detected
-- Confidence score remains above threshold
+**Auto-continúa cuando**:
+- Los tests pasan
+- El build tiene éxito
+- No se detectan nuevos tipos de error
+- La puntuación de confianza se mantiene sobre el umbral
 
-**Stops for human input when**:
-- Confidence drops below threshold
-- A new category of error appears (not just a new instance of a known error)
-- Build or type-check fails in a way the agent hasn't seen before
+**Se detiene para input humano cuando**:
+- La confianza cae por debajo del umbral
+- Aparece una nueva categoría de error (no solo una nueva instancia de un error conocido)
+- El build o el type-check falla de una manera que el agente no ha visto antes
 
-This pairs well with Claude Code's Stop hooks. The skill can trigger post-task verification and decide whether to resume based on the results.
+Esto se complementa bien con los hooks Stop de Claude Code. El skill puede activar verificación post-tarea y decidir si reanudar basándose en los resultados.
 
-### Stop Hooks for Automatic Verification
+### Stop Hooks para Verificación Automática
 
-A pattern that turns Claude Code's hook system into an automatic quality gate between iterations:
+Un patrón que convierte el sistema de hooks de Claude Code en una puerta de calidad automática entre iteraciones:
 
-1. Claude finishes a task (or an iteration)
-2. A `PostToolUse` hook on `TodoWrite` triggers a verification script
-3. The script runs type-check, lint, and tests
-4. Errors get piped back to Claude automatically
-5. Claude fixes the issues without human intervention
+1. Claude termina una tarea (o una iteración)
+2. Un hook `PostToolUse` en `TodoWrite` activa un script de verificación
+3. El script ejecuta type-check, lint y tests
+4. Los errores se canalizan de vuelta a Claude automáticamente
+5. Claude corrige los problemas sin intervención humana
 
 ```json
 {
@@ -585,28 +586,28 @@ A pattern that turns Claude Code's hook system into an automatic quality gate be
 }
 ```
 
-The hook fires every time Claude marks a task as done. If the verification catches something, Claude sees the output and can self-correct before moving to the next task.
+El hook se activa cada vez que Claude marca una tarea como completada. Si la verificación detecta algo, Claude ve la salida y puede auto-corregirse antes de pasar a la siguiente tarea.
 
-### Escalation Strategy
+### Estrategia de Escalación
 
-What to do when 3 iterations fail on the same problem. Instead of looping forever or giving up, follow a structured escalation path:
+Qué hacer cuando 3 iteraciones fallan en el mismo problema. En lugar de iterar infinitamente o rendirse, sigue una ruta de escalación estructurada:
 
-1. **Decompose**: Break the failing task into 2-3 smaller sub-tasks that can be tackled independently
-2. **Collect context**: Dump all error messages, stack traces, and attempted fixes into a structured file
-3. **Model escalation**: If using Sonnet, retry the specific failing case with Opus for deeper reasoning
-4. **Human escalation**: If the model upgrade doesn't help, create a GitHub issue with the full error context and mark the task as `known_issue`
+1. **Descomponer**: Divide la tarea que falla en 2-3 sub-tareas más pequeñas que se puedan abordar independientemente
+2. **Recopilar contexto**: Vuelca todos los mensajes de error, stack traces e intentos de corrección en un archivo estructurado
+3. **Escalación de modelo**: Si usas Sonnet, reintenta el caso específico que falla con Opus para razonamiento más profundo
+4. **Escalación humana**: Si la mejora de modelo no ayuda, crea un issue en GitHub con el contexto completo del error y marca la tarea como `known_issue`
 
 ```bash
-# Escalation in practice
+# Escalación en la práctica
 if [ "$ATTEMPT_COUNT" -ge 3 ]; then
-    # Collect context
+    # Recopilar contexto
     cat errors.log attempts.log > escalation-context.md
 
-    # Try with Opus
+    # Intentar con Opus
     claude --model claude-opus-4-6 \
         "Fix this failing test. Context: $(cat escalation-context.md)"
 
-    # If still failing, create issue
+    # Si sigue fallando, crear issue
     if [ $? -ne 0 ]; then
         gh issue create \
             --title "Auto-escalation: $TEST_NAME fails after 3 attempts" \
@@ -616,23 +617,23 @@ if [ "$ATTEMPT_COUNT" -ge 3 ]; then
 fi
 ```
 
-The goal is never to silently drop work. Every failure either gets resolved, escalated, or explicitly tracked.
+El objetivo es nunca descartar trabajo silenciosamente. Cada fallo se resuelve, se escala o se rastrea explícitamente.
 
-### Known Limitations
+### Limitaciones Conocidas
 
-Being honest about what doesn't work yet, so you don't waste time reinventing solutions that don't exist.
+Siendo honestos sobre lo que aún no funciona, para que no pierdas tiempo reinventando soluciones que no existen.
 
-**No built-in retry/verify/resume** (GitHub issue #28489): Headless automation in Claude Code lacks native support for retry logic, verification gates, and session resumption. Every team implementing autonomous loops builds their own version of this. State files, hook-based verification, and escalation scripts are all community workarounds for a gap in the platform.
+**Sin retry/verify/resume integrado** (GitHub issue #28489): La automatización headless en Claude Code carece de soporte nativo para lógica de reintentos, puertas de verificación y reanudación de sesión. Cada equipo que implementa ciclos autónomos construye su propia versión de esto. Archivos de estado, verificación basada en hooks y scripts de escalación son todos soluciones alternativas de la comunidad para un vacío en la plataforma.
 
-**Agent iterations can be lost** (GitHub issue #28843): In multi-day workflows, agent iterations and their accumulated context can be destroyed. If you're running a workflow that spans multiple sessions or days, save explicit state files every N iterations. Do not rely on Claude's conversation memory as your only source of truth.
+**Las iteraciones de agentes pueden perderse** (GitHub issue #28843): En flujos de trabajo de varios días, las iteraciones de agentes y su contexto acumulado pueden destruirse. Si ejecutas un flujo de trabajo que abarca múltiples sesiones o días, guarda archivos de estado explícitos cada N iteraciones. No confíes en la memoria de conversación de Claude como tu única fuente de verdad.
 
-**Multi-day workflow fragility**: Long-running automation needs checkpointing discipline. Save state to disk (JSON files, git commits, issue comments) at regular intervals. The pattern is simple but easy to forget: if you can't reconstruct the agent's progress from files on disk alone, your workflow will break on session boundaries.
+**Fragilidad de flujos de trabajo multi-día**: La automatización de larga ejecución necesita disciplina de checkpointing. Guarda estado en disco (archivos JSON, commits git, comentarios en issues) a intervalos regulares. El patrón es simple pero fácil de olvidar: si no puedes reconstruir el progreso del agente solo con archivos en disco, tu flujo de trabajo se romperá en los límites de sesión.
 
 ---
 
-## See Also
+## Ver También
 
-- [exploration-workflow.md](./exploration-workflow.md) — Explore alternatives before iterating
-- [tdd-with-claude.md](./tdd-with-claude.md) — TDD is iterative refinement with tests
-- [plan-driven.md](./plan-driven.md) — Plan before iterating
-- [../methodologies.md](../methodologies.md) — Iterative Loops methodology
+- [exploration-workflow.md](./exploration-workflow.md) — Explora alternativas antes de iterar
+- [tdd-with-claude.md](./tdd-with-claude.md) — TDD es refinamiento iterativo con tests
+- [plan-driven.md](./plan-driven.md) — Planifica antes de iterar
+- [../methodologies.md](../methodologies.md) — Metodología de Ciclos Iterativos

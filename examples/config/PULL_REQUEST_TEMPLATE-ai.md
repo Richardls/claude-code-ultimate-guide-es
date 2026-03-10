@@ -1,52 +1,52 @@
 ---
-title: "Pull Request Template with AI Disclosure"
-description: "GitHub PR template with built-in AI assistance disclosure section"
+title: "Plantilla de Pull Request con Divulgación de IA"
+description: "Plantilla de PR de GitHub con sección integrada de divulgación de asistencia de IA"
 tags: [template, config, ai-ecosystem]
 ---
 
-# Pull Request Template with AI Disclosure
+# Plantilla de Pull Request con Divulgación de IA
 
-> Save as `.github/PULL_REQUEST_TEMPLATE.md` in your repository
+> Guarda como `.github/PULL_REQUEST_TEMPLATE.md` en tu repositorio
 
 ---
 
-## Description
+## Descripción
 
-<!-- Describe your changes in detail -->
+<!-- Describe tus cambios en detalle -->
 
-## Type of Change
+## Tipo de Cambio
 
-<!-- Check the relevant option -->
+<!-- Marca la opción relevante -->
 
-- [ ] Bug fix (non-breaking change that fixes an issue)
-- [ ] New feature (non-breaking change that adds functionality)
-- [ ] Breaking change (fix or feature that would cause existing functionality to not work as expected)
-- [ ] Documentation update
-- [ ] Refactoring (no functional changes)
+- [ ] Corrección de bug (cambio sin ruptura que corrige un problema)
+- [ ] Nueva funcionalidad (cambio sin ruptura que agrega funcionalidad)
+- [ ] Cambio con ruptura (corrección o funcionalidad que haría que la funcionalidad existente no funcione como se espera)
+- [ ] Actualización de documentación
+- [ ] Refactorización (sin cambios funcionales)
 
-## AI Assistance
+## Asistencia de IA
 
-<!-- Check all that apply -->
+<!-- Marca todas las que apliquen -->
 
-- [ ] No AI tools were used for this contribution
-- [ ] AI was used for research/understanding only (no generated code)
-- [ ] AI generated some code (please specify below)
-- [ ] AI generated most of the code (please specify below)
+- [ ] No se usaron herramientas de IA para esta contribución
+- [ ] Se usó IA solo para investigación/comprensión (sin código generado)
+- [ ] La IA generó algo de código (especifica abajo)
+- [ ] La IA generó la mayor parte del código (especifica abajo)
 
-<!-- If AI was used, please specify: -->
-**AI Tool(s) Used**: <!-- e.g., Claude Code, GitHub Copilot, ChatGPT, Cursor -->
+<!-- Si se usó IA, especifica: -->
+**Herramienta(s) de IA usada(s)**: <!-- ej., Claude Code, GitHub Copilot, ChatGPT, Cursor -->
 
-**What AI Helped With**: <!-- e.g., initial implementation, tests, docs, refactoring -->
+**En qué ayudó la IA**: <!-- ej., implementación inicial, tests, documentación, refactorización -->
 
-## Checklist
+## Lista de Verificación
 
-- [ ] I have reviewed all AI-generated code and understand it
-- [ ] I can answer questions about this code during review
-- [ ] My code follows the project's style guidelines
-- [ ] I have added tests that prove my fix/feature works
-- [ ] New and existing tests pass locally
-- [ ] I have updated documentation if needed
+- [ ] He revisado todo el código generado por IA y lo entiendo
+- [ ] Puedo responder preguntas sobre este código durante la revisión
+- [ ] Mi código sigue las guías de estilo del proyecto
+- [ ] He agregado tests que demuestran que mi corrección/funcionalidad funciona
+- [ ] Los tests nuevos y existentes pasan localmente
+- [ ] He actualizado la documentación si es necesario
 
-## Additional Context
+## Contexto Adicional
 
-<!-- Add any other context about the PR here -->
+<!-- Agrega cualquier otro contexto sobre el PR aquí -->

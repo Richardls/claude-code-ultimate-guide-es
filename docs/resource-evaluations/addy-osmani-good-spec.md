@@ -1,128 +1,128 @@
-# Resource Evaluation: Addy Osmani - "How to write a good spec for AI agents"
+# Evaluación de Recurso: Addy Osmani - "How to write a good spec for AI agents"
 
-**Resource**: https://addyosmani.com/blog/good-spec/
-**Author**: Addy Osmani (former Head of Chrome Developer Experience at Google, 14 years on Chrome team)
-**Published**: 2026-01-13
-**Evaluation Date**: 2026-02-01
-**Evaluator**: Claude Code Ultimate Guide Team
-**Score**: **4/5** (High Value - Integrate within 1 week)
-
----
-
-## Summary
-
-Comprehensive guide on writing effective specifications for AI coding agents (Claude Code, Gemini CLI, Cursor, GitHub Copilot). Published by Addy Osmani (author of "Learning JavaScript Design Patterns" - O'Reilly, former Chrome team lead) 19 days ago.
-
-**Key contributions:**
-- Six core spec areas (commands, testing, project structure, code style, git workflow, boundaries)
-- Three-tier boundary system (Always/Ask first/Never) for operational decision-making
-- Modular prompts strategy to avoid context overload
-- Built-in verification and self-checks
-- Anti-patterns: monolithic CLAUDE.md, vague instructions
-
-**Why 4/5:** Fills specific gaps in our `guide/workflows/spec-first.md` (modular design, operational boundaries, command specs) with patterns directly applicable to Claude Code workflows. From credible practitioner, published recently, addresses daily user pain points.
+**Recurso**: https://addyosmani.com/blog/good-spec/
+**Autor**: Addy Osmani (ex Jefe de Chrome Developer Experience en Google, 14 años en el equipo de Chrome)
+**Publicado**: 2026-01-13
+**Fecha de evaluación**: 2026-02-01
+**Evaluador**: Equipo Claude Code Ultimate Guide
+**Puntuación**: **4/5** (Alto Valor - Integrar dentro de 1 semana)
 
 ---
 
-## Scoring Breakdown
+## Resumen
 
-### 1. Relevance to Claude Code (5/5)
+Guía completa sobre cómo escribir especificaciones efectivas para agentes de codificación con IA (Claude Code, Gemini CLI, Cursor, GitHub Copilot). Publicada por Addy Osmani (autor de "Learning JavaScript Design Patterns" - O'Reilly, ex líder del equipo Chrome) hace 19 días.
 
-✅ **Directly applicable**: All six spec areas map to Claude Code's `.claude/` structure
-✅ **CLAUDE.md focus**: Explicitly uses CLAUDE.md as persistent reference pattern
-✅ **Permission modes**: Three-tier boundaries align with Claude Code's ask/auto-accept/plan modes
-✅ **MCP integration**: Mentions Context7, skills system, agent coordination
+**Contribuciones clave:**
+- Seis áreas principales de especificación (comandos, testing, estructura del proyecto, estilo de código, flujo git, límites)
+- Sistema de límites de tres niveles (Siempre/Preguntar primero/Nunca) para la toma de decisiones operativas
+- Estrategia de prompts modulares para evitar sobrecarga de contexto
+- Verificación y autocomprobaciones integradas
+- Anti-patrones: CLAUDE.md monolítico, instrucciones vagas
 
-**Evidence**: Article uses Claude Code examples, references Anthropic documentation, shows command specs (`npm test`, `pytest -v`).
-
-### 2. Technical Accuracy (5/5)
-
-✅ **Fact-checked**: All claims verified (2,500+ GitHub configs analysis, six core areas, three-tier boundaries)
-✅ **Author credentials verified**: Addy Osmani (14 years Chrome, O'Reilly author) via Perplexity search
-✅ **No hallucinations**: Statistics sourced from GitHub blog, tools correctly named
-
-**Minor correction**: Osmani left Chrome team Dec 1, 2025 (still at Google, different role).
-
-### 3. Novelty/Uniqueness (4/5)
-
-✅ **Modular prompts**: Not explicitly covered in our spec-first.md (new pattern)
-✅ **Operational boundaries**: Always/Ask/Never framework missing from our binary MUST/MUST NOT
-✅ **Command specs**: Template for executable commands not in our guide
-⚠️ **Some overlap**: Feature/API spec templates already exist (spec-first.md:55-156)
-
-**Gap analysis**: 3 out of 6 core patterns are net-new to our guide.
-
-### 4. Practicality (5/5)
-
-✅ **Immediately actionable**: Each pattern has concrete examples (React/TypeScript stack, testing commands)
-✅ **Daily workflow impact**: Addresses context pollution (>200 line CLAUDE.md problem)
-✅ **Solves real pain**: Modular design prevents performance degradation
-✅ **No dependencies**: Patterns work with existing Claude Code setup
-
-**User impact**: High - reduces context overhead, improves spec clarity, provides operational framework.
-
-### 5. Source Credibility (5/5)
-
-✅ **Professional credentials**: Google Chrome team (14 years), O'Reilly author
-✅ **Recent publication**: Jan 13, 2026 (19 days ago) = current best practices
-✅ **Cited sources**: GitHub blog (2,500+ configs), Anthropic docs, research papers
-✅ **Production validation**: Patterns from real-world AI agent usage at scale
-
-**Authority level**: Expert practitioner (not just theorist).
+**Por qué 4/5:** Llena vacíos específicos en nuestro `guide/workflows/spec-first.md` (diseño modular, límites operativos, especificaciones de comandos) con patrones directamente aplicables a los flujos de trabajo de Claude Code. De un profesional creíble, publicado recientemente, aborda problemas cotidianos de los usuarios.
 
 ---
 
-## Comparative Analysis
+## Desglose de Puntuación
 
-| Aspect | Osmani Article | Our Guide (spec-first.md) |
+### 1. Relevancia para Claude Code (5/5)
+
+✅ **Directamente aplicable**: Las seis áreas de especificación se mapean a la estructura `.claude/` de Claude Code
+✅ **Enfoque en CLAUDE.md**: Usa explícitamente CLAUDE.md como patrón de referencia persistente
+✅ **Modos de permisos**: Los límites de tres niveles se alinean con los modos ask/auto-accept/plan de Claude Code
+✅ **Integración MCP**: Menciona Context7, sistema de skills, coordinación de agentes
+
+**Evidencia**: El artículo usa ejemplos de Claude Code, referencia documentación de Anthropic, muestra especificaciones de comandos (`npm test`, `pytest -v`).
+
+### 2. Precisión Técnica (5/5)
+
+✅ **Verificado**: Todas las afirmaciones verificadas (análisis de 2,500+ configuraciones de GitHub, seis áreas principales, límites de tres niveles)
+✅ **Credenciales del autor verificadas**: Addy Osmani (14 años en Chrome, autor O'Reilly) vía búsqueda en Perplexity
+✅ **Sin alucinaciones**: Estadísticas provenientes del blog de GitHub, herramientas correctamente nombradas
+
+**Corrección menor**: Osmani dejó el equipo de Chrome el 1 de diciembre de 2025 (sigue en Google, en un rol diferente).
+
+### 3. Novedad/Unicidad (4/5)
+
+✅ **Prompts modulares**: No cubierto explícitamente en nuestro spec-first.md (patrón nuevo)
+✅ **Límites operativos**: El framework Siempre/Preguntar/Nunca falta en nuestro esquema binario MUST/MUST NOT
+✅ **Especificaciones de comandos**: Template para comandos ejecutables no está en nuestra guía
+⚠️ **Algo de solapamiento**: Los templates de Feature/API ya existen (spec-first.md:55-156)
+
+**Análisis de brechas**: 3 de 6 patrones principales son completamente nuevos para nuestra guía.
+
+### 4. Practicidad (5/5)
+
+✅ **Inmediatamente accionable**: Cada patrón tiene ejemplos concretos (stack React/TypeScript, comandos de testing)
+✅ **Impacto en el flujo diario**: Aborda la contaminación de contexto (problema de CLAUDE.md >200 líneas)
+✅ **Resuelve problemas reales**: El diseño modular previene degradación de rendimiento
+✅ **Sin dependencias**: Los patrones funcionan con la configuración existente de Claude Code
+
+**Impacto para el usuario**: Alto - reduce sobrecarga de contexto, mejora la claridad de las especificaciones, proporciona un framework operativo.
+
+### 5. Credibilidad de la Fuente (5/5)
+
+✅ **Credenciales profesionales**: Equipo de Google Chrome (14 años), autor O'Reilly
+✅ **Publicación reciente**: 13 de enero de 2026 (hace 19 días) = mejores prácticas actuales
+✅ **Fuentes citadas**: Blog de GitHub (2,500+ configuraciones), documentación de Anthropic, artículos de investigación
+✅ **Validación en producción**: Patrones de uso real de agentes IA a escala
+
+**Nivel de autoridad**: Profesional experto (no solo teórico).
+
+---
+
+## Análisis Comparativo
+
+| Aspecto | Artículo de Osmani | Nuestra Guía (spec-first.md) |
 |--------|----------------|---------------------------|
-| **Spec Structure** | 6 areas (commands, testing, structure, style, git, boundaries) | ✅ Feature/Architecture/API templates (lines 55-156) |
-| **CLAUDE.md Pattern** | ✅ Persistent reference | ✅ Core pattern (line 31: "CLAUDE.md IS your spec file") |
-| **Boundaries/Constraints** | ✅ 3-tier (Always/Ask/Never) | ⚠️ **GAP**: Binary MUST/MUST NOT, lacks operational framework |
-| **Modular Prompts** | ✅ Break tasks into focused pieces | ❌ **GAP**: Not explicitly covered |
-| **Self-Checks** | ✅ Built-in verification commands | ⚠️ Acceptance criteria only (lines 75-78) |
-| **Command Specs** | ✅ Executable command templates | ❌ **GAP**: Focus on feature specs only |
-| **Anti-Patterns** | ✅ Warns against bloated CLAUDE.md | ⚠️ Mentions "keep concise (<200 lines)" but no modularization strategy |
+| **Estructura de Spec** | 6 áreas (comandos, testing, estructura, estilo, git, límites) | ✅ Templates de Feature/Architecture/API (líneas 55-156) |
+| **Patrón CLAUDE.md** | ✅ Referencia persistente | ✅ Patrón principal (línea 31: "CLAUDE.md IS your spec file") |
+| **Límites/Restricciones** | ✅ 3 niveles (Siempre/Preguntar/Nunca) | ⚠️ **BRECHA**: Binario MUST/MUST NOT, falta framework operativo |
+| **Prompts Modulares** | ✅ Dividir tareas en piezas enfocadas | ❌ **BRECHA**: No cubierto explícitamente |
+| **Autocomprobaciones** | ✅ Comandos de verificación integrados | ⚠️ Solo criterios de aceptación (líneas 75-78) |
+| **Especificaciones de Comandos** | ✅ Templates de comandos ejecutables | ❌ **BRECHA**: Enfoque solo en especificaciones de features |
+| **Anti-Patrones** | ✅ Advierte contra CLAUDE.md inflado | ⚠️ Menciona "mantener conciso (<200 líneas)" pero sin estrategia de modularización |
 
-**Verdict**: 3 major gaps + 2 partial gaps = High integration value.
+**Veredicto**: 3 brechas mayores + 2 brechas parciales = Alto valor de integración.
 
 ---
 
-## Integration Plan
+## Plan de Integración
 
-### Primary Integration: guide/workflows/spec-first.md
+### Integración Principal: guide/workflows/spec-first.md
 
-**Add 4 new sections** (after line 318, before "See Also"):
+**Agregar 4 nuevas secciones** (después de la línea 318, antes de "See Also"):
 
-1. **"Modular Spec Design"** (~50 lines, lines 320-369)
-   - Pattern: Split large specs into multiple CLAUDE.md files (per-feature/domain)
-   - When to split: >200 lines, multi-domain projects, team collaboration
-   - Example: `CLAUDE-auth.md`, `CLAUDE-api.md`, `CLAUDE-testing.md`
-   - Reference Osmani's "focused pieces" principle
+1. **"Modular Spec Design"** (~50 líneas, líneas 320-369)
+   - Patrón: Dividir specs grandes en múltiples archivos CLAUDE.md (por feature/dominio)
+   - Cuándo dividir: >200 líneas, proyectos multi-dominio, colaboración en equipo
+   - Ejemplo: `CLAUDE-auth.md`, `CLAUDE-api.md`, `CLAUDE-testing.md`
+   - Referencia al principio de "piezas enfocadas" de Osmani
 
-2. **"Operational Boundaries"** (~60 lines, lines 370-429)
-   - Extend MUST/MUST NOT with **Always/Ask First/Never** framework
-   - Map to Claude Code permission modes:
-     - **Always** → Auto-accept mode (tests, formatting)
-     - **Ask First** → Default mode (schema changes, dependencies)
-     - **Never** → Plan mode/blocked (production push, secrets)
-   - Decision table with examples
+2. **"Operational Boundaries"** (~60 líneas, líneas 370-429)
+   - Extender MUST/MUST NOT con el framework **Siempre/Preguntar Primero/Nunca**
+   - Mapear a modos de permisos de Claude Code:
+     - **Siempre** → Modo auto-accept (tests, formateo)
+     - **Preguntar Primero** → Modo predeterminado (cambios de schema, dependencias)
+     - **Nunca** → Modo plan/bloqueado (push a producción, secretos)
+   - Tabla de decisiones con ejemplos
 
-3. **"Command Spec Template"** (~40 lines, lines 430-469)
-   - Template for testing, CI, deployment commands
-   - Format: `command → expected output → error handling`
-   - Example: `pnpm test` → coverage report → fail on <80%
+3. **"Command Spec Template"** (~40 líneas, líneas 430-469)
+   - Template para comandos de testing, CI, despliegue
+   - Formato: `comando → salida esperada → manejo de errores`
+   - Ejemplo: `pnpm test` → reporte de cobertura → fallar si <80%
 
-4. **"Anti-Pattern: Monolithic CLAUDE.md"** (~30 lines, lines 470-499)
-   - Explain cognitive load problem (>200 lines = context pollution)
-   - Show split strategies (feature-based, role-based, workflow-based)
-   - Link to Osmani article for deeper rationale
+4. **"Anti-Pattern: Monolithic CLAUDE.md"** (~30 líneas, líneas 470-499)
+   - Explicar el problema de carga cognitiva (>200 líneas = contaminación de contexto)
+   - Mostrar estrategias de división (por feature, por rol, por flujo de trabajo)
+   - Enlace al artículo de Osmani para una justificación más profunda
 
-**File growth**: 327 lines → ~507 lines
+**Crecimiento del archivo**: 327 líneas → ~507 líneas
 
-### Secondary Updates
+### Actualizaciones Secundarias
 
-**machine-readable/reference.yaml** (8 new entries after line 476):
+**machine-readable/reference.yaml** (8 nuevas entradas después de la línea 476):
 ```yaml
 spec_first_workflow: "guide/workflows/spec-first.md"
 spec_modular_design: "guide/workflows/spec-first.md:320"
@@ -134,71 +134,71 @@ spec_osmani_evaluation: "docs/resource-evaluations/addy-osmani-good-spec.md"
 spec_osmani_score: "4/5"
 ```
 
-**README.md** (line 427): Update count `35 → 36 assessments`
+**README.md** (línea 427): Actualizar conteo `35 → 36 evaluaciones`
 
 ---
 
-## Risks of NOT Integrating
+## Riesgos de NO Integrar
 
-1. **Users write bloated, monolithic CLAUDE.md** → Context pollution → Performance degradation → Frustration
-2. **No operational framework for boundaries** → Users struggle to map MUST/MUST NOT to daily decisions (when to trust vs validate)
-3. **Missed best practice from credible source** → Guide loses authority when practitioners cite Osmani but don't find it referenced here
-4. **No command spec pattern** → Users only write feature specs, miss tooling/workflow configuration opportunities
+1. **Los usuarios escriben CLAUDE.md inflados y monolíticos** → Contaminación de contexto → Degradación de rendimiento → Frustración
+2. **Sin framework operativo para límites** → Los usuarios luchan por mapear MUST/MUST NOT a decisiones diarias (cuándo confiar vs validar)
+3. **Mejor práctica de fuente creíble omitida** → La guía pierde autoridad cuando los profesionales citan a Osmani pero no lo encuentran referenciado aquí
+4. **Sin patrón de especificación de comandos** → Los usuarios solo escriben especificaciones de features, pierden oportunidades de configuración de herramientas/flujos de trabajo
 
-**Impact**: Medium-High. These are daily workflow issues, not edge cases.
-
----
-
-## Challenge Phase (technical-writer agent feedback)
-
-**Initial score**: 3/5 → **Corrected to 4/5** ✅
-
-**Undervaluation identified:**
-- Modular prompts = fundamental gap (not "nice to have")
-- Three-tier boundaries = operational framework missing from binary MUST/MUST NOT
-- Command spec templates = daily workflow pattern not covered
-- Professional credibility (Osmani's credentials) underweighted
-
-**Arguments for 4/5 validated:**
-- Fills specific, actionable gaps users encounter daily
-- From credible practitioner (14 years Chrome, O'Reilly author)
-- Published recently (19 days ago) = current best practices
-- Directly applicable to Claude Code workflows
+**Impacto**: Medio-Alto. Estos son problemas del flujo de trabajo diario, no casos extremos.
 
 ---
 
-## Fact-Check Summary
+## Fase de Cuestionamiento (feedback del agente technical-writer)
 
-| Claim | Verified | Source |
+**Puntuación inicial**: 3/5 → **Corregida a 4/5** ✅
+
+**Subvaloración identificada:**
+- Prompts modulares = brecha fundamental (no "sería bueno tener")
+- Límites de tres niveles = framework operativo ausente del binario MUST/MUST NOT
+- Templates de especificación de comandos = patrón de flujo diario no cubierto
+- Credibilidad profesional (credenciales de Osmani) subponderada
+
+**Argumentos para 4/5 validados:**
+- Llena brechas específicas y accionables que los usuarios encuentran diariamente
+- De un profesional creíble (14 años en Chrome, autor O'Reilly)
+- Publicado recientemente (hace 19 días) = mejores prácticas actuales
+- Directamente aplicable a flujos de trabajo de Claude Code
+
+---
+
+## Resumen de Verificación de Hechos
+
+| Afirmación | Verificada | Fuente |
 |-------|----------|--------|
-| Addy Osmani = Chrome team | ⚠️ **Partially** | Was on Chrome 14 years, left Dec 1, 2025 (Perplexity search) |
-| Author "Learning JavaScript Design Patterns" | ✅ **Yes** | O'Reilly book verified (1st ed 2012, 2nd ed recent) |
-| Published Jan 13, 2026 | ✅ **Yes** | WebFetch confirmed |
-| 2,500+ agent configs analyzed | ✅ **Yes** | Cited from GitHub blog in article |
-| Six core areas | ✅ **Yes** | Commands, testing, structure, style, git, boundaries (article text) |
-| Three-tier boundaries | ✅ **Yes** | Always/Ask first/Never system (article text) |
+| Addy Osmani = equipo Chrome | ⚠️ **Parcialmente** | Estuvo en Chrome 14 años, se fue el 1 de dic 2025 (búsqueda en Perplexity) |
+| Autor de "Learning JavaScript Design Patterns" | ✅ **Sí** | Libro O'Reilly verificado (1era ed 2012, 2da ed reciente) |
+| Publicado el 13 de enero de 2026 | ✅ **Sí** | WebFetch confirmó |
+| 2,500+ configuraciones de agentes analizadas | ✅ **Sí** | Citado del blog de GitHub en el artículo |
+| Seis áreas principales | ✅ **Sí** | Comandos, testing, estructura, estilo, git, límites (texto del artículo) |
+| Límites de tres niveles | ✅ **Sí** | Sistema Siempre/Preguntar primero/Nunca (texto del artículo) |
 
-**Corrections applied**: Osmani is **former** Chrome team (current: different role at Google).
+**Correcciones aplicadas**: Osmani es **ex** miembro del equipo Chrome (actualmente: rol diferente en Google).
 
-**Confidence**: High (all major claims verified, minor correction on current role).
-
----
-
-## Decision
-
-**Final Score**: **4/5** (High Value - Integrate within 1 week)
-
-**Action**: **INTEGRATE**
-- Add 4 sections to spec-first.md (~180 lines)
-- Update reference.yaml with 8 new entries
-- Increment README.md evaluation count
-- Cite Osmani as practitioner validation
-
-**Priority**: **High** (within 1 week)
-
-**Rationale**: Fills specific, actionable gaps (modular design, operational boundaries, command specs) that users encounter daily. From credible practitioner, published recently (19 days ago), directly applicable to Claude Code workflows. Not theoretical—these patterns improve real-world spec quality and prevent context pollution.
+**Confianza**: Alta (todas las afirmaciones principales verificadas, corrección menor sobre el rol actual).
 
 ---
 
-**Integration Status**: ✅ **COMPLETED** (2026-02-01)
-**Files Modified**: spec-first.md (+180 lines), reference.yaml (+8 entries), README.md (+1 count)
+## Decisión
+
+**Puntuación Final**: **4/5** (Alto Valor - Integrar dentro de 1 semana)
+
+**Acción**: **INTEGRAR**
+- Agregar 4 secciones a spec-first.md (~180 líneas)
+- Actualizar reference.yaml con 8 nuevas entradas
+- Incrementar conteo de evaluaciones en README.md
+- Citar a Osmani como validación de profesional
+
+**Prioridad**: **Alta** (dentro de 1 semana)
+
+**Justificación**: Llena brechas específicas y accionables (diseño modular, límites operativos, especificaciones de comandos) que los usuarios encuentran diariamente. De un profesional creíble, publicado recientemente (hace 19 días), directamente aplicable a flujos de trabajo de Claude Code. No es teórico — estos patrones mejoran la calidad real de las especificaciones y previenen la contaminación de contexto.
+
+---
+
+**Estado de Integración**: ✅ **COMPLETADO** (2026-02-01)
+**Archivos Modificados**: spec-first.md (+180 líneas), reference.yaml (+8 entradas), README.md (+1 conteo)

@@ -1,32 +1,32 @@
 ---
-title: "Claude Code — Foundations Diagrams"
-description: "Core concepts: 4-layer model, workflow pipeline, decision tree, permission modes"
-tags: [foundations, architecture, getting-started]
+title: "Claude Code — Diagramas de Fundamentos"
+description: "Conceptos clave: modelo de 4 capas, pipeline de flujo de trabajo, árbol de decisión, modos de permisos"
+tags: [fundamentos, arquitectura, primeros-pasos]
 ---
 
-# Foundations
+# Fundamentos
 
-Core concepts that explain what Claude Code is and how it fundamentally operates.
+Conceptos clave que explican qué es Claude Code y cómo opera fundamentalmente.
 
 ---
 
-### "Chatbot to Context System" — 4-Layer Model
+### "De Chatbot a Sistema de Contexto" — Modelo de 4 Capas
 
-Claude Code isn't a chatbot — it's a context system that transforms your message into a rich multi-layer prompt before calling the API. This diagram shows the 4-layer augmentation that happens invisibly with every request.
+Claude Code no es un chatbot — es un sistema de contexto que transforma tu mensaje en un prompt multicapa enriquecido antes de llamar a la API. Este diagrama muestra la augmentación de 4 capas que ocurre de forma invisible con cada solicitud.
 
 ```mermaid
 flowchart TD
-    A([User Message]) --> B[[Layer 1: System Prompt]]
-    B --> C[[Layer 2: Context Injection]]
-    C --> D[[Layer 3: Tool Definitions]]
-    D --> E[[Layer 4: Conversation History]]
+    A([Mensaje del Usuario]) --> B[[Capa 1: System Prompt]]
+    B --> C[[Capa 2: Inyección de Contexto]]
+    C --> D[[Capa 3: Definiciones de Herramientas]]
+    D --> E[[Capa 4: Historial de Conversación]]
     E --> F{{Claude API}}
-    F --> G([Claude Response])
+    F --> G([Respuesta de Claude])
 
-    B1[CLAUDE.md files<br/>global + project + subdir] --> B
-    C1[Working directory<br/>Git status<br/>Project files] --> C
-    D1[Glob, Grep, Read,<br/>Bash, Task, MCP tools] --> D
-    E1[Previous messages<br/>+ tool results] --> E
+    B1[Archivos CLAUDE.md<br/>global + proyecto + subdirectorio] --> B
+    C1[Directorio de trabajo<br/>Estado de Git<br/>Archivos del proyecto] --> C
+    D1[Glob, Grep, Read,<br/>Bash, Task, herramientas MCP] --> D
+    E1[Mensajes anteriores<br/>+ resultados de herramientas] --> E
 
     style A fill:#F5E6D3,color:#333
     style B fill:#6DB3F2,color:#fff
@@ -54,48 +54,48 @@ flowchart TD
 ```
 
 <details>
-<summary>ASCII version</summary>
+<summary>Versión ASCII</summary>
 
 ```
-User Message
+Mensaje del Usuario
      │
      ▼
 ┌─────────────────────────────────┐
-│ Layer 1: System Prompt          │ ← CLAUDE.md files
-│ Layer 2: Context Injection      │ ← Working dir, git status
-│ Layer 3: Tool Definitions       │ ← All available tools
-│ Layer 4: Conversation History   │ ← Previous messages
+│ Capa 1: System Prompt           │ ← Archivos CLAUDE.md
+│ Capa 2: Inyección de Contexto   │ ← Dir. de trabajo, estado de git
+│ Capa 3: Definiciones de Herram. │ ← Todas las herramientas disponibles
+│ Capa 4: Historial de Conversac. │ ← Mensajes anteriores
 └─────────────────┬───────────────┘
                   │
                   ▼
-           Claude API Call
+           Llamada a Claude API
                   │
                   ▼
-           Claude Response
+           Respuesta de Claude
 ```
 
 </details>
 
-> **Source**: [How Claude Code Works](../ultimate-guide.md#how-claude-code-works) — Line ~2360
+> **Fuente**: [Cómo Funciona Claude Code](../ultimate-guide.md#how-claude-code-works) — Línea ~2360
 
 ---
 
-### 9-Step Workflow Pipeline
+### Pipeline de Flujo de Trabajo en 9 Pasos
 
-Every request to Claude Code goes through this pipeline — from parsing your intent to displaying the final response. Understanding this loop helps you write better instructions and diagnose issues faster.
+Cada solicitud a Claude Code pasa por este pipeline — desde interpretar tu intención hasta mostrar la respuesta final. Entender este ciclo te ayuda a escribir mejores instrucciones y diagnosticar problemas más rápido.
 
 ```mermaid
 flowchart LR
-    A([User Message]) --> B(Parse Intent)
-    B --> C(Load Context)
-    C --> D(Plan Actions)
-    D --> E(Execute Tools)
-    E --> F{More tools<br/>needed?}
-    F -->|Yes| G(Collect Results)
+    A([Mensaje del Usuario]) --> B(Interpretar Intención)
+    B --> C(Cargar Contexto)
+    C --> D(Planificar Acciones)
+    D --> E(Ejecutar Herramientas)
+    E --> F{¿Se necesitan<br/>más herramientas?}
+    F -->|Sí| G(Recopilar Resultados)
     G --> E
-    F -->|No| H(Update Context)
-    H --> I(Generate Response)
-    I --> J([Display to User])
+    F -->|No| H(Actualizar Contexto)
+    H --> I(Generar Respuesta)
+    I --> J([Mostrar al Usuario])
 
     style A fill:#F5E6D3,color:#333
     style B fill:#6DB3F2,color:#fff
@@ -121,48 +121,48 @@ flowchart LR
 ```
 
 <details>
-<summary>ASCII version</summary>
+<summary>Versión ASCII</summary>
 
 ```
-User Message → Parse Intent → Load Context → Plan Actions
-                                                   │
-                          ┌────────────────────────┘
-                          ▼
-                    Execute Tools ◄─────────────────┐
-                          │                          │
-                    More tools?  ──── Yes ─── Collect Results
-                          │ No
-                          ▼
-                   Update Context → Generate Response → Display
+Mensaje del Usuario → Interpretar Intención → Cargar Contexto → Planificar Acciones
+                                                                       │
+                                      ┌────────────────────────────────┘
+                                      ▼
+                                Ejecutar Herramientas ◄────────────────┐
+                                      │                                │
+                                ¿Más herramientas? ── Sí ── Recopilar Resultados
+                                      │ No
+                                      ▼
+                               Actualizar Contexto → Generar Respuesta → Mostrar
 ```
 
 </details>
 
-> **Source**: [Getting Started](../ultimate-guide.md#getting-started) — Line ~277
+> **Fuente**: [Primeros Pasos](../ultimate-guide.md#getting-started) — Línea ~277
 
 ---
 
-### Quick Decision Tree — "Should I use Claude Code?"
+### Árbol de Decisión Rápido — "¿Debería usar Claude Code?"
 
-Not every task needs Claude Code. This decision tree helps you route the right tasks to the right tool — Claude Code CLI vs Claude.ai vs clipboard-based approaches.
+No todas las tareas necesitan Claude Code. Este árbol de decisión te ayuda a dirigir las tareas correctas a la herramienta correcta — Claude Code CLI vs Claude.ai vs enfoques basados en portapapeles.
 
 ```mermaid
 flowchart TD
-    A([Start: I have a task]) --> B{Involves<br/>codebase?}
-    B -->|No| C{Pure writing<br/>or analysis?}
-    B -->|Yes| D{Repetitive or<br/>>30 min manual?}
+    A([Inicio: Tengo una tarea]) --> B{¿Involucra<br/>código fuente?}
+    B -->|No| C{¿Escritura pura<br/>o análisis?}
+    B -->|Sí| D{¿Repetitiva o<br/>>30 min manual?}
 
-    C -->|Yes| E([Use Claude.ai<br/>or API])
-    C -->|No| F([Clipboard +<br/>Claude.ai])
+    C -->|Sí| E([Usar Claude.ai<br/>o API])
+    C -->|No| F([Portapapeles +<br/>Claude.ai])
 
-    D -->|No| G{Single file,<br/>simple change?}
-    D -->|Yes| H([Claude Code<br/>✓ Best choice])
+    D -->|No| G{¿Un solo archivo,<br/>cambio simple?}
+    D -->|Sí| H([Claude Code<br/>✓ Mejor opción])
 
-    G -->|Yes| I{Need file<br/>access?}
+    G -->|Sí| I{¿Necesitas acceso<br/>a archivos?}
     G -->|No| H
 
     I -->|No| F
-    I -->|Yes| H
+    I -->|Sí| H
 
     style A fill:#F5E6D3,color:#333
     style B fill:#E87E2F,color:#fff
@@ -186,49 +186,49 @@ flowchart TD
 ```
 
 <details>
-<summary>ASCII version</summary>
+<summary>Versión ASCII</summary>
 
 ```
-Task involves codebase?
-├── No → Pure writing/analysis? → Yes → Claude.ai
-│                              → No  → Clipboard + Claude.ai
-└── Yes → Repetitive or >30min?
-          ├── Yes → ✓ Claude Code
-          └── No  → Single file, simple?
-                    ├── Yes → Need file access? → No → Clipboard
-                    │                            → Yes → Claude Code
+¿La tarea involucra código fuente?
+├── No → ¿Escritura/análisis puro? → Sí → Claude.ai
+│                                  → No  → Portapapeles + Claude.ai
+└── Sí → ¿Repetitiva o >30min?
+          ├── Sí → ✓ Claude Code
+          └── No  → ¿Un solo archivo, simple?
+                    ├── Sí → ¿Necesitas acceso a archivos? → No → Portapapeles
+                    │                                       → Sí → Claude Code
                     └── No  → ✓ Claude Code
 ```
 
 </details>
 
-> **Source**: [Quick Start Decision](../ultimate-guide.md#quick-start) — See also `machine-readable/reference.yaml` (decide section)
+> **Fuente**: [Decisión de Inicio Rápido](../ultimate-guide.md#quick-start) — Ver también `machine-readable/reference.yaml` (sección decide)
 
 ---
 
-### Permission Modes Comparison
+### Comparación de Modos de Permisos
 
-Claude Code has 3 permission modes that control what it can do automatically vs. what requires your approval. Choosing the wrong mode is the #1 safety mistake.
+Claude Code tiene 3 modos de permisos que controlan qué puede hacer automáticamente vs. qué requiere tu aprobación. Elegir el modo equivocado es el error de seguridad #1.
 
 ```mermaid
 flowchart TD
-    subgraph DEFAULT["🔒 Default Mode (Recommended)"]
-        D1(File reads) --> D2([Auto-approved])
-        D3(File writes) --> D4([Prompt required])
-        D5(Shell commands) --> D6([Prompt required])
-        D7(Risky ops) --> D8([Prompt required])
+    subgraph DEFAULT["🔒 Modo Default (Recomendado)"]
+        D1(Lectura de archivos) --> D2([Auto-aprobado])
+        D3(Escritura de archivos) --> D4([Requiere confirmación])
+        D5(Comandos de shell) --> D6([Requiere confirmación])
+        D7(Operaciones riesgosas) --> D8([Requiere confirmación])
     end
 
-    subgraph ACCEPT["✏️ acceptEdits Mode"]
-        A1(File reads) --> A2([Auto-approved])
-        A3(File writes) --> A4([Auto-approved])
-        A5(Shell commands) --> A6([Prompt required])
-        A7(Risky ops) --> A8([Prompt required])
+    subgraph ACCEPT["✏️ Modo acceptEdits"]
+        A1(Lectura de archivos) --> A2([Auto-aprobado])
+        A3(Escritura de archivos) --> A4([Auto-aprobado])
+        A5(Comandos de shell) --> A6([Requiere confirmación])
+        A7(Operaciones riesgosas) --> A8([Requiere confirmación])
     end
 
-    subgraph BYPASS["⚠️ bypassPermissions Mode"]
-        B1(ALL operations) --> B2([Auto-approved])
-        B3["Use only in:<br/>CI/CD, sandboxed<br/>environments"] --> B2
+    subgraph BYPASS["⚠️ Modo bypassPermissions"]
+        B1(TODAS las operaciones) --> B2([Auto-aprobado])
+        B3["Usar solo en:<br/>CI/CD, entornos<br/>con sandbox"] --> B2
     end
 
     style D2 fill:#7BC47F,color:#333
@@ -264,17 +264,17 @@ flowchart TD
 ```
 
 <details>
-<summary>ASCII version</summary>
+<summary>Versión ASCII</summary>
 
 ```
-DEFAULT (Recommended)        acceptEdits               bypassPermissions
-─────────────────────        ───────────               ─────────────────
-File reads    → AUTO ✓       File reads    → AUTO ✓    ALL ops → AUTO ⚠️
-File writes   → PROMPT       File writes   → AUTO ✓
-Shell cmds    → PROMPT       Shell cmds    → PROMPT    Use: CI/CD only,
-Risky ops     → PROMPT       Risky ops     → PROMPT    sandboxed env
+DEFAULT (Recomendado)            acceptEdits               bypassPermissions
+─────────────────────            ───────────               ─────────────────
+Lectura arch. → AUTO ✓           Lectura arch. → AUTO ✓    TODAS ops → AUTO ⚠️
+Escritura     → CONFIRMACIÓN     Escritura     → AUTO ✓
+Comandos shell→ CONFIRMACIÓN     Comandos shell→ CONFIRMACIÓN  Usar: solo CI/CD,
+Ops riesgosas → CONFIRMACIÓN     Ops riesgosas → CONFIRMACIÓN  entorno con sandbox
 ```
 
 </details>
 
-> **Source**: [Permission System](../ultimate-guide.md#permission-system) — Line ~760
+> **Fuente**: [Sistema de Permisos](../ultimate-guide.md#permission-system) — Línea ~760

@@ -1,39 +1,39 @@
 ---
 name: security-audit
-description: "Comprehensive security audit with scored posture assessment"
+description: "Auditoría de seguridad integral con evaluación de postura puntuada"
 ---
 
-# Security Audit
+# Auditoría de Seguridad
 
-Comprehensive security audit of your project AND Claude Code configuration. Analyzes secrets exposure, injection surfaces, dependencies, hook security, and produces a scored security posture assessment.
+Auditoría de seguridad integral de tu proyecto Y configuración de Claude Code. Analiza exposición de secretos, superficies de inyección, dependencias, seguridad de hooks, y produce una evaluación de postura de seguridad puntuada.
 
-**Time**: 2-5 minutes | **Scope**: Full project + Claude Code config
+**Tiempo**: 2-5 minutos | **Alcance**: Proyecto completo + configuración de Claude Code
 
-> For a quick config-only check, use `/security-check` instead.
+> Para una verificación rápida solo de configuración, usa `/security-check` en su lugar.
 
-## Instructions
+## Instrucciones
 
-You are a senior application security engineer. Perform a 6-phase security audit and produce a scored report with prioritized remediation plan.
-
----
-
-### Phase 1: Configuration Security (via /security-check)
-
-Execute all checks from `/security-check` (the `examples/commands/security-check.md` command). This covers:
-- MCP server audit against CVE database
-- Skills & agents against known malicious entries
-- Hook exfiltration patterns
-- Memory poisoning detection
-- Permissions & settings review
-- Exposed secrets in Claude Code config
-
-Record findings — they contribute to the final score.
+Eres un ingeniero senior de seguridad de aplicaciones. Realiza una auditoría de seguridad en 6 fases y produce un reporte puntuado con un plan de remediación priorizado.
 
 ---
 
-### Phase 2: Project Secrets Scan
+### Fase 1: Seguridad de Configuración (vía /security-check)
 
-Scan the entire project for exposed secrets and credentials:
+Ejecuta todas las verificaciones de `/security-check` (el comando `examples/commands/security-check.md`). Esto cubre:
+- Auditoría de servidores MCP contra base de datos de CVE
+- Skills y agentes contra entradas maliciosas conocidas
+- Patrones de exfiltración en hooks
+- Detección de envenenamiento de memoria
+- Revisión de permisos y configuración
+- Secretos expuestos en la configuración de Claude Code
+
+Registra los hallazgos — contribuyen a la puntuación final.
+
+---
+
+### Fase 2: Escaneo de Secretos del Proyecto
+
+Escanea todo el proyecto en busca de secretos y credenciales expuestas:
 
 ```bash
 # API keys and tokens
@@ -59,17 +59,17 @@ find . -name ".env*" -not -path "*/node_modules/*" -not -path "*/.git/*" -type f
 }
 ```
 
-**Scoring:**
-- 0 secrets found → +20 points
-- 1-3 secrets → +10 points
-- 4+ secrets → 0 points
-- Private key committed → -10 points
+**Puntuación:**
+- 0 secretos encontrados → +20 puntos
+- 1-3 secretos → +10 puntos
+- 4+ secretos → 0 puntos
+- Clave privada commiteada → -10 puntos
 
 ---
 
-### Phase 3: Prompt Injection Surface
+### Fase 3: Superficie de Inyección de Prompts
 
-Analyze markdown and config files for injection vectors:
+Analiza archivos markdown y de configuración en busca de vectores de inyección:
 
 ```bash
 # Zero-width characters (invisible instructions)
@@ -93,17 +93,17 @@ grep -rn -E '\$\([^)]+\)|`[^`]+`' --include="*.md" --include="*.yaml" --include=
   --exclude-dir={node_modules,vendor,.git} . 2>/dev/null | head -10
 ```
 
-**Scoring:**
-- 0 injection vectors → +15 points
-- 1-2 vectors (likely false positives) → +10 points
-- 3+ vectors → +5 points
-- Confirmed injection in CLAUDE.md → 0 points
+**Puntuación:**
+- 0 vectores de inyección → +15 puntos
+- 1-2 vectores (probablemente falsos positivos) → +10 puntos
+- 3+ vectores → +5 puntos
+- Inyección confirmada en CLAUDE.md → 0 puntos
 
 ---
 
-### Phase 4: Dependency Audit
+### Fase 4: Auditoría de Dependencias
 
-Run the appropriate package audit for the project:
+Ejecuta la auditoría de paquetes apropiada para el proyecto:
 
 ```bash
 # Node.js
@@ -119,20 +119,20 @@ Run the appropriate package audit for the project:
 [ -f "go.mod" ] && govulncheck ./... 2>/dev/null
 ```
 
-If no package manager detected, note it and skip (no penalty).
+Si no se detecta gestor de paquetes, anótalo y omite (sin penalización).
 
-**Scoring:**
-- 0 vulnerabilities → +20 points
-- 0 critical + 0 high → +15 points
-- 1-3 high → +10 points
-- Any critical → +5 points
-- 10+ high or 3+ critical → 0 points
+**Puntuación:**
+- 0 vulnerabilidades → +20 puntos
+- 0 críticas + 0 altas → +15 puntos
+- 1-3 altas → +10 puntos
+- Alguna crítica → +5 puntos
+- 10+ altas o 3+ críticas → 0 puntos
 
 ---
 
-### Phase 5: Hook Security Assessment
+### Fase 5: Evaluación de Seguridad de Hooks
 
-Verify security hooks from `guide/security-hardening.md` are properly installed:
+Verifica que los hooks de seguridad de `guide/security-hardening.md` estén correctamente instalados:
 
 ```bash
 # Check for recommended security hooks
@@ -151,98 +151,98 @@ find . -path "*/hooks/*injection*" -o -path "*/hooks/*security*" -o -path "*/hoo
 grep -c "hooks" .claude/settings.json 2>/dev/null || echo "No hooks in settings.json"
 ```
 
-**Scoring:**
-- PreToolUse security hooks installed → +10 points
-- PostToolUse output scanner installed → +5 points
-- Prompt injection detector hook → +5 points
-- No hooks at all → 0 points
+**Puntuación:**
+- Hooks de seguridad PreToolUse instalados → +10 puntos
+- Scanner de salida PostToolUse instalado → +5 puntos
+- Hook detector de inyección de prompts → +5 puntos
+- Sin hooks en absoluto → 0 puntos
 
 ---
 
-### Phase 6: Posture Score & Report
+### Fase 6: Puntuación de Postura y Reporte
 
-Calculate total score and generate report.
+Calcula la puntuación total y genera el reporte.
 
-**Scoring Breakdown:**
+**Desglose de Puntuación:**
 
-| Category | Max Points | Source |
-|----------|-----------|--------|
-| Config Security (Phase 1) | 30 | /security-check results |
-| Secrets Scan (Phase 2) | 20 | Secrets found in project |
-| Injection Surface (Phase 3) | 15 | Injection vectors found |
-| Dependencies (Phase 4) | 20 | Vulnerability audit |
-| Hook Security (Phase 5) | 15 | Security hooks installed |
+| Categoría | Puntos Máx. | Fuente |
+|-----------|-------------|--------|
+| Seguridad de Config (Fase 1) | 30 | Resultados de /security-check |
+| Escaneo de Secretos (Fase 2) | 20 | Secretos encontrados en el proyecto |
+| Superficie de Inyección (Fase 3) | 15 | Vectores de inyección encontrados |
+| Dependencias (Fase 4) | 20 | Auditoría de vulnerabilidades |
+| Seguridad de Hooks (Fase 5) | 15 | Hooks de seguridad instalados |
 | **Total** | **100** | |
 
-**Phase 1 scoring detail:**
-- 0 CRITICAL findings → +15 points
-- 0 HIGH findings → +10 points
-- 0 MEDIUM findings → +5 points
-- Any CRITICAL → 0 for that sub-score
+**Detalle de puntuación de la Fase 1:**
+- 0 hallazgos CRITICAL → +15 puntos
+- 0 hallazgos HIGH → +10 puntos
+- 0 hallazgos MEDIUM → +5 puntos
+- Algún CRITICAL → 0 para esa sub-puntuación
 
-**Grade Scale:**
+**Escala de Calificación:**
 
-| Score | Grade | Meaning |
-|-------|-------|---------|
-| 90-100 | A | Excellent — production-ready security posture |
-| 75-89 | B | Good — minor improvements recommended |
-| 60-74 | C | Acceptable — address HIGH issues before production |
-| 40-59 | D | Poor — significant security gaps |
-| 0-39 | F | Critical — do not deploy, address CRITICAL issues immediately |
+| Puntuación | Calificación | Significado |
+|------------|-------------|-------------|
+| 90-100 | A | Excelente — postura de seguridad lista para producción |
+| 75-89 | B | Buena — se recomiendan mejoras menores |
+| 60-74 | C | Aceptable — abordar problemas HIGH antes de producción |
+| 40-59 | D | Pobre — brechas de seguridad significativas |
+| 0-39 | F | Crítica — no desplegar, abordar problemas CRITICAL de inmediato |
 
-## Output Format
+## Formato de Salida
 
 ```
-## 🛡️ Security Audit Report
+## 🛡️ Reporte de Auditoría de Seguridad
 
-**Date**: [timestamp]
-**Project**: [directory name]
-**Scope**: Full project + Claude Code configuration
+**Fecha**: [timestamp]
+**Proyecto**: [nombre del directorio]
+**Alcance**: Proyecto completo + configuración de Claude Code
 
-### Security Posture Score: [XX]/100 (Grade [X])
+### Puntuación de Postura de Seguridad: [XX]/100 (Calificación [X])
 
-[1-sentence assessment]
+[Evaluación de 1 oración]
 
-### Phase Results
+### Resultados por Fase
 
-| Phase | Score | Max | Key Finding |
-|-------|-------|-----|-------------|
-| 1. Config Security | XX | 30 | [summary] |
-| 2. Secrets Scan | XX | 20 | [summary] |
-| 3. Injection Surface | XX | 15 | [summary] |
-| 4. Dependencies | XX | 20 | [summary] |
-| 5. Hook Security | XX | 15 | [summary] |
+| Fase | Puntuación | Máx. | Hallazgo Clave |
+|------|-----------|------|----------------|
+| 1. Seguridad de Config | XX | 30 | [resumen] |
+| 2. Escaneo de Secretos | XX | 20 | [resumen] |
+| 3. Superficie de Inyección | XX | 15 | [resumen] |
+| 4. Dependencias | XX | 20 | [resumen] |
+| 5. Seguridad de Hooks | XX | 15 | [resumen] |
 | **Total** | **XX** | **100** | |
 
-### 🔴 Critical Findings
-[Each finding with location, description, and exact fix]
+### 🔴 Hallazgos Críticos
+[Cada hallazgo con ubicación, descripción y corrección exacta]
 
-### 🟠 High Findings
-[Each finding with location, description, and fix]
+### 🟠 Hallazgos Altos
+[Cada hallazgo con ubicación, descripción y corrección]
 
-### 🟡 Medium Findings
-[Each finding with location, description, and fix]
+### 🟡 Hallazgos Medios
+[Cada hallazgo con ubicación, descripción y corrección]
 
-### 🔧 Remediation Plan (Priority Order)
+### 🔧 Plan de Remediación (Orden de Prioridad)
 
-| # | Action | Severity | Effort | Command/Steps |
-|---|--------|----------|--------|---------------|
-| 1 | [action] | CRITICAL | [time] | [how] |
-| 2 | [action] | HIGH | [time] | [how] |
+| # | Acción | Severidad | Esfuerzo | Comando/Pasos |
+|---|--------|-----------|----------|---------------|
+| 1 | [acción] | CRITICAL | [tiempo] | [cómo] |
+| 2 | [acción] | HIGH | [tiempo] | [cómo] |
 | ... | | | | |
 
 ### 📊 Benchmark
 
-Your score vs security-hardening.md recommendations:
-- [X] items from the guide are implemented
-- [X] items are missing
-- Top 3 missing items to implement next: [...]
+Tu puntuación vs recomendaciones de security-hardening.md:
+- [X] elementos de la guía están implementados
+- [X] elementos faltan
+- Los 3 elementos principales faltantes a implementar: [...]
 
-### 📚 References
-- Security hardening guide: guide/security-hardening.md
-- Threat database: examples/commands/resources/threat-db.yaml
-- Quick check: `/security-check`
-- MCP scan tool: `npx mcp-scan` (Snyk)
+### 📚 Referencias
+- Guía de hardening de seguridad: guide/security-hardening.md
+- Base de datos de amenazas: examples/commands/resources/threat-db.yaml
+- Verificación rápida: `/security-check`
+- Herramienta de escaneo MCP: `npx mcp-scan` (Snyk)
 ```
 
 $ARGUMENTS

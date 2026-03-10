@@ -1,90 +1,91 @@
 ---
-title: "Spec-First Development with Claude"
-description: "Define specifications in CLAUDE.md before implementation for structured development"
+title: "Desarrollo Spec-First con Claude"
+description: "Define especificaciones en CLAUDE.md antes de la implementación para un desarrollo estructurado"
 tags: [workflow, architecture, config]
 ---
 
-# Spec-First Development with Claude
+# Desarrollo Spec-First con Claude
 
-> **Confidence**: Tier 2 — Validated by multiple production teams and aligns with official SDD guidance.
+> **Confianza**: Nivel 2 — Validado por múltiples equipos en producción y alineado con la guía oficial de SDD.
 
-Define what you want in CLAUDE.md BEFORE asking Claude to build. One well-structured iteration equals 8 unstructured ones.
+Define lo que quieres en CLAUDE.md ANTES de pedirle a Claude que construya. Una iteración bien estructurada equivale a 8 iteraciones sin estructura.
 
 ---
 
-## Table of Contents
+## Tabla de Contenidos
 
 1. [TL;DR](#tldr)
-2. [The Pattern](#the-pattern)
-3. [Task Granularity: Sizing Work for Agents](#task-granularity-sizing-work-for-agents)
-4. [CLAUDE.md Spec Templates](#claudemd-spec-templates)
-5. [Step-by-Step Workflow](#step-by-step-workflow)
-6. [Integration with Tools](#integration-with-tools)
-7. [When to Use](#when-to-use)
-8. [Anti-Patterns](#anti-patterns)
-9. [See Also](#see-also)
+2. [El Patrón](#el-patrón)
+3. [Granularidad de Tareas: Dimensionar Trabajo para Agentes](#granularidad-de-tareas-dimensionar-trabajo-para-agentes)
+4. [Templates de Spec en CLAUDE.md](#templates-de-spec-en-claudemd)
+5. [Flujo de Trabajo Paso a Paso](#flujo-de-trabajo-paso-a-paso)
+6. [Integración con Herramientas](#integración-con-herramientas)
+7. [Cuándo Usar](#cuándo-usar)
+8. [Anti-Patrones](#anti-patrones)
+9. [Ver También](#ver-también)
 
 ---
 
 ## TL;DR
 
 ```
-1. Write spec in CLAUDE.md
-2. Claude reads spec automatically
-3. Implementation follows spec exactly
-4. Verify against spec
+1. Escribir spec en CLAUDE.md
+2. Claude lee la spec automáticamente
+3. La implementación sigue la spec exactamente
+4. Verificar contra la spec
 ```
 
-CLAUDE.md IS your spec file. Treat it as a contract.
+CLAUDE.md ES tu archivo de spec. Trátalo como un contrato.
 
 ---
 
-## The Pattern
+## El Patrón
 
-Spec-First Development inverts the typical AI coding flow:
+El Desarrollo Spec-First invierte el flujo típico de codificación con IA:
 
 ```
-Traditional:        Spec-First:
+Tradicional:        Spec-First:
 ───────────         ──────────
-Prompt → Code       Spec → Prompt → Code → Verify
+Prompt → Código     Spec → Prompt → Código → Verificar
   │                   │               │       │
-  └─ Hope it's       └── Contract    └── Follows spec
-     what you want        defined          └── Check against spec
+  └─ Esperando que    └── Contrato    └── Sigue la spec
+     sea lo que           definido         └── Verificar contra spec
+     quieres
 ```
 
-The spec becomes the source of truth that:
-- Constrains what Claude builds
-- Documents decisions for the team
-- Enables verification of completeness
+La spec se convierte en la fuente de verdad que:
+- Restringe lo que Claude construye
+- Documenta decisiones para el equipo
+- Permite verificar la completitud
 
 ---
 
-## Task Granularity: Sizing Work for Agents
+## Granularidad de Tareas: Dimensionar Trabajo para Agentes
 
-Before writing the spec, verify the task is the right size. Agents work best with **vertical slices** — thin, end-to-end units that cut through all layers but implement exactly one complete user behavior (e.g. "password reset via email", not "authentication system").
+Antes de escribir la spec, verifica que la tarea tenga el tamaño correcto. Los agentes funcionan mejor con **slices verticales** — unidades delgadas de extremo a extremo que atraviesan todas las capas pero implementan exactamente un comportamiento de usuario completo (ej. "restablecimiento de contraseña por email", no "sistema de autenticación").
 
-**Rule of thumb**: One agent session = one vertical slice. If the task description requires "and" between two user behaviors, split it.
+**Regla general**: Una sesión de agente = un slice vertical. Si la descripción de la tarea requiere "y" entre dos comportamientos de usuario, divídela.
 
-### PRD Quality Checklist
+### Checklist de Calidad del PRD
 
-Run this before handing any task to an agent. Six dimensions to verify:
+Ejecuta esto antes de entregar cualquier tarea a un agente. Seis dimensiones a verificar:
 
-| Dimension | Question to ask | Red flag |
-|-----------|----------------|----------|
-| **Problem Clarity** | Is the problem statement unambiguous? | "Improve performance" |
-| **Testable Criteria** | Can completion be verified automatically? | "Works well" |
-| **Scope Boundaries** | What is explicitly OUT of scope? | Nothing listed as excluded |
-| **Observable Done** | What does "done" look like to a user? | Internal-only description |
-| **Requirements Clarity** | No implementation details in the spec? | "Use Redis for caching" |
-| **Terminology** | Same terms used throughout? | "user" and "account" mixed |
+| Dimensión | Pregunta a hacer | Señal de alerta |
+|-----------|-----------------|-----------------|
+| **Claridad del Problema** | ¿El enunciado del problema es inequívoco? | "Mejorar el rendimiento" |
+| **Criterios Testeables** | ¿Se puede verificar la completitud automáticamente? | "Funciona bien" |
+| **Límites de Alcance** | ¿Qué está explícitamente FUERA del alcance? | Nada listado como excluido |
+| **Done Observable** | ¿Cómo se ve "terminado" para un usuario? | Descripción solo interna |
+| **Claridad de Requisitos** | ¿No hay detalles de implementación en la spec? | "Usar Redis para caché" |
+| **Terminología** | ¿Se usan los mismos términos en todo el documento? | "usuario" y "cuenta" mezclados |
 
-A task that fails 2+ dimensions needs rework before an agent touches it. The spec review catches ambiguity that will otherwise surface as incorrect implementation mid-session.
+Una tarea que falla en 2+ dimensiones necesita retrabajo antes de que un agente la toque. La revisión de la spec detecta ambigüedad que de otra forma aparecería como implementación incorrecta a mitad de sesión.
 
 ```
-❌ Too big, ambiguous:
+❌ Demasiado grande, ambiguo:
 "Add user authentication to the app"
 
-✅ One vertical slice:
+✅ Un slice vertical:
 "Users can log in with email + password.
 - POST /auth/login returns JWT on success, 401 on failure
 - Invalid credentials show 'Email or password incorrect' (not which is wrong)
@@ -94,78 +95,78 @@ A task that fails 2+ dimensions needs rework before an agent touches it. The spe
 
 ---
 
-## CLAUDE.md Spec Templates
+## Templates de Spec en CLAUDE.md
 
-### Feature Spec (Most Common)
+### Spec de Feature (Más Común)
 
 ```markdown
-## Feature: [Name]
+## Feature: [Nombre]
 
-### Description
-[2-3 sentences explaining the feature purpose]
+### Descripción
+[2-3 oraciones explicando el propósito de la feature]
 
-### Capabilities
-- MUST: [Required functionality]
-- MUST: [Another requirement]
-- SHOULD: [Nice to have]
-- MUST NOT: [Explicit exclusions]
+### Capacidades
+- MUST: [Funcionalidad requerida]
+- MUST: [Otro requisito]
+- SHOULD: [Deseable]
+- MUST NOT: [Exclusiones explícitas]
 
 ### Tech Stack
 - Required: [lib1, lib2, lib3]
 - Forbidden: [lib4, lib5]
 
-### Acceptance Criteria
-- [ ] Criterion 1: [Specific, testable condition]
-- [ ] Criterion 2: [Another condition]
-- [ ] Criterion 3: [Edge case handling]
+### Criterios de Aceptación
+- [ ] Criterio 1: [Condición específica y testeable]
+- [ ] Criterio 2: [Otra condición]
+- [ ] Criterio 3: [Manejo de casos borde]
 
-### API Contract (if applicable)
+### Contrato de API (si aplica)
 - Endpoint: POST /api/[resource]
 - Request: { field1: string, field2: number }
 - Response: { id: string, created: timestamp }
 - Errors: 400 (validation), 404 (not found), 500 (server)
 ```
 
-### Architecture Spec
+### Spec de Arquitectura
 
 ```markdown
-## Architecture: [Component Name]
+## Arquitectura: [Nombre del Componente]
 
-### Purpose
-[Why this component exists]
+### Propósito
+[Por qué existe este componente]
 
-### Boundaries
-- Owns: [What this component is responsible for]
-- Delegates to: [What other components handle]
-- Does NOT: [Explicit non-responsibilities]
+### Límites
+- Posee: [De qué es responsable este componente]
+- Delega a: [Qué manejan otros componentes]
+- NO hace: [No-responsabilidades explícitas]
 
-### Dependencies
-- Upstream: [Components that call this]
-- Downstream: [Components this calls]
+### Dependencias
+- Upstream: [Componentes que llaman a este]
+- Downstream: [Componentes que este llama]
 
-### Data Flow
+### Flujo de Datos
 ```
 Input → Validation → Processing → Output
          │              │
          └─ Errors ─────┘
 ```
 
-### Constraints
-- Performance: [Response time, throughput]
-- Security: [Auth requirements, data handling]
-- Scalability: [Expected load, limits]
+### Restricciones
+- Rendimiento: [Tiempo de respuesta, throughput]
+- Seguridad: [Requisitos de auth, manejo de datos]
+- Escalabilidad: [Carga esperada, límites]
 ```
 
-### API Spec
+### Spec de API
 
 ```markdown
-## API: [Endpoint Name]
+## API: [Nombre del Endpoint]
 
 ### Endpoint
 `POST /api/v1/[resource]`
 
-### Authentication
-Bearer token required. Scopes: `read:resource`, `write:resource`
+### Autenticación
+Bearer token requerido. Scopes: `read:resource`, `write:resource`
 
 ### Request
 ```json
@@ -187,27 +188,27 @@ Bearer token required. Scopes: `read:resource`, `write:resource`
 }
 ```
 
-### Error Codes
-| Code | Meaning | Response Body |
-|------|---------|---------------|
-| 400 | Validation failed | `{ "errors": [...] }` |
-| 401 | Not authenticated | `{ "message": "..." }` |
-| 403 | Not authorized | `{ "message": "..." }` |
-| 404 | Resource not found | `{ "message": "..." }` |
+### Códigos de Error
+| Código | Significado | Cuerpo de Respuesta |
+|--------|------------|-------------------|
+| 400 | Validación fallida | `{ "errors": [...] }` |
+| 401 | No autenticado | `{ "message": "..." }` |
+| 403 | No autorizado | `{ "message": "..." }` |
+| 404 | Recurso no encontrado | `{ "message": "..." }` |
 ```
 
 ---
 
-## Step-by-Step Workflow
+## Flujo de Trabajo Paso a Paso
 
-### Step 1: Write the Spec
+### Paso 1: Escribir la Spec
 
-Before any implementation request, add spec to CLAUDE.md:
+Antes de cualquier solicitud de implementación, agrega la spec a CLAUDE.md:
 
 ```markdown
 ## Feature: User Authentication
 
-### Capabilities
+### Capacidades
 - MUST: Email/password login
 - MUST: JWT token generation
 - MUST: Password hashing with bcrypt
@@ -218,25 +219,25 @@ Before any implementation request, add spec to CLAUDE.md:
 - Required: bcrypt, jsonwebtoken
 - Forbidden: passport.js (too heavy for this use case)
 
-### Acceptance Criteria
+### Criterios de Aceptación
 - [ ] User can login with valid credentials
 - [ ] Invalid credentials return 401
 - [ ] Token expires after 24h (or 7d with remember me)
 - [ ] Passwords hashed with cost factor 12
 ```
 
-### Step 2: Reference Spec in Prompt
+### Paso 2: Referenciar la Spec en el Prompt
 
 ```
 Implement the User Authentication feature as specified in CLAUDE.md.
 Follow the acceptance criteria exactly.
 ```
 
-Claude automatically reads CLAUDE.md and follows the spec.
+Claude lee CLAUDE.md automáticamente y sigue la spec.
 
-### Step 3: Verify Against Spec
+### Paso 3: Verificar Contra la Spec
 
-After implementation, verify:
+Después de la implementación, verifica:
 
 ```
 Review the implementation against the User Authentication spec.
@@ -244,9 +245,9 @@ Check off each acceptance criterion that's satisfied.
 List any gaps.
 ```
 
-### Step 4: Update Spec if Needed
+### Paso 4: Actualizar la Spec si es Necesario
 
-If requirements change during implementation:
+Si los requisitos cambian durante la implementación:
 
 ```
 Update the User Authentication spec to include:
@@ -256,9 +257,9 @@ Then implement the rate limiting.
 
 ---
 
-## Integration with Tools
+## Integración con Herramientas
 
-### With Spec Kit (Greenfield)
+### Con Spec Kit (Greenfield)
 
 ```bash
 # Install Spec Kit
@@ -271,7 +272,7 @@ npx @anthropic/spec-kit init
 /speckit.implement     # Build from spec
 ```
 
-### With OpenSpec (Brownfield)
+### Con OpenSpec (Brownfield)
 
 ```bash
 # Install OpenSpec
@@ -284,7 +285,7 @@ openspec init
 /openspec:archive add-dark-mode     # Merge to specs
 ```
 
-### With Plan Mode
+### Con Plan Mode
 
 ```
 [Press Shift+Tab to enter Plan Mode]
@@ -295,125 +296,125 @@ Review the spec in CLAUDE.md and create an implementation plan.
 
 ---
 
-## When to Use
+## Cuándo Usar
 
-### Use Spec-First
+### Usa Spec-First
 
-| Scenario | Why |
-|----------|-----|
-| New features | Define before building |
-| API design | Contract must be explicit |
-| Architecture decisions | Document constraints |
-| Team collaboration | Shared understanding |
-| Complex requirements | Reduce ambiguity |
+| Escenario | Por Qué |
+|-----------|---------|
+| Features nuevas | Definir antes de construir |
+| Diseño de API | El contrato debe ser explícito |
+| Decisiones de arquitectura | Documentar restricciones |
+| Colaboración en equipo | Entendimiento compartido |
+| Requisitos complejos | Reducir ambigüedad |
 
-### Skip Spec-First
+### Salta Spec-First
 
-| Scenario | Why |
-|----------|-----|
-| Quick fixes | Overhead not worth it |
-| Exploration | Don't know what you want yet |
-| Prototyping | Requirements will change |
-| Single-line changes | Obvious intent |
+| Escenario | Por Qué |
+|-----------|---------|
+| Correcciones rápidas | El overhead no vale la pena |
+| Exploración | Aún no sabes lo que quieres |
+| Prototipado | Los requisitos van a cambiar |
+| Cambios de una línea | Intención obvia |
 
 ---
 
-## Anti-Patterns
+## Anti-Patrones
 
-### Vague Specs
+### Specs Vagas
 
 ```markdown
-# Wrong
+# Incorrecto
 ## Feature: User Management
 - Handle users
 
-# Right
+# Correcto
 ## Feature: User Management
-### Capabilities
+### Capacidades
 - MUST: Create user with email, password, name
 - MUST: Update user profile (name, avatar)
 - MUST: Soft delete (mark as inactive, don't remove data)
 - MUST NOT: Allow duplicate emails
 ```
 
-### Spec After Code
+### Spec Después del Código
 
 ```
-# Wrong workflow
-1. Ask Claude to implement feature
-2. Write spec documenting what was built
+# Flujo incorrecto
+1. Pedirle a Claude que implemente la feature
+2. Escribir spec documentando lo que se construyó
 
-# Right workflow
-1. Write spec defining what should be built
-2. Ask Claude to implement from spec
+# Flujo correcto
+1. Escribir spec definiendo lo que se debe construir
+2. Pedirle a Claude que implemente desde la spec
 ```
 
-### Ignoring Forbidden
+### Ignorar lo Prohibido
 
 ```markdown
-# Don't forget exclusions
+# No olvides las exclusiones
 ### Tech Stack
 - Required: React, TypeScript
 - Forbidden: jQuery, vanilla JS, class components
-             ↑ These constraints prevent drift
+             ↑ Estas restricciones previenen el desfase
 ```
 
 ---
 
-## Modular Spec Design
+## Diseño Modular de Specs
 
-**Pattern**: Break large specifications into multiple focused files instead of cramming everything into a single CLAUDE.md.
+**Patrón**: Divide especificaciones grandes en múltiples archivos enfocados en lugar de meter todo en un solo CLAUDE.md.
 
-### The Problem: Monolithic CLAUDE.md
+### El Problema: CLAUDE.md Monolítico
 
-When specs exceed ~200 lines, several issues emerge:
+Cuando las specs exceden ~200 líneas, surgen varios problemas:
 
-- **Context pollution**: Claude struggles to extract relevant information from bloated context
-- **Cognitive overload**: Developers can't quickly scan for what they need
-- **Maintenance burden**: Updating one area requires navigating unrelated sections
-- **Performance degradation**: Large CLAUDE.md files slow down context loading and processing
+- **Contaminación de contexto**: Claude tiene dificultades para extraer información relevante de un contexto inflado
+- **Sobrecarga cognitiva**: Los desarrolladores no pueden escanear rápidamente lo que necesitan
+- **Carga de mantenimiento**: Actualizar un área requiere navegar secciones no relacionadas
+- **Degradación de rendimiento**: Archivos CLAUDE.md grandes ralentizan la carga y el procesamiento del contexto
 
-### When to Split
+### Cuándo Dividir
 
-| Threshold | Action |
-|-----------|--------|
-| **<100 lines** | Single CLAUDE.md is fine |
-| **100-200 lines** | Consider splitting if distinct domains exist |
-| **>200 lines** | **Split immediately** — you're past the cognitive load threshold |
-| **Multi-team projects** | Split by domain/ownership regardless of size |
+| Umbral | Acción |
+|--------|--------|
+| **<100 líneas** | Un solo CLAUDE.md está bien |
+| **100-200 líneas** | Considerar dividir si existen dominios distintos |
+| **>200 líneas** | **Dividir inmediatamente** — ya superaste el umbral de carga cognitiva |
+| **Proyectos multi-equipo** | Dividir por dominio/propiedad sin importar el tamaño |
 
-### Split Strategies
+### Estrategias de División
 
-**1. Feature-Based Split**
-
-```
-CLAUDE.md              # Core project context
-CLAUDE-auth.md         # Authentication spec
-CLAUDE-api.md          # API endpoints spec
-CLAUDE-billing.md      # Payment processing spec
-```
-
-**2. Role-Based Split**
+**1. División por Feature**
 
 ```
-CLAUDE.md              # Shared conventions
-CLAUDE-frontend.md     # UI/UX specifications
-CLAUDE-backend.md      # API/database specs
-CLAUDE-infra.md        # DevOps/deployment specs
+CLAUDE.md              # Contexto principal del proyecto
+CLAUDE-auth.md         # Spec de autenticación
+CLAUDE-api.md          # Spec de endpoints de API
+CLAUDE-billing.md      # Spec de procesamiento de pagos
 ```
 
-**3. Workflow-Based Split**
+**2. División por Rol**
 
 ```
-CLAUDE.md              # Daily development rules
-CLAUDE-testing.md      # Test specifications
-CLAUDE-release.md      # Release process spec
-CLAUDE-security.md     # Security requirements
+CLAUDE.md              # Convenciones compartidas
+CLAUDE-frontend.md     # Especificaciones de UI/UX
+CLAUDE-backend.md      # Specs de API/base de datos
+CLAUDE-infra.md        # Specs de DevOps/deployment
 ```
 
-### Implementation Pattern
+**3. División por Flujo de Trabajo**
 
-**Main CLAUDE.md** (stays concise):
+```
+CLAUDE.md              # Reglas de desarrollo diario
+CLAUDE-testing.md      # Especificaciones de pruebas
+CLAUDE-release.md      # Spec del proceso de release
+CLAUDE-security.md     # Requisitos de seguridad
+```
+
+### Patrón de Implementación
+
+**CLAUDE.md Principal** (se mantiene conciso):
 ```markdown
 # Project: [NAME]
 
@@ -432,7 +433,7 @@ CLAUDE-security.md     # Security requirements
 - Testing: See @CLAUDE-testing.md
 ```
 
-**CLAUDE-auth.md** (focused spec):
+**CLAUDE-auth.md** (spec enfocada):
 ```markdown
 # Authentication Specification
 
@@ -448,31 +449,31 @@ CLAUDE-security.md     # Security requirements
 [Specific auth security rules...]
 ```
 
-**Benefits**:
-- Claude can reference specific files with `@CLAUDE-auth.md`
-- Faster context loading (only relevant specs)
-- Easier maintenance (edit one domain without affecting others)
-- Better team collaboration (ownership per spec file)
+**Beneficios**:
+- Claude puede referenciar archivos específicos con `@CLAUDE-auth.md`
+- Carga de contexto más rápida (solo specs relevantes)
+- Mantenimiento más fácil (editar un dominio sin afectar otros)
+- Mejor colaboración en equipo (propiedad por archivo de spec)
 
-**Source**: Addy Osmani, ["How to write a good spec for AI agents"](https://addyosmani.com/blog/good-spec/) (Jan 2026)
+**Fuente**: Addy Osmani, ["How to write a good spec for AI agents"](https://addyosmani.com/blog/good-spec/) (Ene 2026)
 
 ---
 
-## Operational Boundaries
+## Límites Operacionales
 
-**Pattern**: Define explicit boundaries for what AI agents should do automatically, ask about, or never touch.
+**Patrón**: Define límites explícitos para lo que los agentes de IA deben hacer automáticamente, preguntar sobre, o nunca tocar.
 
-### The Three-Tier System
+### El Sistema de Tres Niveles
 
-Traditional specs use binary constraints (MUST/MUST NOT), but operational work requires three levels:
+Las specs tradicionales usan restricciones binarias (MUST/MUST NOT), pero el trabajo operacional requiere tres niveles:
 
-| Tier | Meaning | Claude Code Mapping |
-|------|---------|---------------------|
-| **Always** | Execute automatically without asking | Auto-accept mode |
-| **Ask First** | Get user confirmation before proceeding | Default mode |
-| **Never** | Block or require Plan Mode | Plan mode / Hook blocking |
+| Nivel | Significado | Mapeo en Claude Code |
+|-------|------------|---------------------|
+| **Siempre** | Ejecutar automáticamente sin preguntar | Modo auto-accept |
+| **Preguntar Primero** | Obtener confirmación del usuario antes de proceder | Modo por defecto |
+| **Nunca** | Bloquear o requerir Plan Mode | Plan mode / Hook blocking |
 
-### Operational Boundaries Template
+### Template de Límites Operacionales
 
 ```markdown
 ## Boundaries
@@ -499,9 +500,9 @@ Traditional specs use binary constraints (MUST/MUST NOT), but operational work r
 - Bypass security checks
 ```
 
-### Mapping to Claude Code Permissions
+### Mapeo a Permisos de Claude Code
 
-**Always → Permission Allowlist**:
+**Siempre → Permission Allowlist**:
 ```json
 // In .claude/settings.json
 {
@@ -515,11 +516,11 @@ Traditional specs use binary constraints (MUST/MUST NOT), but operational work r
 }
 ```
 
-**Ask First → Default Mode**:
-- Standard behavior, prompts for every action
-- Use for actions with moderate risk/impact
+**Preguntar Primero → Modo Por Defecto**:
+- Comportamiento estándar, pide confirmación para cada acción
+- Usar para acciones con riesgo/impacto moderado
 
-**Never → Plan Mode + Hooks**:
+**Nunca → Plan Mode + Hooks**:
 ```bash
 # Hook configured via settings.json (PreToolUse event)
 #!/bin/bash
@@ -529,16 +530,16 @@ if [[ "$TOOL_NAME" == "Bash" ]] && [[ "$INPUT" =~ "git push origin main" ]]; the
 fi
 ```
 
-### Decision Framework
+### Marco de Decisión
 
-Ask yourself for each action:
-1. **Can it cause data loss?** → Ask First or Never
-2. **Is it reversible with git?** → Maybe Always
-3. **Does it affect other developers?** → Ask First
-4. **Is it a security risk?** → Never
-5. **Is it part of the standard workflow?** → Always
+Pregúntate para cada acción:
+1. **¿Puede causar pérdida de datos?** → Preguntar Primero o Nunca
+2. **¿Es reversible con git?** → Quizás Siempre
+3. **¿Afecta a otros desarrolladores?** → Preguntar Primero
+4. **¿Es un riesgo de seguridad?** → Nunca
+5. **¿Es parte del flujo de trabajo estándar?** → Siempre
 
-### Example: API Development
+### Ejemplo: Desarrollo de API
 
 ```markdown
 ### Always
@@ -560,44 +561,44 @@ Ask yourself for each action:
 - Remove rate limiting
 ```
 
-### Maintenance
+### Mantenimiento
 
-Review boundaries quarterly:
-- **Promote**: Actions that never caused issues (Ask First → Always)
-- **Demote**: Actions that caused problems (Always → Ask First)
-- **Block**: Repeated mistakes (Ask First → Never)
+Revisa los límites trimestralmente:
+- **Promover**: Acciones que nunca causaron problemas (Preguntar Primero → Siempre)
+- **Degradar**: Acciones que causaron problemas (Siempre → Preguntar Primero)
+- **Bloquear**: Errores repetidos (Preguntar Primero → Nunca)
 
-**Source**: Addy Osmani, ["How to write a good spec for AI agents"](https://addyosmani.com/blog/good-spec/) (Jan 2026)
+**Fuente**: Addy Osmani, ["How to write a good spec for AI agents"](https://addyosmani.com/blog/good-spec/) (Ene 2026)
 
 ---
 
-## Command Spec Template
+## Template de Spec de Comandos
 
-**Pattern**: Document executable commands with expected outputs and error handling.
+**Patrón**: Documenta comandos ejecutables con salidas esperadas y manejo de errores.
 
-### Why Command Specs Matter
+### Por Qué Importan las Specs de Comandos
 
-Most specs focus on **features** ("build authentication"), but **commands** ("how to test authentication") are equally critical for AI agents.
+La mayoría de las specs se enfocan en **features** ("construir autenticación"), pero los **comandos** ("cómo probar la autenticación") son igualmente críticos para los agentes de IA.
 
-### Template Structure
+### Estructura del Template
 
 ```markdown
 ## Commands
 
-### [Command Category]
+### [Categoría de Comando]
 
-**Purpose**: [What this command accomplishes]
+**Propósito**: [Lo que logra este comando]
 
 #### Command: `[actual command]`
-**When**: [Trigger condition]
-**Expected Output**: [What success looks like]
-**Error Handling**: [What to do on failure]
-**Flags**: [Important options]
+**When**: [Condición de activación]
+**Expected Output**: [Cómo se ve el éxito]
+**Error Handling**: [Qué hacer en caso de falla]
+**Flags**: [Opciones importantes]
 
 ---
 ```
 
-### Example: Testing Commands
+### Ejemplo: Comandos de Testing
 
 ```markdown
 ## Commands
@@ -634,7 +635,7 @@ Most specs focus on **features** ("build authentication"), but **commands** ("ho
 - `--project chromium`: Test specific browser
 ```
 
-### Example: Build & Deployment
+### Ejemplo: Build y Deployment
 
 ```markdown
 ## Commands
@@ -671,7 +672,7 @@ Most specs focus on **features** ("build authentication"), but **commands** ("ho
 **Never**: Run `pnpm deploy:production` manually — use CI/CD only
 ```
 
-### Example: Database Commands
+### Ejemplo: Comandos de Base de Datos
 
 ```markdown
 ## Commands
@@ -700,9 +701,9 @@ Most specs focus on **features** ("build authentication"), but **commands** ("ho
 **Safety**: Requires `NODE_ENV=development` check
 ```
 
-### Integration with CLAUDE.md
+### Integración con CLAUDE.md
 
-Reference command specs in your main CLAUDE.md:
+Referencia las specs de comandos en tu CLAUDE.md principal:
 
 ```markdown
 ## Commands
@@ -711,26 +712,26 @@ Reference command specs in your main CLAUDE.md:
 - Deploy: See CLAUDE-deployment.md for full procedures
 ```
 
-**Source**: Addy Osmani, ["How to write a good spec for AI agents"](https://addyosmani.com/blog/good-spec/) (Jan 2026)
+**Fuente**: Addy Osmani, ["How to write a good spec for AI agents"](https://addyosmani.com/blog/good-spec/) (Ene 2026)
 
 ---
 
-## Anti-Pattern: Monolithic CLAUDE.md
+## Anti-Patrón: CLAUDE.md Monolítico
 
-### The Problem
+### El Problema
 
-**Symptom**: Your CLAUDE.md has grown to 300+ lines, mixing feature specs, API contracts, testing requirements, deployment procedures, and team conventions.
+**Síntoma**: Tu CLAUDE.md ha crecido a 300+ líneas, mezclando specs de features, contratos de API, requisitos de pruebas, procedimientos de deployment y convenciones del equipo.
 
-**Impact**:
-- **Context inefficiency**: Claude loads entire 300 lines for every request, even for simple tasks
-- **Slow response time**: Large context = slower processing
-- **Reduced accuracy**: Important details get lost in noise
-- **Maintenance overhead**: Updating one section requires navigating unrelated content
-- **Team friction**: Multiple developers editing same file = merge conflicts
+**Impacto**:
+- **Ineficiencia de contexto**: Claude carga las 300 líneas completas para cada solicitud, incluso para tareas simples
+- **Tiempo de respuesta lento**: Contexto grande = procesamiento más lento
+- **Precisión reducida**: Los detalles importantes se pierden en el ruido
+- **Overhead de mantenimiento**: Actualizar una sección requiere navegar contenido no relacionado
+- **Fricción de equipo**: Múltiples desarrolladores editando el mismo archivo = conflictos de merge
 
-### Real-World Example
+### Ejemplo del Mundo Real
 
-**Before** (monolithic):
+**Antes** (monolítico):
 ```markdown
 # CLAUDE.md (387 lines)
 
@@ -765,33 +766,33 @@ Reference command specs in your main CLAUDE.md:
 [8 lines of common issues]
 ```
 
-**Problem**: Claude loads all 387 lines even when user asks: "Add a new API endpoint for user profile"
+**Problema**: Claude carga las 387 líneas completas incluso cuando el usuario pide: "Add a new API endpoint for user profile"
 
-**After** (modular):
+**Después** (modular):
 ```
-CLAUDE.md (82 lines)          # Core context: tech stack, commands, rules
-CLAUDE-auth.md (45 lines)     # Authentication spec only
-CLAUDE-api.md (67 lines)      # API contracts only
-CLAUDE-database.md (52 lines) # Database schema only
-CLAUDE-testing.md (38 lines)  # Test requirements only
-CLAUDE-deploy.md (41 lines)   # Deployment procedures only
-CLAUDE-security.md (55 lines) # Security requirements only
+CLAUDE.md (82 lines)          # Contexto principal: tech stack, comandos, reglas
+CLAUDE-auth.md (45 lines)     # Solo spec de autenticación
+CLAUDE-api.md (67 lines)      # Solo contratos de API
+CLAUDE-database.md (52 lines) # Solo esquema de base de datos
+CLAUDE-testing.md (38 lines)  # Solo requisitos de pruebas
+CLAUDE-deploy.md (41 lines)   # Solo procedimientos de deployment
+CLAUDE-security.md (55 lines) # Solo requisitos de seguridad
 ```
 
-**Benefit**: Claude loads CLAUDE.md (82 lines) + CLAUDE-api.md (67 lines) = 149 lines (61% reduction)
+**Beneficio**: Claude carga CLAUDE.md (82 líneas) + CLAUDE-api.md (67 líneas) = 149 líneas (61% de reducción)
 
-### Split Strategy
+### Estrategia de División
 
-**Step 1: Identify Domains**
+**Paso 1: Identificar Dominios**
 
-Look for natural boundaries in your spec:
-- Do these sections serve different purposes?
-- Would different team members own different sections?
-- Are some sections referenced more frequently than others?
+Busca límites naturales en tu spec:
+- ¿Estas secciones sirven para propósitos diferentes?
+- ¿Diferentes miembros del equipo serían dueños de diferentes secciones?
+- ¿Algunas secciones se referencian con más frecuencia que otras?
 
-**Step 2: Extract to Focused Files**
+**Paso 2: Extraer a Archivos Enfocados**
 
-Move domain-specific content to dedicated files:
+Mueve contenido específico de dominio a archivos dedicados:
 
 ```bash
 # Keep in CLAUDE.md (always loaded)
@@ -806,7 +807,7 @@ Move domain-specific content to dedicated files:
 - Deployment → CLAUDE-deploy.md
 ```
 
-**Step 3: Create Index in Main CLAUDE.md**
+**Paso 3: Crear Índice en el CLAUDE.md Principal**
 
 ```markdown
 # Project: [NAME]
@@ -830,39 +831,39 @@ Reference these files for domain-specific requirements:
 - @CLAUDE-security.md — Security requirements
 ```
 
-**Step 4: Reference When Needed**
+**Paso 4: Referenciar Cuando Sea Necesario**
 
-Claude can reference specific files:
+Claude puede referenciar archivos específicos:
 ```
 User: "Add a new API endpoint for user settings"
 Claude: Reads CLAUDE.md + @CLAUDE-api.md (relevant context only)
 ```
 
-### Maintenance Rules
+### Reglas de Mantenimiento
 
-1. **Keep CLAUDE.md <100 lines** (core context only)
-2. **Domain files <150 lines each** (if bigger, split further)
-3. **Review quarterly**: Merge rarely-used files, split frequently-updated sections
-4. **Use @file references**: Explicitly load what you need
+1. **Mantener CLAUDE.md <100 líneas** (solo contexto principal)
+2. **Archivos de dominio <150 líneas cada uno** (si es más grande, dividir más)
+3. **Revisar trimestralmente**: Fusionar archivos poco usados, dividir secciones actualizadas frecuentemente
+4. **Usar referencias @file**: Cargar explícitamente lo que necesitas
 
-### Migration Checklist
+### Checklist de Migración
 
-- [ ] Identify domains in current CLAUDE.md (>200 lines?)
-- [ ] Create domain-specific files (CLAUDE-[domain].md)
-- [ ] Move content to focused files
-- [ ] Update main CLAUDE.md with index/references
-- [ ] Test: Ask Claude to perform domain-specific task
-- [ ] Verify: Check context usage with `/status`
-- [ ] Document: Update team on new structure
+- [ ] Identificar dominios en el CLAUDE.md actual (¿>200 líneas?)
+- [ ] Crear archivos específicos por dominio (CLAUDE-[dominio].md)
+- [ ] Mover contenido a archivos enfocados
+- [ ] Actualizar CLAUDE.md principal con índice/referencias
+- [ ] Probar: Pedirle a Claude que realice una tarea específica del dominio
+- [ ] Verificar: Revisar uso de contexto con `/status`
+- [ ] Documentar: Actualizar al equipo sobre la nueva estructura
 
-**Source**: Addy Osmani, ["How to write a good spec for AI agents"](https://addyosmani.com/blog/good-spec/) (Jan 2026)
+**Fuente**: Addy Osmani, ["How to write a good spec for AI agents"](https://addyosmani.com/blog/good-spec/) (Ene 2026)
 
 ---
 
-## See Also
+## Ver También
 
-- [../methodologies.md](../methodologies.md) — SDD and other methodologies
-- [Spec Kit Documentation](https://github.blog/ai-and-ml/generative-ai/spec-driven-development-with-ai-get-started-with-a-new-open-source-toolkit/)
-- [OpenSpec Documentation](https://github.com/Fission-AI/OpenSpec)
-- [tdd-with-claude.md](./tdd-with-claude.md) — Combine with TDD
-- [Spec-to-Code Factory](https://github.com/SylvainChabaud/spec-to-code-factory) — Implémentation référence complète avec enforcement outillé (6 gates via Node.js, invariants "No Spec No Code" + "No Task No Commit", ~900K tokens/projet)
+- [../methodologies.md](../methodologies.md) — SDD y otras metodologías
+- [Documentación de Spec Kit](https://github.blog/ai-and-ml/generative-ai/spec-driven-development-with-ai-get-started-with-a-new-open-source-toolkit/)
+- [Documentación de OpenSpec](https://github.com/Fission-AI/OpenSpec)
+- [tdd-with-claude.md](./tdd-with-claude.md) — Combinar con TDD
+- [Spec-to-Code Factory](https://github.com/SylvainChabaud/spec-to-code-factory) — Implementación de referencia completa con enforcement con herramientas (6 gates via Node.js, invariantes "No Spec No Code" + "No Task No Commit", ~900K tokens/proyecto)

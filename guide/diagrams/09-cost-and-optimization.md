@@ -1,36 +1,36 @@
 ---
-title: "Claude Code — Cost & Optimization Diagrams"
-description: "Model selection, cost optimization, subscription tiers, token reduction strategies"
-tags: [cost, optimization, models, tokens, subscription]
+title: "Claude Code — Diagramas de Costos y Optimización"
+description: "Selección de modelo, optimización de costos, niveles de suscripción, estrategias de reducción de tokens"
+tags: [costos, optimización, modelos, tokens, suscripción]
 ---
 
-# Cost & Optimization
+# Costos y Optimización
 
-How to get maximum value from Claude Code while controlling token consumption and costs.
+Cómo obtener el máximo valor de Claude Code mientras controlas el consumo de tokens y los costos.
 
 ---
 
-### Model Selection Decision Flow
+### Flujo de Decisión de Selección de Modelo
 
-Not all tasks need the most powerful model. Using the right model for the right task cuts costs by 5-10x without sacrificing quality.
+No todas las tareas necesitan el modelo más potente. Usar el modelo correcto para la tarea correcta reduce los costos 5-10x sin sacrificar calidad.
 
-> **This diagram assumes an unconstrained budget (Max/API).** On tighter plans (Pro, Teams Standard), apply the budget modifier below.
+> **Este diagrama asume un presupuesto sin restricciones (Max/API).** En planes más ajustados (Pro, Teams Standard), aplica el modificador de presupuesto a continuación.
 
 ```mermaid
 flowchart TD
-    A([Task to complete]) --> B{Task complexity?}
+    A([Tarea a completar]) --> B{¿Complejidad de la tarea?}
 
-    B -->|Simple| C["Simple tasks:<br/>typo fixes, renames,<br/>formatting, translations"]
-    C --> D([Haiku 4.5<br/>💰 Cheapest, fastest<br/>~$0.80/MTok input])
+    B -->|Simple| C["Tareas simples:<br/>corrección de typos, renombramientos,<br/>formato, traducciones"]
+    C --> D([Haiku 4.5<br/>💰 Más económico, más rápido<br/>~$0.80/MTok entrada])
 
-    B -->|Standard| E["Standard tasks:<br/>feature implementation,<br/>bug fixes, refactoring"]
-    E --> F([Sonnet 4.5/4.6<br/>💰💰 Balanced<br/>~$3/MTok input])
+    B -->|Estándar| E["Tareas estándar:<br/>implementación de funcionalidades,<br/>corrección de bugs, refactorización"]
+    E --> F([Sonnet 4.5/4.6<br/>💰💰 Equilibrado<br/>~$3/MTok entrada])
 
-    B -->|Complex| G{Needs deep<br/>reasoning?}
-    G -->|Yes| H["Complex tasks:<br/>architecture decisions,<br/>security review,<br/>multi-file analysis"]
-    H --> I([Opus 4.6 / Sonnet + --think-hard<br/>💰💰💰 Most capable<br/>~$15/MTok input])
+    B -->|Compleja| G{¿Necesita razonamiento<br/>profundo?}
+    G -->|Sí| H["Tareas complejas:<br/>decisiones de arquitectura,<br/>revisión de seguridad,<br/>análisis multi-archivo"]
+    H --> I([Opus 4.6 / Sonnet + --think-hard<br/>💰💰💰 Más capaz<br/>~$15/MTok entrada])
 
-    G -->|No: just large| J["Large but clear tasks:<br/>big refactors,<br/>doc generation"]
+    G -->|No: solo grande| J["Tareas grandes pero claras:<br/>refactorizaciones grandes,<br/>generación de docs"]
     J --> F
 
     style A fill:#F5E6D3,color:#333
@@ -56,65 +56,65 @@ flowchart TD
     click J href "https://github.com/FlorianBruniaux/claude-code-ultimate-guide/blob/main/guide/ultimate-guide.md#25-model-selection--thinking-guide" "Large but clear tasks"
 ```
 
-**Budget modifier** — On constrained plans, downgrade one tier per phase:
+**Modificador de presupuesto** — En planes con restricciones, baja un nivel por fase:
 
-| Plan | Planning phase | Implementation phase |
-|------|---------------|---------------------|
-| **Max / API unconstrained** | Opus | Sonnet |
-| **Pro / Teams Standard** | Sonnet | Haiku (mechanical tasks) |
-| **API tight budget** | Sonnet | Haiku |
+| Plan | Fase de planificación | Fase de implementación |
+|------|----------------------|----------------------|
+| **Max / API sin restricciones** | Opus | Sonnet |
+| **Pro / Teams Standard** | Sonnet | Haiku (tareas mecánicas) |
+| **API presupuesto ajustado** | Sonnet | Haiku |
 
-> *Community pattern (Teams Standard $25/mo): Sonnet for Plan → Haiku for Implementation. Same quality output on mechanical tasks at a fraction of the cost.*
+> *Patrón de la comunidad (Teams Standard $25/mes): Sonnet para Plan → Haiku para Implementación. Misma calidad de resultado en tareas mecánicas a una fracción del costo.*
 
 <details>
-<summary>ASCII version</summary>
+<summary>Versión ASCII</summary>
 
 ```
-Task complexity?
-├─ Simple (typos, format, rename) → Haiku 4.5    ($  — ~5x cheaper)
-├─ Standard (features, bugs)      → Sonnet 4.5/4.6 ($$ — balanced)
-└─ Complex (architecture, sec.)
-   ├─ Needs deep reasoning?        → Opus 4.6      ($$$ — most capable)
-   └─ Just large/clear?            → Sonnet 4.6    ($$ — handles it)
+¿Complejidad de la tarea?
+├─ Simple (typos, formato, renombrar) → Haiku 4.5    ($  — ~5x más económico)
+├─ Estándar (funcionalidades, bugs)   → Sonnet 4.5/4.6 ($$ — equilibrado)
+└─ Compleja (arquitectura, seguridad)
+   ├─ ¿Necesita razonamiento profundo? → Opus 4.6      ($$$ — más capaz)
+   └─ ¿Solo grande/clara?              → Sonnet 4.6    ($$ — lo maneja)
 
-Budget modifier (downgrade one tier on constrained plans):
+Modificador de presupuesto (bajar un nivel en planes restringidos):
   Max/API    → Opus plan, Sonnet impl
-  Pro/Teams  → Sonnet plan, Haiku impl (mechanical tasks)
+  Pro/Teams  → Sonnet plan, Haiku impl (tareas mecánicas)
 ```
 
 </details>
 
-> **Source**: [Model Selection](../ultimate-guide.md#model-selection) — Line ~2634
+> **Fuente**: [Selección de Modelo](../ultimate-guide.md#model-selection) — Línea ~2634
 
 ---
 
-### Cost Optimization Decision Tree
+### Árbol de Decisión de Optimización de Costos
 
-High token costs are usually fixable. This systematic tree identifies the root cause and points to the right fix for each waste pattern.
+Los costos altos de tokens generalmente se pueden arreglar. Este árbol sistemático identifica la causa raíz y apunta a la corrección correcta para cada patrón de desperdicio.
 
 ```mermaid
 flowchart TD
-    A([High token costs?]) --> B{Context<br/>too large?}
-    B -->|Yes| C(Use /compact<br/>or start fresh session)
-    C --> Z([Saves 40-60%<br/>per session])
+    A([¿Costos altos de tokens?]) --> B{¿Contexto<br/>muy grande?}
+    B -->|Sí| C(Usar /compact<br/>o iniciar sesión nueva)
+    C --> Z([Ahorra 40-60%<br/>por sesión])
 
-    B -->|No| D{Verbose<br/>responses?}
-    D -->|Yes| E(Add CLAUDE.md instruction:<br/>'Be concise, avoid explanations')
-    E --> Z2([Saves 20-30%])
+    B -->|No| D{¿Respuestas<br/>muy extensas?}
+    D -->|Sí| E(Agregar instrucción en CLAUDE.md:<br/>'Sé conciso, evita explicaciones')
+    E --> Z2([Ahorra 20-30%])
 
-    D -->|No| F{Re-explaining<br/>context repeatedly?}
-    F -->|Yes| G(Move repeated context<br/>to CLAUDE.md)
-    G --> Z3([Saves 15-25%])
+    D -->|No| F{¿Re-explicando<br/>contexto repetidamente?}
+    F -->|Sí| G(Mover contexto repetido<br/>a CLAUDE.md)
+    G --> Z3([Ahorra 15-25%])
 
-    F -->|No| H{Using wrong<br/>model for task?}
-    H -->|Yes| I(Use Haiku for simple tasks<br/>See model selection tree)
-    I --> Z4([Saves 50-90%<br/>on simple tasks])
+    F -->|No| H{¿Usando el modelo<br/>equivocado para la tarea?}
+    H -->|Sí| I(Usar Haiku para tareas simples<br/>Ver árbol de selección de modelo)
+    I --> Z4([Ahorra 50-90%<br/>en tareas simples])
 
-    H -->|No| J{MCP server<br/>noisy output?}
-    J -->|Yes| K(Review MCP verbosity<br/>Filter tool output)
-    K --> Z5([Saves 10-20%])
+    H -->|No| J{¿Servidor MCP<br/>con salida ruidosa?}
+    J -->|Sí| K(Revisar verbosidad del MCP<br/>Filtrar salida de herramientas)
+    K --> Z5([Ahorra 10-20%])
 
-    J -->|No| L([Baseline cost<br/>acceptable])
+    J -->|No| L([Costo base<br/>aceptable])
 
     style A fill:#F5E6D3,color:#333
     style B fill:#E87E2F,color:#fff
@@ -149,57 +149,57 @@ flowchart TD
 ```
 
 <details>
-<summary>ASCII version</summary>
+<summary>Versión ASCII</summary>
 
 ```
-High costs?
-├─ Context too large?      → /compact or new session    (40-60% saving)
-├─ Verbose responses?      → CLAUDE.md: be concise      (20-30% saving)
-├─ Repeating context?      → Move to CLAUDE.md          (15-25% saving)
-├─ Wrong model?            → Use Haiku for simple tasks (50-90% saving)
-├─ Noisy MCP output?       → Filter tool output         (10-20% saving)
-└─ None of the above?      → Baseline cost, acceptable
+¿Costos altos?
+├─ ¿Contexto muy grande?       → /compact o nueva sesión      (40-60% ahorro)
+├─ ¿Respuestas muy extensas?   → CLAUDE.md: sé conciso        (20-30% ahorro)
+├─ ¿Repitiendo contexto?       → Mover a CLAUDE.md            (15-25% ahorro)
+├─ ¿Modelo equivocado?         → Usar Haiku para tareas simples (50-90% ahorro)
+├─ ¿Salida MCP ruidosa?        → Filtrar salida de herramientas (10-20% ahorro)
+└─ ¿Ninguno de los anteriores? → Costo base, aceptable
 ```
 
 </details>
 
-> **Source**: [Cost Optimization](../ultimate-guide.md#cost-optimization) — Line ~8878
+> **Fuente**: [Optimización de Costos](../ultimate-guide.md#cost-optimization) — Línea ~8878
 
 ---
 
-### Subscription Tiers — What Each Unlocks
+### Niveles de Suscripción — Qué Desbloquea Cada Uno
 
-Different tiers unlock different Claude Code capabilities. Knowing the limits helps you plan usage and justify upgrades.
+Los diferentes niveles desbloquean diferentes capacidades de Claude Code. Conocer los límites te ayuda a planificar el uso y justificar mejoras de plan.
 
 ```mermaid
 flowchart LR
-    subgraph FREE["Free Tier"]
-        F1[Claude.ai web only]
-        F2[Limited messages/day]
-        F3[❌ No Claude Code CLI]
-        F4[❌ No parallel sessions]
+    subgraph FREE["Nivel Gratuito"]
+        F1[Solo Claude.ai web]
+        F2[Mensajes limitados/día]
+        F3[❌ Sin Claude Code CLI]
+        F4[❌ Sin sesiones paralelas]
     end
 
-    subgraph PRO["Pro ($20/mo)"]
+    subgraph PRO["Pro ($20/mes)"]
         P1[Claude Code CLI ✓]
-        P2[Limited usage<br/>~1x baseline]
-        P3[Personal projects]
-        P4[❌ No parallel sessions<br/>out of the box]
+        P2[Uso limitado<br/>~1x base]
+        P3[Proyectos personales]
+        P4[❌ Sin sesiones paralelas<br/>por defecto]
     end
 
-    subgraph MAX["Max ($100-200/mo)"]
+    subgraph MAX["Max ($100-200/mes)"]
         M1[Claude Code CLI ✓]
-        M2[5x-20x more usage]
-        M3[Parallel sessions ✓]
-        M4[Priority access ✓]
+        M2[5x-20x más uso]
+        M3[Sesiones paralelas ✓]
+        M4[Acceso prioritario ✓]
     end
 
     subgraph TEAM["Team / Enterprise"]
-        T1[Per-seat pricing]
-        T2[Admin controls ✓]
-        T3[Usage analytics ✓]
-        T4[SSO + compliance ✓]
-        T5[Audit logs ✓]
+        T1[Precio por puesto]
+        T2[Controles de admin ✓]
+        T3[Analíticas de uso ✓]
+        T4[SSO + cumplimiento ✓]
+        T5[Logs de auditoría ✓]
     end
 
     style F3 fill:#E85D5D,color:#fff
@@ -236,62 +236,62 @@ flowchart LR
 ```
 
 <details>
-<summary>ASCII version</summary>
+<summary>Versión ASCII</summary>
 
 ```
-FREE         PRO ($20)        MAX ($100-200)   TEAM/Enterprise
-────         ─────────        ──────────────   ───────────────
-Web only     CLI ✓            CLI ✓            Per-seat
-Limited msgs Limited usage    5-20x usage      Admin controls
-No CLI       Personal use     Parallel ✓       Analytics
-             No parallel      Priority ✓       SSO + compliance
+GRATUITO     PRO ($20)        MAX ($100-200)   TEAM/Enterprise
+────────     ─────────        ──────────────   ───────────────
+Solo web     CLI ✓            CLI ✓            Por puesto
+Msgs. limit. Uso limitado     5-20x uso        Controles admin
+Sin CLI      Uso personal     Paralelo ✓       Analíticas
+             Sin paralelo     Prioritario ✓    SSO + cumplimiento
 ```
 
 </details>
 
-> **Source**: [Subscription Tiers](../ultimate-guide.md#subscription-tiers) — Line ~1933
+> **Fuente**: [Niveles de Suscripción](../ultimate-guide.md#subscription-tiers) — Línea ~1933
 
 ---
 
-### Token Reduction Strategies Pipeline
+### Pipeline de Estrategias de Reducción de Tokens
 
-Multiple strategies stack for cumulative token savings. Apply them in order from highest impact to lowest effort.
+Múltiples estrategias se acumulan para ahorros de tokens acumulativos. Aplícalas en orden desde el mayor impacto hasta el menor esfuerzo.
 
 ```mermaid
 flowchart LR
-    BASE([Baseline:<br/>100% tokens]) --> RTK
+    BASE([Base:<br/>100% tokens]) --> RTK
 
-    subgraph RTK["Strategy 1: RTK Proxy"]
-        R1[Raw CLI output<br/>→ filtered output]
-        R2["git status, cargo test,<br/>pnpm list → compressed"]
-        R3[Saves 60-90%<br/>on CLI commands]
+    subgraph RTK["Estrategia 1: RTK Proxy"]
+        R1[Salida CLI cruda<br/>→ salida filtrada]
+        R2["git status, cargo test,<br/>pnpm list → comprimido"]
+        R3[Ahorra 60-90%<br/>en comandos CLI]
     end
 
     RTK --> COMP
 
-    subgraph COMP["Strategy 2: /compact"]
-        C1[Long conversation<br/>→ summarized]
-        C2[Keep decisions,<br/>drop verbose reasoning]
-        C3[Saves 40-60%<br/>at checkpoint]
+    subgraph COMP["Estrategia 2: /compact"]
+        C1[Conversación larga<br/>→ resumida]
+        C2[Conservar decisiones,<br/>eliminar razonamiento extenso]
+        C3[Ahorra 40-60%<br/>en puntos de control]
     end
 
     COMP --> CLAUDE_MD
 
-    subgraph CLAUDE_MD["Strategy 3: CLAUDE.md"]
-        CM1[Repeated context<br/>→ persistent instructions]
-        CM2[No re-explaining<br/>project conventions]
-        CM3[Saves 15-25%<br/>per session]
+    subgraph CLAUDE_MD["Estrategia 3: CLAUDE.md"]
+        CM1[Contexto repetido<br/>→ instrucciones persistentes]
+        CM2[Sin re-explicar<br/>convenciones del proyecto]
+        CM3[Ahorra 15-25%<br/>por sesión]
     end
 
     CLAUDE_MD --> MODEL
 
-    subgraph MODEL["Strategy 4: Model Selection"]
-        MO1[Haiku for simple tasks<br/>instead of Sonnet]
-        MO2[Same quality output<br/>at fraction of cost]
-        MO3[Saves 50-90%<br/>on simple tasks]
+    subgraph MODEL["Estrategia 4: Selección de Modelo"]
+        MO1[Haiku para tareas simples<br/>en lugar de Sonnet]
+        MO2[Misma calidad de resultado<br/>a fracción del costo]
+        MO3[Ahorra 50-90%<br/>en tareas simples]
     end
 
-    MODEL --> RESULT([Optimized:<br/>10-20% of baseline<br/>for typical usage])
+    MODEL --> RESULT([Optimizado:<br/>10-20% de la base<br/>para uso típico])
 
     style BASE fill:#E85D5D,color:#fff
     style R3 fill:#7BC47F,color:#333
@@ -317,22 +317,22 @@ flowchart LR
 ```
 
 <details>
-<summary>ASCII version</summary>
+<summary>Versión ASCII</summary>
 
 ```
-100% baseline
+100% base
     │
-RTK proxy (CLI output compression)  → -60-90% on CLI ops
+RTK proxy (compresión de salida CLI)       → -60-90% en ops CLI
     │
-/compact (conversation summarization) → -40-60% at checkpoint
+/compact (resumen de conversación)          → -40-60% en punto de control
     │
-CLAUDE.md (avoid repeated context)    → -15-25% per session
+CLAUDE.md (evitar contexto repetido)        → -15-25% por sesión
     │
-Model selection (Haiku for simple)    → -50-90% on simple tasks
+Selección de modelo (Haiku para simples)    → -50-90% en tareas simples
     │
-~10-20% of baseline for typical usage
+~10-20% de la base para uso típico
 ```
 
 </details>
 
-> **Source**: [Token Optimization](../ultimate-guide.md#token-optimization) — Line ~13355
+> **Fuente**: [Optimización de Tokens](../ultimate-guide.md#token-optimization) — Línea ~13355

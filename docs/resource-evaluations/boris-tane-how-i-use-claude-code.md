@@ -1,96 +1,96 @@
-# Resource Evaluation: "How I use Claude Code" — Boris Tane
+# Evaluación de Recurso: "How I use Claude Code" — Boris Tane
 
 **URL**: https://boristane.com/blog/how-i-use-claude-code/
-**Author**: Boris Tane, Engineering Lead @ Cloudflare
-**Date published**: February 2026
-**Evaluation date**: 2026-02-22
-**Score**: 4/5
+**Autor**: Boris Tane, Engineering Lead @ Cloudflare
+**Fecha de publicación**: Febrero 2026
+**Fecha de evaluación**: 2026-02-22
+**Puntuación**: 4/5
 
 ---
 
-## Summary
+## Resumen
 
-9-month practitioner account of using Claude Code in production at Cloudflare. Describes a structured plan-driven workflow with an original pattern — the **Annotation Cycle** — where human and agent iterate on a markdown plan file before any implementation begins.
-
----
-
-## Scoring Grid
-
-| Criterion | Score | Notes |
-|-----------|-------|-------|
-| **Novelty** | 4/5 | Annotation Cycle not documented elsewhere in the guide |
-| **Author credibility** | 5/5 | Engineering Lead at Cloudflare, 9 months usage |
-| **Actionability** | 4/5 | Concrete prompts, phases, examples |
-| **Accuracy** | 4/5 | Consistent with Claude Code behavior (verified) |
-| **Depth** | 4/5 | Practitioner insights, not surface-level tips |
-
-**Overall: 4/5** — High value. Integrate within 1 week.
+Relato de un profesional con 9 meses de experiencia usando Claude Code en producción en Cloudflare. Describe un flujo de trabajo estructurado orientado a la planificación con un patrón original — el **Annotation Cycle** — donde humano y agente iteran sobre un archivo markdown de plan antes de cualquier implementación.
 
 ---
 
-## Key Insights
+## Grilla de Puntuación
 
-### 1. Emphatic Research Language
-Without strong signal, Claude skims. Words like "deeply", "in great detail", "intricacies" shift behavior from surface scan to thorough investigation. Output must be written to a file — verbal summaries disappear on context compaction.
+| Criterio | Puntuación | Notas |
+|----------|-----------|-------|
+| **Novedad** | 4/5 | Annotation Cycle no documentado en ningún otro lugar de la guía |
+| **Credibilidad del autor** | 5/5 | Engineering Lead en Cloudflare, 9 meses de uso |
+| **Accionabilidad** | 4/5 | Prompts concretos, fases, ejemplos |
+| **Precisión** | 4/5 | Consistente con el comportamiento de Claude Code (verificado) |
+| **Profundidad** | 4/5 | Insights de profesional, no tips superficiales |
 
-### 2. The Annotation Cycle
-Core innovation: iterate on `plan.md` with human annotations before any code is written. Human adds comments directly to the plan file, agent revises, repeat until no open questions remain. Typical: 1-6 iterations.
+**General: 4/5** — Alto valor. Integrar dentro de 1 semana.
 
-The guard prompt "do NOT implement anything yet" is critical — without it, Claude will start coding during planning.
+---
 
-### 3. Markdown as Shared Mutable State
-Quote: "The markdown file acts as shared mutable state between you and the agent." This is the key insight — the plan file isn't just documentation, it's the coordination artifact.
+## Insights Clave
 
-### 4. Terse Feedback in Implementation Phase
-Once plan is approved, implementation is mechanical. Short feedback ("that looks right", screenshots) is more effective than paragraphs — decisions are already made.
+### 1. Lenguaje de Investigación Enfático
+Sin una señal fuerte, Claude hace un barrido superficial. Palabras como "deeply", "in great detail", "intricacies" cambian el comportamiento de un escaneo superficial a una investigación profunda. El resultado debe escribirse en un archivo — los resúmenes verbales desaparecen con la compactación de contexto.
 
-### 5. Complementary Techniques
-- Cherry-picking: implement a subset of the plan
-- Scope trimming: remove items before implementing
-- Reference-based guidance: "do it like auth.ts"
-- Revert & re-scope: `git revert` + restart with narrower plan
+### 2. El Annotation Cycle
+Innovación central: iterar sobre `plan.md` con anotaciones humanas antes de escribir cualquier código. El humano agrega comentarios directamente al archivo del plan, el agente revisa, se repite hasta que no queden preguntas abiertas. Típicamente: 1-6 iteraciones.
+
+El prompt de guardia "do NOT implement anything yet" es crítico — sin él, Claude empezará a codear durante la planificación.
+
+### 3. Markdown como Estado Mutable Compartido
+Cita: "The markdown file acts as shared mutable state between you and the agent." Este es el insight clave — el archivo del plan no es solo documentación, es el artefacto de coordinación.
+
+### 4. Feedback Conciso en la Fase de Implementación
+Una vez aprobado el plan, la implementación es mecánica. Feedback corto ("that looks right", capturas de pantalla) es más efectivo que párrafos — las decisiones ya están tomadas.
+
+### 5. Técnicas Complementarias
+- Cherry-picking: implementar un subconjunto del plan
+- Recorte de alcance: eliminar elementos antes de implementar
+- Guía basada en referencia: "do it like auth.ts"
+- Revertir y replantear: `git revert` + reiniciar con plan más acotado
 
 ---
 
 ## Fact-Check
 
-| Claim | Verified | Notes |
-|-------|----------|-------|
-| Emphatic language changes research depth | ✓ Plausible | Consistent with prompt engineering principles |
-| Plan files survive context compaction | ✓ Accurate | Files are external to conversation |
-| "Guard prompt" prevents premature implementation | ✓ Accurate | Explicit constraints work as documented |
-| 1-6 annotation iterations typical | ○ Unverified | Author's personal experience, no sample size |
+| Afirmación | Verificada | Notas |
+|------------|-----------|-------|
+| El lenguaje enfático cambia la profundidad de investigación | ✓ Plausible | Consistente con principios de prompt engineering |
+| Los archivos de plan sobreviven la compactación de contexto | ✓ Preciso | Los archivos son externos a la conversación |
+| El "guard prompt" previene implementación prematura | ✓ Preciso | Las restricciones explícitas funcionan según lo documentado |
+| 1-6 iteraciones de anotación típicas | ○ No verificado | Experiencia personal del autor, sin tamaño de muestra |
 
 ---
 
-## Integration Decision
+## Decisión de Integración
 
-**Decision**: Integrate (Score 4) — Added as new section in `guide/workflows/plan-driven.md`.
+**Decisión**: Integrar (Puntuación 4) — Agregado como nueva sección en `guide/workflows/plan-driven.md`.
 
-**What was integrated**:
-- Section "Advanced: Custom Markdown Plans (Boris Tane Pattern)"
-- Three-phase workflow diagram (Research → Annotation Cycle → Implementation)
-- Emphatic research prompts with rationale
-- Annotation Cycle diagram with exit criteria
-- Guard prompt example
-- Phase 3 mechanical implementation guidance
-- Complementary techniques table
-- Decision table: `/plan` vs custom `.md`
+**Lo que se integró**:
+- Sección "Advanced: Custom Markdown Plans (Boris Tane Pattern)"
+- Diagrama de flujo de trabajo en tres fases (Research → Annotation Cycle → Implementation)
+- Prompts de investigación enfática con justificación
+- Diagrama del Annotation Cycle con criterios de salida
+- Ejemplo de guard prompt
+- Guía de implementación mecánica de la Fase 3
+- Tabla de técnicas complementarias
+- Tabla de decisión: `/plan` vs `.md` personalizado
 
-**Cross-references added**:
-- `guide/methodologies.md` — callout after Plan-First section
-- `machine-readable/reference.yaml` — 4 entries (pattern, source, author)
-
----
-
-## What Was Not Integrated
-
-- Specific cost figures (not verifiable for general users)
-- Cloudflare-specific tooling references (not generalizable)
-- Exact iteration counts (too anecdotal without sample size)
+**Referencias cruzadas agregadas**:
+- `guide/methodologies.md` — nota después de la sección Plan-First
+- `machine-readable/reference.yaml` — 4 entradas (patrón, fuente, autor)
 
 ---
 
-## Attribution
+## Lo que No Se Integró
 
-> Boris Tane, Engineering Lead @ Cloudflare. Source: ["How I use Claude Code"](https://boristane.com/blog/how-i-use-claude-code/) (Feb 2026).
+- Cifras de costos específicas (no verificables para usuarios generales)
+- Referencias a herramientas específicas de Cloudflare (no generalizables)
+- Conteos exactos de iteraciones (demasiado anecdóticos sin tamaño de muestra)
+
+---
+
+## Atribución
+
+> Boris Tane, Engineering Lead @ Cloudflare. Fuente: ["How I use Claude Code"](https://boristane.com/blog/how-i-use-claude-code/) (Feb 2026).

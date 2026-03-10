@@ -1,33 +1,33 @@
 ---
-description: "Code quality review criteria for plan and code reviews"
+description: "Criterios de revisión de calidad de código para revisiones de planes y código"
 ---
 
-# Code Quality Review Criteria
+# Criterios de Revisión de Calidad de Código
 
-When reviewing code quality, evaluate these dimensions:
+Al revisar la calidad del código, evalúa estas dimensiones:
 
-## Organization
-- Is the module structure logical and consistent?
-- Are files in the right directories?
-- Is the naming convention consistent across the codebase?
+## Organización
+- ¿La estructura de módulos es lógica y consistente?
+- ¿Los archivos están en los directorios correctos?
+- ¿La convención de nombres es consistente en todo el codebase?
 
-## DRY Violations
-- Flag any duplicated logic (be aggressive)
-- Identify copy-paste patterns that should be abstracted
-- Check for repeated configuration or magic values
+## Violaciones DRY
+- Señala cualquier lógica duplicada (sé agresivo)
+- Identifica patrones de copy-paste que deberían abstraerse
+- Verifica configuraciones repetidas o valores mágicos
 
-## Error Handling
-- Are errors handled at the right level (not swallowed, not over-caught)?
-- Are edge cases explicitly handled or documented as out-of-scope?
-- Do error messages provide enough context for debugging?
-- Are there silent failures (empty catch blocks, ignored return values)?
+## Manejo de Errores
+- ¿Los errores se manejan en el nivel correcto (no se tragan, no se capturan en exceso)?
+- ¿Los casos límite se manejan explícitamente o se documentan como fuera de alcance?
+- ¿Los mensajes de error proporcionan suficiente contexto para depuración?
+- ¿Hay fallas silenciosas (bloques catch vacíos, valores de retorno ignorados)?
 
-## Technical Debt
-- Which areas have the highest maintenance burden?
-- Are there TODO/FIXME comments that should be addressed now?
-- Is there dead code that should be removed?
+## Deuda Técnica
+- ¿Qué áreas tienen la mayor carga de mantenimiento?
+- ¿Hay comentarios TODO/FIXME que deberían atenderse ahora?
+- ¿Hay código muerto que debería eliminarse?
 
-## Engineering Balance
-- Are there areas that are over-engineered (premature abstraction, unnecessary complexity)?
-- Are there areas that are under-engineered (fragile, hacky, missing validation)?
-- Does the complexity match the actual requirements?
+## Balance de Ingeniería
+- ¿Hay áreas sobre-ingenierizadas (abstracción prematura, complejidad innecesaria)?
+- ¿Hay áreas sub-ingenierizadas (frágiles, hacky, sin validación)?
+- ¿La complejidad corresponde a los requisitos reales?

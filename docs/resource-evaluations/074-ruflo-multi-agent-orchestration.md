@@ -1,139 +1,139 @@
-# Resource Evaluation #074 — Ruflo: Multi-Agent Orchestration Platform for Claude Code
+# Evaluación de Recurso #074 — Ruflo: Multi-Agent Orchestration Platform for Claude Code
 
-**Source:** [github.com/ruvnet/ruflo](https://github.com/ruvnet/ruflo)
-**npm package:** `claude-flow` (ancien nom du projet, npm non encore migre)
-**Type:** Open source (MIT) — framework d'orchestration multi-agent pour Claude Code
-**Author:** ruvnet
-**Evaluated:** 2026-03-05
-**Traction:** 18,839 stars, 2,096 forks, 452 PRs, 5,900+ commits
-
----
-
-## Contexte important
-
-Ruflo etait precedemment connu sous le nom **claude-flow** (github.com/ruvnet/claude-flow). Le rebrand recient est une information structurelle a noter: le package npm reste `claude-flow`, l'URL d'install curl pointe encore sur l'ancien repo. Surveiller la stabilite de la transition.
+**Fuente:** [github.com/ruvnet/ruflo](https://github.com/ruvnet/ruflo)
+**Paquete npm:** `claude-flow` (nombre anterior del proyecto, npm aún no migrado)
+**Tipo:** Open source (MIT) — framework de orquestación multi-agente para Claude Code
+**Autor:** ruvnet
+**Evaluado:** 2026-03-05
+**Tracción:** 18,839 stars, 2,096 forks, 452 PRs, 5,900+ commits
 
 ---
 
-## Resume du contenu
+## Contexto importante
 
-- **Multi-agent orchestration framework**: transforme Claude Code en plateforme multi-agent avec reine + workers hierarchiques, mesh topologies, ou swarms
-- **Architecture en couches**: CLI + MCP server → Q-Learning router → Mixture of Experts (8) → 60+ agents specialises (coders, testers, reviewers, architects, security auditors...)
-- **42+ skills, 17 hooks** integres
-- **RuVector**: composant WebAssembly, HNSW vector search, SONA self-optimization, 9 algorithmes de reinforcement learning
-- **SQLite persistence** (AgentDB, WAL mode) + 8 types de memoire incluant partage cross-agent
-- **Installation**: `npx ruflo@latest init --wizard` (voie recommandee) ou `curl -fsSL https://cdn.jsdelivr.net/gh/ruvnet/claude-flow@main/scripts/install.sh | bash` (voie a eviter)
-- **Claims de performance** (voir section Fact-Check):
-  - 84.8% SWE-Bench solve rate
-  - 32.3% reduction de tokens
-  - 2.8-4.4x speedup en coordination parallele
-  - 352x WASM transforms vs LLM calls
-  - 16,400 vector queries/seconde
+Ruflo era previamente conocido con el nombre **claude-flow** (github.com/ruvnet/claude-flow). El rebrand reciente es una información estructural a tener en cuenta: el paquete npm sigue siendo `claude-flow`, la URL de instalación con curl todavía apunta al repo anterior. Monitorear la estabilidad de la transición.
+
+---
+
+## Resumen del contenido
+
+- **Framework de orquestación multi-agente**: transforma Claude Code en plataforma multi-agente con reina + workers jerárquicos, topologías mesh o swarms
+- **Arquitectura en capas**: CLI + MCP server → Q-Learning router → Mixture of Experts (8) → 60+ agentes especializados (coders, testers, reviewers, architects, security auditors...)
+- **42+ skills, 17 hooks** integrados
+- **RuVector**: componente WebAssembly, HNSW vector search, SONA self-optimization, 9 algoritmos de reinforcement learning
+- **Persistencia SQLite** (AgentDB, modo WAL) + 8 tipos de memoria incluyendo compartición cross-agent
+- **Instalación**: `npx ruflo@latest init --wizard` (vía recomendada) o `curl -fsSL https://cdn.jsdelivr.net/gh/ruvnet/claude-flow@main/scripts/install.sh | bash` (vía a evitar)
+- **Claims de rendimiento** (ver sección de verificación de hechos):
+  - 84.8% tasa de resolución en SWE-Bench
+  - 32.3% reducción de tokens
+  - 2.8-4.4x speedup en coordinación paralela
+  - 352x transformaciones WASM vs llamadas LLM
+  - 16,400 consultas vectoriales/segundo
   - SONA self-optimization <0.05ms
 
 ---
 
-## Score de pertinence
+## Puntuación de pertinencia
 
-| Score | Signification |
-|-------|---------------|
-| 5 | Essentiel — Gap majeur dans le guide |
-| 4 | Tres pertinent — Amelioration significative |
-| **3** | **Pertinent — Complement utile** |
-| 2 | Marginal — Watch: trop recent, claims non verifies |
-| 1 | Hors scope — Non pertinent |
+| Puntuación | Significado |
+|------------|-------------|
+| 5 | Esencial — Brecha mayor en la guía |
+| 4 | Muy pertinente — Mejora significativa |
+| **3** | **Pertinente — Complemento útil** |
+| 2 | Marginal — Watch: demasiado reciente, claims no verificados |
+| 1 | Fuera de alcance — No pertinente |
 
-**Score final: 3/5**
+**Puntuación final: 3/5**
 
-**Justification:** 18.9k stars est un signal d'adoption reel pour un outil de niche. Le guide couvre l'orchestration multi-agent native (Task tool, TeammateTool) mais pas les frameworks externes qui remplacent/augmentent cette couche. Gap reel, categorie absente de `guide/third-party-tools.md`. Score abaisse de 4 a 3 suite au challenge: curl|bash install depuis CDN non audite, claims de performance non verifiables, rebrand recent = instabilite potentielle.
-
----
-
-## Comparatif
-
-| Aspect | Ruflo | Notre guide |
-|--------|-------|-------------|
-| Orchestration multi-agent native | Architecture supplementaire | Couvre Task tool + TeammateTool nativement |
-| Framework externe d'orchestration | Nouveau pattern | Absent de third-party-tools.md |
-| Hooks integration Claude Code | 17 hooks integres | Section hooks couverte, pas d'orchestrateur externe |
-| MCP server integration | Oui, TypeScript | MCP documente extensivement |
-| Performance claims verifiables | Non (voir fact-check) | Stats documentees avec sources |
-| Audit securite install | Non effectue | Guide recommande audit avant install |
-| Adoption / communaute | 18.9k stars, #42 repos AI | Oui pour les outils recommandes |
+**Justificación:** 18.9k stars es una señal de adopción real para una herramienta de nicho. La guía cubre la orquestación multi-agente nativa (Task tool, TeammateTool) pero no los frameworks externos que reemplazan/aumentan esta capa. Brecha real, categoría ausente de `guide/third-party-tools.md`. Puntuación reducida de 4 a 3 tras el cuestionamiento: instalación curl|bash desde CDN no auditado, claims de rendimiento no verificables, rebrand reciente = inestabilidad potencial.
 
 ---
 
-## Recommandations
+## Comparativo
 
-**Action: Integrer a moyen terme — apres source audit et clarification claims**
-
-**Ou integrer**: `guide/third-party-tools.md` section "Multi-Agent Orchestration" — pas en entree outil seule, mais comme exemple primaire d'une nouvelle sous-categorie **"External Orchestration Frameworks"** distincte des outils multi-instance actuels (Gas Town, multiclaude).
-
-La distinction est importante: Gas Town / multiclaude = lancer plusieurs Claude Code en parallele. Ruflo = remplacer/augmenter l'orchestration interne de Claude Code avec un framework complet. Ce sont deux niveaux architecturaux differents.
-
-**Ce qui doit se passer avant integration:**
-
-1. **Source audit `npx ruflo@latest`** via `npm pack ruflo` — verifier absence de preinstall scripts malveillants, confirmer que le package correspond a ce que le README decrit
-2. **Clarifier le rebrand**: confirmer que `ruvnet/ruflo` est bien le repo actif et que claude-flow est archive ou redirige
-3. **Baliser tous les claims** comme "claim auteur, non verifie" — aucun chiffre (84.8%, 352x, 16,400/s) ne peut entrer dans le guide sans methodologie publiee
-4. **Exclure la voie curl|bash** des recommandations (voir section securite)
-
-**Framing correct pour l'entree guide:**
-> Ruflo (anciennement claude-flow) est le framework d'orchestration externe le plus adopte pour Claude Code (18.9k stars). Il ajoute une couche multi-agent complete au-dessus de Claude Code: 60+ agents specialises, routing Q-learning, persistance SQLite. A utiliser quand les capacites natives de Claude Code (Task tool, sous-agents) ne suffisent pas pour un use case.
+| Aspecto | Ruflo | Nuestra guía |
+|---------|-------|--------------|
+| Orquestación multi-agente nativa | Arquitectura suplementaria | Cubre Task tool + TeammateTool nativamente |
+| Framework externo de orquestación | Nuevo patrón | Ausente de third-party-tools.md |
+| Integración de hooks con Claude Code | 17 hooks integrados | Sección de hooks cubierta, sin orquestador externo |
+| Integración MCP server | Sí, TypeScript | MCP documentado extensamente |
+| Claims de rendimiento verificables | No (ver verificación de hechos) | Estadísticas documentadas con fuentes |
+| Auditoría de seguridad para instalación | No efectuada | La guía recomienda auditoría antes de instalar |
+| Adopción / comunidad | 18.9k stars, #42 repos AI | Sí para las herramientas recomendadas |
 
 ---
 
-## Challenge (technical-writer)
+## Recomendaciones
 
-**Score propose initial:** 4/5
-**Score apres challenge:** 3/5 (abaisse)
+**Acción: Integrar a mediano plazo — después de auditoría de fuente y clarificación de claims**
 
-Points cles de l'agent:
+**Dónde integrar**: `guide/third-party-tools.md` sección "Multi-Agent Orchestration" — no como entrada de herramienta sola, sino como ejemplo primario de una nueva subcategoría **"External Orchestration Frameworks"** distinta de las herramientas multi-instancia actuales (Gas Town, multiclaude).
 
-**Pourquoi 4/5 etait trop genereux:**
-- 18.9k stars avec 830 en un jour = spike de trending, pas adoption soutenue. Besoin de 3-4 semaines de donnees post-spike pour valider la retention
-- Rebrand claude-flow → ruflo = evenement non trivial. L'URL curl|bash pointe encore sur l'ancien repo (`ruvnet/claude-flow`) — inconcistance qui indique une transition en cours
-- 84.8% SWE-Bench serait SOTA batant les labs fermees. Claim non credible sans paper + reproductibilite. Les autres chiffres (352x, 32.3%, <0.05ms) ont une precision artificielle sans source
-- "Byzantine fault tolerance + CRDT" dans un outil pour dev individuels = "architectural theater" (citation agent) si non documente en profondeur
+La distinción es importante: Gas Town / multiclaude = lanzar varios Claude Code en paralelo. Ruflo = reemplazar/aumentar la orquestación interna de Claude Code con un framework completo. Son dos niveles arquitectónicos diferentes.
 
-**Pourquoi 3/5 et pas 2:**
-- Gap reel dans le guide: la categorie "external orchestration framework" n'existe pas
-- Traction verifiee independamment (Perplexity: trending #42 AI repos, communaute chinoise active)
-- TypeScript, MIT, npm disponible = plus auditable qu'un projet sans package manager
+**Lo que debe ocurrir antes de la integración:**
 
-**Risques de recommander:**
-- Complexite elevee: un user qui saute a 60 agents + Q-learning avant de maitriser le Task tool natif prend le mauvais chemin
-- Rebrand instable: les conventions de nommage (claude-flow vs ruflo) peuvent changer encore
-- Claims agressifs: 84.8% SWE-Bench si cite sans disclaimer emprunte la credibilite du guide
+1. **Auditoría de fuente `npx ruflo@latest`** vía `npm pack ruflo` — verificar ausencia de preinstall scripts maliciosos, confirmar que el paquete corresponde a lo que describe el README
+2. **Clarificar el rebrand**: confirmar que `ruvnet/ruflo` es efectivamente el repo activo y que claude-flow está archivado o redirigido
+3. **Etiquetar todos los claims** como "claim del autor, no verificado" — ninguna cifra (84.8%, 352x, 16,400/s) puede entrar en la guía sin metodología publicada
+4. **Excluir la vía curl|bash** de las recomendaciones (ver sección de seguridad)
+
+**Encuadre correcto para la entrada en la guía:**
+> Ruflo (anteriormente claude-flow) es el framework de orquestación externa más adoptado para Claude Code (18.9k stars). Agrega una capa multi-agente completa sobre Claude Code: 60+ agentes especializados, routing Q-learning, persistencia SQLite. Para usar cuando las capacidades nativas de Claude Code (Task tool, sub-agentes) no son suficientes para un caso de uso.
 
 ---
 
-## Fact-Check
+## Cuestionamiento (technical-writer)
 
-| Affirmation | Verifiee | Source |
-|-------------|----------|--------|
-| 18,839 GitHub stars | Confirme | Perplexity (ranktracking #42 AI repos, 2026-03-05) |
-| 2,096 forks, 452 PRs | Confirme | Perplexity cross-reference |
-| Trending: +830 stars le 3 mars 2026 | Confirme | GitHub ranking chinois (juejin.cn) |
-| MIT license | Vraisemblable | README (non inspecte directement) |
-| npm package `claude-flow` | Confirme | npmjs.com/package/claude-flow |
-| Architecture 60+ agents, 42+ skills, 17 hooks | Vraisemblable | README (non audite) |
-| `npx ruflo@latest` disponible | A verifier | npm registry non confirme |
-| 84.8% SWE-Bench solve rate | Non verifiable | Claim sans methodologie ni paper |
-| 32.3% token reduction | Non verifiable | Precision artificielle, pas de source |
-| 352x WASM vs LLM calls | Non verifiable | Baseline de comparaison inconnue |
-| 16,400 vector queries/seconde | Non verifiable | Hardware/dataset non specifies |
-| SONA <0.05ms adaptation | Non verifiable | Claim marketing |
-| Curl CDN pointe sur ancien repo (claude-flow) | Confirme | URL: `cdn.jsdelivr.net/gh/ruvnet/claude-flow` |
+**Puntuación propuesta inicial:** 4/5
+**Puntuación después del cuestionamiento:** 3/5 (reducida)
 
-**Corrections apportees:** Aucun des chiffres de performance n'entre dans le guide. Rebrand flagge explicitement.
+Puntos clave del agente:
+
+**Por qué 4/5 era demasiado generoso:**
+- 18.9k stars con 830 en un día = spike de trending, no adopción sostenida. Se necesitan 3-4 semanas de datos post-spike para validar la retención
+- Rebrand claude-flow → ruflo = evento no trivial. La URL curl|bash todavía apunta al repo anterior (`ruvnet/claude-flow`) — inconsistencia que indica una transición en curso
+- 84.8% en SWE-Bench sería SOTA superando a los labs cerrados. Claim no creíble sin paper + reproducibilidad. Las otras cifras (352x, 32.3%, <0.05ms) tienen una precisión artificial sin fuente
+- "Byzantine fault tolerance + CRDT" en una herramienta para desarrolladores individuales = "teatro arquitectónico" (cita del agente) si no está documentado en profundidad
+
+**Por qué 3/5 y no 2:**
+- Brecha real en la guía: la categoría "external orchestration framework" no existe
+- Tracción verificada independientemente (Perplexity: trending #42 repos AI, comunidad china activa)
+- TypeScript, MIT, npm disponible = más auditable que un proyecto sin gestor de paquetes
+
+**Riesgos de recomendar:**
+- Complejidad elevada: un usuario que salta a 60 agentes + Q-learning antes de dominar el Task tool nativo toma el camino equivocado
+- Rebrand inestable: las convenciones de nomenclatura (claude-flow vs ruflo) pueden cambiar de nuevo
+- Claims agresivos: 84.8% en SWE-Bench si se cita sin disclaimer toma prestada la credibilidad de la guía
 
 ---
 
-## Decision finale
+## Verificación de hechos
 
-- **Score final**: 3/5
-- **Action**: Integrer dans 2-3 semaines, apres source audit et validation post-rebrand
-- **Confiance**: Haute sur le score (traction verifiee, claims non verifiables clairement separes), moyenne sur la stabilite du projet (rebrand en cours)
-- **Prochaine action**: `npm pack ruflo` ou `npm pack claude-flow` pour identifier le bon package, inspecter le code compile, confirmer absence de preinstall scripts
-- **Entree liee**: eval #073 (Athena Flow) — creer section "Hook-Based Runtimes / External Orchestration" dans third-party-tools.md une fois les deux valides
+| Afirmación | Verificada | Fuente |
+|------------|-----------|--------|
+| 18,839 GitHub stars | Confirmado | Perplexity (ranktracking #42 repos AI, 2026-03-05) |
+| 2,096 forks, 452 PRs | Confirmado | Perplexity referencia cruzada |
+| Trending: +830 stars el 3 de marzo 2026 | Confirmado | Ranking GitHub chino (juejin.cn) |
+| Licencia MIT | Verosímil | README (no inspeccionado directamente) |
+| Paquete npm `claude-flow` | Confirmado | npmjs.com/package/claude-flow |
+| Arquitectura 60+ agentes, 42+ skills, 17 hooks | Verosímil | README (no auditado) |
+| `npx ruflo@latest` disponible | Por verificar | Registro npm no confirmado |
+| 84.8% tasa de resolución en SWE-Bench | No verificable | Claim sin metodología ni paper |
+| 32.3% reducción de tokens | No verificable | Precisión artificial, sin fuente |
+| 352x WASM vs llamadas LLM | No verificable | Línea base de comparación desconocida |
+| 16,400 consultas vectoriales/segundo | No verificable | Hardware/dataset no especificados |
+| SONA <0.05ms de adaptación | No verificable | Claim de marketing |
+| CDN de curl apunta al repo anterior (claude-flow) | Confirmado | URL: `cdn.jsdelivr.net/gh/ruvnet/claude-flow` |
+
+**Correcciones aplicadas:** Ninguna de las cifras de rendimiento entra en la guía. El rebrand se señala explícitamente.
+
+---
+
+## Decisión final
+
+- **Puntuación final**: 3/5
+- **Acción**: Integrar en 2-3 semanas, después de auditoría de fuente y validación post-rebrand
+- **Confianza**: Alta en la puntuación (tracción verificada, claims no verificables claramente separados), media en la estabilidad del proyecto (rebrand en curso)
+- **Próxima acción**: `npm pack ruflo` o `npm pack claude-flow` para identificar el paquete correcto, inspeccionar el código compilado, confirmar ausencia de preinstall scripts
+- **Entrada relacionada**: eval #073 (Athena Flow) — crear sección "Hook-Based Runtimes / External Orchestration" en third-party-tools.md una vez que ambos estén validados

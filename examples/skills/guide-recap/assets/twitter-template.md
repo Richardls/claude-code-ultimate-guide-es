@@ -1,12 +1,12 @@
-# Twitter/X Template
+# Plantilla de Twitter/X
 
-Two modes: single tweet (280 chars) or thread (2-3 tweets).
+Dos modos: tweet individual (280 caracteres) o hilo (2-3 tweets).
 
-## Single Tweet
+## Tweet individual
 
-Use when: 1-2 highlights, simple version update.
+Usar cuando: 1-2 destacados, actualización de versión simple.
 
-### FR Template
+### Plantilla FR
 
 ```
 {hook_line_fr}
@@ -16,7 +16,7 @@ Use when: 1-2 highlights, simple version update.
 {link}
 ```
 
-### EN Template
+### Plantilla EN
 
 ```
 {hook_line_en}
@@ -26,19 +26,19 @@ Use when: 1-2 highlights, simple version update.
 {link}
 ```
 
-### Rules
+### Reglas
 
-- Max 280 characters total (including link)
-- Max 2 emojis
-- Link to GitHub repo
+- Máximo 280 caracteres en total (incluyendo enlace)
+- Máximo 2 emojis
+- Enlace al repo de GitHub
 - FR: tutoiement
-- EN: direct address
+- EN: dirección directa
 
-## Thread (2-3 tweets)
+## Hilo (2-3 tweets)
 
-Use when: 3+ highlights, rich version/week.
+Usar cuando: 3+ destacados, versión/semana con mucho contenido.
 
-### FR Template
+### Plantilla FR
 
 ```
 Tweet 1/N:
@@ -56,14 +56,14 @@ Tweet 2/N:
 
 ---
 
-Tweet 3/N (optional):
+Tweet 3/N (opcional):
 {highlight_3_fr}
 
 {cta_fr}
 {link}
 ```
 
-### EN Template
+### Plantilla EN
 
 ```
 Tweet 1/N:
@@ -88,34 +88,34 @@ Tweet 3/N (optional):
 {link}
 ```
 
-## Field Rules
+## Reglas de campos
 
-### hook_line (max 100 chars)
+### hook_line (máx 100 caracteres)
 
-Shortest form of top highlight. Must fit in first tweet with context.
+Forma más corta del destacado principal. Debe caber en el primer tweet con contexto.
 
-| Pattern | FR | EN |
-|---------|-----|-----|
-| Number-led | `30 nouvelles questions quiz Claude Code` | `30 new Claude Code quiz questions` |
-| Direct | `Nouveau guide : sandbox isolation Docker` | `New guide: Docker sandbox isolation` |
+| Patrón | FR | EN |
+|--------|-----|-----|
+| Liderado por número | `30 nouvelles questions quiz Claude Code` | `30 new Claude Code quiz questions` |
+| Directo | `Nouveau guide : sandbox isolation Docker` | `New guide: Docker sandbox isolation` |
 
-### context (max 80 chars)
+### context (máx 80 caracteres)
 
 ```
 FR: "Guide v3.20.5 vient de sortir"
 EN: "Guide v3.20.5 just dropped"
 ```
 
-### highlights (max 120 chars each)
+### highlights (máx 120 caracteres cada uno)
 
-Transformed entries, one per line. No bullet points (use line breaks).
+Entradas transformadas, una por línea. Sin viñetas (usar saltos de línea).
 
 ```
 FR: "4 diagrammes ASCII pour TDD, UVAL, securite"
 EN: "4 ASCII diagrams for TDD, UVAL, security"
 ```
 
-### cta (max 60 chars)
+### cta (máx 60 caracteres)
 
 ```
 FR: "Tout est open source"
@@ -124,22 +124,22 @@ EN: "All open source"
 
 ### link
 
-GitHub repo URL. Counts toward 280 char limit (23 chars for t.co).
+URL del repo en GitHub. Cuenta para el límite de 280 caracteres (23 caracteres para t.co).
 
-## Decision: Single vs Thread
+## Decisión: Individual vs Hilo
 
-| Condition | Format |
-|-----------|--------|
-| 1-2 highlights, all fit in 280 chars | Single tweet |
-| 3+ highlights or rich content | Thread (2-3 tweets) |
-| Week with multiple versions | Thread |
-| Only maintenance changes | Single tweet (or skip) |
+| Condición | Formato |
+|-----------|---------|
+| 1-2 destacados, todos caben en 280 caracteres | Tweet individual |
+| 3+ destacados o contenido rico | Hilo (2-3 tweets) |
+| Semana con múltiples versiones | Hilo |
+| Solo cambios de mantenimiento | Tweet individual (u omitir) |
 
-## Constraints
+## Restricciones
 
-- Each tweet: max 280 characters
-- Emoji budget: 2 total across thread
-- No hype words
+- Cada tweet: máximo 280 caracteres
+- Presupuesto de emojis: 2 en total a lo largo del hilo
+- Sin palabras exageradas
 - FR: tutoiement
 - EN: American English
-- Thread max: 3 tweets (not 5+)
+- Máximo del hilo: 3 tweets (no 5+)

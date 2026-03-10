@@ -1,8 +1,8 @@
-# Slack Template
+# Plantilla de Slack
 
-Compact, scannable, emoji-rich. Ready to paste.
+Compacta, escaneable, rica en emojis. Lista para pegar.
 
-## FR Template
+## Plantilla FR
 
 ```
 :newspaper: *{title_fr}*
@@ -12,7 +12,7 @@ Compact, scannable, emoji-rich. Ready to paste.
 :link: {link}
 ```
 
-## EN Template
+## Plantilla EN
 
 ```
 :newspaper: *{title_en}*
@@ -22,9 +22,9 @@ Compact, scannable, emoji-rich. Ready to paste.
 :link: {link}
 ```
 
-## Field Rules
+## Reglas de campos
 
-### title (max 60 chars)
+### title (máx 60 caracteres)
 
 ```
 FR: "Guide v3.20.5 - Reference visuelle"
@@ -34,9 +34,9 @@ FR: "Recap semaine : 4 releases"
 EN: "Week recap: 4 releases"
 ```
 
-### highlights (3-5 lines)
+### highlights (3-5 líneas)
 
-Each line: Slack emoji + short description. No bold in bullet text.
+Cada línea: emoji de Slack + descripción corta. Sin negritas en el texto de las viñetas.
 
 ```
 FR:
@@ -54,33 +54,33 @@ EN:
 
 ### link
 
-GitHub repo URL.
+URL del repo en GitHub.
 
-## Slack Emoji Reference
+## Referencia de emojis de Slack
 
-Use standard Slack emojis that render in all workspaces:
+Usa emojis estándar de Slack que se rendericen en todos los workspaces:
 
-| Emoji | Code | Use For |
-|-------|------|---------|
-| :newspaper: | `:newspaper:` | Title marker |
-| :art: | `:art:` | Visual content, diagrams, UI |
-| :brain: | `:brain:` | Quiz, learning, knowledge |
-| :shield: | `:shield:` | Security content |
-| :mag: | `:mag:` | Research, analysis, competitive intel |
-| :wrench: | `:wrench:` | Tools, workflows, configuration |
-| :books: | `:books:` | New guides, documentation |
-| :chart_with_upwards_trend: | `:chart_with_upwards_trend:` | Growth metrics |
-| :white_check_mark: | `:white_check_mark:` | Fixes, corrections |
-| :link: | `:link:` | Link marker |
-| :arrow_right: | `:arrow_right:` | Growth indicator (X -> Y) |
+| Emoji | Código | Usar para |
+|-------|--------|-----------|
+| :newspaper: | `:newspaper:` | Marcador de título |
+| :art: | `:art:` | Contenido visual, diagramas, UI |
+| :brain: | `:brain:` | Quiz, aprendizaje, conocimiento |
+| :shield: | `:shield:` | Contenido de seguridad |
+| :mag: | `:mag:` | Investigación, análisis, inteligencia competitiva |
+| :wrench: | `:wrench:` | Herramientas, workflows, configuración |
+| :books: | `:books:` | Nuevas guías, documentación |
+| :chart_with_upwards_trend: | `:chart_with_upwards_trend:` | Métricas de crecimiento |
+| :white_check_mark: | `:white_check_mark:` | Correcciones, arreglos |
+| :link: | `:link:` | Marcador de enlace |
+| :arrow_right: | `:arrow_right:` | Indicador de crecimiento (X -> Y) |
 
-## Constraints
+## Restricciones
 
-- Max 500 characters total
-- Emoji budget: 4-6 (1 title + 1 per highlight + 1 link)
-- No hype words
+- Máximo 500 caracteres en total
+- Presupuesto de emojis: 4-6 (1 título + 1 por destacado + 1 enlace)
+- Sin palabras exageradas
 - FR: tutoiement
 - EN: American English
-- Single link (GitHub)
-- No hashtags (not a Slack convention)
-- Use Slack formatting: `*bold*`, `_italic_`, `:emoji:` codes
+- Enlace único (GitHub)
+- Sin hashtags (no es convención de Slack)
+- Usar formato de Slack: `*bold*`, `_italic_`, códigos `:emoji:`

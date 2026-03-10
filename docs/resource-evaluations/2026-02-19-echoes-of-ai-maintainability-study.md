@@ -1,166 +1,166 @@
-# Resource Evaluation: "Echoes of AI: Investigating the Downstream Effects of AI Assistants on Software Maintainability"
+# Evaluación de Recurso: "Echoes of AI: Investigating the Downstream Effects of AI Assistants on Software Maintainability"
 
-**Date:** 2026-02-19
-**Evaluator:** Claude Code (eval-resource skill)
-**Status:** Integrated (section Productivity Research)
+**Fecha:** 2026-02-19
+**Evaluador:** Claude Code (skill eval-resource)
+**Estado:** Integrado (sección Productivity Research)
 
 ---
 
-## Resource Details
+## Detalles del Recurso
 
-| Field | Value |
+| Campo | Valor |
 |-------|-------|
-| **Title** | Echoes of AI: Investigating the Downstream Effects of AI Assistants on Software Maintainability |
-| **Authors** | Markus Borg, Dave Hewett, Nadim Hagatulah, Noric Couderc, Emma Söderberg, Donald Graham, Uttam Kini, Dave Farley |
-| **Dave Farley credentials** | Co-author of "Continuous Delivery" (with Jez Humble), Jolt Award winner |
-| **Publication Date** | July 2025 |
+| **Título** | Echoes of AI: Investigating the Downstream Effects of AI Assistants on Software Maintainability |
+| **Autores** | Markus Borg, Dave Hewett, Nadim Hagatulah, Noric Couderc, Emma Söderberg, Donald Graham, Uttam Kini, Dave Farley |
+| **Credenciales de Dave Farley** | Coautor de "Continuous Delivery" (con Jez Humble), ganador del premio Jolt |
+| **Fecha de publicación** | Julio 2025 |
 | **URL** | https://arxiv.org/abs/2507.00788 |
-| **Type** | Academic preprint (arXiv, not yet peer-reviewed in conference proceedings as of 2026-02-19) |
-| **LinkedIn context** | Post by Olivier LOVERDE (Co-founder & CPTO @Innovorder) summarizing the study |
-| **LinkedIn URL** | https://www.linkedin.com/posts/loverdeolivier_investigating-the-downstream-effects-of-ai-ugcPost-7426914640300802048 |
+| **Tipo** | Preprint académico (arXiv, aún sin revisión por pares en actas de conferencia a fecha 2026-02-19) |
+| **Contexto LinkedIn** | Post de Olivier LOVERDE (Cofundador & CPTO @Innovorder) resumiendo el estudio |
+| **URL LinkedIn** | https://www.linkedin.com/posts/loverdeolivier_investigating-the-downstream-effects-of-ai-ugcPost-7426914640300802048 |
 
 ---
 
-## Summary
+## Resumen
 
-Two-phase controlled experiment investigating whether AI-assisted code creation impacts maintainability for downstream developers:
+Experimento controlado en dos fases investigando si la creación de código asistida por IA impacta la mantenibilidad para desarrolladores posteriores:
 
-- **Phase 1**: 151 participants add features to a Java web app (with or without AI: GitHub Copilot / Cursor)
-- **Phase 2**: A *different* group of developers evolves those solutions **without AI** (blind review — reviewers don't know if code was AI-assisted)
+- **Fase 1**: 151 participantes agregan funcionalidades a una app web Java (con o sin IA: GitHub Copilot / Cursor)
+- **Fase 2**: Un grupo *diferente* de desarrolladores evoluciona esas soluciones **sin IA** (revisión ciega — los revisores no saben si el código fue asistido por IA)
 
-**Key findings:**
-1. AI users completed tasks **30.7% faster** (median) than non-AI users
-2. Habitual AI users showed an estimated **55.9% speedup**
-3. **No significant differences** in downstream evolution time or code quality — the "AI code is unmaintainable" myth is not supported empirically
-4. Researchers recommend future investigation into excessive code generation and cognitive debt risks
-5. Dave Farley's explicit takeaway: developers must guide AI (not autopilot), think about the business problem, and decompose complexity
-
----
-
-## Evaluation Score: **4/5** (Très pertinent — amélioration significative)
-
-### Scoring Breakdown
-
-| Criterion | Score | Justification |
-|-----------|-------|---------------|
-| **Content novelty** | 4/5 | Directly addresses the #1 FUD against AI-assisted coding ("unmaintainable code") with empirical data |
-| **Research rigor** | 4/5 | 151 participants, 95% professional developers, 2-phase blind design — solid for this domain. Caveat: arXiv preprint, not yet peer-reviewed in proceedings |
-| **Guide specificity** | 4/5 | Complements METR 2025 (already in guide) — provides the counter-evidence the guide currently lacks |
-| **Credibility** | 5/5 | Dave Farley authorship = exceptional signal for the software engineering community |
-| **Actionability** | 3/5 | Results are confirmatory, not prescriptive — validates approach but doesn't change workflow |
-
-**Overall: 4/5**
+**Hallazgos clave:**
+1. Los usuarios de IA completaron tareas un **30.7% más rápido** (mediana) que los usuarios sin IA
+2. Los usuarios habituales de IA mostraron una aceleración estimada del **55.9%**
+3. **Sin diferencias significativas** en el tiempo de evolución posterior ni en la calidad del código — el mito de que "el código de IA es inmantenible" no tiene respaldo empírico
+4. Los investigadores recomiendan investigación futura sobre la generación excesiva de código y los riesgos de deuda cognitiva
+5. Conclusión explícita de Dave Farley: los desarrolladores deben guiar a la IA (no usar piloto automático), pensar en el problema de negocio y descomponer la complejidad
 
 ---
 
-## Gap Analysis
+## Puntuación de Evaluación: **4/5** (Muy relevante — mejora significativa)
 
-### What the guide already covers
+### Desglose de Puntuación
 
-| Topic | Coverage | Location |
-|-------|----------|----------|
-| AI productivity gains | ✅ General stats (Copilot, McKinsey) | `learning-with-ai.md:921-924` |
-| METR RCT (19% slower) | ✅ Present | `learning-with-ai.md:925` |
-| Vibe coding risks | ✅ Full section | Multiple locations |
-| Skill atrophy concern | ✅ Present | `learning-with-ai.md:925` |
-| AI code maintainability myth | ❌ **ABSENT** | **Gap identified** |
-| Productivity curve (habitual users) | ⚠️ Partially | `learning-with-ai.md:~100` |
+| Criterio | Puntuación | Justificación |
+|----------|------------|---------------|
+| **Novedad del contenido** | 4/5 | Aborda directamente el FUD #1 contra la codificación asistida por IA ("código inmantenible") con datos empíricos |
+| **Rigor de investigación** | 4/5 | 151 participantes, 95% desarrolladores profesionales, diseño ciego en 2 fases — sólido para este dominio. Advertencia: preprint de arXiv, aún sin revisión por pares en actas |
+| **Especificidad para la guía** | 4/5 | Complementa METR 2025 (ya en la guía) — proporciona la contra-evidencia que actualmente falta en la guía |
+| **Credibilidad** | 5/5 | La autoría de Dave Farley = señal excepcional para la comunidad de ingeniería de software |
+| **Accionabilidad** | 3/5 | Los resultados son confirmatorios, no prescriptivos — valida el enfoque pero no cambia el flujo de trabajo |
 
-### What this study adds
+**General: 4/5**
 
-| Contribution | Value |
+---
+
+## Análisis de Brechas
+
+### Lo que la guía ya cubre
+
+| Tema | Cobertura | Ubicación |
+|------|-----------|-----------|
+| Ganancias de productividad con IA | ✅ Estadísticas generales (Copilot, McKinsey) | `learning-with-ai.md:921-924` |
+| RCT de METR (19% más lento) | ✅ Presente | `learning-with-ai.md:925` |
+| Riesgos del vibe coding | ✅ Sección completa | Múltiples ubicaciones |
+| Preocupación por atrofia de habilidades | ✅ Presente | `learning-with-ai.md:925` |
+| Mito de mantenibilidad del código IA | ❌ **AUSENTE** | **Brecha identificada** |
+| Curva de productividad (usuarios habituales) | ⚠️ Parcialmente | `learning-with-ai.md:~100` |
+
+### Lo que este estudio agrega
+
+| Contribución | Valor |
 |--------------|-------|
-| Empirical refutation of "AI code is unmaintainable" | **High** — directly debunks the most common objection |
-| 55.9% speedup for habitual users | **High** — validates learning curve section |
-| Blind review methodology | **Medium** — demonstrates scientific rigor of the finding |
-| Balance to METR 2025 results | **High** — METR = complex codebases, AI slower; this study = mixed tasks, AI faster → complete picture |
+| Refutación empírica de "el código IA es inmantenible" | **Alto** — desmiente directamente la objeción más común |
+| 55.9% de aceleración para usuarios habituales | **Alto** — valida la sección de curva de aprendizaje |
+| Metodología de revisión ciega | **Medio** — demuestra el rigor científico del hallazgo |
+| Equilibrio con los resultados de METR 2025 | **Alto** — METR = bases de código complejas, IA más lenta; este estudio = tareas mixtas, IA más rápida → panorama completo |
 
 ---
 
-## Recommendations
+## Recomendaciones
 
-**Where to integrate**: `guide/learning-with-ai.md` — section "Productivity Research" (~line 925)
+**Dónde integrar**: `guide/learning-with-ai.md` — sección "Productivity Research" (~línea 925)
 
-**What to add** (1-2 lines):
+**Qué agregar** (1-2 líneas):
 ```markdown
 - **Borg et al. "Echoes of AI" RCT (2025)** — [arXiv:2507.00788](https://arxiv.org/abs/2507.00788) — Controlled experiment (151 participants, 95% professional developers, 2-phase blind design): AI users 30.7% faster (median), habitual users ~55.9% faster. **Key finding**: no significant maintainability impact for downstream developers. Directly refutes the "AI code is unmaintainable" myth. Caveat: arXiv preprint (July 2025), not yet peer-reviewed in conference proceedings.
 ```
 
-**Priority**: Medium-High — completes the empirical picture alongside METR 2025.
+**Prioridad**: Media-Alta — completa el panorama empírico junto con METR 2025.
 
 ---
 
-## Challenge Summary (technical-writer agent)
+## Resumen del Desafío (agente technical-writer)
 
-**Initial score:** 4/5
-**Challenged score:** 3.5 → 4/5 confirmed with corrections
+**Puntuación inicial:** 4/5
+**Puntuación desafiada:** 3.5 → 4/5 confirmada con correcciones
 
-**Key points from challenge:**
+**Puntos clave del desafío:**
 
-1. **Score justified** — but "peer-reviewed" was overstated. Corrected to "arXiv preprint."
-2. **Blind review design** (phase 2 reviewers don't know if code is AI-assisted) = most important methodological detail, absent from initial eval. Added.
-3. **55.9% habitual users** more actionable than 30.7% median — validates learning curve section.
-4. **Limitations not flagged by the post**: tâches bornées en labo ≠ 12-month production codebase drift; potential selection bias (volunteer participants likely pro-AI); knowledge debt not measured.
-5. **Risk of non-integration**: Guide would retain pro-METR bias (AI slower on complex tasks) without empirical counter-balance on maintainability.
-
----
-
-## Fact-Check
-
-### LinkedIn Post Claims
-
-| Claim (Olivier LOVERDE's post) | Verified | Source | Notes |
-|--------------------------------|----------|--------|-------|
-| Dave Farley = co-auteur de Continuous Delivery | ✅ | Perplexity, continuous-delivery.co.uk | Co-author with **Jez Humble** (not alone — minor omission in post) |
-| 151 développeurs | ✅ | arXiv abstract | Exact |
-| 95% professionnels | ✅ | arXiv abstract | Not mentioned in post but verified |
-| Un groupe crée, un autre reprend (sans IA) | ✅ | arXiv methodology | 2-phase blind design confirmed |
-| Code IA = aucun problème de maintenance | ✅ | arXiv abstract | "No systematic maintainability advantages or disadvantages" |
-| 30% de temps gagné | ✅ | arXiv: 30.7% median | Rounded, correct |
-| 50% pour ceux qui maîtrisent | ⚠️ | arXiv: 55.9% | Slight underestimate — actual is 55.9% |
-| Devs n'ont pas débranché leur cerveau (qualifier) | ✅ | Study design | Phase 1 participants guided AI, did not use autopilot |
-
-### arXiv Paper Claims
-
-| Claim | Verified | Source |
-|-------|----------|--------|
-| 30.7% median reduction in completion time | ✅ | WebFetch arXiv abstract |
-| 55.9% speedup for habitual users | ✅ | WebFetch arXiv abstract |
-| No significant differences in Phase 2 | ✅ | WebFetch arXiv findings |
-| 151 participants | ✅ | WebFetch arXiv abstract |
-| 95% professional developers | ✅ | WebFetch arXiv abstract |
-
-**Corrections applied:**
-- "50%" → actual figure is **55.9%** (LinkedIn slight understatement)
-- "peer-reviewed" → **arXiv preprint** (July 2025, not yet peer-reviewed in proceedings)
-
-**Confidence**: High — primary source directly fetched and cross-validated.
+1. **Puntuación justificada** — pero "revisado por pares" estaba sobrestimado. Corregido a "preprint de arXiv."
+2. **Diseño de revisión ciega** (los revisores de fase 2 no saben si el código es asistido por IA) = detalle metodológico más importante, ausente de la evaluación inicial. Agregado.
+3. **55.9% usuarios habituales** más accionable que 30.7% mediana — valida la sección de curva de aprendizaje.
+4. **Limitaciones no señaladas por el post**: tareas acotadas en laboratorio ≠ deriva de base de código en producción de 12 meses; posible sesgo de selección (participantes voluntarios probablemente pro-IA); deuda de conocimiento no medida.
+5. **Riesgo de no integración**: La guía mantendría sesgo pro-METR (IA más lenta en tareas complejas) sin contrapeso empírico sobre mantenibilidad.
 
 ---
 
-## Decision finale
+## Verificación de Hechos
 
-- **Score final**: 4/5
-- **Action**: Intégrer (1-2 lignes dans section Productivity Research)
-- **Confiance**: Haute (primary source verified, methodology solid, gap confirmed)
-- **Nuance à conserver**: Limitations du design labo (tâches bornées, biais de sélection, knowledge debt non mesuré)
+### Afirmaciones del Post de LinkedIn
+
+| Afirmación (post de Olivier LOVERDE) | Verificado | Fuente | Notas |
+|---------------------------------------|-----------|--------|-------|
+| Dave Farley = coautor de Continuous Delivery | ✅ | Perplexity, continuous-delivery.co.uk | Coautor con **Jez Humble** (no solo — omisión menor en el post) |
+| 151 desarrolladores | ✅ | Abstract de arXiv | Exacto |
+| 95% profesionales | ✅ | Abstract de arXiv | No mencionado en el post pero verificado |
+| Un grupo crea, otro retoma (sin IA) | ✅ | Metodología de arXiv | Diseño ciego en 2 fases confirmado |
+| Código IA = ningún problema de mantenimiento | ✅ | Abstract de arXiv | "No systematic maintainability advantages or disadvantages" |
+| 30% de tiempo ganado | ✅ | arXiv: 30.7% mediana | Redondeado, correcto |
+| 50% para quienes dominan la herramienta | ⚠️ | arXiv: 55.9% | Ligera subestimación — el real es 55.9% |
+| Los devs no desconectaron su cerebro (calificador) | ✅ | Diseño del estudio | Los participantes de fase 1 guiaron la IA, no usaron piloto automático |
+
+### Afirmaciones del Paper de arXiv
+
+| Afirmación | Verificado | Fuente |
+|-----------|-----------|--------|
+| 30.7% reducción mediana en tiempo de finalización | ✅ | WebFetch abstract de arXiv |
+| 55.9% aceleración para usuarios habituales | ✅ | WebFetch abstract de arXiv |
+| Sin diferencias significativas en Fase 2 | ✅ | WebFetch hallazgos de arXiv |
+| 151 participantes | ✅ | WebFetch abstract de arXiv |
+| 95% desarrolladores profesionales | ✅ | WebFetch abstract de arXiv |
+
+**Correcciones aplicadas:**
+- "50%" → la cifra real es **55.9%** (subestimación ligera de LinkedIn)
+- "revisado por pares" → **preprint de arXiv** (julio 2025, aún sin revisión por pares en actas)
+
+**Confianza**: Alta — fuente primaria obtenida directamente y validada cruzadamente.
 
 ---
 
-## Integration Log
+## Decisión Final
 
-**Date integrated**: 2026-02-19
-**Post-audit corrections applied**: 2026-02-19 (technical-writer audit + Perplexity v2 check)
+- **Puntuación final**: 4/5
+- **Acción**: Integrar (1-2 líneas en sección Productivity Research)
+- **Confianza**: Alta (fuente primaria verificada, metodología sólida, brecha confirmada)
+- **Matiz a conservar**: Limitaciones del diseño de laboratorio (tareas acotadas, sesgo de selección, deuda de conocimiento no medida)
 
-| File | Change | Line |
-|------|--------|------|
-| `guide/learning-with-ai.md` | Citation réécriture — retrait claims éditoriaux, "July 2025" → "v2 Dec 2025", restructuration factuelle | ~926 |
-| `guide/ultimate-guide.md` | Ajout blockquote nuance downstream maintainability dans section 1.7 Trust Calibration | ~1092 |
-| `guide/learning-with-ai.md` | Ajout note "On maintainability fear" dans "Why Teams Get Results" | ~151 |
-| `machine-readable/reference.yaml` | Ajout 4 entrées: productivity_rct_metr, productivity_rct_echoes, productivity_maintainability_empirical, trust_calibration_maintainability_nuance | ~94 |
+---
 
-**Corrections post-audit:**
-- "peer-reviewed" → "arXiv preprint (v2 Dec 2025), not yet published in peer-reviewed proceedings" — Perplexity confirmé
-- Retrait formulation éditoriale "directly refutes the myth" → description factuelle neutre
-- Ajout "First RCT to explicitly target maintainability of AI-assisted code" (Perplexity: arXiv v2 HTML confirmed wording)
-- Séparation bibliographie / analyse : la comparaison METR déplacée dans le corps du guide, pas dans la biblio
+## Registro de Integración
+
+**Fecha de integración**: 2026-02-19
+**Correcciones post-auditoría aplicadas**: 2026-02-19 (auditoría technical-writer + verificación Perplexity v2)
+
+| Archivo | Cambio | Línea |
+|---------|--------|-------|
+| `guide/learning-with-ai.md` | Reescritura de citación — eliminación de afirmaciones editoriales, "July 2025" → "v2 Dec 2025", reestructuración factual | ~926 |
+| `guide/ultimate-guide.md` | Agregado blockquote matiz downstream maintainability en sección 1.7 Trust Calibration | ~1092 |
+| `guide/learning-with-ai.md` | Agregado nota "On maintainability fear" en "Why Teams Get Results" | ~151 |
+| `machine-readable/reference.yaml` | Agregado 4 entradas: productivity_rct_metr, productivity_rct_echoes, productivity_maintainability_empirical, trust_calibration_maintainability_nuance | ~94 |
+
+**Correcciones post-auditoría:**
+- "peer-reviewed" → "arXiv preprint (v2 Dec 2025), not yet published in peer-reviewed proceedings" — Perplexity confirmó
+- Eliminación de formulación editorial "directly refutes the myth" → descripción factual neutral
+- Agregado "First RCT to explicitly target maintainability of AI-assisted code" (Perplexity: arXiv v2 HTML confirmó la redacción)
+- Separación bibliografía / análisis: la comparación con METR movida al cuerpo de la guía, no en la bibliografía

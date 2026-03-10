@@ -1,36 +1,36 @@
 ---
 name: sandbox-status
-description: Display native sandbox status, configuration, and recent violations
+description: Mostrar el estado nativo del sandbox, configuración y violaciones recientes
 ---
 
-# Sandbox Status Command
+# Comando de Estado del Sandbox
 
-Inspect the native Claude Code sandbox state, active configuration, and security events.
+Inspecciona el estado nativo del sandbox de Claude Code, la configuración activa y los eventos de seguridad.
 
-## Usage
+## Uso
 
 ```
 /sandbox-status
 ```
 
-## What It Does
+## Qué Hace
 
-1. **Check sandbox availability**
-   - Verify OS primitives installed (bubblewrap on Linux, Seatbelt on macOS)
-   - Display platform support status
+1. **Verificar disponibilidad del sandbox**
+   - Verificar que las primitivas del SO estén instaladas (bubblewrap en Linux, Seatbelt en macOS)
+   - Mostrar estado de soporte de plataforma
 
-2. **Show active configuration**
-   - Sandbox mode (Auto-allow vs Regular permissions)
-   - Filesystem policies (allowed writes, denied reads)
-   - Network policies (domain allowlist/denylist)
-   - Excluded commands
+2. **Mostrar configuración activa**
+   - Modo del sandbox (Auto-allow vs Permisos regulares)
+   - Políticas de sistema de archivos (escrituras permitidas, lecturas denegadas)
+   - Políticas de red (allowlist/denylist de dominios)
+   - Comandos excluidos
 
-3. **List recent sandbox violations**
-   - Blocked filesystem access attempts
-   - Blocked network connections
-   - Escape hatch invocations (`dangerouslyDisableSandbox`)
+3. **Listar violaciones recientes del sandbox**
+   - Intentos bloqueados de acceso al sistema de archivos
+   - Conexiones de red bloqueadas
+   - Invocaciones de escape hatch (`dangerouslyDisableSandbox`)
 
-## Implementation
+## Implementación
 
 ```bash
 #!/bin/bash
@@ -132,7 +132,7 @@ echo "  Official: https://code.claude.com/docs/en/sandboxing"
 echo "  Runtime: https://github.com/anthropic-experimental/sandbox-runtime"
 ```
 
-## Example Output
+## Ejemplo de Salida
 
 ```
 === Native Sandbox Status ===
@@ -163,15 +163,15 @@ Documentation:
   Runtime: https://github.com/anthropic-experimental/sandbox-runtime
 ```
 
-## Use Cases
+## Casos de Uso
 
-- **Pre-deployment**: Verify sandbox config before running autonomous workflows
-- **Debugging**: Investigate why certain commands are blocked
-- **Security audit**: Review allowed domains and filesystem access
-- **Onboarding**: Help new team members understand project sandbox policy
+- **Pre-despliegue**: Verificar la configuración del sandbox antes de ejecutar flujos de trabajo autónomos
+- **Depuración**: Investigar por qué ciertos comandos están siendo bloqueados
+- **Auditoría de seguridad**: Revisar dominios permitidos y acceso al sistema de archivos
+- **Onboarding**: Ayudar a nuevos miembros del equipo a entender la política del sandbox del proyecto
 
-## See Also
+## Ver También
 
-- [Native Sandboxing Guide](../../guide/sandbox-native.md) - Complete technical reference
-- [Sandbox Validation Hook](../hooks/bash/sandbox-validation.sh) - Pre-command validation
-- [Sandbox Config Example](../config/sandbox-native.json) - Production-ready settings
+- [Guía de Sandboxing Nativo](../../guide/sandbox-native.md) - Referencia técnica completa
+- [Hook de Validación del Sandbox](../hooks/bash/sandbox-validation.sh) - Validación pre-comando
+- [Ejemplo de Configuración del Sandbox](../config/sandbox-native.json) - Configuración lista para producción

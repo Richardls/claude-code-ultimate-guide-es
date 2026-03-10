@@ -1,191 +1,191 @@
-# Resource Evaluation: Awesome Claude Skills (BehiSecc)
+# Evaluación de Recurso: Awesome Claude Skills (BehiSecc)
 
 **URL**: https://github.com/BehiSecc/awesome-claude-skills
-**Maintainer**: BehiSecc
-**Created**: 2025-10-17
-**Evaluated**: 2026-02-07
-**Evaluator**: Claude (via /eval-resource skill)
+**Mantenedor**: BehiSecc
+**Creado**: 2025-10-17
+**Evaluado**: 2026-02-07
+**Evaluador**: Claude (vía /eval-resource skill)
 
 ---
 
-## Executive Summary
+## Resumen Ejecutivo
 
-| Criterion | Value |
-|-----------|-------|
-| **Initial Score** | 3/5 |
-| **Score after challenge** | 3/5 (maintained) |
-| **Score after fact-check** | **3/5** (Moderate) |
-| **Final Decision** | Integrate with specialized mention |
-| **Reason** | Skills-only taxonomy, complementary to awesome-claude-code |
-
----
-
-## Content Summary
-
-GitHub repository curating Claude Code skills across 12 categories:
-
-**Actual skill count**: 62 skills (not 125+ as initially observed)
-
-### Category Breakdown
-
-| Category | Skills | Notable Items |
-|----------|--------|---------------|
-| Development & Code Tools | 14 | Web artifact builders, testing frameworks, AWS integrations |
-| Collaboration & Project Management | 10 | Git, Linear, meeting analysis |
-| Security & Web Testing | 7 | OWASP compliance, fuzzing, systematic debugging |
-| Media & Content | 6 | Video/image processing, generation tools |
-| Document Skills | 5 | Word, PDF, PowerPoint, spreadsheet manipulation |
-| Writing & Research | 5 | Content creation, article extraction, brainstorming |
-| Utility & Automation | 5 | File organization, invoice processing, deployment |
-| Scientific & Research Tools | 4 | Links to K-Dense-AI (125+ external skills) |
-| Data & Analysis | 3 | CSV analysis, PostgreSQL queries, root-cause tracing |
-| Learning & Knowledge | 2 | Document linking, knowledge network creation |
-| Health & Life Sciences | 1 | Medical report analysis, wellness tracking |
-
-**Key distinction**: The "125+ scientific skills" referenced in repository descriptions refers to an *external repository* (K-Dense-AI/claude-scientific-skills), not to skills within this collection.
+| Criterio | Valor |
+|----------|-------|
+| **Puntuación Inicial** | 3/5 |
+| **Puntuación tras cuestionamiento** | 3/5 (mantenida) |
+| **Puntuación tras fact-check** | **3/5** (Moderada) |
+| **Decisión Final** | Integrar con mención especializada |
+| **Razón** | Taxonomía exclusiva de skills, complementaria a awesome-claude-code |
 
 ---
 
-## Fact-Check Results
+## Resumen del Contenido
 
-### Claims Verified Against Repository
+Repositorio de GitHub que recopila skills de Claude Code en 12 categorías:
 
-| Claim | Reality | Status |
-|-------|---------|--------|
-| 5.5k stars, 489 forks | ✅ Confirmed | Verified |
-| 27 contributors, 81 commits | ✅ Confirmed | Verified |
-| Created October 2025 | ✅ 2025-10-17 | Verified |
-| 12 categories | ✅ Confirmed | Verified |
-| **125+ scientific skills** | ⚠️ **External link** (K-Dense-AI) | **Clarified** |
-| **Actual skill count** | **62 skills** (recount) | **Corrected** |
-| Detailed documentation | ❌ Link-only (minimal docs) | Verified |
-| LICENSE file | ❌ None present | Verified |
-| 0 open issues, 5 open PRs | ✅ Confirmed | Verified |
+**Cantidad real de skills**: 62 skills (no 125+ como se observó inicialmente)
 
-### Repository Quality Indicators
+### Desglose por Categoría
 
-| Aspect | Assessment |
-|--------|------------|
-| **Documentation** | Minimal - One-line descriptions + GitHub links only |
-| **Installation guides** | ❌ Not provided |
-| **Usage examples** | ❌ Not provided |
-| **Maintenance** | ✅ Active (5 PRs open, recent activity) |
-| **Community** | ✅ Strong (5.5k stars in 3 months) |
-| **License** | ❌ Not specified |
+| Categoría | Skills | Elementos Notables |
+|-----------|--------|--------------------|
+| Development & Code Tools | 14 | Web artifact builders, frameworks de testing, integraciones AWS |
+| Collaboration & Project Management | 10 | Git, Linear, análisis de reuniones |
+| Security & Web Testing | 7 | Cumplimiento OWASP, fuzzing, depuración sistemática |
+| Media & Content | 6 | Procesamiento de video/imagen, herramientas de generación |
+| Document Skills | 5 | Manipulación de Word, PDF, PowerPoint, hojas de cálculo |
+| Writing & Research | 5 | Creación de contenido, extracción de artículos, lluvia de ideas |
+| Utility & Automation | 5 | Organización de archivos, procesamiento de facturas, despliegue |
+| Scientific & Research Tools | 4 | Enlaces a K-Dense-AI (125+ skills externos) |
+| Data & Analysis | 3 | Análisis CSV, consultas PostgreSQL, trazado de causa raíz |
+| Learning & Knowledge | 2 | Vinculación de documentos, creación de redes de conocimiento |
+| Health & Life Sciences | 1 | Análisis de reportes médicos, seguimiento de bienestar |
+
+**Distinción clave**: Los "125+ scientific skills" referenciados en las descripciones del repositorio se refieren a un *repositorio externo* (K-Dense-AI/claude-scientific-skills), no a skills dentro de esta colección.
 
 ---
 
-## Gap Analysis
+## Resultados del Fact-Check
 
-### What awesome-claude-skills Covers
+### Afirmaciones Verificadas Contra el Repositorio
 
-✅ **Unique aspects**:
-- Skills-only taxonomy (vs awesome-claude-code covering everything)
-- 12-category organization
-- Recent curation (reflects 2025-2026 ecosystem)
-- Strong community traction (5.5k stars in 3 months)
+| Afirmación | Realidad | Estado |
+|------------|----------|--------|
+| 5.5k stars, 489 forks | ✅ Confirmado | Verificado |
+| 27 contributors, 81 commits | ✅ Confirmado | Verificado |
+| Creado en octubre 2025 | ✅ 2025-10-17 | Verificado |
+| 12 categorías | ✅ Confirmado | Verificado |
+| **125+ scientific skills** | ⚠️ **Enlace externo** (K-Dense-AI) | **Clarificado** |
+| **Cantidad real de skills** | **62 skills** (reconteo) | **Corregido** |
+| Documentación detallada | ❌ Solo enlaces (documentación mínima) | Verificado |
+| Archivo LICENSE | ❌ No presente | Verificado |
+| 0 issues abiertos, 5 PRs abiertos | ✅ Confirmado | Verificado |
 
-### What Claude Code Ultimate Guide Already Has
+### Indicadores de Calidad del Repositorio
 
-✅ **Existing coverage**:
-- awesome-claude-code (20k stars) - general ecosystem curation
-- skills.sh marketplace (35K+ installs) - installation-focused
-- Plugin ecosystem documentation (Section 8.5)
-- 66+ examples in `examples/` directory
-
-### Estimated Overlap
-
-**~30-40%** with awesome-claude-code (partial duplication)
-
-### True Gap Identified
-
-❌ **Research/Science skills NOT substantially covered**:
-- BehiSecc has only **4 scientific skills** directly
-- K-Dense-AI (125+ skills) is external and should be evaluated separately
-- Ultimate Guide has **zero research-focused workflows** or examples
+| Aspecto | Evaluación |
+|---------|------------|
+| **Documentación** | Mínima - Descripciones de una línea + solo enlaces a GitHub |
+| **Guías de instalación** | ❌ No proporcionadas |
+| **Ejemplos de uso** | ❌ No proporcionados |
+| **Mantenimiento** | ✅ Activo (5 PRs abiertos, actividad reciente) |
+| **Comunidad** | ✅ Fuerte (5.5k stars en 3 meses) |
+| **Licencia** | ❌ No especificada |
 
 ---
 
-## Challenge Results (technical-writer agent)
+## Análisis de Brechas
 
-### Agent Critique Summary
+### Lo que awesome-claude-skills Cubre
 
-**Initial proposal**: Score should be 4/5 (agent's position)
+✅ **Aspectos únicos**:
+- Taxonomía exclusiva de skills (vs awesome-claude-code que cubre todo)
+- Organización en 12 categorías
+- Curación reciente (refleja el ecosistema 2025-2026)
+- Fuerte tracción comunitaria (5.5k stars en 3 meses)
 
-**Arguments for higher score**:
-1. 5.5k stars in 3 months = exceptional traction
-2. 27 contributors = active community (vs centralized curation)
-3. 125+ scientific skills = massive gap in Ultimate Guide
-4. Research audience completely missed (20-30% of advanced use cases)
+### Lo que Claude Code Ultimate Guide Ya Tiene
 
-**Counter-arguments after fact-check**:
-1. ✅ Traction confirmed, but doesn't change content quality
-2. ✅ Active community validated
-3. ❌ **125+ scientific claim is misleading** (external link, not direct content)
-4. ❌ **Research gap exists but BehiSecc doesn't fill it** (only 4 skills)
+✅ **Cobertura existente**:
+- awesome-claude-code (20k stars) - curación general del ecosistema
+- skills.sh marketplace (35K+ instalaciones) - enfocado en instalación
+- Documentación del ecosistema de plugins (Sección 8.5)
+- 66+ ejemplos en el directorio `examples/`
 
-**Agent's recommended actions** (adjusted after fact-check):
-- Phase 1: Ecosystem mention (3-5 lines) ← **Adopted**
-- Phase 2: Research section (500-1000 lines) ← **Deferred** (evaluate K-Dense-AI separately)
-- Phase 3: Example skills ← **Deferred**
+### Solapamiento Estimado
 
-### Final Agent Assessment
+**~30-40%** con awesome-claude-code (duplicación parcial)
 
-**Score maintained at 3/5** after fact-check revealed:
-- Actual content (62 skills) < claimed content (125+)
-- Scientific gap less substantial than initially perceived
-- Documentation quality is minimal (link directory, not instructional guide)
+### Brecha Real Identificada
 
----
-
-## Comparison Matrix
-
-| Aspect | awesome-claude-skills (BehiSecc) | Claude Code Ultimate Guide |
-|--------|----------------------------------|----------------------------|
-| **Total skills** | 62 curated | 66+ examples (agents/skills/commands) |
-| **Documentation depth** | ❌ Links only | ✅ Full guides with usage |
-| **Scientific/Research** | ➕ 4 skills + external link | ❌ Zero dedicated section |
-| **Development** | ✅ 14 skills | ✅ Extensive (TDD, design patterns, etc.) |
-| **Collaboration** | ✅ 10 skills | ➕ Git MCP documented, Linear not detailed |
-| **Security** | ✅ 7 skills | ✅ security-hardening.md + examples |
-| **Installation** | ❌ Not provided | ✅ scripts/install-templates.sh |
-| **Maintenance** | ✅ Active (5 PRs, 27 contributors) | ✅ Active (v3.23.1, 24 evaluations) |
-| **License** | ❌ Not specified | ✅ MIT |
-| **Audience** | 🎯 Quick discovery (directory) | 🎯 Deep learning (education) |
+❌ **Skills de Investigación/Ciencia NO cubiertos sustancialmente**:
+- BehiSecc tiene solo **4 scientific skills** directamente
+- K-Dense-AI (125+ skills) es externo y debería evaluarse por separado
+- La Ultimate Guide tiene **cero workflows enfocados en investigación** o ejemplos
 
 ---
 
-## Integration Plan
+## Resultados del Cuestionamiento (agente technical-writer)
 
-### Primary Integration Points
+### Resumen de la Crítica del Agente
 
-#### 1. `guide/ultimate-guide.md` (Section 8.5 - Line ~9720)
+**Propuesta inicial**: La puntuación debería ser 4/5 (posición del agente)
 
-**Context**: Community Resources & Ecosystem
+**Argumentos a favor de una puntuación más alta**:
+1. 5.5k stars en 3 meses = tracción excepcional
+2. 27 contributors = comunidad activa (vs curación centralizada)
+3. 125+ scientific skills = brecha masiva en la Ultimate Guide
+4. Audiencia de investigación completamente ignorada (20-30% de los casos de uso avanzados)
 
-**Content to add**:
+**Contraargumentos tras el fact-check**:
+1. ✅ Tracción confirmada, pero no cambia la calidad del contenido
+2. ✅ Comunidad activa validada
+3. ❌ **La afirmación de 125+ scientific es engañosa** (enlace externo, no contenido directo)
+4. ❌ **La brecha de investigación existe pero BehiSecc no la llena** (solo 4 skills)
+
+**Acciones recomendadas por el agente** (ajustadas tras el fact-check):
+- Fase 1: Mención en el ecosistema (3-5 líneas) ← **Adoptada**
+- Fase 2: Sección de investigación (500-1000 líneas) ← **Diferida** (evaluar K-Dense-AI por separado)
+- Fase 3: Skills de ejemplo ← **Diferida**
+
+### Evaluación Final del Agente
+
+**Puntuación mantenida en 3/5** tras el fact-check que reveló:
+- Contenido real (62 skills) < contenido afirmado (125+)
+- Brecha científica menos sustancial de lo percibido inicialmente
+- Calidad de documentación mínima (directorio de enlaces, no guía instructiva)
+
+---
+
+## Matriz Comparativa
+
+| Aspecto | awesome-claude-skills (BehiSecc) | Claude Code Ultimate Guide |
+|---------|----------------------------------|----------------------------|
+| **Total de skills** | 62 curados | 66+ ejemplos (agents/skills/commands) |
+| **Profundidad de documentación** | ❌ Solo enlaces | ✅ Guías completas con uso |
+| **Científico/Investigación** | ➕ 4 skills + enlace externo | ❌ Cero sección dedicada |
+| **Desarrollo** | ✅ 14 skills | ✅ Extenso (TDD, patrones de diseño, etc.) |
+| **Colaboración** | ✅ 10 skills | ➕ Git MCP documentado, Linear no detallado |
+| **Seguridad** | ✅ 7 skills | ✅ security-hardening.md + ejemplos |
+| **Instalación** | ❌ No proporcionada | ✅ scripts/install-templates.sh |
+| **Mantenimiento** | ✅ Activo (5 PRs, 27 contributors) | ✅ Activo (v3.23.1, 24 evaluaciones) |
+| **Licencia** | ❌ No especificada | ✅ MIT |
+| **Audiencia** | 🎯 Descubrimiento rápido (directorio) | 🎯 Aprendizaje profundo (educación) |
+
+---
+
+## Plan de Integración
+
+### Puntos de Integración Principales
+
+#### 1. `guide/ultimate-guide.md` (Sección 8.5 - Línea ~9720)
+
+**Contexto**: Recursos Comunitarios y Ecosistema
+
+**Contenido a agregar**:
 ```markdown
 - [awesome-claude-skills](https://github.com/BehiSecc/awesome-claude-skills) - Skills-only taxonomy (62 skills across 12 categories)
 ```
 
-**Rationale**: Positioned after awesome-claude-code (general) and awesome-claude-code-plugins (specialized), following the progression: general → specialized by component type.
+**Justificación**: Posicionado después de awesome-claude-code (general) y awesome-claude-code-plugins (especializado), siguiendo la progresión: general → especializado por tipo de componente.
 
-#### 2. `guide/ultimate-guide.md` (Appendix - Line ~17521)
+#### 2. `guide/ultimate-guide.md` (Apéndice - Línea ~17521)
 
-**Context**: External Resources table
+**Contexto**: Tabla de Recursos Externos
 
-**Content to add**:
+**Contenido a agregar**:
 ```markdown
 | [awesome-claude-skills (BehiSecc)](https://github.com/BehiSecc/awesome-claude-skills) | Skills taxonomy (62 skills, 12 categories) |
 ```
 
-**Note**: Differentiation from existing ComposioHQ/awesome-claude-skills entry required (different maintainer, different taxonomy approach).
+**Nota**: Se requiere diferenciación de la entrada existente de ComposioHQ/awesome-claude-skills (diferente mantenedor, diferente enfoque taxonómico).
 
-#### 3. `machine-readable/reference.yaml` (Line ~1003)
+#### 3. `machine-readable/reference.yaml` (Línea ~1003)
 
-**Context**: ecosystem.complementary section
+**Contexto**: Sección ecosystem.complementary
 
-**Content to add**:
+**Contenido a agregar**:
 ```yaml
     awesome_claude_skills:
       url: "github.com/BehiSecc/awesome-claude-skills"
@@ -198,18 +198,18 @@ GitHub repository curating Claude Code skills across 12 categories:
       note: "Distinct from ComposioHQ/awesome-claude-skills (different maintainer, taxonomy approach)"
 ```
 
-#### 4. `README.md` (Line ~342)
+#### 4. `README.md` (Línea ~342)
 
-**Context**: Complementary Resources table
+**Contexto**: Tabla de Recursos Complementarios
 
-**Content to add**:
+**Contenido a agregar**:
 ```markdown
 | [awesome-claude-skills](https://github.com/BehiSecc/awesome-claude-skills) | Skills taxonomy | 62 skills across 12 categories |
 ```
 
-### CHANGELOG Entry
+### Entrada en el CHANGELOG
 
-**Section**: Unreleased → Documentation
+**Sección**: Unreleased → Documentation
 
 ```markdown
 - **Ecosystem**: Added awesome-claude-skills (BehiSecc) to curated lists
@@ -221,80 +221,80 @@ GitHub repository curating Claude Code skills across 12 categories:
 
 ---
 
-## Positioning Strategy
+## Estrategia de Posicionamiento
 
-### Value Proposition
+### Propuesta de Valor
 
-awesome-claude-skills serves as a **specialized taxonomy** for users who want:
-- Skills-only filtering (not mixed with agents/commands/hooks)
-- 12-category organization for discovery
-- Community-curated collection with active maintenance
+awesome-claude-skills sirve como una **taxonomía especializada** para usuarios que quieren:
+- Filtrado exclusivo de skills (no mezclado con agents/commands/hooks)
+- Organización en 12 categorías para el descubrimiento
+- Colección curada por la comunidad con mantenimiento activo
 
-### Differentiation from Existing Resources
+### Diferenciación de Recursos Existentes
 
-| Resource | Scope | Best For |
-|----------|-------|----------|
-| **awesome-claude-code** | Full ecosystem | Discovering all types of resources |
-| **awesome-claude-skills (BehiSecc)** | Skills-only | Finding skills by category |
-| **awesome-claude-skills (ComposioHQ)** | General skills | Alternative curation |
-| **skills.sh marketplace** | Installation-focused | Installing via CLI |
-| **Ultimate Guide examples/** | Educational | Learning with documentation |
+| Recurso | Alcance | Mejor Para |
+|---------|---------|------------|
+| **awesome-claude-code** | Ecosistema completo | Descubrir todo tipo de recursos |
+| **awesome-claude-skills (BehiSecc)** | Solo skills | Encontrar skills por categoría |
+| **awesome-claude-skills (ComposioHQ)** | Skills generales | Curación alternativa |
+| **skills.sh marketplace** | Enfocado en instalación | Instalar vía CLI |
+| **Ultimate Guide examples/** | Educativo | Aprender con documentación |
 
-### Risks of Non-Integration
+### Riesgos de No Integrar
 
-**Low-to-moderate risk**:
-- Partial overlap with existing resources (~30-40%)
-- Alternative discovery paths exist (awesome-claude-code, skills.sh)
-- Scientific/research gap exists but BehiSecc doesn't fully address it (only 4 skills)
+**Riesgo bajo a moderado**:
+- Solapamiento parcial con recursos existentes (~30-40%)
+- Existen caminos alternativos de descubrimiento (awesome-claude-code, skills.sh)
+- La brecha científica/investigación existe pero BehiSecc no la aborda completamente (solo 4 skills)
 
-**Opportunity cost**:
-- Missing a specialized taxonomy approach (12 categories)
-- Not acknowledging community traction (5.5k stars in 3 months)
-- Potential user confusion (2 awesome-claude-skills exist)
-
----
-
-## Deferred Actions
-
-### Evaluate K-Dense-AI Separately
-
-**Rationale**: The "125+ scientific skills" claim refers to an external repository. If research/science audience is a priority, K-Dense-AI should receive its own evaluation.
-
-**Proposed evaluation criteria**:
-- Skill quality (documentation, tests, examples)
-- Maintenance status (last update, issue count)
-- Overlap with existing scientific tools
-- Integration feasibility (dependencies, prerequisites)
-
-### Research/Science Section (Future)
-
-If K-Dense-AI scores 4/5 or higher, consider:
-- `guide/workflows/research-science.md` (500-1000 lines)
-- Top 10-15 scientific skills documented
-- Use cases: bioinformatics, ML, data analysis
-- MCP integration (Context7 for scientific docs, Sequential for workflows)
+**Costo de oportunidad**:
+- Perder un enfoque taxonómico especializado (12 categorías)
+- No reconocer la tracción comunitaria (5.5k stars en 3 meses)
+- Posible confusión del usuario (existen 2 awesome-claude-skills)
 
 ---
 
-## Lessons Learned
+## Acciones Diferidas
 
-1. **Verify skill counts manually** - Repository descriptions can be misleading (125+ vs 62)
-2. **Distinguish direct vs external content** - Links to other repos ≠ integrated content
-3. **Documentation quality matters** - Link directories have lower value than instructional guides
-4. **Community traction ≠ content quality** - 5.5k stars impressive, but doesn't change documentation depth
-5. **Scientific gap exists but requires separate evaluation** - BehiSecc points to K-Dense-AI, evaluate that repo independently
+### Evaluar K-Dense-AI por Separado
+
+**Justificación**: La afirmación de "125+ scientific skills" se refiere a un repositorio externo. Si la audiencia de investigación/ciencia es una prioridad, K-Dense-AI debería recibir su propia evaluación.
+
+**Criterios de evaluación propuestos**:
+- Calidad de los skills (documentación, tests, ejemplos)
+- Estado de mantenimiento (última actualización, cantidad de issues)
+- Solapamiento con herramientas científicas existentes
+- Factibilidad de integración (dependencias, prerrequisitos)
+
+### Sección de Investigación/Ciencia (Futuro)
+
+Si K-Dense-AI obtiene una puntuación de 4/5 o superior, considerar:
+- `guide/workflows/research-science.md` (500-1000 líneas)
+- Top 10-15 scientific skills documentados
+- Casos de uso: bioinformática, ML, análisis de datos
+- Integración MCP (Context7 para documentación científica, Sequential para workflows)
 
 ---
 
-## Related Evaluations
+## Lecciones Aprendidas
 
-- [agentskills-io-specification.md](./agentskills-io-specification.md) - Skills open standard (4/5)
-- [self-improve-skill.md](./self-improve-skill.md) - Skill lifecycle automation (3/5)
-- [grenier-agent-skill-quality.md](./grenier-agent-skill-quality.md) - Quality audit framework (3/5)
+1. **Verificar conteos de skills manualmente** - Las descripciones de repositorios pueden ser engañosas (125+ vs 62)
+2. **Distinguir contenido directo vs externo** - Enlaces a otros repos ≠ contenido integrado
+3. **La calidad de la documentación importa** - Los directorios de enlaces tienen menor valor que las guías instructivas
+4. **Tracción comunitaria ≠ calidad del contenido** - 5.5k stars impresionante, pero no cambia la profundidad de la documentación
+5. **La brecha científica existe pero requiere evaluación separada** - BehiSecc apunta a K-Dense-AI, evaluar ese repo de forma independiente
 
 ---
 
-## Metadata
+## Evaluaciones Relacionadas
+
+- [agentskills-io-specification.md](./agentskills-io-specification.md) - Estándar abierto de skills (4/5)
+- [self-improve-skill.md](./self-improve-skill.md) - Automatización del ciclo de vida de skills (3/5)
+- [grenier-agent-skill-quality.md](./grenier-agent-skill-quality.md) - Framework de auditoría de calidad (3/5)
+
+---
+
+## Metadatos
 
 ```yaml
 evaluated_by: Claude Sonnet 4.5
@@ -310,8 +310,8 @@ version_impact: None (minor addition, no version bump required)
 
 ---
 
-**Next Steps**:
-1. ✅ Create this evaluation file
-2. ⏳ Modify 4 files (guide, reference.yaml, README, CHANGELOG)
-3. ⏳ Verify cross-references
-4. ⏳ Consider K-Dense-AI separate evaluation (if research audience prioritized)
+**Próximos Pasos**:
+1. ✅ Crear este archivo de evaluación
+2. ⏳ Modificar 4 archivos (guía, reference.yaml, README, CHANGELOG)
+3. ⏳ Verificar referencias cruzadas
+4. ⏳ Considerar evaluación separada de K-Dense-AI (si se prioriza la audiencia de investigación)

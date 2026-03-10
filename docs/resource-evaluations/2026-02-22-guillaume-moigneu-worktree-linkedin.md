@@ -1,76 +1,76 @@
-# Évaluation: "Claude Code built-in git worktree support" - LinkedIn Guillaume Moigneu
+# Evaluación: "Claude Code built-in git worktree support" - LinkedIn Guillaume Moigneu
 
-**Date d'évaluation**: 2026-02-22
-**Évaluateur**: Claude Code (auto)
-**Ressource**: LinkedIn post Guillaume Moigneu
-
----
-
-## Métadonnées
-
-| Champ | Valeur |
-|-------|--------|
-| **Source** | LinkedIn post de Guillaume Moigneu, 2026-02-22 |
-| **Auteur** | Guillaume Moigneu — Solution Architecture/Advocacy @ Upsun, tech speaker |
-| **Autorité** | Praticien (pas Anthropic) — Solution Architect avec expertise déploiement |
-| **Catégorie** | Productivity - Worktrees + Subagents |
-| **Article lié** | https://lnkd.in/gCicQRHP (article personnel sur worktrees) |
-| **Relation** | Complément à [2026-02-22-boris-cherny-worktree-tips-reddit.md](./2026-02-22-boris-cherny-worktree-tips-reddit.md) |
+**Fecha de evaluación**: 2026-02-22
+**Evaluador**: Claude Code (auto)
+**Recurso**: Post de LinkedIn de Guillaume Moigneu
 
 ---
 
-## 📄 Résumé du contenu
+## Metadatos
 
-- **Subagent + worktree combinés**: Claude peut créer des worktrees pour ses propres subagents — migrations parallèles massives sans conflits d'écriture
-- **`isolation: worktree` déclaratif** (v2.1.50): Dans les agent defs, plus besoin de le spécifier à chaque appel
-- **Hooks `WorktreeCreate`/`WorktreeRemove`**: Setup/teardown custom VCS → **non-git SCM supporté** (Perforce, SVN, etc.)
-- **Disponible sur**: CLI (`--worktree`), Desktop app, IDE — pas seulement CLI
-- **Article détaillé**: Son propre article sur les worktrees (lnkd.in/gCicQRHP)
-
----
-
-## 🔍 Clarification versions
-
-Guillaume attribue tout à v2.1.50 — c'est légèrement inexact :
-
-| Feature | Version réelle |
-|---------|----------------|
-| `--worktree` / `-w` CLI flag | **v2.1.49** (2026-02-20) |
-| `isolation: "worktree"` pour subagents | **v2.1.49** (2026-02-20) |
-| `WorktreeCreate`/`WorktreeRemove` hooks | **v2.1.50** (2026-02-21) |
-| `isolation: worktree` déclaratif dans agent defs | **v2.1.50** (2026-02-21) |
-| Support Desktop + IDE | **v2.1.50** (confirmé) |
+| Campo | Valor |
+|-------|-------|
+| **Fuente** | Post de LinkedIn de Guillaume Moigneu, 2026-02-22 |
+| **Autor** | Guillaume Moigneu — Solution Architecture/Advocacy @ Upsun, tech speaker |
+| **Autoridad** | Practicante (no Anthropic) — Solution Architect con expertise en despliegue |
+| **Categoría** | Productivity - Worktrees + Subagents |
+| **Artículo vinculado** | https://lnkd.in/gCicQRHP (artículo personal sobre worktrees) |
+| **Relación** | Complemento a [2026-02-22-boris-cherny-worktree-tips-reddit.md](./2026-02-22-boris-cherny-worktree-tips-reddit.md) |
 
 ---
 
-## 🎯 Score de pertinence
+## Resumen del Contenido
 
-**Score: 3/5** (complément — ne justifie pas intégration indépendante)
-
-**Justification**: Le post n'apporte pas de contenu standalone suffisant pour une section dédiée. Sa valeur est dans les **deltas** par rapport à l'évaluation principale :
-1. Hooks `WorktreeCreate`/`WorktreeRemove` → non-git SCM (non couvert ailleurs)
-2. `isolation: worktree` déclaratif dans agent defs (précision v2.1.50 manquante)
-3. Confirmation Desktop + IDE (vs CLI-only dans l'autre éval)
-4. Article externe à référencer
+- **Subagent + worktree combinados**: Claude puede crear worktrees para sus propios subagentes — migraciones paralelas masivas sin conflictos de escritura
+- **`isolation: worktree` declarativo** (v2.1.50): En las definiciones de agentes, ya no es necesario especificarlo en cada llamada
+- **Hooks `WorktreeCreate`/`WorktreeRemove`**: Setup/teardown personalizado de VCS → **SCM no-git soportado** (Perforce, SVN, etc.)
+- **Disponible en**: CLI (`--worktree`), app Desktop, IDE — no solo CLI
+- **Artículo detallado**: Su propio artículo sobre worktrees (lnkd.in/gCicQRHP)
 
 ---
 
-## ⚖️ Delta vs évaluation principale (Boris Cherny Reddit)
+## Clarificación de Versiones
 
-| Aspect | Reddit/Tweet | LinkedIn Guillaume | Dans le guide |
-|--------|-------------|-------------------|---------------|
-| `--worktree` CLI | ✅ | ✅ | ❌ guide principal |
-| Subagents + worktrees | Évoqué | **Détaillé (migrations parallèles)** | ❌ |
-| `WorktreeCreate`/`WorktreeRemove` hooks | ❌ | **✅ Non-git SCM** | ❌ |
-| `isolation: worktree` déclaratif | ❌ | **✅** | ❌ |
-| Desktop + IDE (pas que CLI) | ❌ | **✅** | ❌ |
-| Article de référence externe | ❌ | **✅** | ❌ |
+Guillaume atribuye todo a v2.1.50 — es ligeramente inexacto:
+
+| Feature | Versión real |
+|---------|-------------|
+| Flag CLI `--worktree` / `-w` | **v2.1.49** (2026-02-20) |
+| `isolation: "worktree"` para subagents | **v2.1.49** (2026-02-20) |
+| Hooks `WorktreeCreate`/`WorktreeRemove` | **v2.1.50** (2026-02-21) |
+| `isolation: worktree` declarativo en agent defs | **v2.1.50** (2026-02-21) |
+| Soporte Desktop + IDE | **v2.1.50** (confirmado) |
 
 ---
 
-## 📍 Intégration recommandée
+## Puntuación de Relevancia
 
-**Complète l'intégration définie dans l'éval principale.** Ajouter dans la même section `guide/ultimate-guide.md:13408` :
+**Puntuación: 3/5** (complemento — no justifica integración independiente)
+
+**Justificación**: El post no aporta contenido standalone suficiente para una sección dedicada. Su valor está en los **deltas** respecto a la evaluación principal:
+1. Hooks `WorktreeCreate`/`WorktreeRemove` → SCM no-git (no cubierto en otro lugar)
+2. `isolation: worktree` declarativo en agent defs (precisión v2.1.50 faltante)
+3. Confirmación Desktop + IDE (vs solo CLI en la otra evaluación)
+4. Artículo externo a referenciar
+
+---
+
+## Delta vs Evaluación Principal (Boris Cherny Reddit)
+
+| Aspecto | Reddit/Tweet | LinkedIn Guillaume | En la guía |
+|---------|-------------|-------------------|------------|
+| `--worktree` CLI | ✅ | ✅ | ❌ guía principal |
+| Subagents + worktrees | Mencionado | **Detallado (migraciones paralelas)** | ❌ |
+| Hooks `WorktreeCreate`/`WorktreeRemove` | ❌ | **✅ SCM no-git** | ❌ |
+| `isolation: worktree` declarativo | ❌ | **✅** | ❌ |
+| Desktop + IDE (no solo CLI) | ❌ | **✅** | ❌ |
+| Artículo de referencia externo | ❌ | **✅** | ❌ |
+
+---
+
+## Integración Recomendada
+
+**Complementa la integración definida en la evaluación principal.** Agregar en la misma sección `guide/ultimate-guide.md:13408`:
 
 ```markdown
 #### Subagents + Worktree Isolation
@@ -89,29 +89,29 @@ This enables write-safe parallel migrations: 4 agents refactoring different modu
 no merge conflicts because each works in its own copy.
 ```
 
-**Aussi**: Ajouter une note sur les hooks `WorktreeCreate`/`WorktreeRemove` dans la section hooks du guide (non-git SCM use case).
+**También**: Agregar una nota sobre los hooks `WorktreeCreate`/`WorktreeRemove` en la sección hooks de la guía (caso de uso SCM no-git).
 
 ---
 
-## ✅ Fact-Check
+## Verificación de Hechos
 
-| Affirmation | Vérifiée | Source |
-|-------------|----------|--------|
-| `WorktreeCreate`/`WorktreeRemove` hooks en v2.1.50 | ✅ | `guide/claude-code-releases.md` ligne 30-31 |
-| `isolation: worktree` déclaratif en v2.1.50 | ✅ | `guide/claude-code-releases.md` ligne 32 |
-| `--worktree` en v2.1.49 (pas v2.1.50) | ✅ | `guide/claude-code-releases.md` ligne 53 |
-| Support Desktop + IDE | ✅ (implicite) | v2.1.50 notes |
-| Non-git SCM via hooks | ✅ | `WorktreeCreate`/`WorktreeRemove` hook events |
-| Article Guillaume: lnkd.in/gCicQRHP | ⚠️ | URL LinkedIn raccourcie — non vérifié directement |
+| Afirmación | Verificada | Fuente |
+|-----------|-----------|--------|
+| Hooks `WorktreeCreate`/`WorktreeRemove` en v2.1.50 | ✅ | `guide/claude-code-releases.md` línea 30-31 |
+| `isolation: worktree` declarativo en v2.1.50 | ✅ | `guide/claude-code-releases.md` línea 32 |
+| `--worktree` en v2.1.49 (no v2.1.50) | ✅ | `guide/claude-code-releases.md` línea 53 |
+| Soporte Desktop + IDE | ✅ (implícito) | Notas de v2.1.50 |
+| SCM no-git vía hooks | ✅ | Eventos de hook `WorktreeCreate`/`WorktreeRemove` |
+| Artículo de Guillaume: lnkd.in/gCicQRHP | ⚠️ | URL acortada de LinkedIn — no verificado directamente |
 
 ---
 
-## 🎯 Décision finale
+## Decisión Final
 
-- **Score final**: 3/5
-- **Action**: **Intégrer comme complément** — pas de section séparée, enrichit l'intégration de l'éval principale
-- **Nouveaux éléments à ajouter au guide**:
-  1. `isolation: worktree` déclaratif dans agent defs (YAML example)
-  2. `WorktreeCreate`/`WorktreeRemove` hooks → section hooks
-  3. Mention Desktop + IDE support
-  4. Article Guillaume comme référence externe
+- **Puntuación final**: 3/5
+- **Acción**: **Integrar como complemento** — sin sección separada, enriquece la integración de la evaluación principal
+- **Nuevos elementos a agregar a la guía**:
+  1. `isolation: worktree` declarativo en agent defs (ejemplo YAML)
+  2. Hooks `WorktreeCreate`/`WorktreeRemove` → sección hooks
+  3. Mención de soporte Desktop + IDE
+  4. Artículo de Guillaume como referencia externa

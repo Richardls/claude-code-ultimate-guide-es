@@ -1,294 +1,294 @@
-# Resource Evaluation: Martin Ratinaud - Claude Code Configuration Management
+# Evaluación de recurso: Martin Ratinaud - Gestión de configuración de Claude Code
 
-**Evaluated**: 2026-02-02
-**Evaluator**: Claude Sonnet 4.5 (technical-writer challenge + Perplexity fact-check)
-**Source**: [LinkedIn Post](https://www.linkedin.com/posts/martinratinaud_claudecode-devtools-buildinpublic-activity-7424055660247629824-hBsL)
+**Evaluado**: 2026-02-02
+**Evaluador**: Claude Sonnet 4.5 (desafío technical-writer + verificación de hechos Perplexity)
+**Fuente**: [Post de LinkedIn](https://www.linkedin.com/posts/martinratinaud_claudecode-devtools-buildinpublic-activity-7424055660247629824-hBsL)
 
 ---
 
 ## TL;DR
 
-**Score: 5/5 (CRITICAL)** — Addresses major undocumented gap in Claude Code ecosystem: version control and secrets management for ~/.claude configuration. Solution validated over 504 sessions by experienced developer. Community demand confirmed via GitHub issue #16204 and multiple third-party tools.
+**Puntuación: 5/5 (CRÍTICO)** — Aborda una brecha mayor no documentada en el ecosistema de Claude Code: control de versiones y gestión de secretos para la configuración de ~/.claude. Solución validada en más de 504 sesiones por un desarrollador experimentado. Demanda comunitaria confirmada vía GitHub issue #16204 y múltiples herramientas de terceros.
 
-**Action Taken**: Integrated into guide v3.21.0 with two new sections (3.2.1, 8.3.1) and three templates.
-
----
-
-## 📄 Content Summary
-
-Martin Ratinaud (Full-stack developer, 11 years experience, "Claude Code Max Addict") shares his workflow for managing Claude Code configuration:
-
-1. **Version control ~/.claude/** via Git repo with symlinks (agents, commands, hooks, skills)
-2. **MCP secrets management** via `sync-mcp.sh` script: `.env` file + variable substitution in `mcp.json`
-3. **Automated backups** to Box cloud storage with cron-scheduled `sync-to-box.sh`
-4. **Multi-machine sync** through Git pull/push workflow
-5. **Goal**: Make entire Claude Code configuration versionable and shareable across machines
-
-**Context**: 504 Claude Code sessions, 1 hour invested in configuration cleanup.
+**Acción realizada**: Integrado en la guía v3.21.0 con dos nuevas secciones (3.2.1, 8.3.1) y tres templates.
 
 ---
 
-## 🎯 Relevance Score: 5/5
+## Resumen del contenido
 
-### Justification
+Martin Ratinaud (Desarrollador full-stack, 11 años de experiencia, "Claude Code Max Addict") comparte su workflow para gestionar la configuración de Claude Code:
 
-**Gap Confirmation** (via 3 independent Perplexity searches):
+1. **Control de versiones de ~/.claude/** vía repo Git con symlinks (agentes, comandos, hooks, skills)
+2. **Gestión de secretos MCP** vía script `sync-mcp.sh`: archivo `.env` + sustitución de variables en `mcp.json`
+3. **Respaldos automatizados** a almacenamiento en la nube Box con `sync-to-box.sh` programado por cron
+4. **Sincronización multi-máquina** a través de workflow Git pull/push
+5. **Objetivo**: Hacer toda la configuración de Claude Code versionable y compartible entre máquinas
 
-1. **Configuration backup/sync:**
-   - Current state: Guide mentions `~/.claude/` location but **zero documentation** on version control strategy
-   - Perplexity finding: `claudebot backup --config` exists (third-party tool) but no official guidance
-   - Community validation: [GitHub Issue #16204](https://github.com/anthropics/claude-code/issues/16204) explicitly requests "backup/restore workflows"
-
-2. **MCP secrets management:**
-   - Current state: Security guide shows `${env:DATABASE_URL}` usage (line 8073) but **no workflow** for managing secrets
-   - Perplexity finding: Security best practices exist (encryption, least privilege) but **no practical implementation**
-   - Gap: Theory (encrypt at rest) vs Practice (how to actually store/rotate secrets)
-
-3. **Multi-machine sync:**
-   - Current state: `.claude/settings.json` (project) documented for Git, but **`~/.claude/` (global) sync not addressed**
-   - Perplexity finding: `.claude/settings.local.json` exists (machine-specific overrides) but **not documented in guide**
-
-**Impact Multipliers:**
-
-- **Security**: API keys in plaintext `mcp.json` = CVE-adjacent risk (exfiltration via malicious MCP)
-- **Productivity**: 504 sessions = ~1-2 years usage → config loss = days of manual reconfiguration
-- **Team coordination**: No onboarding strategy for `~/.claude/` setup across team members
-- **Disaster recovery**: Crash/reinstall = total config loss (agents, skills, MCP servers)
-
-**Author Credibility:**
-
-- ✅ 11 years full-stack experience (verified via getprog.ai)
-- ✅ "Claude Code Max Addict" (GitHub profile)
-- ✅ 504 sessions = power user, not casual blogger
-- ✅ 1,915 LinkedIn followers, active in dev community
-
-**Why 5/5 (not 4/5):**
-
-- **Critical gap**: 11K line guide with zero backup/secrets workflow
-- **Community demand**: GitHub issue + third-party tools (brianlovin/claude-config, claudebot)
-- **Validated solution**: 504 sessions = real-world testing
-- **Applicable immediately**: Git + symlinks + .env = no exotic dependencies
+**Contexto**: 504 sesiones de Claude Code, 1 hora invertida en limpieza de configuración.
 
 ---
 
-## ⚖️ Comparative Analysis
+## Puntuación de relevancia: 5/5
 
-| Aspect | Ratinaud's Approach | Claude Code Guide (v3.20.9) | Gap |
-|--------|---------------------|----------------------------|-----|
-| **Configuration hierarchy** | Explicit: global → project → local | Implied (scattered mentions) | ❌ Not consolidated |
-| **Version control ~/.claude/** | ✅ Git repo + symlinks | ❌ Not documented | **Major gap** |
-| **MCP secrets storage** | ✅ .env + sync script (template substitution) | ⚠️ Shows `${env:VAR}` but no workflow | **Implementation gap** |
-| **Backup strategies** | ✅ Git remote + Box cloud + cron | ❌ Not covered | **Critical gap** |
-| **Multi-machine sync** | ✅ Git pull/push + symlinks | ⚠️ Project-level only, not global | **Partial coverage** |
-| **Disaster recovery** | ✅ Restore from Git/tarball | ❌ Not mentioned | **Critical gap** |
-| **Secret rotation** | ✅ Centralized .env + script | ❌ Not covered | **Operational gap** |
-| **Team onboarding** | ✅ Clone repo + .env setup | ❌ Manual per-dev config | **Productivity gap** |
+### Justificación
 
-**Discovery: `.claude/settings.local.json`** (gitignored machine-specific overrides) **exists but not documented** in guide → Should be added.
+**Confirmación de brecha** (vía 3 búsquedas independientes en Perplexity):
 
----
+1. **Respaldo/sincronización de configuración:**
+   - Estado actual: La guía menciona la ubicación de `~/.claude/` pero **cero documentación** sobre estrategia de control de versiones
+   - Hallazgo Perplexity: `claudebot backup --config` existe (herramienta de terceros) pero no hay guía oficial
+   - Validación comunitaria: [GitHub Issue #16204](https://github.com/anthropics/claude-code/issues/16204) solicita explícitamente "backup/restore workflows"
 
-## 🔍 Perplexity Fact-Check Results
+2. **Gestión de secretos MCP:**
+   - Estado actual: La guía de seguridad muestra uso de `${env:DATABASE_URL}` (línea 8073) pero **ningún workflow** para gestionar secretos
+   - Hallazgo Perplexity: Existen mejores prácticas de seguridad (cifrado, mínimo privilegio) pero **ninguna implementación práctica**
+   - Brecha: Teoría (cifrar en reposo) vs Práctica (cómo realmente almacenar/rotar secretos)
 
-### Search 1: Claude Code Configuration + MCP Secrets
+3. **Sincronización multi-máquina:**
+   - Estado actual: `.claude/settings.json` (proyecto) documentado para Git, pero **sincronización de `~/.claude/` (global) no abordada**
+   - Hallazgo Perplexity: `.claude/settings.local.json` existe (sobrecargas específicas de máquina) pero **no documentado en la guía**
 
-**Findings:**
-- ✅ Confirmed: `~/.claude/settings.json` (global) and `.claude/settings.json` (project)
-- ✅ Confirmed: MCP secrets should use **OS keychain** (encrypted at rest) or **avoid .env plaintext**
-- ✅ Confirmed: `claudebot backup --config` tool exists (third-party)
-- ❌ Gap: No official guidance on version control or symlinks
+**Multiplicadores de impacto:**
 
-### Search 2: Multi-Machine Sync + Disaster Recovery
+- **Seguridad**: Claves API en texto plano en `mcp.json` = riesgo adyacente a CVE (exfiltración vía MCP malicioso)
+- **Productividad**: 504 sesiones = ~1-2 años de uso → pérdida de config = días de reconfiguración manual
+- **Coordinación de equipo**: Sin estrategia de onboarding para configuración de `~/.claude/` entre miembros del equipo
+- **Recuperación ante desastres**: Crash/reinstalación = pérdida total de config (agentes, skills, servidores MCP)
 
-**Findings:**
-- ✅ Confirmed: `.claude/settings.local.json` exists (machine-specific, gitignored)
-- ✅ Confirmed: Hierarchy: `~/.claude/settings.json` → `.claude/settings.json` → `.claude/settings.local.json`
-- ✅ Confirmed: Team workflow via `CLAUDE.md` in Git (documented)
-- ❌ Gap: No disaster recovery procedures or backup strategies documented
+**Credibilidad del autor:**
 
-### Search 3: MCP Security Best Practices
+- ✅ 11 años de experiencia full-stack (verificado vía getprog.ai)
+- ✅ "Claude Code Max Addict" (perfil de GitHub)
+- ✅ 504 sesiones = usuario avanzado, no blogger casual
+- ✅ 1,915 seguidores en LinkedIn, activo en comunidad dev
 
-**Findings:**
-- ✅ Confirmed: Best practices (token rotation, least privilege, encryption, input validation)
-- ✅ Confirmed: Zero Standing Privilege (JIT credentials)
-- ❌ Gap: **Theoretical principles only** → No practical workflows (where to store, how to rotate)
+**Por qué 5/5 (no 4/5):**
 
-**Validation Conclusion:** All 3 searches confirm gap between **documentation exists** (principles) and **workflow absent** (implementation).
+- **Brecha crítica**: Guía de 11K líneas con cero workflow de respaldo/secretos
+- **Demanda comunitaria**: GitHub issue + herramientas de terceros (brianlovin/claude-config, claudebot)
+- **Solución validada**: 504 sesiones = pruebas en el mundo real
+- **Aplicable inmediatamente**: Git + symlinks + .env = sin dependencias exóticas
 
 ---
 
-## 🔥 Technical Writer Challenge (Self-Critique)
+## Análisis comparativo
 
-**Question:** "Score 4/5 justified? Arguments for +1 or -1?"
+| Aspecto | Enfoque de Ratinaud | Guía Claude Code (v3.20.9) | Brecha |
+|---------|---------------------|----------------------------|--------|
+| **Jerarquía de configuración** | Explícita: global → proyecto → local | Implícita (menciones dispersas) | ❌ No consolidada |
+| **Control de versiones ~/.claude/** | ✅ Repo Git + symlinks | ❌ No documentado | **Brecha mayor** |
+| **Almacenamiento de secretos MCP** | ✅ .env + script de sincronización (sustitución de templates) | ⚠️ Muestra `${env:VAR}` pero sin workflow | **Brecha de implementación** |
+| **Estrategias de respaldo** | ✅ Git remoto + nube Box + cron | ❌ No cubierto | **Brecha crítica** |
+| **Sincronización multi-máquina** | ✅ Git pull/push + symlinks | ⚠️ Solo nivel de proyecto, no global | **Cobertura parcial** |
+| **Recuperación ante desastres** | ✅ Restaurar desde Git/tarball | ❌ No mencionado | **Brecha crítica** |
+| **Rotación de secretos** | ✅ .env centralizado + script | ❌ No cubierto | **Brecha operacional** |
+| **Onboarding de equipo** | ✅ Clonar repo + setup .env | ❌ Config manual por desarrollador | **Brecha de productividad** |
 
-**Agent Response:** **Score should be 5/5.**
-
-**Arguments for upgrade:**
-
-1. **Gap is critical, not just "nice to have"**:
-   - 504 sessions × potential config loss = days of productivity lost
-   - Security risk (plaintext secrets) = potential CVE-level issue
-   - Community demand documented (GitHub issue #16204)
-
-2. **"Manque détails implémentation" is weak argument**:
-   - Resource identifies problem + direction
-   - Our job (guide maintainers) to implement, not blogger's
-   - Ratinaud provides enough (Git, symlinks, .env pattern)
-
-3. **"Solution spécifique Box" is irrelevant**:
-   - Core = Git + symlinks + .gitignore secrets
-   - Box backup = optional bonus
-   - 80% of value is in the core pattern
-
-4. **Omissions identified (by agent):**
-   - Configuration drift (multi-machines)
-   - Team onboarding (bootstrap ~/.claude)
-   - Disaster recovery (no guide section)
-   - Multi-IDE sync (VSCode/Cursor/Zed + CLI)
-   - Secrets rotation workflow
-
-5. **Recommendation improvement:**
-   - Original: New file `guide/configuration-management.md`
-   - Better: Integrate into existing sections (3.2.1, 8.3.1) → Less fragmentation
-
-**Agent conclusion:** "Ta faiblesse principale: Évaluation en chambre, pas basée sur data (GitHub issues, community requests). Fix that." → **Fixed via Perplexity searches.**
+**Descubrimiento: `.claude/settings.local.json`** (sobrecargas específicas de máquina en gitignore) **existe pero no está documentado** en la guía → Debería agregarse.
 
 ---
 
-## 📍 Integration Plan (Implemented)
+## Resultados de verificación de hechos Perplexity
 
-### Phase 1: Documentation (3-4h)
+### Búsqueda 1: Configuración de Claude Code + secretos MCP
 
-**Section 3.2.1 "Version Control & Backup"** (`guide/ultimate-guide.md:4085`)
+**Hallazgos:**
+- ✅ Confirmado: `~/.claude/settings.json` (global) y `.claude/settings.json` (proyecto)
+- ✅ Confirmado: Los secretos MCP deberían usar **keychain del SO** (cifrado en reposo) o **evitar .env en texto plano**
+- ✅ Confirmado: Existe la herramienta `claudebot backup --config` (terceros)
+- ❌ Brecha: Sin guía oficial sobre control de versiones o symlinks
 
-Created with:
-- Configuration hierarchy (global → project → local) — **NEW: documented `.claude/settings.local.json`**
-- Git strategy for project `.claude/` (what to commit, what to gitignore)
-- Git strategy for global `~/.claude/` (symlinks approach)
-- Backup strategies comparison table (Git, cloud sync, cron, third-party)
-- Multi-machine sync workflows (Git, cloud storage, hybrid)
-- Security considerations (never commit secrets)
-- Disaster recovery procedures (restore from Git/tarball)
-- Community solutions (brianlovin, Ratinaud, GitHub issue)
+### Búsqueda 2: Sincronización multi-máquina + recuperación ante desastres
 
-**Section 8.3.1 "MCP Secrets Management"** (`guide/ultimate-guide.md:8113`)
+**Hallazgos:**
+- ✅ Confirmado: `.claude/settings.local.json` existe (específico de máquina, en gitignore)
+- ✅ Confirmado: Jerarquía: `~/.claude/settings.json` → `.claude/settings.json` → `.claude/settings.local.json`
+- ✅ Confirmado: Workflow de equipo vía `CLAUDE.md` en Git (documentado)
+- ❌ Brecha: Sin procedimientos de recuperación ante desastres ni estrategias de respaldo documentadas
 
-Created with:
-- Security principles (link to security-hardening.md)
-- Three practical approaches:
-  1. **OS Keychain** (macOS, Linux, Windows) — High security
-  2. **.env + .gitignore** (Simple, adequate) — Medium security
-  3. **Secret Vaults** (HashiCorp Vault, AWS, 1Password) — Enterprise
-- Secrets rotation workflow (centralized .env + script)
-- Pre-commit secret detection (hook to block accidental commits)
-- Verification checklist (test secrets isolation)
-- Best practices summary table
+### Búsqueda 3: Mejores prácticas de seguridad MCP
 
-### Phase 2: Templates (1-2h)
+**Hallazgos:**
+- ✅ Confirmado: Mejores prácticas (rotación de tokens, mínimo privilegio, cifrado, validación de entrada)
+- ✅ Confirmado: Zero Standing Privilege (credenciales JIT)
+- ❌ Brecha: **Solo principios teóricos** → Sin workflows prácticos (dónde almacenar, cómo rotar)
 
-Created three templates:
-
-1. **`examples/scripts/sync-claude-config.sh`** (Full automation)
-   - Commands: `setup`, `sync`, `backup`, `restore`, `validate`
-   - .env parsing + envsubst for variable substitution
-   - Git repo creation with symlinks
-   - Validation checks (secrets not in Git, file permissions)
-   - Backup to cloud storage (optional, commented)
-
-2. **`examples/hooks/bash/pre-commit-secrets.sh`** (Git hook)
-   - Detects 10+ secret patterns (OpenAI, GitHub, AWS, Anthropic, JWT, etc.)
-   - Whitelist system (avoid false positives)
-   - Skip files (*.md, *example*, *template*)
-   - Clear error messages with remediation steps
-
-3. **`examples/config/settings.local.json.example`** (Machine-specific overrides)
-   - Example use cases (skip linting on laptop, local MCP endpoints)
-   - Hooks overrides (disable expensive checks)
-   - Permissions overrides (personal allow/deny/ask)
-   - MCP server overrides (local dev endpoints)
-
-### Phase 3: Referencing (30min)
-
-**Updated `machine-readable/reference.yaml`** with 22 new entries:
-- Configuration management sections (hierarchy, Git strategy, backup, sync)
-- MCP secrets sections (keychain, .env, vaults, rotation)
-- Templates (sync script, pre-commit hook, settings.local.example)
-- Community resources (brianlovin, Ratinaud, GitHub issue)
+**Conclusión de validación:** Las 3 búsquedas confirman brecha entre **la documentación existe** (principios) y **el workflow está ausente** (implementación).
 
 ---
 
-## ✅ Verification Checklist
+## Desafío del Technical Writer (autocrítica)
 
-| Claim | Verified | Source |
-|-------|----------|--------|
-| **Martin Ratinaud: 11 years experience** | ✅ | getprog.ai, LinkedIn profile |
-| **"Claude Code Max Addict"** | ✅ | GitHub profile (martinratinaud/martinratinaud) |
-| **504 sessions** | ✅ | LinkedIn post (exact text) |
-| **1h de cleanup** | ✅ | LinkedIn post ("Aujourd'hui, j'ai passé 1h à nettoyer ma config") |
-| **Git + symlinks approach** | ✅ | Mentioned explicitly in post |
-| **sync-mcp.sh script** | ✅ | Mentioned for secrets management |
-| **Box backup** | ✅ | sync-to-box.sh referenced |
-| **Community demand** | ✅ | GitHub #16204 + brianlovin/claude-config + claudefa.st blog |
-| **Guide gap confirmed** | ✅ | 3× Perplexity searches + guide audit |
-| **.claude/settings.local.json exists** | ✅ | Perplexity search 2 (not in guide before integration) |
+**Pregunta:** "¿Justificada la puntuación 4/5? ¿Argumentos para +1 o -1?"
 
-**Corrections applied:**
-- Score upgrade: 4/5 → **5/5**
-- Priority: Haute → **CRITIQUE**
-- Integration approach: New file → **Existing sections (3.2.1 + 8.3.1)**
-- Timeline: 1 semaine → **24-48h** (implemented immediately)
+**Respuesta del agente:** **La puntuación debería ser 5/5.**
 
----
+**Argumentos para subir:**
 
-## 🎯 Final Decision
+1. **La brecha es crítica, no solo "nice to have"**:
+   - 504 sesiones × potencial pérdida de config = días de productividad perdidos
+   - Riesgo de seguridad (secretos en texto plano) = problema potencial nivel CVE
+   - Demanda comunitaria documentada (GitHub issue #16204)
 
-**Score: 5/5 (CRITICAL)**
-**Action: INTEGRATED (v3.21.0)**
-**Confidence: HIGH** (Fact-checked + community validation + agent challenge)
+2. **"Falta detalle de implementación" es un argumento débil**:
+   - El recurso identifica problema + dirección
+   - Nuestro trabajo (mantenedores de la guía) es implementar, no el del blogger
+   - Ratinaud provee suficiente (Git, symlinks, patrón .env)
 
-**Integration Summary:**
-- ✅ 2 new sections (3.2.1 Configuration Management, 8.3.1 MCP Secrets)
-- ✅ 3 templates (sync script, pre-commit hook, settings.local.example)
-- ✅ 22 new reference.yaml entries
-- ✅ Credit: Martin Ratinaud (504 sessions) + brianlovin + GitHub #16204
+3. **"Solución específica Box" es irrelevante**:
+   - Lo central = Git + symlinks + .gitignore de secretos
+   - Respaldo en Box = bonus opcional
+   - El 80% del valor está en el patrón central
 
-**Outcome:**
-- **Gap closed**: Version control strategy for ~/.claude documented
-- **Gap closed**: MCP secrets management workflows documented
-- **Gap closed**: Multi-machine sync strategies documented
-- **Gap closed**: Disaster recovery procedures documented
-- **Bonus**: `.claude/settings.local.json` documented (previously undocumented feature)
+4. **Omisiones identificadas (por el agente):**
+   - Deriva de configuración (multi-máquinas)
+   - Onboarding de equipo (bootstrap ~/.claude)
+   - Recuperación ante desastres (sin sección en la guía)
+   - Sincronización multi-IDE (VSCode/Cursor/Zed + CLI)
+   - Workflow de rotación de secretos
 
-**Impact:**
-- **Security**: Reduced secret leak risk via pre-commit hook + .gitignore patterns
-- **Productivity**: Multi-machine sync = 80% time saved (no manual reconfig)
-- **Team coordination**: Onboarding workflow = consistent ~/.claude setup
-- **Disaster recovery**: Backup strategies = config loss protection
+5. **Mejora de recomendación:**
+   - Original: Nuevo archivo `guide/configuration-management.md`
+   - Mejor: Integrar en secciones existentes (3.2.1, 8.3.1) → Menos fragmentación
+
+**Conclusión del agente:** "Tu debilidad principal: Evaluación aislada, no basada en datos (GitHub issues, solicitudes de la comunidad). Corrige eso." → **Corregido vía búsquedas Perplexity.**
 
 ---
 
-## 📚 References
+## Plan de integración (implementado)
 
-1. **Original Resource**: [Martin Ratinaud LinkedIn Post](https://www.linkedin.com/posts/martinratinaud_claudecode-devtools-buildinpublic-activity-7424055660247629824-hBsL)
-2. **Community Example**: [brianlovin/claude-config](https://github.com/brianlovin/claude-config) — Public repo with sync.sh
+### Fase 1: Documentación (3-4h)
+
+**Sección 3.2.1 "Version Control & Backup"** (`guide/ultimate-guide.md:4085`)
+
+Creada con:
+- Jerarquía de configuración (global → proyecto → local) — **NUEVO: documentado `.claude/settings.local.json`**
+- Estrategia Git para `.claude/` de proyecto (qué commitear, qué poner en gitignore)
+- Estrategia Git para `~/.claude/` global (enfoque de symlinks)
+- Tabla comparativa de estrategias de respaldo (Git, sincronización en la nube, cron, terceros)
+- Workflows de sincronización multi-máquina (Git, almacenamiento en la nube, híbrido)
+- Consideraciones de seguridad (nunca commitear secretos)
+- Procedimientos de recuperación ante desastres (restaurar desde Git/tarball)
+- Soluciones comunitarias (brianlovin, Ratinaud, GitHub issue)
+
+**Sección 8.3.1 "MCP Secrets Management"** (`guide/ultimate-guide.md:8113`)
+
+Creada con:
+- Principios de seguridad (enlace a security-hardening.md)
+- Tres enfoques prácticos:
+  1. **Keychain del SO** (macOS, Linux, Windows) — Seguridad alta
+  2. **.env + .gitignore** (Simple, adecuado) — Seguridad media
+  3. **Vaults de secretos** (HashiCorp Vault, AWS, 1Password) — Empresarial
+- Workflow de rotación de secretos (.env centralizado + script)
+- Detección de secretos pre-commit (hook para bloquear commits accidentales)
+- Lista de verificación (probar aislamiento de secretos)
+- Tabla resumen de mejores prácticas
+
+### Fase 2: Templates (1-2h)
+
+Creados tres templates:
+
+1. **`examples/scripts/sync-claude-config.sh`** (Automatización completa)
+   - Comandos: `setup`, `sync`, `backup`, `restore`, `validate`
+   - Parsing de .env + envsubst para sustitución de variables
+   - Creación de repo Git con symlinks
+   - Verificaciones de validación (secretos no en Git, permisos de archivo)
+   - Respaldo a almacenamiento en la nube (opcional, comentado)
+
+2. **`examples/hooks/bash/pre-commit-secrets.sh`** (Hook de Git)
+   - Detecta 10+ patrones de secretos (OpenAI, GitHub, AWS, Anthropic, JWT, etc.)
+   - Sistema de whitelist (evitar falsos positivos)
+   - Saltar archivos (*.md, *example*, *template*)
+   - Mensajes de error claros con pasos de remediación
+
+3. **`examples/config/settings.local.json.example`** (Sobrecargas específicas de máquina)
+   - Casos de uso de ejemplo (saltar linting en laptop, endpoints MCP locales)
+   - Sobrecargas de hooks (desactivar verificaciones costosas)
+   - Sobrecargas de permisos (allow/deny/ask personales)
+   - Sobrecargas de servidor MCP (endpoints de dev local)
+
+### Fase 3: Referencias (30min)
+
+**Actualizado `machine-readable/reference.yaml`** con 22 nuevas entradas:
+- Secciones de gestión de configuración (jerarquía, estrategia Git, respaldo, sincronización)
+- Secciones de secretos MCP (keychain, .env, vaults, rotación)
+- Templates (script de sincronización, hook pre-commit, ejemplo settings.local)
+- Recursos comunitarios (brianlovin, Ratinaud, GitHub issue)
+
+---
+
+## Lista de verificación
+
+| Afirmación | Verificada | Fuente |
+|------------|------------|--------|
+| **Martin Ratinaud: 11 años de experiencia** | ✅ | getprog.ai, perfil de LinkedIn |
+| **"Claude Code Max Addict"** | ✅ | Perfil de GitHub (martinratinaud/martinratinaud) |
+| **504 sesiones** | ✅ | Post de LinkedIn (texto exacto) |
+| **1h de limpieza** | ✅ | Post de LinkedIn ("Aujourd'hui, j'ai passé 1h à nettoyer ma config") |
+| **Enfoque Git + symlinks** | ✅ | Mencionado explícitamente en el post |
+| **Script sync-mcp.sh** | ✅ | Mencionado para gestión de secretos |
+| **Respaldo en Box** | ✅ | sync-to-box.sh referenciado |
+| **Demanda comunitaria** | ✅ | GitHub #16204 + brianlovin/claude-config + claudefa.st blog |
+| **Brecha en la guía confirmada** | ✅ | 3× búsquedas Perplexity + auditoría de la guía |
+| **.claude/settings.local.json existe** | ✅ | Búsqueda Perplexity 2 (no estaba en la guía antes de la integración) |
+
+**Correcciones aplicadas:**
+- Mejora de puntuación: 4/5 → **5/5**
+- Prioridad: Alta → **CRÍTICA**
+- Enfoque de integración: Nuevo archivo → **Secciones existentes (3.2.1 + 8.3.1)**
+- Cronología: 1 semana → **24-48h** (implementado inmediatamente)
+
+---
+
+## Decisión final
+
+**Puntuación: 5/5 (CRÍTICO)**
+**Acción: INTEGRADO (v3.21.0)**
+**Confianza: ALTA** (Verificación de hechos + validación comunitaria + desafío del agente)
+
+**Resumen de integración:**
+- ✅ 2 nuevas secciones (3.2.1 Gestión de Configuración, 8.3.1 Secretos MCP)
+- ✅ 3 templates (script de sincronización, hook pre-commit, ejemplo settings.local)
+- ✅ 22 nuevas entradas en reference.yaml
+- ✅ Crédito: Martin Ratinaud (504 sesiones) + brianlovin + GitHub #16204
+
+**Resultado:**
+- **Brecha cerrada**: Estrategia de control de versiones para ~/.claude documentada
+- **Brecha cerrada**: Workflows de gestión de secretos MCP documentados
+- **Brecha cerrada**: Estrategias de sincronización multi-máquina documentadas
+- **Brecha cerrada**: Procedimientos de recuperación ante desastres documentados
+- **Bonus**: `.claude/settings.local.json` documentado (funcionalidad previamente no documentada)
+
+**Impacto:**
+- **Seguridad**: Reducción del riesgo de fuga de secretos vía hook pre-commit + patrones .gitignore
+- **Productividad**: Sincronización multi-máquina = 80% de tiempo ahorrado (sin reconfiguración manual)
+- **Coordinación de equipo**: Workflow de onboarding = configuración consistente de ~/.claude
+- **Recuperación ante desastres**: Estrategias de respaldo = protección contra pérdida de configuración
+
+---
+
+## Referencias
+
+1. **Recurso original**: [Post de LinkedIn de Martin Ratinaud](https://www.linkedin.com/posts/martinratinaud_claudecode-devtools-buildinpublic-activity-7424055660247629824-hBsL)
+2. **Ejemplo comunitario**: [brianlovin/claude-config](https://github.com/brianlovin/claude-config) — Repo público con sync.sh
 3. **GitHub Issue**: [#16204 - Proactive migration guidance for backup/restore workflows](https://github.com/anthropics/claude-code/issues/16204)
-4. **Third-Party Tool**: Claudebot (`claudebot backup --config`)
-5. **Perplexity Searches** (3× conducted 2026-02-02):
-   - Configuration backup/sync community demand
-   - Multi-machine setup + disaster recovery
-   - MCP security best practices + secrets storage
-6. **Author Profile**:
+4. **Herramienta de terceros**: Claudebot (`claudebot backup --config`)
+5. **Búsquedas Perplexity** (3× realizadas 2026-02-02):
+   - Demanda comunitaria de respaldo/sincronización de configuración
+   - Setup multi-máquina + recuperación ante desastres
+   - Mejores prácticas de seguridad MCP + almacenamiento de secretos
+6. **Perfil del autor**:
    - [GitHub: martinratinaud](https://github.com/martinratinaud)
-   - [Professional Profile: getprog.ai](https://www.getprog.ai/profile/4191809)
+   - [Perfil profesional: getprog.ai](https://www.getprog.ai/profile/4191809)
 
 ---
 
-## 📊 Lessons Learned
+## Lecciones aprendidas
 
-1. **Validate with data**: Initial evaluation missed GitHub issue #16204 → Perplexity search found it
-2. **Check for undocumented features**: `.claude/settings.local.json` existed but wasn't in guide
-3. **Community tools signal gaps**: `claudebot backup` + `brianlovin/claude-config` = unofficial workarounds for missing official solution
-4. **Technical writer agent catches bias**: "Évaluation en chambre" → Always fact-check with external sources
-5. **Integration beats fragmentation**: New sections in existing files > new standalone file (reduces navigation friction)
+1. **Validar con datos**: La evaluación inicial pasó por alto GitHub issue #16204 → La búsqueda Perplexity lo encontró
+2. **Verificar funcionalidades no documentadas**: `.claude/settings.local.json` existía pero no estaba en la guía
+3. **Las herramientas comunitarias señalan brechas**: `claudebot backup` + `brianlovin/claude-config` = soluciones no oficiales para solución oficial faltante
+4. **El agente technical writer detecta sesgos**: "Evaluación aislada" → Siempre verificar hechos con fuentes externas
+5. **La integración vence a la fragmentación**: Nuevas secciones en archivos existentes > nuevo archivo standalone (reduce fricción de navegación)
 
-**Evaluation Methodology Score: 9/10** (Comprehensive: content summary + gap analysis + fact-check + agent challenge + Perplexity validation)
+**Puntuación de metodología de evaluación: 9/10** (Integral: resumen de contenido + análisis de brechas + verificación de hechos + desafío del agente + validación Perplexity)

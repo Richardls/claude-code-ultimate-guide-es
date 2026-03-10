@@ -1,36 +1,36 @@
 ---
 name: release-notes-generator
-description: Generate release notes in 3 formats (CHANGELOG.md, PR body, Slack announcement) from git commits. Automatically categorizes changes and converts technical language to user-friendly messaging. Use when preparing a production release.
+description: Genera notas de release en 3 formatos (CHANGELOG.md, cuerpo de PR, anuncio de Slack) a partir de commits de git. Categoriza cambios automáticamente y convierte lenguaje técnico a mensajes amigables para el usuario. Úsalo al preparar una release de producción.
 tags: [release-notes, changelog, slack, git, automation]
 ---
 
-# Release Notes Generator
+# Generador de notas de release
 
-Generate comprehensive release notes in 3 formats from git commits.
+Genera notas de release completas en 3 formatos a partir de commits de git.
 
-## When to Use This Skill
+## Cuándo usar este skill
 
-- Preparing a production release (develop -> main)
-- Creating release PR with proper documentation
-- Generating Slack announcement for stakeholders
-- Updating CHANGELOG.md with new version
-- Analyzing commits since last release
+- Preparando una release de producción (develop -> main)
+- Creando un PR de release con documentación adecuada
+- Generando un anuncio de Slack para las partes interesadas
+- Actualizando CHANGELOG.md con una nueva versión
+- Analizando commits desde la última release
 
-## What This Skill Does
+## Qué hace este skill
 
-1. **Analyzes Git History**: Scans commits since last release tag or specified version
-2. **Fetches PR Details**: Gets PR titles, descriptions, and labels via `gh api`
-3. **Categorizes Changes**: Groups into features, bug fixes, improvements, security, breaking changes
-4. **Generates 3 Outputs**:
-   - **CHANGELOG.md section** (technical, complete)
-   - **PR Release body** (semi-technical, checklist)
-   - **Slack message** (product-focused, user-friendly)
-5. **Transforms Language**: Converts technical jargon to accessible messaging
-6. **Migration Alert**: Displays prominent warning if database migrations are required
+1. **Analiza el historial de Git**: Escanea commits desde la última etiqueta de release o versión especificada
+2. **Obtiene detalles del PR**: Obtiene títulos, descripciones y etiquetas de PRs vía `gh api`
+3. **Categoriza cambios**: Agrupa en features, correcciones de bugs, mejoras, seguridad, cambios incompatibles
+4. **Genera 3 salidas**:
+   - **Sección de CHANGELOG.md** (técnica, completa)
+   - **Cuerpo del PR de release** (semi-técnica, con checklist)
+   - **Mensaje de Slack** (orientado al producto, amigable para el usuario)
+5. **Transforma el lenguaje**: Convierte jerga técnica a mensajes accesibles
+6. **Alerta de migración**: Muestra una advertencia prominente si se requieren migraciones de base de datos
 
-## How to Use
+## Cómo usar
 
-### Basic Usage
+### Uso básico
 
 ```
 Generate release notes since last release
@@ -40,29 +40,29 @@ Generate release notes since last release
 Create release notes for version 0.18.0
 ```
 
-### With Specific Range
+### Con rango específico
 
 ```
 Generate release notes from v0.17.0 to HEAD
 ```
 
-### Preview Only
+### Solo vista previa
 
 ```
 Preview release notes without writing files
 ```
 
-## Output Formats
+## Formatos de salida
 
-### 1. CHANGELOG.md Section
+### 1. Sección de CHANGELOG.md
 
-Technical format for developers:
+Formato técnico para desarrolladores:
 
 ```markdown
 ## [0.18.0] - 2025-12-08
 
 ### Objective
-[1-2 sentence summary]
+[Resumen de 1-2 oraciones]
 
 ### New Features
 #### [Feature Name] (#PR)
@@ -77,7 +77,7 @@ Technical format for developers:
 - [Description]
 
 ### Database Migrations
-[If applicable]
+[Si corresponde]
 
 ### Statistics
 - PRs: X
@@ -85,28 +85,28 @@ Technical format for developers:
 - Bugs: Z
 ```
 
-### 2. PR Release Body
+### 2. Cuerpo del PR de release
 
-Uses template from `.github/PULL_REQUEST_TEMPLATE/release.md`:
-- Objective summary
-- Features with specs links
-- Bug fixes with error tracker references
-- Improvements by category
-- Migration instructions
-- Deployment checklist
+Usa la plantilla de `.github/PULL_REQUEST_TEMPLATE/release.md`:
+- Resumen del objetivo
+- Features con enlaces a specs
+- Correcciones de bugs con referencias al rastreador de errores
+- Mejoras por categoría
+- Instrucciones de migración
+- Checklist de despliegue
 
-### 3. Slack Announcement
+### 3. Anuncio de Slack
 
-Product-focused format from `.github/COMMUNICATION_TEMPLATE/slack-release.md`:
-- **PR link** included for traceability
-- Non-technical language
-- Focus on user impact (end-users, admins, stakeholders)
-- Emojis for readability
-- Statistics summary
+Formato orientado al producto desde `.github/COMMUNICATION_TEMPLATE/slack-release.md`:
+- **Enlace del PR** incluido para trazabilidad
+- Lenguaje no técnico
+- Enfoque en impacto al usuario (usuarios finales, administradores, partes interesadas)
+- Emojis para legibilidad
+- Resumen de estadísticas
 
-## Workflow Integration
+## Integración con el flujo de trabajo
 
-This skill integrates with the release workflow:
+Este skill se integra con el flujo de trabajo de release:
 
 ```
 1. Analyze commits: git log <last-tag>..HEAD
@@ -118,43 +118,43 @@ This skill integrates with the release workflow:
 7. Generate Slack announcement
 ```
 
-## Tech-to-Product Transformation
+## Transformación de técnico a producto
 
-The skill automatically transforms technical language:
+El skill transforma automáticamente el lenguaje técnico:
 
-| Technical | Product |
-|-----------|---------|
-| "N+1 query optimization with DataLoader" | "Faster list loading" |
-| "AI embeddings implementation with pgvector" | "New intelligent search" |
-| "Fix scope permissions in getPermissionScope()" | "Fixed access permissions bug" |
-| "Migration webpack -> Turbopack" | *Do not communicate* |
-| "React hooks refactoring" | *Do not communicate* |
-| "Fix N+1 in user loaders" | "Performance improvement" |
-| "Add retry logic for DB connection errors" | "Better connection stability" |
+| Técnico | Producto |
+|---------|----------|
+| "N+1 query optimization with DataLoader" | "Carga de listas más rápida" |
+| "AI embeddings implementation with pgvector" | "Nueva búsqueda inteligente" |
+| "Fix scope permissions in getPermissionScope()" | "Corrección de bug de permisos de acceso" |
+| "Migration webpack -> Turbopack" | *No comunicar* |
+| "React hooks refactoring" | *No comunicar* |
+| "Fix N+1 in user loaders" | "Mejora de rendimiento" |
+| "Add retry logic for DB connection errors" | "Mayor estabilidad de conexión" |
 
-## Commit Categories
+## Categorías de commits
 
-Commits are categorized by conventional commit prefix:
+Los commits se categorizan por prefijo de conventional commits:
 
-| Prefix | Category | Include in Slack? |
-|--------|----------|-------------------|
-| `feat:` | New Features | Yes |
-| `fix:` | Bug Fixes | Yes (if user-facing) |
-| `perf:` | Performance | Yes (simplified) |
-| `security:` | Security | Yes |
-| `refactor:` | Architecture | No |
-| `chore:` | Maintenance | No |
-| `docs:` | Documentation | No |
-| `test:` | Tests | No |
-| `style:` | Style | No |
+| Prefijo | Categoría | ¿Incluir en Slack? |
+|---------|----------|-------------------|
+| `feat:` | Nuevas funcionalidades | Sí |
+| `fix:` | Correcciones de bugs | Sí (si afecta al usuario) |
+| `perf:` | Rendimiento | Sí (simplificado) |
+| `security:` | Seguridad | Sí |
+| `refactor:` | Arquitectura | No |
+| `chore:` | Mantenimiento | No |
+| `docs:` | Documentación | No |
+| `test:` | Pruebas | No |
+| `style:` | Estilo | No |
 
-## Console Output Format
+## Formato de salida en consola
 
-When generating release notes, ALWAYS display a clear summary in the console with:
+Al generar notas de release, SIEMPRE muestra un resumen claro en la consola con:
 
-### Migration Alert (CRITICAL)
+### Alerta de migración (CRÍTICA)
 
-If migrations are detected, display prominently:
+Si se detectan migraciones, mostrar de manera prominente:
 
 ```
 ╔══════════════════════════════════════════════════════════════════╗
@@ -172,26 +172,26 @@ If migrations are detected, display prominently:
 ╚══════════════════════════════════════════════════════════════════╝
 ```
 
-If NO migrations:
+Si NO hay migraciones:
 
 ```
 ✅ [OK] No database migrations required
 ```
 
-### Detection Method
+### Método de detección
 
-Check for new migration files since last release:
+Buscar nuevos archivos de migración desde la última release:
 
 ```bash
 # Find new migrations since last tag
 git diff <last-tag>..HEAD --name-only -- migrations/
 ```
 
-## Example
+## Ejemplo
 
-**User**: "Generate release notes since v0.17.0"
+**Usuario**: "Generate release notes since v0.17.0"
 
-**Output**:
+**Salida**:
 
 ```
 Analyzing commits from v0.17.0 to HEAD...
@@ -223,7 +223,7 @@ Found:
 Write to files? (CHANGELOG.md, clipboard for PR/Slack)
 ```
 
-## Commands Used
+## Comandos utilizados
 
 ```bash
 # Get last release tag
@@ -239,22 +239,22 @@ gh api repos/{owner}/{repo}/pulls/{number}
 git show --stat <sha>
 ```
 
-## Tips
+## Consejos
 
-- Run from repository root
-- Ensure `gh` CLI is authenticated
-- Review generated content before publishing
-- Adjust product language for your audience
-- Use `--preview` to see output without writing
+- Ejecuta desde la raíz del repositorio
+- Asegúrate de que `gh` CLI esté autenticado
+- Revisa el contenido generado antes de publicar
+- Ajusta el lenguaje de producto para tu audiencia
+- Usa `--preview` para ver la salida sin escribir archivos
 
-## Reference Files
+## Archivos de referencia
 
-- `assets/changelog-template.md` - CHANGELOG section template
-- `assets/slack-template.md` - Slack announcement template
-- `references/tech-to-product-mappings.md` - Transformation rules
-- `references/commit-categories.md` - Categorization rules
+- `assets/changelog-template.md` - Plantilla de sección de CHANGELOG
+- `assets/slack-template.md` - Plantilla de anuncio de Slack
+- `references/tech-to-product-mappings.md` - Reglas de transformación
+- `references/commit-categories.md` - Reglas de categorización
 
-## Related Skills
+## Skills relacionados
 
-- `github-actions-templates` - For CI/CD workflows
-- `changelog-generator` - Original inspiration (ComposioHQ)
+- `github-actions-templates` - Para flujos de CI/CD
+- `changelog-generator` - Inspiración original (ComposioHQ)

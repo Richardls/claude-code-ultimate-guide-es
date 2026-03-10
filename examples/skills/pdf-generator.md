@@ -1,61 +1,61 @@
 ---
 name: pdf-generator
-description: Generate professional PDFs using Quarto/Typst stack with modern design template
+description: Genera PDFs profesionales usando el stack Quarto/Typst con plantilla de diseño moderno
 version: 1.0.0
 ---
 
-# PDF Generator Skill
+# Skill de Generación de PDF
 
-Generate professional PDFs with modern typography using Quarto + Typst.
+Genera PDFs profesionales con tipografía moderna usando Quarto + Typst.
 
-## Skill Purpose
+## Propósito del Skill
 
-This skill assists with:
-- Setting up Quarto/Typst projects
-- Creating document templates
-- Generating PDFs from Markdown
-- Troubleshooting rendering issues
-- Customizing design systems
+Este skill asiste con:
+- Configuración de proyectos Quarto/Typst
+- Creación de plantillas de documentos
+- Generación de PDFs desde Markdown
+- Solución de problemas de renderizado
+- Personalización de sistemas de diseño
 
 ## Stack
 
-| Tool | Version | Role |
+| Herramienta | Versión | Rol |
 |------|---------|------|
-| **Quarto** | ≥1.4.0 | Document rendering engine |
-| **Typst** | 0.13.0 | Modern typography (integrated) |
-| **Pandoc** | 3.x | Markdown conversion (integrated) |
+| **Quarto** | ≥1.4.0 | Motor de renderizado de documentos |
+| **Typst** | 0.13.0 | Tipografía moderna (integrado) |
+| **Pandoc** | 3.x | Conversión de Markdown (integrado) |
 
-### Pipeline de génération
+### Pipeline de generación
 
 ```
-  SOURCE              OUTIL           TEMPLATE              OUTPUT
+  FUENTE              HERRAMIENTA     TEMPLATE              SALIDA
   ──────              ─────           ────────              ──────
 
   .qmd  ──────────► Quarto ────► --to whitepaper-typst ──► Typst 0.13 ──► .pdf ✅
   (Markdown           │           (_extensions/               (~270K–1.7M,
-  + YAML)             │            typst-template.typ)         stylé)
+  + YAML)             │            typst-template.typ)         estilizado)
                       │
                       └──────► --to epub ──► Pandoc ──────────────────► .epub
                                              + epub-styles.css
 
-  ⚠️  --to pdf (sans template) → PDF petit, non stylé → Toujours préférer --to whitepaper-typst
+  ⚠️  --to pdf (sin template) → PDF pequeño, sin estilo → Siempre preferir --to whitepaper-typst
 ```
 
-### Formats disponibles
+### Formatos disponibles
 
 ```
   ┌──────────────────────┬────────────────────────┬──────────────────┐
-  │ Format               │ Commande               │ Sortie           │
+  │ Formato              │ Comando                │ Salida           │
   ├──────────────────────┼────────────────────────┼──────────────────┤
-  │ PDF stylé ✅         │ --to whitepaper-typst  │ ~270K–1.7M       │
-  │ PDF standard ❌      │ --to pdf               │ ~80-190K, brut   │
+  │ PDF estilizado ✅    │ --to whitepaper-typst  │ ~270K–1.7M       │
+  │ PDF estándar ❌      │ --to pdf               │ ~80-190K, crudo  │
   │ EPUB                 │ --to epub              │ epub-output/     │
   └──────────────────────┴────────────────────────┴──────────────────┘
 ```
 
-## Quick Start
+## Inicio Rápido
 
-### Installation
+### Instalación
 
 ```bash
 # macOS
@@ -69,26 +69,26 @@ sudo dpkg -i quarto-1.4.555-linux-amd64.deb
 winget install Posit.Quarto
 ```
 
-### Generate PDF
+### Generar PDF
 
 ```bash
-# Single file
+# Archivo individual
 quarto render document.qmd
 
-# All files
+# Todos los archivos
 quarto render *.qmd
 
-# Preview with hot-reload
+# Vista previa con recarga en caliente
 quarto preview document.qmd
 ```
 
-## YAML Frontmatter Template
+## Plantilla de Frontmatter YAML
 
 ```yaml
 ---
-title: "Document Title"
-subtitle: "Optional subtitle"
-author: "Author Name"
+title: "Título del Documento"
+subtitle: "Subtítulo opcional"
+author: "Nombre del Autor"
 date: 2026-01-17
 date-format: "MMMM YYYY"
 format:
@@ -100,44 +100,44 @@ lang: en
 ---
 ```
 
-### Available Parameters
+### Parámetros Disponibles
 
-| Parameter | Type | Description |
+| Parámetro | Tipo | Descripción |
 |-----------|------|-------------|
-| `title` | string | Main title (cover page) |
-| `subtitle` | string | Optional subtitle |
-| `author` | string | Author(s) |
-| `date` | date | ISO format (YYYY-MM-DD) |
-| `date-format` | string | Display format (`MMMM YYYY`) |
-| `toc` | boolean | Show table of contents |
-| `toc-depth` | number | TOC depth (1-3) |
-| `section-numbering` | string | Format (`1.1`, `1.a`) |
-| `lang` | string | Language (`fr`, `en`) |
+| `title` | string | Título principal (página de portada) |
+| `subtitle` | string | Subtítulo opcional |
+| `author` | string | Autor(es) |
+| `date` | date | Formato ISO (YYYY-MM-DD) |
+| `date-format` | string | Formato de visualización (`MMMM YYYY`) |
+| `toc` | boolean | Mostrar tabla de contenidos |
+| `toc-depth` | number | Profundidad del TOC (1-3) |
+| `section-numbering` | string | Formato (`1.1`, `1.a`) |
+| `lang` | string | Idioma (`fr`, `en`) |
 
-## Project Structure
+## Estructura del Proyecto
 
 ```
 project/
 ├── _extensions/
 │   └── custom-template/
-│       ├── _extension.yml      # Extension metadata
-│       ├── typst-template.typ  # Main template
-│       └── typst-show.typ      # Quarto → Typst bridge
-├── document.qmd                # Source file
-└── document.pdf                # Generated output
+│       ├── _extension.yml      # Metadatos de extensión
+│       ├── typst-template.typ  # Plantilla principal
+│       └── typst-show.typ      # Puente Quarto → Typst
+├── document.qmd                # Archivo fuente
+└── document.pdf                # Salida generada
 ```
 
-## Markdown Syntax
+## Sintaxis Markdown
 
-### Page Breaks
+### Saltos de Página
 
 ```markdown
 {{< pagebreak >}}
 ```
 
-### Code Blocks
+### Bloques de Código
 
-Standard fenced blocks with syntax highlighting:
+Bloques con cercas estándar con resaltado de sintaxis:
 
 ````markdown
 ```bash
@@ -145,25 +145,25 @@ npm install
 ```
 ````
 
-### Tables
+### Tablas
 
 ```markdown
-| Column A | Column B |
+| Columna A | Columna B |
 |----------|----------|
-| Value 1  | Value 2  |
+| Valor 1  | Valor 2  |
 ```
 
-### Images
+### Imágenes
 
 ```markdown
-![Caption](path/to/image.png){width=50%}
+![Leyenda](path/to/image.png){width=50%}
 ```
 
-## Custom Template
+## Plantilla Personalizada
 
-### Extension Configuration
+### Configuración de Extensión
 
-Create `_extensions/mytemplate/_extension.yml`:
+Crea `_extensions/mytemplate/_extension.yml`:
 
 ```yaml
 title: My Template
@@ -177,19 +177,19 @@ contributes:
         - typst-show.typ
 ```
 
-### Design System (Typst)
+### Sistema de Diseño (Typst)
 
 ```typst
-// Colors (Slate + Indigo palette)
-#let primary = rgb("#0f172a")      // Slate 900 - titles
-#let secondary = rgb("#334155")    // Slate 700 - subtitles
-#let accent = rgb("#6366f1")       // Indigo 500 - accents
-#let muted = rgb("#64748b")        // Slate 500 - metadata
-#let light-bg = rgb("#f8fafc")     // Slate 50 - code bg
-#let border-light = rgb("#e2e8f0") // Slate 200 - borders
+// Colores (paleta Slate + Indigo)
+#let primary = rgb("#0f172a")      // Slate 900 - títulos
+#let secondary = rgb("#334155")    // Slate 700 - subtítulos
+#let accent = rgb("#6366f1")       // Indigo 500 - acentos
+#let muted = rgb("#64748b")        // Slate 500 - metadatos
+#let light-bg = rgb("#f8fafc")     // Slate 50 - fondo de código
+#let border-light = rgb("#e2e8f0") // Slate 200 - bordes
 ```
 
-### Typography
+### Tipografía
 
 ```typst
 #set text(
@@ -202,7 +202,7 @@ contributes:
   justify: true,
 )
 
-// Code blocks
+// Bloques de código
 #show raw.where(block: true): it => {
   block(
     fill: light-bg,
@@ -214,7 +214,7 @@ contributes:
 }
 ```
 
-### Callout Boxes
+### Cajas de Llamada
 
 ```typst
 #let info(title: "Note", body) = {
@@ -254,93 +254,93 @@ contributes:
 }
 ```
 
-## Troubleshooting
+## Solución de Problemas
 
-### Quick Validation
+### Validación Rápida
 
 ```bash
-# Check Quarto version
+# Verificar versión de Quarto
 quarto --version  # >= 1.4.0
 
-# Verify extension exists
+# Verificar que la extensión existe
 ls _extensions/*/
 
-# Validate code block pairs (must be even)
+# Validar pares de bloques de código (deben ser pares)
 grep -c '^```' document.qmd
 
-# Check encoding
-file -i document.qmd  # Must show utf-8
+# Verificar codificación
+file -i document.qmd  # Debe mostrar utf-8
 ```
 
-### Common Issues
+### Problemas Comunes
 
-| Issue | Cause | Fix |
+| Problema | Causa | Solución |
 |-------|-------|-----|
-| Nested code blocks break | Inner ` ``` ` closes outer | Use 4+ backticks for outer |
-| Tables render as code | Unmatched ` ``` ` above | Check delimiter count |
-| Extension not found | Wrong directory | Verify `_extensions/` path |
-| Font warnings | Fonts not installed | Normal; uses fallbacks |
-| Characters broken | Wrong encoding | Convert to UTF-8 |
+| Bloques de código anidados se rompen | ` ``` ` interior cierra el exterior | Usa 4+ backticks para el exterior |
+| Tablas se renderizan como código | ` ``` ` sin cerrar arriba | Verifica la cantidad de delimitadores |
+| Extensión no encontrada | Directorio incorrecto | Verifica la ruta `_extensions/` |
+| Advertencias de fuentes | Fuentes no instaladas | Normal; usa alternativas |
+| Caracteres rotos | Codificación incorrecta | Convierte a UTF-8 |
 
-### Nested Code Blocks
+### Bloques de Código Anidados
 
-Use more backticks for outer block:
+Usa más backticks para el bloque exterior:
 
 `````markdown
 ````markdown
-# This is the outer block
+# Este es el bloque exterior
 
 ```bash
-echo "This is nested"
+echo "Esto está anidado"
 ```
 
-Outer continues...
+El exterior continúa...
 ````
 `````
 
-### Validation Script
+### Script de Validación
 
 ```bash
 #!/bin/bash
 for f in *.qmd; do
   count=$(grep -c '^```' "$f")
   if [ $((count % 2)) -ne 0 ]; then
-    echo "ERROR: $f has odd count ($count)"
+    echo "ERROR: $f tiene cantidad impar ($count)"
   fi
 done
 ```
 
-### Full Validation Pipeline
+### Pipeline de Validación Completo
 
 ```bash
 #!/bin/bash
 # validate-qmd.sh
 
-echo "=== Validating QMD files ==="
+echo "=== Validando archivos QMD ==="
 errors=0
 
 for f in *.qmd; do
-  # Check code block pairs
+  # Verificar pares de bloques de código
   count=$(grep -c '^```' "$f")
   if [ $((count % 2)) -ne 0 ]; then
-    echo "ERROR: $f - odd code block count ($count)"
+    echo "ERROR: $f - cantidad impar de bloques de código ($count)"
     ((errors++))
   fi
 
-  # Check UTF-8
+  # Verificar UTF-8
   encoding=$(file -i "$f" | grep -o 'charset=[^;]*')
   if [[ "$encoding" != *"utf-8"* ]]; then
-    echo "WARNING: $f - encoding is $encoding"
+    echo "ADVERTENCIA: $f - la codificación es $encoding"
   fi
 done
 
-echo "=== Validation complete: $errors errors ==="
+echo "=== Validación completa: $errors errores ==="
 exit $errors
 ```
 
-## Example Use Cases
+## Ejemplos de Casos de Uso
 
-### Technical Documentation
+### Documentación Técnica
 
 ```yaml
 ---
@@ -356,10 +356,10 @@ format:
 
 # Authentication
 
-All requests require an API key...
+Todas las solicitudes requieren una clave API...
 ```
 
-### Whitepaper Series
+### Serie de Whitepapers
 
 ```yaml
 ---
@@ -374,7 +374,7 @@ format:
 ---
 ```
 
-### Internal Report
+### Reporte Interno
 
 ```yaml
 ---
@@ -388,9 +388,9 @@ format:
 ---
 ```
 
-## Resources
+## Recursos
 
-- [Quarto Documentation](https://quarto.org/docs/guide/)
-- [Typst Documentation](https://typst.app/docs/)
-- [Quarto + Typst Guide](https://quarto.org/docs/output-formats/typst.html)
-- [Workflow Guide](../../guide/workflows/pdf-generation.md)
+- [Documentación de Quarto](https://quarto.org/docs/guide/)
+- [Documentación de Typst](https://typst.app/docs/)
+- [Guía de Quarto + Typst](https://quarto.org/docs/output-formats/typst.html)
+- [Guía de Flujo de Trabajo](../../guide/workflows/pdf-generation.md)

@@ -1,90 +1,90 @@
 ---
 name: sessions
-description: Browse Claude Code sessions history
+description: Explorar historial de sesiones de Claude Code
 category: exploration
 ---
 
-# Sessions Browser Command
+# Comando del Explorador de Sesiones
 
-Launch ccboard and jump directly to the sessions exploration tab.
+Inicia ccboard y salta directamente a la pestaña de exploración de sesiones.
 
-## Features
+## Características
 
-- **Project Tree**: Navigate 33+ projects with nested structure
-- **Session List**: 1.2K+ sessions with metadata
-- **Search**: Filter sessions by project, message, or model (press `/`)
-- **Session Details**:
-  - Timestamps (start, end, duration)
-  - Token usage breakdown
-  - Models used
-  - First message preview
-- **File Operations**:
-  - `e` : Open session JSONL in editor
-  - `o` : Reveal session file in finder
+- **Árbol de Proyectos**: Navega 33+ proyectos con estructura anidada
+- **Lista de Sesiones**: 1.2K+ sesiones con metadatos
+- **Búsqueda**: Filtra sesiones por proyecto, mensaje o modelo (presiona `/`)
+- **Detalles de Sesión**:
+  - Marcas de tiempo (inicio, fin, duración)
+  - Desglose de uso de tokens
+  - Modelos utilizados
+  - Vista previa del primer mensaje
+- **Operaciones de Archivo**:
+  - `e` : Abrir JSONL de sesión en el editor
+  - `o` : Revelar archivo de sesión en el explorador
 
-## Usage
+## Uso
 
 ```bash
-# Open sessions tab directly
+# Abrir pestaña de sesiones directamente
 /sessions
 
-# Alternative: run with tab argument
+# Alternativa: ejecutar con argumento de pestaña
 ccboard --tab sessions
 ```
 
-## Sessions Tab Navigation
+## Navegación de la Pestaña de Sesiones
 
-- `←/→` : Switch between project tree and session list
-- `↑/↓` : Navigate items
-- `Enter` : View session details
-- `/` : Open search input
-- `e` : Edit selected session JSONL file
-- `o` : Reveal session file
+- `←/→` : Alternar entre árbol de proyectos y lista de sesiones
+- `↑/↓` : Navegar elementos
+- `Enter` : Ver detalles de sesión
+- `/` : Abrir campo de búsqueda
+- `e` : Editar archivo JSONL de sesión seleccionada
+- `o` : Revelar archivo de sesión
 
-## Session Metadata
+## Metadatos de Sesión
 
-Each session shows:
-- **ID**: Unique session identifier
-- **Started**: First message timestamp
-- **Duration**: Total conversation time
-- **Messages**: Message count
-- **Tokens**: Total tokens used
-- **Models**: AI models used (e.g., opus-4.5, sonnet-4.5)
-- **Preview**: First user message (200 chars)
+Cada sesión muestra:
+- **ID**: Identificador único de sesión
+- **Iniciada**: Marca de tiempo del primer mensaje
+- **Duración**: Tiempo total de conversación
+- **Mensajes**: Cantidad de mensajes
+- **Tokens**: Total de tokens utilizados
+- **Modelos**: Modelos de IA utilizados (ej. opus-4.5, sonnet-4.5)
+- **Vista previa**: Primer mensaje del usuario (200 caracteres)
 
-## Search Examples
+## Ejemplos de Búsqueda
 
 ```
-# Search by project name
+# Buscar por nombre de proyecto
 /my-project
 
-# Search by model
+# Buscar por modelo
 /opus
 
-# Search by message content
+# Buscar por contenido de mensaje
 /implement feature
 ```
 
-## Requirements
+## Requisitos
 
-ccboard must be installed. Run `/ccboard-install` if needed.
+ccboard debe estar instalado. Ejecuta `/ccboard-install` si es necesario.
 
-## Implementation
+## Implementación
 
 ```bash
 #!/bin/bash
 
-# Check if ccboard is installed
+# Verificar si ccboard está instalado
 if ! command -v ccboard &> /dev/null; then
-    echo "❌ ccboard is not installed"
-    echo "Run: /ccboard-install"
+    echo "❌ ccboard no está instalado"
+    echo "Ejecuta: /ccboard-install"
     exit 1
 fi
 
-# Launch ccboard with Sessions tab (tab index 1, accessible with '2' key)
-# For now, launch and user presses '2'
+# Iniciar ccboard con pestaña de Sesiones (índice de pestaña 1, accesible con tecla '2')
+# Por ahora, se inicia y el usuario presiona '2'
 exec ccboard
 ```
 
-**Note**: Currently launches ccboard in dashboard view. Press `2` to access Sessions tab.
-Future version will support `ccboard --tab sessions` for direct access.
+**Nota**: Actualmente inicia ccboard en la vista de dashboard. Presiona `2` para acceder a la pestaña de Sesiones.
+Una versión futura soportará `ccboard --tab sessions` para acceso directo.

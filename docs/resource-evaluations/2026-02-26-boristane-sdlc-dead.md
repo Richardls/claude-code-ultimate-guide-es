@@ -1,80 +1,80 @@
-# Évaluation: "The Software Development Lifecycle Is Dead" — Boris Tane
+# Evaluación: "The Software Development Lifecycle Is Dead" — Boris Tane
 
-**Source**: https://boristane.com/blog/the-software-development-lifecycle-is-dead/
-**Type**: Blog post (conceptuel, opinion)
-**Auteur**: Boris Tane (CTO co-fondateur, Highlight.io)
-**Date évaluation**: 2026-02-26
-**Évaluateur**: Claude Sonnet 4.6
+**Fuente**: https://boristane.com/blog/the-software-development-lifecycle-is-dead/
+**Tipo**: Blog post (conceptual, opinión)
+**Autor**: Boris Tane (CTO cofundador, Highlight.io)
+**Fecha de evaluación**: 2026-02-26
+**Evaluador**: Claude Sonnet 4.6
 **Reviewer**: technical-writer agent (challenge)
 
 ---
 
-## Score final: 2/5 — Ne pas intégrer
+## Puntuación final: 2/5 — No integrar
 
-**Décision**: Watch only. Réévaluer si l'auteur publie des métriques de production.
-
----
-
-## Résumé du contenu
-
-- **Thèse**: L'SDLC traditionnel est obsolète avec les agents IA, qui compressent tout en une boucle: "Intent → Agent → Code + Tests + Déployé → Ça marche ? → Itérer ou shipper."
-- **Ingénieurs AI-native**: Ceux qui ont commencé post-Cursor n'ont jamais connu sprint planning, story points ou PR reviews et bâtissent quand même des produits.
-- **Chaque phase se transforme**: Requirements = itératif, Design = découvert en collaboration avec l'agent, Testing = simultané à la génération, Code Review = à repenser de zéro.
-- **Observabilité = tissu conjonctif**: Pas une étape finale mais le mécanisme de feedback permettant aux agents de détecter et corriger les régressions de façon autonome.
-- **Avantage compétitif = context engineering**: Fournir un contexte de qualité aux agents plutôt que maîtriser des processus et cérémonies.
-
-**Données/métriques**: Aucune. Article purement conceptuel.
+**Decisión**: Solo vigilancia. Reevaluar si el autor publica métricas de producción.
 
 ---
 
-## Comparatif vs guide existant
+## Resumen del contenido
 
-| Aspect | Cet article | Guide actuel |
-|--------|-------------|-------------|
-| Context engineering | ✅ Évoqué (conceptuel) | ✅ Présent, mieux sourcé (ArXiv, Anthropic Engineering, lignes 1732, 13375, 18333) |
-| Agentic workflows | ✅ Couvert | ✅ Documenté avec patterns concrets |
-| Observabilité comme feedback | ➕ Angle intéressant | ✅ `guide/observability.md` existe |
-| PR review avec agents | ✅ Challenge le status quo | ✅ Guide recommande PR auto-review via GitHub Actions |
-| Data/métriques | ❌ Aucune | ✅ Guide cite métriques validées (Fountain, CRED) |
-| Pattern actionnable | ❌ Conceptuel uniquement | ✅ Templates concrets disponibles |
+- **Tesis**: El SDLC tradicional es obsoleto con los agentes de IA, que comprimen todo en un bucle: "Intent → Agent → Code + Tests + Desplegado → ¿Funciona? → Iterar o hacer ship."
+- **Ingenieros AI-native**: Los que empezaron después de Cursor nunca conocieron sprint planning, story points o PR reviews, y aun así construyen productos.
+- **Cada fase se transforma**: Requirements = iterativo, Design = descubierto en colaboración con el agente, Testing = simultáneo a la generación, Code Review = a repensar desde cero.
+- **Observabilidad = tejido conectivo**: No es una etapa final sino el mecanismo de feedback que permite a los agentes detectar y corregir regresiones de forma autónoma.
+- **Ventaja competitiva = context engineering**: Proporcionar un contexto de calidad a los agentes en lugar de dominar procesos y ceremonias.
+
+**Datos/métricas**: Ninguno. Artículo puramente conceptual.
 
 ---
 
-## Raisons du rejet
+## Comparativo vs guía existente
 
-1. **Zéro donnée empirique**: Claims non vérifiables, aucune métrique de production. "The SDLC is dead" est un claim extraordinaire présenté sans evidence.
-2. **Concepts déjà couverts**: "Context engineering" et "observability feedback loop" documentés depuis de meilleures sources. Intégrer cet article ajouterait une source faible sur un sujet déjà solide.
-3. **Conflit d'intérêt potentiel**: Tane est CTO de Highlight.io, plateforme d'observabilité. Le claim "abandonner les PR reviews" favorise directement son produit (plus d'erreurs en prod = plus de valeur pour l'observabilité). Ce biais source n'est pas signalé dans l'article.
-4. **Risque de non-intégration = quasi nul**: La narrative "SDLC is dead" est omniprésente. Le guide n'a pas besoin d'un énième think-piece sans données.
+| Aspecto | Este artículo | Guía actual |
+|---------|--------------|-------------|
+| Context engineering | Mencionado (conceptual) | Presente, mejor respaldado (ArXiv, Anthropic Engineering, líneas 1732, 13375, 18333) |
+| Agentic workflows | Cubierto | Documentado con patrones concretos |
+| Observabilidad como feedback | Ángulo interesante | `guide/observability.md` existe |
+| PR review con agentes | Cuestiona el status quo | La guía recomienda PR auto-review vía GitHub Actions |
+| Datos/métricas | Ninguno | La guía cita métricas validadas (Fountain, CRED) |
+| Patrón accionable | Solo conceptual | Templates concretos disponibles |
+
+---
+
+## Razones del rechazo
+
+1. **Cero datos empíricos**: Afirmaciones no verificables, ninguna métrica de producción. "The SDLC is dead" es una afirmación extraordinaria presentada sin evidencia.
+2. **Conceptos ya cubiertos**: "Context engineering" y "observability feedback loop" documentados desde mejores fuentes. Integrar este artículo agregaría una fuente débil sobre un tema ya sólido.
+3. **Conflicto de interés potencial**: Tane es CTO de Highlight.io, plataforma de observabilidad. La afirmación "abandonar los PR reviews" favorece directamente a su producto (más errores en producción = más valor para la observabilidad). Este sesgo de fuente no se señala en el artículo.
+4. **Riesgo de no integración = casi nulo**: La narrativa "SDLC is dead" es omnipresente. La guía no necesita otro think-piece sin datos.
 
 ---
 
 ## Challenge (technical-writer agent)
 
-Score abaissé de 3/5 à 2/5 sur la base de:
-- Conflit d'intérêt de l'auteur non identifié initialement (CTO observabilité qui recommande de supprimer les gates humains)
-- Comparaison défavorable avec "Boris Tane — How I use Claude Code" (4/5): cet article-là documentait un pattern concret reproductible (Annotation Cycle). Celui-ci ne propose rien d'actionnable.
-- "Watch only. Revisiter si Tane publie des données ou qu'un second praticien indépendant corrobore l'abandon des PR reviews avec des résultats mesurables."
+Puntuación rebajada de 3/5 a 2/5 en base a:
+- Conflicto de interés del autor no identificado inicialmente (CTO de observabilidad que recomienda eliminar las puertas humanas)
+- Comparación desfavorable con "Boris Tane — How I use Claude Code" (4/5): ese artículo documentaba un patrón concreto reproducible (Annotation Cycle). Este no propone nada accionable.
+- "Solo vigilancia. Revisitar si Tane publica datos o si un segundo practicante independiente corrobora el abandono de los PR reviews con resultados medibles."
 
 ---
 
 ## Fact-check
 
-| Affirmation | Vérifiée | Source |
-|-------------|----------|--------|
-| Boris Tane = auteur | ✅ | URL + byline boristane.com |
-| Highlight.io = plateforme observabilité | ✅ | Identifiable depuis le blog |
-| Aucune stat/métrique dans l'article | ✅ | Assumé par l'article lui-même |
-| "Context engineering" déjà couvert dans guide | ✅ | ultimate-guide.md lignes 1732, 13375, 15008, 18333 |
-| Guide a un PR auto-review GitHub Actions | ✅ | `examples/github-actions/claude-pr-auto-review.yml` |
+| Afirmación | Verificada | Fuente |
+|------------|-----------|--------|
+| Boris Tane = autor | ✅ | URL + byline boristane.com |
+| Highlight.io = plataforma de observabilidad | ✅ | Identificable desde el blog |
+| Ninguna estadística/métrica en el artículo | ✅ | Asumido por el propio artículo |
+| "Context engineering" ya cubierto en la guía | ✅ | ultimate-guide.md líneas 1732, 13375, 15008, 18333 |
+| La guía tiene PR auto-review con GitHub Actions | ✅ | `examples/github-actions/claude-pr-auto-review.yml` |
 
-Aucune hallucination détectée. L'absence de stats dans l'article est elle-même un signal de faiblesse.
+Ninguna alucinación detectada. La ausencia de estadísticas en el artículo es en sí misma una señal de debilidad.
 
 ---
 
-## Si réévaluation future
+## Si hay reevaluación futura
 
-Conditions pour repasser à 3-4/5:
-- Publication de métriques concrètes (coût, vélocité, taux de défauts en prod après abandon des PR reviews)
-- Corroboration indépendante du claim "abandon PR workflows" par un praticien sans conflit d'intérêt
-- Étude de cas avec before/after mesurable
+Condiciones para volver a 3-4/5:
+- Publicación de métricas concretas (costo, velocidad, tasa de defectos en producción después de abandonar los PR reviews)
+- Corroboración independiente de la afirmación "abandono de PR workflows" por un practicante sin conflicto de interés
+- Estudio de caso con before/after medible

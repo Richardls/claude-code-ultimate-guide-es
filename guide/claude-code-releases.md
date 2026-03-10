@@ -1,738 +1,738 @@
 ---
-title: "Claude Code Release History"
-description: "Condensed changelog of official Claude Code releases with highlights and breaking changes"
+title: "Historial de Releases de Claude Code"
+description: "Changelog condensado de las releases oficiales de Claude Code con destacados y cambios incompatibles"
 tags: [reference, release]
 ---
 
-# Claude Code Release History
+# Historial de Releases de Claude Code
 
-> Condensed changelog of Claude Code official releases.
-> **Full details**: [github.com/anthropics/claude-code/CHANGELOG.md](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md)
-> **Machine-readable**: [claude-code-releases.yaml](../machine-readable/claude-code-releases.yaml)
+> Changelog condensado de las releases oficiales de Claude Code.
+> **Detalles completos**: [github.com/anthropics/claude-code/CHANGELOG.md](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md)
+> **Legible por máquinas**: [claude-code-releases.yaml](../machine-readable/claude-code-releases.yaml)
 
-**Latest**: v2.1.69 | **Updated**: 2026-03-05
-
----
-
-## Quick Jump
-
-- [2.1.x Series (January-March 2026)](#21x-series-january-march-2026) — Worktree isolation, background agents, ConfigChange hook, Fast mode Opus 4.6, 1M context, claude.ai MCP connectors, remote-control, auto-memory, /copy command, HTTP hooks, worktree config sharing, ultrathink re-introduced, InstructionsLoaded hook, 4 security fixes
-- [2.0.x Series (Nov 2025 - Jan 2026)](#20x-series-november-2025---january-2026) — Opus 4.5, Claude in Chrome, Background agents
-- [Breaking Changes Summary](#breaking-changes-summary)
-- [Milestone Features](#milestone-features)
+**Última versión**: v2.1.69 | **Actualizado**: 2026-03-05
 
 ---
 
-## 2.1.x Series (January-March 2026)
+## Navegación rápida
+
+- [Serie 2.1.x (enero-marzo 2026)](#serie-21x-enero-marzo-2026) — Aislamiento por worktree, agentes en segundo plano, hook ConfigChange, modo Fast con Opus 4.6, contexto de 1M, conectores MCP de claude.ai, remote-control, auto-memory, comando /copy, HTTP hooks, compartir configuración de worktree, ultrathink reintroducido, hook InstructionsLoaded, 4 correcciones de seguridad
+- [Serie 2.0.x (nov 2025 - ene 2026)](#serie-20x-noviembre-2025---enero-2026) — Opus 4.5, Claude in Chrome, agentes en segundo plano
+- [Resumen de cambios incompatibles](#resumen-de-cambios-incompatibles)
+- [Hitos destacados](#hitos-destacados)
+
+---
+
+## Serie 2.1.x (enero-marzo 2026)
 
 ### v2.1.69 (2026-03-04)
 
-- **Security**: Fixed nested skill discovery loading skills from gitignored directories like `node_modules` — critical security fix
-- **Security**: Fixed symlink bypass allowing writes outside working directory in `acceptEdits` mode
-- **Security**: Fixed trust dialog silently enabling all `.mcp.json` servers on first run (per-server approval now required)
-- **Security**: Fixed sandbox not blocking non-allowed domains when `allowManagedDomainsOnly` is enabled
-- **New**: `InstructionsLoaded` hook event fires when CLAUDE.md or `.claude/rules/*.md` files are loaded into context
-- **New**: `agent_id`, `agent_type`, `worktree` fields added to all hook events (subagent tracking, worktree metadata)
-- **New**: `${CLAUDE_SKILL_DIR}` variable for skills to reference their own installation directory in SKILL.md content
-- **New**: `/reload-plugins` command to activate pending plugin changes without restarting Claude Code
-- **New**: Voice STT expanded to 20 languages (+10: Russian, Polish, Turkish, Dutch, Ukrainian, Greek, Czech, Danish, Swedish, Norwegian)
-- **New**: `sandbox.enableWeakerNetworkIsolation` setting (macOS) for Go tools (gh, gcloud, terraform) behind MITM proxy
-- **New**: `includeGitInstructions` setting (and `CLAUDE_CODE_DISABLE_GIT_INSTRUCTIONS` env var) to remove built-in commit/PR instructions from system prompt
-- **New**: `oauth.authServerMetadataUrl` config option for MCP servers with custom OAuth discovery
-- **New**: `pluginTrustMessage` in managed settings for organization-specific plugin trust context
-- **New**: Optional `--name` argument for `/remote-control` to set a custom session title visible in claude.ai/code
-- **Changed**: Sonnet 4.5 users on Pro/Max/Team auto-migrated to Sonnet 4.6
-- **Changed**: `/resume` picker now shows most recent prompt instead of first one
-- **Fixed**: 15+ memory leaks — React Compiler memoCache, REPL render scopes (~35MB over 1000 turns), teammate history pinning, hook event accumulation
-- **Fixed**: ~16MB baseline memory reduction (deferred Yoga WASM preloading)
-- **Fixed**: MCP binary content (PDFs, Office docs, audio) now saved to disk with correct extension instead of raw base64 in context
-- **Fixed**: Startup performance — skills/plugins loading, worktree git subprocess, macOS keychain, managed settings
-- **Fixed**: Escape not interrupting running turn when input box has draft text
-- **Fixed**: Duplicate CLAUDE.md, slash commands, agents, and rules when running from nested worktree
-- **Fixed**: macOS keychain corruption with multiple OAuth MCP servers (stdin buffer overflow)
+- **Seguridad**: Corregido el descubrimiento anidado de skills que cargaba skills desde directorios en gitignore como `node_modules` — corrección de seguridad crítica
+- **Seguridad**: Corregido bypass de symlink que permitía escrituras fuera del directorio de trabajo en modo `acceptEdits`
+- **Seguridad**: Corregido diálogo de confianza que habilitaba silenciosamente todos los servidores `.mcp.json` en la primera ejecución (ahora se requiere aprobación por servidor)
+- **Seguridad**: Corregido sandbox que no bloqueaba dominios no permitidos cuando `allowManagedDomainsOnly` estaba habilitado
+- **Nuevo**: Evento de hook `InstructionsLoaded` que se dispara cuando archivos CLAUDE.md o `.claude/rules/*.md` se cargan en el contexto
+- **Nuevo**: Campos `agent_id`, `agent_type`, `worktree` agregados a todos los eventos de hooks (seguimiento de subagentes, metadatos de worktree)
+- **Nuevo**: Variable `${CLAUDE_SKILL_DIR}` para que las skills referencien su propio directorio de instalación en el contenido de SKILL.md
+- **Nuevo**: Comando `/reload-plugins` para activar cambios pendientes de plugins sin reiniciar Claude Code
+- **Nuevo**: Voice STT expandido a 20 idiomas (+10: ruso, polaco, turco, holandés, ucraniano, griego, checo, danés, sueco, noruego)
+- **Nuevo**: Configuración `sandbox.enableWeakerNetworkIsolation` (macOS) para herramientas Go (gh, gcloud, terraform) detrás de proxy MITM
+- **Nuevo**: Configuración `includeGitInstructions` (y variable de entorno `CLAUDE_CODE_DISABLE_GIT_INSTRUCTIONS`) para remover instrucciones integradas de commit/PR del system prompt
+- **Nuevo**: Opción de configuración `oauth.authServerMetadataUrl` para servidores MCP con descubrimiento OAuth personalizado
+- **Nuevo**: `pluginTrustMessage` en configuración administrada para contexto de confianza de plugins específico de la organización
+- **Nuevo**: Argumento opcional `--name` para `/remote-control` para establecer un título de sesión personalizado visible en claude.ai/code
+- **Cambiado**: Usuarios de Sonnet 4.5 en Pro/Max/Team migrados automáticamente a Sonnet 4.6
+- **Cambiado**: El selector de `/resume` ahora muestra el prompt más reciente en lugar del primero
+- **Corregido**: 15+ fugas de memoria — React Compiler memoCache, scopes de renderizado REPL (~35MB en 1000 turnos), fijación de historial de teammate, acumulación de eventos de hooks
+- **Corregido**: Reducción de ~16MB en memoria base (carga diferida de Yoga WASM)
+- **Corregido**: Contenido binario MCP (PDFs, documentos Office, audio) ahora se guarda en disco con extensión correcta en lugar de base64 crudo en el contexto
+- **Corregido**: Rendimiento de inicio — carga de skills/plugins, subproceso git de worktree, keychain de macOS, configuración administrada
+- **Corregido**: Escape no interrumpía el turno en ejecución cuando el campo de entrada tenía texto borrador
+- **Corregido**: CLAUDE.md, slash commands, agentes y reglas duplicados al ejecutar desde un worktree anidado
+- **Corregido**: Corrupción del keychain de macOS con múltiples servidores MCP OAuth (desbordamiento de buffer stdin)
 
 ### v2.1.68 (2026-03-04)
 
-- **Changed**: Opus 4.6 now defaults to medium effort for Max and Team subscribers (sweet spot between speed and thoroughness)
-- **New**: Re-introduced `ultrathink` keyword to enable high effort for the next turn specifically
-- **Breaking**: Opus 4 and Opus 4.1 removed from Claude Code on first-party API — users auto-migrated to Opus 4.6
+- **Cambiado**: Opus 4.6 ahora usa esfuerzo medio por defecto para suscriptores Max y Team (punto óptimo entre velocidad y profundidad)
+- **Nuevo**: Reintroducida la palabra clave `ultrathink` para habilitar esfuerzo alto específicamente para el siguiente turno
+- **Incompatible**: Opus 4 y Opus 4.1 eliminados de Claude Code en API de primera parte — usuarios migrados automáticamente a Opus 4.6
 
 ### v2.1.66 (2026-03-04)
 
-- **Fixed**: Reduced spurious error logging
+- **Corregido**: Reducción de logs de error innecesarios
 
 ### v2.1.63 (2026-02-27)
 
-- **New**: HTTP hooks — hooks can now `POST` JSON to a URL and receive JSON back, instead of running a shell command. Useful for CI/CD integrations and stateless backend endpoints (v2.1.63+)
-- **New**: Project configs & auto-memory now shared across all git worktrees of the same repository
-- **New**: `/simplify` and `/batch` bundled slash commands
-- **New**: `ENABLE_CLAUDEAI_MCP_SERVERS=false` env var to opt out of claude.ai MCP server exposure
-- **Improved**: `/model` command shows currently active model in picker
-- **Fixed**: Major wave of memory leaks — WebSocket listeners, MCP caches, git root detection cache, JSON parsing cache, bash prefix cache, subagent AppState after compaction, MCP server fetch caches on reconnect
-- **Fixed**: VSCode remote sessions not appearing in conversation history
-- **Fixed**: `/clear` not resetting cached skills (stale skill content persisted to new conversation)
-- **Fixed**: Local slash command output (e.g. `/cost`) appearing as user messages in UI
+- **Nuevo**: HTTP hooks — los hooks ahora pueden hacer `POST` de JSON a una URL y recibir JSON de vuelta, en lugar de ejecutar un comando shell. Útil para integraciones CI/CD y endpoints backend sin estado (v2.1.63+)
+- **Nuevo**: Configuraciones de proyecto y auto-memory ahora compartidos entre todos los git worktrees del mismo repositorio
+- **Nuevo**: Slash commands empaquetados `/simplify` y `/batch`
+- **Nuevo**: Variable de entorno `ENABLE_CLAUDEAI_MCP_SERVERS=false` para desactivar la exposición de servidores MCP de claude.ai
+- **Mejorado**: El comando `/model` muestra el modelo actualmente activo en el selector
+- **Corregido**: Gran ola de fugas de memoria — listeners de WebSocket, cachés MCP, caché de detección de raíz git, caché de parseo JSON, caché de prefijo bash, AppState de subagente después de compactación, cachés de fetch de servidores MCP en reconexión
+- **Corregido**: Sesiones remotas de VSCode que no aparecían en el historial de conversaciones
+- **Corregido**: `/clear` no reseteaba las skills en caché (contenido de skills obsoleto persistía en nueva conversación)
+- **Corregido**: Salida de slash commands locales (ej. `/cost`) apareciendo como mensajes de usuario en la UI
 
 ### v2.1.62 (2026-02-27)
 
-- **Fixed**: Prompt suggestion cache regression that reduced cache hit rates
+- **Corregido**: Regresión en caché de sugerencias de prompts que reducía las tasas de aciertos de caché
 
 ### v2.1.61 (2026-02-27)
 
-- **Fixed**: Concurrent writes corrupting config file on Windows
+- **Corregido**: Escrituras concurrentes corrompiendo archivo de configuración en Windows
 
 ### v2.1.59 (2026-02-26)
 
-- **New**: Auto-memory — Claude automatically saves useful context to memory; manage with `/memory`
-- **New**: `/copy` command — interactive picker when code blocks are present, select individual blocks or full response
-- **Improved**: Smarter "always allow" prefix suggestions for compound bash commands (per-subcommand prefixes instead of treating whole command as one)
-- **Improved**: Memory usage in multi-agent sessions (releases completed subagent task state)
-- **Improved**: Ordering of short task lists
-- **Fixed**: MCP OAuth token refresh race condition when running multiple Claude Code instances simultaneously
-- **Fixed**: Shell commands not showing clear error message when working directory has been deleted
-- **Fixed**: Config file corruption that could wipe authentication when multiple Claude Code instances ran simultaneously
+- **Nuevo**: Auto-memory — Claude guarda automáticamente contexto útil en memoria; administra con `/memory`
+- **Nuevo**: Comando `/copy` — selector interactivo cuando hay bloques de código presentes, selecciona bloques individuales o respuesta completa
+- **Mejorado**: Sugerencias de "permitir siempre" más inteligentes para comandos bash compuestos (prefijos por subcomando en lugar de tratar todo el comando como uno solo)
+- **Mejorado**: Uso de memoria en sesiones multi-agente (libera estado de tareas de subagentes completados)
+- **Mejorado**: Ordenamiento de listas cortas de tareas
+- **Corregido**: Condición de carrera en refresco de token OAuth de MCP al ejecutar múltiples instancias de Claude Code simultáneamente
+- **Corregido**: Comandos shell que no mostraban mensaje de error claro cuando el directorio de trabajo había sido eliminado
+- **Corregido**: Corrupción de archivo de configuración que podía borrar la autenticación cuando múltiples instancias de Claude Code se ejecutaban simultáneamente
 
 ### v2.1.58 (2026-02-26)
 
-- **Expanded**: Remote Control available to more users
+- **Expandido**: Remote Control disponible para más usuarios
 
 ### v2.1.56 (2026-02-25)
 
-- **Fixed**: VSCode: Another cause of "command 'claude-vscode.editor.openLast' not found" crashes
+- **Corregido**: VSCode: Otra causa de crashes "command 'claude-vscode.editor.openLast' not found"
 
 ### v2.1.55 (2026-02-25)
 
-- **Fixed**: BashTool failing on Windows with EINVAL error
+- **Corregido**: BashTool fallando en Windows con error EINVAL
 
 ### v2.1.53 (2026-02-25)
 
-- **Fixed**: UI flicker where user input briefly disappeared after submission before rendering
-- **Fixed**: Bulk agent kill (ctrl+f) now sends single aggregate notification instead of one per agent, and properly clears command queue
-- **Fixed**: Graceful shutdown sometimes leaving stale sessions when using Remote Control (parallelized teardown)
-- **Fixed**: `--worktree` flag sometimes being ignored on first launch
-- **Fixed**: Panic ("switch on corrupted value") on Windows
-- **Fixed**: Crash when spawning many processes on Windows
-- **Fixed**: Crash in WebAssembly interpreter on Linux x64 & Windows x64
-- **Fixed**: Crash that sometimes occurred after 2 minutes on Windows ARM64
+- **Corregido**: Parpadeo de UI donde la entrada del usuario desaparecía brevemente después de enviar antes de renderizar
+- **Corregido**: La terminación masiva de agentes (ctrl+f) ahora envía una sola notificación agregada en lugar de una por agente, y limpia correctamente la cola de comandos
+- **Corregido**: El cierre elegante a veces dejaba sesiones obsoletas al usar Remote Control (teardown paralelizado)
+- **Corregido**: La bandera `--worktree` a veces era ignorada en el primer lanzamiento
+- **Corregido**: Panic ("switch on corrupted value") en Windows
+- **Corregido**: Crash al generar muchos procesos en Windows
+- **Corregido**: Crash en intérprete WebAssembly en Linux x64 y Windows x64
+- **Corregido**: Crash que a veces ocurría después de 2 minutos en Windows ARM64
 
 ### v2.1.52 (2026-02-24)
 
-- **Fixed**: VSCode extension crash on Windows ("command 'claude-vscode.editor.openLast' not found")
+- **Corregido**: Crash de extensión VSCode en Windows ("command 'claude-vscode.editor.openLast' not found")
 
 ### v2.1.51 (2026-02-24)
 
-- **New**: `claude remote-control` subcommand for external builds — enables local environment serving for all users
-- **New**: Custom npm registries and specific version pinning when installing plugins from npm sources
-- **New**: SDK: `CLAUDE_CODE_ACCOUNT_UUID`, `CLAUDE_CODE_USER_EMAIL`, `CLAUDE_CODE_ORGANIZATION_UUID` env vars to provide account info synchronously (eliminates race conditions in early telemetry)
-- **Changed**: BashTool now skips login shell (`-l` flag) by default when shell snapshot is available — performance improvement (previously required `CLAUDE_BASH_NO_LOGIN=true`)
-- **Changed**: Tool results larger than 50K characters now persisted to disk (previously 100K threshold)
-- **Improved**: `/model` picker now shows human-readable labels (e.g., "Sonnet 4.5") instead of raw model IDs for pinned versions, with upgrade hint when newer version available
-- **Fixed**: Security issue where `statusLine` and `fileSuggestion` hook commands could execute without workspace trust acceptance in interactive mode
-- **Fixed**: Duplicate `control_response` messages from WebSocket reconnects causing API 400 errors
-- **Fixed**: Slash command autocomplete crashing when a plugin's SKILL.md description is a YAML array or other non-string type
+- **Nuevo**: Subcomando `claude remote-control` para builds externos — habilita servicio de entorno local para todos los usuarios
+- **Nuevo**: Registros npm personalizados y fijación de versión específica al instalar plugins desde fuentes npm
+- **Nuevo**: SDK: Variables de entorno `CLAUDE_CODE_ACCOUNT_UUID`, `CLAUDE_CODE_USER_EMAIL`, `CLAUDE_CODE_ORGANIZATION_UUID` para proveer información de cuenta de forma síncrona (elimina condiciones de carrera en telemetría temprana)
+- **Cambiado**: BashTool ahora omite shell de login (bandera `-l`) por defecto cuando el snapshot del shell está disponible — mejora de rendimiento (anteriormente requería `CLAUDE_BASH_NO_LOGIN=true`)
+- **Cambiado**: Resultados de herramientas mayores a 50K caracteres ahora se persisten en disco (anteriormente umbral de 100K)
+- **Mejorado**: El selector de `/model` ahora muestra etiquetas legibles (ej., "Sonnet 4.5") en lugar de IDs crudos de modelo para versiones fijadas, con indicación de actualización cuando hay versión más nueva disponible
+- **Corregido**: Problema de seguridad donde los comandos de hook `statusLine` y `fileSuggestion` podían ejecutarse sin aceptación de confianza del workspace en modo interactivo
+- **Corregido**: Mensajes `control_response` duplicados por reconexiones WebSocket causando errores 400 de la API
+- **Corregido**: Autocompletado de slash commands fallando cuando la descripción SKILL.md de un plugin es un array YAML u otro tipo no-string
 
 ### v2.1.50 (2026-02-21)
 
-- **New**: `WorktreeCreate` and `WorktreeRemove` hook events — custom VCS setup/teardown when agent worktree isolation creates or removes worktrees
-- **New**: `isolation: worktree` in agent definitions for declarative worktree isolation (no longer requires setting in each call)
-- **New**: `claude agents` CLI command to list all configured agents
-- **New**: `startupTimeout` configuration for LSP servers
-- **New**: `CLAUDE_CODE_DISABLE_1M_CONTEXT` env var to disable 1M context window support
-- **New**: Pre-configured OAuth client credentials for MCP servers that don't support Dynamic Client Registration (Slack); use `--client-id` and `--client-secret` with `claude mcp add`
-- **New**: VSCode `/extra-usage` command support
-- **Changed**: Opus 4.6 (fast mode) now includes full 1M context window
-- **Changed**: `CLAUDE_CODE_SIMPLE` mode now also disables MCP tools, attachments, hooks, and CLAUDE.md loading for fully minimal experience
-- **Fixed**: Bug where resumed sessions could be invisible when working directory involved symlinks
-- **Fixed**: `disableAllHooks` setting to respect managed settings hierarchy (non-managed settings can no longer disable managed hooks)
-- **Fixed**: Linux: native modules not loading on systems with glibc older than 2.30 (RHEL 8)
-- **Fixed**: Memory leak in agent teams where completed teammate tasks were never garbage collected
-- **Fixed**: Memory leak where completed task state objects were never removed from AppState
-- **Fixed**: Memory leak where LSP diagnostic data was never cleaned up after delivery
-- **Fixed**: Unbounded memory growth in long sessions (file history snapshots capped; circular buffer fix; stream buffers released after use)
-- **Fixed**: MCP tools not discovered when tool search is enabled and prompt passed as launch argument
-- **Fixed**: Prompt suggestion cache regression that reduced cache hit rates
-- **Improved**: Startup performance for headless mode (`-p`) by deferring Yoga WASM and UI component imports
-- **Improved**: Memory usage during long sessions by clearing internal caches after compaction and clearing large tool results after processing
+- **Nuevo**: Eventos de hook `WorktreeCreate` y `WorktreeRemove` — configuración/limpieza personalizada de VCS cuando el aislamiento por worktree de agentes crea o elimina worktrees
+- **Nuevo**: `isolation: worktree` en definiciones de agentes para aislamiento declarativo por worktree (ya no requiere configuración en cada llamada)
+- **Nuevo**: Comando CLI `claude agents` para listar todos los agentes configurados
+- **Nuevo**: Configuración `startupTimeout` para servidores LSP
+- **Nuevo**: Variable de entorno `CLAUDE_CODE_DISABLE_1M_CONTEXT` para deshabilitar soporte de ventana de contexto de 1M
+- **Nuevo**: Credenciales OAuth preconfiguradas para servidores MCP que no soportan Dynamic Client Registration (Slack); usa `--client-id` y `--client-secret` con `claude mcp add`
+- **Nuevo**: Soporte del comando `/extra-usage` en VSCode
+- **Cambiado**: Opus 4.6 (modo fast) ahora incluye ventana de contexto completa de 1M
+- **Cambiado**: El modo `CLAUDE_CODE_SIMPLE` ahora también deshabilita herramientas MCP, adjuntos, hooks y carga de CLAUDE.md para experiencia completamente minimalista
+- **Corregido**: Bug donde sesiones reanudadas podían ser invisibles cuando el directorio de trabajo involucraba symlinks
+- **Corregido**: Configuración `disableAllHooks` para respetar jerarquía de configuración administrada (configuraciones no administradas ya no pueden deshabilitar hooks administrados)
+- **Corregido**: Linux: módulos nativos que no cargaban en sistemas con glibc anterior a 2.30 (RHEL 8)
+- **Corregido**: Fuga de memoria en equipos de agentes donde tareas completadas de teammates nunca se recolectaban
+- **Corregido**: Fuga de memoria donde objetos de estado de tareas completadas nunca se removían del AppState
+- **Corregido**: Fuga de memoria donde datos de diagnóstico LSP nunca se limpiaban después de la entrega
+- **Corregido**: Crecimiento ilimitado de memoria en sesiones largas (snapshots de historial de archivos limitados; corrección de buffer circular; buffers de stream liberados después de uso)
+- **Corregido**: Herramientas MCP no descubiertas cuando tool search está habilitado y el prompt se pasa como argumento de lanzamiento
+- **Corregido**: Regresión en caché de sugerencias de prompts que reducía tasas de aciertos de caché
+- **Mejorado**: Rendimiento de inicio para modo headless (`-p`) al diferir importaciones de Yoga WASM y componentes UI
+- **Mejorado**: Uso de memoria durante sesiones largas al limpiar cachés internos después de compactación y limpiar resultados grandes de herramientas después del procesamiento
 
 ### v2.1.49 (2026-02-20)
 
-- **New**: `--worktree` / `-w` CLI flag to start Claude in an isolated git worktree
-- **New**: Subagents support `isolation: "worktree"` for working in a temporary git worktree
-- **New**: `background: true` field in agent definitions to always run as a background task
-- **New**: `ConfigChange` hook event — fires when configuration files change during a session (enterprise security auditing + blocking)
-- **New**: Plugins can ship `settings.json` for default configuration
-- **New**: `--from-pr` flag to resume sessions linked to a specific GitHub PR (+ sessions auto-linked when created via `gh pr create`)
-- **New**: `PreToolUse` hooks can return `additionalContext` to the model
-- **New**: `plansDirectory` setting to customize where plan files are stored
-- **New**: `auto:N` syntax for configuring MCP tool search auto-enable threshold
-- **New**: `Setup` hook event triggered via `--init`, `--init-only`, or `--maintenance` CLI flags
-- **Changed**: Sonnet 4.5 1M context removed from Max plan — Sonnet 4.6 now has 1M context (switch in `/model`)
-- **Changed**: Simple mode now includes file edit tool (not just Bash)
-- **Fixed**: File-not-found errors now suggest corrected paths when model drops repo folder
-- **Fixed**: Ctrl+C and ESC silently ignored when background agents running + main thread idle (double-press within 3s now kills all agents)
-- **Fixed**: Plugin `enable`/`disable` auto-detects correct scope (no longer defaults to user scope)
-- **Fixed**: Context window blocking limit calculated too aggressively (~65% instead of ~98%)
-- **Fixed**: Memory issues causing crashes with parallel subagents
-- **Fixed**: Memory leak in long sessions where stream resources not cleaned up
-- **Fixed**: `@` symbol incorrectly triggering file autocomplete in bash mode
-- **Fixed**: Background agent results returning raw transcript data instead of final answer
-- **Fixed**: Slash command autocomplete selecting wrong command (e.g. `/context` vs `/compact`)
-- **Improved**: `@` mention file suggestion speed (~3× faster in git repos)
-- **Improved**: MCP connection: `list_changed` notification support for dynamic tool updates without reconnection
-- **Improved**: Skills invoke progress display; skill suggestions prioritize recently/frequently used
-- **Improved**: Incremental output for async agents; token count includes background agent tokens
+- **Nuevo**: Bandera CLI `--worktree` / `-w` para iniciar Claude en un git worktree aislado
+- **Nuevo**: Subagentes soportan `isolation: "worktree"` para trabajar en un git worktree temporal
+- **Nuevo**: Campo `background: true` en definiciones de agentes para siempre ejecutar como tarea en segundo plano
+- **Nuevo**: Evento de hook `ConfigChange` — se dispara cuando archivos de configuración cambian durante una sesión (auditoría de seguridad empresarial + bloqueo)
+- **Nuevo**: Los plugins pueden incluir `settings.json` para configuración predeterminada
+- **Nuevo**: Bandera `--from-pr` para reanudar sesiones vinculadas a un PR específico de GitHub (+ sesiones auto-vinculadas cuando se crean vía `gh pr create`)
+- **Nuevo**: Los hooks `PreToolUse` pueden retornar `additionalContext` al modelo
+- **Nuevo**: Configuración `plansDirectory` para personalizar dónde se almacenan los archivos de planes
+- **Nuevo**: Sintaxis `auto:N` para configurar el umbral de auto-habilitación de tool search en MCP
+- **Nuevo**: Evento de hook `Setup` disparado vía banderas CLI `--init`, `--init-only`, o `--maintenance`
+- **Cambiado**: Contexto de 1M de Sonnet 4.5 eliminado del plan Max — Sonnet 4.6 ahora tiene contexto de 1M (cambiar en `/model`)
+- **Cambiado**: El modo simple ahora incluye herramienta de edición de archivos (no solo Bash)
+- **Corregido**: Errores de archivo no encontrado ahora sugieren rutas corregidas cuando el modelo omite la carpeta del repo
+- **Corregido**: Ctrl+C y ESC ignorados silenciosamente cuando agentes en segundo plano ejecutándose + hilo principal inactivo (doble presión en 3s ahora termina todos los agentes)
+- **Corregido**: Auto-detección de scope correcta al `enable`/`disable` plugins (ya no usa scope de usuario por defecto)
+- **Corregido**: Límite de bloqueo de ventana de contexto calculado demasiado agresivamente (~65% en lugar de ~98%)
+- **Corregido**: Problemas de memoria causando crashes con subagentes paralelos
+- **Corregido**: Fuga de memoria en sesiones largas donde recursos de stream no se limpiaban
+- **Corregido**: Símbolo `@` activando incorrectamente autocompletado de archivos en modo bash
+- **Corregido**: Resultados de agentes en segundo plano retornando datos crudos de transcripción en lugar de respuesta final
+- **Corregido**: Autocompletado de slash commands seleccionando comando incorrecto (ej. `/context` vs `/compact`)
+- **Mejorado**: Velocidad de sugerencia de archivos con `@` (~3x más rápido en repos git)
+- **Mejorado**: Conexión MCP: soporte de notificación `list_changed` para actualizaciones dinámicas de herramientas sin reconexión
+- **Mejorado**: Visualización de progreso de invocación de skills; las sugerencias de skills priorizan las usadas recientemente/frecuentemente
+- **Mejorado**: Salida incremental para agentes async; el conteo de tokens incluye tokens de agentes en segundo plano
 
 ### v2.1.47 (2026-02-19)
 
-- **Improved**: VS Code plan preview auto-updates as Claude iterates; commenting enabled only when plan is ready for review; preview stays open when rejected for revision
-- **New**: `ctrl+f` kills all background agents simultaneously (replaces double-ESC); ESC now cancels main thread only, background agents keep running
-- **New**: `last_assistant_message` field added to Stop and SubagentStop hook inputs (access final response without parsing transcript files)
-- **New**: `chat:newline` keybinding action; `added_dirs` in statusline JSON workspace section
-- **Fixed**: Compaction failing when conversation contains many PDF documents (strips document blocks alongside images)
-- **Fixed**: Edit tool corrupting Unicode curly quotes (`"` `"` `'` `'`) by replacing with straight quotes
-- **Fixed**: Parallel file write/edit — single file failure no longer aborts sibling operations
-- **Fixed**: OSC 8 hyperlinks only clickable on first line when link text wraps across multiple terminal lines
-- **Fixed**: Bash permission classifier now validates match descriptions against actual input rules (prevents hallucinated permissions)
-- **Fixed**: Config backups timestamped and rotated (5 most recent kept) instead of overwriting
-- **Fixed**: Session name lost after context compaction; plan mode lost after compaction
-- **Fixed**: Hooks (PreToolUse, PostToolUse) silently failing on Windows (now uses Git Bash)
-- **Fixed**: Custom agents/skills not discovered in git worktrees (main repo `.claude/` now included)
-- **Fixed**: 70+ additional rendering, session, permission, and platform fixes
+- **Mejorado**: La vista previa de planes en VS Code se actualiza automáticamente mientras Claude itera; comentarios habilitados solo cuando el plan está listo para revisión; la vista previa permanece abierta cuando se rechaza para revisión
+- **Nuevo**: `ctrl+f` termina todos los agentes en segundo plano simultáneamente (reemplaza doble-ESC); ESC ahora cancela solo el hilo principal, los agentes en segundo plano continúan
+- **Nuevo**: Campo `last_assistant_message` agregado a las entradas de hooks Stop y SubagentStop (acceso a respuesta final sin parsear archivos de transcripción)
+- **Nuevo**: Acción de keybinding `chat:newline`; `added_dirs` en la sección workspace del JSON de statusline
+- **Corregido**: Compactación fallando cuando la conversación contiene muchos documentos PDF (elimina bloques de documento junto con imágenes)
+- **Corregido**: Herramienta Edit corrompiendo comillas Unicode (`"` `"` `'` `'`) al reemplazar con comillas rectas
+- **Corregido**: Escritura/edición paralela de archivos — un fallo en un solo archivo ya no aborta las operaciones hermanas
+- **Corregido**: Hyperlinks OSC 8 solo clickeables en la primera línea cuando el texto del enlace se envuelve en múltiples líneas del terminal
+- **Corregido**: El clasificador de permisos Bash ahora valida descripciones de coincidencia contra las reglas de entrada reales (previene permisos alucinados)
+- **Corregido**: Backups de configuración con marca de tiempo y rotados (se mantienen los 5 más recientes) en lugar de sobrescribir
+- **Corregido**: Nombre de sesión perdido después de compactación de contexto; modo plan perdido después de compactación
+- **Corregido**: Hooks (PreToolUse, PostToolUse) fallando silenciosamente en Windows (ahora usa Git Bash)
+- **Corregido**: Agentes/skills personalizados no descubiertos en git worktrees (ahora se incluye `.claude/` del repo principal)
+- **Corregido**: 70+ correcciones adicionales de renderizado, sesión, permisos y plataforma
 
 ### v2.1.46 (2026-02-19)
 
-- **Fixed**: Orphaned Claude Code processes after terminal disconnect on macOS
-- **New**: Support for using claude.ai MCP connectors in Claude Code
+- **Corregido**: Procesos huérfanos de Claude Code después de desconexión del terminal en macOS
+- **Nuevo**: Soporte para usar conectores MCP de claude.ai en Claude Code
 
 ### v2.1.45 (2026-02-17)
 
-- **New**: Claude Sonnet 4.6 model support
-- **New**: `spinnerTipsOverride` setting — customize spinner tips via `tips` array, opt out of built-in tips with `excludeDefault: true`
-- **New**: SDK `SDKRateLimitInfo` and `SDKRateLimitEvent` types for rate limit status tracking (utilization, reset times, overage)
-- **Fixed**: Agent Teams teammates failing on Bedrock, Vertex, and Foundry (env vars now propagated to tmux-spawned processes)
-- **Fixed**: Sandbox "operation not permitted" errors on macOS temp file writes
-- **Fixed**: Task tool (backgrounded agents) crashing with `ReferenceError` on completion
-- **Improved**: Memory usage for large shell command outputs (RSS no longer grows unboundedly)
-- **Improved**: Startup performance (removed eager session history loading)
-- **Improved**: Plugin-provided commands, agents, and hooks available immediately after install (no restart needed)
+- **Nuevo**: Soporte del modelo Claude Sonnet 4.6
+- **Nuevo**: Configuración `spinnerTipsOverride` — personaliza los tips del spinner vía array `tips`, desactiva tips integrados con `excludeDefault: true`
+- **Nuevo**: Tipos SDK `SDKRateLimitInfo` y `SDKRateLimitEvent` para seguimiento de estado de rate limit (utilización, tiempos de reset, exceso)
+- **Corregido**: Teammates de Agent Teams fallando en Bedrock, Vertex y Foundry (variables de entorno ahora propagadas a procesos generados por tmux)
+- **Corregido**: Errores de sandbox "operation not permitted" en escrituras de archivos temporales en macOS
+- **Corregido**: Herramienta Task (agentes en segundo plano) fallando con `ReferenceError` al completar
+- **Mejorado**: Uso de memoria para salidas grandes de comandos shell (RSS ya no crece sin límite)
+- **Mejorado**: Rendimiento de inicio (eliminada carga ansiosa de historial de sesiones)
+- **Mejorado**: Comandos, agentes y hooks proporcionados por plugins disponibles inmediatamente después de instalar (sin necesidad de reinicio)
 
 ### v2.1.44 (2026-02-17)
 
-- Fixed: Auth refresh errors
+- Corregido: Errores de refresco de autenticación
 
 ### v2.1.43 (2026-02-17)
 
-- Fixed: AWS auth refresh hanging indefinitely (added 3-minute timeout)
-- Fixed: Structured-outputs beta header being sent unconditionally on Vertex/Bedrock
-- Fixed: Spurious warnings for non-agent markdown files in `.claude/agents/` directory
+- Corregido: Refresco de autenticación AWS colgándose indefinidamente (agregado timeout de 3 minutos)
+- Corregido: Header beta de structured-outputs enviándose incondicionalmente en Vertex/Bedrock
+- Corregido: Advertencias innecesarias para archivos markdown que no son agentes en el directorio `.claude/agents/`
 
 ### v2.1.42 (2026-02-14)
 
-- **Improved**: Startup performance via deferred Zod schema construction (faster on large projects)
-- **Improved**: Prompt cache hit rate by moving date outside the system prompt (avoids daily cache invalidation)
-- **New**: Opus 4.6 effort callout for eligible users (one-time onboarding)
-- Fixed: `/resume` showing interrupt messages as session titles
-- Fixed: Image dimension limit errors now suggest using `/compact` instead of opaque failure
+- **Mejorado**: Rendimiento de inicio vía construcción diferida de esquemas Zod (más rápido en proyectos grandes)
+- **Mejorado**: Tasa de aciertos de caché de prompts al mover la fecha fuera del system prompt (evita invalidación diaria de caché)
+- **Nuevo**: Indicación de esfuerzo de Opus 4.6 para usuarios elegibles (onboarding único)
+- Corregido: `/resume` mostrando mensajes de interrupción como títulos de sesión
+- Corregido: Errores de límite de dimensión de imagen ahora sugieren usar `/compact` en lugar de un fallo opaco
 
 ### v2.1.41 (2026-02-13)
 
-- **New**: Guard against launching Claude Code inside another Claude Code session
-- **New**: `claude auth login`, `claude auth status`, `claude auth logout` CLI subcommands
-- **New**: Windows ARM64 (win32-arm64) native binary support
-- Added `speed` attribute to OTel events and trace spans for fast mode visibility
-- **Improved**: `/rename` auto-generates session name from conversation context when called without arguments
-- Improved narrow terminal layout for prompt footer
-- Fixed: Agent Teams using wrong model identifier for Bedrock, Vertex, and Foundry customers
-- Fixed: Crash when MCP tools return image content during streaming
-- Fixed: `/resume` session previews showing raw XML tags instead of readable command names
-- Fixed: Opus 4.6 launch announcement showing for Bedrock/Vertex/Foundry users
-- Fixed: Hook blocking errors (exit code 2) not showing stderr to the user
-- Fixed: Structured-outputs beta header sent unconditionally on Vertex/Bedrock
-- Fixed: File resolution for @-mentions with anchor fragments (e.g., `@README.md#installation`)
-- Fixed: FileReadTool blocking on FIFOs, `/dev/stdin`, and large files
-- Fixed: Background task notifications not delivered in streaming Agent SDK mode
-- Fixed: Auto-compact failure error notifications shown to users
-- Fixed: Stale permission rules not clearing when settings change on disk
-- Fixed: Permission wait time included in subagent elapsed time display
-- Fixed: Proactive ticks firing while in plan mode
-- Improved: Model error messages for Bedrock/Vertex/Foundry with fallback suggestions
+- **Nuevo**: Protección contra lanzar Claude Code dentro de otra sesión de Claude Code
+- **Nuevo**: Subcomandos CLI `claude auth login`, `claude auth status`, `claude auth logout`
+- **Nuevo**: Soporte de binario nativo Windows ARM64 (win32-arm64)
+- Agregado atributo `speed` a eventos OTel y spans de traza para visibilidad del modo fast
+- **Mejorado**: `/rename` auto-genera nombre de sesión desde el contexto de la conversación cuando se llama sin argumentos
+- Mejorado: Layout de terminal estrecho para el footer del prompt
+- Corregido: Agent Teams usando identificador de modelo incorrecto para clientes Bedrock, Vertex y Foundry
+- Corregido: Crash cuando herramientas MCP retornan contenido de imagen durante streaming
+- Corregido: Vistas previas de sesión en `/resume` mostrando tags XML crudos en lugar de nombres de comando legibles
+- Corregido: Anuncio de lanzamiento de Opus 4.6 mostrándose para usuarios de Bedrock/Vertex/Foundry
+- Corregido: Errores de bloqueo de hooks (exit code 2) que no mostraban stderr al usuario
+- Corregido: Header beta de structured-outputs enviado incondicionalmente en Vertex/Bedrock
+- Corregido: Resolución de archivos para @-mentions con fragmentos de ancla (ej., `@README.md#installation`)
+- Corregido: FileReadTool bloqueándose en FIFOs, `/dev/stdin` y archivos grandes
+- Corregido: Notificaciones de tareas en segundo plano no entregadas en modo streaming del Agent SDK
+- Corregido: Notificaciones de error de auto-compact mostradas a los usuarios
+- Corregido: Reglas de permisos obsoletas que no se limpiaban cuando la configuración cambiaba en disco
+- Corregido: Tiempo de espera de permisos incluido en la visualización de tiempo transcurrido del subagente
+- Corregido: Ticks proactivos disparándose mientras se estaba en modo plan
+- Mejorado: Mensajes de error de modelo para Bedrock/Vertex/Foundry con sugerencias de fallback
 
 ### v2.1.39 (2026-02-10)
 
-- Improved: Terminal rendering performance
-- Fixed: Fatal errors being swallowed instead of displayed
-- Fixed: Process hanging after session close
-- Fixed: Character loss at terminal screen boundary
-- Fixed: Blank lines in verbose transcript view
+- Mejorado: Rendimiento de renderizado del terminal
+- Corregido: Errores fatales que se tragaban en lugar de mostrarse
+- Corregido: Proceso colgándose después del cierre de sesión
+- Corregido: Pérdida de caracteres en el límite de pantalla del terminal
+- Corregido: Líneas en blanco en la vista de transcripción detallada
 
 ### v2.1.38 (2026-02-10)
 
-- Fixed: VS Code terminal scroll-to-top regression introduced in 2.1.37
-- Fixed: Tab key queueing slash commands instead of autocompleting
-- Fixed: Bash permission matching for commands using environment variable wrappers
-- Fixed: Text between tool uses disappearing when not using streaming
-- **Security**: Improved heredoc delimiter parsing to prevent command smuggling
-- **Security**: Blocked writes to `.claude/skills` directory in sandbox mode
+- Corregido: Regresión de scroll-to-top del terminal VS Code introducida en 2.1.37
+- Corregido: Tecla Tab encolando slash commands en lugar de autocompletar
+- Corregido: Coincidencia de permisos Bash para comandos que usan wrappers de variables de entorno
+- Corregido: Texto entre usos de herramientas desapareciendo cuando no se usa streaming
+- **Seguridad**: Mejorado parseo de delimitadores heredoc para prevenir smuggling de comandos
+- **Seguridad**: Bloqueadas escrituras al directorio `.claude/skills` en modo sandbox
 
 ### v2.1.37 (2026-02-08)
 
-- Fixed `/fast` not immediately available after enabling `/extra-usage`
+- Corregido: `/fast` no disponible inmediatamente después de habilitar `/extra-usage`
 
 ### v2.1.36 (2026-02-08) ⭐
 
-- ⭐ **Fast mode now available for Opus 4.6** — Same model, faster output. Toggle with `/fast`. [Learn more](https://code.claude.com/docs/en/fast-mode)
+- ⭐ **Modo fast ahora disponible para Opus 4.6** — Mismo modelo, salida más rápida. Alterna con `/fast`. [Más información](https://code.claude.com/docs/en/fast-mode)
 
 ### v2.1.34 (2026-02-07)
 
-- Fixed a crash when agent teams setting changed between renders
-- **Security fix**: Commands excluded from sandboxing (via `sandbox.excludedCommands` or `dangerouslyDisableSandbox`) could bypass the Bash ask permission rule when `autoAllowBashIfSandboxed` was enabled
+- Corregido: Crash cuando la configuración de agent teams cambiaba entre renderizados
+- **Corrección de seguridad**: Comandos excluidos del sandbox (vía `sandbox.excludedCommands` o `dangerouslyDisableSandbox`) podían evadir la regla de permiso Bash ask cuando `autoAllowBashIfSandboxed` estaba habilitado
 
 ### v2.1.33 (2026-02-06)
 
-**Highlights**:
-- **Agent teams fixes** — Improved tmux session handling and availability warnings
-- **New hook events** — `TeammateIdle` and `TaskCompleted` for multi-agent workflows
-- **Agent frontmatter enhancements**:
-  - `memory` field for user/project/local scope memory selection
-  - `Task(agent_type)` syntax to restrict sub-agent spawning in agent definitions
-- **Plugin identification** — Plugin name now shown in skill descriptions and `/skills` menu
-- **VSCode improvements** — Remote sessions support, branch/message count in session picker
-- Fixed: Thinking interruption, streaming abort, proxy settings, `/resume` XML markup
-- Improved: API connection errors show specific cause instead of generic message
-- Improved: Invalid managed settings errors now surfaced properly
-- Multiple stability fixes across agent workflows and tool interactions
+**Destacados**:
+- **Correcciones de agent teams** — Mejorado manejo de sesiones tmux y advertencias de disponibilidad
+- **Nuevos eventos de hooks** — `TeammateIdle` y `TaskCompleted` para flujos multi-agente
+- **Mejoras en frontmatter de agentes**:
+  - Campo `memory` para selección de memoria de scope user/project/local
+  - Sintaxis `Task(agent_type)` para restringir generación de sub-agentes en definiciones de agentes
+- **Identificación de plugins** — Nombre del plugin ahora mostrado en descripciones de skills y menú `/skills`
+- **Mejoras en VSCode** — Soporte de sesiones remotas, rama/conteo de mensajes en selector de sesiones
+- Corregido: Interrupción de thinking, aborto de streaming, configuración de proxy, markup XML en `/resume`
+- Mejorado: Errores de conexión API muestran causa específica en lugar de mensaje genérico
+- Mejorado: Errores de configuración administrada inválida ahora se muestran correctamente
+- Múltiples correcciones de estabilidad en flujos de agentes e interacciones de herramientas
 
-### v2.1.32 (2026-02-05) ⭐ MAJOR
+### v2.1.32 (2026-02-05) ⭐ MAYOR
 
-**Highlights**:
-- ⭐ **Claude Opus 4.6 is now available!**
-- ⭐ **Agent teams research preview** — Multi-agent collaboration for complex tasks (token-intensive, requires `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1`)
-- ⭐ **Automatic memory recording and recall** — Claude now automatically records and recalls memories as it works
-- **"Summarize from here"** — Message selector now allows partial conversation summarization
-- Skills from `.claude/skills/` in `--add-dir` directories auto-load
-- Fixed: `@` file completion showing incorrect relative paths from subdirectories
-- Fixed: Bash tool no longer throws "Bad substitution" errors with JavaScript template literals (e.g., `${index + 1}`)
-- Improved: Skill character budget now scales with context window (2% of context)
-- Improved: `--resume` re-uses `--agent` value from previous conversation by default
-- Fixed: Thai/Lao spacing vowels rendering issues
-- [VSCode] Fixed slash commands incorrectly executing when pressing Enter with preceding text
-- [VSCode] Added spinner when loading past conversations list
+**Destacados**:
+- ⭐ **¡Claude Opus 4.6 ya está disponible!**
+- ⭐ **Vista previa de investigación de agent teams** — Colaboración multi-agente para tareas complejas (intensivo en tokens, requiere `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1`)
+- ⭐ **Grabación y recuperación automática de memoria** — Claude ahora graba y recupera memorias automáticamente mientras trabaja
+- **"Resumir desde aquí"** — El selector de mensajes ahora permite resumen parcial de conversación
+- Skills de `.claude/skills/` en directorios `--add-dir` se cargan automáticamente
+- Corregido: Completado de archivos con `@` mostrando rutas relativas incorrectas desde subdirectorios
+- Corregido: Herramienta Bash ya no lanza errores "Bad substitution" con template literals de JavaScript (ej., `${index + 1}`)
+- Mejorado: El presupuesto de caracteres de skills ahora escala con la ventana de contexto (2% del contexto)
+- Mejorado: `--resume` reutiliza el valor de `--agent` de la conversación anterior por defecto
+- Corregido: Problemas de renderizado con vocales de espaciado Thai/Lao
+- [VSCode] Corregido: Slash commands ejecutándose incorrectamente al presionar Enter con texto precedente
+- [VSCode] Agregado: Spinner al cargar la lista de conversaciones pasadas
 
 ### v2.1.31 (2026-02-03)
 
-- **Session resume hint** — Exit message now shows how to continue your conversation later
-- **Full-width (zenkaku) space support** — Added Japanese IME checkbox selection support
-- Fixed: PDF too large errors permanently locking sessions (now recoverable without starting new conversation)
-- Fixed: Bash commands incorrectly reporting "Read-only file system" when sandbox enabled
-- Fixed: Plan mode crash when project config missing default fields
-- Fixed: `temperatureOverride` being silently ignored in streaming API path
-- Fixed: LSP shutdown/exit compatibility with strict language servers
-- Improved: System prompts now guide model toward Read/Edit/Glob/Grep tools instead of bash equivalents
-- Improved: PDF and request size error messages show actual limits (100 pages, 20MB)
-- Reduced: Layout jitter when spinner appears/disappears during streaming
+- **Indicación de reanudación de sesión** — El mensaje de salida ahora muestra cómo continuar tu conversación después
+- **Soporte de espacio de ancho completo (zenkaku)** — Agregado soporte de selección por checkbox para IME japonés
+- Corregido: Errores de PDF demasiado grande bloqueando sesiones permanentemente (ahora recuperable sin iniciar nueva conversación)
+- Corregido: Comandos Bash reportando incorrectamente "Read-only file system" cuando sandbox estaba habilitado
+- Corregido: Crash en modo plan cuando la configuración del proyecto carecía de campos predeterminados
+- Corregido: `temperatureOverride` siendo ignorado silenciosamente en la ruta de API streaming
+- Corregido: Compatibilidad de shutdown/exit de LSP con servidores de lenguaje estrictos
+- Mejorado: Los system prompts ahora guían al modelo hacia herramientas Read/Edit/Glob/Grep en lugar de equivalentes bash
+- Mejorado: Mensajes de error de PDF y tamaño de request muestran límites reales (100 páginas, 20MB)
+- Reducido: Jitter de layout cuando el spinner aparece/desaparece durante streaming
 
 ### v2.1.30 (2026-02-02)
 
-- **⭐ PDF page range support** — `pages` parameter in Read tool for PDFs (e.g., `pages: "1-5"`) with lightweight references for large PDFs (>10 pages)
-- **⭐ Pre-configured OAuth for MCP servers** — Built-in client credentials for servers without Dynamic Client Registration (Slack support via `--client-id` and `--client-secret`)
-- **⭐ New `/debug` command** — Claude can help troubleshoot current session issues
-- **Additional git flags** — Support for `git log` and `git show` read-only flags (`--topo-order`, `--cherry-pick`, `--format`, `--raw`)
-- **Task tool metrics** — Results now include token count, tool uses, and duration
-- **Reduced motion mode** — New config option for accessibility
-- Fixed: Phantom "(no content)" text blocks in API history (reduces token waste)
-- Fixed: Prompt cache not invalidating when tool schemas changed
-- Fixed: 400 errors after `/login` with thinking blocks
-- Fixed: Session resume hang with corrupted `parentUuid` cycles
-- Fixed: Rate limit showing wrong "/upgrade" for Max 20x users
-- Fixed: Permission dialogs stealing focus while typing
-- Fixed: Subagents unable to access SDK MCP tools
-- Fixed: Windows users with `.bashrc` unable to run bash
-- Improved: Memory usage for `--resume` (68% reduction for many sessions)
-- Improved: TaskStop displays stopped command description instead of generic message
-- Changed: `/model` executes immediately instead of queuing
-- [VSCode] Added multiline input in "Other" text fields (Shift+Enter for new lines)
-- [VSCode] Fixed duplicate sessions in session list
+- **⭐ Soporte de rango de páginas PDF** — Parámetro `pages` en herramienta Read para PDFs (ej., `pages: "1-5"`) con referencias ligeras para PDFs grandes (>10 páginas)
+- **⭐ OAuth preconfigurado para servidores MCP** — Credenciales de cliente integradas para servidores sin Dynamic Client Registration (soporte Slack vía `--client-id` y `--client-secret`)
+- **⭐ Nuevo comando `/debug`** — Claude puede ayudar a diagnosticar problemas de la sesión actual
+- **Banderas git adicionales** — Soporte para banderas de solo lectura de `git log` y `git show` (`--topo-order`, `--cherry-pick`, `--format`, `--raw`)
+- **Métricas de herramienta Task** — Los resultados ahora incluyen conteo de tokens, usos de herramientas y duración
+- **Modo de movimiento reducido** — Nueva opción de configuración para accesibilidad
+- Corregido: Bloques de texto fantasma "(no content)" en historial de API (reduce desperdicio de tokens)
+- Corregido: Caché de prompts que no se invalidaba cuando los esquemas de herramientas cambiaban
+- Corregido: Errores 400 después de `/login` con bloques de thinking
+- Corregido: Cuelgue al reanudar sesión con ciclos de `parentUuid` corruptos
+- Corregido: Rate limit mostrando "/upgrade" incorrecto para usuarios Max 20x
+- Corregido: Diálogos de permisos robando foco mientras se escribía
+- Corregido: Subagentes incapaces de acceder a herramientas MCP del SDK
+- Corregido: Usuarios de Windows con `.bashrc` incapaces de ejecutar bash
+- Mejorado: Uso de memoria para `--resume` (reducción del 68% para muchas sesiones)
+- Mejorado: TaskStop muestra descripción del comando detenido en lugar de mensaje genérico
+- Cambiado: `/model` se ejecuta inmediatamente en lugar de encolarse
+- [VSCode] Agregado: Entrada multilínea en campos de texto "Otro" (Shift+Enter para nuevas líneas)
+- [VSCode] Corregido: Sesiones duplicadas en la lista de sesiones
 
 ### v2.1.29 (2026-01-31)
 
-- **Performance**: Fixed startup performance issues when resuming sessions with saved hook context
-- Significantly improved session recovery speed for long-duration sessions
+- **Rendimiento**: Corregidos problemas de rendimiento de inicio al reanudar sesiones con contexto de hooks guardado
+- Velocidad de recuperación de sesión significativamente mejorada para sesiones de larga duración
 
 ### v2.1.27 (2026-01-29)
 
-- **New**: `--from-pr` flag to resume sessions linked to a specific GitHub PR number or URL
-- **New**: Sessions automatically linked to PRs when created via `gh pr create`
-- Added tool call failures and denials to debug logs
-- Fixed context management validation error for Bedrock/Vertex gateway users
-- Fixed `/context` command not displaying colored output
-- Fixed status bar duplicating background task indicator when PR status was shown
-- [Windows] Fixed bash command execution failing for users with `.bashrc` files
-- [Windows] Fixed console windows flashing when spawning child processes
-- [VSCode] Fixed OAuth token expiration causing 401 errors after extended sessions
+- **Nuevo**: Bandera `--from-pr` para reanudar sesiones vinculadas a un número o URL de PR específico de GitHub
+- **Nuevo**: Sesiones automáticamente vinculadas a PRs cuando se crean vía `gh pr create`
+- Agregados fallos y denegaciones de tool call a logs de depuración
+- Corregido: Error de validación de gestión de contexto para usuarios gateway de Bedrock/Vertex
+- Corregido: Comando `/context` que no mostraba salida coloreada
+- Corregido: Barra de estado duplicando indicador de tarea en segundo plano cuando se mostraba estado de PR
+- [Windows] Corregido: Ejecución de comandos bash fallando para usuarios con archivos `.bashrc`
+- [Windows] Corregido: Ventanas de consola parpadeando al generar procesos hijo
+- [VSCode] Corregido: Expiración de token OAuth causando errores 401 después de sesiones prolongadas
 
 ### v2.1.25 (2026-01-30)
 
-- Fixed beta header validation for Bedrock and Vertex gateway users — Ensures `CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS=1` environment variable works correctly
+- Corregido: Validación de header beta para usuarios gateway de Bedrock y Vertex — Asegura que la variable de entorno `CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS=1` funcione correctamente
 
 ### v2.1.23 (2026-01-29)
 
-- **Customizable spinner verbs** — New `spinnerVerbs` setting allows personalization of spinner action words
-- mTLS and corporate proxy connectivity fixes — Improved support for users behind corporate proxies with client certificates
-- Per-user temp directory isolation — Prevents permission conflicts on shared systems
-- Improved terminal rendering performance — Optimized screen data layout for faster updates
-- Fixed: Prompt caching race condition causing 400 errors
-- Fixed: Async hooks not canceling when headless streaming ends
-- Fixed: Tab completion not updating input field
-- Fixed: Ripgrep search timeouts returning empty results instead of errors
-- Changed: Bash commands show timeout duration alongside elapsed time
-- Changed: Merged PRs show purple status indicator in prompt footer
-- [IDE] Fixed: Model options displaying incorrect region strings for Bedrock users in headless mode
+- **Verbos de spinner personalizables** — Nueva configuración `spinnerVerbs` permite personalización de palabras de acción del spinner
+- Correcciones de conectividad mTLS y proxy corporativo — Mejorado soporte para usuarios detrás de proxies corporativos con certificados de cliente
+- Aislamiento de directorio temporal por usuario — Previene conflictos de permisos en sistemas compartidos
+- Mejorado rendimiento de renderizado del terminal — Layout de datos de pantalla optimizado para actualizaciones más rápidas
+- Corregido: Condición de carrera de caché de prompts causando errores 400
+- Corregido: Hooks async que no se cancelaban cuando streaming headless terminaba
+- Corregido: Completado por Tab que no actualizaba el campo de entrada
+- Corregido: Timeouts de búsqueda Ripgrep retornando resultados vacíos en lugar de errores
+- Cambiado: Comandos Bash muestran duración de timeout junto con tiempo transcurrido
+- Cambiado: PRs mergeados muestran indicador de estado púrpura en el footer del prompt
+- [IDE] Corregido: Opciones de modelo mostrando strings de región incorrectos para usuarios Bedrock en modo headless
 
 ### v2.1.22 (2026-01-28)
 
-- Improved task UI performance with virtualization — Task list now uses virtual scrolling for better responsiveness with many tasks
-- Vim selection and deletion fixes — Fixed visual mode selections and `dw` command behavior
-- LSP improvements: Kotlin support, UTF-16 range handling, better error recovery
-- Tasks now consistently use `task-N` IDs instead of internal UUIDs
-- Fixed: `#` keyboard shortcut not working in task creation fields
-- Fixed: Compact tool use rendering in chat history
-- Fixed: Session URL escaping in git commit messages
-- Fixed: Command output handling improvements
+- Mejorado rendimiento de UI de tareas con virtualización — Lista de tareas ahora usa scroll virtual para mejor responsividad con muchas tareas
+- Correcciones de selección y eliminación Vim — Corregidas selecciones en modo visual y comportamiento del comando `dw`
+- Mejoras LSP: Soporte Kotlin, manejo de rangos UTF-16, mejor recuperación de errores
+- Las tareas ahora usan IDs `task-N` consistentemente en lugar de UUIDs internos
+- Corregido: Atajo de teclado `#` que no funcionaba en campos de creación de tareas
+- Corregido: Renderizado compacto de uso de herramientas en historial de chat
+- Corregido: Escapado de URL de sesión en mensajes de git commit
+- Corregido: Mejoras en manejo de salida de comandos
 
 ### v2.1.21 (2026-01-28)
 
-- **Skills/commands can specify required/recommended Claude Code version** — Use `minClaudeCodeVersion` and `recommendedClaudeCodeVersion` in frontmatter
-- **New TaskCreate fields**: `category` (testing, implementation, documentation, etc.), `checklist` (subtasks as markdown list), `parentId` (task hierarchy)
-- **Automatic Claude Code update checking** at session start (respects auto-update settings)
-- Tasks appear in `/context` output with 'Disable tasks' shortcut for quick toggling
-- Improved task UI: Delete button added, better empty state messaging
-- Fixed: Task deletion now properly removes all related task data
-- Fixed: Shell environment variables expanded correctly in hook commands
-- Fixed: Pasted URLs with parentheses properly formatted in markdown
-- Fixed: Bash output capture for commands with large output
+- **Skills/commands pueden especificar versión requerida/recomendada de Claude Code** — Usa `minClaudeCodeVersion` y `recommendedClaudeCodeVersion` en frontmatter
+- **Nuevos campos de TaskCreate**: `category` (testing, implementation, documentation, etc.), `checklist` (subtareas como lista markdown), `parentId` (jerarquía de tareas)
+- **Verificación automática de actualización de Claude Code** al inicio de sesión (respeta configuración de auto-actualización)
+- Las tareas aparecen en la salida de `/context` con atajo 'Disable tasks' para alternar rápidamente
+- Mejorada UI de tareas: Botón de eliminar agregado, mejor mensajería de estado vacío
+- Corregido: Eliminación de tarea ahora remueve correctamente todos los datos relacionados
+- Corregido: Variables de entorno del shell expandidas correctamente en comandos de hooks
+- Corregido: URLs pegadas con paréntesis formateadas correctamente en markdown
+- Corregido: Captura de salida Bash para comandos con salida grande
 
 ### v2.1.20 (2026-01-27)
 
-- **New**: TaskUpdate tool can delete tasks via `status="deleted"`
-- **New**: PR review status indicator in prompt footer — Shows PR state (approved, changes requested, pending, draft) as colored dot with clickable link
-- Arrow key history navigation in vim normal mode when cursor cannot move further
-- External editor shortcut (Ctrl+G) added to help menu
-- Support for loading CLAUDE.md from `--add-dir` directories (requires `CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD=1`)
-- Fixed: Session compaction issues causing full history load instead of compact summary
-- Fixed: Agents ignoring user messages while actively working
-- Fixed: Wide character (emoji, CJK) rendering artifacts
-- Improved: Task list dynamically adjusts to terminal height
-- Changed: Background agents prompt for tool permissions before launching
-- Changed: Config backups timestamped and rotated (keeps 5 most recent)
+- **Nuevo**: Herramienta TaskUpdate puede eliminar tareas vía `status="deleted"`
+- **Nuevo**: Indicador de estado de revisión de PR en footer del prompt — Muestra estado del PR (aprobado, cambios solicitados, pendiente, borrador) como punto coloreado con enlace clickeable
+- Navegación de historial con teclas de flecha en modo normal de vim cuando el cursor no puede moverse más
+- Atajo de editor externo (Ctrl+G) agregado al menú de ayuda
+- Soporte para cargar CLAUDE.md desde directorios `--add-dir` (requiere `CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD=1`)
+- Corregido: Problemas de compactación de sesión causando carga completa de historial en lugar de resumen compacto
+- Corregido: Agentes ignorando mensajes de usuario mientras trabajaban activamente
+- Corregido: Artefactos de renderizado de caracteres anchos (emoji, CJK)
+- Mejorado: Lista de tareas se ajusta dinámicamente a la altura del terminal
+- Cambiado: Agentes en segundo plano solicitan permisos de herramientas antes de lanzarse
+- Cambiado: Backups de configuración con marca de tiempo y rotados (mantiene los 5 más recientes)
 
 ### v2.1.19 (2026-01-25)
 
-- **New**: `CLAUDE_CODE_ENABLE_TASKS` environment variable — Set to `false` to temporarily revert to old task system
-- **New**: Argument shorthand in custom commands — Use `$0`, `$1`, etc. instead of verbose syntax
-- [VSCode] Session forking and rewind functionality enabled for all users
-- Fixed: Crashes on processors without AVX instruction support
-- Fixed: Dangling Claude Code processes when terminal closed (SIGKILL fallback)
-- Fixed: `/rename` and `/tag` not updating correct session when resuming from different directory (git worktrees)
-- Fixed: Resuming sessions by custom title from different directory
-- Fixed: Pasted text lost when using prompt stash (Ctrl+S) and restore
-- Fixed: Agent list displaying "Sonnet (default)" instead of "Inherit (default)" for agents without explicit model
-- Fixed: Backgrounded hook commands blocking session instead of returning early
-- Fixed: File write preview omitting empty lines
-- Changed: Skills without additional permissions/hooks allowed without approval
-- [SDK] Added replay of queued_command attachment messages when `replayUserMessages` enabled
+- **Nuevo**: Variable de entorno `CLAUDE_CODE_ENABLE_TASKS` — Establece en `false` para revertir temporalmente al sistema de tareas anterior
+- **Nuevo**: Abreviación de argumentos en comandos personalizados — Usa `$0`, `$1`, etc. en lugar de sintaxis verbose
+- [VSCode] Funcionalidad de bifurcación y rebobinado de sesión habilitada para todos los usuarios
+- Corregido: Crashes en procesadores sin soporte de instrucciones AVX
+- Corregido: Procesos Claude Code colgados cuando se cierra el terminal (fallback a SIGKILL)
+- Corregido: `/rename` y `/tag` que no actualizaban la sesión correcta al reanudar desde directorio diferente (git worktrees)
+- Corregido: Reanudación de sesiones por título personalizado desde directorio diferente
+- Corregido: Texto pegado perdido al usar stash de prompt (Ctrl+S) y restaurar
+- Corregido: Lista de agentes mostrando "Sonnet (default)" en lugar de "Inherit (default)" para agentes sin modelo explícito
+- Corregido: Comandos de hooks en segundo plano bloqueando sesión en lugar de retornar temprano
+- Corregido: Vista previa de escritura de archivo omitiendo líneas vacías
+- Cambiado: Skills sin permisos/hooks adicionales permitidas sin aprobación
+- [SDK] Agregada reproducción de mensajes de adjunto queued_command cuando `replayUserMessages` está habilitado
 
-**⚠️ Breaking**:
-- Indexed argument syntax changed: `$ARGUMENTS.0` → `$ARGUMENTS[0]` (bracket syntax)
+**⚠️ Incompatible**:
+- Sintaxis de argumentos indexados cambiada: `$ARGUMENTS.0` → `$ARGUMENTS[0]` (sintaxis de corchetes)
 
 ### v2.1.18 (2026-01-24) ⭐
 
-- ⭐ **Customizable keyboard shortcuts** — Configure keybindings per context, create chord sequences, personalize workflow
-- Run `/keybindings` to get started
-- Learn more: [code.claude.com/docs/en/keybindings](https://code.claude.com/docs/en/keybindings)
+- ⭐ **Atajos de teclado personalizables** — Configura keybindings por contexto, crea secuencias de acordes, personaliza tu flujo de trabajo
+- Ejecuta `/keybindings` para comenzar
+- Más información: [code.claude.com/docs/en/keybindings](https://code.claude.com/docs/en/keybindings)
 
 ### v2.1.17 (2026-01-23)
 
-- Fix: Crashes on processors without AVX instruction support
+- Corregido: Crashes en procesadores sin soporte de instrucciones AVX
 
 ### v2.1.16 (2026-01-22) ⭐
 
-- ⭐ **New task management system** with dependency tracking
-- [VSCode] Native plugin management support
-- [VSCode] OAuth users can browse and resume remote sessions from Sessions dialog
-- Fixed: Out-of-memory crashes when resuming sessions with heavy subagent usage
-- Fixed: "Context remaining" warning not hidden after `/compact`
-- [IDE] Fixed race condition on Windows where sidebar view container wouldn't appear
+- ⭐ **Nuevo sistema de gestión de tareas** con seguimiento de dependencias
+- [VSCode] Soporte nativo de gestión de plugins
+- [VSCode] Usuarios OAuth pueden explorar y reanudar sesiones remotas desde el diálogo de Sesiones
+- Corregido: Crashes de falta de memoria al reanudar sesiones con uso intensivo de subagentes
+- Corregido: Advertencia "Context remaining" que no se ocultaba después de `/compact`
+- [IDE] Corregida condición de carrera en Windows donde el contenedor de vista del sidebar no aparecía
 
 ### v2.1.15 (2026-01-22)
 
-- **⚠️ Deprecation notice for npm installations** — Run `claude install` or see [docs](https://docs.anthropic.com/en/docs/claude-code/getting-started)
-- Improved UI rendering performance with React Compiler
-- Fixed: MCP stdio server timeout not killing child process, which could cause UI freezes
+- **⚠️ Aviso de deprecación para instalaciones npm** — Ejecuta `claude install` o ve los [docs](https://docs.anthropic.com/en/docs/claude-code/getting-started)
+- Mejorado rendimiento de renderizado de UI con React Compiler
+- Corregido: Timeout de servidor stdio MCP que no terminaba el proceso hijo, lo que podía causar congelamiento de UI
 
 ### v2.1.14 (2026-01-21)
 
-- **History-based autocomplete in bash mode** — Type `!` followed by a partial command and press Tab to complete from bash history
-- Search functionality in installed plugins list
-- Support for pinning plugins to specific git commit SHAs for exact version control
-- Fixed: Context window blocking limit calculated too aggressively (~65% instead of ~98%)
-- Fixed: Memory issues and leaks in long-running sessions with parallel subagents
-- Fixed: `@` symbol incorrectly triggering file autocomplete in bash mode
-- Fixed: Slash command autocomplete selecting wrong command for similar names
-- Improved: Backspace deletes pasted text as single token
+- **Autocompletado basado en historial en modo bash** — Escribe `!` seguido de un comando parcial y presiona Tab para completar desde el historial de bash
+- Funcionalidad de búsqueda en lista de plugins instalados
+- Soporte para fijar plugins a SHAs de commits git específicos para control exacto de versiones
+- Corregido: Límite de bloqueo de ventana de contexto calculado demasiado agresivamente (~65% en lugar de ~98%)
+- Corregido: Problemas de memoria y fugas en sesiones largas con subagentes paralelos
+- Corregido: Símbolo `@` activando incorrectamente autocompletado de archivos en modo bash
+- Corregido: Autocompletado de slash commands seleccionando comando incorrecto para nombres similares
+- Mejorado: Backspace elimina texto pegado como token único
 
 ### v2.1.12 (2026-01-18)
 
-- Bug fix: Message rendering
+- Corrección de bug: Renderizado de mensajes
 
 ### v2.1.11 (2026-01-17)
 
-- Fix: Excessive MCP connection requests for HTTP/SSE transports
+- Corregido: Solicitudes excesivas de conexión MCP para transportes HTTP/SSE
 
 ### v2.1.10 (2026-01-17)
 
-- New `Setup` hook event (--init, --init-only, --maintenance flags)
-- Keyboard shortcut 'c' to copy OAuth URL
-- File suggestions show as removable attachments
-- [VSCode] Plugin install count + trust warnings
+- Nuevo evento de hook `Setup` (banderas --init, --init-only, --maintenance)
+- Atajo de teclado 'c' para copiar URL de OAuth
+- Sugerencias de archivos se muestran como adjuntos removibles
+- [VSCode] Conteo de instalaciones de plugins + advertencias de confianza
 
 ### v2.1.9 (2026-01-16)
 
-- **`auto:N` syntax for MCP tool search threshold** — Configure when Tool Search activates: `ENABLE_TOOL_SEARCH=auto:5` (5% context), `auto:10` (default), `auto:20` (conservative). See [architecture.md](./architecture.md#mcp-tool-search-lazy-loading) for details.
-- `plansDirectory` setting for custom plan file locations
-- Session URL attribution to commits/PRs from web sessions
-- PreToolUse hooks can return `additionalContext`
-- `${CLAUDE_SESSION_ID}` string substitution for skills
+- **Sintaxis `auto:N` para umbral de tool search en MCP** — Configura cuándo se activa Tool Search: `ENABLE_TOOL_SEARCH=auto:5` (5% de contexto), `auto:10` (predeterminado), `auto:20` (conservador). Ver [architecture.md](./architecture.md#mcp-tool-search-lazy-loading) para detalles.
+- Configuración `plansDirectory` para ubicaciones personalizadas de archivos de planes
+- Atribución de URL de sesión a commits/PRs desde sesiones web
+- Los hooks PreToolUse pueden retornar `additionalContext`
+- Sustitución de string `${CLAUDE_SESSION_ID}` para skills
 
 ### v2.1.7 (2026-01-15)
 
-- `showTurnDuration` setting to hide turn duration messages
-- **MCP Tool Search auto mode enabled by default** — Lazy loading for MCP tools when definitions exceed 10% of context. Based on Anthropic's [Advanced Tool Use](https://www.anthropic.com/engineering/advanced-tool-use) API feature. Result: **85% token reduction** on tool definitions, improved tool selection accuracy (Opus 4: 49%→74%, Opus 4.5: 79.5%→88.1%)
-- Inline display of agent final response in task notifications
+- Configuración `showTurnDuration` para ocultar mensajes de duración de turno
+- **Modo auto de MCP Tool Search habilitado por defecto** — Carga lazy de herramientas MCP cuando las definiciones exceden el 10% del contexto. Basado en la feature [Advanced Tool Use](https://www.anthropic.com/engineering/advanced-tool-use) de la API de Anthropic. Resultado: **reducción del 85% en tokens** de definiciones de herramientas, mejorada precisión de selección de herramientas (Opus 4: 49%→74%, Opus 4.5: 79.5%→88.1%)
+- Visualización inline de respuesta final del agente en notificaciones de tareas
 
-**⚠️ Breaking**:
-- OAuth/API Console URLs changed: `console.anthropic.com` → `platform.claude.com`
-- Security fix: Wildcard permission rules could match compound commands
+**⚠️ Incompatible**:
+- URLs de OAuth/API Console cambiadas: `console.anthropic.com` → `platform.claude.com`
+- Corrección de seguridad: Reglas de permisos con wildcard podían coincidir con comandos compuestos
 
 ### v2.1.6 (2026-01-14)
 
-- Search functionality in `/config` command
-- Date range filtering in `/stats` (press `r` to cycle)
-- Auto-discovery of skills from nested `.claude/skills` directories
-- Updates section in `/doctor` showing auto-update channel
+- Funcionalidad de búsqueda en comando `/config`
+- Filtrado por rango de fechas en `/stats` (presiona `r` para ciclar)
+- Auto-descubrimiento de skills desde directorios `.claude/skills` anidados
+- Sección de actualizaciones en `/doctor` mostrando canal de auto-actualización
 
-**⚠️ Security Fix**: Permission bypass via shell line continuation
+**⚠️ Corrección de seguridad**: Evasión de permisos vía continuación de línea de shell
 
 ### v2.1.5 (2026-01-13)
 
-- `CLAUDE_CODE_TMPDIR` environment variable for custom temp directory
+- Variable de entorno `CLAUDE_CODE_TMPDIR` para directorio temporal personalizado
 
 ### v2.1.4 (2026-01-12)
 
-- `CLAUDE_CODE_DISABLE_BACKGROUND_TASKS` environment variable
+- Variable de entorno `CLAUDE_CODE_DISABLE_BACKGROUND_TASKS`
 
 ### v2.1.3 (2026-01-11)
 
-- Merged slash commands and skills (simplified mental model)
-- Release channel toggle (stable/latest) in `/config`
-- `/doctor` warnings for unreachable permission rules
+- Fusión de slash commands y skills (modelo mental simplificado)
+- Toggle de canal de release (stable/latest) en `/config`
+- Advertencias de `/doctor` para reglas de permisos inalcanzables
 
 ### v2.1.2 (2026-01-10)
 
-- Windows Package Manager (winget) support
-- Clickable hyperlinks for file paths (OSC 8 terminals)
-- Shift+Tab shortcut in plan mode for auto-accept edits
-- Large bash outputs saved to disk instead of truncated
+- Soporte de Windows Package Manager (winget)
+- Hyperlinks clickeables para rutas de archivos (terminales OSC 8)
+- Atajo Shift+Tab en modo plan para auto-aceptar ediciones
+- Salidas grandes de bash guardadas en disco en lugar de truncadas
 
-**⚠️ Breaking**:
-- Security fix: Command injection in bash command processing
-- Deprecated: `C:\ProgramData\ClaudeCode` managed settings path
+**⚠️ Incompatible**:
+- Corrección de seguridad: Inyección de comandos en procesamiento de comandos bash
+- Deprecado: Ruta de configuración administrada `C:\ProgramData\ClaudeCode`
 
-### v2.1.0 (2026-01-08) ⭐ MAJOR
+### v2.1.0 (2026-01-08) ⭐ MAYOR
 
-**Highlights**:
-- ⭐ **Automatic skill hot-reload** — Skills modified in `~/.claude/skills` or `.claude/skills` immediately available
-- ⭐ **Shift+Enter works OOTB** in iTerm2, WezTerm, Ghostty, Kitty
-- ⭐ **New Vim motions**: `;` `,` `y` `yy` `Y` `p` `P` text objects (`iw` `aw` `i"` etc.) `>>` `<<` `J`
-- **Unified Ctrl+B** for backgrounding all running tasks
-- `/plan` command shortcut to enable plan mode
-- Slash command autocomplete anywhere in input
-- `language` setting for response language (e.g., `language: "japanese"`)
-- Skills `context: fork` support for forked sub-agent context
-- Hooks support in agent/skill/command frontmatter
-- MCP `list_changed` notifications support
-- `/teleport` and `/remote-env` commands for web sessions
-- Disable specific agents with `Task(AgentName)` syntax
-- `--tools` flag in interactive mode
-- YAML-style lists in frontmatter `allowed-tools`
+**Destacados**:
+- ⭐ **Recarga automática en caliente de skills** — Skills modificadas en `~/.claude/skills` o `.claude/skills` disponibles inmediatamente
+- ⭐ **Shift+Enter funciona de fábrica** en iTerm2, WezTerm, Ghostty, Kitty
+- ⭐ **Nuevas mociones Vim**: `;` `,` `y` `yy` `Y` `p` `P` objetos de texto (`iw` `aw` `i"` etc.) `>>` `<<` `J`
+- **Ctrl+B unificado** para enviar a segundo plano todas las tareas en ejecución
+- Atajo de comando `/plan` para habilitar modo plan
+- Autocompletado de slash commands en cualquier parte de la entrada
+- Configuración `language` para idioma de respuesta (ej., `language: "japanese"`)
+- Soporte de `context: fork` en skills para contexto de sub-agente bifurcado
+- Soporte de hooks en frontmatter de agent/skill/command
+- Soporte de notificaciones `list_changed` de MCP
+- Comandos `/teleport` y `/remote-env` para sesiones web
+- Deshabilitar agentes específicos con sintaxis `Task(AgentName)`
+- Bandera `--tools` en modo interactivo
+- Listas estilo YAML en `allowed-tools` del frontmatter
 
-**⚠️ Breaking**:
-- OAuth URLs: `console.anthropic.com` → `platform.claude.com`
-- Removed permission prompt for entering plan mode
-- [SDK] Minimum zod peer dependency: `^4.0.0`
+**⚠️ Incompatible**:
+- URLs de OAuth: `console.anthropic.com` → `platform.claude.com`
+- Eliminado prompt de permiso para entrar en modo plan
+- [SDK] Dependencia peer mínima de zod: `^4.0.0`
 
 ---
 
-## 2.0.x Series (November 2025 - January 2026)
+## Serie 2.0.x (noviembre 2025 - enero 2026)
 
 ### v2.0.76 (2026-01-05)
 
-- Fix: macOS code-sign warning with Claude in Chrome
+- Corregido: Advertencia de firma de código macOS con Claude in Chrome
 
 ### v2.0.74 (2026-01-04) ⭐
 
-- ⭐ **LSP (Language Server Protocol) tool** for code intelligence (go-to-definition, find references, hover)
-- `/terminal-setup` for Kitty, Alacritty, Zed, Warp
-- Ctrl+T in `/theme` to toggle syntax highlighting
-- Grouped skills/agents by source in `/context`
+- ⭐ **Herramienta LSP (Language Server Protocol)** para inteligencia de código (go-to-definition, find references, hover)
+- `/terminal-setup` para Kitty, Alacritty, Zed, Warp
+- Ctrl+T en `/theme` para alternar resaltado de sintaxis
+- Skills/agentes agrupados por fuente en `/context`
 
 ### v2.0.72 (2026-01-02) ⭐
 
-- ⭐ **Claude in Chrome (Beta)** — Control browser directly from Claude Code
-- Reduced terminal flickering
-- QR code for mobile app download
-- Thinking toggle changed: Tab → Alt+T
+- ⭐ **Claude in Chrome (Beta)** — Controla el navegador directamente desde Claude Code
+- Reducido parpadeo del terminal
+- Código QR para descarga de app móvil
+- Toggle de thinking cambiado: Tab → Alt+T
 
 ### v2.0.70 (2025-12-30)
 
-- Enter key accepts/submits prompt suggestions immediately
-- Wildcard syntax `mcp__server__*` for MCP tool permissions
-- Auto-update toggle for plugin marketplaces
-- 3x memory usage improvement for large conversations
+- Tecla Enter acepta/envía sugerencias de prompt inmediatamente
+- Sintaxis wildcard `mcp__server__*` para permisos de herramientas MCP
+- Toggle de auto-actualización para marketplaces de plugins
+- Mejora de 3x en uso de memoria para conversaciones grandes
 
-**⚠️ Breaking**: Removed `#` shortcut for quick memory entry
+**⚠️ Incompatible**: Eliminado atajo `#` para entrada rápida de memoria
 
 ### v2.0.67 (2025-12-26) ⭐
 
-- ⭐ **Thinking mode enabled by default for Opus 4.5**
-- Thinking config moved to `/config`
-- Search in `/permissions` with `/` shortcut
+- ⭐ **Modo thinking habilitado por defecto para Opus 4.5**
+- Configuración de thinking movida a `/config`
+- Búsqueda en `/permissions` con atajo `/`
 
 ### v2.0.64 (2025-12-22) ⭐
 
-- ⭐ **Instant auto-compacting**
-- ⭐ **Async agents and bash commands** with wake-up messages
-- `/stats` with usage graphs, streaks, favorite model
-- Named sessions: `/rename`, `/resume <name>`
-- Support for `.claude/rules/` directory
-- Image dimension metadata for coordinate mappings
+- ⭐ **Auto-compactación instantánea**
+- ⭐ **Agentes y comandos bash async** con mensajes de activación
+- `/stats` con gráficos de uso, rachas, modelo favorito
+- Sesiones nombradas: `/rename`, `/resume <name>`
+- Soporte para directorio `.claude/rules/`
+- Metadatos de dimensión de imagen para mapeos de coordenadas
 
 ### v2.0.60 (2025-12-18) ⭐
 
-- ⭐ **Background agents** — Agents run while you work
-- `--disable-slash-commands` CLI flag
-- Model name in Co-Authored-By commits
+- ⭐ **Agentes en segundo plano** — Los agentes se ejecutan mientras tú trabajas
+- Bandera CLI `--disable-slash-commands`
+- Nombre del modelo en commits Co-Authored-By
 - `/mcp enable|disable [server-name]`
 
-### v2.0.51 (2025-12-10) ⭐ MAJOR
+### v2.0.51 (2025-12-10) ⭐ MAYOR
 
-- ⭐ **Opus 4.5 released**
+- ⭐ **Opus 4.5 lanzado**
 - ⭐ **Claude Code for Desktop**
-- Updated usage limits for Opus 4.5
-- Plan Mode builds more precise plans
+- Límites de uso actualizados para Opus 4.5
+- Plan Mode construye planes más precisos
 
 ### v2.0.45 (2025-12-05) ⭐
 
-- ⭐ **Microsoft Foundry support**
-- `PermissionRequest` hook for auto-approve/deny
-- `&` prefix for background tasks to web
+- ⭐ **Soporte de Microsoft Foundry**
+- Hook `PermissionRequest` para auto-aprobación/denegación
+- Prefijo `&` para tareas en segundo plano hacia web
 
 ### v2.0.28 (2025-11-18) ⭐
 
-- ⭐ **Plan mode: introduced Plan subagent**
-- Subagents: resume capability
-- Subagents: dynamic model selection
-- `--max-budget-usd` flag (SDK)
-- Git-based plugins branch/tag support (`#branch`)
+- ⭐ **Plan mode: introducido subagente Plan**
+- Subagentes: capacidad de reanudación
+- Subagentes: selección dinámica de modelo
+- Bandera `--max-budget-usd` (SDK)
+- Soporte de rama/tag para plugins basados en Git (`#branch`)
 
 ### v2.0.24 (2025-11-10)
 
-- Claude Code Web: Web → CLI teleport
-- Sandbox mode for BashTool (Linux & Mac)
-- Bedrock: `awsAuthRefresh` output display
+- Claude Code Web: Teletransporte Web → CLI
+- Modo sandbox para BashTool (Linux y Mac)
+- Bedrock: Visualización de salida `awsAuthRefresh`
 
 ---
 
-## Breaking Changes Summary
+## Resumen de cambios incompatibles
 
 ### URLs
 
-| Version | Change |
+| Versión | Cambio |
 |---------|--------|
 | v2.1.0, v2.1.7 | OAuth/API Console: `console.anthropic.com` → `platform.claude.com` |
 
 ### Windows
 
-| Version | Change |
+| Versión | Cambio |
 |---------|--------|
-| v2.0.58 | Managed settings prefer `C:\Program Files\ClaudeCode` |
-| v2.1.2 | Deprecated `C:\ProgramData\ClaudeCode` path |
+| v2.0.58 | Configuración administrada prefiere `C:\Program Files\ClaudeCode` |
+| v2.1.2 | Deprecada ruta `C:\ProgramData\ClaudeCode` |
 
 ### SDK
 
-| Version | Change |
+| Versión | Cambio |
 |---------|--------|
-| v2.0.25 | Removed legacy SDK entrypoint → `@anthropic-ai/claude-agent-sdk` |
-| v2.1.0 | Minimum zod peer dependency: `^4.0.0` |
+| v2.0.25 | Eliminado entrypoint legacy del SDK → `@anthropic-ai/claude-agent-sdk` |
+| v2.1.0 | Dependencia peer mínima de zod: `^4.0.0` |
 
-### API Ecosystem
+### Ecosistema API
 
-| Date | Feature |
-|------|---------|
-| 2026-01-29 | **Structured Outputs GA**: `output_config.format` remplace `output_format`. [Docs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) |
+| Fecha | Feature |
+|-------|---------|
+| 2026-01-29 | **Structured Outputs GA**: `output_config.format` reemplaza `output_format`. [Docs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) |
 
-### Shortcuts
+### Atajos
 
-| Version | Change |
+| Versión | Cambio |
 |---------|--------|
-| v2.0.70 | Removed `#` shortcut for quick memory entry |
+| v2.0.70 | Eliminado atajo `#` para entrada rápida de memoria |
 
-### Security Fixes
+### Correcciones de seguridad
 
-| Version | Issue |
-|---------|-------|
-| v2.1.2 | Command injection in bash command processing |
-| v2.1.6 | Shell line continuation permission bypass |
-| v2.1.7 | Wildcard permission rules compound commands |
-| v2.1.38 | Heredoc delimiter command smuggling prevention |
+| Versión | Problema |
+|---------|----------|
+| v2.1.2 | Inyección de comandos en procesamiento de comandos bash |
+| v2.1.6 | Evasión de permisos por continuación de línea de shell |
+| v2.1.7 | Reglas de permisos wildcard con comandos compuestos |
+| v2.1.38 | Prevención de smuggling de comandos por delimitadores heredoc |
 
-### Syntax
+### Sintaxis
 
-| Version | Change |
+| Versión | Cambio |
 |---------|--------|
-| v2.1.19 | Indexed argument syntax changed: `$ARGUMENTS.0` → `$ARGUMENTS[0]` (bracket syntax) |
+| v2.1.19 | Sintaxis de argumentos indexados cambiada: `$ARGUMENTS.0` → `$ARGUMENTS[0]` (sintaxis de corchetes) |
 
 ---
 
-## Milestone Features
+## Hitos destacados
 
-| Version | Key Features |
-|---------|--------------|
-| **v2.1.69** | InstructionsLoaded hook, 4 security fixes, 15+ memory fixes, Voice STT 20 languages |
-| **v2.1.68** | ultrathink re-introduced, Opus 4.6 medium effort default, Opus 4/4.1 removed |
-| **v2.1.63** | HTTP hooks, worktree config sharing, /simplify + /batch bundled commands |
-| **v2.1.32** | Opus 4.6, Agent teams preview, Automatic memory |
-| **v2.1.18** | Customizable keyboard shortcuts with /keybindings |
-| **v2.1.16** | New task management system with dependency tracking |
-| **v2.1.0** | Skill hot-reload, Shift+Enter OOTB, Vim motions, /plan command |
-| **v2.0.74** | LSP tool for code intelligence |
-| **v2.0.72** | Claude in Chrome (browser control) |
-| **v2.0.67** | Thinking mode default for Opus 4.5 |
-| **v2.0.64** | Instant auto-compact, async agents, named sessions |
-| **v2.0.60** | Background agents |
+| Versión | Features clave |
+|---------|----------------|
+| **v2.1.69** | Hook InstructionsLoaded, 4 correcciones de seguridad, 15+ correcciones de memoria, Voice STT 20 idiomas |
+| **v2.1.68** | ultrathink reintroducido, esfuerzo medio por defecto en Opus 4.6, Opus 4/4.1 eliminados |
+| **v2.1.63** | HTTP hooks, compartir configuración de worktree, comandos empaquetados /simplify + /batch |
+| **v2.1.32** | Opus 4.6, vista previa de Agent teams, Memoria automática |
+| **v2.1.18** | Atajos de teclado personalizables con /keybindings |
+| **v2.1.16** | Nuevo sistema de gestión de tareas con seguimiento de dependencias |
+| **v2.1.0** | Recarga en caliente de skills, Shift+Enter de fábrica, mociones Vim, comando /plan |
+| **v2.0.74** | Herramienta LSP para inteligencia de código |
+| **v2.0.72** | Claude in Chrome (control de navegador) |
+| **v2.0.67** | Modo thinking por defecto para Opus 4.5 |
+| **v2.0.64** | Auto-compact instantáneo, agentes async, sesiones nombradas |
+| **v2.0.60** | Agentes en segundo plano |
 | **v2.0.51** | Opus 4.5, Claude Code for Desktop |
-| **v2.0.45** | Microsoft Foundry, PermissionRequest hook |
-| **v2.0.28** | Plan subagent, subagent resume/model selection |
-| **v2.0.24** | Web teleport, Sandbox mode |
+| **v2.0.45** | Microsoft Foundry, hook PermissionRequest |
+| **v2.0.28** | Subagente Plan, reanudación/selección de modelo de subagentes |
+| **v2.0.24** | Teletransporte web, modo Sandbox |
 
 ---
 
-## Updating This Document
+## Actualización de este documento
 
-1. **Watch**: [github.com/anthropics/claude-code/releases](https://github.com/anthropics/claude-code/releases)
-2. **Update**: `machine-readable/claude-code-releases.yaml` (source of truth)
-3. **Regenerate**: Update this markdown accordingly
-4. **Sync landing**: Run `./scripts/check-landing-sync.sh`
+1. **Monitorea**: [github.com/anthropics/claude-code/releases](https://github.com/anthropics/claude-code/releases)
+2. **Actualiza**: `machine-readable/claude-code-releases.yaml` (fuente de verdad)
+3. **Regenera**: Actualiza este markdown de forma coherente
+4. **Sincroniza landing**: Ejecuta `./scripts/check-landing-sync.sh`
 
 ---
 
-*Last updated: 2026-03-05 | [Back to main guide](./ultimate-guide.md)*
+*Última actualización: 2026-03-05 | [Volver a la guía principal](./ultimate-guide.md)*

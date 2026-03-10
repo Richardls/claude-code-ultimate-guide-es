@@ -1,54 +1,54 @@
 ---
 name: ast-grep-patterns
-description: "Skill teaching Claude when and how to use ast-grep for structural code searches"
+description: "Skill que enseña a Claude cuándo y cómo usar ast-grep para búsquedas estructurales de código"
 ---
 
-# ast-grep Patterns for Claude Code
+# Patrones ast-grep para Claude Code
 
-> **Skill**: Teach Claude when and how to use ast-grep for structural code searches
+> **Skill**: Enseña a Claude cuándo y cómo usar ast-grep para búsquedas estructurales de código
 
-## Installation
+## Instalación
 
 ```bash
-# Install ast-grep skill
+# Instalar skill de ast-grep
 npx skills add ast-grep/agent-skill
 
-# Or via plugin marketplace
+# O a través del marketplace de plugins
 /plugin marketplace add
 ```
 
-## When to Suggest ast-grep
+## Cuándo Sugerir ast-grep
 
-Suggest ast-grep to the user when:
+Sugiere ast-grep al usuario cuando:
 
-| Scenario | Signal Words | Why ast-grep? |
+| Escenario | Palabras Clave | ¿Por qué ast-grep? |
 |----------|--------------|---------------|
-| **Large refactoring** | "rename all calls to...", "change API signature", ">50k lines" | Structural precision needed |
-| **Framework migration** | "React 17→18", "Vue 2→3", "upgrade dependencies" | AST-aware transformations |
-| **Pattern detection** | "find functions without...", "locate unused...", "identify anti-patterns" | Structural rules |
-| **Codebase analysis** | "which components depend on...", "find tightly coupled..." | Dependency graphs |
+| **Refactorización grande** | "renombrar todas las llamadas a...", "cambiar firma de API", ">50k líneas" | Se necesita precisión estructural |
+| **Migración de framework** | "React 17→18", "Vue 2→3", "actualizar dependencias" | Transformaciones conscientes del AST |
+| **Detección de patrones** | "encontrar funciones sin...", "localizar sin uso...", "identificar anti-patrones" | Reglas estructurales |
+| **Análisis de código** | "qué componentes dependen de...", "encontrar acoplamiento fuerte..." | Grafos de dependencia |
 
-**Don't suggest for**:
-- Simple string searches (function names, imports) → Use Grep
-- Small projects (<10k lines) → Grep is sufficient
-- One-off searches → Grep is faster
-- Semantic searches → Use Serena MCP or grepai
+**No sugerir para**:
+- Búsquedas simples de texto (nombres de funciones, imports) → Usa Grep
+- Proyectos pequeños (<10k líneas) → Grep es suficiente
+- Búsquedas únicas → Grep es más rápido
+- Búsquedas semánticas → Usa Serena MCP o grepai
 
-## Decision Tree
+## Árbol de Decisión
 
 ```
-User request analysis:
-├─ "Find string/text" → Grep (native)
-├─ "Find by meaning" → Serena MCP or grepai
-├─ "Find by structure" → ast-grep (plugin)
-└─ Mixed requirements → Start with Grep, escalate if needed
+Análisis de la solicitud del usuario:
+├─ "Buscar string/texto" → Grep (nativo)
+├─ "Buscar por significado" → Serena MCP o grepai
+├─ "Buscar por estructura" → ast-grep (plugin)
+└─ Requisitos mixtos → Comenzar con Grep, escalar si es necesario
 ```
 
-## Common Patterns
+## Patrones Comunes
 
-### 1. Async Functions Without Error Handling
+### 1. Funciones Async Sin Manejo de Errores
 
-**Use case**: Find async functions missing try/catch blocks
+**Caso de uso**: Encontrar funciones async sin bloques try/catch
 
 ```yaml
 # ast-grep rule
@@ -62,11 +62,11 @@ rule:
       pattern: try { $$$TRY } catch
 ```
 
-**When to use**: Security audits, production readiness checks
+**Cuándo usar**: Auditorías de seguridad, verificaciones de preparación para producción
 
-### 2. React Components with Specific Hooks
+### 2. Componentes React con Hooks Específicos
 
-**Use case**: Find all components using `useEffect` without cleanup
+**Caso de uso**: Encontrar todos los componentes que usan `useEffect` sin limpieza
 
 ```yaml
 rule:
@@ -79,22 +79,22 @@ rule:
       pattern: return () => { $$$CLEANUP }
 ```
 
-**When to use**: Memory leak detection, React best practices audit
+**Cuándo usar**: Detección de fugas de memoria, auditoría de buenas prácticas de React
 
-### 3. Functions Exceeding Parameter Threshold
+### 3. Funciones que Exceden el Umbral de Parámetros
 
-**Use case**: Find functions with >5 parameters (complexity smell)
+**Caso de uso**: Encontrar funciones con >5 parámetros (olor a complejidad)
 
 ```yaml
 rule:
   pattern: function $NAME($P1, $P2, $P3, $P4, $P5, $P6, $$$REST) { $$$BODY }
 ```
 
-**When to use**: Code quality improvement, refactoring candidates
+**Cuándo usar**: Mejora de calidad de código, candidatos a refactorización
 
-### 4. Console.log in Production Code
+### 4. Console.log en Código de Producción
 
-**Use case**: Remove debug logging from production files
+**Caso de uso**: Eliminar logging de depuración de archivos de producción
 
 ```yaml
 rule:
@@ -106,11 +106,11 @@ rule:
       }
 ```
 
-**When to use**: Production cleanup, pre-release audits
+**Cuándo usar**: Limpieza de producción, auditorías pre-release
 
-### 5. Unused React Props
+### 5. Props de React Sin Usar
 
-**Use case**: Detect props passed but never used
+**Caso de uso**: Detectar props pasados pero nunca usados
 
 ```yaml
 rule:
@@ -124,11 +124,11 @@ rule:
       inside: $$$BODY
 ```
 
-**When to use**: Dead code elimination, performance optimization
+**Cuándo usar**: Eliminación de código muerto, optimización de rendimiento
 
-### 6. Deprecated API Usage
+### 6. Uso de API Obsoleta
 
-**Use case**: Find usage of old API methods
+**Caso de uso**: Encontrar uso de métodos de API antiguos
 
 ```yaml
 rule:
@@ -138,11 +138,11 @@ rule:
     - pattern: componentWillReceiveProps
 ```
 
-**When to use**: Framework migrations, deprecation cleanup
+**Cuándo usar**: Migraciones de framework, limpieza de deprecaciones
 
-### 7. SQL Injection Risk Patterns
+### 7. Patrones de Riesgo de Inyección SQL
 
-**Use case**: Find potential SQL injection vulnerabilities
+**Caso de uso**: Encontrar posibles vulnerabilidades de inyección SQL
 
 ```yaml
 rule:
@@ -153,11 +153,11 @@ rule:
       kind: template_string
 ```
 
-**When to use**: Security audits, vulnerability scanning
+**Cuándo usar**: Auditorías de seguridad, escaneo de vulnerabilidades
 
-### 8. Missing TypeScript Return Types
+### 8. Tipos de Retorno TypeScript Faltantes
 
-**Use case**: Enforce explicit return types
+**Caso de uso**: Exigir tipos de retorno explícitos
 
 ```yaml
 rule:
@@ -170,11 +170,11 @@ rule:
       pattern: ': $TYPE'
 ```
 
-**When to use**: TypeScript best practices, type safety improvements
+**Cuándo usar**: Buenas prácticas de TypeScript, mejoras de seguridad de tipos
 
-### 9. Large Switch Statements (Refactoring Candidates)
+### 9. Sentencias Switch Grandes (Candidatos a Refactorización)
 
-**Use case**: Find switch statements with >10 cases
+**Caso de uso**: Encontrar sentencias switch con >10 casos
 
 ```yaml
 rule:
@@ -194,11 +194,11 @@ rule:
     }
 ```
 
-**When to use**: Complexity reduction, polymorphism refactoring
+**Cuándo usar**: Reducción de complejidad, refactorización a polimorfismo
 
-### 10. Empty Catch Blocks (Swallowed Errors)
+### 10. Bloques Catch Vacíos (Errores Silenciados)
 
-**Use case**: Find error handling that silently fails
+**Caso de uso**: Encontrar manejo de errores que falla silenciosamente
 
 ```yaml
 rule:
@@ -210,191 +210,191 @@ rule:
     }
 ```
 
-**When to use**: Debugging mysterious failures, error handling audit
+**Cuándo usar**: Depuración de fallos misteriosos, auditoría de manejo de errores
 
-## Setup Complexity vs. Value
+## Complejidad de Configuración vs. Valor
 
-| Codebase Size | Setup Worth It? | Alternative |
+| Tamaño del Código | ¿Vale la pena configurarlo? | Alternativa |
 |---------------|-----------------|-------------|
-| <10k lines | ❌ No | Use Grep |
-| 10k-50k lines | ⚠️ Maybe | Start with Grep, escalate if needed |
-| 50k-200k lines | ✅ Yes | ast-grep for structural, Grep for text |
-| >200k lines | ✅ Definitely | ast-grep + Serena MCP combo |
+| <10k líneas | No | Usa Grep |
+| 10k-50k líneas | Quizás | Comienza con Grep, escala si es necesario |
+| 50k-200k líneas | Sí | ast-grep para estructura, Grep para texto |
+| >200k líneas | Definitivamente | Combo ast-grep + Serena MCP |
 
-## Troubleshooting
+## Solución de Problemas
 
-### ast-grep Not Found
+### ast-grep No Encontrado
 
 ```bash
-# Verify installation
+# Verificar instalación
 npx ast-grep --version
 
-# Reinstall skill
+# Reinstalar skill
 npx skills add ast-grep/agent-skill --force
 ```
 
-### Claude Not Using ast-grep
+### Claude No Usa ast-grep
 
-**Problem**: Claude uses Grep instead of ast-grep
+**Problema**: Claude usa Grep en lugar de ast-grep
 
-**Solution**: Be explicit in your request
-- ❌ "Find async functions"
-- ✅ "Use ast-grep to find async functions"
+**Solución**: Sé explícito en tu solicitud
+- "Encontrar funciones async"
+- "Usa ast-grep para encontrar funciones async"
 
-### Performance Issues
+### Problemas de Rendimiento
 
-**Problem**: ast-grep slow on large codebase
+**Problema**: ast-grep lento en código grande
 
-**Solutions**:
-1. Narrow search scope: `ast-grep --path src/components/`
-2. Use file filters: `ast-grep --lang tsx`
-3. Cache results for iterative refinement
+**Soluciones**:
+1. Reducir el alcance de búsqueda: `ast-grep --path src/components/`
+2. Usar filtros de archivo: `ast-grep --lang tsx`
+3. Cachear resultados para refinamiento iterativo
 
-### Pattern Not Matching
+### El Patrón No Coincide
 
-**Problem**: ast-grep pattern doesn't match expected code
+**Problema**: El patrón de ast-grep no coincide con el código esperado
 
-**Debug steps**:
-1. Test pattern in isolation: `ast-grep -p 'your-pattern' file.js`
-2. Check AST structure: `ast-grep --debug-query`
-3. Simplify pattern incrementally
-4. Verify language syntax (JS vs TS vs JSX)
+**Pasos de depuración**:
+1. Probar el patrón aislado: `ast-grep -p 'your-pattern' file.js`
+2. Verificar estructura del AST: `ast-grep --debug-query`
+3. Simplificar el patrón incrementalmente
+4. Verificar la sintaxis del lenguaje (JS vs TS vs JSX)
 
-## Integration Examples
+## Ejemplos de Integración
 
-### Workflow: Pre-Commit Hook with ast-grep
+### Flujo de trabajo: Pre-Commit Hook con ast-grep
 
 ```bash
 #!/bin/bash
 # .git/hooks/pre-commit
 
-# Check for console.log in staged files
+# Verificar console.log en archivos staged
 if ast-grep -p 'console.log($$$)' $(git diff --cached --name-only); then
-  echo "❌ Found console.log statements"
+  echo "❌ Se encontraron sentencias console.log"
   exit 1
 fi
 ```
 
-### Workflow: Migration Script
+### Flujo de trabajo: Script de Migración
 
 ```bash
 #!/bin/bash
-# Migrate React class components to hooks
+# Migrar componentes de clase React a hooks
 
-# Find all class components
+# Encontrar todos los componentes de clase
 ast-grep -p 'class $C extends React.Component' --json > components.json
 
-# Process each component
+# Procesar cada componente
 jq -r '.[] | .file' components.json | while read file; do
-  echo "Migrating: $file"
-  # ... transformation logic
+  echo "Migrando: $file"
+  # ... lógica de transformación
 done
 ```
 
-### Workflow: Security Audit
+### Flujo de trabajo: Auditoría de Seguridad
 
 ```bash
 #!/bin/bash
 # security-audit.sh
 
-echo "=== Security Audit ==="
+echo "=== Auditoría de Seguridad ==="
 
-# SQL injection risks
+# Riesgos de inyección SQL
 ast-grep -p 'db.query(`${$VAR}`)' --lang ts
 
-# XSS risks
+# Riesgos de XSS
 ast-grep -p 'innerHTML = $VAR' --lang js
 
-# Hardcoded secrets
+# Secretos codificados
 ast-grep -p 'password: "$PASSWORD"' --lang ts
 ```
 
-## Claude Prompt Templates
+## Plantillas de Prompts para Claude
 
-### Template 1: Large Refactoring
-
-```
-I need to refactor [FEATURE] across our codebase (~[SIZE] lines).
-
-Use ast-grep to:
-1. Find all instances of [OLD_PATTERN]
-2. Identify which files will be affected
-3. Suggest transformation strategy
-4. Create a phased migration plan
-
-Start with analysis only, wait for my approval before making changes.
-```
-
-### Template 2: Framework Migration
+### Plantilla 1: Refactorización Grande
 
 ```
-We're migrating from [OLD_FRAMEWORK v1] to [NEW_FRAMEWORK v2].
+Necesito refactorizar [FEATURE] en nuestro código (~[SIZE] líneas).
 
-Use ast-grep to:
-1. Find all deprecated API usage
-2. Map to new API equivalents
-3. Estimate migration effort (files affected)
-4. Identify high-risk changes
+Usa ast-grep para:
+1. Encontrar todas las instancias de [OLD_PATTERN]
+2. Identificar qué archivos se verán afectados
+3. Sugerir una estrategia de transformación
+4. Crear un plan de migración por fases
 
-Provide a dependency graph showing migration order.
+Comienza solo con el análisis, espera mi aprobación antes de hacer cambios.
 ```
 
-### Template 3: Code Quality Audit
+### Plantilla 2: Migración de Framework
 
 ```
-Run a code quality audit on [DIRECTORY] using ast-grep.
+Estamos migrando de [OLD_FRAMEWORK v1] a [NEW_FRAMEWORK v2].
 
-Focus on:
-- Functions with >5 parameters
-- Async functions without error handling
-- Empty catch blocks
-- Unused function parameters
+Usa ast-grep para:
+1. Encontrar todo el uso de API obsoleta
+2. Mapear a los equivalentes de la nueva API
+3. Estimar el esfuerzo de migración (archivos afectados)
+4. Identificar cambios de alto riesgo
 
-Rank issues by severity and provide refactoring suggestions.
+Proporciona un grafo de dependencias mostrando el orden de migración.
 ```
 
-## Advanced: Combining ast-grep with Other Tools
+### Plantilla 3: Auditoría de Calidad de Código
+
+```
+Ejecuta una auditoría de calidad de código en [DIRECTORY] usando ast-grep.
+
+Enfócate en:
+- Funciones con >5 parámetros
+- Funciones async sin manejo de errores
+- Bloques catch vacíos
+- Parámetros de función sin usar
+
+Clasifica los problemas por severidad y proporciona sugerencias de refactorización.
+```
+
+## Avanzado: Combinando ast-grep con Otras Herramientas
 
 ### ast-grep + Serena MCP
 
 ```bash
-# 1. ast-grep finds structural patterns
+# 1. ast-grep encuentra patrones estructurales
 ast-grep -p 'async function $F' --json > async-funcs.json
 
-# 2. Serena finds symbols and dependencies
+# 2. Serena encuentra símbolos y dependencias
 claude mcp call serena find_symbol --name "authenticate"
 
-# 3. Combine insights for full context
-# ast-grep: "This is an async function"
-# Serena: "Called by 12 other functions"
+# 3. Combinar insights para contexto completo
+# ast-grep: "Esta es una función async"
+# Serena: "Llamada por 12 otras funciones"
 ```
 
 ### ast-grep + grepai
 
 ```bash
-# 1. grepai for semantic search
-# "Find authentication-related code"
+# 1. grepai para búsqueda semántica
+# "Encontrar código relacionado con autenticación"
 
-# 2. ast-grep for structural refinement
-# "Among those results, which are async without error handling?"
+# 2. ast-grep para refinamiento estructural
+# "De esos resultados, ¿cuáles son async sin manejo de errores?"
 ```
 
-## Best Practices
+## Buenas Prácticas
 
-1. **Start Simple**: Begin with Grep, escalate to ast-grep when needed
-2. **Test Patterns**: Verify on small files before running on entire codebase
-3. **Document Patterns**: Save successful patterns as reusable rules
-4. **Explicit Requests**: Always tell Claude explicitly when to use ast-grep
-5. **Combine Tools**: Use ast-grep for structure, Grep for text, Serena for symbols
+1. **Comienza Simple**: Empieza con Grep, escala a ast-grep cuando sea necesario
+2. **Prueba los Patrones**: Verifica en archivos pequeños antes de ejecutar en todo el código
+3. **Documenta los Patrones**: Guarda patrones exitosos como reglas reutilizables
+4. **Solicitudes Explícitas**: Siempre dile a Claude explícitamente cuándo usar ast-grep
+5. **Combina Herramientas**: Usa ast-grep para estructura, Grep para texto, Serena para símbolos
 
-## Resources
+## Recursos
 
-- [ast-grep Documentation](https://ast-grep.github.io/)
-- [Pattern Playground](https://ast-grep.github.io/playground.html)
-- [ast-grep GitHub](https://github.com/ast-grep/ast-grep)
+- [Documentación de ast-grep](https://ast-grep.github.io/)
+- [Playground de Patrones](https://ast-grep.github.io/playground.html)
+- [ast-grep en GitHub](https://github.com/ast-grep/ast-grep)
 - [Claude Skill](https://github.com/ast-grep/claude-skill)
 
 ---
 
-**Last updated**: January 2026
-**Compatible with**: Claude Code 2.1.7+
+**Última actualización**: Enero 2026
+**Compatible con**: Claude Code 2.1.7+

@@ -1,62 +1,62 @@
 ---
 name: voice-refine
-description: Transform verbose voice input into optimized Claude prompts
+description: Transforma entrada de voz verbosa en prompts optimizados para Claude
 allowed-tools: Read
 context: inherit
 agent: specialist
 ---
 
-# Voice Refine Skill
+# Skill Voice Refine
 
-Transform verbose, stream-of-consciousness voice dictation into structured,
-token-efficient prompts for Claude Code.
+Transforma dictados de voz verbosos, tipo flujo de conciencia, en prompts estructurados
+y eficientes en tokens para Claude Code.
 
-## When to Use
+## Cuándo Usar
 
-- Input from voice dictation (Wispr Flow, Superwhisper, macOS Dictation)
-- Verbose text >150 words
-- Contains filler words, repetitions, or tangents
-- Natural speech patterns that need structure
+- Entrada de dictado de voz (Wispr Flow, Superwhisper, Dictado de macOS)
+- Texto verboso >150 palabras
+- Contiene muletillas, repeticiones o divagaciones
+- Patrones de habla natural que necesitan estructura
 
-## Transformation Pipeline
+## Pipeline de Transformación
 
 ```
-1. DEDUPE    → Remove repetitions and filler words
-2. EXTRACT   → Identify core requirements and constraints
-3. STRUCTURE → Organize into standard sections
-4. COMPRESS  → Reduce to ~30% of original while preserving intent
+1. DEDUPE    → Eliminar repeticiones y muletillas
+2. EXTRACT   → Identificar requisitos principales y restricciones
+3. STRUCTURE → Organizar en secciones estándar
+4. COMPRESS  → Reducir a ~30% del original preservando la intención
 ```
 
-## Output Format
+## Formato de Salida
 
 ```markdown
 ## Contexte
-[Project context, existing stack, relevant files]
+[Contexto del proyecto, stack existente, archivos relevantes]
 
 ## Objectif
-[Single sentence: what needs to be built/changed]
+[Una sola oración: qué se necesita construir/cambiar]
 
 ## Contraintes
-- [Constraint 1]
-- [Constraint 2]
+- [Restricción 1]
+- [Restricción 2]
 - [etc.]
 
 ## Output attendu
-[Expected deliverables: files, format, tests]
+[Entregables esperados: archivos, formato, tests]
 ```
 
 ## Flags
 
-| Flag | Effect |
+| Flag | Efecto |
 |------|--------|
-| `--confirm` | Show refined prompt before sending to Claude (default) |
-| `--direct` | Send refined prompt directly without confirmation |
-| `--verbose` | Keep more detail, less compression |
-| `--en` | Output in English (default: matches input language) |
+| `--confirm` | Mostrar prompt refinado antes de enviarlo a Claude (por defecto) |
+| `--direct` | Enviar prompt refinado directamente sin confirmación |
+| `--verbose` | Mantener más detalle, menos compresión |
+| `--en` | Salida en inglés (por defecto: coincide con el idioma de entrada) |
 
-## Usage Examples
+## Ejemplos de Uso
 
-### Basic Usage
+### Uso Básico
 
 ```
 /voice-refine
@@ -69,57 +69,57 @@ pouvoir trier par nom ou par date d'inscription, ah et on utilise Tailwind
 dans le projet donc faut que ça matche avec ça...
 ```
 
-### With Flags
+### Con Flags
 
 ```
 /voice-refine --direct --en
 
-[voice input in any language → sends English prompt directly]
+[entrada de voz en cualquier idioma → envía prompt en inglés directamente]
 ```
 
-## Compression Metrics
+## Métricas de Compresión
 
-| Metric | Target |
-|--------|--------|
-| Token reduction | 60-70% |
-| Information retention | >95% |
-| Structure clarity | High |
+| Métrica | Objetivo |
+|---------|----------|
+| Reducción de tokens | 60-70% |
+| Retención de información | >95% |
+| Claridad de estructura | Alta |
 
-## Integration with Voice Tools
+## Integración con Herramientas de Voz
 
 ### Wispr Flow
-1. Dictate with `Cmd+Shift+Space`
-2. Paste into Claude Code
-3. Run `/voice-refine`
+1. Dicta con `Cmd+Shift+Space`
+2. Pega en Claude Code
+3. Ejecuta `/voice-refine`
 
 ### Superwhisper
-1. Record with hotkey
-2. Text appears in active window
-3. Run `/voice-refine` to structure
+1. Graba con hotkey
+2. El texto aparece en la ventana activa
+3. Ejecuta `/voice-refine` para estructurar
 
-### macOS Dictation
-1. `Fn Fn` to start
-2. Speak naturally
-3. Run `/voice-refine` to clean up
+### Dictado de macOS
+1. `Fn Fn` para iniciar
+2. Habla naturalmente
+3. Ejecuta `/voice-refine` para limpiar
 
-## What Gets Removed
+## Qué Se Elimina
 
-- Filler words: "euh", "um", "like", "you know", "basically"
-- Repetitions: same concept stated multiple ways
-- Tangents: off-topic thoughts
-- Hedging: "maybe", "I think", "probably" (unless relevant)
-- Politeness padding: "please", "could you", "I'd like"
+- Muletillas: "euh", "um", "like", "you know", "basically"
+- Repeticiones: el mismo concepto expresado de varias formas
+- Divagaciones: pensamientos fuera de tema
+- Coberturas: "maybe", "I think", "probably" (a menos que sea relevante)
+- Relleno de cortesía: "please", "could you", "I'd like"
 
-## What Gets Preserved
+## Qué Se Preserva
 
-- Technical requirements
-- Constraints and limitations
-- Context about existing code
-- Expected output format
-- Edge cases mentioned
-- Business logic rules
+- Requisitos técnicos
+- Restricciones y limitaciones
+- Contexto sobre código existente
+- Formato de salida esperado
+- Casos límite mencionados
+- Reglas de lógica de negocio
 
-## See Also
+## Ver También
 
-- `guide/ai-ecosystem.md` - Voice-to-Text Tools section
-- `examples/before-after.md` - Full transformation examples
+- `guide/ai-ecosystem.md` - Sección de Herramientas Voice-to-Text
+- `examples/before-after.md` - Ejemplos completos de transformación

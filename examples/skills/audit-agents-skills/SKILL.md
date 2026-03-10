@@ -1,6 +1,6 @@
 ---
 name: audit-agents-skills
-description: Comprehensive quality audit for Claude Code agents, skills, and commands with comparative analysis
+description: Auditoría integral de calidad para agentes, skills y comandos de Claude Code con análisis comparativo
 allowed-tools: Read, Grep, Glob, Bash, Write
 context: inherit
 agent: specialist
@@ -8,93 +8,93 @@ version: 1.0.0
 tags: [quality, audit, agents, skills, validation, production-readiness]
 ---
 
-# Audit Agents/Skills/Commands (Advanced Skill)
+# Auditar Agentes/Skills/Comandos (Skill Avanzado)
 
-Comprehensive quality audit system for Claude Code agents, skills, and commands. Provides quantitative scoring, comparative analysis, and production readiness grading based on industry best practices.
+Sistema integral de auditoría de calidad para agentes, skills y comandos de Claude Code. Proporciona puntuación cuantitativa, análisis comparativo y calificación de preparación para producción basada en las mejores prácticas de la industria.
 
-## Purpose
+## Propósito
 
-**Problem**: Manual validation of agents/skills is error-prone and inconsistent. According to the LangChain Agent Report 2026, 29.5% of organizations deploy agents without systematic evaluation, leading to "agent bugs" as the top challenge (18% of teams).
+**Problema**: La validación manual de agentes/skills es propensa a errores e inconsistente. Según el LangChain Agent Report 2026, el 29.5% de las organizaciones despliegan agentes sin evaluación sistemática, lo que genera "bugs de agentes" como el principal desafío (18% de los equipos).
 
-**Solution**: Automated quality scoring across 16 weighted criteria with production readiness thresholds (80% = Grade B minimum for production deployment).
+**Solución**: Puntuación de calidad automatizada a través de 16 criterios ponderados con umbrales de preparación para producción (80% = Grado B mínimo para despliegue en producción).
 
-**Key Features**:
-- Quantitative scoring (32 points for agents/skills, 20 for commands)
-- Weighted criteria (Identity 3x, Prompt 2x, Validation 1x, Design 2x)
-- Production readiness grading (A-F scale with 80% threshold)
-- Comparative analysis vs reference templates
-- JSON/Markdown dual output for programmatic integration
-- Fix suggestions for failing criteria
+**Características Clave**:
+- Puntuación cuantitativa (32 puntos para agentes/skills, 20 para comandos)
+- Criterios ponderados (Identidad 3x, Prompt 2x, Validación 1x, Diseño 2x)
+- Calificación de preparación para producción (escala A-F con umbral del 80%)
+- Análisis comparativo vs plantillas de referencia
+- Doble salida JSON/Markdown para integración programática
+- Sugerencias de corrección para criterios que fallan
 
 ---
 
-## Modes
+## Modos
 
-| Mode | Usage | Output |
+| Modo | Uso | Salida |
 |------|-------|--------|
-| **Quick Audit** | Top-5 critical criteria only | Fast pass/fail (3-5 min for 20 files) |
-| **Full Audit** | All 16 criteria per file | Detailed scores + recommendations (10-15 min) |
-| **Comparative** | Full + benchmark vs templates | Analysis + gap identification (15-20 min) |
+| **Auditoría Rápida** | Solo los 5 criterios críticos principales | Aprobado/reprobado rápido (3-5 min para 20 archivos) |
+| **Auditoría Completa** | Los 16 criterios por archivo | Puntuaciones detalladas + recomendaciones (10-15 min) |
+| **Comparativo** | Completa + benchmark vs plantillas | Análisis + identificación de brechas (15-20 min) |
 
-**Default**: Full Audit (recommended for first run)
-
----
-
-## Methodology
-
-### Why These Criteria?
-
-The 16-criteria framework is derived from:
-1. **Claude Code Best Practices** (Ultimate Guide line 4921: Agent Validation Checklist)
-2. **Industry Data** (LangChain Agent Report 2026: evaluation gaps)
-3. **Production Failures** (Community feedback on hardcoded paths, missing error handling)
-4. **Composition Patterns** (Skills should reference other skills, agents should be modular)
-
-### Scoring Philosophy
-
-**Weight Rationale**:
-- **Identity (3x)**: If users can't find/invoke the agent, quality is irrelevant (discoverability > quality)
-- **Prompt (2x)**: Determines reliability and accuracy of outputs
-- **Validation (1x)**: Improves robustness but is secondary to core functionality
-- **Design (2x)**: Impacts long-term maintainability and scalability
-
-**Grade Standards**:
-- **A (90-100%)**: Production-ready, minimal risk
-- **B (80-89%)**: Good, meets production threshold
-- **C (70-79%)**: Needs improvement before production
-- **D (60-69%)**: Significant gaps, not production-ready
-- **F (<60%)**: Critical issues, requires major refactoring
-
-**Industry Alignment**: The 80% threshold aligns with software engineering best practices for production deployment (e.g., code coverage >80%, security scan pass rates).
+**Por defecto**: Auditoría Completa (recomendada para la primera ejecución)
 
 ---
 
-## Workflow
+## Metodología
 
-### Phase 1: Discovery
+### ¿Por Qué Estos Criterios?
 
-1. **Scan directories**:
+El framework de 16 criterios se deriva de:
+1. **Buenas Prácticas de Claude Code** (Ultimate Guide línea 4921: Checklist de Validación de Agentes)
+2. **Datos de la Industria** (LangChain Agent Report 2026: brechas de evaluación)
+3. **Fallos en Producción** (Retroalimentación de la comunidad sobre rutas hardcodeadas, manejo de errores faltante)
+4. **Patrones de Composición** (Los skills deberían referenciar otros skills, los agentes deberían ser modulares)
+
+### Filosofía de Puntuación
+
+**Justificación de los Pesos**:
+- **Identidad (3x)**: Si los usuarios no pueden encontrar/invocar al agente, la calidad es irrelevante (descubribilidad > calidad)
+- **Prompt (2x)**: Determina la confiabilidad y precisión de las salidas
+- **Validación (1x)**: Mejora la robustez pero es secundaria a la funcionalidad principal
+- **Diseño (2x)**: Impacta la mantenibilidad y escalabilidad a largo plazo
+
+**Estándares de Calificación**:
+- **A (90-100%)**: Listo para producción, riesgo mínimo
+- **B (80-89%)**: Bueno, cumple el umbral de producción
+- **C (70-79%)**: Necesita mejoras antes de producción
+- **D (60-69%)**: Brechas significativas, no listo para producción
+- **F (<60%)**: Problemas críticos, requiere refactorización mayor
+
+**Alineación con la Industria**: El umbral del 80% se alinea con las mejores prácticas de ingeniería de software para despliegue en producción (ej. cobertura de código >80%, tasas de aprobación de escaneos de seguridad).
+
+---
+
+## Flujo de Trabajo
+
+### Fase 1: Descubrimiento
+
+1. **Escanear directorios**:
    ```
    .claude/agents/
    .claude/skills/
    .claude/commands/
-   examples/agents/      (if exists)
-   examples/skills/      (if exists)
-   examples/commands/    (if exists)
+   examples/agents/      (si existe)
+   examples/skills/      (si existe)
+   examples/commands/    (si existe)
    ```
 
-2. **Classify files** by type (agent/skill/command)
+2. **Clasificar archivos** por tipo (agente/skill/comando)
 
-3. **Load reference templates** (for Comparative mode):
+3. **Cargar plantillas de referencia** (para modo Comparativo):
    ```
-   guide/examples/agents/     (benchmark files)
-   guide/examples/skills/     (benchmark files)
-   guide/examples/commands/   (benchmark files)
+   guide/examples/agents/     (archivos de benchmark)
+   guide/examples/skills/     (archivos de benchmark)
+   guide/examples/commands/   (archivos de benchmark)
    ```
 
-### Phase 2: Scoring Engine
+### Fase 2: Motor de Puntuación
 
-Load scoring criteria from `scoring/criteria.yaml`:
+Cargar criterios de puntuación desde `scoring/criteria.yaml`:
 
 ```yaml
 agents:
@@ -107,46 +107,46 @@ agents:
           name: "Clear name"
           points: 3
           detection: "frontmatter.name exists and is descriptive"
-        # ... (16 total criteria)
+        # ... (16 criterios en total)
 ```
 
-For each file:
-1. Parse frontmatter (YAML)
-2. Extract content sections
-3. Run detection patterns (regex, keyword search)
-4. Calculate score: `(points / max_points) × 100`
-5. Assign grade (A-F)
+Para cada archivo:
+1. Parsear frontmatter (YAML)
+2. Extraer secciones de contenido
+3. Ejecutar patrones de detección (regex, búsqueda de palabras clave)
+4. Calcular puntuación: `(points / max_points) × 100`
+5. Asignar calificación (A-F)
 
-### Phase 3: Comparative Analysis (Comparative Mode Only)
+### Fase 3: Análisis Comparativo (Solo Modo Comparativo)
 
-For each project file:
-1. Find closest matching template (by description similarity)
-2. Compare scores per criterion
-3. Identify gaps: `template_score - project_score`
-4. Flag significant gaps (>10 points difference)
+Para cada archivo del proyecto:
+1. Encontrar la plantilla más similar (por similitud de descripción)
+2. Comparar puntuaciones por criterio
+3. Identificar brechas: `template_score - project_score`
+4. Señalar brechas significativas (>10 puntos de diferencia)
 
-**Example**:
+**Ejemplo**:
 ```
-Project file: .claude/agents/debugging-specialist.md (Score: 78%, Grade C)
-Closest template: examples/agents/debugging-specialist.md (Score: 94%, Grade A)
+Archivo del proyecto: .claude/agents/debugging-specialist.md (Puntuación: 78%, Grado C)
+Plantilla más cercana: examples/agents/debugging-specialist.md (Puntuación: 94%, Grado A)
 
-Gaps:
-- Anti-hallucination measures: -2 points (template has, project missing)
-- Edge cases documented: -1 point (template has 5 examples, project has 1)
-- Integration documented: -1 point (template references 3 skills, project none)
+Brechas:
+- Medidas anti-alucinación: -2 puntos (la plantilla las tiene, el proyecto no)
+- Casos límite documentados: -1 punto (la plantilla tiene 5 ejemplos, el proyecto tiene 1)
+- Integración documentada: -1 punto (la plantilla referencia 3 skills, el proyecto ninguno)
 
-Total gap: 16 points (explains C vs A difference)
+Brecha total: 16 puntos (explica la diferencia C vs A)
 ```
 
-### Phase 4: Report Generation
+### Fase 4: Generación de Reportes
 
-**Markdown Report** (`audit-report.md`):
-- Summary table (overall + by type)
-- Individual scores with top issues
-- Detailed breakdown per file (collapsible)
-- Prioritized recommendations
+**Reporte Markdown** (`audit-report.md`):
+- Tabla resumen (general + por tipo)
+- Puntuaciones individuales con principales problemas
+- Desglose detallado por archivo (colapsable)
+- Recomendaciones priorizadas
 
-**JSON Output** (`audit-report.json`):
+**Salida JSON** (`audit-report.json`):
 ```json
 {
   "metadata": {
@@ -196,83 +196,83 @@ Total gap: 16 points (explains C vs A difference)
 }
 ```
 
-### Phase 5: Fix Suggestions (Optional)
+### Fase 5: Sugerencias de Corrección (Opcional)
 
-For each failing criterion, generate **actionable fix**:
+Para cada criterio que falla, generar una **corrección accionable**:
 
 ```markdown
-### File: .claude/agents/debugging-specialist.md
-**Issue**: Missing anti-hallucination measures (2 points lost)
+### Archivo: .claude/agents/debugging-specialist.md
+**Problema**: Faltan medidas anti-alucinación (2 puntos perdidos)
 
-**Fix**:
-Add this section after "Methodology":
+**Corrección**:
+Agrega esta sección después de "Metodología":
 
-## Source Verification
+## Verificación de Fuentes
 
-- Always cite sources for technical claims
-- Use phrases: "According to [documentation]...", "Based on [tool output]..."
-- If uncertain, state: "I don't have verified information on..."
-- Never invent: statistics, version numbers, API signatures, stack traces
+- Siempre cita fuentes para afirmaciones técnicas
+- Usa frases: "Según [documentación]...", "Basado en [salida de herramienta]..."
+- Si hay incertidumbre, indica: "No tengo información verificada sobre..."
+- Nunca inventes: estadísticas, números de versión, firmas de API, stack traces
 
-**Detection**: Grep for keywords: "verify", "cite", "source", "evidence"
+**Detección**: Buscar palabras clave: "verificar", "citar", "fuente", "evidencia"
 ```
 
 ---
 
-## Scoring Criteria
+## Criterios de Puntuación
 
-See `scoring/criteria.yaml` for complete definitions. Summary:
+Consulta `scoring/criteria.yaml` para las definiciones completas. Resumen:
 
-### Agents (32 points max)
+### Agentes (32 puntos máx.)
 
-| Category | Weight | Criteria Count | Max Points |
+| Categoría | Peso | Cantidad de Criterios | Puntos Máx. |
 |----------|--------|----------------|------------|
-| Identity | 3x | 4 | 12 |
-| Prompt Quality | 2x | 4 | 8 |
-| Validation | 1x | 4 | 4 |
-| Design | 2x | 4 | 8 |
+| Identidad | 3x | 4 | 12 |
+| Calidad del Prompt | 2x | 4 | 8 |
+| Validación | 1x | 4 | 4 |
+| Diseño | 2x | 4 | 8 |
 
-**Key Criteria**:
-- Clear name (3 pts): Not generic like "agent1"
-- Description with triggers (3 pts): Contains "when"/"use"
-- Role defined (2 pts): "You are..." statement
-- 3+ examples (1 pt): Usage scenarios documented
-- Single responsibility (2 pts): Focused, not "general purpose"
+**Criterios Clave**:
+- Nombre claro (3 pts): No genérico como "agent1"
+- Descripción con disparadores (3 pts): Contiene "cuándo"/"usar"
+- Rol definido (2 pts): Declaración "Eres..."
+- 3+ ejemplos (1 pt): Escenarios de uso documentados
+- Responsabilidad única (2 pts): Enfocado, no "propósito general"
 
-### Skills (32 points max)
+### Skills (32 puntos máx.)
 
-| Category | Weight | Criteria Count | Max Points |
+| Categoría | Peso | Cantidad de Criterios | Puntos Máx. |
 |----------|--------|----------------|------------|
-| Structure | 3x | 4 | 12 |
-| Content | 2x | 4 | 8 |
-| Technical | 1x | 4 | 4 |
-| Design | 2x | 4 | 8 |
+| Estructura | 3x | 4 | 12 |
+| Contenido | 2x | 4 | 8 |
+| Técnico | 1x | 4 | 4 |
+| Diseño | 2x | 4 | 8 |
 
-**Key Criteria**:
-- Valid SKILL.md (3 pts): Proper naming
-- Name valid (3 pts): Lowercase, 1-64 chars, no spaces
-- Methodology described (2 pts): Workflow section exists
-- No hardcoded paths (1 pt): No `/Users/`, `/home/`
-- Clear triggers (2 pts): "When to use" section
+**Criterios Clave**:
+- SKILL.md válido (3 pts): Nomenclatura correcta
+- Nombre válido (3 pts): Minúsculas, 1-64 caracteres, sin espacios
+- Metodología descrita (2 pts): Existe sección de flujo de trabajo
+- Sin rutas hardcodeadas (1 pt): Sin `/Users/`, `/home/`
+- Disparadores claros (2 pts): Sección "Cuándo usar"
 
-### Commands (20 points max)
+### Comandos (20 puntos máx.)
 
-| Category | Weight | Criteria Count | Max Points |
+| Categoría | Peso | Cantidad de Criterios | Puntos Máx. |
 |----------|--------|----------------|------------|
-| Structure | 3x | 4 | 12 |
-| Quality | 2x | 4 | 8 |
+| Estructura | 3x | 4 | 12 |
+| Calidad | 2x | 4 | 8 |
 
-**Key Criteria**:
-- Valid frontmatter (3 pts): name + description
-- Argument hint (3 pts): If uses `$ARGUMENTS`
-- Step-by-step workflow (3 pts): Numbered sections
-- Error handling (2 pts): Mentions failure modes
+**Criterios Clave**:
+- Frontmatter válido (3 pts): name + description
+- Pista de argumentos (3 pts): Si usa `$ARGUMENTS`
+- Flujo de trabajo paso a paso (3 pts): Secciones numeradas
+- Manejo de errores (2 pts): Menciona modos de fallo
 
 ---
 
-## Detection Patterns
+## Patrones de Detección
 
-### Frontmatter Parsing
+### Parseo de Frontmatter
 
 ```python
 import yaml
@@ -285,19 +285,19 @@ def parse_frontmatter(content):
     return None
 ```
 
-### Keyword Detection
+### Detección de Palabras Clave
 
 ```python
 def has_keywords(text, keywords):
     text_lower = text.lower()
     return any(kw in text_lower for kw in keywords)
 
-# Example
+# Ejemplo
 has_trigger = has_keywords(description, ['when', 'use', 'trigger'])
 has_error_handling = has_keywords(content, ['error', 'failure', 'fallback'])
 ```
 
-### Overlap Detection (Duplication Check)
+### Detección de Superposición (Verificación de Duplicados)
 
 ```python
 def jaccard_similarity(text1, text2):
@@ -307,20 +307,20 @@ def jaccard_similarity(text1, text2):
     union = words1 | words2
     return len(intersection) / len(union) if union else 0
 
-# Flag if similarity > 0.5 (50% keyword overlap)
+# Señalar si la similitud > 0.5 (50% de superposición de palabras clave)
 if jaccard_similarity(desc1, desc2) > 0.5:
     issues.append("High overlap with another file")
 ```
 
-### Token Counting (Approximate)
+### Conteo de Tokens (Aproximado)
 
 ```python
 def estimate_tokens(text):
-    # Rough estimate: 1 token ≈ 0.75 words
+    # Estimación aproximada: 1 token ≈ 0.75 palabras
     word_count = len(text.split())
     return int(word_count * 1.3)
 
-# Check budget
+# Verificar presupuesto
 tokens = estimate_tokens(file_content)
 if tokens > 5000:
     issues.append("File too large (>5K tokens)")
@@ -328,117 +328,117 @@ if tokens > 5000:
 
 ---
 
-## Industry Context
+## Contexto de la Industria
 
-**Source**: LangChain Agent Report 2026 (public report, page 14-22)
+**Fuente**: LangChain Agent Report 2026 (reporte público, páginas 14-22)
 
-**Key Findings**:
-- **29.5%** of organizations deploy agents without systematic evaluation
-- **18%** cite "agent bugs" as their primary challenge
-- **Only 12%** use automated quality checks (88% manual or none)
-- **43%** report difficulty maintaining agent quality over time
-- **Top issues**: Hallucinations (31%), poor error handling (28%), unclear triggers (22%)
+**Hallazgos Clave**:
+- **29.5%** de las organizaciones despliegan agentes sin evaluación sistemática
+- **18%** cita "bugs de agentes" como su principal desafío
+- **Solo el 12%** usa verificaciones de calidad automatizadas (88% manual o ninguna)
+- **43%** reporta dificultad para mantener la calidad de los agentes a lo largo del tiempo
+- **Principales problemas**: Alucinaciones (31%), manejo deficiente de errores (28%), disparadores poco claros (22%)
 
-**Implications**:
-1. **Automation gap**: Most teams rely on manual checklists (error-prone at scale)
-2. **Quality debt**: Agents deployed without validation accumulate technical debt
-3. **Maintenance burden**: 43% struggle with quality over time (no tracking system)
+**Implicaciones**:
+1. **Brecha de automatización**: La mayoría de los equipos depende de checklists manuales (propensos a errores a escala)
+2. **Deuda de calidad**: Los agentes desplegados sin validación acumulan deuda técnica
+3. **Carga de mantenimiento**: El 43% tiene dificultades con la calidad a lo largo del tiempo (sin sistema de seguimiento)
 
-**This skill addresses**:
-- Automation: Replaces manual checklists with quantitative scoring
-- Tracking: JSON output enables trend analysis over time
-- Standards: 80% threshold provides clear production gate
+**Este skill aborda**:
+- Automatización: Reemplaza checklists manuales con puntuación cuantitativa
+- Seguimiento: La salida JSON permite análisis de tendencias a lo largo del tiempo
+- Estándares: El umbral del 80% proporciona una puerta clara de producción
 
 ---
 
-## Output Examples
+## Ejemplos de Salida
 
-### Quick Audit (Top-5 Criteria)
+### Auditoría Rápida (Top 5 Criterios)
 
 ```markdown
-# Quick Audit: Agents/Skills/Commands
+# Auditoría Rápida: Agentes/Skills/Comandos
 
-**Files**: 15 (5 agents, 8 skills, 2 commands)
-**Critical Issues**: 3 files fail top-5 criteria
+**Archivos**: 15 (5 agentes, 8 skills, 2 comandos)
+**Problemas Críticos**: 3 archivos fallan en los top 5 criterios
 
-## Top-5 Criteria (Pass/Fail)
+## Top 5 Criterios (Aprobado/Reprobado)
 
-| File | Valid Name | Has Triggers | Error Handling | No Hardcoded Paths | Examples |
+| Archivo | Nombre Válido | Tiene Disparadores | Manejo de Errores | Sin Rutas Hardcodeadas | Ejemplos |
 |------|------------|--------------|----------------|--------------------|----------|
 | agent1.md | ✅ | ✅ | ❌ | ✅ | ❌ |
 | skill2/ | ✅ | ❌ | ✅ | ❌ | ✅ |
 
-## Action Required
+## Acción Requerida
 
-1. **Add error handling**: 5 files
-2. **Remove hardcoded paths**: 3 files
-3. **Add usage examples**: 4 files
+1. **Agregar manejo de errores**: 5 archivos
+2. **Eliminar rutas hardcodeadas**: 3 archivos
+3. **Agregar ejemplos de uso**: 4 archivos
 ```
 
-### Full Audit
+### Auditoría Completa
 
-See Phase 4: Report Generation above for full structure.
+Consulta la Fase 4: Generación de Reportes arriba para la estructura completa.
 
-### Comparative (Full + Benchmarks)
+### Comparativo (Completo + Benchmarks)
 
 ```markdown
-# Comparative Audit
+# Auditoría Comparativa
 
-## Project vs Templates
+## Proyecto vs Plantillas
 
-| File | Project Score | Template Score | Gap | Top Missing |
+| Archivo | Puntuación Proyecto | Puntuación Plantilla | Brecha | Principal Faltante |
 |------|---------------|----------------|-----|-------------|
-| debugging-specialist.md | 78% (C) | 94% (A) | -16 pts | Anti-hallucination, edge cases |
-| testing-expert/ | 85% (B) | 91% (A) | -6 pts | Integration docs |
+| debugging-specialist.md | 78% (C) | 94% (A) | -16 pts | Anti-alucinación, casos límite |
+| testing-expert/ | 85% (B) | 91% (A) | -6 pts | Docs de integración |
 
-## Recommendations
+## Recomendaciones
 
-Focus on these gaps to reach template quality:
-1. **Anti-hallucination measures** (8 files): Add source verification sections
-2. **Edge case documentation** (5 files): Add failure scenario examples
-3. **Integration documentation** (4 files): List compatible agents/skills
+Enfócate en estas brechas para alcanzar la calidad de la plantilla:
+1. **Medidas anti-alucinación** (8 archivos): Agregar secciones de verificación de fuentes
+2. **Documentación de casos límite** (5 archivos): Agregar ejemplos de escenarios de fallo
+3. **Documentación de integración** (4 archivos): Listar agentes/skills compatibles
 ```
 
 ---
 
-## Usage
+## Uso
 
-### Basic (Full Audit)
+### Básico (Auditoría Completa)
 
 ```bash
-# In Claude Code
+# En Claude Code
 Use skill: audit-agents-skills
 
-# Specify path
+# Especificar ruta
 Use skill: audit-agents-skills for ~/projects/my-app
 ```
 
-### With Options
+### Con Opciones
 
 ```bash
-# Quick audit (fast)
+# Auditoría rápida (rápida)
 Use skill: audit-agents-skills with mode=quick
 
-# Comparative (benchmark analysis)
+# Comparativa (análisis de benchmark)
 Use skill: audit-agents-skills with mode=comparative
 
-# Generate fixes
+# Generar correcciones
 Use skill: audit-agents-skills with fixes=true
 
-# Custom output path
+# Ruta de salida personalizada
 Use skill: audit-agents-skills with output=~/Desktop/audit.json
 ```
 
-### JSON Output Only
+### Solo Salida JSON
 
 ```bash
-# For programmatic integration
+# Para integración programática
 Use skill: audit-agents-skills with format=json output=audit.json
 ```
 
 ---
 
-## Integration with CI/CD
+## Integración con CI/CD
 
 ### Pre-commit Hook
 
@@ -446,13 +446,13 @@ Use skill: audit-agents-skills with format=json output=audit.json
 #!/bin/bash
 # .git/hooks/pre-commit
 
-# Run quick audit on changed agent/skill/command files
+# Ejecutar auditoría rápida en archivos de agente/skill/comando modificados
 changed_files=$(git diff --cached --name-only | grep -E "^\.claude/(agents|skills|commands)/")
 
 if [ -n "$changed_files" ]; then
-    echo "Running quick audit on changed files..."
-    # Run audit (requires Claude Code CLI wrapper)
-    # Exit with 1 if any file scores <80%
+    echo "Ejecutando auditoría rápida en archivos modificados..."
+    # Ejecutar auditoría (requiere wrapper de Claude Code CLI)
+    # Salir con 1 si algún archivo puntúa <80%
 fi
 ```
 
@@ -468,80 +468,80 @@ jobs:
       - uses: actions/checkout@v3
       - name: Run quality audit
         run: |
-          # Run audit skill
-          # Parse JSON output
-          # Fail if overall_score < 80
+          # Ejecutar skill de auditoría
+          # Parsear salida JSON
+          # Fallar si overall_score < 80
 ```
 
 ---
 
-## Comparison: Command vs Skill
+## Comparación: Comando vs Skill
 
-| Aspect | Command (`/audit-agents-skills`) | Skill (this file) |
+| Aspecto | Comando (`/audit-agents-skills`) | Skill (este archivo) |
 |--------|----------------------------------|-------------------|
-| **Scope** | Current project only | Multi-project, comparative |
-| **Output** | Markdown report | Markdown + JSON |
-| **Speed** | Fast (5-10 min) | Slower (10-20 min with comparative) |
-| **Depth** | Standard 16 criteria | Same + benchmark analysis |
-| **Fix suggestions** | Via `--fix` flag | Built-in with recommendations |
-| **Programmatic** | Terminal output | JSON for CI/CD integration |
-| **Best for** | Quick checks, dev workflow | Deep audits, quality tracking |
+| **Alcance** | Solo proyecto actual | Multi-proyecto, comparativo |
+| **Salida** | Reporte Markdown | Markdown + JSON |
+| **Velocidad** | Rápido (5-10 min) | Más lento (10-20 min con comparativo) |
+| **Profundidad** | 16 criterios estándar | Igual + análisis de benchmark |
+| **Sugerencias de corrección** | Vía flag `--fix` | Integradas con recomendaciones |
+| **Programático** | Salida en terminal | JSON para integración CI/CD |
+| **Mejor para** | Verificaciones rápidas, flujo de desarrollo | Auditorías profundas, seguimiento de calidad |
 
-**Recommendation**: Use command for daily checks, skill for release gates and quality tracking.
+**Recomendación**: Usa el comando para verificaciones diarias, el skill para puertas de release y seguimiento de calidad.
 
 ---
 
-## Maintenance
+## Mantenimiento
 
-### Updating Criteria
+### Actualizar Criterios
 
-Edit `scoring/criteria.yaml`:
+Edita `scoring/criteria.yaml`:
 ```yaml
 agents:
   categories:
     identity:
       criteria:
-        - id: A1.5  # New criterion
+        - id: A1.5  # Nuevo criterio
           name: "API versioning specified"
           points: 3
           detection: "mentions API version or compatibility"
 ```
 
-Version bump: Increment `version` in frontmatter when criteria change.
+Incremento de versión: Incrementa `version` en el frontmatter cuando cambien los criterios.
 
-### Adding File Types
+### Agregar Tipos de Archivo
 
-To support new file types (e.g., "workflows"):
-1. Add to `scoring/criteria.yaml`:
+Para soportar nuevos tipos de archivo (ej. "workflows"):
+1. Agregar a `scoring/criteria.yaml`:
    ```yaml
    workflows:
      max_points: 24
      categories: [...]
    ```
-2. Update detection logic (file path patterns)
-3. Update report templates
+2. Actualizar la lógica de detección (patrones de ruta de archivo)
+3. Actualizar las plantillas de reporte
 
 ---
 
-## Related
+## Relacionado
 
-- **Command version**: `.claude/commands/audit-agents-skills.md`
-- **Agent Validation Checklist**: guide line 4921 (manual 16 criteria)
-- **Skill Validation**: guide line 5491 (spec documentation)
-- **Reference templates**: `examples/agents/`, `examples/skills/`, `examples/commands/`
+- **Versión de comando**: `.claude/commands/audit-agents-skills.md`
+- **Checklist de Validación de Agentes**: guía línea 4921 (16 criterios manuales)
+- **Validación de Skills**: guía línea 5491 (documentación de especificación)
+- **Plantillas de referencia**: `examples/agents/`, `examples/skills/`, `examples/commands/`
 
 ---
 
-## Changelog
+## Registro de Cambios
 
 **v1.0.0** (2026-02-07):
-- Initial release
-- 16-criteria framework (agents/skills/commands)
-- 3 audit modes (quick/full/comparative)
-- JSON + Markdown output
-- Fix suggestions
-- Industry context (LangChain 2026 report)
+- Lanzamiento inicial
+- Framework de 16 criterios (agentes/skills/comandos)
+- 3 modos de auditoría (rápido/completo/comparativo)
+- Salida JSON + Markdown
+- Sugerencias de corrección
+- Contexto de la industria (reporte LangChain 2026)
 
 ---
 
-**Skill ready for use**: `audit-agents-skills`
+**Skill listo para usar**: `audit-agents-skills`
